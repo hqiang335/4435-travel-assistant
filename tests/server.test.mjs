@@ -10,3 +10,10 @@ test('edge proxy uses supported manual redirects and never follows a provider re
  const redirected=await handleMapRequest(request,env,async()=>new Response(null,{status:302,headers:{Location:'https://different.example'}}));
  assert.equal(redirected.status,502);assert.equal(redirected.headers.get('Location'),null);assert.deepEqual(await redirected.json(),{error:'MAP_PROVIDER_UNAVAILABLE'});
 });
+test('validated SDK JSONP has executable JavaScript MIME type with nosniff',async()=>{
+ const request=new Request('https://demo.test/_AMapService/v3/place/detail?id=B001C7X8QA&callback=demoCallback');
+ const response=await handleMapRequest(request,env,async()=>new Response('demoCallback({"status":"1"})',{headers:{'Content-Type':'application/json'}}));
+ assert.match(response.headers.get('Content-Type'),/^application\/javascript/);assert.equal(response.headers.get('X-Content-Type-Options'),'nosniff');
+ assert.equal(await response.text(),'demoCallback({"status":"1"})');
+ assert.equal(upstream(new Request('https://demo.test/_AMapService/v3/place/detail?id=B001C7X8QA&callback=alert(1)'),env).error,400);
+});
