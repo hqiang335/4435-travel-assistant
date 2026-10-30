@@ -1,0 +1,48 @@
+let map=null,canvas=null,sdkPromise=null,selection=null,lastFit=null,markers=[],line=null,details=new Map(),view=null,onPick=null,status='loading',message='正在连接高德地图';
+export function mapState(){return {status,message};}
+export function mapDetails(id){return details.get(id);}
+function updateStatus(next,text){status=next;message=text;const el=document.getElementById('map-status');if(el){el.textContent=text;el.dataset.status=next;}document.getElementById('map-host')?.setAttribute('data-status',next);}
+async function sdk(config){if(window.AMap)return window.AMap;if(sdkPromise)return sdkPromise;sdkPromise=new Promise((resolve,reject)=>{
+ window._AMapSecurityConfig={serviceHost:location.origin+config.serviceHost};
+ const script=document.createElement('script');script.src='https://webapi.amap.com/maps?v=2.0&key='+encodeURIComponent(config.key);script.async=true;script.onerror=()=>reject(Error('地图服务暂时无法连接'));
+ const timer=setTimeout(()=>reject(Error('地图连接超时，可以重试')),18000);script.onload=()=>{clearTimeout(timer);window.AMap?resolve(window.AMap):reject(Error('地图加载失败'))};document.head.appendChild(script);
+ }).catch(e=>{sdkPromise=null;throw e});return sdkPromise;}
+async function resolvePlaces(places){
+ await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('地点服务加载超时')),12000);window.AMap.plugin('AMap.PlaceSearch',()=>{clearTimeout(timer);resolve()})});
+ for(const p of places.filter(p=>p.providerId&&!details.has(p.id))){
+ const query=()=>new Promise(resolve=>{const search=new window.AMap.PlaceSearch({city:'成都',extensions:'base'});const timer=setTimeout(()=>resolve(false),12000);search.getDetails(p.providerId,(status,result)=>{clearTimeout(timer);const poi=result?.poiList?.pois?.[0],loc=poi?.location;if(status==='complete'&&loc){const lng=loc.getLng?.()??loc.lng,lat=loc.getLat?.()??loc.lat;if(Number.isFinite(lng)&&Number.isFinite(lat)){details.set(p.id,{location:[lng,lat],address:poi.address,name:poi.name,checked:new Date().toLocaleString('zh-CN'),provider:'高德地图'});resolve(true);return;}}resolve(false);});});
+ if(!await query()){await new Promise(r=>setTimeout(r,1100));await query();}
+ await new Promise(r=>setTimeout(r,320));
+ }
+}
+function locationOf(p){const info=details.get(p.id);if(info)return info.location;
+ const anchor=p.id==='coffee'?details.get('park'):p.id==='lunch'?details.get('museum'):p.id==='hotel'?details.get('chunxi'):null;
+ return anchor?.location||null;}
+function sync(){if(!map||!view)return;const {rows,places,selected,day}=view;
+ for(const marker of markers)map.remove(marker);markers=[];if(line)map.remove(line);line=null;
+ const coords=[];for(let i=0;i<rows.length;i++){const a=rows[i],p=places.find(p=>p.id===a.place),loc=locationOf(p);if(!loc)continue;coords.push(loc);
+ const button=document.createElement('button');button.className='map-pin'+(a.id===selected?' active':'')+(!p.providerId?' simulated':'');button.textContent=String(i+1);button.setAttribute('aria-label','地图地点 '+(i+1)+' '+p.name);button.setAttribute('aria-pressed',String(a.id===selected));button.onclick=e=>{e.stopPropagation();onPick?.(a.id)};
+ const offsets={tea:[-22,0],park:[12,0],coffee:[50,-6],lunch:[-28,6],museum:[18,-6]};const off=offsets[p.id]||[0,0];
+ const marker=new window.AMap.Marker({position:loc,content:button,offset:new window.AMap.Pixel(...off),anchor:'bottom-center',zIndex:a.id===selected?200:100,title:p.name});map.add(marker);markers.push(marker);
+ }
+ if(coords.length>1){line=new window.AMap.Polyline({path:coords,strokeColor:'#41694f',strokeWeight:3,strokeStyle:'dashed',zIndex:20});map.add(line);}
+ const fitKey=day+':'+rows.map(a=>a.id).join(',');if(fitKey!==lastFit&&markers.length){map.setFitView(markers,false,[65,45,115,45],16);lastFit=fitKey;}
+ if(selection!==selected){const a=rows.find(a=>a.id===selected),p=a&&places.find(p=>p.id===a.place),loc=p&&locationOf(p);if(loc)map.panTo(loc);selection=selected;}
+ const missing=rows.filter(a=>{const p=places.find(p=>p.id===a.place);return p.providerId&&!details.has(p.id)}).length;
+ updateStatus(missing?'partial':'ready',missing?`高德底图 · ${missing} 个地点位置待加载`:'高德真实底图 · 行程与交通为模拟');
+ requestAnimationFrame(()=>map.resize?.());
+}
+export async function attachMap(host,data,pick){view=data;onPick=pick;if(!host)return;if(!canvas){canvas=document.createElement('div');canvas.id='amap-canvas';}host.appendChild(canvas);
+ if(!navigator.onLine){updateStatus('offline','当前离线 · 只显示已保存行程，地图未更新');return;}
+ if(map){sync();return;}
+ if(status==='starting')return;updateStatus('starting','正在连接高德地图');
+ try{const response=await fetch('/api/map-config',{cache:'no-store'}),config=await response.json();if(!config.enabled){updateStatus('unconfigured','地图等待配置 · 行程编辑仍可使用');return;}
+ const AMap=await sdk(config);if(!canvas.isConnected)return;
+ map=new AMap.Map(canvas,{viewMode:'2D',zoom:14,center:[104.065,30.657],resizeEnable:true,showIndoorMap:false});
+ await resolvePlaces([...data.places,{id:'chunxi',providerId:'B001C8RQLM'}]);sync();
+ }catch(e){updateStatus('error',navigator.onLine?e.message:'当前离线 · 地图未更新');}
+}
+export function mapControl(type){if(!map)return;type==='in'?map.zoomIn():type==='out'?map.zoomOut():(lastFit=null,sync());}
+export async function retryMap(){if(status!=='ready'){map?.destroy();map=null;sdkPromise=null;}if(view)await attachMap(document.getElementById('map-host'),view,onPick);}
+window.addEventListener('offline',()=>{updateStatus('offline','当前离线 · 只显示已保存行程，地图未更新')});
+window.addEventListener('online',()=>{retryMap()});
