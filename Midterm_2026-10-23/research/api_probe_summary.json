@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-10-21",
+  "validation_level": "live existing Amap MCP connector; not team's own REST key or implemented APP",
+  "secrets_used": "No user-supplied key used; existing connector authentication managed externally",
+  "places": [
+    {
+      "name": "成都博物馆",
+      "id": "B001C8SBG2",
+      "location": "104.063749,30.657297",
+      "rating": "4.8",
+      "business_hours": "opentime2 returned a long seasonal schedule; open_time was empty",
+      "cost": null,
+      "photos_available": true,
+      "review_text_available": false,
+      "ticket_inventory_available": false
+    },
+    {
+      "name": "成都杜甫草堂博物馆",
+      "id": "B001C06EMZ",
+      "location": "104.028514,30.660153",
+      "rating": "4.8",
+      "business_hours": "08:30-19:00(18:00停止售票)",
+      "cost": null,
+      "photos_available": true,
+      "review_text_available": false,
+      "ticket_inventory_available": false
+    }
+  ],
+  "transit": {
+    "origin": "成都博物馆",
+    "destination": "成都杜甫草堂博物馆",
+    "number_of_candidates": 5,
+    "first_returned_not_recommended": {
+      "duration_seconds": 2703,
+      "walking_distance_m": 1565,
+      "legs": [
+        {
+          "line": "地铁1号线(韦家碾--科学城)",
+          "from": "天府广场",
+          "to": "华西坝",
+          "in_vehicle_seconds": 360,
+          "entrance": "出入口 (generic; no actual numbered entrance)"
+        },
+        {
+          "line": "地铁13号线(龙安--瓦窑滩)",
+          "from": "华西坝",
+          "to": "杜甫草堂",
+          "in_vehicle_seconds": 660,
+          "exit": "C1口"
+        },
+        {
+          "mode": "walking",
+          "distance_m": 870,
+          "duration_seconds": 967,
+          "road": "青华路",
+          "steps_available": true
+        }
+      ],
+      "fare": null
+    },
+    "limitations": [
+      "Order of returned routes is not a verified recommendation.",
+      "No actual trip, own API registration, app integration, or time-of-day simulation was tested.",
+      "MCP may normalize or omit original REST fields. Missing fields do not prove no REST endpoint can return them.",
+      "A returned route is a provider snapshot, not guaranteed current on-site navigation.",
+      "The endpoint does not take departure time in this MCP schema; departure-time-specific behavior unverified."
+    ]
+  },
+  "weather": {
+    "city": "成都",
+    "days_returned": 4,
+    "date_range": "2026-10-21 through 2026-10-24",
+    "minute_precipitation_available": false
+  },
+  "timezone": "Asia/Shanghai"
+}

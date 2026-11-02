@@ -1,0 +1,44 @@
+name: 开发或设计任务
+description: 从每日 Schedule 建立一个可独立检查的任务
+title: "[日期][A/B] 任务名称"
+body:
+  - type: textarea
+    id: owner_dates
+    attributes:
+      label: 负责人、检查人与计划日期
+      placeholder: "负责人：A；检查人：B；计划：11/09"
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: 对照文档与完成目标
+      description: 写 PRD 的 R/AC 编号、调研章节，以及用户完成后能做什么。
+    validations:
+      required: true
+  - type: textarea
+    id: prerequisites
+    attributes:
+      label: 前置任务、接口与修改范围
+      description: 关联 Issue/PR；写明接口字段和会改哪些文件。没有依赖可写无。
+    validations:
+      required: true
+  - type: textarea
+    id: daily_tasks
+    attributes:
+      label: 当日或逐日任务
+      placeholder: "- [ ] 实现主要操作\n- [ ] 补失败状态\n- [ ] 自测并交另一人检查"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 完成标准与独立检查步骤
+      description: 列出输入、操作步骤、期望结果；视觉任务附选定参考和样式约定。
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: 进度、阻塞与交接
+      description: 开工后补充实际结果、截图/脱敏响应、模拟或未验证项和下一步依赖。
