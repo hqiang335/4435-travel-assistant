@@ -1,0 +1,72 @@
+import { places as fixturePlaces, legacyInitial } from './fixtures.js';
+
+export const clone = value => JSON.parse(JSON.stringify(value));
+const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,96}$/.test(value) && !['__proto__', 'prototype', 'constructor'].includes(value);
+const plainText = (value, max = 100) => typeof value === 'string' && value.trim().length > 0 && value.length <= max && !/[\u0000-\u001f]/.test(value);
+const finite = value => typeof value === 'number' && Number.isFinite(value);
+const minute = value => Number.isInteger(value) && value >= 0 && value <= 1440;
+export function validDate(value) {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value + 'T00:00:00Z')) && new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value;
+}
+export function dateRange(start, end) {
+  if (!validDate(start) || !validDate(end)) throw Error('请选择有效的起止日期');
+  const count = Math.round((Date.parse(end) - Date.parse(start)) / 86400000) + 1;
+  if (count < 1 || count > 14) throw Error('结束日期须不早于开始日期，本轮支持 1–14 天');
+  return Array.from({ length: count }, (_, i) => new Date(Date.parse(start) + i * 86400000).toISOString().slice(0, 10));
+}
+export function createTrip({ city, startDate, endDate, party = 2, title, dayStart = 540, dayEnd = 1080, firstDayStart = dayStart, lastDayEnd = dayEnd }) {
+  const dates = dateRange(startDate, endDate);
+  const state = {
+    schema: 2, id: crypto.randomUUID(), version: 1,
+    city: typeof city === 'string' ? city.trim() : city, timezone: 'Asia/Shanghai', currency: 'CNY',
+    title: title || `${city} · ${dates.length}天行程`, party,
+    budget: 600, budget_scope: 'per_person_excluding_intercity', day: 1,
+    days: dates.map((date, i) => ({ day: i + 1, date, start: i === 0 ? firstDayStart : dayStart, end: i === dates.length - 1 ? lastDayEnd : dayEnd })),
+    place_refs: {}, favorites: [], activities: [], paid: [],
+    route_source: 'unconnected', date_source: 'user_confirmed',
+  };
+  if (!isTrip(state)) throw Error('城市、人数或每日可用时段无效；人数限 1–20，每天结束时间须晚于开始时间');
+  return state;
+}
+export function dayNumbers(state) { return state.days.map(d => d.day); }
+export function placeReference(record, city = record.city) {
+  // Persist identities and the user's selected label, not a permanent POI content database.
+  return {
+    id: `amap-${record.provider_id}`, provider: 'amap', providerId: record.provider_id,
+    city, coordinateSystem: 'GCJ-02', name: record.name,
+    kind: '地点', emoji: '点', duration: 60, cost: null,
+  };
+}
+export function migrateTrip(input) {
+  if (input?.schema === 2) {
+    if (!isTrip(input)) throw Error('行程字段无效');
+    return clone(input);
+  }
+  if (!input || input.schema !== 1 || !Array.isArray(input.activities) || !Array.isArray(input.favorites) || !Array.isArray(input.paid)) throw Error('旧行程字段无效');
+  const trip = {
+    ...clone(input), schema: 2, id: crypto.randomUUID(), city: '成都', timezone: 'Asia/Shanghai', currency: 'CNY',
+    budget_scope: 'per_person_excluding_intercity', route_source: 'fixture', date_source: 'legacy_demo_unconfirmed',
+    days: [{ day: 1, date: '2026-10-30', start: 540, end: 1440 }, { day: 2, date: '2026-10-31', start: 540, end: 1440 }],
+    place_refs: Object.fromEntries(fixturePlaces.map(p => [p.id, { ...clone(p), city: '成都', provider: p.providerId ? 'amap' : 'fixture' }])),
+  };
+  if (!isTrip(trip)) throw Error('旧行程字段无效');
+  return trip;
+}
+export function initial(empty = false) { return migrateTrip(legacyInitial(empty)); }
+export function isTrip(s) {
+  if (!s || s.schema !== 2 || !identifier(s.id) || !Number.isInteger(s.version) || s.version < 1 || !plainText(s.title) || !plainText(s.city, 30) || s.timezone !== 'Asia/Shanghai' || s.currency !== 'CNY' || !Number.isInteger(s.party) || s.party < 1 || s.party > 20 || !finite(s.budget) || s.budget < 0) return false;
+  if (!Array.isArray(s.days) || !s.days.length || s.days.length > 14 || s.days.some((d, i) => d?.day !== i + 1 || !validDate(d.date) || !minute(d.start) || !minute(d.end) || d.start >= d.end || (i > 0 && Date.parse(d.date) - Date.parse(s.days[i - 1].date) !== 86400000))) return false;
+  if (!s.place_refs || Array.isArray(s.place_refs) || typeof s.place_refs !== 'object' || Object.keys(s.place_refs).length > 200) return false;
+  for (const [id, p] of Object.entries(s.place_refs)) {
+    if (!identifier(id) || p?.id !== id || !plainText(p.name) || p.city !== s.city || p.coordinateSystem !== 'GCJ-02' || !['amap', 'fixture'].includes(p.provider) || (p.providerId !== null && (typeof p.providerId !== 'string' || !/^[A-Z0-9]{5,32}$/i.test(p.providerId)))) return false;
+    if (p.cost !== null && p.cost !== undefined && (!finite(p.cost) || p.cost < 0)) return false;
+  }
+  const owns = id => Object.hasOwn(s.place_refs, id);
+  if (!Array.isArray(s.favorites) || s.favorites.length > 200 || !s.favorites.every(owns) || !Array.isArray(s.activities) || s.activities.length > 80) return false;
+  const ids = new Set();
+  for (const a of s.activities) {
+    if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !Number.isInteger(a.duration) || a.duration < 15 || a.duration > 240 || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
+    ids.add(a.id);
+  }
+  return Array.isArray(s.paid) && s.paid.length <= 200 && s.paid.every(c => c && finite(c.amount) && c.amount >= 0 && ['group', 'person'].includes(c.scope));
+}

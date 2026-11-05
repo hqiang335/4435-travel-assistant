@@ -1,0 +1,105 @@
+{
+  "checked_at": "2026-11-05T13:40:39.874207+00:00",
+  "scope": "Local development branch; not deployed-site acceptance",
+  "unit_tests": {
+    "passed": 30,
+    "failed": 0
+  },
+  "production_build": "passed",
+  "existing_browser_regression": "passed",
+  "new_trip_and_places_browser": {
+    "checked_at": "2026-11-05T13:30:06.371Z",
+    "passed": true,
+    "browser_errors": [],
+    "endpoints": [
+      {
+        "path": "/api/places/search",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/search",
+        "status": 200
+      }
+    ],
+    "verified": [
+      "v1 migration retains edited durations and modification number",
+      "new independent Hangzhou one-day trip preserves Chengdu",
+      "real Amap search and detail through application backend",
+      "explicit selection before insert",
+      "first-day afternoon start",
+      "reload retains activity reference",
+      "cross-city detail rejected",
+      "Nanjing three days with last-day half-day",
+      "desktop and mobile without horizontal overflow"
+    ],
+    "screenshots": [
+      "real-place-detail.png",
+      "desktop-search.png",
+      "mobile-search.png"
+    ]
+  },
+  "new_place_map_and_failure_browser": {
+    "checked_at": "2026-11-05T13:39:06.677Z",
+    "passed": true,
+    "browser_errors": [],
+    "real_contract_cases": [
+      {
+        "city": "杭州",
+        "query": "西湖",
+        "http_status": 200,
+        "candidate_count": 10,
+        "explicit_selection_required": true
+      },
+      {
+        "endpoint": "detail",
+        "http_status": 200,
+        "coordinate_system": "GCJ-02",
+        "missing_fields": [
+          "average_spend",
+          "ticket_price"
+        ],
+        "ticket_price_is_null": true
+      },
+      {
+        "city": "南京",
+        "query": "博物馆",
+        "http_status": 200,
+        "status": "ambiguous",
+        "candidate_count": 10,
+        "explicit_selection_required": true
+      },
+      {
+        "case": "missing city",
+        "http_status": 400,
+        "code": "INVALID_INPUT"
+      }
+    ],
+    "verified": [
+      "real selected Hangzhou place hydrated after reopen and rendered as map marker",
+      "map marker and activity select the same activity",
+      "first-day 13:00 start survives reload",
+      "simulated search-service failure preserves saved trip and shows retry message"
+    ],
+    "screenshot": "hangzhou-real-map.png"
+  },
+  "not_verified": [
+    "Physical phone hardware",
+    "Independent teammate review and integration",
+    "New endpoints and migrated user data on production Worker",
+    "D1 persistence, real route integration, model planning and weather UI"
+  ],
+  "credential_scan": {
+    "source_files_scanned": 187,
+    "source_findings": 0,
+    "public_asset_findings": 0,
+    "local_env_ignored": true
+  }
+}

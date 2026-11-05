@@ -1,0 +1,213 @@
+{
+  "amap": {
+    "checked_at": "2026-11-04T08:22:10.518Z",
+    "purpose": "Bounded API readiness check; not App integration or city coverage validation",
+    "requests_sent": 5,
+    "checks": [
+      {
+        "name": "POI v3 search: 成都博物馆",
+        "endpoint": "/v3/place/text",
+        "http_status": 200,
+        "provider_status": "1",
+        "infocode": "10000",
+        "info": "OK",
+        "passed": true,
+        "elapsed_ms": 416,
+        "returned_count": 5,
+        "selected": {
+          "id": "B001C8SBG2",
+          "name": "成都博物馆",
+          "city": "成都市",
+          "location": "104.063749,30.657297"
+        }
+      },
+      {
+        "name": "POI v3 search: 杜甫草堂",
+        "endpoint": "/v3/place/text",
+        "http_status": 200,
+        "provider_status": "1",
+        "infocode": "10000",
+        "info": "OK",
+        "passed": true,
+        "elapsed_ms": 321,
+        "returned_count": 5,
+        "selected": {
+          "id": "B001C06EMZ",
+          "name": "成都杜甫草堂博物馆",
+          "city": "成都市",
+          "location": "104.028514,30.660153"
+        }
+      },
+      {
+        "name": "POI v3 detail",
+        "endpoint": "/v3/place/detail",
+        "http_status": 200,
+        "provider_status": "1",
+        "infocode": "10000",
+        "info": "OK",
+        "passed": true,
+        "elapsed_ms": 341,
+        "fields_present": {
+          "name": true,
+          "address": true,
+          "location": true,
+          "rating": true,
+          "cost": false,
+          "photos": true,
+          "opening_hours": false
+        }
+      },
+      {
+        "name": "Walking v5",
+        "endpoint": "/v5/direction/walking",
+        "http_status": 200,
+        "provider_status": "1",
+        "infocode": "10000",
+        "info": "OK",
+        "passed": true,
+        "elapsed_ms": 187,
+        "route_count": 1,
+        "summary": {
+          "distance_m": "4441",
+          "duration_seconds": "3553",
+          "steps": 12,
+          "polyline_present": true
+        }
+      },
+      {
+        "name": "Transit v5",
+        "endpoint": "/v5/direction/transit/integrated",
+        "http_status": 200,
+        "provider_status": "1",
+        "infocode": "10000",
+        "info": "OK",
+        "passed": true,
+        "elapsed_ms": 384,
+        "route_count": 1,
+        "summary": {
+          "distance_m": "7187",
+          "duration_seconds": "2667",
+          "fare": "2.0",
+          "segments": 3
+        }
+      }
+    ],
+    "all_executed_checks_passed": true,
+    "minimum_checks_completed": true
+  },
+  "qweather": {
+    "checked_at": "2026-11-04T08:17:36.037Z",
+    "purpose": "One-request credential and hourly-weather readiness check; not App integration",
+    "location": {
+      "label": "成都中心区域",
+      "latitude": 30.66,
+      "longitude": 104.06
+    },
+    "endpoint": "/weather/v1/hourly/30.66/104.06?hours=24&localTime=true&lang=zh",
+    "local_signature_verified": true,
+    "requests_sent": 1,
+    "elapsed_ms": 3600,
+    "http_status": 200,
+    "passed": true,
+    "hour_count": 24,
+    "forecast_range": {
+      "start": "2026-11-04T17:00+08:00",
+      "end": "2026-11-05T16:00+08:00"
+    },
+    "field_coverage": {
+      "forecast_time": {
+        "present": 24,
+        "total": 24
+      },
+      "condition_text": {
+        "present": 24,
+        "total": 24
+      },
+      "temperature": {
+        "present": 24,
+        "total": 24
+      },
+      "precipitation_amount": {
+        "present": 24,
+        "total": 24
+      },
+      "precipitation_probability": {
+        "present": 24,
+        "total": 24
+      },
+      "wind_speed": {
+        "present": 24,
+        "total": 24
+      }
+    },
+    "attributions": [
+      "https://developer.qweather.com/attribution.html"
+    ]
+  },
+  "deepseek": {
+    "checked_at": "2026-11-05T12:17:14.938Z",
+    "purpose": "Course travel-Agent credential and minimal text-call readiness check",
+    "base_url": "https://api.deepseek.com",
+    "requests_sent": 2,
+    "checks": [
+      {
+        "name": "List available models",
+        "endpoint": "/models",
+        "http_status": 200,
+        "elapsed_ms": 346,
+        "passed": true,
+        "models": [
+          {
+            "id": "deepseek-flash",
+            "name": "DeepSeek-V4.1-Flash"
+          },
+          {
+            "id": "deepseek-v4-pro",
+            "name": "DeepSeek-V4-Pro"
+          }
+        ]
+      },
+      {
+        "name": "Minimal course travel-Agent text response",
+        "endpoint": "/chat/completions",
+        "http_status": 200,
+        "elapsed_ms": 473,
+        "passed": true,
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "reply": "课程接口连接成功。",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 40,
+          "completion_tokens": 5,
+          "total_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 40
+        }
+      }
+    ],
+    "selected_model": "deepseek-flash",
+    "passed": true,
+    "limits": [
+      "Not an App integration test",
+      "No tool execution, image, Search/Fetch or planning-quality validation",
+      "No balance endpoint called"
+    ]
+  },
+  "d1": {
+    "checked_at": "2026-11-05",
+    "platform_support": "Sites provisions and connects D1 from the hosting manifest",
+    "site_role_checked": "owner",
+    "existing_bindings": [],
+    "binding_and_read_write_test": "not yet performed; planned package 3"
+  },
+  "pending": [
+    "R01–R08 baseline comparison is documented separately",
+    "Account-specific Amap quota and validity not captured",
+    "QWeather account-specific usage/billing screenshot not captured",
+    "Final course submission checklist not independently confirmed"
+  ]
+}

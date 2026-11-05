@@ -3,9 +3,12 @@ import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 import { handleMapRequest } from "../lib/map-service.mjs";
+import { handlePlaceRequest } from "../lib/place-service.mjs";
 
 const worker = {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    const placed = await handlePlaceRequest(request, env);
+    if (placed) return placed;
     const mapped = await handleMapRequest(request, env);
     if (mapped) return mapped;
     let binding = ctx.props?.CONNECTORS;
