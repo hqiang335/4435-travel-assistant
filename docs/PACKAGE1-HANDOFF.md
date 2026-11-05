@@ -1,6 +1,6 @@
 # 第一包：统一行程数据与真实地点
 
-对应 Issue #4、#5；状态以本文末尾验证记录和 PR 为准。保留现有手机界面，A 可在接口稳定后替换视觉与交互。
+对应 Issue #4、#5；实现提交见 [PR #38](https://github.com/hqiang335/4435-travel-assistant/pull/38)。状态以本文末尾验证记录和 PR 为准。保留现有手机界面，A 可在接口稳定后替换视觉与交互。
 
 ## 给初学者的体验顺序
 
@@ -67,5 +67,7 @@ A 可以先读取这份契约和样例，再调整界面；双方同时修改 ap
 - 实际接口：杭州“西湖”返回 10 个候选、详情 HTTP 200／GCJ-02／门票 null；南京“博物馆”返回歧义候选并要求手动选择；漏填城市 HTTP 400；跨城详情 HTTP 404。
 
 脱敏结果汇总：[package1-results.json](verification/package1-results.json)。浏览器截图保存在本机忽略目录 `qa/package1/`，其中 `hangzhou-real-map.png` 为实际新增地点的地图结果；`real-place-detail.png`、`desktop-search.png` 和 `mobile-search.png` 展示真实接口详情及响应布局。
+
+GitHub 远端检查单独记录：首个功能提交的 [Actions 运行](https://github.com/hqiang335/4435-travel-assistant/actions/runs/42038340361) 返回 `startup_failure`，未创建任何测试任务，重试被 GitHub 拒绝。工作流与此前通过的 main 相同，两个固定 Action 的提交均仍存在；接口未返回更具体的启动原因。因此本地 30 项和构建通过不能写成远端 CI 通过，合并前需查看 PR 最新检查并处理。
 
 尚未验证：真正手机硬件、另一人只凭契约的独立接入、生产 Worker 新路由、线上旧数据迁移。模型／天气服务文件随其实际工作包实现，当前没有伪造可用工具。现有高德 Key 的控制台配额仍需人工核对。PR 不自动关闭 Issue #2、#4、#5，需按原协作流程完成 Review、合并及发布后验收。
