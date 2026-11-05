@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-11-05T15:03:52.871Z",
+  "checked_at": "2026-11-05T15:19:41.148Z",
   "scope": "Local development branch; not deployed-site acceptance",
   "unit_tests": {
-    "passed": 35,
+    "passed": 36,
     "failed": 0
   },
   "production_build": "passed",
@@ -114,7 +114,7 @@
     "not_equivalent_to_local_checks": true
   },
   "service_worker_cache_regression": {
-    "checked_at": "2026-11-05T15:03:52.871Z",
+    "checked_at": "2026-11-05T15:19:41.148Z",
     "passed": true,
     "controlled_reloads": 2,
     "concurrent_asset_reads": 6,
@@ -124,19 +124,24 @@
     "saved_trip_unchanged_after_offline_reload": true,
     "provider_and_api_cache_entries": 0,
     "map_status": "高德底图 · 虚线仅表示顺序，交通待核验",
-    "map_proxy_failures": [
+    "map_proxy_failures": [],
+    "sdk_log_responses": [
       {
         "path": "/_AMapService/v3/log/init",
-        "status": 404
+        "status": 200
       },
       {
         "path": "/_AMapService/v3/log/init",
-        "status": 404
+        "status": 200
       }
     ],
-    "other_console_errors": [
-      "Failed to load resource: the server responded with a status of 404 (Not Found)",
-      "Failed to load resource: the server responded with a status of 404 (Not Found)"
-    ]
+    "mobile_web_app_meta": true,
+    "other_console_errors": []
+  },
+  "sdk_proxy_fix": {
+    "path": "/_AMapService/v3/log/init",
+    "fixed_provider": "https://restapi.amap.com",
+    "status": "verified with two real HTTP 200 SDK responses",
+    "client_preview_restart_required": true
   }
 }

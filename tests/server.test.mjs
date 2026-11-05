@@ -17,3 +17,18 @@ test('validated SDK JSONP has executable JavaScript MIME type with nosniff',asyn
  assert.equal(await response.text(),'demoCallback({"status":"1"})');
  assert.equal(upstream(new Request('https://demo.test/_AMapService/v3/place/detail?id=B001C7X8QA&callback=alert(1)'),env).error,400);
 });
+test('SDK initialization log uses the fixed provider proxy and retains JSONP and credential checks',async()=>{
+ const request=new Request('https://demo.test/_AMapService/v3/log/init?eventId=resource.load&callback=sdkLogDone&key=client-override&jscode=client-override');
+ const response=await handleMapRequest(request,env,async url=>{
+  const destination=new URL(url);
+  assert.equal(destination.origin,'https://restapi.amap.com');assert.equal(destination.pathname,'/v3/log/init');
+  assert.equal(destination.searchParams.get('eventId'),'resource.load');
+  assert.equal(destination.searchParams.get('key'),env.AMAP_JS_KEY);assert.equal(destination.searchParams.get('jscode'),env.AMAP_SECURITY_JS_CODE);
+  return new Response('sdkLogDone({"status":"1"})');
+ });
+ assert.equal(response.status,200);assert.match(response.headers.get('Content-Type'),/^application\/javascript/);
+ assert.equal(response.headers.get('Cache-Control'),'no-store');assert.ok(!(await response.text()).includes(env.AMAP_SECURITY_JS_CODE));
+ assert.equal(upstream(new Request('https://demo.test/_AMapService/v3/log/other'),env).error,404);
+ assert.equal(upstream(new Request('https://demo.test/_AMapService/v3/log/init?callback=alert(1)'),env).error,400);
+ assert.equal(upstream(new Request('https://demo.test/_AMapService/v3/log/init',{headers:{'Sec-Fetch-Site':'cross-site'}}),env).error,403);
+});

@@ -12,12 +12,13 @@ const redact = value => String(value).replace(/https?:\/\/\S+/g, '[url]').replac
     await ctx.addInitScript(trip => {
       if (!localStorage.getItem('manxing-trips-v2')) localStorage.setItem('manxing-trips-v2', JSON.stringify({ schema: 1, active_id: trip.id, trips: { [trip.id]: trip }, undos: {} }));
     }, trip);
-    const page = await ctx.newPage(), pageErrors = [], mapFailures = [], otherConsoleErrors = [];
+    const page = await ctx.newPage(), pageErrors = [], mapFailures = [], logResponses = [], otherConsoleErrors = [];
     page.on('pageerror', error => pageErrors.push(redact(error.message)));
     page.on('console', message => { if (message.type() === 'error') otherConsoleErrors.push(redact(message.text())); });
     page.on('response', response => {
       const path = new URL(response.url()).pathname;
       if (path.startsWith('/_AMapService/') && response.status() >= 400) mapFailures.push({ path, status: response.status() });
+      if (path === '/_AMapService/v3/log/init') logResponses.push({ path, status: response.status() });
     });
     await page.goto(base, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(async () => !!(await navigator.serviceWorker.ready).active);
@@ -48,6 +49,9 @@ const redact = value => String(value).replace(/https?:\/\/\S+/g, '[url]').replac
     await page.waitForFunction(() => ['ready', 'partial', 'error', 'unconfigured'].includes(document.querySelector('#map-host')?.dataset.status), null, { timeout: 30000 });
     await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
     const mapStatus = await page.locator('#map-status').textContent();
+    assert.equal(await page.locator('meta[name="mobile-web-app-capable"]').getAttribute('content'), 'yes');
+    assert.ok(logResponses.some(response => response.status === 200), 'real SDK log request must reach the provider');
+    assert.ok(logResponses.every(response => response.status >= 200 && response.status < 300));
     await ctx.setOffline(true);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('.offline-banner').waitFor();
@@ -55,7 +59,7 @@ const redact = value => String(value).replace(/https?:\/\/\S+/g, '[url]').replac
     assert.equal(await page.evaluate(() => localStorage.getItem('manxing-trips-v2')), before);
     const workerErrors = await worker.evaluate(() => self.cacheTestErrors);
     assert.deepEqual(workerErrors, []); assert.deepEqual(pageErrors, []);
-    const result = { checked_at: new Date().toISOString(), passed: true, controlled_reloads: 2, concurrent_asset_reads: 6, worker_errors: workerErrors, page_errors: pageErrors, cache_body_matches_source: true, saved_trip_unchanged_after_offline_reload: true, provider_and_api_cache_entries: 0, map_status: mapStatus, map_proxy_failures: mapFailures, other_console_errors: otherConsoleErrors };
+    const result = { checked_at: new Date().toISOString(), passed: true, controlled_reloads: 2, concurrent_asset_reads: 6, worker_errors: workerErrors, page_errors: pageErrors, cache_body_matches_source: true, saved_trip_unchanged_after_offline_reload: true, provider_and_api_cache_entries: 0, map_status: mapStatus, map_proxy_failures: mapFailures, sdk_log_responses: logResponses, mobile_web_app_meta: true, other_console_errors: otherConsoleErrors };
     fs.mkdirSync('qa', { recursive: true }); fs.writeFileSync('qa/cache-fix-browser.json', JSON.stringify(result, null, 2));
     console.log(JSON.stringify(result, null, 2));
   } finally { await browser.close(); }
