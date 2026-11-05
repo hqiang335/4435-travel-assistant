@@ -4,6 +4,10 @@
 
 仓库地址：[hqiang335/4435-travel-assistant](https://github.com/hqiang335/4435-travel-assistant)。当前代码已有的功能与日程中计划新增的功能分别记录，不能将日程当作完成状态。
 
+## 11月5日手机界面候选
+
+运行 `node scripts/preview-design-demos.mjs`，打开 <http://127.0.0.1:4185/design-demos/> 比较「A 今日慢行」和「B 地图随行」。Windows 可双击 `scripts/start-design-demos.cmd`；不需安装依赖或配置密钥。手机同 Wi-Fi 体验、研究材料、截图和待共同填写的选型记录见 [设计比较说明](docs/design/2026-11-05/README.md)。两版是独立设计 Demo，未替换当前 v1，未接真实地图或 LLM。
+
 ## 项目资料与协作
 
 - [项目现状](docs/PROJECT_STATUS.md)：当前能力、待实现内容和资料优先级，开工时先读。
