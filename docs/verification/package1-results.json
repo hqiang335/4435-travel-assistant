@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-11-05T13:40:39.874207+00:00",
+  "checked_at": "2026-11-05T15:03:52.871Z",
   "scope": "Local development branch; not deployed-site acceptance",
   "unit_tests": {
-    "passed": 30,
+    "passed": 35,
     "failed": 0
   },
   "production_build": "passed",
@@ -112,5 +112,31 @@
     "pinned_actions_exist": true,
     "root_cause": "not exposed by GitHub API; unresolved",
     "not_equivalent_to_local_checks": true
+  },
+  "service_worker_cache_regression": {
+    "checked_at": "2026-11-05T15:03:52.871Z",
+    "passed": true,
+    "controlled_reloads": 2,
+    "concurrent_asset_reads": 6,
+    "worker_errors": [],
+    "page_errors": [],
+    "cache_body_matches_source": true,
+    "saved_trip_unchanged_after_offline_reload": true,
+    "provider_and_api_cache_entries": 0,
+    "map_status": "高德底图 · 虚线仅表示顺序，交通待核验",
+    "map_proxy_failures": [
+      {
+        "path": "/_AMapService/v3/log/init",
+        "status": 404
+      },
+      {
+        "path": "/_AMapService/v3/log/init",
+        "status": 404
+      }
+    ],
+    "other_console_errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
   }
 }

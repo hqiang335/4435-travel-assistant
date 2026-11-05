@@ -59,12 +59,13 @@ A 可以先读取这份契约和样例，再调整界面；双方同时修改 ap
 
 2026-11-05，本地开发分支实际完成：
 
-- `npm test`：30 项通过，包含旧有 15 项，以及迁移、多城市保存、日期／时段、旧标签页冲突、容量失败、真实地点契约、缺项、跨城校验、异常和限流。
+- `npm test`：35 项通过，包含旧有 15 项，以及迁移、多城市保存、日期／时段、旧标签页冲突、容量失败、地点契约和缓存响应生命周期。
 - `npm run build`：通过，构建产物识别两个新增地点路由。
 - `tests/browser.cjs`：旧地图双向选中、规则差异／接受／持久化撤回、编辑、未知路线、只读快照、安装说明、离线界面通过。
 - `tests/package1-browser.cjs`：旧 v29／135 分钟保留，独立杭州一天、首日 13:00、高德搜索／详情／手动排入／刷新、切回成都、南京三天末日 12:00、1440 与 390 宽度无横向溢出通过。
 - `tests/package1-map-browser.cjs`：杭州真实地点重开后查询详情并显示地图标记；地图与卡片选中一致。模拟地点服务 503 后，原存储完全相同，界面显示重试信息。
 - 实际接口：杭州“西湖”返回 10 个候选、详情 HTTP 200／GCJ-02／门票 null；南京“博物馆”返回歧义候选并要求手动选择；漏填城市 HTTP 400；跨城详情 HTTP 404。
+- 截图反馈修复：Service Worker 在返回响应前同步 clone，用 waitUntil 跟踪缓存写入，写入失败不阻断在线响应；更新为 shell-v4。`tests/cache-browser.cjs` 验证两次受控刷新、六次并发读取、缓存内容及离线重开，后台异常为 0，保存行程未改变。另复现高德 SDK `/_AMapService/v3/log/init` 两次 404，底图正常；此路径支持仍待处理。
 
 脱敏结果汇总：[package1-results.json](verification/package1-results.json)。浏览器截图保存在本机忽略目录 `qa/package1/`，其中 `hangzhou-real-map.png` 为实际新增地点的地图结果；`real-place-detail.png`、`desktop-search.png` 和 `mobile-search.png` 展示真实接口详情及响应布局。
 
