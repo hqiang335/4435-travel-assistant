@@ -1,6 +1,6 @@
 # 第二包：真实交通与时间重算
 
-2026-11-06；对应 Issue #6（原计划 11/06–11/07 的 B04）。在第一包 PR #38 的分支上继续开发，第二包单独提交检查；两包均须依照协作流程 Review、合并后再发布。当前体验是本地版本。
+2026-11-06；对应 Issue #6（原计划 11/06–11/07 的 B04），交付见 [Draft PR #40](https://github.com/hqiang335/4435-travel-assistant/pull/40)。在第一包 PR #38 的分支上继续开发，第二包单独提交检查；两包均须依照协作流程 Review、合并后再发布。当前体验是本地版本。
 
 ## 你现在能看到什么
 
@@ -79,6 +79,8 @@ departure_at=2026-11-06T10:00:00+08:00
 
 结果：[package2-results.json](verification/package2-results.json)。完整截图保存在本机忽略目录 `qa/package2/`。浏览器验收命令：`DEMO_URL=http://127.0.0.1:4174 node tests/package2-browser.cjs`，须先启动该端口；会使用真实高德配额。
 
-尚未验证：真实手机硬件、同伴独立 Review、生产 Worker、新城市大样本覆盖和 v3 真实账号降级。v3 降级仅由模拟测试覆盖。20 地点／20 路段属于 Issue #8。GitHub CI 与线上结果单独记录，不能用本地通过代替。
+尚未验证：真实手机硬件、同伴独立 Review、生产 Worker、新城市大样本覆盖和 v3 真实账号降级。v3 降级仅由模拟测试覆盖。20 地点／20 路段属于 Issue #8。
+
+远端检查：[首个功能提交的 GitHub Actions](https://github.com/hqiang335/4435-travel-assistant/actions/runs/42150450624) 返回 `startup_failure`，尚未运行测试，延续第一包的启动问题。不能用本地通过代替 GitHub CI 或线上验收。
 
 字段依据：[高德 v5](https://lbs.amap.com/api/webservice/guide/api/newroute)、[v3](https://lbs.amap.com/api/webservice/guide/api/direction)、[错误码](https://lbs.amap.com/api/webservice/guide/tools/info)、[导航 URI](https://lbs.amap.com/api/uri-api/guide/travel/route)。
