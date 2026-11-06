@@ -11,7 +11,7 @@ function trip() {
   for (let i = 1; i <= 4; i++) {
     const p = { provider_id: 'B00000000' + i, name: '站' + i, city: '杭州', city_code: '0571', location: { longitude: 120 + i / 100, latitude: 30.2 } };
     const ref = placeReference(p); s.place_refs[ref.id] = ref; rememberPlace(p);
-    s.activities.push({ id: 'a' + i, place: ref.id, day: 1, duration: 60 });
+    s.activities.push({ id: 'a' + i, place: ref.id, day: 1, duration: 60, travel_mode: 'transit' });
   }
   return s;
 }

@@ -38,11 +38,11 @@ const redact = value => String(value).replace(/https?:\/\/\S+/g, '[url]').replac
       await Promise.all(Array.from({ length: 6 }, () => fetch(path).then(response => response.text())));
     }, path);
     await page.waitForFunction(async path => {
-      const cache = await caches.open('manxing-shell-v5'); return !!(await cache.match(path));
+      const cache = await caches.open('manxing-shell-v6'); return !!(await cache.match(path));
     }, path);
-    const cachedText = await page.evaluate(async path => (await (await caches.open('manxing-shell-v5')).match(path)).text(), path);
+    const cachedText = await page.evaluate(async path => (await (await caches.open('manxing-shell-v6')).match(path)).text(), path);
     assert.equal(cachedText, fs.readFileSync('public/demo/places-client.js', 'utf8'));
-    const cachedPaths = await page.evaluate(async () => (await (await caches.open('manxing-shell-v5')).keys()).map(request => new URL(request.url).pathname));
+    const cachedPaths = await page.evaluate(async () => (await (await caches.open('manxing-shell-v6')).keys()).map(request => new URL(request.url).pathname));
     assert.ok(!cachedPaths.some(path => /^\/(api|_AMapService)(\/|$)/.test(path)));
     // Also observe the provider requests from this screenshot investigation.
     // Map availability is diagnostic here; the cache assertions are independent.

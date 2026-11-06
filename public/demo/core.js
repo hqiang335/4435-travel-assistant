@@ -14,19 +14,25 @@ export function place(id, state) {
 }
 export const time = n => n === null || n === undefined ? '待核验' : `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 export function schedule(state, day) {
-    let end = state.days.find(d => d.day === day)?.start ?? 540, unknown = false;
+    let end = state.days.find(d => d.day === day)?.start ?? 540, unknown = false, uncertaintyReason = '';
     return state.activities.filter(a => a.day === day).map((a, i, arr) => {
         const leg = i ? route(arr[i - 1], a, state, end) : null;
-        if (leg?.minutes === null)
+        if (leg?.minutes === null) {
+            if (!unknown) uncertaintyReason = `${place(arr[i - 1].place, state).name} → ${place(a.place, state).name} 的交通未确定`;
             unknown = true;
+        }
         const arrival = unknown || end === null ? null : end + (leg?.minutes ?? 0);
-        const start = a.done ? a.start : a.locked ? a.fixed : arrival;
-        const conflict = !!((a.locked || a.done) && arrival !== null && arrival > start);
+        const manual = a.planned_start !== undefined;
+        const start = a.done ? a.start : a.locked ? a.fixed : manual ? a.planned_start : arrival;
+        const conflict = !!((a.locked || a.done || manual) && arrival !== null && arrival > start);
         const uncertain = unknown;
-        if (a.done || a.locked)
+        const reason = uncertain ? uncertaintyReason : '';
+        if (a.done || a.locked || manual) {
             unknown = false;
+            uncertaintyReason = '';
+        }
         end = start === null ? null : start + a.duration;
-        return { ...a, start, end, arrival, conflict, leg, uncertain };
+        return { ...a, start, end, arrival, conflict, leg, uncertain, uncertainty_reason: reason };
     });
 }
 export function validate(next, base, protect = true) {
@@ -35,7 +41,7 @@ export function validate(next, base, protect = true) {
         return ['行程字段无效'];
     const ids = new Set();
     for (const a of next.activities) {
-        if (!a || typeof a.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(a.id) || ids.has(a.id) || !place(a.place, next) || !dayNumbers(next).includes(a.day) || !Number.isInteger(a.duration) || a.duration < 15 || a.duration > 240 || (a.locked && (!Number.isInteger(a.fixed) || a.fixed < 0 || a.fixed > 1439)) || (a.done && (!Number.isInteger(a.start) || a.start < 0 || a.start > 1439)))
+        if (!a || typeof a.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(a.id) || ids.has(a.id) || !place(a.place, next) || !dayNumbers(next).includes(a.day) || !Number.isInteger(a.duration) || a.duration < 15 || a.duration > 1439 || (a.locked && (!Number.isInteger(a.fixed) || a.fixed < 0 || a.fixed > 1439)) || (a.done && (!Number.isInteger(a.start) || a.start < 0 || a.start > 1439)))
             errors.push('行程字段无效');
         if (a)
             ids.add(a.id);
@@ -58,7 +64,7 @@ export function validate(next, base, protect = true) {
         }
         for (const a of schedule(next, d)) {
             if (a.conflict)
-                errors.push(`${place(a.place, next).name} 到达 ${time(a.arrival)}，晚于固定时间 ${time(a.start)}`);
+                errors.push(`${place(a.place, next).name} 到达 ${time(a.arrival)}，晚于${a.planned_start !== undefined && !a.locked ? '你设置的' : '固定'}时间 ${time(a.start)}`);
             const window = next.days.find(w => w.day === d);
             if (a.start !== null && a.start < window.start)
                 errors.push('活动早于当日可用时段');
@@ -78,20 +84,20 @@ export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.am
         estimated += p.cost;
 } for (const d of dayNumbers(state))
     for (const a of schedule(state, d).filter(a => a.leg)) {
-        if (a.leg.minutes !== null && a.leg.fare?.currency === 'CNY' && Number.isFinite(a.leg.fare.amount)) transport += a.leg.fare.amount;
+        if (a.leg.minutes !== null && a.leg.fare?.currency === 'CNY' && Number.isFinite(a.leg.fare.amount)) transport += a.leg.fare.amount / (a.leg.fare.scope === 'group' ? state.party : 1);
         else unknown++;
     }
     const money = n => Math.round(n * 100) / 100;
     return { paid: money(paid), estimated: money(estimated), transport: money(transport), known: money(paid + estimated + transport), unknown }; }
 export function proposal(state, id, minutes = 45, strategy = 'shorten') { const target = state.activities.find(a => a.id === id); if (!target || target.done || target.locked)
-    return { error: '请选择尚未完成且未锁定的活动。' }; if (!Number.isInteger(minutes) || minutes < 5 || minutes > 180)
-    return { error: '额外停留请输入 5–180 分钟。' }; const next = clone(state); next.activities.find(a => a.id === id).duration += minutes; const idx = next.activities.findIndex(a => a.id === id); const rest = next.activities.slice(idx + 1).find(a => a.day === target.day && !a.locked && !a.done && place(a.place, state).kind === '休息'); if (rest) {
+    return { error: '请选择尚未完成且未锁定的活动。' }; if (!Number.isInteger(minutes) || minutes < 5 || minutes > 1439)
+    return { error: '额外停留请输入 5–1439 分钟，且须在当天可用时间内。' }; const next = clone(state); next.activities.find(a => a.id === id).duration += minutes; const idx = next.activities.findIndex(a => a.id === id); const rest = next.activities.slice(idx + 1).find(a => a.day === target.day && !a.locked && !a.done && place(a.place, state).kind === '休息'); if (rest) {
     if (strategy === 'remove')
         next.activities = next.activities.filter(a => a.id !== rest.id);
     else
         rest.duration = Math.max(15, rest.duration - minutes);
 } const errors = validate(next, state); if (costs(next).known > state.budget)
-    errors.push('已知费用超过预算，请先调整预算或费用条件'); return { id: crypto.randomUUID(), base_version: state.version, next, errors, target: id, minutes, strategy, created: Date.now() }; }
+    errors.push('已知费用超过预算，请先调整预算或费用条件'); return { id: crypto.randomUUID(), base_version: state.version, next, errors, target: id, minutes, strategy, rest: rest?.id || null, created: Date.now() }; }
 export function applyProposal(state, p) { if (p.base_version !== state.version)
     throw new Error('方案已过期：行程已在另一处更新，请重新生成。'); const errors = validate(p.next, state); if (errors.length)
     throw new Error(errors.join('；')); if (p.errors?.length)

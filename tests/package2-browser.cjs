@@ -24,40 +24,42 @@ const redact = v => String(v).replace(/sk-[\w-]+|[a-f0-9]{32}/gi, '[redacted]');
       const s = createTrip({ city: '杭州', startDate: '2026-11-06', endDate: '2026-11-06' });
       for (const [id, name, aid] of [['B023B13L9M', '杭州西湖风景名胜区', 'west'], ['B023B02842', '灵隐寺', 'temple'], ['B023B09LKR', '雷峰塔景区', 'tower']]) {
         const ref = placeReference({ provider_id: id, name, city: '杭州' });
-        s.place_refs[ref.id] = ref; s.activities.push({ id: aid, place: ref.id, day: 1, duration: 60 });
+        s.place_refs[ref.id] = ref; s.activities.push({ id: aid, place: ref.id, day: 1, duration: 60, travel_mode: 'transit' });
       }
       writeSavedTrip(localStorage, s, null, null);
     });
     await page.reload();
-    const ready = () => page.waitForFunction(() => /交通已更新|部分交通待核验|晚于固定/.test(document.querySelector('#route-status')?.textContent || ''), null, { timeout: 55000 });
+    const ready = () => page.waitForFunction(() => /交通已更新|部分交通未确定|晚于固定/.test(document.querySelector('#route-status')?.textContent || ''), null, { timeout: 55000 });
     const snapshot = () => page.evaluate(async () => {
       const { readSavedTrip } = await import('/demo/trip-store.js'); const { schedule } = await import('/demo/core.js');
       const lib = JSON.parse(localStorage.getItem('manxing-trips-v2')), state = readSavedTrip(localStorage, lib.active_id);
       return { version: state.version, activities: state.activities, rows: schedule(state, 1).map(a => ({ id: a.id, start: a.start, end: a.end, duration: a.duration, uncertain: a.uncertain, minutes: a.leg?.minutes, departure: a.leg?.query?.departure_at, pieces: a.leg?.polylines?.length, mode: a.leg?.query?.mode, fare: a.leg?.fare?.amount })) };
     });
     const leg = id => page.locator(`[data-leg="${id}"]`);
-    const openLeg = async id => { if (await leg(id).getAttribute('open') === null) await leg(id).locator('summary').click(); };
+    const openLeg = async id => { if (await leg(id).locator('details').getAttribute('open') === null) await leg(id).locator('summary').click(); };
     const versionAfter = async previous => { await page.waitForFunction(v => { const l = JSON.parse(localStorage.getItem('manxing-trips-v2')); return l.trips[l.active_id].version > v; }, previous, { timeout: 50000 }); await ready(); };
     await ready(); await page.waitForFunction(() => document.querySelector('#map-status')?.textContent.includes('高德底图与路线'), null, { timeout: 25000 });
     await page.waitForTimeout(12000); // Let the external vector basemap finish painting before screenshots.
     const initial = await snapshot(); assert.ok(initial.rows.every(a => Number.isInteger(a.start)));
     assert.ok(initial.rows.slice(1).every(a => a.pieces > 0));
     await openLeg('temple');
-    assert.match(await leg('temple').textContent(), /出口：未提供/);
+    assert.equal(await leg('temple').locator('ol').count(), 0);
+    assert.match(await leg('temple').textContent(), /去高德导航/);
     const navigation = new URL(await leg('temple').locator('a').getAttribute('href'));
     const currentOD = responses.find(r => r.mode === 'transit');
-    assert.equal(navigation.searchParams.get('from'), currentOD.origin); assert.equal(navigation.searchParams.get('to'), currentOD.destination);
+    assert.equal(navigation.searchParams.get('from').split(',').slice(0, 2).join(','), currentOD.origin); assert.equal(navigation.searchParams.get('to').split(',').slice(0, 2).join(','), currentOD.destination);
+    assert.match(navigation.searchParams.get('from'), /杭州西湖/); assert.match(navigation.searchParams.get('to'), /灵隐寺/);
     await page.screenshot({ path: 'qa/package2/transit-details.png', fullPage: true });
     // A real transfer alternative is visible, including the source lines/stations.
     await leg('temple').locator('[data-action="route-choice"][data-choice="1"]').click();
     await versionAfter(initial.version); await openLeg('temple');
-    assert.ok(await leg('temple').locator('li strong').count() >= 2);
+    assert.match(await leg('temple').textContent(), /→/);
     await page.screenshot({ path: 'qa/package2/transfer-details.png', fullPage: true });
     let before = await snapshot();
     await leg('temple').locator('[data-action="travel-mode"][data-mode="walking"]').click();
     await versionAfter(before.version); await openLeg('temple');
     const walked = await snapshot(); assert.equal(walked.rows[1].mode, 'walking');
-    assert.match(await leg('temple').textContent(), /步行耗时估算不随出发时刻变化/);
+    assert.match(await leg('temple').textContent(), /步行耗时为估算/);
     await page.screenshot({ path: 'qa/package2/walking-details.png', fullPage: true });
     await leg('temple').locator('[data-action="travel-mode"][data-mode="transit"]').click();
     await versionAfter(walked.version);
@@ -72,7 +74,8 @@ const redact = v => String(v).replace(/sk-[\w-]+|[a-f0-9]{32}/gi, '[redacted]');
     assert.equal(rechecks[0].departure.slice(11, 16), String(Math.floor(changed.rows[1].end / 60)).padStart(2, '0') + ':' + String(changed.rows[1].end % 60).padStart(2, '0'));
     await page.screenshot({ path: 'qa/package2/after-duration-edit.png', fullPage: true });
     // Rule preview remains uncommitted until accepted; transport is checked for that candidate.
-    await page.locator('[data-card="temple"] [data-action="extend"]').click();
+    await page.locator('[data-card="temple"] [data-action="select"]').click();
+    await page.locator('#assistant [data-action="extend"]').click();
     await page.locator('#modal [data-action="accept"]').waitFor({ timeout: 50000 });
     assert.equal((await snapshot()).version, changed.version);
     await page.locator('#modal [data-action="accept"]').click(); await versionAfter(changed.version);
@@ -97,7 +100,7 @@ const redact = v => String(v).replace(/sk-[\w-]+|[a-f0-9]{32}/gi, '[redacted]');
     const storedBeforeFailure = await page.evaluate(() => localStorage.getItem('manxing-trips-v2'));
     await page.route('**/api/routes?**', r => r.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'TEST_UNAVAILABLE', message: '路线服务暂时不可用' }) }));
     await page.locator('#route-status [data-action="routes-retry"]').click();
-    await page.locator('#route-status').filter({ hasText: '部分交通待核验' }).waitFor({ timeout: 30000 });
+    await page.locator('#route-status').filter({ hasText: '部分交通未确定' }).waitFor({ timeout: 30000 });
     assert.equal((await snapshot()).rows[1].start, null);
     assert.equal(await page.evaluate(() => localStorage.getItem('manxing-trips-v2')), storedBeforeFailure);
     await page.screenshot({ path: 'qa/package2/route-failure-preserves-trip.png', fullPage: true });

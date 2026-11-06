@@ -5,7 +5,7 @@
   "branch": "task/b04-real-routes",
   "depends_on_pr": 38,
   "unit_tests": {
-    "passed": 50,
+    "passed": 63,
     "requires_provider_key": false
   },
   "production_build": {
@@ -13,7 +13,7 @@
     "route": "/api/routes"
   },
   "browser": {
-    "checked_at": "2026-11-06T02:20:40.969Z",
+    "checked_at": "2026-11-06T06:36:43.243Z",
     "passed": true,
     "browser_errors": [],
     "real_route_requests": [
@@ -187,10 +187,11 @@
   },
   "original_browser_regression": {
     "passed": true,
-    "scope": "Chengdu fixture, map selection, edit, proposal/accept/undo, read-only snapshot, offline reopen"
+    "scope": "Chengdu fixture, map selection, edit, proposal/accept/undo, read-only snapshot, offline reopen",
+    "checked_date": "2026-11-06"
   },
   "service_worker": {
-    "checked_at": "2026-11-06T02:15:59.273Z",
+    "checked_at": "2026-11-06T07:08:05.469Z",
     "passed": true,
     "controlled_reloads": 2,
     "concurrent_asset_reads": 6,
@@ -234,7 +235,10 @@
     "provider results session-only for five minutes",
     "route time is an estimate",
     "walking does not support departure-specific routing",
-    "weather, model planning and D1 are later packages"
+    "weather, model planning and D1 are later packages",
+    "driving uses query-time traffic; does not include waiting for a car",
+    "taxi cost, when provided, is a group reference estimate; not a live ride-hailing quote",
+    "automatic mode uses an explicit walk/subway/driving preference rule, not an optimizer"
   ],
   "pull_request": 40,
   "remote_ci": {
@@ -244,5 +248,392 @@
     "conclusion": "startup_failure",
     "tests_executed": false,
     "url": "https://github.com/hqiang335/4435-travel-assistant/actions/runs/42150450624"
+  },
+  "feedback_2026_11_06": {
+    "passed": true,
+    "browser_errors": [],
+    "checks": [
+      "five real places automatically scheduled; short tea/ticket legs walk without manual verification",
+      "app exposes named walking navigation; external prefilled AMap verified separately",
+      "manual public transit no-route names the affected leg; automatic walk recovers; real driving available",
+      "ticket stop moved from fifth to fourth to third; new adjacent routes loaded without losing downstream times",
+      "click time range to edit end/start; persists on reload; manually set start remains editable, with undo",
+      "300-minute stay and 240-minute extension pass form limits; no nonexistent rest alternatives",
+      "390px layout has no horizontal overflow; mobile-generated URI attempts native AMap",
+      "provider failure leaves the exact saved plan unchanged with visible recovery actions"
+    ],
+    "before": [
+      {
+        "id": "lingyin",
+        "start": 540,
+        "end": 630,
+        "duration": 90,
+        "uncertain": false,
+        "reason": ""
+      },
+      {
+        "id": "west",
+        "start": 655,
+        "end": 715,
+        "duration": 60,
+        "uncertain": false,
+        "reason": "",
+        "mode": "driving",
+        "minutes": 25,
+        "status": "ok",
+        "departure": "2026-11-06T10:30:00+08:00",
+        "api": "v5/direction/driving"
+      },
+      {
+        "id": "tower",
+        "start": 782,
+        "end": 842,
+        "duration": 60,
+        "uncertain": false,
+        "reason": "",
+        "mode": "subway",
+        "minutes": 67,
+        "status": "ok",
+        "departure": "2026-11-06T11:55:00+08:00",
+        "api": "v5/direction/transit/integrated"
+      },
+      {
+        "id": "tea",
+        "start": 860,
+        "end": 920,
+        "duration": 60,
+        "uncertain": false,
+        "reason": "",
+        "mode": "walking",
+        "minutes": 18,
+        "status": "ok",
+        "departure": "2026-11-06T14:02:00+08:00",
+        "api": "v5/direction/walking"
+      },
+      {
+        "id": "ticket",
+        "start": 931,
+        "end": 991,
+        "duration": 60,
+        "uncertain": false,
+        "reason": "",
+        "mode": "walking",
+        "minutes": 11,
+        "status": "ok",
+        "departure": "2026-11-06T15:20:00+08:00",
+        "api": "v5/direction/walking"
+      }
+    ],
+    "reordered": [
+      [
+        {
+          "id": "lingyin",
+          "start": 540,
+          "end": 630,
+          "duration": 90,
+          "uncertain": false,
+          "reason": ""
+        },
+        {
+          "id": "west",
+          "start": 655,
+          "end": 715,
+          "duration": 60,
+          "uncertain": false,
+          "reason": "",
+          "mode": "driving",
+          "minutes": 25,
+          "status": "ok",
+          "departure": "2026-11-06T10:30:00+08:00",
+          "api": "v5/direction/driving"
+        },
+        {
+          "id": "tower",
+          "start": 782,
+          "end": 842,
+          "duration": 60,
+          "uncertain": false,
+          "reason": "",
+          "mode": "subway",
+          "minutes": 67,
+          "status": "ok",
+          "departure": "2026-11-06T11:55:00+08:00",
+          "api": "v5/direction/transit/integrated"
+        },
+        {
+          "id": "ticket",
+          "start": 847,
+          "end": 907,
+          "duration": 60,
+          "uncertain": false,
+          "reason": "",
+          "mode": "walking",
+          "minutes": 5,
+          "status": "ok",
+          "departure": "2026-11-06T14:02:00+08:00",
+          "api": "v5/direction/walking"
+        },
+        {
+          "id": "tea",
+          "start": 923,
+          "end": 983,
+          "duration": 60,
+          "uncertain": false,
+          "reason": "",
+          "mode": "walking",
+          "minutes": 16,
+          "status": "ok",
+          "departure": "2026-11-06T15:07:00+08:00",
+          "api": "v5/direction/walking"
+        }
+      ],
+      [
+        {
+          "id": "lingyin",
+          "start": 540,
+          "end": 630,
+          "duration": 90,
+          "uncertain": false,
+          "reason": ""
+        },
+        {
+          "id": "west",
+          "start": 655,
+          "end": 715,
+          "duration": 60,
+          "uncertain": false,
+          "reason": "",
+          "mode": "driving",
+          "minutes": 25,
+          "status": "ok",
+          "departure": "2026-11-06T10:30:00+08:00",
+          "api": "v5/direction/driving"
+        },
+        {
+          "id": "ticket",
+          "start": 773,
+          "end": 833,
+          "duration": 60,
+          "uncertain": false,
+          "reason": "",
+          "mode": "subway",
+          "minutes": 58,
+          "status": "ok",
+          "departure": "2026-11-06T11:55:00+08:00",
+          "api": "v5/direction/transit/integrated"
+        },
+        {
+          "id": "tower",
+          "start": 841,
+          "end": 901,
+          "duration": 60,
+          "uncertain": false,
+          "reason": "",
+          "mode": "walking",
+          "minutes": 8,
+          "status": "ok",
+          "departure": "2026-11-06T13:53:00+08:00",
+          "api": "v5/direction/walking"
+        },
+        {
+          "id": "tea",
+          "start": 919,
+          "end": 979,
+          "duration": 60,
+          "uncertain": false,
+          "reason": "",
+          "mode": "walking",
+          "minutes": 18,
+          "status": "ok",
+          "departure": "2026-11-06T15:01:00+08:00",
+          "api": "v5/direction/walking"
+        }
+      ]
+    ],
+    "after_time_edit": [
+      {
+        "id": "lingyin",
+        "start": 540,
+        "end": 630,
+        "duration": 90,
+        "uncertain": false,
+        "reason": ""
+      },
+      {
+        "id": "west",
+        "start": 655,
+        "end": 715,
+        "duration": 60,
+        "uncertain": false,
+        "reason": "",
+        "mode": "driving",
+        "minutes": 25,
+        "status": "ok",
+        "departure": "2026-11-06T10:30:00+08:00",
+        "api": "v5/direction/driving"
+      },
+      {
+        "id": "ticket",
+        "start": 773,
+        "end": 833,
+        "duration": 60,
+        "uncertain": false,
+        "reason": "",
+        "mode": "subway",
+        "minutes": 58,
+        "status": "ok",
+        "departure": "2026-11-06T11:55:00+08:00",
+        "api": "v5/direction/transit/integrated"
+      },
+      {
+        "id": "tower",
+        "start": 841,
+        "end": 901,
+        "duration": 60,
+        "uncertain": false,
+        "reason": "",
+        "mode": "walking",
+        "minutes": 8,
+        "status": "ok",
+        "departure": "2026-11-06T13:53:00+08:00",
+        "api": "v5/direction/walking"
+      },
+      {
+        "id": "tea",
+        "start": 919,
+        "end": 1009,
+        "duration": 90,
+        "uncertain": false,
+        "reason": "",
+        "mode": "walking",
+        "minutes": 18,
+        "status": "ok",
+        "departure": "2026-11-06T15:01:00+08:00",
+        "api": "v5/direction/walking"
+      }
+    ],
+    "reproduction": [
+      {
+        "name": "雷峰塔→西园茶馆",
+        "mode": "transit",
+        "status": 200,
+        "result": "no_route",
+        "minutes": []
+      },
+      {
+        "name": "雷峰塔→西园茶馆",
+        "mode": "walking",
+        "status": 200,
+        "result": "ok",
+        "minutes": [
+          18
+        ]
+      },
+      {
+        "name": "西园茶馆→净慈寺售票处",
+        "mode": "transit",
+        "status": 200,
+        "result": "no_route",
+        "minutes": []
+      },
+      {
+        "name": "西园茶馆→净慈寺售票处",
+        "mode": "walking",
+        "status": 200,
+        "result": "ok",
+        "minutes": [
+          11
+        ]
+      },
+      {
+        "name": "西湖→净慈寺售票处",
+        "mode": "transit",
+        "status": 200,
+        "result": "ok",
+        "minutes": [
+          59,
+          55,
+          58
+        ]
+      },
+      {
+        "name": "西湖→净慈寺售票处",
+        "mode": "walking",
+        "status": 200,
+        "result": "ok",
+        "minutes": [
+          48
+        ]
+      }
+    ],
+    "subway_probe": {
+      "status": 200,
+      "result": "ok",
+      "source": "v5/direction/transit/integrated",
+      "alternatives": [
+        {
+          "minutes": 24,
+          "has_subway": true,
+          "lines": [
+            "地铁1号线(萧山国际机场--湘湖)"
+          ]
+        }
+      ]
+    },
+    "desktop_amap_navigation": [
+      {
+        "mode": "bus",
+        "named_inputs": [
+          {
+            "value": "雷峰塔景区",
+            "placeholder": "请输入起点"
+          },
+          {
+            "value": "西园茶馆",
+            "placeholder": "请输入终点"
+          }
+        ],
+        "destination_type": [
+          "bus"
+        ]
+      },
+      {
+        "mode": "walk",
+        "named_inputs": [
+          {
+            "value": "雷峰塔景区",
+            "placeholder": "请输入起点"
+          },
+          {
+            "value": "西园茶馆",
+            "placeholder": "请输入终点"
+          }
+        ],
+        "destination_type": [
+          "walk"
+        ]
+      },
+      {
+        "mode": "car",
+        "named_inputs": [
+          {
+            "value": "雷峰塔景区",
+            "placeholder": "请输入起点"
+          },
+          {
+            "value": "西园茶馆",
+            "placeholder": "请输入终点"
+          }
+        ],
+        "destination_type": [
+          "car"
+        ]
+      }
+    ],
+    "native_app_handoff": "mobile URI flag tested; real phone App handoff not tested",
+    "provider_failure_test": "simulated 503; saved plan unchanged",
+    "poi_rate_handling": "650ms between POI calls; one retry only for explicit short QPS rejection; daily quota not retried",
+    "notion": "https://app.notion.com/p/40f9b3ed3a158072a29ddaf1fafda391",
+    "screenshots": "qa/feedback-2026-11-06 (ignored local evidence); S14-S23 attached to Notion"
   }
 }

@@ -65,3 +65,25 @@ test('route tools share browser normalization, with bounded failures on invalid 
     const r = await handleRouteRequest(request(), env, f); assert.equal(r.status, 502); assert.ok(!(await r.text()).includes(env.AMAP_WEB_SERVICE_KEY));
   }
 });
+test('subway preference sends strategy 7 and never labels a bus-only route as subway', async () => {
+  const mixed = structuredClone(transit); mixed.route.transits[0].segments[0].bus.buslines[0].type = '地铁线路';
+  const d = await (await handleRouteRequest(request({ mode: 'subway' }), env, async url => {
+    assert.equal(new URL(url).searchParams.get('strategy'), '7'); return Response.json(mixed);
+  })).json();
+  assert.equal(d.alternatives[0].has_subway, true);
+  assert.equal(normalizeRoutes(transit, { ...query, mode: 'subway' }, 'v5').status, 'no_route');
+});
+test('driving uses provider duration and group taxi estimate, not tolls or a ride-hailing quote', async () => {
+  const d = await (await handleRouteRequest(request({ mode: 'driving', departure_at: '' }), env, async url => {
+    assert.equal(new URL(url).pathname, '/v5/direction/driving');
+    return Response.json({ status: '1', route: { taxi_cost: '28.6', paths: [{ distance: '4100', cost: { duration: '721', tolls: '3' }, steps: [{ polyline: '120.1,30.2;120.2,30.3' }] }] } });
+  })).json();
+  assert.equal(d.alternatives[0].minutes, 13); assert.equal(d.alternatives[0].fare.scope, 'group');
+  assert.equal(d.alternatives[0].fare.amount, 28.6); assert.equal(d.alternatives[0].fare.kind, 'taxi_estimate');
+  assert.equal(d.time_support, 'current_traffic_estimate');
+  assert.equal(d.alternatives[0].polylines[0].mode, 'driving');
+});
+test('walking can load geometry without a departure; subway cannot guess a departure', async () => {
+  assert.equal((await handleRouteRequest(request({ mode: 'walking', departure_at: '' }), env, async () => Response.json(walk))).status, 200);
+  assert.equal((await handleRouteRequest(request({ mode: 'subway', departure_at: '' }), env, () => { throw Error('not called'); })).status, 400);
+});
