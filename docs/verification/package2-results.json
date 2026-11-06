@@ -1,0 +1,239 @@
+{
+  "checked_date": "2026-11-06",
+  "timezone": "Asia/Shanghai",
+  "issue": 6,
+  "branch": "task/b04-real-routes",
+  "depends_on_pr": 38,
+  "unit_tests": {
+    "passed": 50,
+    "requires_provider_key": false
+  },
+  "production_build": {
+    "passed": true,
+    "route": "/api/routes"
+  },
+  "browser": {
+    "checked_at": "2026-11-06T02:20:40.969Z",
+    "passed": true,
+    "browser_errors": [],
+    "real_route_requests": [
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T10:00:00+08:00",
+        "origin": "120.121358,30.222692",
+        "destination": "120.101406,30.240826",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T12:32:00+08:00",
+        "origin": "120.101406,30.240826",
+        "destination": "120.148849,30.230934",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T12:22:00+08:00",
+        "origin": "120.101406,30.240826",
+        "destination": "120.148849,30.230934",
+        "status": 200
+      },
+      {
+        "mode": "walking",
+        "departure": "2026-11-06T10:00:00+08:00",
+        "origin": "120.121358,30.222692",
+        "destination": "120.101406,30.240826",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T12:08:00+08:00",
+        "origin": "120.101406,30.240826",
+        "destination": "120.148849,30.230934",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T13:02:00+08:00",
+        "origin": "120.101406,30.240826",
+        "destination": "120.148849,30.230934",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T13:47:00+08:00",
+        "origin": "120.101406,30.240826",
+        "destination": "120.148849,30.230934",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T10:00:00+08:00",
+        "origin": "120.121358,30.222692",
+        "destination": "120.101406,30.240826",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T13:02:00+08:00",
+        "origin": "120.101406,30.240826",
+        "destination": "120.148849,30.230934",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T15:32:00+08:00",
+        "origin": "120.101406,30.240826",
+        "destination": "120.148849,30.230934",
+        "status": 200
+      }
+    ],
+    "simulated_failure_requests": [
+      {
+        "mode": "transit",
+        "departure": "2026-11-06T10:00:00+08:00",
+        "origin": "120.121358,30.222692",
+        "destination": "120.101406,30.240826",
+        "status": 503
+      }
+    ],
+    "before": [
+      {
+        "id": "west",
+        "start": 540,
+        "end": 600,
+        "duration": 60,
+        "uncertain": false
+      },
+      {
+        "id": "temple",
+        "start": 692,
+        "end": 752,
+        "duration": 60,
+        "uncertain": false,
+        "minutes": 92,
+        "departure": "2026-11-06T10:00:00+08:00",
+        "pieces": 16,
+        "mode": "transit",
+        "fare": 2
+      },
+      {
+        "id": "tower",
+        "start": 823,
+        "end": 883,
+        "duration": 60,
+        "uncertain": false,
+        "minutes": 71,
+        "departure": "2026-11-06T12:32:00+08:00",
+        "pieces": 22,
+        "mode": "transit",
+        "fare": 2
+      }
+    ],
+    "after_duration_edit": [
+      {
+        "id": "west",
+        "start": 540,
+        "end": 600,
+        "duration": 60,
+        "uncertain": false
+      },
+      {
+        "id": "temple",
+        "start": 692,
+        "end": 782,
+        "duration": 90,
+        "uncertain": false,
+        "minutes": 92,
+        "departure": "2026-11-06T10:00:00+08:00",
+        "pieces": 16,
+        "mode": "transit",
+        "fare": 2
+      },
+      {
+        "id": "tower",
+        "start": 854,
+        "end": 914,
+        "duration": 60,
+        "uncertain": false,
+        "minutes": 72,
+        "departure": "2026-11-06T13:02:00+08:00",
+        "pieces": 22,
+        "mode": "transit",
+        "fare": 2
+      }
+    ],
+    "affected_legs_requeried": 1,
+    "verified": [
+      "real v5 transit and transfer alternatives",
+      "real walking and provider geometry",
+      "same OD navigation",
+      "only affected transit leg requeried after duration edit",
+      "preview/accept/undo",
+      "reload retains user changes",
+      "fixed appointment conflict prevents saving",
+      "route failure preserves exact stored plan",
+      "390px without horizontal overflow"
+    ],
+    "screenshots": [
+      "transit-details.png",
+      "transfer-details.png",
+      "walking-details.png",
+      "after-duration-edit.png",
+      "fixed-appointment-conflict.png",
+      "route-failure-preserves-trip.png",
+      "mobile-route-details.png"
+    ]
+  },
+  "original_browser_regression": {
+    "passed": true,
+    "scope": "Chengdu fixture, map selection, edit, proposal/accept/undo, read-only snapshot, offline reopen"
+  },
+  "service_worker": {
+    "checked_at": "2026-11-06T02:15:59.273Z",
+    "passed": true,
+    "controlled_reloads": 2,
+    "concurrent_asset_reads": 6,
+    "worker_errors": [],
+    "page_errors": [],
+    "cache_body_matches_source": true,
+    "saved_trip_unchanged_after_offline_reload": true,
+    "provider_and_api_cache_entries": 0,
+    "map_status": "高德底图 · 虚线仅表示顺序，交通待核验",
+    "map_proxy_failures": [],
+    "sdk_log_responses": [
+      {
+        "path": "/_AMapService/v3/log/init",
+        "status": 200
+      },
+      {
+        "path": "/_AMapService/v3/log/init",
+        "status": 200
+      }
+    ],
+    "mobile_web_app_meta": true,
+    "other_console_errors": []
+  },
+  "basemap_comparison": {
+    "previous_commit": "ae7c550",
+    "previous_code_tile_requests": 32,
+    "previous_code_tile_successes": 32,
+    "current_code_tile_requests": 32,
+    "current_code_tile_successes": 32,
+    "visually_checked": true
+  },
+  "not_verified": [
+    "physical phone",
+    "independent teammate review",
+    "production Worker route",
+    "real v3 fallback",
+    "20 POI / 20 OD coverage",
+    "live vehicle arrival or guaranteed future timetables"
+  ],
+  "limitations": [
+    "provider results session-only for five minutes",
+    "route time is an estimate",
+    "walking does not support departure-specific routing",
+    "weather, model planning and D1 are later packages"
+  ]
+}

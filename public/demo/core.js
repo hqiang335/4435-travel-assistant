@@ -16,16 +16,17 @@ export const time = n => n === null || n === undefined ? '待核验' : `${String
 export function schedule(state, day) {
     let end = state.days.find(d => d.day === day)?.start ?? 540, unknown = false;
     return state.activities.filter(a => a.day === day).map((a, i, arr) => {
-        const leg = i ? route(arr[i - 1], a, state) : null;
+        const leg = i ? route(arr[i - 1], a, state, end) : null;
         if (leg?.minutes === null)
             unknown = true;
         const arrival = unknown || end === null ? null : end + (leg?.minutes ?? 0);
         const start = a.done ? a.start : a.locked ? a.fixed : arrival;
         const conflict = !!((a.locked || a.done) && arrival !== null && arrival > start);
-        if (a.done)
+        const uncertain = unknown;
+        if (a.done || a.locked)
             unknown = false;
         end = start === null ? null : start + a.duration;
-        return { ...a, start, end, arrival, conflict, leg, uncertain: unknown };
+        return { ...a, start, end, arrival, conflict, leg, uncertain };
     });
 }
 export function validate(next, base, protect = true) {
@@ -67,7 +68,7 @@ export function validate(next, base, protect = true) {
     }
     return [...new Set(errors)];
 }
-export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.amount / (c.scope === 'group' ? state.party : 1), 0); let estimated = 0, unknown = 0; for (const a of state.activities) {
+export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.amount / (c.scope === 'group' ? state.party : 1), 0); let estimated = 0, transport = 0, unknown = 0; for (const a of state.activities) {
     const p = place(a.place, state);
     if (p.kind === '酒店')
         continue;
@@ -76,7 +77,12 @@ export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.am
     else
         estimated += p.cost;
 } for (const d of dayNumbers(state))
-    unknown += schedule(state, d).filter(a => a.leg).length; return { paid, estimated, known: paid + estimated, unknown }; }
+    for (const a of schedule(state, d).filter(a => a.leg)) {
+        if (a.leg.minutes !== null && a.leg.fare?.currency === 'CNY' && Number.isFinite(a.leg.fare.amount)) transport += a.leg.fare.amount;
+        else unknown++;
+    }
+    const money = n => Math.round(n * 100) / 100;
+    return { paid: money(paid), estimated: money(estimated), transport: money(transport), known: money(paid + estimated + transport), unknown }; }
 export function proposal(state, id, minutes = 45, strategy = 'shorten') { const target = state.activities.find(a => a.id === id); if (!target || target.done || target.locked)
     return { error: '请选择尚未完成且未锁定的活动。' }; if (!Number.isInteger(minutes) || minutes < 5 || minutes > 180)
     return { error: '额外停留请输入 5–180 分钟。' }; const next = clone(state); next.activities.find(a => a.id === id).duration += minutes; const idx = next.activities.findIndex(a => a.id === id); const rest = next.activities.slice(idx + 1).find(a => a.day === target.day && !a.locked && !a.done && place(a.place, state).kind === '休息'); if (rest) {

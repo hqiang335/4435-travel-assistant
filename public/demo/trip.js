@@ -23,7 +23,7 @@ export function createTrip({ city, startDate, endDate, party = 2, title, dayStar
     budget: 600, budget_scope: 'per_person_excluding_intercity', day: 1,
     days: dates.map((date, i) => ({ day: i + 1, date, start: i === 0 ? firstDayStart : dayStart, end: i === dates.length - 1 ? lastDayEnd : dayEnd })),
     place_refs: {}, favorites: [], activities: [], paid: [],
-    route_source: 'unconnected', date_source: 'user_confirmed',
+    route_source: 'amap', date_source: 'user_confirmed',
   };
   if (!isTrip(state)) throw Error('城市、人数或每日可用时段无效；人数限 1–20，每天结束时间须晚于开始时间');
   return state;
@@ -65,6 +65,7 @@ export function isTrip(s) {
   if (!Array.isArray(s.favorites) || s.favorites.length > 200 || !s.favorites.every(owns) || !Array.isArray(s.activities) || s.activities.length > 80) return false;
   const ids = new Set();
   for (const a of s.activities) {
+    if (a?.travel_mode !== undefined && !['walking', 'transit'].includes(a.travel_mode) || a?.route_choice !== undefined && (!Number.isInteger(a.route_choice) || a.route_choice < 0 || a.route_choice > 2)) return false;
     if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !Number.isInteger(a.duration) || a.duration < 15 || a.duration > 240 || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
     ids.add(a.id);
   }

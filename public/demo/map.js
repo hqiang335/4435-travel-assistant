@@ -1,5 +1,5 @@
 let lastTrip = null;
-let map = null, canvas = null, sdkPromise = null, selection = null, lastFit = null, markers = [], line = null, details = new Map(), view = null, onPick = null, status = 'loading', message = '正在连接高德地图';
+let map = null, canvas = null, sdkPromise = null, selection = null, lastFit = null, markers = [], lines = [], details = new Map(), view = null, onPick = null, status = 'loading', message = '正在连接高德地图';
 export function mapState() { return { status, message }; }
 export function mapDetails(id) { return details.get(id); }
 function updateStatus(next, text) { status = next; message = text; const el = document.getElementById('map-status'); if (el) {
@@ -57,9 +57,8 @@ function sync() {
     for (const marker of markers)
         map.remove(marker);
     markers = [];
-    if (line)
-        map.remove(line);
-    line = null;
+    for (const line of lines) map.remove(line);
+    lines = [];
     const coords = [];
     for (let i = 0; i < rows.length; i++) {
         const a = rows[i], p = places.find(p => p.id === a.place), loc = locationOf(p);
@@ -78,9 +77,20 @@ function sync() {
         map.add(marker);
         markers.push(marker);
     }
-    if (coords.length > 1) {
-        line = new window.AMap.Polyline({ path: coords, strokeColor: '#41694f', strokeWeight: 3, strokeStyle: 'dashed', zIndex: 20 });
-        map.add(line);
+    const draw = (path, dashed, mode) => {
+        const line = new window.AMap.Polyline({ path, strokeColor: mode === 'transit' ? '#3867a4' : '#41694f', strokeWeight: dashed ? 3 : 5, strokeStyle: dashed ? 'dashed' : 'solid', zIndex: dashed ? 20 : 30 });
+        lines.push(line); map.add(line);
+    };
+    if (view.routeSource === 'fixture') { if (coords.length > 1) draw(coords, true); }
+    else for (let i = 1; i < rows.length; i++) {
+        const leg = rows[i].leg;
+        if (leg?.minutes !== null && leg?.polylines?.length) {
+            // Keep discontinuous provider segments separate; never bridge gaps with a road line.
+            for (const piece of leg.polylines) draw(piece.points, false, piece.mode);
+        } else {
+            const from = locationOf(places.find(p => p.id === rows[i - 1].place)), to = locationOf(places.find(p => p.id === rows[i].place));
+            if (from && to) draw([from, to], true);
+        }
     }
     const fitKey = day + ':' + rows.map(a => a.id).join(',');
     if (fitKey !== lastFit && markers.length) {
@@ -94,7 +104,8 @@ function sync() {
         selection = selected;
     }
     const missing = rows.filter(a => { const p = places.find(p => p.id === a.place); return p?.providerId && !locationOf(p); }).length;
-    updateStatus(missing ? 'partial' : 'ready', missing ? `高德底图 · ${missing} 个地点位置待加载` : '高德底图 · 虚线仅表示顺序，交通待核验');
+    const real = view.routeSource !== 'fixture' && rows.some(a => a.leg?.polylines?.length);
+    updateStatus(missing ? 'partial' : 'ready', missing ? `高德底图 · ${missing} 个地点位置待加载` : real ? '高德底图与路线 · 到达时间为预计值' : '高德底图 · 虚线仅表示顺序，交通待核验');
     requestAnimationFrame(() => map.resize?.());
 }
 export async function attachMap(host, data, pick) {
