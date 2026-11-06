@@ -17,15 +17,17 @@ function trip() {
   return s;
 }
 const query = { city: '杭州', city_code: '0571', mode: 'auto', origin: '120.1,30.2', destination: '120.2,30.3', coordinate_system: 'GCJ-02', departure_at: '2026-11-06T10:00:00+08:00' };
-test('automatic routes choose a real short walk; otherwise subway before driving, with bus manual', async () => {
-  for (const [walk, subway, expected, callsExpected] of [[18, 30, 'walking', ['walking']], [60, 35, 'subway', ['walking', 'subway']], [60, null, 'driving', ['walking', 'subway', 'driving']]]) {
+test('default or legacy auto makes one walking query without mode comparisons; manual modes are honored', async () => {
+  for (const mode of ['auto', 'walking', 'transit', 'driving']) {
     clearRouteCache(); const calls = [];
-    const r = await fetchRoute(query, async url => { const mode = new URL(url, 'https://test').searchParams.get('mode'); calls.push(mode); return Response.json(result(mode, mode === 'walking' ? walk : mode === 'subway' ? subway : 15)); });
-    assert.equal(r.selected_mode, expected); assert.deepEqual(calls, callsExpected);
-    await fetchRoute(query, () => { throw Error('cached'); }); assert.deepEqual(calls, callsExpected);
+    const r = await fetchRoute({ ...query, mode }, async url => { const requested = new URL(url, 'https://test').searchParams.get('mode'); calls.push(requested); return Response.json(result(requested, 80)); });
+    assert.equal(r.alternatives[0].mode, mode === 'auto' ? 'walking' : mode);
+    assert.deepEqual(calls, [mode === 'auto' ? 'walking' : mode]);
+    await fetchRoute({ ...query, mode }, () => { throw Error('cached'); });
+    assert.equal(calls.length, 1);
   }
 });
-test('automatic selection stops on quota/network failure and a synchronous fetch failure is retryable', async () => {
+test('a route query stops on quota/network failure and a synchronous fetch failure is retryable', async () => {
   clearRouteCache(); let calls = 0;
   const r = await fetchRoute(query, async () => { calls++; return Response.json({ ok: false, code: 'PROVIDER_RATE_LIMIT' }, { status: 429 }); });
   assert.equal(calls, 1); assert.equal(r.ok, false);

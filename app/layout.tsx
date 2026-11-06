@@ -6,5 +6,5 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg', apple: '/icons/icon-192.png' },
 };
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="zh-CN"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#244d3f"/><meta name="mobile-web-app-capable" content="yes"/><link rel="stylesheet" href="/demo/style.css"/></head><body>{children}</body></html>;
+  return <html lang="zh-CN"><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#244b3c"/><meta name="mobile-web-app-capable" content="yes"/><link rel="stylesheet" href="/demo/style.css"/></head><body>{children}</body></html>;
 }

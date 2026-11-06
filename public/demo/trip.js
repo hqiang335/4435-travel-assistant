@@ -1,3 +1,4 @@
+import { newId } from './id.js';
 import { places as fixturePlaces, legacyInitial } from './fixtures.js';
 
 export const clone = value => JSON.parse(JSON.stringify(value));
@@ -17,7 +18,7 @@ export function dateRange(start, end) {
 export function createTrip({ city, startDate, endDate, party = 2, title, dayStart = 540, dayEnd = 1080, firstDayStart = dayStart, lastDayEnd = dayEnd }) {
   const dates = dateRange(startDate, endDate);
   const state = {
-    schema: 2, id: crypto.randomUUID(), version: 1,
+    schema: 2, id: newId(), version: 1,
     city: typeof city === 'string' ? city.trim() : city, timezone: 'Asia/Shanghai', currency: 'CNY',
     title: title || `${city} · ${dates.length}天行程`, party,
     budget: 600, budget_scope: 'per_person_excluding_intercity', day: 1,
@@ -44,7 +45,7 @@ export function migrateTrip(input) {
   }
   if (!input || input.schema !== 1 || !Array.isArray(input.activities) || !Array.isArray(input.favorites) || !Array.isArray(input.paid)) throw Error('旧行程字段无效');
   const trip = {
-    ...clone(input), schema: 2, id: crypto.randomUUID(), city: '成都', timezone: 'Asia/Shanghai', currency: 'CNY',
+    ...clone(input), schema: 2, id: newId(), city: '成都', timezone: 'Asia/Shanghai', currency: 'CNY',
     budget_scope: 'per_person_excluding_intercity', route_source: 'fixture', date_source: 'legacy_demo_unconfirmed',
     days: [{ day: 1, date: '2026-10-30', start: 540, end: 1440 }, { day: 2, date: '2026-10-31', start: 540, end: 1440 }],
     place_refs: Object.fromEntries(fixturePlaces.map(p => [p.id, { ...clone(p), city: '成都', provider: p.providerId ? 'amap' : 'fixture' }])),
