@@ -86,6 +86,6 @@ departure_at=2026-11-06T10:00:00+08:00
 
 尚未验证：真实手机 App 调起、硬件、同伴独立 Review、生产 Worker、新城市大样本覆盖和 v3 真实账号降级。v3 降级仅由模拟测试覆盖。20 地点／20 路段属于 Issue #8。
 
-远端检查：[首个功能提交的 GitHub Actions](https://github.com/hqiang335/4435-travel-assistant/actions/runs/42150450624) 返回 `startup_failure`，尚未运行测试，延续第一包的启动问题。不能用本地通过代替 GitHub CI 或线上验收。
+远端检查：[本轮功能提交 4d6e809 的 GitHub Actions](https://github.com/hqiang335/4435-travel-assistant/actions/runs/42179365483) 返回 `startup_failure`，尚未运行测试，延续第一包的启动问题。不能用本地通过代替 GitHub CI 或线上验收。
 
 字段依据：[高德 v5](https://lbs.amap.com/api/webservice/guide/api/newroute)、[v3](https://lbs.amap.com/api/webservice/guide/api/direction)、[错误码](https://lbs.amap.com/api/webservice/guide/tools/info)、[导航 URI](https://lbs.amap.com/api/uri-api/guide/travel/route)。
