@@ -31,6 +31,7 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
     await page.locator('[name="city"]').fill('杭州');
     await page.locator('[name="startDate"]').fill('2026-11-06');
     await page.locator('[name="endDate"]').fill('2026-11-06');
+    await page.locator('#new-trip-form summary').click();
     await page.locator('[name="dayEnd"]').fill('23:59');
     await page.locator('[name="lastDayEnd"]').fill('23:59');
     await page.locator('[form="new-trip-form"]').click();
@@ -75,7 +76,7 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
     await page.locator('[form="time-form"]').click(); await changed(transit.state.version); await ready();
     const edited = await snapshot(); assert.equal(edited.state.activities[1].duration, 90);
     assert.ok(edited.rows[2].start > transit.rows[2].start);
-    await page.reload(); await ready(); assert.deepEqual((await snapshot()).state, edited.state);
+    await page.reload(); await page.locator('.bottom-nav [data-id="plan"]').click(); await ready(); assert.deepEqual((await snapshot()).state, edited.state);
     await page.getByRole('button', { name: '撤回上次修改', exact: true }).click(); await ready();
     assert.equal((await snapshot()).state.activities[1].duration, 60);
     checks.push('real-route duration edits recalculate subsequent times, persist on reload, and undo restores duration');
@@ -86,7 +87,7 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
     await page.screenshot({ path: `${directory}/real-map.png` });
     const mapPin = page.locator('.amap-container .map-pin').nth(1);
     await mapPin.click(); assert.equal(await mapPin.getAttribute('aria-pressed'), 'true');
-    await page.getByRole('button', { name: '展开或缩小行程面板' }).click();
+    await page.getByRole('button', { name: '展开行程', exact: true }).click();
     await page.waitForTimeout(3500);
     await page.screenshot({ path: `${directory}/real-map-expanded.png` });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);

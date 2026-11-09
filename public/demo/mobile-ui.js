@@ -1,5 +1,6 @@
 // A's Today visual direction; all itinerary data and operations come from the app.
-import { time } from './core.js';
+import { costs, time } from './core.js';
+import { expensePersonLabel, expenseShares, formatYuan, placeExpenses } from './expenses.js';
 import { navigationUrl } from './navigation.js';
 
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -14,6 +15,7 @@ const paths = {
   search: 'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0', check: 'm5 12 4 4L19 6',
   lock: 'M6 10h12v11H6V10Zm3 0V6a3 3 0 0 1 6 0v4', undo: 'M3 10h11a7 7 0 0 1 0 14M3 10l5-5M3 10l5 5',
   edit: 'm15 4 5 5-11 11H4v-5L15 4Z', overview: 'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',
+  locate: 'M12 2v4m0 12v4M2 12h4m12 0h4M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0M12 12h.01',
   walk: 'M13 3h.01M8 22l3-9 3 3v6m-9-9 4-5h4l4 6h4M11 8l-1 6',
   bus: 'M5 16h14V5H5v11Zm0 0v4m14-4v4M5 10h14M8 14h.01M16 14h.01',
   car: 'm5 7 2-4h10l2 4M3 7h18v11H3V7Zm2 11v3m14-3v3M6 14h.01M18 14h.01',
@@ -42,13 +44,21 @@ function timeButton(a, ctx) {
   const editable = !ctx.readonly && !a.done && !a.locked;
   return button(editable ? 'edit-time' : 'locked-time', `${editable ? '修改' : '查看'}${ctx.place(a.place)?.name}起止时间`, `${range(a)}${editable ? icon('edit') : a.locked ? icon('lock') : ''}`, 'time-range', a.id);
 }
+function expenseBadge(activity, ctx) {
+  const date = ctx.state.days[activity.day - 1].date;
+  const count = placeExpenses(ctx.state, activity.place, date).length;
+  if (!count) return '';
+  return button('detail', `查看${ctx.place(activity.place).name}当天已记的 ${count} 笔支出`,
+    `<span>${icon('wallet')} 已记 ${count} 笔</span>`, 'recorded-expense', activity.id, 'data-show-expenses');
+}
 export function cardHTML(a, i, ctx, compact = false) {
   const p = ctx.place(a.place), active = a.id === ctx.selected;
-  return `<article class="stop activity ${active ? 'selected' : ''} ${a.done ? 'done' : ''}" data-card="${esc(a.id)}"><div class="time-column"><span class="stop-number">${a.done ? icon('check') : i + 1}</span></div><div class="stop-body"><div class="stop-main">${button('select', `选中${p.name}`, `${art(p)}<span><strong>${esc(p.name)}</strong><span class="stop-meta">${a.duration} 分钟 · ${esc(p.kind || '地点')}</span></span>`, 'stop-pick', a.id)}${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}</div><div class="stop-time">${timeButton(a, ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : a.locked ? '<span class="tag locked">固定安排</span>' : a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}</div>${!compact && active && !ctx.readonly ? `<div class="stop-actions">${button('mobile', '在地图上查看', icon('map') + ' 地图', 'text-btn', 'map')}${!a.done && !a.locked ? `${button('edit', `编辑${p.name}`, icon('edit') + ' 编辑', 'text-btn', a.id)}${button('move', `上移${p.name}`, icon('up'), 'icon-btn small-icon', a.id, 'data-direction="up"')}${button('move', `下移${p.name}`, icon('down'), 'icon-btn small-icon', a.id, 'data-direction="down"')}` : a.locked ? button('unlock', '查看锁定', icon('lock') + ' 查看锁定', 'text-btn', a.id) : ''}</div>` : ''}</div></article>`;
+  return `<article class="stop activity ${active ? 'selected' : ''} ${a.done ? 'done' : ''}" data-card="${esc(a.id)}"><div class="time-column"><span class="stop-number">${a.done ? icon('check') : i + 1}</span></div><div class="stop-body"><div class="stop-main">${button('select', `选中${p.name}`, `${art(p)}<span><strong>${esc(p.name)}</strong><span class="stop-meta">${a.duration} 分钟 · ${esc(p.kind || '地点')}</span></span>`, 'stop-pick', a.id)}${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}</div><div class="stop-time">${timeButton(a, ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : a.locked ? '<span class="tag locked">固定安排</span>' : a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}${compact ? '' : expenseBadge(a, ctx)}</div>${!compact && active && !ctx.readonly ? `<div class="stop-actions">${button('mobile', '在地图上查看', icon('map') + ' 地图', 'text-btn', 'map')}${!a.done && !a.locked ? `${button('edit', `编辑${p.name}`, icon('edit') + ' 编辑', 'text-btn', a.id)}${button('move', `上移${p.name}`, icon('up'), 'icon-btn small-icon', a.id, 'data-direction="up"')}${button('move', `下移${p.name}`, icon('down'), 'icon-btn small-icon', a.id, 'data-direction="down"')}` : a.locked ? button('unlock', '查看锁定', icon('lock') + ' 查看锁定', 'text-btn', a.id) : ''}</div>` : ''}</div></article>`;
 }
 export function transportHTML(a, ctx) {
   const leg = a.leg;
   if (!leg) return '';
+  if (leg.status === 'sample') return `<div class="leg transport" data-leg="${esc(a.id)}"><span class="fixture-leg">${icon('walk')} 交通待核验 <small>示例地点</small></span></div>`;
   const fixture = ctx.state.route_source === 'fixture';
   const mode = leg.resolved_mode || 'walking';
   const name = fixture ? leg.mode : ({ walking: '步行', transit: '公交／地铁', subway: '地铁', driving: '打车／驾车' }[mode] || '步行');
@@ -65,7 +75,7 @@ function nextCard(ctx) {
   const a = ctx.rows.find(x => x.id === ctx.selected);
   if (!a) return `<div class="empty today-empty">${icon('map')}<h2>从一个想去的地方开始</h2><p>收藏地点，排进今天。</p>${button('mobile', '添加第一站', icon('plus') + ' 添加地点', 'primary', 'places')}</div>`;
   const p = ctx.place(a.place), editable = !ctx.readonly && !a.done && !a.locked;
-  return `<article class="next-card"><div class="next-top"><span class="eyebrow">${a.done ? '已完成' : a.locked ? '固定安排' : '当前安排'}</span>${timeButton(a, ctx)}</div><div class="next-content">${art(p, 90)}<div><h2>${esc(p.name)}</h2><p>${esc((p.area || ctx.state.city).split(' · ')[0])}</p><div class="inline-meta">${icon('clock')} ${a.duration} 分钟</div></div>${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}</div><div class="next-actions">${button('mobile', '在地图上查看', icon('map') + ' 看地图', 'secondary', 'map')}${editable ? button('extend', '调整后续安排', icon('plus') + ' 调整后续', 'primary', a.id) : button(a.locked && !ctx.readonly ? 'unlock' : 'detail', '查看安排', '查看安排', 'primary', a.id)}</div></article>`;
+  return `<article class="next-card"><div class="next-top"><span class="eyebrow">${a.done ? '已完成' : a.locked ? '固定安排' : '当前安排'}</span>${timeButton(a, ctx)}</div><div class="next-content">${art(p, 90)}<div><h2>${esc(p.name)}</h2><p>${esc((p.area || ctx.state.city).split(' · ')[0])}</p><div class="next-meta"><div class="inline-meta">${icon('clock')} ${a.duration} 分钟</div>${expenseBadge(a, ctx)}</div></div>${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}</div><div class="next-actions">${button('mobile', '在地图上查看', icon('map') + ' 看地图', 'secondary', 'map')}${editable ? button('extend', '调整后续安排', icon('plus') + ' 调整后续', 'primary', a.id) : button(a.locked && !ctx.readonly ? 'unlock' : 'detail', '查看安排', '查看安排', 'primary', a.id)}</div></article>`;
 }
 function today(ctx) {
   return `<section class="today-page" data-scroll="main" aria-label="行程工作台"><div class="page-heading"><div><span class="eyebrow">YOUR CITY, YOUR PACE</span><h1>今天，不赶路<span class="title-dot">.</span></h1></div>${button('undo', '撤回上次修改', icon('undo'), 'icon-btn', '', !ctx.undo || ctx.readonly ? 'disabled' : '')}</div>${daysHTML(ctx.state, ctx.day)}${nextCard(ctx)}<div class="section-heading"><h2>当天安排 <span>${ctx.rows.length} 站</span></h2>${button('mobile', '添加地点', icon('plus') + ' 加地点', 'text-btn', 'places')}</div>${ctx.state.route_source !== 'fixture' ? `<div id="route-status" class="route-status" role="status"><span id="route-message" class="sr-only">${esc(ctx.routeStatus)}</span><span id="route-hint">${routeHint(ctx.routeStatus)}</span>${button('routes-retry', '刷新交通', icon('refresh'), 'icon-btn small-icon')}</div>` : ''}${timeline(ctx)}<p class="source-note">${ctx.state.route_source === 'fixture' ? '成都样例 · 时间与费用为演示' : '交通时间为估算'} · 插画占位</p><div class="plan-bottom"><span>${ctx.rows.length ? range({ start: ctx.rows[0].start, end: ctx.rows.at(-1).end }) : '今天还没有安排'}</span><span>修改 v${ctx.state.version}</span></div></section>`;
@@ -81,18 +91,114 @@ function placeRows(found, ctx) {
 }
 function places(ctx) {
   const references = Object.keys(ctx.state.place_refs).map(ctx.place);
-  const found = ctx.placesFilter === 'saved' ? references.filter(p => ctx.state.favorites.includes(p.id)) : ctx.searchQuery ? ctx.searchResults : references;
-  return `<section class="places-page" data-scroll="main"><div class="page-heading"><div><span class="eyebrow">SAVE FIRST, PLAN LATER</span><h1>想去的地方<span class="title-dot">.</span></h1></div></div><p class="page-description">${esc(ctx.state.city)} · 先收藏，再排进某一天。</p><form id="search-form" class="real-search"><label class="search-box">${icon('search')}<input id="search" name="query" type="search" placeholder="找景点、茶馆或街区" aria-label="搜索真实地点" maxlength="80" value="${esc(ctx.searchQuery)}" required></label><button class="primary" type="submit">搜索</button></form><div class="filter-tabs">${button('places-filter', '全部地点', '全部地点', ctx.placesFilter === 'all' ? 'active' : '', 'all')}${button('places-filter', '我的收藏', icon('heart') + ' 我的收藏', ctx.placesFilter === 'saved' ? 'active' : '', 'saved')}</div><p id="search-message" class="search-feedback" role="status">${esc(ctx.searchMessage)}</p><div class="place-list shelf" id="search-results" data-scroll="places">${found.length ? placeRows(found, ctx) : `<div class="empty">${icon('search')}<h3>${ctx.placesFilter === 'saved' ? '还没有收藏' : ctx.searchQuery ? '暂时没有结果' : '找一个想去的地方'}</h3><p>${ctx.searchQuery ? '试试换一个关键词。' : '搜索后可以查看详情、收藏或排入行程。'}</p></div>`}</div><div class="batch-bar"><span id="selected-count">已选 ${ctx.checked.size} 个地点</span>${button('batch-add', '把选中地点排入行程', '排入某一天 ' + icon('arrow'), 'primary', '', ctx.readonly || !ctx.checked.size ? 'disabled' : '')}</div><p class="source-note">搜索与详情来自高德 · 插画占位</p></section>`;
+  const found = ctx.placesFilter === 'saved' ? references.filter(p => ctx.state.favorites.includes(p.id)) :
+    ctx.searchQuery ? ctx.searchResults : ctx.sampleMode ? ctx.samplePlaces : references;
+  return `<section class="places-page" data-scroll="main"><div class="page-heading"><div><span class="eyebrow">SAVE FIRST, PLAN LATER</span><h1>想去的地方<span class="title-dot">.</span></h1></div>${ctx.sampleMode ? '<span class="tag">示例地点</span>' : ''}</div>
+    <p class="page-description">${esc(ctx.state.city)} · 先收藏，再排进某一天。</p>
+    <form id="search-form" class="real-search"><label class="search-box">${icon('search')}<input id="search" name="query" type="search" placeholder="${ctx.sampleMode ? '找示例地点' : '找景点、茶馆或街区'}" aria-label="${ctx.sampleMode ? '搜索示例地点' : '搜索真实地点'}" maxlength="80" value="${esc(ctx.searchQuery)}" required></label><button class="primary" type="submit">搜索</button></form>
+    <div class="filter-tabs place-tabs">${button('places-filter', '全部地点', '全部地点', ctx.placesFilter === 'all' ? 'active' : '', 'all')}${button('places-filter', '我的收藏', icon('heart') + ' 我的收藏', ctx.placesFilter === 'saved' ? 'active' : '', 'saved')}${!ctx.readonly ? button('sample-places', ctx.sampleMode ? '切回高德搜索' : '使用示例地点', ctx.sampleMode ? '切回高德' : '示例地点', 'sample-switch', '', 'aria-pressed="' + ctx.sampleMode + '"') : ''}</div>
+    <p id="search-message" class="search-feedback" role="status">${esc(ctx.searchMessage)}</p>
+    <div class="place-list shelf" id="search-results" data-scroll="places">${found.length ? placeRows(found, ctx) :
+      `<div class="empty">${icon('search')}<h3>${ctx.placesFilter === 'saved' ? '还没有收藏' : ctx.searchQuery ? '暂时没有结果' : '找一个想去的地方'}</h3><p>${ctx.searchQuery ? '试试换一个关键词。' : '搜索后可以查看详情、收藏或排入行程。'}</p></div>`}</div>
+    <div class="batch-bar"><span id="selected-count">已选 ${ctx.checked.size} 个地点</span>${button('batch-add', '把选中地点排入行程', '排入某一天 ' + icon('arrow'), 'primary', '', ctx.readonly || !ctx.checked.size ? 'disabled' : '')}</div>
+    <p class="source-note">${ctx.sampleMode ? '示例地点没有真实地址或交通时长。' : '可搜索高德地点；示例地点单独标注。'} · 插画占位</p></section>`;
 }
-function costPreview() {
-  return `<section class="cost-page" data-scroll="main"><div class="page-heading"><div><span class="eyebrow">KNOW WHAT YOU SPEND</span><h1>花得明白<span class="title-dot">.</span></h1></div><span class="tag">演示</span></div><article class="budget-hero"><span>样例费用 · 每人</span><strong>¥195<small> / ¥600</small></strong><div class="budget-track"><span style="width:32.5%"></span></div><p>费用页面预览</p></article><div class="cost-split"><div><span>住宿 / 人</span><strong>¥120</strong></div><div><span>活动 / 人</span><strong>¥75</strong></div><div><span>补记支出</span><strong>¥0</strong></div></div><div class="section-heading"><h2>费用记录</h2><span class="tag neutral">样例</span></div><div class="expense-list"><div class="expense-item"><span class="expense-symbol">${icon('wallet')}</span><div><strong>已订住处 · 1 晚</strong><p>住宿 · 整组 ¥240</p></div><strong>¥120<small>/人</small></strong></div></div><p class="notice">此页为演示金额，尚未计入当前行程。</p></section>`;
+const money = fen => '¥' + formatYuan(fen / 100, 2);
+function expenseDetails(label, amountFen, shares = []) {
+  return `<details class="expense-split"><summary>${label}</summary>
+    <p>整笔金额 <strong>${money(amountFen)}</strong></p>
+    ${shares.length ? `<ul>${shares.map(({ person, amount_fen }) => `<li><span>${expensePersonLabel(person)}</span><strong>${money(amount_fen)}</strong></li>`).join('')}</ul>` : ''}
+  </details>`;
+}
+function expenseView(expense) {
+  const shares = expenseShares(expense);
+  const mine = expense.split ? (shares.find(share => share.person === 0)?.amount_fen ?? 0) : null;
+  return { expense, shares, mine };
+}
+function expenseRow({ name, info, mine, note, details }) {
+  return `<div class="expense-item"><span class="expense-symbol">${icon('wallet')}</span>
+    <div><strong>${esc(name)}</strong><p>${esc(info)}</p>${note ? `<p class="expense-note">${esc(note)}</p>` : ''}</div>
+    <strong class="personal-expense">${mine === null ? '待确认' : money(mine)}<small>我的份额</small></strong>${details || ''}
+  </div>`;
+}
+function recordedExpenseRow({ expense, mine, shares }, atPlace = false) {
+  const mode = expense.split?.mode;
+  const label = { self: '仅我自己', all: '全体同行人', selected: '指定分摊人' }[mode] || '未设置分账';
+  const detailLabel = shares.length > 1 ? label + ' · ' + shares.length + ' 人分摊' : label + ' · 查看金额';
+  return expenseRow({
+    name: atPlace ? expense.category : expense.name, info: atPlace ? expense.date : expense.category + ' · ' + expense.date,
+    mine, note: expense.note, details: expenseDetails(detailLabel, expense.amount_fen, shares),
+  });
+}
+function newestExpenses(records) {
+  return [...records].reverse().sort((a, b) => b.date.localeCompare(a.date));
+}
+export function placeExpenseRows(records) {
+  return newestExpenses(records).map(expense => recordedExpenseRow(expenseView(expense), true)).join('');
+}
+function budgetProgress(spent, budget) {
+  const remaining = budget - spent;
+  const status = remaining > 0 ? '剩余 ' + money(remaining) : remaining < 0 ? '超出 ' + money(-remaining) : '预算已用完';
+  if (!budget) return `<p>个人预算为 ¥0${spent ? ' · ' + status : ''}</p>`;
+  const percent = spent / budget * 100;
+  const width = Math.min(percent, 100);
+  const used = '已用 ' + formatYuan(remaining > 0 ? Math.min(percent, 99.99) : percent) + '%';
+  return `<div class="budget-track${remaining < 0 ? ' over-budget' : ''}" role="progressbar" aria-label="个人预算使用进度"
+    aria-valuemin="0" aria-valuemax="100" aria-valuenow="${width}" aria-valuetext="${used}，${status}"><span style="width:${width}%"></span></div>
+    <p>${used} · ${status}</p>`;
+}
+function costPage(ctx) {
+  const { state, readonly } = ctx;
+  const records = newestExpenses(state.expenses || []).map(expenseView);
+  const prior = state.paid.map(e => {
+    const amount = Math.round(e.amount * 100);
+    // The first participant gets a leftover cent, as in a new shared record.
+    return { entry: e, amount, mine: e.scope === 'group' ? Math.ceil(amount / state.party) : amount };
+  });
+  const priorSpent = prior.reduce((sum, r) => sum + r.mine, 0);
+  const spent = priorSpent + records.reduce((sum, r) => sum + (r.mine ?? 0), 0);
+  const budget = Math.round(state.budget * 100);
+  const unassigned = records.filter(r => r.mine === null).length;
+  const c = costs(state), expected = c.estimated + c.transport;
+  return `<section class="cost-page" data-scroll="main"><div class="page-heading"><div><span class="eyebrow">KNOW WHAT YOU SPEND</span><h1>花得明白<span class="title-dot">.</span></h1></div>${!readonly ? button('budget', '编辑每人预算', icon('edit'), 'icon-btn') : ''}</div>
+    <article class="budget-hero paid-summary"><span>我的实付 · 个人预算</span><strong><span class="personal-spent">${money(spent)}</span><small> / ${money(budget)}</small></strong>${budgetProgress(spent, budget)}</article>
+    <div class="section-heading"><h2>实付记录</h2>${readonly ? '' : button('expense', '记一笔支出', icon('plus') + ' 记一笔', 'text-btn')}</div>
+    ${unassigned ? `<p class="small muted">${unassigned} 笔旧记录的个人份额待确认，暂未计入。</p>` : ''}
+    <div class="expense-list">${records.length ? records.map(record => recordedExpenseRow(record)).join('') : '<div class="empty expense-empty"><h3>还没有新记账</h3><p>在这里或从地点详情记录实际支出。</p></div>'}</div>
+    ${prior.length ? `<details class="kept legacy-paid"><summary>原有已付 · 我的份额 ${money(priorSpent)}</summary>${prior.map(({ entry, amount, mine }) => expenseRow({
+      name: typeof entry.name === 'string' ? entry.name : '已付记录',
+      info: state.route_source === 'fixture' ? '成都样例' : '行程中已有记录',
+      mine, details: entry.scope === 'group' ? expenseDetails('按 ' + state.party + ' 人分摊', amount) : '',
+    })).join('')}</details>` : ''}
+    <div class="estimate-panel"><div><span>已知预计 / 人</span><strong>${expected || !c.unknown ? '¥' + formatYuan(expected) : '待核验'}</strong></div><p>${c.unknown ? `另有 ${c.unknown} 项费用待核验` : '当前未发现缺失金额'}${state.route_source === 'fixture' ? ' · 成都示例估算' : ''}</p></div>
+    <p class="notice">预算进度按我的实付份额计算。预计费用单独用于行程规划。</p></section>`;
 }
 function mapPage(ctx) {
   const a = ctx.rows.find(x => x.id === ctx.selected), p = a && ctx.place(a.place);
-  return `<section class="map-page" data-sheet="${ctx.sheet}" aria-label="互动地图"><div class="map-canvas" id="map-host"><div class="map-loading">正在打开地图…</div></div><div class="map-top"><div class="map-date">${ctx.state.days.map(d => button('day', `第${d.day}天`, `DAY ${d.day}`, d.day === ctx.day ? 'active' : '', String(d.day))).join('')}</div></div><div class="map-controls">${button('zoom', '放大地图', icon('plus'), 'icon-btn', 'in')}${button('zoom', '缩小地图', icon('minus'), 'icon-btn', 'out')}${button('zoom', '显示全部地点', icon('overview'), 'icon-btn', 'reset')}</div><div class="map-bottom-note"><span id="map-status">正在连接高德地图</span>${button('map-retry', '重新连接地图', icon('refresh'), 'icon-btn small-icon')}</div><section class="map-sheet" aria-label="地图行程面板"><div class="sheet-handle"><button type="button" class="grab-area" data-action="sheet" aria-label="展开或缩小行程面板"><span class="grab"></span><span>${ctx.sheet === 'expanded' ? '缩小行程' : ctx.sheet === 'collapsed' ? '展开行程' : '展开行程'} ${icon(ctx.sheet === 'expanded' ? 'down' : 'up')}</span></button></div>${p ? `<div class="sheet-selected">${art(p, 54)}<div><span class="eyebrow">当前选中 · ${range(a)}</span><h2>${esc(p.name)}</h2><p>${a.duration} 分钟 · ${esc(p.kind || '地点')}</p></div>${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}</div>` : '<div class="sheet-selected"><h2>今天还没有地点</h2></div>'}<div class="sheet-route-head"><span>DAY ${ctx.day} · ${ctx.rows.length} 站</span>${button('mobile', '添加地点', icon('plus') + ' 加地点', 'text-btn', 'places')}</div>${timeline(ctx, true)}</section><div class="map-legend sr-only">${ctx.state.route_source === 'fixture' ? '虚线只表示顺序' : '实线为高德路线，虚线为尚未取得路线的路段'}</div></section>`;
+  const collapsed = ctx.sheet === 'collapsed', expanded = ctx.sheet === 'expanded';
+  const dateButtons = ctx.state.days.map(d => button('day', `第${d.day}天`, `DAY ${d.day}<small>${esc(d.date.slice(5).replace('-', '.'))}</small>`, d.day === ctx.day ? 'active' : '', String(d.day), `aria-pressed="${d.day === ctx.day}"`)).join('');
+  return `<section class="map-page" data-sheet="${ctx.sheet}" aria-label="行程地图">
+    <div class="map-canvas" id="map-host"><div class="map-loading">正在打开地图…</div></div>
+    <div class="map-top"><div class="map-date" role="group" aria-label="地图日期">${dateButtons}</div></div>
+    <div class="map-controls" role="group" aria-label="地图工具">
+      ${button('zoom', '缩小地图', icon('minus'), 'icon-btn', 'out', 'title="缩小地图"')}
+      ${button('zoom', '放大地图', icon('plus'), 'icon-btn', 'in', 'title="放大地图"')}
+      ${button('zoom', '行程总览', icon('overview'), 'icon-btn', 'reset', 'title="行程总览"')}
+      ${button('zoom', '我的位置', icon('locate'), 'icon-btn', 'locate', 'title="我的位置" aria-pressed="false"')}
+    </div>
+    <div class="map-bottom-note"><span id="map-status" role="status">正在打开地图</span>${button('map-retry', '重新连接地图', icon('refresh'), 'icon-btn small-icon')}</div>
+    <section class="map-sheet" aria-label="地图行程面板">
+      <div class="sheet-handle">
+        <button type="button" class="grab-area" data-action="sheet" aria-expanded="${!collapsed}" aria-controls="sheet-body"><span class="grab" aria-hidden="true"></span><span>${expanded ? '缩小行程' : '展开行程'} ${icon(expanded ? 'down' : 'up')}</span></button>
+        ${collapsed ? '' : button('sheet', '收起行程', '收起 ' + icon('down'), 'sheet-collapse', 'collapsed')}
+      </div>
+      ${p ? `<div class="sheet-selected">${art(p, 54)}<div><span class="eyebrow">当前选中 · ${range(a)}</span><h2>${esc(p.name)}</h2><p>${a.duration} 分钟 · ${esc(p.kind || '地点')}</p></div>${button('detail', `${p.name}详情`, '详情 ' + icon('chevron'), 'secondary compact', a.id)}</div>` :
+        `<div class="sheet-selected"><div><h2>这天还没有地点</h2><p>添加地点后会显示在地图上</p></div>${button('mobile', '添加第一站', icon('plus') + ' 添加地点', 'compact primary', 'places')}</div>`}
+      <div id="sheet-body" ${collapsed ? 'hidden' : ''}>${p ? `<div class="sheet-route-head"><span>DAY ${ctx.day} · ${ctx.rows.length} 站</span>${button('mobile', '添加地点', icon('plus') + ' 加地点', 'text-btn', 'places')}</div>${timeline(ctx, true)}` : ''}</div>
+    </section></section>`;
 }
 export function shellHTML(ctx) {
   const view = ctx.mapFocus ? 'map' : ctx.tab;
   const title = ctx.state.title;
-  return `<div class="app-shell">${ctx.readonly ? '<div class="read-only">只读快照 <button data-action="copy">复制为我的行程</button></div>' : ''}<header class="app-header"><button class="brand" data-action="mobile" data-id="plan" aria-label="回到今日">${icon('arrow')}<span>慢行</span></button>${button('trips', '切换行程', esc(title) + icon('down'), 'trip-switch', '', ctx.readonly ? 'disabled' : '')}<span class="save-dot ${ctx.storageOK ? '' : 'failed'}" title="${ctx.readonly ? '只读快照' : ctx.storageOK ? '已保存到此浏览器' : '保存失败'}"></span>${button('more', '更多操作', icon('more'), 'icon-btn')}</header><main id="main" class="app-main ${view === 'map' ? 'is-map' : ''}">${view === 'plan' ? today(ctx) : view === 'map' ? mapPage(ctx) : view === 'places' ? places(ctx) : costPreview()}</main><nav class="bottom-nav" aria-label="主要页面">${[['plan', 'list', '今日'], ['map', 'map', '地图'], ['places', 'heart', '地点'], ['cost', 'wallet', '费用']].map(([id, glyph, label]) => button('mobile', label, icon(glyph) + `<span>${label}</span>`, id === view ? 'active' : '', id, `aria-current="${id === view ? 'page' : 'false'}"`)).join('')}</nav>${!ctx.online ? '<div class="offline-banner">当前离线 · 显示本机保存的行程</div>' : ''}</div>`;
+  return `<div class="app-shell">${ctx.readonly ? '<div class="read-only">只读快照 <button data-action="copy">复制为我的行程</button></div>' : ''}<header class="app-header"><button class="brand" data-action="mobile" data-id="plan" aria-label="回到今日">${icon('arrow')}<span>慢行</span></button>${button('trips', '切换行程', esc(title) + icon('down'), 'trip-switch', '', ctx.readonly ? 'disabled' : '')}<span class="save-dot ${ctx.storageOK ? '' : 'failed'}" title="${ctx.readonly ? '只读快照' : ctx.storageOK ? '已保存到此浏览器' : '保存失败'}"></span>${button('more', '更多操作', icon('more'), 'icon-btn')}</header><main id="main" class="app-main ${view === 'map' ? 'is-map' : ''}">${view === 'plan' ? today(ctx) : view === 'map' ? mapPage(ctx) : view === 'places' ? places(ctx) : costPage(ctx)}</main><nav class="bottom-nav" aria-label="主要页面">${[['plan', 'list', '今日'], ['map', 'map', '地图'], ['places', 'heart', '地点'], ['cost', 'wallet', '费用']].map(([id, glyph, label]) => button('mobile', label, icon(glyph) + `<span>${label}</span>`, id === view ? 'active' : '', id, `aria-current="${id === view ? 'page' : 'false'}"`)).join('')}</nav>${!ctx.online ? '<div class="offline-banner">当前离线 · 显示本机保存的行程</div>' : ''}</div>`;
 }

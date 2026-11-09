@@ -1,5 +1,6 @@
 import { newId } from './id.js';
 import { places as fixturePlaces, legacyInitial } from './fixtures.js';
+import { isExpense } from './expenses.js';
 
 export const clone = value => JSON.parse(JSON.stringify(value));
 const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,96}$/.test(value) && !['__proto__', 'prototype', 'constructor'].includes(value);
@@ -23,7 +24,7 @@ export function createTrip({ city, startDate, endDate, party = 2, title, dayStar
     title: title || `${city} · ${dates.length}天行程`, party,
     budget: 600, budget_scope: 'per_person_excluding_intercity', day: 1,
     days: dates.map((date, i) => ({ day: i + 1, date, start: i === 0 ? firstDayStart : dayStart, end: i === dates.length - 1 ? lastDayEnd : dayEnd })),
-    place_refs: {}, favorites: [], activities: [], paid: [],
+    place_refs: {}, favorites: [], activities: [], paid: [], expenses: [],
     route_source: 'amap', date_source: 'user_confirmed',
   };
   if (!isTrip(state)) throw Error('城市、人数或每日可用时段无效；人数限 1–20，每天结束时间须晚于开始时间');
@@ -69,6 +70,11 @@ export function isTrip(s) {
     if (a?.travel_mode !== undefined && !['auto', 'walking', 'transit', 'subway', 'driving'].includes(a.travel_mode) || a?.route_choice !== undefined && (!Number.isInteger(a.route_choice) || a.route_choice < 0 || a.route_choice > 2) || a?.planned_start !== undefined && (!minute(a.planned_start) || a.planned_start === 1440)) return false;
     if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !Number.isInteger(a.duration) || a.duration < 15 || a.duration > 1439 || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
     ids.add(a.id);
+  }
+  if (s.expenses !== undefined) {
+    const dates = new Set(s.days.map(d => d.date));
+    if (!Array.isArray(s.expenses) || s.expenses.length > 200 || !s.expenses.every(e => isExpense(e, dates)) ||
+        new Set(s.expenses.map(e => e.id)).size !== s.expenses.length) return false;
   }
   return Array.isArray(s.paid) && s.paid.length <= 200 && s.paid.every(c => c && finite(c.amount) && c.amount >= 0 && ['group', 'person'].includes(c.scope));
 }

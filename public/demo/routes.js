@@ -3,6 +3,9 @@ import { routeQuery, cachedRoute, travelMode } from './route-cache.js';
 import { livePlace, placeFailure } from './places-client.js';
 export function route(a, b, state, departure) {
   const fixture = !state || state.route_source === 'fixture';
+  if (fromSample(a, state) || fromSample(b, state)) {
+    return { minutes: null, mode: '未知', fare: null, status: 'sample', message: '该路段含示例地点，未查询真实交通。' };
+  }
   if (fixture) {
     const minutes = matrix[`${a.place}:${b.place}`] ?? null;
     return { minutes, mode: minutes === null ? '未知' : minutes > 20 ? '公共交通' : '步行', fare: null, steps: null, source: '自建合成 fixture · 2026-10-30' };
@@ -21,4 +24,8 @@ export function route(a, b, state, departure) {
     selection_reason: result?.selection_reason,
     time_note: result?.time_note, unsupported_time: result?.unsupported_time,
     source: chosen?.source || result?.source || null };
+}
+function fromSample(activity, state) {
+  const ref = state?.place_refs?.[activity.place];
+  return ref?.provider === 'fixture' && ref.id.startsWith('sample-');
 }

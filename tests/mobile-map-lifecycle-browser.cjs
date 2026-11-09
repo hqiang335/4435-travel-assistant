@@ -14,7 +14,6 @@ const base = process.env.DEMO_URL || 'http://127.0.0.1:4174';
     const gate = new Promise(resolve => release = resolve), loading = new Promise(resolve => started = resolve);
     await page.route('https://webapi.amap.com/maps?**', async route => { started(); await gate; await route.continue(); });
     await page.goto(base);
-    await page.getByRole('button', { name: '地图', exact: true }).click();
     await Promise.race([loading, new Promise((_, reject) => setTimeout(() => reject(Error('SDK request did not start')), 20000))]);
     await page.getByRole('button', { name: '今日', exact: true }).click();
     release(); await page.waitForFunction(() => !!window.AMap, null, { timeout: 30000 });

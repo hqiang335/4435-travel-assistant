@@ -1,11 +1,38 @@
+import { changeDiagramCamera, createDiagramCamera, keepDiagramSelectionVisible, renderDiagram } from './diagram-map.js';
+
 let lastTrip = null;
 let map = null, canvas = null, sdkPromise = null, selection = null, lastFit = null, markers = [], lines = [], details = new Map(), view = null, onPick = null, status = 'loading', message = '正在连接高德地图';
+let noMapConfig = false, diagramKey = '', diagramSelection = null, camera = createDiagramCamera(), diagramReason = '';
 export function mapState() { return { status, message }; }
 export function mapDetails(id) { return details.get(id); }
 function updateStatus(next, text) { status = next; message = text; const el = document.getElementById('map-status'); if (el) {
     el.textContent = text;
     el.dataset.status = next;
-} document.getElementById('map-host')?.setAttribute('data-status', next); }
+} const host = document.getElementById('map-host');
+    host?.setAttribute('data-status', next);
+    const page = host?.closest('.map-page');
+    if (page) {
+        page.dataset.mapStatus = next;
+        page.querySelector('[data-id="locate"]')?.setAttribute('aria-pressed', String(next === 'diagram' && camera.showPosition));
+    }
+}
+function showDiagram(reason, followSelection = true) {
+    const host = document.getElementById('map-host');
+    if (!host || !view) return;
+    const key = view.tripId + ':' + view.day;
+    if (key !== diagramKey) {
+        diagramKey = key;
+        diagramSelection = null;
+        camera = createDiagramCamera();
+    }
+    if (followSelection && diagramSelection !== view.selected) camera = keepDiagramSelectionVisible(camera, view);
+    diagramSelection = view.selected;
+    diagramReason = reason;
+    renderDiagram(host, view, camera, onPick);
+    const labels = { offline: '示意地图 · 离线查看', error: '高德暂不可用 · 示意地图' };
+    updateStatus('diagram', camera.showPosition ? '示意地图 · 蓝点为示例位置' : labels[reason] || '示意地图 · 虚线仅表示游览顺序');
+    host.closest('.map-page').dataset.diagramReason = reason;
+}
 async function sdk(config) {
     if (window.AMap)
         return window.AMap;
@@ -42,6 +69,7 @@ async function resolvePlaces(places) {
     }
 }
 function locationOf(p) {
+    if (!p) return null;
     if (p?.location && Number.isFinite(p.location.longitude) && Number.isFinite(p.location.latitude))
         return [p.location.longitude, p.location.latitude];
     const info = details.get(p.id);
@@ -110,22 +138,26 @@ function sync() {
     const missing = rows.filter(a => { const p = places.find(p => p.id === a.place); return p?.providerId && !locationOf(p); }).length;
     const real = view.routeSource !== 'fixture' && rows.some(a => a.leg?.polylines?.length);
     updateStatus(missing ? 'partial' : 'ready', missing ? `高德底图 · ${missing} 个地点位置待加载` : real ? '高德底图与路线 · 到达时间为预计值' : '高德底图 · 虚线仅表示顺序，交通待核验');
-    requestAnimationFrame(() => map.resize?.());
+    requestAnimationFrame(() => map?.resize?.());
 }
 export async function attachMap(host, data, pick) {
     view = data;
     onPick = pick;
     if (!host)
         return;
+    if (!navigator.onLine) {
+        showDiagram('offline');
+        return;
+    }
+    if (noMapConfig) {
+        showDiagram('unconfigured');
+        return;
+    }
     if (!canvas) {
         canvas = document.createElement('div');
         canvas.id = 'amap-canvas';
     }
-    host.appendChild(canvas);
-    if (!navigator.onLine) {
-        updateStatus('offline', '当前离线 · 只显示已保存行程，地图未更新');
-        return;
-    }
+    host.replaceChildren(canvas);
     if (map) {
         if (lastTrip !== data.tripId) {
             const centers = { '成都': [104.065, 30.657], '杭州': [120.155, 30.274], '南京': [118.797, 32.06] };
@@ -142,7 +174,9 @@ export async function attachMap(host, data, pick) {
     try {
         const response = await fetch('/api/map-config', { cache: 'no-store' }), config = await response.json();
         if (!config.enabled) {
-            updateStatus('unconfigured', '地图等待配置 · 行程编辑仍可使用');
+            noMapConfig = true;
+            showDiagram('unconfigured');
+            if (!document.getElementById('map-host')) status = 'idle';
             return;
         }
         const AMap = await sdk(config);
@@ -159,17 +193,29 @@ export async function attachMap(host, data, pick) {
             await resolvePlaces([...active.places.filter(p => !p.id.startsWith('amap-')), { id: 'chunxi', providerId: 'B001C8RQLM' }]);
         sync();
     }
-    catch (e) {
-        updateStatus('error', navigator.onLine ? e.message : '当前离线 · 地图未更新');
+    catch {
+        if (document.getElementById('map-host')) showDiagram(navigator.onLine ? 'error' : 'offline');
+        else status = 'idle';
     }
 }
-export function mapControl(type) { if (!map)
-    return; type === 'in' ? map.zoomIn() : type === 'out' ? map.zoomOut() : (lastFit = null, sync()); }
-export async function retryMap() { if (status !== 'ready') {
+export function mapControl(type) {
+    if (status === 'diagram') {
+        camera = changeDiagramCamera(camera, type);
+        showDiagram(diagramReason, false);
+        return type === 'locate' ? '已回到示例位置，缩放保持不变' : '';
+    }
+    if (type === 'locate') return map ? '此版本的定位为示意，真实定位尚未接入' : '地图正在加载，请稍候';
+    if (!map) return '地图正在加载，请稍候';
+    if (type === 'in') map.zoomIn();
+    else if (type === 'out') map.zoomOut();
+    else { lastFit = null; sync(); }
+    return '';
+}
+export async function retryMap() { if (status === 'starting') return; noMapConfig = false; if (status !== 'ready') {
     map?.destroy();
     map = null;
     sdkPromise = null;
 } if (view)
     await attachMap(document.getElementById('map-host'), view, onPick); }
-window.addEventListener('offline', () => { updateStatus('offline', '当前离线 · 只显示已保存行程，地图未更新'); });
+window.addEventListener('offline', () => { showDiagram('offline'); });
 window.addEventListener('online', () => { retryMap(); });
