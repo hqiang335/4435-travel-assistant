@@ -106,15 +106,33 @@ function sync() {
         markers.push(marker);
     }
     const draw = (path, dashed, mode) => {
-        const line = new window.AMap.Polyline({ path, strokeColor: mode === 'transit' ? '#3867a4' : '#41694f', strokeWeight: dashed ? 3 : 5, strokeStyle: dashed ? 'dashed' : 'solid', zIndex: dashed ? 20 : 30 });
+        const stroke = dashed ? {
+            strokeColor: '#638b7d', strokeOpacity: 0.86, strokeWeight: 3,
+            strokeStyle: 'dashed', strokeDasharray: [5, 7], zIndex: 20,
+        } : {
+            strokeColor: mode === 'transit' ? '#3589dc' : '#449dec', strokeWeight: 4,
+            strokeOpacity: 0.97, isOutline: true, outlineColor: '#f8fcff', borderWeight: 1, zIndex: 30,
+        };
+        const line = new window.AMap.Polyline({ path, ...stroke, lineCap: 'round', lineJoin: 'round' });
         lines.push(line); map.add(line);
     };
     if (view.routeSource === 'fixture') { if (coords.length > 1) draw(coords, true); }
     else for (let i = 1; i < rows.length; i++) {
         const leg = rows[i].leg;
         if (leg?.minutes !== null && leg?.polylines?.length) {
-            // Keep discontinuous provider segments separate; never bridge gaps with a road line.
-            for (const piece of leg.polylines) draw(piece.points, false, piece.mode);
+            // Draw adjacent steps together only when they share the same endpoint and mode.
+            let path = [], mode;
+            for (const piece of leg.polylines) {
+                const last = path.at(-1), first = piece.points[0];
+                if (last && mode === piece.mode && last[0] === first[0] && last[1] === first[1]) {
+                    path.push(...piece.points.slice(1));
+                } else {
+                    if (path.length) draw(path, false, mode);
+                    path = [...piece.points];
+                    mode = piece.mode;
+                }
+            }
+            draw(path, false, mode);
         } else {
             const from = locationOf(places.find(p => p.id === rows[i - 1].place)), to = locationOf(places.find(p => p.id === rows[i].place));
             if (from && to) draw([from, to], true);

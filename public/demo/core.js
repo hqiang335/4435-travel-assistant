@@ -11,7 +11,11 @@ export function place(id, state) {
     if (!ref)
         return null;
     const live = livePlace(id);
-    return { ...ref, area: ref.area || ref.city, ...(live ? { name: live.name, area: live.address || live.city, location: live.location, rating: live.rating, photos: live.photos, opening_hours: live.opening_hours, source: live.source } : {}) };
+    return { ...ref, area: ref.area || ref.city, ...(live ? {
+        name: live.name, area: live.address || live.city, address: live.address, district: live.district,
+        category: live.category, location: live.location, rating: live.rating, photos: live.photos,
+        opening_hours: live.opening_hours, source: live.source,
+    } : {}) };
 }
 export const time = n => n === null || n === undefined ? '待核验' : `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 export function schedule(state, day) {
