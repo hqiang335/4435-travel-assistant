@@ -1,6 +1,7 @@
 import { newId } from './id.js';
 import { places as fixturePlaces, legacyInitial } from './fixtures.js';
 import { isExpense } from './expenses.js';
+import { minimumStay, validArrangement } from './arrangements.js';
 
 export const clone = value => JSON.parse(JSON.stringify(value));
 const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,96}$/.test(value) && !['__proto__', 'prototype', 'constructor'].includes(value);
@@ -16,18 +17,20 @@ export function dateRange(start, end) {
   if (count < 1 || count > 14) throw Error('结束日期须不早于开始日期，本轮支持 1–14 天');
   return Array.from({ length: count }, (_, i) => new Date(Date.parse(start) + i * 86400000).toISOString().slice(0, 10));
 }
-export function createTrip({ city, startDate, endDate, party = 2, title, dayStart = 540, dayEnd = 1080, firstDayStart = dayStart, lastDayEnd = dayEnd }) {
+export function createTrip({ city, startDate, endDate, party = 2, title, dayStart = null, dayEnd = null, firstDayStart = null, lastDayEnd = null }) {
   const dates = dateRange(startDate, endDate);
   const state = {
     schema: 2, id: newId(), version: 1,
     city: typeof city === 'string' ? city.trim() : city, timezone: 'Asia/Shanghai', currency: 'CNY',
     title: title || `${city} · ${dates.length}天行程`, party,
     budget: 600, budget_scope: 'per_person_excluding_intercity', day: 1,
-    days: dates.map((date, i) => ({ day: i + 1, date, start: i === 0 ? firstDayStart : dayStart, end: i === dates.length - 1 ? lastDayEnd : dayEnd })),
+    days: dates.map((date, i) => ({ day: i + 1, date,
+      start: i === 0 && firstDayStart != null ? firstDayStart : dayStart,
+      end: i === dates.length - 1 && lastDayEnd != null ? lastDayEnd : dayEnd })),
     place_refs: {}, favorites: [], activities: [], paid: [], expenses: [],
     route_source: 'amap', date_source: 'user_confirmed',
   };
-  if (!isTrip(state)) throw Error('城市、人数或每日可用时段无效；人数限 1–20，每天结束时间须晚于开始时间');
+  if (!isTrip(state)) throw Error('城市、人数或每日时段无效；人数限 1–20，填写的结束时间须晚于开始时间');
   return state;
 }
 export function dayNumbers(state) { return state.days.map(d => d.day); }
@@ -57,7 +60,7 @@ export function migrateTrip(input) {
 export function initial(empty = false) { return migrateTrip(legacyInitial(empty)); }
 export function isTrip(s) {
   if (!s || s.schema !== 2 || !identifier(s.id) || !Number.isInteger(s.version) || s.version < 1 || !plainText(s.title) || !plainText(s.city, 30) || s.timezone !== 'Asia/Shanghai' || s.currency !== 'CNY' || !Number.isInteger(s.party) || s.party < 1 || s.party > 20 || !finite(s.budget) || s.budget < 0) return false;
-  if (!Array.isArray(s.days) || !s.days.length || s.days.length > 14 || s.days.some((d, i) => d?.day !== i + 1 || !validDate(d.date) || !minute(d.start) || !minute(d.end) || d.start >= d.end || (i > 0 && Date.parse(d.date) - Date.parse(s.days[i - 1].date) !== 86400000))) return false;
+  if (!Array.isArray(s.days) || !s.days.length || s.days.length > 14 || s.days.some((d, i) => d?.day !== i + 1 || !validDate(d.date) || (d.start !== null && !minute(d.start)) || (d.end !== null && !minute(d.end)) || (d.start !== null && d.end !== null && d.start >= d.end) || (i > 0 && Date.parse(d.date) - Date.parse(s.days[i - 1].date) !== 86400000))) return false;
   if (!s.place_refs || Array.isArray(s.place_refs) || typeof s.place_refs !== 'object' || Object.keys(s.place_refs).length > 200) return false;
   for (const [id, p] of Object.entries(s.place_refs)) {
     if (!identifier(id) || p?.id !== id || !plainText(p.name) || p.city !== s.city || p.coordinateSystem !== 'GCJ-02' || !['amap', 'fixture'].includes(p.provider) || (p.providerId !== null && (typeof p.providerId !== 'string' || !/^[A-Z0-9]{5,32}$/i.test(p.providerId)))) return false;
@@ -67,8 +70,10 @@ export function isTrip(s) {
   if (!Array.isArray(s.favorites) || s.favorites.length > 200 || !s.favorites.every(owns) || !Array.isArray(s.activities) || s.activities.length > 80) return false;
   const ids = new Set();
   for (const a of s.activities) {
-    if (a?.travel_mode !== undefined && !['auto', 'walking', 'transit', 'subway', 'driving'].includes(a.travel_mode) || a?.route_choice !== undefined && (!Number.isInteger(a.route_choice) || a.route_choice < 0 || a.route_choice > 2) || a?.planned_start !== undefined && (!minute(a.planned_start) || a.planned_start === 1440)) return false;
-    if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !Number.isInteger(a.duration) || a.duration < 15 || a.duration > 1439 || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
+    if (a?.travel_mode !== undefined && !['auto', 'walking', 'cycling', 'transit', 'subway', 'driving'].includes(a.travel_mode) ||
+        a?.bike_fare !== undefined && (a.travel_mode !== 'cycling' || !finite(a.bike_fare) || a.bike_fare < 0 || a.bike_fare > 1000) ||
+        a?.route_choice !== undefined && (!Number.isInteger(a.route_choice) || a.route_choice < 0 || a.route_choice > 2) || a?.planned_start !== undefined && (!minute(a.planned_start) || a.planned_start === 1440)) return false;
+    if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !Number.isInteger(a.duration) || a.duration < minimumStay(a) || a.duration > 1439 || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440)) || !validArrangement(a)) return false;
     ids.add(a.id);
   }
   if (s.expenses !== undefined) {
