@@ -75,3 +75,12 @@ test('quota failure leaves the previously saved library unchanged', () => {
   assert.throws(() => writeSavedTrip(store, next, null, s.version), /QuotaExceeded/);
   assert.equal(store.getItem(LIBRARY_KEY), raw);
 });
+
+// Phone previews use plain LAN HTTP, where randomUUID may not be exposed.
+test('LAN-generated IDs preserve unique valid trip identity without randomUUID', async () => {
+  const { newId } = await import('../public/demo/id.js');
+  const source = { getRandomValues: values => globalThis.crypto.getRandomValues(values) };
+  const ids = new Set(Array.from({ length: 50 }, () => newId(source)));
+  assert.equal(ids.size, 50);
+  for (const id of ids) assert.match(id, /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/);
+});

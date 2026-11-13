@@ -92,17 +92,21 @@ function sync() {
             if (from && to) draw([from, to], true);
         }
     }
-    const fitKey = day + ':' + rows.map(a => a.id).join(',');
-    if (fitKey !== lastFit && markers.length) {
-        map.setFitView(markers, false, [65, 45, 115, 45], 16);
+    const fitKey = day + ':' + rows.map(a => a.id).join(',') + ':' + JSON.stringify(view.padding);
+    const padding = view.padding || [65, 45, 115, 45], fitted = fitKey !== lastFit;
+    if (fitted && markers.length) {
+        map.setFitView(markers, false, padding, 16);
         lastFit = fitKey;
     }
-    if (selection !== selected) {
+    if (!fitted && selection !== selected) {
         const a = rows.find(a => a.id === selected), p = a && places.find(p => p.id === a.place), loc = p && locationOf(p);
-        if (loc)
-            map.panTo(loc);
-        selection = selected;
+        if (loc) {
+            const pixel = map.lngLatToContainer(loc), x = pixel.getX(), y = pixel.getY();
+            // Keep selected points above the sheet instead of centering underneath it.
+            if (x < padding[2] || x > canvas.clientWidth - padding[3] || y < padding[0] || y > canvas.clientHeight - padding[1]) map.setFitView(markers, false, padding, 16);
+        }
     }
+    selection = selected;
     const missing = rows.filter(a => { const p = places.find(p => p.id === a.place); return p?.providerId && !locationOf(p); }).length;
     const real = view.routeSource !== 'fixture' && rows.some(a => a.leg?.polylines?.length);
     updateStatus(missing ? 'partial' : 'ready', missing ? `高德底图 · ${missing} 个地点位置待加载` : real ? '高德底图与路线 · 到达时间为预计值' : '高德底图 · 虚线仅表示顺序，交通待核验');
@@ -142,13 +146,17 @@ export async function attachMap(host, data, pick) {
             return;
         }
         const AMap = await sdk(config);
-        if (!canvas.isConnected)
+        if (!canvas.isConnected) {
+            // The phone user may return to Today before the SDK has loaded.
+            updateStatus('idle', '点地图可重新打开');
             return;
+        }
+        const active = view || data;
         const centers = { '成都': [104.065, 30.657], '杭州': [120.155, 30.274], '南京': [118.797, 32.06] };
-        lastTrip = data.tripId;
-        map = new AMap.Map(canvas, { viewMode: '2D', zoom: centers[data.city] ? 12 : 4, center: centers[data.city] || [104, 35], resizeEnable: true, showIndoorMap: false });
-        if (data.city === '成都')
-            await resolvePlaces([...data.places.filter(p => !p.id.startsWith('amap-')), { id: 'chunxi', providerId: 'B001C8RQLM' }]);
+        lastTrip = active.tripId;
+        map = new AMap.Map(canvas, { viewMode: '2D', zoom: centers[active.city] ? 12 : 4, center: centers[active.city] || [104, 35], resizeEnable: true, showIndoorMap: false });
+        if (active.city === '成都')
+            await resolvePlaces([...active.places.filter(p => !p.id.startsWith('amap-')), { id: 'chunxi', providerId: 'B001C8RQLM' }]);
         sync();
     }
     catch (e) {

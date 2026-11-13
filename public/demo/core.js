@@ -1,3 +1,4 @@
+import { newId } from './id.js';
 import { places } from './fixtures.js';
 import { route } from './routes.js';
 export { route };
@@ -97,7 +98,7 @@ export function proposal(state, id, minutes = 45, strategy = 'shorten') { const 
     else
         rest.duration = Math.max(15, rest.duration - minutes);
 } const errors = validate(next, state); if (costs(next).known > state.budget)
-    errors.push('已知费用超过预算，请先调整预算或费用条件'); return { id: crypto.randomUUID(), base_version: state.version, next, errors, target: id, minutes, strategy, rest: rest?.id || null, created: Date.now() }; }
+    errors.push('已知费用超过预算，请先调整预算或费用条件'); return { id: newId(), base_version: state.version, next, errors, target: id, minutes, strategy, rest: rest?.id || null, created: Date.now() }; }
 export function applyProposal(state, p) { if (p.base_version !== state.version)
     throw new Error('方案已过期：行程已在另一处更新，请重新生成。'); const errors = validate(p.next, state); if (errors.length)
     throw new Error(errors.join('；')); if (p.errors?.length)

@@ -1,0 +1,200 @@
+{
+  "checked_date": "2026-11-06",
+  "branch": "task/mobile-today-integration",
+  "depends_on_pr": 40,
+  "design_source": {
+    "pr": 39,
+    "commit": "018c178ddcbbe4e96e8c5e87dbba930c295c74b7",
+    "selected": "A 今日慢行"
+  },
+  "unit_tests_passed": 64,
+  "production_build_passed": true,
+  "controlled_browser": {
+    "checked_at": "2026-11-06T08:55:43.146Z",
+    "passed": true,
+    "mode": "controlled API fixtures",
+    "checks": [
+      "old schema-1 trip migrates without changing its version, duration or recovery key",
+      "new multi-city three-day trip preserves the old trip; UUID generation works without randomUUID",
+      "real-client search/favorite/batch assignment uses schema-2 references; only requested walking mode is queried",
+      "compact manual mode menu and named AMap navigation retain the same endpoints",
+      "direct start/end editing recalculates, survives reload, remains unlocked, and supports persistent undo",
+      "preview/keep never writes the plan; accept persists and can be undone after reload",
+      "a known missed fixed appointment blocks saving and leaves the exact trip unchanged",
+      "failed route fetches explain/retry on demand without overwriting the saved plan",
+      "switching trips preserves both; the placeholder cost page cannot write demo amounts into a real trip",
+      "320/390/430px pages keep navigation visible without horizontal overflow; shared snapshots remain read-only until copied"
+    ],
+    "page_errors": [],
+    "route_modes_requested": [
+      "walking",
+      "driving"
+    ],
+    "actual_phone_tested": false
+  },
+  "live_browser": {
+    "checked_at": "2026-11-06T08:56:14.009Z",
+    "passed": true,
+    "mode": "live AMap backend; isolated mobile browser",
+    "checks": [
+      "actual POI search/detail/manual assignment and real walking routes reach the new mobile UI",
+      "manual driving and public transit use real route results; named AMap URI includes phone handoff flag",
+      "real-route duration edits recalculate subsequent times, persist on reload, and undo restores duration",
+      "actual AMap basemap/routes, selected markers and expandable mobile panel render together"
+    ],
+    "poi_responses": [
+      {
+        "path": "/api/places/search",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/search",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/search",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      }
+    ],
+    "route_responses": [
+      {
+        "mode": "walking",
+        "status": 200
+      },
+      {
+        "mode": "walking",
+        "status": 200
+      },
+      {
+        "mode": "driving",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "status": 200
+      },
+      {
+        "mode": "walking",
+        "status": 200
+      }
+    ],
+    "before": [
+      {
+        "id": "6b778aed-98b1-4c10-9148-d87b160ec80f",
+        "start": 540,
+        "end": 600,
+        "duration": 60
+      },
+      {
+        "id": "f2e49c86-8618-4b8a-994b-9f0c67cdf9b6",
+        "start": 668,
+        "end": 728,
+        "duration": 60,
+        "mode": "walking",
+        "minutes": 68,
+        "status": "ok"
+      },
+      {
+        "id": "123ef91b-f842-4a00-a330-126a9f493dc1",
+        "start": 815,
+        "end": 875,
+        "duration": 60,
+        "mode": "walking",
+        "minutes": 87,
+        "status": "ok"
+      }
+    ],
+    "after": [
+      {
+        "id": "6b778aed-98b1-4c10-9148-d87b160ec80f",
+        "start": 540,
+        "end": 600,
+        "duration": 60
+      },
+      {
+        "id": "f2e49c86-8618-4b8a-994b-9f0c67cdf9b6",
+        "start": 692,
+        "end": 782,
+        "duration": 90,
+        "mode": "transit",
+        "minutes": 92,
+        "status": "ok"
+      },
+      {
+        "id": "123ef91b-f842-4a00-a330-126a9f493dc1",
+        "start": 869,
+        "end": 929,
+        "duration": 60,
+        "mode": "walking",
+        "minutes": 87,
+        "status": "ok"
+      }
+    ],
+    "page_errors": [],
+    "actual_phone_tested": false,
+    "actual_native_app_opened": false
+  },
+  "cache": {
+    "checked_at": "2026-11-06T08:41:42.557Z",
+    "passed": true,
+    "controlled_reloads": 2,
+    "concurrent_asset_reads": 6,
+    "worker_errors": [],
+    "page_errors": [],
+    "cache_body_matches_source": true,
+    "saved_trip_unchanged_after_offline_reload": true,
+    "provider_and_api_cache_entries": 0,
+    "map_status": "高德底图 · 虚线仅表示顺序，交通待核验",
+    "map_proxy_failures": [],
+    "sdk_log_responses": [
+      {
+        "path": "/_AMapService/v3/log/init",
+        "status": 200
+      }
+    ],
+    "mobile_web_app_meta": true,
+    "other_console_errors": []
+  },
+  "limitations": [
+    "physical iOS/Android not tested",
+    "native AMap launch not tested",
+    "no production deploy or independent teammate review",
+    "photos are local illustration placeholders",
+    "cost page is an isolated static preview"
+  ],
+  "map_lifecycle": {
+    "checked_at": "2026-11-06T09:05:43.261Z",
+    "passed": true,
+    "actual_sdk": true,
+    "check": "leave map while SDK loads, then reopen; initialization recovers instead of getting stuck",
+    "page_errors": []
+  }
+}
