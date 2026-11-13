@@ -1,0 +1,64 @@
+{
+  "recorded_on": "2026-11-14",
+  "capture_date_in_filenames": "2026-11-13",
+  "source": "User supplied seven screenshots and a written test report in this chat",
+  "environment": {
+    "browser": "Chrome, confirmed by user",
+    "device_family": "iPhone inferred from iOS UI; exact model unreported",
+    "os_version": null,
+    "app_versions": null
+  },
+  "evidence_files": [
+    "微信图片_20261113235803_358_5.jpg",
+    "微信图片_20261113235806_362_5.jpg",
+    "微信图片_20261113235806_361_5.jpg",
+    "微信图片_20261113235802_357_5.jpg",
+    "微信图片_20261113235802_356_5.jpg",
+    "微信图片_20261113235804_359_5.jpg",
+    "微信图片_20261113235805_360_5.jpg"
+  ],
+  "results": [
+    {
+      "platform": "amap",
+      "target": "四川博物院",
+      "screenshot_observation": "m.amap.com shows matching place name, address 青华路5号 and map; location permission dialog visible",
+      "user_report": "Web page opens first; following page instructions opens the app",
+      "outcome": "mobile_web_identity_passed; guided_app_open_user_reported",
+      "limits": "No route calculation or native destination screenshot captured"
+    },
+    {
+      "platform": "dianping",
+      "target": "蜀大侠火锅(总府路全国总店)",
+      "screenshot_observation": "m.dianping.com shows matching branch, platform rating 4.4 and reference spend ¥94/人, with Open App button",
+      "user_report": "Other links open a page, then the app after another action",
+      "outcome": "mobile_web_identity_passed; guided_app_open_user_reported",
+      "limits": "No raw review API or redistribution permission follows from the screenshot"
+    },
+    {
+      "platform": "ctrip",
+      "target": "Previously supplied specific-place fallback links",
+      "user_report": "Included in the report that other links open the web page and can continue into an app",
+      "outcome": "user_reported_guided_access",
+      "limits": "Seven supplied screenshots do not separately establish a Ctrip address bar and native destination for each fallback"
+    },
+    {
+      "platform": "flyai_returned_links",
+      "targets": [
+        "四川博物院",
+        "锦舍酒店(春熙路太古里店)"
+      ],
+      "user_report": "Both require login in Chrome; login page leads to Taobao rather than Fliggy. Clicking in the reported WeChat context opens Fliggy mini-program.",
+      "screenshot_observation": "login.m.taobao.com login form and outfliggys.m.taobao.com location prompt; museum detail screen visible; Taobao clipboard prompt names Chrome",
+      "outcome": "browser_login_gated_taobao_route; wechat_mini_program_user_reported",
+      "limits": "Not an anonymous readable web fallback, and not evidence of a native Fliggy app deep link. Hotel post-login destination and independent return to the travel assistant are not separately captured."
+    }
+  ],
+  "acceptance": "Conditional external-place access on this device is usable per user report; do not continue treating all real-device access as untested. Preserve channel/login conditions.",
+  "not_tested": [
+    "Android",
+    "Uninstalled-app scenario",
+    "Exact OS/app versions",
+    "Return from each target into the integrated travel assistant with prior selection retained"
+  ],
+  "not_required_now": "No additional registration, provider contact or app uninstallation. Product button integration and return-state checks belong to E02."
+}
