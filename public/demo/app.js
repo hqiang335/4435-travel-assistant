@@ -4,16 +4,19 @@ import { openLibrary, readSavedTrip, readSavedUndo, writeSavedTrip, listSavedTri
 import { searchPlaces, fetchPlace, livePlace } from './places-client.js';
 import { ensureRoutes } from './routing.js';
 import { clearRouteCache } from './route-cache.js';
-import { shellHTML, icon, button, illustration, routeHint, placeExpenseRows } from './mobile-ui.js';
+import { shellHTML, icon, button, routeHint, placeExpenseRows, placeIdentity, placePhoto } from './mobile-ui.js';
 import { newId } from './id.js';
 import { createExpense, expenseCategories, expenseNoteLimit, expensePersonLabel, placeExpenses } from './expenses.js';
 import { samplePlaces } from './fixtures.js';
 let routeStatus = '', routeRevision = '', routeController = null, checkingChange = false, proposalSequence = 0;
-let lastSavedVersion = null, searchResults = [], searchQuery = '', searchMessage = '', searchAbort = null, searchSequence = 0;
+let lastSavedVersion = null, searchResults = [], searchQuery = '', submittedQuery = '', searchStatus = 'idle';
+let searchMessage = '', searchAbort = null, searchSequence = 0, addedPlaceIds = [];
 const KEY = LIBRARY_KEY;
 let placesFilter = 'all', sampleMode = false;
 const checkedPlaces = new Set(), scrollPositions = new Map();
 let renderedView = '', renderedTrip = '', renderedDay = 1;
+let expandedStop = null, moreReturn = null;
+let mapStopToReveal = null;
 
 let state, readonly = false, tab = 'plan', selected = 'a2', day = 1, undo = null, pending = null, mapFocus = false, storageOK = true, sheet = 'half', installEvent = null;
 const $ = s => document.querySelector(s);
@@ -43,6 +46,8 @@ function openTripView() {
     tab = 'plan';
     day = state.activities.length ? Math.min(...state.activities.map(a => a.day)) : state.days[0].day;
     selected = state.activities.find(a => a.day === day && !a.done)?.id;
+    expandedStop = null;
+    mapStopToReveal = null;
     mapFocus = state.activities.length > 0;
     sheet = 'half';
 }
@@ -140,12 +145,33 @@ async function commit(next, protect = true) {
 }
 function modal(title, body, footer = '') {
     const d = $('#modal');
+    if (d.dataset.panel === 'more') {
+        moreReturn = moreMenuPosition();
+        delete d.dataset.panel;
+    }
     d.setAttribute('aria-labelledby', 'dialog-title');
     d.innerHTML = `<div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2>${button('close', '关闭弹窗', icon('close'), 'icon-btn')}</div><div class="dialog-body">${body}<p class="form-feedback" role="alert"></p></div>${footer ? `<div class="dialog-footer">${footer}</div>` : ''}`;
     if (!d.open) d.showModal();
     document.body.classList.add('modal-open');
 }
-function close() { $('#modal').close(); document.body.classList.remove('modal-open'); }
+function close({ dismiss = false } = {}) {
+    const d = $('#modal');
+    if (!d.open) return;
+    if (!dismiss && reopenExpensePlace(d.querySelector('#expense-form'))) return;
+    const previous = moreReturn;
+    moreReturn = null;
+    if (!dismiss && previous) { showMore(previous); return; }
+    delete d.dataset.panel;
+    d.close();
+    document.body.classList.remove('modal-open');
+}
+function reopenExpensePlace(form, savedDate = '') {
+    const id = form?.dataset.place;
+    if (!id || form.dataset.trip !== state.id || !placeForView(id)) return false;
+    const activity = state.activities.find(a => a.id === form.dataset.activity);
+    void showPlace(id, activity, true, savedDate);
+    return true;
+}
 function expenseForm(placeId, activityId) {
     if (readonly) return;
     const p = placeId ? placeForView(placeId) : null;
@@ -155,7 +181,7 @@ function expenseForm(placeId, activityId) {
     const categories = expenseCategories.map(c => `<option>${c}</option>`).join('');
     const participants = Array.from({ length: state.party }, (_, i) =>
         `<label><input type="checkbox" name="participant" value="${i}">${expensePersonLabel(i)}</label>`).join('');
-    modal('记一笔', `<form id="expense-form" data-trip="${state.id}" data-version="${state.version}" data-place="${esc(placeId)}">
+    modal('记一笔', `<form id="expense-form" data-trip="${state.id}" data-version="${state.version}" data-place="${esc(placeId)}" data-activity="${esc(activityId)}">
       ${p ? `<div class="expense-context">${icon('map')}<div><span>关联地点</span><strong>${esc(p.name)}</strong></div></div>` : '<label class="field">费用名称<input name="name" maxlength="100" placeholder="例如：午餐" required></label>'}
       <label class="field">本笔实付金额（元）<input name="amount" type="number" inputmode="decimal" min="0.01" max="100000" step="0.01" placeholder="0.00" required></label>
       <div class="edit-row"><label class="field">类别<select name="category" required><option value="">请选择</option>${categories}</select></label><label class="field">日期<select name="date">${dateOptions}</select></label></div>
@@ -189,10 +215,9 @@ function saveExpense(element, form) {
         storageOK = true;
         pending = null;
         proposalSequence++;
-        close();
-        tab = 'cost';
-        mapFocus = false;
         render({ refresh: false });
+        if (reopenExpensePlace(element, record.date)) return;
+        close({ dismiss: true });
         toast('已保存这笔支出，可在费用页查看。');
     } catch (error) {
         toast(error.message === 'VERSION_CONFLICT' ? '行程已更新，请重新打开记账表单。' : error.message);
@@ -205,8 +230,12 @@ function editTime(id) {
     modal('调整时间', `<p class="time-place">${place(a.place).name}</p><form id="time-form" data-id="${id}"><div class="time-fields"><label class="field">开始时间<input type="time" name="start_time" value="${known ? time(a.start) : ''}" required></label><span>—</span><label class="field">结束时间<input type="time" name="end_time" value="${known && a.end < 1440 ? time(a.end) : ''}" required></label></div><input type="hidden" name="start_mode" value="${a.planned_start !== undefined || !known ? 'manual' : 'auto'}"><div class="time-summary"><span id="stay-duration">停留 ${a.duration} 分钟</span><button class="text-btn" type="button" data-action="time-auto" data-id="${id}">跟随上一站</button></div><p class="source-note">保存后，后续安排会随之调整。</p>${a.uncertain ? `<p class="notice">${esc(a.uncertainty_reason)}，到达时间暂未确定。</p>` : ''}</form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" form="time-form" type="submit">保存</button>`);
 }
 function viewContext() {
-    return { state, rows: schedule(state, day), day, selected, tab, mapFocus, sheet, undo, readonly, storageOK, routeStatus,
-        searchQuery, searchMessage, searchResults, placesFilter, sampleMode, samplePlaces: sampleMode ? samplePlaces(state.city) : [], checked: checkedPlaces, online: navigator.onLine,
+    const added = addedPlaceIds.map(id => state.activities.find(a => a.id === id)).filter(Boolean);
+    const firstAdded = added[0];
+    const addedPlace = firstAdded && { id: firstAdded.id, day: firstAdded.day,
+        name: added.length === 1 ? placeForView(firstAdded.place)?.name || '地点' : '已选的 ' + added.length + ' 个地点' };
+    return { state, rows: schedule(state, day), day, selected, expandedStop, tab, mapFocus, sheet, undo, readonly, storageOK, routeStatus,
+        searchQuery, searchStatus, searchMessage, searchResults, addedPlace, placesFilter, sampleMode, samplePlaces: sampleMode ? samplePlaces(state.city) : [], checked: checkedPlaces, online: navigator.onLine,
         mobile: /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1,
         place: placeForView };
 }
@@ -221,8 +250,16 @@ function render({ refresh = true } = {}) {
     if (!state.days.some(d => d.day === day)) day = state.days[0].day;
     const rows = schedule(state, day);
     if (!rows.some(a => a.id === selected)) selected = rows.find(a => !a.done)?.id || rows[0]?.id;
+    if (!rows.some(a => a.id === expandedStop)) expandedStop = null;
+    if (mapStopToReveal !== selected) mapStopToReveal = null;
     $('#app').innerHTML = shellHTML(viewContext());
     document.querySelectorAll('[data-scroll]').forEach(el => { el.scrollTop = scrollPositions.get(scrollKey(state.id, nextView, day, el.dataset.scroll)) || 0; });
+    const mapCard = mapStopToReveal && $('.map-sheet .timeline .stop.selected');
+    if (mapCard) {
+        const block = mapCard.offsetHeight > mapCard.parentElement.clientHeight ? 'start' : 'nearest';
+        mapCard.scrollIntoView({ block });
+        mapStopToReveal = null;
+    }
     const activeDate = $('[data-action="day"].active');
     if (activeDate) {
         const dateBar = activeDate.parentElement;
@@ -234,20 +271,23 @@ function render({ refresh = true } = {}) {
         if (cursor !== null) $('#search').setSelectionRange(cursor, cursor);
     }
     renderedView = nextView; renderedTrip = state.id; renderedDay = day;
-    const panelHeight = document.querySelector('.map-sheet')?.getBoundingClientRect().height || 0;
+    const mapPanel = $('.map-sheet');
+    const panelHeight = mapPanel?.getBoundingClientRect().height || 0;
+    if (sheet === 'half' && mapPanel) mapPanel.parentElement.style.setProperty('--sheet-size', panelHeight + 'px');
     void attachMap(document.getElementById('map-host'), { rows, places: Object.keys(state.place_refs).map(id => rawPlace(id, state)), selected, day,
         // AMap's avoid order is top, bottom, left, right.
         city: state.city, tripId: state.id, routeSource: state.route_source, padding: [80, panelHeight + 65, 35, 35] }, id => {
         selected = id;
+        mapStopToReveal = id;
+        if (expandedStop !== id) expandedStop = null;
         if (sheet === 'collapsed') sheet = 'half';
         render();
-        document.querySelector(`[data-card="${id}"]`)?.scrollIntoView({ block: 'nearest' });
     });
     if (refresh && !checkingChange) void refreshRoutes();
 }
 function detail(id, showExpenses = false) { const a = state.activities.find(a => a.id === id); if (a)
     showPlace(a.place, a, showExpenses); }
-async function showPlace(id, activity = null, showExpenses = false) {
+async function showPlace(id, activity = null, showExpenses = false, savedDate = '') {
     const p = placeForView(id), ref = state.place_refs[id];
     const providerId = ref?.providerId || p?.provider_id;
     if (!p) { toast('请重新搜索并选择地点'); return; }
@@ -262,32 +302,48 @@ async function showPlace(id, activity = null, showExpenses = false) {
           <div><strong id="place-expenses-title">地点支出</strong><span>${date ? '当天 · ' : ''}${countText}</span></div>
           ${readonly ? '' : button('expense', '为' + p.name + '记一笔', icon('wallet') + ' 记一笔', 'secondary', id, activity ? 'data-activity="' + esc(activity.id) + '"' : '')}
         </div>
+        ${savedDate ? '<p class="expense-saved" role="status">已保存这笔支出</p>' : ''}
         ${currentExpenses.length ? `<div class="place-expense-list">${placeExpenseRows(currentExpenses)}</div>` : ''}
-        ${otherExpenses.length ? `<details class="kept other-place-expenses"><summary>其他日期 · ${otherExpenses.length} 笔</summary>${placeExpenseRows(otherExpenses)}</details>` : ''}
+        ${otherExpenses.length ? `<details class="kept other-place-expenses" ${savedDate && savedDate !== date ? 'open' : ''}><summary>其他日期 · ${otherExpenses.length} 笔</summary>${placeExpenseRows(otherExpenses)}</details>` : ''}
     </section>`;
-    const renderDetails = (record, refresh = false) => {
+    const cached = livePlace(id) || (providerId && livePlace('amap-' + providerId));
+    const renderDetails = (record, refresh = false, problem = '') => {
         const source = record?.source, row = activity && schedule(state, activity.day).find(a => a.id === activity.id);
         const scrollTop = refresh ? $('#modal .dialog-body').scrollTop : 0;
         const openPanel = refresh ? $('#place-expenses') : null;
         const activeInPanel = openPanel?.contains(document.activeElement) ? document.activeElement : null;
-        const placeSource = source?.provider === 'amap' ? '地点资料：高德地图' :
-            ref?.id.startsWith('amap-') ? '地点资料待更新' : '演示样例';
-        modal(p.name, `<figure class="detail-image"><img class="detail-hero" src="${illustration(p)}" alt="${esc(p.name)}插画占位"><figcaption>插画占位</figcaption></figure>
-        <div class="detail-chips"><span class="tag">${esc(state.city)}</span>${activity?.locked ? '<span class="tag locked">固定安排</span>' : ''}</div>
-        <p class="detail-address">${esc(record?.address || p.area || state.city)}</p>${expensePanel}
+        const panelTop = activeInPanel ? openPanel.getBoundingClientRect().top : null;
+        const real = record?.provider === 'amap';
+        const fetched = real && source?.fetched_at && new Date(source.fetched_at);
+        const checked = fetched && Number.isFinite(fetched.getTime()) ? new Intl.DateTimeFormat('zh-CN', {
+            timeZone: state.timezone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+        }).format(fetched) : '';
+        const availability = !providerId ? '示例资料' : problem ? '等待重新查询' : '查询中';
+        const address = real ? record.address || '高德未提供地址' : ref?.area || (providerId ? '地址' + availability : p.area || state.city);
+        const retry = problem ? `<div class="place-detail-error" role="status"><span>${esc(problem)}${real ? ' · 显示上次查询结果' : ''}</span>
+          ${button(activity ? 'detail' : 'place-info', '重新查询地点详情', '重新查询', 'text-btn', activity?.id || id)}</div>` : '';
+        modal(record?.name || p.name, `${placePhoto(p, real ? record : null, '照片' + availability)}
+        <div class="detail-chips"><span class="tag">${esc([record?.city || state.city, record?.district].filter(Boolean).join(' · '))}</span>${activity?.locked ? '<span class="tag locked">固定安排</span>' : ''}</div>
+        <p class="detail-address">${esc(address)}</p>
+        <div class="place-source">${real ? `<strong>${esc(source?.attribution || '高德地图')}</strong>${checked ? `<time datetime="${esc(source.fetched_at)}">查询于 ${esc(checked)}</time>` : '<span>查询时间待核验</span>'}` :
+            providerId ? `<strong>高德地图</strong><span>${availability}</span>` : '<strong>示例地点</strong>'}</div>
+        ${activity ? expensePanel : ''}${retry}
         <div class="detail-facts">
-          <div><span>安排时间</span><strong>${row ? time(row.start) + '–' + time(row.end) : '尚未排入'}</strong></div>
-          <div><span>停留时长</span><strong>${activity?.duration || p.duration || 60} 分钟</strong></div>
-          <div><span>评分</span><strong>${record?.rating ?? '暂无资料'}</strong></div>
-          <div><span>开放时间</span><strong>${esc(record?.opening_hours || '暂无资料')}</strong></div>
+          ${row ? `<div><span>安排时间</span><strong>${time(row.start)}–${time(row.end)}</strong></div>
+          <div><span>停留时长</span><strong>${activity.duration} 分钟</strong></div>` : ''}
+          <div><span>评分</span><strong>${esc(real ? record.rating ?? '高德未提供评分' : availability)}</strong></div>
+          <div><span>开放时间</span><strong>${esc(real ? record.opening_hours || '高德未提供 · 待核验' : availability)}</strong></div>
         </div>
-        <details class="kept"><summary>来源与数据说明</summary><p>${placeSource}${source?.fetched_at ? ' · ' + esc(new Date(source.fetched_at).toLocaleString('zh-CN', { hour12: false })) : ''}</p><p>图像为插画，门票、房价及开放时间限制待核验。</p></details>`,
+        ${activity ? '' : expensePanel}
+        <details class="kept"><summary>地点资料说明</summary><p>${real ? '高德地点资料在本次浏览期间使用。重新打开详情时会查询更新。' : '可使用当前保存的地点名称和行程安排。'}</p><p>门票与房价以官方渠道为准。</p></details>`,
         `<button class="secondary" data-action="close">返回</button>${activity && !activity.done && !activity.locked && !readonly ? `<button class="primary" data-action="edit" data-id="${activity.id}">编辑安排</button>` : !activity && !readonly ? `<button class="primary" data-action="add" data-id="${id}">排入行程</button>` : ''}`);
         if (openPanel) $('#place-expenses').replaceWith(openPanel);
-        $('#modal .dialog-body').scrollTop = scrollTop;
+        const body = $('#modal .dialog-body');
+        body.scrollTop = scrollTop;
+        if (panelTop !== null) body.scrollTop += openPanel.getBoundingClientRect().top - panelTop;
         activeInPanel?.focus({ preventScroll: true });
     };
-    renderDetails(livePlace(id));
+    renderDetails(cached);
     if (showExpenses) {
         $('#place-expenses')?.focus({ preventScroll: true });
         $('#place-expenses')?.scrollIntoView({ block: 'start' });
@@ -298,11 +354,17 @@ async function showPlace(id, activity = null, showExpenses = false) {
             const result = await fetchPlace(state.city, providerId);
             if (state.id === tripId && $('#modal').open && $('#modal .dialog-body') === dialogBody) renderDetails(result.place, true);
         } catch (error) {
-            if (state.id === tripId && $('#modal').open && $('#modal .dialog-body') === dialogBody &&
-                (state.route_source !== 'fixture' || id.startsWith('amap-'))) toast(error.message);
+            if (state.id === tripId && $('#modal').open && $('#modal .dialog-body') === dialogBody) renderDetails(cached, true, error.message);
         }
     }
 }
+document.addEventListener('error', e => {
+    if (!e.target?.matches?.('img[data-place-photo]')) return;
+    const figure = e.target.closest('.detail-image');
+    e.target.hidden = true;
+    figure.querySelector('figcaption').hidden = true;
+    figure.querySelector('[data-photo-fallback]').hidden = false;
+}, true);
 function edit(id) { const a = state.activities.find(a => a.id === id); if (!a || a.done || a.locked || readonly)
     return; const arr = state.activities.filter(x => x.day === a.day); modal(`编辑 · ${place(a.place).name}`, `<form id="edit-form" data-id="${id}"><label class="field">停留时长（分钟）<input name="duration" type="number" min="15" max="1439" step="1" value="${a.duration}" required></label><div class="edit-row"><label class="field">安排在哪一天<select name="day">${dayNumbers(state).map(d => `<option value="${d}" ${a.day === d ? 'selected' : ''}>第 ${d} 天</option>`).join('')}</select></label><label class="field">当日位置<select name="position">${arr.map((x, i) => `<option value="${i}" ${x.id === id ? 'selected' : ''}>第 ${i + 1} 站</option>`).join('')}</select></label></div><p class="muted">保存后自动重算交通与时间；超过当天可用时段或赶不上预约时会提示。</p><label class="field">固定开始时间（可选）<input name="fixed_time" type="time"><span class="small muted">仅在你已确认预约等固定安排时填写；保存后锁定。</span></label><button type="button" class="danger" data-action="delete" data-id="${id}">移除这一站</button></form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" type="submit" form="edit-form">保存修改</button>`); }
 async function showProposal(id, minutes = 45, strategy = 'shorten') {
@@ -328,7 +390,10 @@ function performUndo() { if (!undo) {
 } if (undo.expected !== state.version) {
     toast('行程已更新，不能覆盖后续修改');
     return;
-} state = { ...undo.state, version: state.version + 1 }; undo = null; const saved = save(); close(); render(); if (saved)
+} state = { ...undo.state, version: state.version + 1 }; undo = null; const saved = save();
+    if ($('#modal').dataset.panel === 'more') showMore(moreMenuPosition());
+    else close();
+    render(); if (saved)
     toast('已恢复上一步；这是单次撤回，行程修改号继续增加。'); }
 function help() { modal('先走完一次小旅行', `<p>可以新建不同城市和天数的行程，在“候选地点”按城市搜索高德真实地点，查看详情后手动加入某天。</p><ol class="small"><li>新建会保留旧计划，可从“更多 → 我的本机行程”切换。</li><li>旧版成都计划会迁移，并保留原本的停留、锁定和修改号。</li><li>点起止时间可直接修改；交通条可去高德导航或切换方式。修改会先重查受影响交通，预约不自动移动。</li><li>“多停留”仍是规则演示，DeepSeek 尚未接入这个页面。</li></ol><div class="notice">行程保存在当前浏览器和网址。当前仅支持撤回上一次修改，修改号不是完整历史版本。分享是一份只读快照，后续修改不自动同步；D1 云端保存尚未接通。</div>`, `<button class="primary" data-action="close">开始体验</button>`); }
 function share() {
@@ -347,13 +412,17 @@ document.addEventListener('click', async (e) => { const el = e.target.closest('[
 } if (action === 'places-filter') { placesFilter = id; render(); }
 if (action === 'sample-places') {
     sampleMode = !sampleMode;
-    searchAbort?.abort();
-    searchSequence++;
-    searchQuery = '';
-    searchResults = [];
-    searchMessage = '';
-    checkedPlaces.clear();
-    placesFilter = 'all';
+    resetPlaceSearch();
+    render();
+}
+if (action === 'search-again') runSearch(submittedQuery);
+if (action === 'view-added-place') {
+    const activity = state.activities.find(a => a.id === id);
+    if (!activity) return;
+    day = activity.day;
+    selected = activity.id;
+    tab = 'plan';
+    mapFocus = false;
     render();
 }
 if (action === 'route-help') {
@@ -370,7 +439,8 @@ if (action === 'time-auto') {
 }
 if (action === 'batch-add') {
     if (!checkedPlaces.size) return;
-    modal('排入某一天', `<p>已选 ${checkedPlaces.size} 个地点</p><form id="batch-form"><label class="field">日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${d.day === day ? 'selected' : ''}>DAY ${d.day} · ${esc(d.date)}</option>`).join('')}</select></label><label class="field">每站停留（分钟）<input type="number" name="duration" value="60" min="15" max="1439" required></label></form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" type="submit" form="batch-form">排入行程</button>`);
+    const choices = [...checkedPlaces].map(placeForView).filter(Boolean);
+    modal('排入某一天', `<p>核对已选的 ${choices.length} 个地点</p><ul class="place-confirm-list">${choices.map(p => '<li>' + placeIdentity(p) + '</li>').join('')}</ul><form id="batch-form"><label class="field">日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${d.day === day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><label class="field">每站停留（分钟）<input type="number" name="duration" value="60" min="15" max="1439" required></label></form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" type="submit" form="batch-form">排入行程</button>`);
 }
 if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
     const a = state.activities.find(a => a.id === id);
@@ -379,10 +449,18 @@ if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
 } if (action === 'close') { proposalSequence++; close(); } if (action === 'help')
     help(); if (action === 'select') {
     selected = id;
-    render();
-    if (e.target.closest('svg') && !mapFocus) {
-        const card = document.querySelector(`[data-card="${id}"]`);
-        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const inToday = el.closest('.today-page');
+    if (inToday) {
+        const oldTop = el.closest('[data-card]').getBoundingClientRect().top;
+        expandedStop = expandedStop === id ? null : id;
+        render({ refresh: false });
+        const card = $(`.today-page [data-card="${CSS.escape(id)}"]`);
+        $('.today-page').scrollTop += card.getBoundingClientRect().top - oldTop;
+        if (expandedStop) card.scrollIntoView({ block: 'nearest' });
+        card.querySelector('.stop-pick').focus({ preventScroll: true });
+    } else {
+        if (expandedStop !== id) expandedStop = null;
+        render();
     }
 } if (action === 'day') {
     day = +id;
@@ -486,16 +564,20 @@ if (action === 'edit')
     next.favorites = next.favorites.includes(id) ? next.favorites.filter(x => x !== id) : [...next.favorites, id];
     await commit(next);
 } if (action === 'add') {
-    if (!placeForView(id)) { toast('请先选择地点'); return; }
-    modal('排入行程', `<p>${place(id).name}</p><form id="add-form" data-id="${id}"><label class="field">停留时间（分钟）<input type="number" name="duration" min="15" max="1439" step="1" value="${place(id).duration}" required></label><label class="field">选择日期<select name="day">${dayNumbers(state).map(d => `<option value="${d}" ${day === d ? 'selected' : ''}>第 ${d} 天</option>`).join('')}</select></label><p>默认加入当天末尾，保留末尾固定事项的位置；没有路线的组合保留待核验标记。</p></form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" form="add-form" type="submit">确认排入</button>`);
+    const p = placeForView(id);
+    if (!p) { toast('请先选择地点'); return; }
+    const cancel = el.closest('#modal') ? button('place-info', '返回地点详情', '返回详情', 'secondary', id) :
+        '<button class="secondary" data-action="close">取消</button>';
+    modal('排入行程', `<div class="place-confirm">${placeIdentity(p)}</div><form id="add-form" data-id="${esc(id)}"><label class="field">停留时间（分钟）<input type="number" name="duration" min="15" max="1439" step="1" value="${p.duration || 60}" required></label><label class="field">选择日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${day === d.day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><p>地点会排在当天末尾的固定事项之前。</p></form>`, cancel + '<button class="primary" form="add-form" type="submit">确认排入</button>');
 } if (action === 'budget') {
     modal('每人预算', `<form id="budget-form"><label class="field">预算上限（元 / 人）<input name="budget" type="number" min="0" max="100000" step="0.01" value="${state.budget}" required></label><p>为这趟 ${state.days.length} 天的行程设置个人上限。费用页按你实际分摊的支出显示预算进度。</p></form>`, `<button class="primary" form="budget-form" type="submit">保存预算</button>`);
 } if (action === 'rain') {
     showRainInfo();
 } if (action === 'rain-places') {
-    close();
+    close({ dismiss: true });
     tab = 'places';
     mapFocus = false;
+    resetPlaceSearch();
     searchQuery = '室内';
     render();
 } if (action === 'failure') {
@@ -529,7 +611,7 @@ if (action === 'edit')
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 } if (action === 'more') {
-    modal('更多', `<p class="small muted">${esc(state.city)} · ${state.days.length} 天 · 修改 v${state.version} · ${readonly ? '只读快照' : storageOK ? '已保存到此浏览器' : '保存失败，请导出备份'}</p><div class="tools-grid">${button('trips', '我的本机行程', icon('list') + ' 我的行程', '', '', readonly ? 'disabled' : '')}${button('new', '新建行程', icon('plus') + ' 新建行程', '', '', readonly ? 'disabled' : '')}${button('undo', '撤回上次修改', icon('undo') + ' 撤回上次修改', '', '', !undo || readonly ? 'disabled' : '')}${button('share', '分享只读快照', icon('arrow') + ' 分享快照')}${button('export', '导出行程备份', icon('wallet') + ' 导出备份')}${button('install', '添加到主屏幕', icon('plus') + ' 添加到主屏幕')}${button('budget', '行程预算', icon('wallet') + ' 行程预算', '', '', readonly ? 'disabled' : '')}${button('help', '使用与数据说明', icon('info') + ' 使用说明')}</div><details class="kept"><summary>演示工具</summary><div class="tools-grid">${button('reset', '打开成都样例', '打开成都样例', '', '', readonly ? 'disabled' : '')}${button('adjust', '规则调整', '规则调整', '', '', readonly ? 'disabled' : '')}${button('rain', '下雨调整演示', '下雨调整演示', '', '', readonly ? 'disabled' : '')}${button('failure', '模拟接口失败', '模拟接口失败')}</div></details>`);
+    showMore();
 } if (action === 'install')
     installApp(); if (action === 'adjust') {
     modal('调整一下今天的行程', `<p>当前选中：${esc(place(state.activities.find(a => a.id === selected)?.place)?.name || '暂无活动')}</p><form class="prompt" id="prompt-form"><input name="prompt" aria-label="调整需求" placeholder="这里多停留 30 分钟"><button class="primary" type="submit">查看建议</button></form><p class="muted">规则演示：识别额外停留分钟数；天气变化可返回候选地点手动调整。</p>`);
@@ -606,10 +688,7 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     const last = next.activities.findLastIndex(a => a.day === target);
     const position = last < 0 ? next.activities.length : next.activities[last].locked ? last : last + 1;
     next.activities.splice(position, 0, ...added);
-    if (await commit(next)) {
-        checkedPlaces.clear(); day = target; selected = added[0].id; tab = 'plan'; mapFocus = false;
-        close(); render(); toast('已排入行程。');
-    }
+    if (await commit(next)) finishPlaceAdd(added);
     return;
 } if (f.id === 'time-form') {
     const minute = value => { if (!/^\d{2}:\d{2}$/.test(value)) return NaN; const [h, m] = value.split(':').map(Number); return h * 60 + m; };
@@ -640,16 +719,7 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     if (!ensurePlaceReference(a.place, next)) return;
     const last = next.activities.findLastIndex(a => a.day === d);
     next.activities.splice(last < 0 ? next.activities.length : next.activities[last].locked ? last : last + 1, 0, a);
-    if (await commit(next)) {
-        selected = a.id;
-        day = d;
-        tab = 'plan';
-        sheet = 'half';
-        close();
-        mapFocus = false;
-        render();
-        toast('已添加，交通与后续时间已自动重算。');
-    }
+    if (await commit(next)) finishPlaceAdd([a]);
 } if (f.id === 'budget-form') {
     const next = clone(state);
     next.budget = +form.get('budget');
@@ -684,10 +754,50 @@ window.addEventListener('storage', e => { if (e.key !== KEY || readonly || !e.ne
 catch { } });
 render();
 hydratePlaces();
-$('#modal').addEventListener('close', () => document.body.classList.remove('modal-open'));
+$('#modal').addEventListener('cancel', e => {
+    e.preventDefault();
+    proposalSequence++;
+    close();
+});
+function moreMenuPosition() {
+    const d = $('#modal');
+    return {
+        toolsOpen: d.querySelector('.more-tools').open,
+        scrollTop: d.querySelector('.dialog-body').scrollTop,
+        action: d.contains(document.activeElement) ? document.activeElement.dataset.action : undefined,
+    };
+}
+function showMore(previous = null) {
+    const d = $('#modal');
+    delete d.dataset.panel;
+    modal('更多', `<p class="small muted">${esc(state.city)} · ${state.days.length} 天 · 修改 v${state.version} · ${readonly ? '只读快照' : storageOK ? '已保存到此浏览器' : '保存失败，请导出备份'}</p>
+    <div class="tools-grid">
+      ${button('trips', '我的本机行程', icon('list') + ' 我的行程', '', '', readonly ? 'disabled' : '')}
+      ${button('new', '新建行程', icon('plus') + ' 新建行程', '', '', readonly ? 'disabled' : '')}
+      ${button('undo', '撤回上次修改', icon('undo') + ' 撤回上次修改', '', '', !undo || readonly ? 'disabled' : '')}
+      ${button('share', '分享只读快照', icon('arrow') + ' 分享快照')}
+      ${button('export', '导出行程备份', icon('wallet') + ' 导出备份')}
+      ${button('install', '添加到主屏幕', icon('plus') + ' 添加到主屏幕')}
+      ${button('budget', '行程预算', icon('wallet') + ' 行程预算', '', '', readonly ? 'disabled' : '')}
+      ${button('help', '使用与数据说明', icon('info') + ' 使用说明')}
+    </div>
+    <details class="kept more-tools"><summary>演示工具</summary><div class="tools-grid">
+      ${button('reset', '打开成都样例', '打开成都样例', '', '', readonly ? 'disabled' : '')}
+      ${button('adjust', '规则调整', '规则调整', '', '', readonly ? 'disabled' : '')}
+      ${button('rain', '下雨调整演示', '下雨调整演示', '', '', readonly ? 'disabled' : '')}
+      ${button('failure', '模拟接口失败', '模拟接口失败')}
+    </div></details>`);
+    d.dataset.panel = 'more';
+    if (previous) {
+        d.querySelector('.more-tools').open = previous.toolsOpen;
+        d.querySelector('.dialog-body').scrollTop = previous.scrollTop;
+        const target = previous.action && d.querySelector(`[data-action="${CSS.escape(previous.action)}"]:not([disabled])`);
+        (target || d.querySelector('[data-action="close"]')).focus({ preventScroll: true });
+    }
+}
 function installApp() { if (installEvent) {
     installEvent.prompt();
-    installEvent.userChoice.finally(() => { installEvent = null; close(); });
+    installEvent.userChoice.finally(() => { installEvent = null; });
     return;
 } const ios = /iPhone|iPad|iPod/.test(navigator.userAgent); modal('把慢行放到主屏幕', `<p>${ios ? '在 Safari 中打开此链接，点分享按钮，再选择“添加到主屏幕”。' : '打开浏览器菜单，选择“安装应用”或“添加到主屏幕”。若没有此项，可换用 Chrome 或系统浏览器。'}</p><p>安装后可从桌面图标进入；行程保存在此设备。离线仅查看已保存的行程，地图与外部数据需要网络。</p>`, `<button class="primary" data-action="close">知道了</button>`); }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
@@ -745,13 +855,9 @@ function openNewTrip(next) {
     pending = null;
     openTripView();
     sampleMode = false;
-    searchResults = [];
-    checkedPlaces.clear();
-    placesFilter = 'all';
-    searchQuery = '';
-    searchMessage = '';
+    resetPlaceSearch();
     storageOK = true;
-    close();
+    close({ dismiss: true });
     render();
     hydratePlaces();
     toast('已创建行程，旧计划仍保留。');
@@ -780,12 +886,8 @@ function switchTrip(id) {
         pending = null;
         openTripView();
         sampleMode = false;
-        searchResults = [];
-        checkedPlaces.clear();
-        placesFilter = 'all';
-        searchQuery = '';
-        searchMessage = '';
-        close();
+        resetPlaceSearch();
+        close({ dismiss: true });
         render();
         hydratePlaces();
     }
@@ -808,6 +910,25 @@ function ensurePlaceReference(id, draft) {
     draft.place_refs[id] = placeReference(candidate, draft.city);
     return true;
 }
+function resetPlaceSearch() {
+    searchAbort?.abort();
+    searchSequence++;
+    searchQuery = submittedQuery = searchMessage = '';
+    searchStatus = 'idle';
+    searchResults = addedPlaceIds = [];
+    checkedPlaces.clear();
+    placesFilter = 'all';
+}
+function finishPlaceAdd(added) {
+    addedPlaceIds = added.map(a => a.id);
+    added.forEach(a => checkedPlaces.delete(a.place));
+    day = added[0].day;
+    selected = added[0].id;
+    tab = 'places';
+    mapFocus = false;
+    close();
+    render();
+}
 async function runSearch(query) {
     if (!query.trim()) {
         toast('请输入地点关键词');
@@ -816,13 +937,16 @@ async function runSearch(query) {
     searchAbort?.abort();
     searchAbort = new AbortController();
     const sequence = ++searchSequence, tripId = state.id;
-    searchQuery = query;
+    searchQuery = submittedQuery = query.trim();
+    searchStatus = 'loading';
     placesFilter = 'all';
     checkedPlaces.clear();
+    addedPlaceIds = [];
     searchMessage = '正在查询高德…';
     searchResults = [];
     if (sampleMode) {
         searchResults = samplePlaces(state.city).filter(p => (p.name + p.kind).includes(query.trim()));
+        searchStatus = searchResults.length ? 'ok' : 'empty';
         searchMessage = searchResults.length ? `找到 ${searchResults.length} 个示例地点` : '没有匹配的示例地点，试试“公园”。';
         render();
         return;
@@ -833,13 +957,16 @@ async function runSearch(query) {
         if (sequence !== searchSequence || state.id !== tripId)
             return;
         searchResults = result.candidates;
-        searchMessage = result.candidates.length ? `找到 ${result.candidates.length} 个地点` : '没有匹配地点，请换一个关键词。';
+        searchStatus = result.status || (searchResults.length > 1 ? 'ambiguous' : searchResults.length ? 'ok' : 'empty');
+        searchMessage = searchResults.length ? `找到 ${searchResults.length} 个地点${searchStatus === 'ambiguous' ? ' · 请核对区和地址' : ''}` :
+            result.rejected_count ? '高德返回的候选里没有可确认的本市地点。' : '没有匹配地点，请换一个关键词。';
     }
     catch (error) {
         if (error.name === 'AbortError')
             return;
         if (sequence !== searchSequence || state.id !== tripId)
             return;
+        searchStatus = 'error';
         searchMessage = error.message;
     }
     finally {

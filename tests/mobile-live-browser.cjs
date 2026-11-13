@@ -7,7 +7,7 @@ const directory = 'qa/mobile-today';
 const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 (async () => {
   fs.mkdirSync(directory, { recursive: true });
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined, headless: true });
   const errors = [], routes = [], poiResponses = [], checks = [];
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'zh-CN',
@@ -48,7 +48,8 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
       assert.match(await page.locator('#modal').innerText(), /杭州/);
       await page.locator('#modal [data-action="add"]').click();
       await page.locator('[form="add-form"]').click();
-      await page.waitForFunction(() => !document.querySelector('#modal').open, null, { timeout: 70000 }); await ready();
+      await page.waitForFunction(() => !document.querySelector('#modal').open, null, { timeout: 70000 });
+      await page.getByRole('button', { name: '查看第 1 天' }).click(); await ready();
       console.log('real UI: searched, inspected and added ' + query);
     }
     let before = await snapshot();
