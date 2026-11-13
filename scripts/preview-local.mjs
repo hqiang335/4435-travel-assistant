@@ -3,6 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { handleMapRequest } from '../lib/map-service.mjs';
 import { handlePlaceRequest } from '../lib/place-service.mjs';
+import { handleRouteRequest } from '../lib/route-service.mjs';
 try {
  for (const line of (await readFile(new URL('../.env.local', import.meta.url), 'utf8')).split('\n')) {
   if (!line.trim() || line.trim().startsWith('#')) continue;
@@ -18,7 +19,7 @@ http.createServer(async (req, res) => {
  try {
   const url = new URL(req.url, `http://127.0.0.1:${port}`);
   const request = new Request(url, { method: req.method, headers: req.headers });
-  const apiResponse = await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
+  const apiResponse = await handleRouteRequest(request, process.env) || await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
   if (apiResponse) { res.writeHead(apiResponse.status, Object.fromEntries(apiResponse.headers)); res.end(Buffer.from(await apiResponse.arrayBuffer())); return; }
   if (url.pathname === '/') { res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' }); res.end(html); return; }
   const path = resolve(root, '.' + decodeURIComponent(url.pathname));

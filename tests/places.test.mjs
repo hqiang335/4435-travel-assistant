@@ -61,3 +61,9 @@ test('detail validates the returned ID, and rate limits repeated requests', asyn
   for (let i = 0; i < 31; i++) last = await handlePlaceRequest(request('search?city=杭州&q=西湖', { headers: { 'CF-Connecting-IP': 'rate-limit-test' } }), env, async () => Response.json({ status: '1', pois: [] }));
   assert.equal(last.status, 429);
 });
+test('short QPS rejection is retryable, while daily quota rejection is not automatically retried', async () => {
+  const r = await handlePlaceRequest(request('search?city=杭州&q=西湖'), env, async () => Response.json({ status: '0', infocode: '10021' }));
+  assert.equal(r.status, 429); assert.equal(r.headers.get('Retry-After'), '1'); assert.equal((await r.json()).retry_after_seconds, 1);
+  const quota = await handlePlaceRequest(request('search?city=杭州&q=西湖'), env, async () => Response.json({ status: '0', infocode: '10003' }));
+  assert.equal(quota.headers.get('Retry-After'), null); assert.equal((await quota.json()).retry_after_seconds, undefined);
+});
