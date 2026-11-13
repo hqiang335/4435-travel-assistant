@@ -1,0 +1,274 @@
+{
+  "checked_date": "2026-11-13",
+  "baseline": "215667b64e80325d906301c4102d77f9bd88472c",
+  "merged_prs": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "unit_tests_passed": 67,
+  "production_build_passed": true,
+  "design_browser_assertions": 100,
+  "diagram_browser_widths": [
+    320,
+    390
+  ],
+  "controlled_browser": {
+    "checked_at": "2026-11-13T07:29:33.654Z",
+    "passed": true,
+    "mode": "controlled API fixtures",
+    "checks": [
+      "old schema-1 trip migrates without changing its version, duration or recovery key",
+      "new multi-city three-day trip preserves the old trip; UUID generation works without randomUUID",
+      "same-name candidates retain their own district and address; missing data, empty results and retry have separate states",
+      "real-client search/favorite/batch assignment uses schema-2 references; only requested walking mode is queried",
+      "compact manual mode menu and named AMap navigation retain the same endpoints",
+      "direct start/end editing recalculates, survives reload, remains unlocked, and supports persistent undo",
+      "preview/keep never writes the plan; accept persists and can be undone after reload",
+      "a known missed fixed appointment blocks saving and leaves the exact trip unchanged",
+      "failed route fetches explain/retry on demand without overwriting the saved plan",
+      "switching trips preserves both; opening the expense page does not create records",
+      "320/390/430px pages keep navigation visible without horizontal overflow; shared snapshots remain read-only until copied"
+    ],
+    "page_errors": [],
+    "route_modes_requested": [
+      "walking",
+      "driving"
+    ],
+    "actual_phone_tested": false
+  },
+  "live_places": {
+    "verified_at": "2026-11-13T07:30:04.625Z",
+    "city": "杭州",
+    "points": [
+      {
+        "keyword": "西湖",
+        "name": "杭州西湖风景名胜区",
+        "source": "高德地图",
+        "checked_at": "2026-11-13T07:29:54.078Z",
+        "city_confirmed": true,
+        "search_detail_id_matches": true,
+        "photo": "已显示",
+        "rating": "已显示",
+        "opening_hours": "已显示",
+        "width": 390
+      },
+      {
+        "keyword": "灵隐寺",
+        "name": "灵隐寺",
+        "source": "高德地图",
+        "checked_at": "2026-11-13T07:29:55.365Z",
+        "city_confirmed": true,
+        "search_detail_id_matches": true,
+        "photo": "未返回",
+        "rating": "已显示",
+        "opening_hours": "已显示",
+        "width": 320
+      },
+      {
+        "keyword": "雷峰塔",
+        "name": "雷峰塔景区",
+        "source": "高德地图",
+        "checked_at": "2026-11-13T07:29:56.830Z",
+        "city_confirmed": true,
+        "search_detail_id_matches": true,
+        "photo": "未返回",
+        "rating": "已显示",
+        "opening_hours": "已显示",
+        "width": 390
+      },
+      {
+        "keyword": "河坊街",
+        "name": "河坊街",
+        "source": "高德地图",
+        "checked_at": "2026-11-13T07:29:58.139Z",
+        "city_confirmed": true,
+        "search_detail_id_matches": true,
+        "photo": "已显示",
+        "rating": "未返回",
+        "opening_hours": "待核验",
+        "width": 320
+      },
+      {
+        "keyword": "杭州东站",
+        "name": "杭州东站",
+        "source": "高德地图",
+        "checked_at": "2026-11-13T07:29:59.430Z",
+        "city_confirmed": true,
+        "search_detail_id_matches": true,
+        "photo": "已显示",
+        "rating": "未返回",
+        "opening_hours": "已显示",
+        "width": 390
+      }
+    ],
+    "saved_after_reload": true,
+    "cross_city_http": 404,
+    "real_map_tiles_received": true,
+    "real_map_pins_tappable_at": [
+      320,
+      390
+    ],
+    "page_errors": []
+  },
+  "live_routes": {
+    "checked_at": "2026-11-13T07:49:46.089Z",
+    "passed": true,
+    "mode": "live AMap backend; isolated mobile browser",
+    "checks": [
+      "actual POI search/detail/manual assignment and real walking routes reach the new mobile UI",
+      "manual driving and public transit use real route results; named AMap URI includes phone handoff flag",
+      "real-route duration edits recalculate subsequent times, persist on reload, and undo restores duration",
+      "actual AMap basemap/routes, selected markers and expandable mobile panel render together"
+    ],
+    "poi_responses": [
+      {
+        "path": "/api/places/search",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/search",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/search",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      },
+      {
+        "path": "/api/places/detail",
+        "status": 200
+      }
+    ],
+    "route_responses": [
+      {
+        "mode": "walking",
+        "status": 200
+      },
+      {
+        "mode": "walking",
+        "status": 200
+      },
+      {
+        "mode": "driving",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "status": 200
+      },
+      {
+        "mode": "transit",
+        "status": 200
+      },
+      {
+        "mode": "walking",
+        "status": 200
+      }
+    ],
+    "before": [
+      {
+        "id": "bea6f8fe-f2e0-4ff1-a16b-793cf1f515cc",
+        "start": 540,
+        "end": 600,
+        "duration": 60
+      },
+      {
+        "id": "08a85fa5-f050-47b3-a82c-afbc19a4aac1",
+        "start": 668,
+        "end": 728,
+        "duration": 60,
+        "mode": "walking",
+        "minutes": 68,
+        "status": "ok"
+      },
+      {
+        "id": "b8852357-5446-4605-8388-7042391dc10d",
+        "start": 815,
+        "end": 875,
+        "duration": 60,
+        "mode": "walking",
+        "minutes": 87,
+        "status": "ok"
+      }
+    ],
+    "after": [
+      {
+        "id": "bea6f8fe-f2e0-4ff1-a16b-793cf1f515cc",
+        "start": 540,
+        "end": 600,
+        "duration": 60
+      },
+      {
+        "id": "08a85fa5-f050-47b3-a82c-afbc19a4aac1",
+        "start": 692,
+        "end": 782,
+        "duration": 90,
+        "mode": "transit",
+        "minutes": 92,
+        "status": "ok"
+      },
+      {
+        "id": "b8852357-5446-4605-8388-7042391dc10d",
+        "start": 869,
+        "end": 929,
+        "duration": 60,
+        "mode": "walking",
+        "minutes": 87,
+        "status": "ok"
+      }
+    ],
+    "page_errors": [],
+    "actual_phone_tested": false,
+    "actual_native_app_opened": false
+  },
+  "cache": {
+    "checked_at": "2026-11-13T07:31:22.749Z",
+    "passed": true,
+    "controlled_reloads": 2,
+    "concurrent_asset_reads": 6,
+    "worker_errors": [],
+    "page_errors": [],
+    "cache_body_matches_source": true,
+    "saved_trip_unchanged_after_offline_reload": true,
+    "provider_and_api_cache_entries": 0,
+    "map_status": "高德底图 · 虚线仅表示顺序，交通待核验",
+    "map_proxy_failures": [],
+    "sdk_log_responses": [
+      {
+        "path": "/_AMapService/v3/log/init",
+        "status": 200
+      },
+      {
+        "path": "/_AMapService/v3/log/init",
+        "status": 200
+      }
+    ],
+    "mobile_web_app_meta": true,
+    "other_console_errors": []
+  },
+  "actual_phone_tested": false,
+  "actual_native_app_opened": false
+}
