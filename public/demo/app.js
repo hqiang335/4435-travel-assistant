@@ -8,6 +8,7 @@ import { shellHTML, icon, button, routeHint, placeExpenseRows, placeIdentity, pl
 import { newId } from './id.js';
 import { createExpense, expenseCategories, expenseNoteLimit, expensePersonLabel, placeExpenses } from './expenses.js';
 import { samplePlaces } from './fixtures.js';
+import { placeContentHTML, mountPlaceAssistant } from './place-details.js';
 let routeStatus = '', routeRevision = '', routeController = null, checkingChange = false, proposalSequence = 0;
 let lastSavedVersion = null, searchResults = [], searchQuery = '', submittedQuery = '', searchStatus = 'idle';
 let searchMessage = '', searchAbort = null, searchSequence = 0, addedPlaceIds = [];
@@ -293,6 +294,7 @@ async function showPlace(id, activity = null, showExpenses = false, savedDate = 
     if (!p) { toast('请重新搜索并选择地点'); return; }
     const tripId = state.id;
     const date = activity ? state.days[activity.day - 1].date : null;
+    const questionDate = date || state.days.find(d => d.day === day)?.date || null;
     const linkedExpenses = placeExpenses(state, id);
     const currentExpenses = date ? linkedExpenses.filter(e => e.date === date) : linkedExpenses;
     const otherExpenses = date ? linkedExpenses.filter(e => e.date !== date) : [];
@@ -311,6 +313,7 @@ async function showPlace(id, activity = null, showExpenses = false, savedDate = 
         const source = record?.source, row = activity && schedule(state, activity.day).find(a => a.id === activity.id);
         const scrollTop = refresh ? $('#modal .dialog-body').scrollTop : 0;
         const openPanel = refresh ? $('#place-expenses') : null;
+        const assistantPanel = refresh ? $('#place-assistant') : null;
         const activeInPanel = openPanel?.contains(document.activeElement) ? document.activeElement : null;
         const panelTop = activeInPanel ? openPanel.getBoundingClientRect().top : null;
         const real = record?.provider === 'amap';
@@ -335,9 +338,12 @@ async function showPlace(id, activity = null, showExpenses = false, savedDate = 
           <div><span>开放时间</span><strong>${esc(real ? record.opening_hours || '高德未提供 · 待核验' : availability)}</strong></div>
         </div>
         ${activity ? '' : expensePanel}
+        ${real ? placeContentHTML(record, questionDate) : '<p class="source-note">选择真实地点后，可查看资料、预制问题和平台入口。</p>'}
         <details class="kept"><summary>地点资料说明</summary><p>${real ? '高德地点资料在本次浏览期间使用。重新打开详情时会查询更新。' : '可使用当前保存的地点名称和行程安排。'}</p><p>门票与房价以官方渠道为准。</p></details>`,
         `<button class="secondary" data-action="close">返回</button>${activity && !activity.done && !activity.locked && !readonly ? `<button class="primary" data-action="edit" data-id="${activity.id}">编辑安排</button>` : !activity && !readonly ? `<button class="primary" data-action="add" data-id="${id}">排入行程</button>` : ''}`);
         if (openPanel) $('#place-expenses').replaceWith(openPanel);
+        if (assistantPanel) $('#place-assistant')?.replaceWith(assistantPanel);
+        mountPlaceAssistant($('#place-assistant'), { city: state.city, providerId });
         const body = $('#modal .dialog-body');
         body.scrollTop = scrollTop;
         if (panelTop !== null) body.scrollTop += openPanel.getBoundingClientRect().top - panelTop;

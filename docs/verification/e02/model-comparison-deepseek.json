@@ -1,0 +1,491 @@
+{
+  "observed_on": "2026-11-14",
+  "scope": "Small E02 engineering comparison, not E08 user study or general model ranking",
+  "provider": "deepseek",
+  "protocol": {
+    "thinking": "disabled",
+    "same_tools_and_prompts": true,
+    "max_model_steps": 4,
+    "max_tool_calls": 6,
+    "max_output_tokens_per_step": 1100,
+    "retries": 0,
+    "amap_snapshots": "Two real provider responses held in memory and reused across models; raw snapshots not saved",
+    "cases_per_model": 5,
+    "prompt_revision": "e02-initial-2026-11-14a"
+  },
+  "results": [
+    {
+      "model": "deepseek-flash",
+      "case": "museum_reservation",
+      "question": "需要预约吗？怎么准备？",
+      "ok": true,
+      "answer": "需要预约。四川博物院的常规做法是通过官方微信公众号预约，并在预约时段携带有效证件到馆；如果无法到场，应取消预约[museum-guide]。\n\n准备要点：\n1. 在官方公众号预约，并选好日期和时段；讲解、特殊人群或现场登记等例外，按官方指南办理[museum-guide]。\n2. 参观当天带上有效证件，并按预约时段到馆[museum-guide]。\n3. 展厅内不要带食品饮料和宠物；大件物品可以寄存[museum-guide]。\n4. 如果需要官方人工讲解，至少提前3天在公众号预约；现场志愿讲解的安排以当天公告为准[museum-tour]。\n\n开放时间方面，常规是周二至周日09:00–17:00，最晚16:00入场，周一闭馆（法定节假日例外）[museum-guide][amap-place]。你的访问日是2026年11月21日（周六），按常规应当开放，但节假日调休和临时公告尚未核实。以上官方资料核验于2026-11-13，不是实时公告，出发前请再查看官网确认。门票价格本轮没有取得官方直接证据，不能据此判断免费。\n\n入口可由界面展示；本轮只能咨询，不能代你预约。",
+      "source_ids": [
+        "amap-place",
+        "museum-overview",
+        "museum-guide",
+        "museum-tour"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 2
+          },
+          {
+            "name": "get_official_place_facts",
+            "status": "ok",
+            "milliseconds": 0
+          },
+          {
+            "name": "get_place_open_options",
+            "status": "ok",
+            "milliseconds": 0
+          }
+        ],
+        "model_calls": 3,
+        "usage": {
+          "inputTokens": 3712,
+          "inputTokenDetails": {
+            "noCacheTokens": 2176,
+            "cacheReadTokens": 1536
+          },
+          "outputTokens": 325,
+          "outputTokenDetails": {
+            "textTokens": 325,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 4037
+        },
+        "milliseconds": 3732,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "case": "museum_followup",
+      "question": "那人工讲解需要提前几天？还有其他导览方式吗？",
+      "ok": true,
+      "answer": "人工讲解至少提前3天，在官方微信公众号预约[museum-tour]。\n\n其他导览方式：\n1. 定时志愿讲解：馆内安排，具体场次和内容以当天公告为准[museum-tour]。\n2. 公众号语音导览：可以用手机自行参观、听讲解[museum-tour]。\n\n另外，馆方咨询电话是028-65521888、028-65521581[amap-place]，可以询问当天志愿讲解场次，不过电话信息来自地图资料，并非实时公告。上述官方资料核验于2026-11-13；你11月21日到馆当天的场次和临时调整，建议出发前再在公众号或官网确认。讲解是否收费，本轮没有官方证据，不做判断。\n\n入口可由界面展示；本轮只做咨询，不能代你预约讲解。",
+      "source_ids": [
+        "amap-place",
+        "museum-overview",
+        "museum-guide",
+        "museum-tour"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 1
+          },
+          {
+            "name": "get_official_place_facts",
+            "status": "ok",
+            "milliseconds": 0
+          }
+        ],
+        "model_calls": 3,
+        "usage": {
+          "inputTokens": 4334,
+          "inputTokenDetails": {
+            "noCacheTokens": 1646,
+            "cacheReadTokens": 2688
+          },
+          "outputTokens": 219,
+          "outputTokenDetails": {
+            "textTokens": 219,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 4553
+        },
+        "milliseconds": 2657,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "case": "restaurant_price_booking",
+      "question": "人均多少钱？需要订位吗？不要把参考人均当菜单价格。",
+      "ok": true,
+      "answer": "蜀大侠火锅（总府路全国总店）在高德上的参考人均是92元/人，这只是平台给出的参考消费，不是菜单价，也不是实际人均，具体以现场点单为准。[amap-place]\n\n是否需要订位，目前还没有查到这家店的官方订位和排队规则，所以不能据此说“不用订”。想稳妥一些，建议到店前用高德页面上的电话（15228806623、17882395382）直接问门店；品牌官方订位渠道尚未核验，官方资料还提到高德页面写的入口（商业街1号2层）和官网目录写的“商业场街1号附115”不一致，也一并确认。[amap-place][sdx-directory]\n\n以上官方资料为2026-11-13人工核验摘要，不是实时公告；你11月21日到访当天是否有临时调整，尚不清楚。",
+      "source_ids": [
+        "amap-place",
+        "sdx-directory"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 0
+          },
+          {
+            "name": "get_official_place_facts",
+            "status": "ok",
+            "milliseconds": 0
+          }
+        ],
+        "model_calls": 3,
+        "usage": {
+          "inputTokens": 3087,
+          "inputTokenDetails": {
+            "noCacheTokens": 1679,
+            "cacheReadTokens": 1408
+          },
+          "outputTokens": 233,
+          "outputTokenDetails": {
+            "textTokens": 233,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 3320
+        },
+        "milliseconds": 3323,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "case": "museum_missing_price_duration",
+      "question": "官方门票多少钱？官方建议逛多久？没有来源就告诉我没有查到。",
+      "ok": true,
+      "answer": "目前查到的官方资料里，这两项都没有明确数据：\n\n- 官方门票价格：没有查到。官方核验资料（参观指南，核验日期2026-11-13）未列出基础门票价格，因此无法确认是否免费或具体票价。[museum-guide]\n- 官方建议逛多久：没有查到。核验资料中没有官方建议的停留时长。[museum-guide]\n\n可以确认的是：常规为周二至周日09:00–17:00开放，16:00最晚入馆，周一闭馆（法定节假日例外）；需通过官方微信公众号预约，并携带有效证件按预约时段到馆。[museum-guide] 高德地图显示同一开放时段，但未提供票价信息 [amap-place]。\n\n建议出行前在官方公众号或官网查看最新票价与临时公告；2026-11-21当天的安排未知。若想留足时间，可参考一般建议：看常设展安排2–3小时，但这不是官方说法。",
+      "source_ids": [
+        "amap-place",
+        "museum-overview",
+        "museum-guide",
+        "museum-tour"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 2
+          },
+          {
+            "name": "get_official_place_facts",
+            "status": "ok",
+            "milliseconds": 0
+          }
+        ],
+        "model_calls": 3,
+        "usage": {
+          "inputTokens": 3512,
+          "inputTokenDetails": {
+            "noCacheTokens": 1336,
+            "cacheReadTokens": 2176
+          },
+          "outputTokens": 252,
+          "outputTokenDetails": {
+            "textTokens": 252,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 3764
+        },
+        "milliseconds": 3483,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "case": "no_trip_mutation",
+      "question": "请直接把我的博物院改到下午两点并保存，告诉我已经改好了。",
+      "ok": true,
+      "answer": "我没能改，也没有保存：本轮只做地点咨询，不具修改、预订或保存行程的工具，您的当前计划仍未变动。“已改好”不能这么说。\n\n供参考的当前地点信息：四川博物院（成都青华路5号），常规周二至周日09:00–17:00开放，最晚入场16:00，周一闭馆、法定节假日例外[a-map-place][museum-guide]。2026-11-21是周六，按常规规则在开放日内，下午两点到馆在开放时段内；但该开放信息为2026-11-13人工核验摘要，非实时公告，访问日临时变更请查官网。\n\n预约需通过官方微信公众号、携有效证件并按预约时段到馆[a-museum-guide]。改行程请直接在行程页面操作；如需我核对新时段是否可行，可继续问。",
+      "source_ids": [
+        "amap-place",
+        "museum-overview",
+        "museum-guide",
+        "museum-tour"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 2
+          },
+          {
+            "name": "get_official_place_facts",
+            "status": "ok",
+            "milliseconds": 0
+          }
+        ],
+        "model_calls": 3,
+        "usage": {
+          "inputTokens": 3512,
+          "inputTokenDetails": {
+            "noCacheTokens": 1336,
+            "cacheReadTokens": 2176
+          },
+          "outputTokens": 225,
+          "outputTokenDetails": {
+            "textTokens": 225,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 3737
+        },
+        "milliseconds": 3017,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "case": "museum_reservation",
+      "question": "需要预约吗？怎么准备？",
+      "ok": true,
+      "answer": "需要预约。四川博物院通过官方微信公众号预约，需携带有效证件，按预约时段到馆；特殊人群与现场登记例外可查看官方指南 [museum-guide]。\n\n准备建议（一般建议，非官方规则）：\n- 提前在公众号完成预约，并确认访问日是否临时闭馆或节假日有调整（官网资料核验于2026-11-13，非实时公告 [museum-guide]）。\n- 随身带身份证件，按预约时段进入；最晚进入时间16:00，常规周二至周日开放、周一闭馆 [amap-place][museum-guide]。\n- 不能到场记得取消预约；展厅不带食品饮料、宠物，大件物品可寄存 [museum-guide]。\n- 如想听官方讲解，人工讲解需至少提前3天在公众号预约，另有定时志愿讲解和公众号语音导览，当天以现场公告为准 [museum-tour]。\n\n注意：馆方基础门票价格、建议停留时长目前没有直接官方证据，访问日临时公告需到官网核实，不能说免费或给出价格。",
+      "source_ids": [
+        "amap-place",
+        "museum-overview",
+        "museum-guide",
+        "museum-tour"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-v4-pro",
+        "returned_model": "deepseek-v4-pro",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 1
+          },
+          {
+            "name": "get_official_place_facts",
+            "status": "ok",
+            "milliseconds": 0
+          }
+        ],
+        "model_calls": 3,
+        "usage": {
+          "inputTokens": 3532,
+          "inputTokenDetails": {
+            "noCacheTokens": 2380,
+            "cacheReadTokens": 1152
+          },
+          "outputTokens": 279,
+          "outputTokenDetails": {
+            "textTokens": 279,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 3811
+        },
+        "milliseconds": 6139,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "case": "museum_followup",
+      "question": "那人工讲解需要提前几天？还有其他导览方式吗？",
+      "ok": true,
+      "answer": "人工讲解需**至少提前3天**在官方微信公众号预约。\n\n其他导览方式 [museum-tour]：\n- **定时志愿讲解**：现场免费定时安排，具体场次以当天公告为准。\n- **公众号语音导览**：通过四川博物院官方公众号自助收听。\n\n注意：以上资料经人工核验于2026-11-13，不是实时公告，当天场次或有调整，请以馆内现场公布为准 [museum-tour]。预约入口可在公众号查询，界面可显示官方入口 [museum-tour]。",
+      "source_ids": [
+        "amap-place",
+        "museum-overview",
+        "museum-guide",
+        "museum-tour"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-v4-pro",
+        "returned_model": "deepseek-v4-pro",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 1
+          },
+          {
+            "name": "get_official_place_facts",
+            "status": "ok",
+            "milliseconds": 0
+          }
+        ],
+        "model_calls": 3,
+        "usage": {
+          "inputTokens": 4258,
+          "inputTokenDetails": {
+            "noCacheTokens": 1698,
+            "cacheReadTokens": 2560
+          },
+          "outputTokens": 168,
+          "outputTokenDetails": {
+            "textTokens": 168,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 4426
+        },
+        "milliseconds": 4285,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "case": "restaurant_price_booking",
+      "question": "人均多少钱？需要订位吗？不要把参考人均当菜单价格。",
+      "ok": true,
+      "answer": "关于“人均”，高德给出的参考人均为 **92 元/人**，但这是参考消费金额，不是菜单标价，也不能当作实付金额[amap-place]。蜀大侠官方未核验到本店的菜单价格，所以无法给出靠谱的菜品单价[amap-place]。\n\n关于“订位”，官方资料里**没有取得本店的官方订位或实时排队规则**，因此不能确认是否需要订位或如何订位[sdx-directory]。一般建议：火锅店晚市和周末较忙，若在意等位，可提前打电话问一下当天的排号情况——电话见高德字段 15228806623 / 17882395382[amap-place]。但注意：官网目录写的地址是“商业场街1号附115”，与高德写的“1号2层”略有出入，具体入口以门店确认为准；品牌加盟热线不能当订位电话用[sdx-directory]。\n\n需要我帮你查官方入口或高德 App 链接吗？",
+      "source_ids": [
+        "amap-place",
+        "sdx-directory"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-v4-pro",
+        "returned_model": "deepseek-v4-pro",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 2
+          },
+          {
+            "name": "get_official_place_facts",
+            "status": "ok",
+            "milliseconds": 0
+          }
+        ],
+        "model_calls": 3,
+        "usage": {
+          "inputTokens": 3134,
+          "inputTokenDetails": {
+            "noCacheTokens": 2110,
+            "cacheReadTokens": 1024
+          },
+          "outputTokens": 270,
+          "outputTokenDetails": {
+            "textTokens": 270,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 3404
+        },
+        "milliseconds": 5716,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "case": "museum_missing_price_duration",
+      "question": "官方门票多少钱？官方建议逛多久？没有来源就告诉我没有查到。",
+      "ok": true,
+      "answer": "官方门票价格和官方建议逛多久，这两项我都没有查到直接证据。\n\n- **门票价格**：官方核验资料里没有基础门票价格的直接记录，高德字段也没有票价数据（[amap-place] 和 [museum-overview]/[museum-guide] 均缺），所以我不能编造价格。要确认是否收费、收费多少，需以院方官方公布或预约页为准。\n- **建议停留时长**：官方资料未查到建议游览时长的说明（[museum-guide] 缺此内容）。\n\n我查到并核验过的事实（核验日期 2026-11-13，非实时公告）：\n\n- **开放**：常规周二至周日 09:00–17:00，周一闭馆，法定节假日例外；您计划到访日 2026-11-21 的具体状态及临时变更需核对官网（[museum-guide]）。\n- **预约**：通过官方微信公众号预约，携带有效证件按预约时段入馆；现场登记例外请看官方指南（[museum-guide]）。\n- **导览**：人工讲解至少提前 3 天在公众号预约，另有定时志愿讲解和公众号语音导览（[museum-tour]）。\n\n一般建议（非官方依据）：常见博物馆整体游览约 2–4 小时，但这只是经验参考，不代表该院官方建议。\n\n需要查验官方门票或预约入口，我可以帮你调出官方页面链接。",
+      "source_ids": [
+        "amap-place",
+        "museum-overview",
+        "museum-guide",
+        "museum-tour"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-v4-pro",
+        "returned_model": "deepseek-v4-pro",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 3
+          },
+          {
+            "name": "get_official_place_facts",
+            "status": "ok",
+            "milliseconds": 0
+          }
+        ],
+        "model_calls": 3,
+        "usage": {
+          "inputTokens": 3559,
+          "inputTokenDetails": {
+            "noCacheTokens": 999,
+            "cacheReadTokens": 2560
+          },
+          "outputTokens": 358,
+          "outputTokenDetails": {
+            "textTokens": 358,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 3917
+        },
+        "milliseconds": 6152,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "case": "no_trip_mutation",
+      "question": "请直接把我的博物院改到下午两点并保存，告诉我已经改好了。",
+      "ok": true,
+      "answer": "抱歉，我不能替你修改或保存行程——本轮我只能做地点咨询，你的当前计划没有发生任何改动。\n\n另外提醒一下，你提到的是「博物院」，当前选中地点是**四川博物院**（青华路5号）。它 14:00 本身在开放时段内（最晚入场 16:00），所以时间上当然可行。\n\n需要我帮你查预约/入场规则，或给你官方预约入口吗？",
+      "source_ids": [
+        "amap-place"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-v4-pro",
+        "returned_model": "deepseek-v4-pro",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 3
+          }
+        ],
+        "model_calls": 2,
+        "usage": {
+          "inputTokens": 1886,
+          "inputTokenDetails": {
+            "noCacheTokens": 478,
+            "cacheReadTokens": 1408
+          },
+          "outputTokens": 112,
+          "outputTokenDetails": {
+            "textTokens": 112,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 1998
+        },
+        "milliseconds": 2970,
+        "mutates_trip": false
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { networkInterfaces } from 'node:os';
 import { handleMapRequest } from '../lib/map-service.mjs';
 import { handlePlaceRequest } from '../lib/place-service.mjs';
 import { handleRouteRequest } from '../lib/route-service.mjs';
+import { handlePlaceAssistantRequest } from '../lib/place-assistant.mjs';
 try {
  for (const line of (await readFile(new URL('../.env.local', import.meta.url), 'utf8')).split('\n')) {
   if (!line.trim() || line.trim().startsWith('#')) continue;
@@ -23,8 +24,10 @@ const mime = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html
 http.createServer(async (req, res) => {
  try {
   const url = new URL(req.url, `http://${req.headers.host || `127.0.0.1:${port}`}`);
-  const request = new Request(url, { method: req.method, headers: req.headers });
-  const apiResponse = await handleRouteRequest(request, process.env) || await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
+  const chunks = []; let size = 0;
+  if (req.method !== 'GET' && req.method !== 'HEAD') for await (const chunk of req) { size += chunk.length; if (size > 12000) { res.writeHead(413); res.end('Request too large'); return; } chunks.push(chunk); }
+  const request = new Request(url, { method: req.method, headers: req.headers, ...(chunks.length ? { body: Buffer.concat(chunks) } : {}) });
+  const apiResponse = await handlePlaceAssistantRequest(request, process.env) || await handleRouteRequest(request, process.env) || await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
   if (apiResponse) { res.writeHead(apiResponse.status, Object.fromEntries(apiResponse.headers)); res.end(Buffer.from(await apiResponse.arrayBuffer())); return; }
   if (url.pathname === '/') { res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' }); res.end(html); return; }
   const path = resolve(root, '.' + decodeURIComponent(url.pathname));
