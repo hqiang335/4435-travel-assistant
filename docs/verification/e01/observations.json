@@ -1,0 +1,46 @@
+{
+  "checked_on": "2026-11-13",
+  "scope": "Observed probes, not product acceptance",
+  "baseline": { "local_head": "f02c60ef28f808edd637d1daba7b9941248edf19", "remote_main": "f02c60ef28f808edd637d1daba7b9941248edf19", "pr44": "open_not_merged", "tracked_changes_before_work": false, "existing_untracked_files_preserved": true },
+  "amap_additional_requests": [
+    { "endpoint": "/v3/place/text", "query": "四川博物院", "status": "1", "info": "OK", "provider_id": "B001C7Y7I2", "website": "www.scmuseum.cn", "website_official_identity": "independently_confirmed", "field_presence": { "tel": true, "rating": true, "opening_hours": true }, "raw_content_saved": false },
+    { "endpoint": "/v3/place/detail", "provider_id": "B0FFH60U82", "status": "1", "info": "OK", "field_presence": { "tel": true, "rating": true, "opening_hours": true, "average_spend": true, "website": false }, "raw_content_saved": false }
+  ],
+  "amap_web": [
+    { "poiid": "B001C7Y7I2", "endpoint": "https://uri.amap.com/poidetail", "callnative": 0, "http": 200, "final_path": "/detail/B001C7Y7I2/", "title": "验证码拦截", "outcome": "correct_id_redirect_content_blocked", "native_app": "not_tested" },
+    { "poiid": "B0FFH60U82", "endpoint": "https://uri.amap.com/poidetail", "callnative": 0, "http": 200, "final_path": "/detail/B0FFH60U82/", "title": "验证码拦截", "outcome": "correct_id_redirect_content_blocked", "native_app": "not_tested" },
+    { "endpoint": "https://uri.amap.com/navigation", "mode": "walk", "callnative": 0, "http": 200, "final_path": "/dir", "title": "路线规划 - 高德地图", "query_coordinates_and_names_preserved": true, "outcome": "route_shell_observed_actual_route_result_not_verified", "native_app": "not_tested" }
+  ],
+  "meituan_api": {
+    "endpoint": "https://mcp-open-cater.meituan.com/v1/api/voyage/openapi/query",
+    "requests": 4,
+    "all_http_status": 200,
+    "all_business_code": 0,
+    "authorization": "current_local_token_accepted_for_voyage_query_only",
+    "not_authorization_for": "enterprise_daocan_reviewList_or_arbitrary_shop_reviews",
+    "response_contract": { "result": "string", "data": "string_generated_travel_answer", "agentHint": "string", "errorInfo": "null", "code": "number", "msg": "string" },
+    "round_1": { "museum": "answer_contains_two_claimed_review_excerpts_without_review_ids_original_urls_or_per_review_rating", "restaurant": "explicitly_no_verifiable_reviews_available" },
+    "round_2": { "request_difference": "originQuery and published CLI default channel added", "museum": "author_date_rating_original_url_and_review_text_all_not_provided", "restaurant": "explicitly_no_review_author_date_or_original_url_available" },
+    "accepted_review_records": 0,
+    "public_display_permission": "not_verified",
+    "actual_account_quota_and_cost": "not_visible_in_API_response_needs_dashboard",
+    "raw_review_content_saved": false
+  },
+  "meituan_returned_links": [
+    { "url": "https://dpurl.cn/crVeNn3z", "http": 200, "final_host": "m.dianping.com", "final_path": "/awp/hfe/block-page/call-native/meituan.html", "scheme_in_target": "imeituan", "platform_poi_id": "93123362", "outcome": "app_trampoline_no_readable_place_content", "native_app": "not_tested" },
+    { "url": "https://dpurl.cn/umMIf9Pz", "http": 200, "final_host": "m.dianping.com", "final_path": "/awp/hfe/block-page/call-native/meituan.html", "platform_poi_id": "163078447", "outcome": "app_trampoline_no_readable_place_content", "native_app": "not_tested" },
+    { "url": "https://www.meituan.com/scenic/detail/163078447", "http": 404, "outcome": "invalid_answer_generated_url_do_not_use" },
+    { "url": "https://dpurl.cn/WXMT2nUz", "http": 200, "final_host": "m.dianping.com", "final_path": "/awp/hfe/block-page/call-native/meituan.html", "platform_poi_id": "93123362", "outcome": "app_trampoline_no_readable_place_content", "native_app": "not_tested" }
+  ],
+  "official_museum_content_transport": [
+    { "url": "https://www.scmuseum.cn/japi/sw-cms-cloud/api/queryOpenInfo", "method": "GET", "http": 200, "observed_fields": ["data.inNormal", "data.stopNormal", "data.closeNormal", "data.infoNormal", "data.specialStart", "data.specialEnd", "data.linkUrl"], "contract": "observed_site_internal_content_request_not_a_published_API_SLA" },
+    { "url": "https://www.scmuseum.cn/japi/sw-cms-cloud/api/queryArchivesByNo/Survey", "method": "GET", "http": 200, "observed_fields": ["data.title", "data.content", "data.publishDate"], "contract": "observed_site_internal_content_request_not_a_published_API_SLA" }
+  ],
+  "blocked_public_document_access": [
+    { "url": "https://developer.meituan.com/ai-hub/mcp-list", "browser_http": 456, "outcome": "WAF_block_no_bypass_attempt", "official_search_index_available": true },
+    { "url": "https://developer.meituan.com/ai-hub/skill-list/detail/12", "browser_http": 456, "outcome": "WAF_block_no_bypass_attempt", "official_search_index_available": true }
+  ],
+  "native_test_status": "pending_real_iOS_and_Android_installed_uninstalled_and_return_flow",
+  "product_code_modified": false,
+  "gate": "E01_review_source_and_native_verification_still_open"
+}
