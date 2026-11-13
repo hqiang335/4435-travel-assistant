@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { resolve, extname } from 'node:path';
+import { resolve, extname, sep } from 'node:path';
 import { networkInterfaces } from 'node:os';
 import { handleMapRequest } from '../lib/map-service.mjs';
 import { handlePlaceRequest } from '../lib/place-service.mjs';
@@ -28,7 +28,7 @@ http.createServer(async (req, res) => {
   if (apiResponse) { res.writeHead(apiResponse.status, Object.fromEntries(apiResponse.headers)); res.end(Buffer.from(await apiResponse.arrayBuffer())); return; }
   if (url.pathname === '/') { res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' }); res.end(html); return; }
   const path = resolve(root, '.' + decodeURIComponent(url.pathname));
-  if (!path.startsWith(root + '/') || !(await stat(path)).isFile()) { res.writeHead(404); res.end('Not found'); return; }
+  if (!path.startsWith(root + sep) || !(await stat(path)).isFile()) { res.writeHead(404); res.end('Not found'); return; }
   res.writeHead(200, { 'Content-Type': mime[extname(path)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); res.end(await readFile(path));
  } catch (error) { res.writeHead(error.code === 'ENOENT' ? 404 : 502); res.end('Temporary service error'); }
 }).listen(port, host, () => {

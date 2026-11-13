@@ -18,7 +18,7 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
     address: '杭州 · 测试地址', location: { longitude, latitude, coordinate_system: 'GCJ-02' }, category: '风景名胜',
     rating: 4.8, opening_hours: '08:00–18:00', photos: [], ticket_price: null, average_spend: null,
     source: { provider: 'amap', fetched_at: new Date().toISOString() }, missing_fields: ['ticket_price', 'photos'] }));
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined, headless: true });
   const errors = [], requests = [], checks = [];
   let failRoutes = false;
   try {
@@ -49,7 +49,8 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
     const changed = v => page.waitForFunction(v => { const l = JSON.parse(localStorage.getItem('manxing-trips-v2')); return l.trips[l.active_id].version > v; }, v, { timeout: 30000 });
     const close = () => page.getByRole('button', { name: '关闭弹窗', exact: true }).click();
     const screen = name => page.screenshot({ path: `${directory}/${name}.png` });
-    await page.goto(base); await page.locator('.next-card').waitFor();
+    const today = () => page.locator('.bottom-nav [data-id="plan"]').click();
+    await page.goto(base); await today(); await page.locator('.next-card').waitFor();
     const initial = await snapshot(), legacyId = initial.state.id;
     assert.equal(initial.state.version, 29); assert.equal(initial.state.activities.find(a => a.id === 'a2').duration, 90);
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('manxing-prototype-v1')).version), 29);
@@ -111,7 +112,7 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
     current = await snapshot(); assert.equal(current.state.activities[1].duration, 90);
     assert.equal(current.state.activities[1].planned_start, undefined);
     assert.equal(current.rows[2].start, current.rows[1].end + 10);
-    const persisted = current.state; await page.reload(); await ready();
+    const persisted = current.state; await page.reload(); await today(); await ready();
     assert.deepEqual((await snapshot()).state, persisted);
     await page.locator(`[data-card="${second}"] .time-range`).click();
     await page.locator('#time-form [name="start_time"]').fill(stamp(current.rows[1].start + 15));
@@ -135,7 +136,7 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
     await page.locator('.next-card [data-action="extend"]').click();
     await page.locator('#modal [data-action="accept"]').click(); await changed(beforeProposal.version); await ready();
     assert.equal((await snapshot()).state.activities[0].duration, 105);
-    await page.reload(); await ready();
+    await page.reload(); await today(); await ready();
     await page.getByRole('button', { name: '撤回上次修改', exact: true }).click(); await ready();
     assert.equal((await snapshot()).state.activities[0].duration, 60);
     checks.push('preview/keep never writes the plan; accept persists and can be undone after reload');
@@ -167,12 +168,12 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
     await page.locator(`[data-action="open-trip"][data-id="${legacyId}"]`).click();
     assert.deepEqual((await snapshot()).state, initial.state);
     await page.getByRole('button', { name: '切换行程' }).click();
-    await page.locator(`[data-action="open-trip"][data-id="${liveId}"]`).click(); await ready();
+    await page.locator(`[data-action="open-trip"][data-id="${liveId}"]`).click(); await today(); await ready();
     const tripBeforeCost = await snapshot();
     await page.getByRole('button', { name: '费用', exact: true }).click();
-    assert.match(await page.locator('#main').innerText(), /演示金额/);
+    assert.match(await page.locator('#main').innerText(), /还没有新记账/);
     assert.deepEqual((await snapshot()).state, tripBeforeCost.state);
-    checks.push('switching trips preserves both; the placeholder cost page cannot write demo amounts into a real trip');
+    checks.push('switching trips preserves both; opening the expense page does not create records');
 
     for (const width of [320, 390, 430]) {
       await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });

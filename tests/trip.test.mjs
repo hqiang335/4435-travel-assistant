@@ -2,10 +2,58 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { legacyInitial } from '../public/demo/fixtures.js';
 import { createTrip, initial, isTrip, migrateTrip, placeReference } from '../public/demo/trip.js';
-import { clone, schedule, validate } from '../public/demo/core.js';
+import { clone, costs, schedule, validate } from '../public/demo/core.js';
+import { createExpense, expenseShares, placeExpenses } from '../public/demo/expenses.js';
 import { openLibrary, writeSavedTrip, readSavedTrip, listSavedTrips, LEGACY_KEY, LIBRARY_KEY } from '../public/demo/trip-store.js';
 
 function storage() { const map = new Map(); return { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v), removeItem: k => map.delete(k) }; }
+test('new out-of-pocket expenses save exact cents without changing itinerary estimates', () => {
+  const store = storage(), { state } = openLibrary(store);
+  assert.equal(state.expenses, undefined);
+  const fields = { name: '人民公园', date: state.days[0].date, placeId: 'park', category: '餐饮', amount: '128.50' };
+  const expense = createExpense(state, fields);
+  assert.equal(expense.amount_fen, 12850);
+  assert.deepEqual(expenseShares(expense), [{ person: 0, amount_fen: 12850 }]);
+  for (const amount of ['0', '-1', '1.234', '1e2', '100000.01']) {
+    assert.throws(() => createExpense(state, { ...fields, amount }), /请输入/);
+  }
+  assert.throws(() => createExpense(state, { ...fields, date: '2026-11-01' }), /行程内的日期/);
+  const next = { ...state, expenses: [expense], version: state.version + 1 };
+  writeSavedTrip(store, next, { state, expected: next.version }, state.version);
+  const loaded = openLibrary(store);
+  assert.deepEqual(loaded.state.expenses, [expense]);
+  assert.deepEqual(loaded.undo.state, state);
+  assert.deepEqual(costs(loaded.state), costs(state));
+  assert.equal(isTrip({ ...next, expenses: [expense, expense] }), false);
+  const { split, note, ...oldExpense } = expense;
+  assert.equal(isTrip({ ...next, expenses: [oldExpense] }), true);
+  assert.deepEqual(expenseShares(oldExpense), []);
+});
+test('expense split preserves the selected people and adds up to the exact total in cents', () => {
+  const trip = { ...initial(), party: 3 };
+  const fields = { name: '午餐', date: trip.days[0].date, category: '餐饮', amount: '100.01', note: '两份小吃\r\n含打包费' };
+  const all = createExpense(trip, { ...fields, splitMode: 'all' });
+  assert.deepEqual(expenseShares(all).map(share => share.amount_fen), [3334, 3334, 3333]);
+  assert.equal(all.note, '两份小吃\n含打包费');
+  const chosen = createExpense(trip, { ...fields, splitMode: 'selected', participants: [2, 0] });
+  assert.deepEqual(expenseShares(chosen), [{ person: 0, amount_fen: 5001 }, { person: 2, amount_fen: 5000 }]);
+  for (const participants of [[], [0, 0], [3]]) {
+    assert.throws(() => createExpense(trip, { ...fields, splitMode: 'selected', participants }), /分摊人/);
+  }
+  assert.throws(() => createExpense(trip, { ...fields, note: '字'.repeat(161) }), /备注最多/);
+  assert.equal(isTrip({ ...trip, party: 2, expenses: [all, chosen] }), true, 'historic splits retain the roster at the time of the expense');
+});
+test('place expense badges match the recorded date and place ID', () => {
+  const trip = initial();
+  const [first, second] = trip.days.map(day => day.date);
+  const fields = { name: '午餐', date: first, category: '餐饮', amount: '10.00' };
+  const sameDay = createExpense(trip, { ...fields, placeId: 'park' });
+  const later = createExpense(trip, { ...fields, placeId: 'park', date: second });
+  trip.expenses = [sameDay, later, createExpense(trip, { ...fields, placeId: 'tea' }), createExpense(trip, fields)];
+  assert.deepEqual(placeExpenses(trip, 'park', first), [sameDay]);
+  assert.deepEqual(placeExpenses(trip, 'park', second), [later]);
+  assert.deepEqual(placeExpenses(trip, 'park'), [sameDay, later]);
+});
 test('migration preserves a previously edited v1 plan, its version, and its one undo; original keys stay intact', () => {
   const store = storage(), legacy = legacyInitial(); legacy.version = 29; legacy.activities[1].duration = 135;
   store.setItem(LEGACY_KEY, JSON.stringify(legacy));
