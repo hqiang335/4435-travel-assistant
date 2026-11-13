@@ -38,12 +38,13 @@ const redact = value => String(value).replace(/https?:\/\/\S+/g, '[url]').replac
       await Promise.all(Array.from({ length: 6 }, () => fetch(path).then(response => response.text())));
     }, path);
     await page.waitForFunction(async path => {
-      const cache = await caches.open('manxing-shell-v14'); return !!(await cache.match(path));
+      const cache = await caches.open('manxing-shell-v15'); return !!(await cache.match(path));
     }, path);
-    const cachedText = await page.evaluate(async path => (await (await caches.open('manxing-shell-v14')).match(path)).text(), path);
+    const cachedText = await page.evaluate(async path => (await (await caches.open('manxing-shell-v15')).match(path)).text(), path);
     assert.equal(cachedText, fs.readFileSync('public/demo/places-client.js', 'utf8'));
-    const cachedPaths = await page.evaluate(async () => (await (await caches.open('manxing-shell-v14')).keys()).map(request => new URL(request.url).pathname));
+    const cachedPaths = await page.evaluate(async () => (await (await caches.open('manxing-shell-v15')).keys()).map(request => new URL(request.url).pathname));
     assert.ok(cachedPaths.includes('/demo/expenses.js') && cachedPaths.includes('/demo/diagram-map.js'));
+    assert.ok(cachedPaths.includes('/demo/arrangements.js') && cachedPaths.includes('/demo/venue-guides.js'));
     assert.ok(!cachedPaths.some(path => /^\/(api|_AMapService)(\/|$)/.test(path)));
     await page.getByRole('button', { name: '地图', exact: true }).click();
     // Also observe the provider requests from this screenshot investigation.

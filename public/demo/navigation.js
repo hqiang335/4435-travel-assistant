@@ -7,5 +7,5 @@ export function navigationUrl(from, to, mode, mobile = false) {
   const origin = endpoint(from), destination = endpoint(to);
   if (!origin || !destination) return null;
   return 'https://uri.amap.com/navigation?' + new URLSearchParams({ from: origin, to: destination,
-    mode: mode === 'walking' ? 'walk' : mode === 'driving' ? 'car' : 'bus', src: 'manxing', coordinate: 'gaode', callnative: mobile ? '1' : '0' });
+    mode: mode === 'walking' ? 'walk' : mode === 'cycling' ? 'ride' : mode === 'driving' ? 'car' : 'bus', src: 'manxing', coordinate: 'gaode', callnative: mobile ? '1' : '0' });
 }

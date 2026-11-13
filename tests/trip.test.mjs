@@ -87,12 +87,22 @@ test('Chengdu two days, Hangzhou one day and Nanjing three days survive save and
   assert.deepEqual(readSavedTrip(store, chengdu.id), chengdu);
 });
 test('daily windows control scheduling, including first/last half-days; locked late events are rejected', () => {
-  const s = createTrip({ city: '南京', startDate: '2026-11-06', endDate: '2026-11-08', firstDayStart: 780, lastDayEnd: 720 });
+  const s = createTrip({ city: '南京', startDate: '2026-11-06', endDate: '2026-11-08', dayStart: 540, dayEnd: 1080, firstDayStart: 780, lastDayEnd: 720 });
   s.place_refs.test = { id: 'test', name: '自建测试活动', city: '南京', provider: 'fixture', providerId: null, coordinateSystem: 'GCJ-02', cost: null };
   s.activities.push({ id: 'a', place: 'test', day: 1, duration: 60 }, { id: 'b', place: 'test', day: 3, duration: 60 });
   assert.equal(schedule(s, 1)[0].start, 780); assert.equal(schedule(s, 3)[0].start, 540);
   const n = clone(s); n.activities[1].locked = true; n.activities[1].fixed = 710;
   assert.ok(validate(n, s, false).includes('活动超出当日可用时段'));
+});
+test('new trips have no implicit daily time window; an ordinary first stop can set its own start', () => {
+  const s = createTrip({ city: '广州', startDate: '2026-11-14', endDate: '2026-11-14' });
+  assert.deepEqual(s.days.map(d => [d.start, d.end]), [[null, null]]);
+  s.place_refs.test = { id: 'test', name: '自建测试活动', city: '广州', provider: 'fixture', providerId: null, coordinateSystem: 'GCJ-02', cost: null };
+  s.activities.push({ id: 'a', place: 'test', day: 1, duration: 60 });
+  assert.equal(schedule(s, 1)[0].start, null);
+  s.activities[0].planned_start = 600;
+  assert.deepEqual([schedule(s, 1)[0].start, schedule(s, 1)[0].end], [600, 660]);
+  assert.deepEqual(validate(s, s), []);
 });
 test('invalid dates, backwards ranges and windows cannot create an apparently valid trip', () => {
   assert.throws(() => createTrip({ city: '杭州', startDate: '2026-02-30', endDate: '2026-03-01' }));

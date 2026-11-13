@@ -87,3 +87,13 @@ test('walking can load geometry without a departure; subway cannot guess a depar
   assert.equal((await handleRouteRequest(request({ mode: 'walking', departure_at: '' }), env, async () => Response.json(walk))).status, 200);
   assert.equal((await handleRouteRequest(request({ mode: 'subway', departure_at: '' }), env, () => { throw Error('not called'); })).status, 400);
 });
+
+test('cycling uses AMap bicycling duration and keeps shared-bike fare unverified', async () => {
+  const d = await (await handleRouteRequest(request({ mode: 'cycling', departure_at: '' }), env, async url => {
+    assert.equal(new URL(url).pathname, '/v5/direction/bicycling');
+    return Response.json({ status: '1', route: { paths: [{ distance: '2400', cost: { duration: '780' }, steps: [{ polyline: '120.1,30.2;120.2,30.3' }] }] } });
+  })).json();
+  assert.equal(d.alternatives[0].minutes, 13);
+  assert.equal(d.alternatives[0].fare, null);
+  assert.equal(d.alternatives[0].polylines[0].mode, 'cycling');
+});
