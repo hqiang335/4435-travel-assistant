@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>慢行 · 两种周末节奏</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f3ec;
+        color: #263e34;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+          sans-serif;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 1080px;
+        margin: auto;
+        padding: 40px 28px 60px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 1px solid #d7ded1;
+        padding-bottom: 18px;
+      }
+      header strong {
+        font-size: 21px;
+      }
+      header span {
+        font-size: 12px;
+        color: #6b776c;
+      }
+      .intro {
+        padding: 46px 0 30px;
+        max-width: 700px;
+      }
+      .eyebrow {
+        letter-spacing: 2px;
+        font-size: 11px;
+        color: #a2503a;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.25;
+        letter-spacing: -1px;
+        margin: 11px 0 17px;
+      }
+      p {
+        font-size: 14px;
+        color: #607163;
+        margin: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+      .concept {
+        border: 1px solid #d8dfd1;
+        background: #fffdf8;
+        border-radius: 23px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .concept.b {
+        background: #fcfefe;
+        border-color: #d8e5e7;
+      }
+      .concept-text {
+        padding: 25px 27px 19px;
+      }
+      .label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #9f513c;
+        letter-spacing: 1px;
+      }
+      .b .label {
+        color: #1d6d7f;
+      }
+      h2 {
+        font-size: 26px;
+        letter-spacing: -0.7px;
+        line-height: 1.3;
+        margin: 7px 0 10px;
+      }
+      .swatches {
+        display: flex;
+        gap: 6px;
+        margin: 15px 0 12px;
+      }
+      .swatches i {
+        display: block;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        border: 1px solid #0000000a;
+      }
+      ul {
+        padding-left: 19px;
+        font-size: 13px;
+        color: #607163;
+        margin: 0;
+      }
+      .screenshot {
+        height: 420px;
+        overflow: hidden;
+        margin: 0 24px;
+        border-radius: 18px 18px 0 0;
+        border: 1px solid #d9dfd3;
+        box-shadow: 0 6px 20px #294a3a0a;
+        display: block;
+        background: #edf0e7;
+      }
+      .screenshot img {
+        width: 100%;
+        display: block;
+      }
+      .concept-foot {
+        padding: 19px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: inherit;
+        border-top: 1px solid #dde3d8;
+      }
+      .concept-foot a {
+        padding: 11px 20px;
+        border-radius: 11px;
+        background: #244b3c;
+        color: white;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .concept.b .concept-foot a {
+        background: #16645e;
+      }
+      .concept-foot span {
+        font-size: 11px;
+        color: #6f7b72;
+      }
+      .try {
+        margin-top: 32px;
+        padding: 27px 28px;
+        border: 1px solid #d8dfd1;
+        background: #eeeee4;
+        border-radius: 20px;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 0 0 13px;
+      }
+      .try ol {
+        padding-left: 20px;
+        font-size: 14px;
+        color: #536859;
+        margin: 0;
+      }
+      .try li + li {
+        margin-top: 7px;
+      }
+      .limits {
+        font-size: 12px;
+        color: #6c786d;
+        max-width: 880px;
+        margin: 22px 0;
+      }
+      .limits strong {
+        color: #3c5647;
+      }
+      .commands {
+        background: #fffdf8;
+        padding: 15px 18px;
+        border-radius: 11px;
+        font-size: 12px;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+      footer {
+        margin-top: 25px;
+        font-size: 11px;
+        color: #7a8479;
+      }
+      a:focus-visible {
+        outline: 3px solid #b6533d;
+        outline-offset: 4px;
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 23px 18px 40px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          padding: 32px 0 25px;
+        }
+        .screenshot {
+          height: 350px;
+          max-width: 320px;
+          align-self: center;
+          width: calc(100% - 48px);
+        }
+        .concept-text {
+          padding: 22px;
+        }
+        .concept-foot {
+          padding: 17px 21px;
+        }
+        .try {
+          padding: 22px;
+        }
+        .concept-foot a {
+          padding: 10px 16px;
+        }
+        header span {
+          max-width: 130px;
+          text-align: right;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>↗ 慢行</strong
+        ><span>Group 2 · 2026.11.05<br />视觉与布局比较</span>
+      </header>
+      <section class="intro">
+        <span class="eyebrow">ONE WEEKEND. TWO WAYS TO GO.</span>
+        <h1>同一个成都周末，<br />两种打开方式。</h1>
+        <p>
+          从 11/03 的问题与参考、11/04
+          的竞品体验出发。用同一份行程实际操作，找到更适合旅途中使用的界面。当前尚未选定方向。
+        </p>
+      </section>
+      <div class="grid">
+        <article class="concept">
+          <div class="concept-text">
+            <span class="label">A / TODAY FIRST</span>
+            <h2>今日慢行</h2>
+            <p>下一站先看清，后面的安排慢慢展开。</p>
+            <div class="swatches" aria-label="米白、深绿、陶土色">
+              <i style="background: #f6f3eb"></i
+              ><i style="background: #244b3c"></i
+              ><i style="background: #b6533d"></i
+              ><i style="background: #e7ecdf"></i>
+            </div>
+            <ul>
+              <li>今日页突出下一站、时间与多停留入口</li>
+              <li>小插画时间轴，详细信息按需展开</li>
+              <li>底部四个页面，地图单独看得清楚</li>
+            </ul>
+          </div>
+          <a class="screenshot" href="a.html" aria-label="打开 A 版"
+            ><img
+              src="assets/preview-a.png"
+              alt="A 版手机截图：下一站和当天时间轴"
+              width="390"
+              height="844"
+          /></a>
+          <div class="concept-foot">
+            <span>米白 × 深绿 · 行程优先</span><a href="a.html">试用 A 版 ↗</a>
+          </div>
+        </article>
+        <article class="concept b">
+          <div class="concept-text">
+            <span class="label">B / MAP FIRST</span>
+            <h2>地图随行</h2>
+            <p>先知道身在何处，再展开接下来的路。</p>
+            <div class="swatches" aria-label="白色、青绿、蓝色">
+              <i style="background: #ffffff"></i
+              ><i style="background: #16645e"></i
+              ><i style="background: #176b88"></i
+              ><i style="background: #e2efea"></i>
+            </div>
+            <ul>
+              <li>打开先看地图，面板默认约占 37%</li>
+              <li>点位与卡片联动，行程面板可展开</li>
+              <li>地图总览与示例位置分开，不混淆</li>
+            </ul>
+          </div>
+          <a class="screenshot" href="b.html" aria-label="打开 B 版"
+            ><img
+              src="assets/preview-b.png"
+              alt="B 版手机截图：地图和底部行程面板"
+              width="390"
+              height="844"
+          /></a>
+          <div class="concept-foot">
+            <span>白色 × 青绿 · 地图优先</span><a href="b.html">试用 B 版 ↗</a>
+          </div>
+        </article>
+      </div>
+      <section class="try">
+        <h3>两版都试这五件小事</h3>
+        <ol>
+          <li>
+            找到人民公园和下一站，切换地图／今日；选中卡片后还能接着看吗？
+          </li>
+          <li>打开“地点”，搜索“方所”，收藏后勾选，排入 DAY 2。</li>
+          <li>
+            回 DAY 1，选人民公园 → 多留 45 分钟 →
+            比较“留一点休息”和“多一点空档”。
+          </li>
+          <li>先保留原计划，再接受一次，刷新后从“更多 → 撤回上次修改”恢复。</li>
+          <li>
+            打开地点详情记一笔费用，再从“费用”查看。比较哪版更容易理解和操作。
+          </li>
+        </ol>
+      </section>
+      <p class="limits">
+        <strong>演示范围：</strong>两版分别保存，不读写
+        v1。插画非地点照片；地图为手绘顺序示意图，不提供真实导航、GPS
+        或实时路况。时间、费用与预约沿用 v1 合成输入，调整为规则候选，未接入
+        LLM。可从“更多 → 恢复成都样例”重置每一版。
+      </p>
+      <div class="commands">
+        在仓库根目录运行：node scripts/preview-design-demos.mjs 手机体验：node
+        scripts/preview-design-demos.mjs --host 0.0.0.0 电脑和手机连接同一
+        Wi-Fi，再打开终端打印的 Network 地址。
+      </div>
+      <footer>
+        参考与决策记录见仓库
+        docs/design/2026-11-05/README.md。请两位组员比较后记录选型；本页没有自动替你们选定方案。
+      </footer>
+    </main>
+  </body>
+</html>

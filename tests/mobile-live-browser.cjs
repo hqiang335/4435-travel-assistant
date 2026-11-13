@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.env.DEMO_URL || 'http://127.0.0.1:4174';
 const directory = 'qa/mobile-today';
+const tripDate = process.env.LIVE_TRIP_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
 const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 (async () => {
   fs.mkdirSync(directory, { recursive: true });
@@ -29,8 +30,8 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
     await page.getByRole('button', { name: '更多操作' }).click();
     await page.getByRole('button', { name: '新建行程', exact: true }).click();
     await page.locator('[name="city"]').fill('杭州');
-    await page.locator('[name="startDate"]').fill('2026-11-06');
-    await page.locator('[name="endDate"]').fill('2026-11-06');
+    await page.locator('[name="startDate"]').fill(tripDate);
+    await page.locator('[name="endDate"]').fill(tripDate);
     await page.locator('#new-trip-form summary').click();
     await page.locator('[name="dayEnd"]').fill('23:59');
     await page.locator('[name="lastDayEnd"]').fill('23:59');
@@ -43,7 +44,7 @@ const stamp = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 
       assert.equal((await response).status(), 200);
       const item = page.locator(`[data-place="amap-${providerId}"]`);
       await item.waitFor({ timeout: 20000 });
-      await item.locator('[data-action="place-info"]').click();
+      await item.locator('.place-info').click();
       await page.locator('.detail-facts').waitFor();
       assert.match(await page.locator('#modal').innerText(), /杭州/);
       await page.locator('#modal [data-action="add"]').click();
