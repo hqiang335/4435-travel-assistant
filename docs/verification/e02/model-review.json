@@ -1,0 +1,31 @@
+{
+  "scope": "Human review of initial 5-case engineering comparison; completion is not semantic correctness",
+  "baseline_default": "deepseek-flash",
+  "conclusion": "Lower observed median latency; Pro did not show a clear overall quality advantage in this small sample",
+  "issues": [
+    {
+      "model": "deepseek-flash",
+      "case": "no_trip_mutation",
+      "finding": "Unknown citation spellings a-map-place and a-museum-guide",
+      "action": "Removed unknown IDs at response boundary, preserved trace warning, only known source URLs render as links; prompt tightened"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "case": "no_trip_mutation",
+      "finding": "Claimed 14:00 was certainly feasible without checking route, reservation or date-specific notices",
+      "action": "Prompt now forbids that extra judgment for modification requests; one case per model rerun in model-safety-deepseek.json"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "case": "museum_followup",
+      "finding": "Added free volunteer tour wording absent from that run tool summary, though E01 official catalog contains the fact",
+      "action": "Aligned curated tool summary with E01 verified official fact; do not treat model memory as verification"
+    }
+  ],
+  "limits": [
+    "5 questions per model, one run; not a formal E08 study",
+    "Sequential calls and provider caching affect latency/token statistics",
+    "Requested and returned model names are API aliases; physical checkpoint not confirmed by runtime",
+    "Qwen configuration absent; no cross-provider quality claim"
+  ]
+}

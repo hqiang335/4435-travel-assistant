@@ -67,3 +67,10 @@ test('short QPS rejection is retryable, while daily quota rejection is not autom
   const quota = await handlePlaceRequest(request('search?city=杭州&q=西湖'), env, async () => Response.json({ status: '0', infocode: '10003' }));
   assert.equal(quota.headers.get('Retry-After'), null); assert.equal((await quota.json()).retry_after_seconds, undefined);
 });
+test('internal tools do not share a synthetic client rate bucket; HTTP cannot bypass its own limit',async()=>{
+  const fetcher=async()=>Response.json({status:'1',pois:[poi]});
+  for(let i=0;i<35;i++)assert.equal((await get_place_details({city:'杭州',provider_id:poi.id},env,fetcher)).http_status,200);
+  let last;
+  for(let i=0;i<31;i++)last=await handlePlaceRequest(request('search?city=杭州&q=西湖&trustedTool=true',{headers:{'CF-Connecting-IP':'cannot-trust-http','X-Trusted-Tool':'true'}}),env,fetcher);
+  assert.equal(last.status,429);
+});

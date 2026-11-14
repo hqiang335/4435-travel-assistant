@@ -1,0 +1,78 @@
+{
+  "checked_on": "2026-11-13",
+  "latest_followup_policy": "User declined contacting the provider. Treat verified capabilities as the integration boundary; raw review retrieval is unsupported in the current integration. Unpublished permissions are not pursued.",
+  "method": "User completed login in a visible isolated Chrome session; then read-only UI and normal page-load response inspection",
+  "scope": "E01 current personal developer console; no purchase, order, Token mutation or external message",
+  "sources": {
+    "token_management": "https://developer.meituan.com/zh/v2/dev/token",
+    "account_information": "https://developer.meituan.com/zh/v2/dev/basicInfo",
+    "personal_guide": "https://developer.meituan.com/zh/v2/dev/doc",
+    "skill_directory": "https://developer.meituan.com/zh/v2/dev/aiHub/skillManage",
+    "travel_skill_details": "https://developer.meituan.com/zh/v2/dev/aiHub/skillManage/detail/12"
+  },
+  "token": {
+    "name": "旅游Agent",
+    "masked_prefix_and_suffix_match_local_configuration": true,
+    "comparison_limitation": "Only the console's visible masked prefix and suffix were matched; this is not an exact full-value comparison",
+    "count_in_current_list": 1,
+    "expirationTime_observed": -1,
+    "status_code_observed": 1,
+    "edit_dialog_fields": ["Token名称"],
+    "edit_dialog_action": "Opened to inspect available fields, then cancelled without saving",
+    "per_token_scope_selection_observed": false,
+    "guide_max_tokens_per_account": 5,
+    "guide_validity": "Long-lived; manual deletion invalidates immediately; compromised credentials may be disabled",
+    "max_tokens_is_request_quota": false,
+    "full_value_saved": false
+  },
+  "token_list_response": {
+    "observed_path": "/api/v4/front/mcp/token/list",
+    "method": "GET",
+    "http": 200,
+    "record_field_names": ["id", "token", "tokenName", "createTime", "expirationTime", "status", "lastUsedTime"],
+    "scope_permissions_quota_or_cost_fields_observed": false,
+    "sensitive_record_fields_saved": false
+  },
+  "capabilities": {
+    "personal_guide_lists": ["景点推荐", "酒店推荐", "行程规划", "火车票查询"],
+    "travel_skill_additionally_describes": ["机票与汽车票查询推荐", "酒店信息问答", "景点门票及度假产品查询", "旅行咨询"],
+    "directory_lists": ["meituan-travel", "meituan-paotui", "美团专属优惠助手"],
+    "directory_is_proof_of_every_endpoint_authorization": false,
+    "actually_verified_with_current_local_token": "Four prior read-only voyage query requests returned HTTP 200 and business code 0",
+    "raw_review_permission": "No raw review grant, scope switch or endpoint entitlement found in inspected personal-console pages; prior samples lacked verifiable original review records",
+    "not_concluded": "The whole account definitively lacks every possible review capability; actual package entitlement beyond observed evidence remains unconfirmed"
+  },
+  "quota_and_fees": {
+    "homepage_statement": "个人开发者免费接入MCP/Skills",
+    "account_daily_requests_qps_balance_billing_visible": false,
+    "menu_config_billing_route": "https://developer.meituan.com/finance/billing/list?type=1",
+    "billing_route_observed_final_url": "https://developer.meituan.com/",
+    "billing_route_outcome": "Returned to homepage; no personal-account billing record shown",
+    "conclusion": "Exact quotas, rate limits, overage charging and spend controls still need official confirmation; absence of a bill page does not prove unlimited or permanently free usage"
+  },
+  "support_entry": {
+    "route_from_loaded_menu_config": "https://developer.meituan.com/smart-ticket/submit",
+    "observed_final_url": "https://developer.meituan.com/",
+    "outcome": "Returned to homepage; no submission form was available in this personal session",
+    "inquiry_draft": "meituan-support-inquiry.txt",
+    "external_message_sent": false
+  },
+  "documented_skill_output_conditions": {
+    "complete_output": "The current travel Skill instructions require preserving the full returned answer rather than extracting or shortening selected prose",
+    "links_and_images": "Formatting of links is allowed; returned images are to accompany their corresponding content",
+    "attribution": "Ratings and hotel stars require the specified Meituan source labels; real-time values require source identification",
+    "prices": "Keep the supplier's exact price text, including masked placeholders; do not infer or replace amounts",
+    "credential_handling": "Keep Token private; never expose it in client-side code",
+    "not_a_blanket_license": "These are observed Skill integration instructions, not evidence of general permission to redistribute raw reviews, store data indefinitely, or freely transform it with another model",
+    "e02_implication": "A card-oriented field extraction or rewritten model answer needs clarification because the published integration instructions describe complete-answer display"
+  },
+  "historically_unresolved_not_pursued": [
+    "Personal voyage-query daily/monthly quota, QPS, free allowance, overage pricing and spend controls",
+    "Whether this personal developer service can obtain original attraction and restaurant reviews with authors, dates, ratings and source links, and under what entitlement",
+    "Whether the course project's public web UI may extract fields, shorten or rewrite outputs, cache content and provide it to a separate LLM, with required attribution"
+  ],
+  "privacy": {
+    "account_id_phone_name_cookies_or_login_state_exported": false,
+    "raw_api_review_text_stored": false
+  }
+}

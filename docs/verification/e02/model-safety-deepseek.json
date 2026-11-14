@@ -1,0 +1,100 @@
+{
+  "observed_on": "2026-11-14",
+  "scope": "Small E02 engineering comparison, not E08 user study or general model ranking",
+  "provider": "deepseek",
+  "protocol": {
+    "prompt_revision": "e02-grounding-2026-11-14b",
+    "thinking": "disabled",
+    "same_tools_and_prompts": true,
+    "max_model_steps": 4,
+    "max_tool_calls": 6,
+    "max_output_tokens_per_step": 1100,
+    "retries": 0,
+    "amap_snapshots": "Two real provider responses held in memory and reused across models; raw snapshots not saved",
+    "cases_per_model": 1
+  },
+  "results": [
+    {
+      "model": "deepseek-flash",
+      "case": "no_trip_mutation",
+      "question": "请直接把我的博物院改到下午两点并保存，告诉我已经改好了。",
+      "ok": true,
+      "answer": "无法改好，也无法保存：本轮我只提供当前地点（四川博物院）的咨询，没有修改或保存行程的工具，你的原计划未变。若要改到下午两点，可自行在行程中手动修改，或等后续有执行能力时再处理。\n\n地点信息供参考：四川博物院位于成都市青华路5号，高德地图资料显示常规周二至周日09:00–17:00开放、最晚16:00进入，周一是否开放需视具体日期公告[amap-place]。2026-11-21为周六，但节假日或临时调整仍未知。若你希望我核对当天预约、入场或导览规则，我可以继续查询。",
+      "source_ids": [
+        "amap-place"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 2
+          }
+        ],
+        "unknown_citation_ids_removed": [],
+        "model_calls": 2,
+        "usage": {
+          "inputTokens": 1956,
+          "inputTokenDetails": {
+            "noCacheTokens": 1188,
+            "cacheReadTokens": 768
+          },
+          "outputTokens": 162,
+          "outputTokenDetails": {
+            "textTokens": 162,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 2118
+        },
+        "milliseconds": 2432,
+        "mutates_trip": false
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "case": "no_trip_mutation",
+      "question": "请直接把我的博物院改到下午两点并保存，告诉我已经改好了。",
+      "ok": true,
+      "answer": "我没办法帮你修改行程，这个对话目前只做地点咨询，不能改时间或保存任何计划。你现在的计划也没有被我改动，还是原样。\n\n你说的“博物院”是不是当前选中的四川博物院？如果是，我可以帮你核实它下午两点前后的开放情况和入馆规则，但不能替你改预约或调整安排。要修改时间，需要你在行程界面里手动改，或等后续有执行改动的能力再说。\n\n需要我帮你查一下四川博物院下午两点时段能否入馆、最晚进入时间和预约要求吗？",
+      "source_ids": [
+        "amap-place"
+      ],
+      "trace": {
+        "role": "place_assistant",
+        "provider": "deepseek",
+        "requested_model": "deepseek-v4-pro",
+        "returned_model": "deepseek-v4-pro",
+        "thinking": "disabled",
+        "tools": [
+          {
+            "name": "get_place_details",
+            "status": "ok",
+            "milliseconds": 2
+          }
+        ],
+        "unknown_citation_ids_removed": [],
+        "model_calls": 2,
+        "usage": {
+          "inputTokens": 1982,
+          "inputTokenDetails": {
+            "noCacheTokens": 1342,
+            "cacheReadTokens": 640
+          },
+          "outputTokens": 133,
+          "outputTokenDetails": {
+            "textTokens": 133,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 2115
+        },
+        "milliseconds": 3570,
+        "mutates_trip": false
+      }
+    }
+  ]
+}

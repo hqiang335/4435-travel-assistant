@@ -1,0 +1,641 @@
+{
+  "contract_version": "0.1.0",
+  "cases": [
+    {
+      "case_id": "extend_stay",
+      "provenance": "synthetic_only_not_live_or_solver_result",
+      "snapshot": {
+        "snapshot_id": "snapshot_trip_extend",
+        "trip_id": "trip_extend",
+        "base_version": 12,
+        "trip": {
+          "schema": 2,
+          "id": "trip_extend",
+          "version": 12,
+          "city": "杭州",
+          "timezone": "Asia/Shanghai",
+          "currency": "CNY",
+          "title": "契约合成验证行程",
+          "party": 2,
+          "budget": 600,
+          "budget_scope": "per_person_excluding_intercity",
+          "day": 1,
+          "days": [
+            {
+              "day": 1,
+              "date": "2026-11-20",
+              "start": 540,
+              "end": 1080
+            }
+          ],
+          "place_refs": {
+            "museum": {
+              "id": "museum",
+              "name": "示例城市博物馆（合成）",
+              "provider": "fixture",
+              "providerId": "FIXMUSEUM",
+              "coordinateSystem": "GCJ-02",
+              "city": "杭州",
+              "kind": "景点",
+              "cost": null
+            },
+            "rest": {
+              "id": "rest",
+              "name": "示例休息点（合成）",
+              "provider": "fixture",
+              "providerId": "FIXREST",
+              "coordinateSystem": "GCJ-02",
+              "city": "杭州",
+              "kind": "休息",
+              "cost": null
+            },
+            "reservation": {
+              "id": "reservation",
+              "name": "示例固定预约点（合成）",
+              "provider": "fixture",
+              "providerId": "FIXRESERVATION",
+              "coordinateSystem": "GCJ-02",
+              "city": "杭州",
+              "kind": "景点",
+              "cost": null
+            },
+            "restaurant_a": {
+              "id": "restaurant_a",
+              "name": "示例餐厅A（合成）",
+              "provider": "fixture",
+              "providerId": "FIXRESTAURANTA",
+              "coordinateSystem": "GCJ-02",
+              "city": "杭州",
+              "kind": "餐饮",
+              "cost": null
+            },
+            "restaurant_b": {
+              "id": "restaurant_b",
+              "name": "示例餐厅B（合成）",
+              "provider": "fixture",
+              "providerId": "FIXRESTAURANTB",
+              "coordinateSystem": "GCJ-02",
+              "city": "杭州",
+              "kind": "餐饮",
+              "cost": null
+            }
+          },
+          "favorites": [],
+          "activities": [
+            {
+              "id": "activity_museum",
+              "place": "museum",
+              "day": 1,
+              "duration": 60
+            },
+            {
+              "id": "activity_rest",
+              "place": "rest",
+              "day": 1,
+              "duration": 60
+            },
+            {
+              "id": "activity_reservation",
+              "place": "reservation",
+              "day": 1,
+              "duration": 60,
+              "locked": true,
+              "fixed": 840,
+              "reason": "用户确认的合成预约"
+            }
+          ],
+          "paid": [
+            {
+              "amount": 100,
+              "scope": "group",
+              "name": "合成已付不可退费用"
+            }
+          ],
+          "expenses": [],
+          "route_source": "fixture",
+          "date_source": "synthetic"
+        }
+      },
+      "evidence_ids": [
+        "synthetic_route_set"
+      ],
+      "messages": [
+        {
+          "contract_version": "0.1.0",
+          "message_type": "goal",
+          "actor": "interaction_agent",
+          "message_id": "goal_message",
+          "run_id": "run_trip_extend",
+          "trip_id": "trip_extend",
+          "snapshot_id": "snapshot_trip_extend",
+          "base_version": 12,
+          "context_ref": null,
+          "payload": {
+            "goal_id": "goal_extend_stay",
+            "intent": "extend_stay",
+            "request_text": "这里多停留45分钟，可以缩短接下来的休息，14点预约保持不变",
+            "preference_scope": "request",
+            "location_required": false,
+            "clarifications": [],
+            "requested_operations": [
+              "set_duration"
+            ],
+            "requested_activity_ids": [
+              "activity_museum",
+              "activity_rest"
+            ]
+          },
+          "authorization_ref": null
+        },
+        {
+          "contract_version": "0.1.0",
+          "message_type": "proposal_draft",
+          "actor": "planning_agent",
+          "message_id": "proposal_draft_message",
+          "run_id": "run_trip_extend",
+          "trip_id": "trip_extend",
+          "snapshot_id": "snapshot_trip_extend",
+          "base_version": 12,
+          "context_ref": null,
+          "payload": {
+            "proposal_id": "proposal_extend",
+            "goal_id": "goal_extend_stay",
+            "operations": [
+              {
+                "op": "set_duration",
+                "activity_id": "activity_museum",
+                "duration_minutes": 105
+              },
+              {
+                "op": "set_duration",
+                "activity_id": "activity_rest",
+                "duration_minutes": 15
+              }
+            ],
+            "evidence_refs": [
+              "synthetic_route_set"
+            ],
+            "assumptions": [
+              "用户已经允许缩短可选休息；若未授权应先追问"
+            ],
+            "unresolved_items": [
+              "票价和营业时间尚未由真实提供方核实"
+            ],
+            "solver_outcome": "unknown",
+            "solver_scope": "合成候选域；未运行求解器"
+          },
+          "authorization_ref": "grant_extend_stay"
+        },
+        {
+          "contract_version": "0.1.0",
+          "message_type": "validation_report",
+          "actor": "domain_service",
+          "message_id": "validation_report_message",
+          "run_id": "run_trip_extend",
+          "trip_id": "trip_extend",
+          "snapshot_id": "snapshot_trip_extend",
+          "base_version": 12,
+          "context_ref": null,
+          "payload": {
+            "proposal_id": "proposal_extend",
+            "checks": [
+              {
+                "check_id": "check_structure",
+                "category": "structure",
+                "required_for_acceptance": true,
+                "status": "pass",
+                "reason": "合成设计输入的structure检查；未执行生产服务",
+                "evidence_refs": []
+              },
+              {
+                "check_id": "check_identity",
+                "category": "identity",
+                "required_for_acceptance": true,
+                "status": "pass",
+                "reason": "合成设计输入的identity检查；未执行生产服务",
+                "evidence_refs": []
+              },
+              {
+                "check_id": "check_authorization",
+                "category": "authorization",
+                "required_for_acceptance": true,
+                "status": "pass",
+                "reason": "合成设计输入的authorization检查；未执行生产服务",
+                "evidence_refs": []
+              },
+              {
+                "check_id": "check_version",
+                "category": "version",
+                "required_for_acceptance": true,
+                "status": "pass",
+                "reason": "合成设计输入的version检查；未执行生产服务",
+                "evidence_refs": []
+              },
+              {
+                "check_id": "check_frozen",
+                "category": "frozen",
+                "required_for_acceptance": true,
+                "status": "pass",
+                "reason": "合成补丁未修改预约或已完成项",
+                "evidence_refs": []
+              },
+              {
+                "check_id": "check_route",
+                "category": "timing",
+                "required_for_acceptance": true,
+                "status": "unknown",
+                "reason": "真实路线未查；不能接受为已核验安排",
+                "evidence_refs": [
+                  "synthetic_route_set"
+                ]
+              },
+              {
+                "check_id": "check_budget",
+                "category": "budget_limit",
+                "required_for_acceptance": false,
+                "status": "not_applicable",
+                "reason": "默认600未被用户确认，未编译为硬预算",
+                "evidence_refs": []
+              }
+            ],
+            "acceptance": "needs_data",
+            "verified_scope": [
+              "structure",
+              "identity",
+              "authorization",
+              "frozen",
+              "version"
+            ],
+            "warnings": [
+              "不能声称保证600元内；费用完整度独立检查"
+            ]
+          },
+          "authorization_ref": "grant_extend_stay"
+        }
+      ],
+      "expected_trace": [
+        "capture_snapshot",
+        "confirm_adjustable_rest",
+        "request_routes",
+        "simulate_patch",
+        "validate",
+        "needs_data",
+        "keep_original"
+      ],
+      "expected_changes": [
+        "activity_museum.duration:60->105",
+        "activity_rest.duration:60->15"
+      ],
+      "expected_unchanged": [
+        "reservation",
+        "paid",
+        "expenses",
+        "version_before_accept"
+      ],
+      "server_authorization": {
+        "grant_ref": "grant_extend_stay",
+        "source": "user_request",
+        "allowed_operations": [
+          "set_duration"
+        ],
+        "activity_ids": [
+          "activity_museum",
+          "activity_rest"
+        ],
+        "day_numbers": [
+          1
+        ],
+        "allowed_modes": [
+          "walking"
+        ],
+        "budget": {
+          "state": "unset",
+          "limit_fen": null,
+          "scope": "per_person",
+          "includes_intercity": false,
+          "source_ref": null
+        }
+      },
+      "context": null,
+      "run_place_refs": {},
+      "server_acceptance_policy": {
+        "required_categories": [
+          "structure",
+          "identity",
+          "authorization",
+          "frozen",
+          "version",
+          "timing"
+        ],
+        "not_applicable_categories": [
+          "budget_limit"
+        ]
+      }
+    },
+    {
+      "case_id": "meal_with_reservation",
+      "provenance": "synthetic_only_not_live_or_solver_result",
+      "snapshot": {
+        "snapshot_id": "snapshot_trip_meal",
+        "trip_id": "trip_meal",
+        "base_version": 12,
+        "trip": {
+          "schema": 2,
+          "id": "trip_meal",
+          "version": 12,
+          "city": "杭州",
+          "timezone": "Asia/Shanghai",
+          "currency": "CNY",
+          "title": "契约合成验证行程",
+          "party": 2,
+          "budget": 600,
+          "budget_scope": "per_person_excluding_intercity",
+          "day": 1,
+          "days": [
+            {
+              "day": 1,
+              "date": "2026-11-20",
+              "start": 540,
+              "end": 1080
+            }
+          ],
+          "place_refs": {
+            "museum": {
+              "id": "museum",
+              "name": "示例城市博物馆（合成）",
+              "provider": "fixture",
+              "providerId": "FIXMUSEUM",
+              "coordinateSystem": "GCJ-02",
+              "city": "杭州",
+              "kind": "景点",
+              "cost": null
+            },
+            "rest": {
+              "id": "rest",
+              "name": "示例休息点（合成）",
+              "provider": "fixture",
+              "providerId": "FIXREST",
+              "coordinateSystem": "GCJ-02",
+              "city": "杭州",
+              "kind": "休息",
+              "cost": null
+            },
+            "reservation": {
+              "id": "reservation",
+              "name": "示例固定预约点（合成）",
+              "provider": "fixture",
+              "providerId": "FIXRESERVATION",
+              "coordinateSystem": "GCJ-02",
+              "city": "杭州",
+              "kind": "景点",
+              "cost": null
+            }
+          },
+          "favorites": [],
+          "activities": [
+            {
+              "id": "activity_museum",
+              "place": "museum",
+              "day": 1,
+              "duration": 60
+            },
+            {
+              "id": "activity_rest",
+              "place": "rest",
+              "day": 1,
+              "duration": 60
+            },
+            {
+              "id": "activity_reservation",
+              "place": "reservation",
+              "day": 1,
+              "duration": 60,
+              "locked": true,
+              "fixed": 840,
+              "reason": "用户确认的合成预约"
+            }
+          ],
+          "paid": [
+            {
+              "amount": 100,
+              "scope": "group",
+              "name": "合成已付不可退费用"
+            }
+          ],
+          "expenses": [],
+          "route_source": "fixture",
+          "date_source": "synthetic"
+        }
+      },
+      "evidence_ids": [
+        "synthetic_candidate_a",
+        "synthetic_candidate_b"
+      ],
+      "messages": [
+        {
+          "contract_version": "0.1.0",
+          "message_type": "goal",
+          "actor": "interaction_agent",
+          "message_id": "goal_message",
+          "run_id": "run_trip_meal",
+          "trip_id": "trip_meal",
+          "snapshot_id": "snapshot_trip_meal",
+          "base_version": 12,
+          "context_ref": "context_manual_position",
+          "payload": {
+            "goal_id": "goal_find_meal",
+            "intent": "find_meal",
+            "request_text": "找附近餐厅，保留14点预约",
+            "preference_scope": "request",
+            "location_required": true,
+            "clarifications": [],
+            "requested_operations": [
+              "insert_activity"
+            ],
+            "requested_activity_ids": []
+          },
+          "authorization_ref": null
+        },
+        {
+          "contract_version": "0.1.0",
+          "message_type": "recommendations",
+          "actor": "recommendation_agent",
+          "message_id": "recommendations_message",
+          "run_id": "run_trip_meal",
+          "trip_id": "trip_meal",
+          "snapshot_id": "snapshot_trip_meal",
+          "base_version": 12,
+          "context_ref": "context_manual_position",
+          "payload": {
+            "candidates": [
+              {
+                "candidate_id": "candidate_a",
+                "entity": {
+                  "provider": "fixture",
+                  "provider_id": "FIXRESTAURANTA",
+                  "city": "杭州"
+                },
+                "place_ref_id": "restaurant_a",
+                "reason": "合成候选，仅验证交接",
+                "evidence_refs": [
+                  "synthetic_candidate_a"
+                ],
+                "unresolved_items": [
+                  "价格/营业状态需真实查询"
+                ]
+              },
+              {
+                "candidate_id": "candidate_b",
+                "entity": {
+                  "provider": "fixture",
+                  "provider_id": "FIXRESTAURANTB",
+                  "city": "杭州"
+                },
+                "place_ref_id": "restaurant_b",
+                "reason": "合成候选，仅验证交接",
+                "evidence_refs": [
+                  "synthetic_candidate_b"
+                ],
+                "unresolved_items": [
+                  "价格/营业状态需真实查询"
+                ]
+              }
+            ]
+          },
+          "authorization_ref": "grant_meal_with_reservation"
+        },
+        {
+          "contract_version": "0.1.0",
+          "message_type": "planning_feedback",
+          "actor": "planning_agent",
+          "message_id": "planning_feedback_message",
+          "run_id": "run_trip_meal",
+          "trip_id": "trip_meal",
+          "snapshot_id": "snapshot_trip_meal",
+          "base_version": 12,
+          "context_ref": "context_manual_position",
+          "payload": {
+            "items": [
+              {
+                "candidate_id": "candidate_a",
+                "status": "conflict",
+                "constraint_refs": [
+                  "fixed_14h"
+                ],
+                "reason": "合成反例：按输入时间假定会迟到，并非真实算路结果",
+                "requested_alternative": "优先补找预约点附近且用餐更短的候选"
+              },
+              {
+                "candidate_id": "candidate_b",
+                "status": "unknown",
+                "constraint_refs": [
+                  "fixed_14h"
+                ],
+                "reason": "尚缺路线，不能声称可行",
+                "requested_alternative": null
+              }
+            ]
+          },
+          "authorization_ref": "grant_meal_with_reservation"
+        }
+      ],
+      "expected_trace": [
+        "capture_snapshot",
+        "collect_candidates",
+        "request_routes",
+        "planning_feedback",
+        "targeted_recommendation_retry",
+        "clarify_if_needed",
+        "preview_only_after_checks"
+      ],
+      "expected_changes": [],
+      "expected_unchanged": [
+        "reservation",
+        "paid",
+        "expenses",
+        "version_before_accept"
+      ],
+      "server_authorization": {
+        "grant_ref": "grant_meal_with_reservation",
+        "source": "user_request",
+        "allowed_operations": [
+          "insert_activity"
+        ],
+        "activity_ids": [],
+        "day_numbers": [
+          1
+        ],
+        "allowed_modes": [
+          "walking"
+        ],
+        "budget": {
+          "state": "unset",
+          "limit_fen": null,
+          "scope": "per_person",
+          "includes_intercity": false,
+          "source_ref": null
+        }
+      },
+      "context": {
+        "context_ref": "context_manual_position",
+        "context_version": 1,
+        "source": "synthetic_user_selected_point",
+        "sampled_at": "2026-11-20T12:00:00+08:00",
+        "coordinate_system": "GCJ-02",
+        "coordinates": {
+          "longitude": 120.1,
+          "latitude": 30.2
+        },
+        "accuracy_m": null,
+        "note": "合成手动选点，不是用户GPS或实测"
+      },
+      "run_place_refs": {
+        "restaurant_a": {
+          "place_ref": {
+            "id": "restaurant_a",
+            "name": "示例餐厅A（合成）",
+            "provider": "fixture",
+            "providerId": "FIXRESTAURANTA",
+            "coordinateSystem": "GCJ-02",
+            "city": "杭州",
+            "kind": "餐饮",
+            "cost": null
+          },
+          "evidence_refs": [
+            "synthetic_candidate_a"
+          ],
+          "selection_status": "unconfirmed"
+        },
+        "restaurant_b": {
+          "place_ref": {
+            "id": "restaurant_b",
+            "name": "示例餐厅B（合成）",
+            "provider": "fixture",
+            "providerId": "FIXRESTAURANTB",
+            "coordinateSystem": "GCJ-02",
+            "city": "杭州",
+            "kind": "餐饮",
+            "cost": null
+          },
+          "evidence_refs": [
+            "synthetic_candidate_b"
+          ],
+          "selection_status": "unconfirmed"
+        }
+      },
+      "server_acceptance_policy": {
+        "required_categories": [
+          "structure",
+          "identity",
+          "authorization",
+          "frozen",
+          "version",
+          "timing"
+        ],
+        "not_applicable_categories": [
+          "budget_limit"
+        ]
+      }
+    }
+  ]
+}

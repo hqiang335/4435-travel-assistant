@@ -1,0 +1,67 @@
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+const base=process.env.DEMO_URL || 'http://127.0.0.1:4194';
+const label=process.argv[2] || 'latest';
+const dir='docs/verification/e02-product';
+const wait={timeout:70000};
+(async()=>{
+  const browser=await chromium.launch({channel:'chrome',headless:true});
+  try{
+    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const p=await ctx.newPage(), errors=[], turns=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    fs.mkdirSync(dir,{recursive:true});
+    const shot=async name=>p.screenshot({path:dir+'/'+label+'-'+name+'.png'});
+    await p.goto(base);await p.getByRole('button',{name:'地点',exact:true}).click();
+    await p.locator('#search').fill('鹤鸣茶社');await p.locator('#search-form button[type=submit]').click();
+    await p.locator('[data-place="amap-B0FFH4YYGC"] .place-info').click();
+    await p.locator('.guide-summary').waitFor();await p.waitForTimeout(850);
+    const original=await p.evaluate(()=>localStorage.getItem('manxing-trips-v2'));
+    const getAnswer=async(q,first=false)=>{
+      const response=p.waitForResponse(r=>r.url().endsWith('/api/places/ask'),wait);
+      if(first)await p.locator('[data-place-question="'+q+'"]').click();
+      else{await p.locator('.chat-compose input').fill(q);await p.locator('.chat-compose button').click();}
+      const api=await response;const body=await api.text();
+      const events=api.headers()['content-type']?.includes('ndjson')?body.trim().split('\n').map(x=>JSON.parse(x)):[];
+      const result=events.find(x=>x.type==='result')?.result || {};
+      if(!result.ok)throw Error('Question '+q+' failed '+api.status()+': '+body.slice(-250));
+      await p.waitForFunction(()=>!document.querySelector('.chat-compose button')?.disabled,null,wait);
+      turns.push({q,answer:result.answer,links:result.sources.map(s=>({title:s.label,url:s.url})),pois:result.recommendations?.map(v=>({id:v.provider_id,name:v.name,minutes:v.outward?.minutes,back:v.back?.minutes})),steps:events.filter(e=>e.type==='progress').map(e=>e.label),tools:result.trace.tools.map(t=>[t.name,t.status]),model:result.trace.returned_model,ms:result.trace.milliseconds,usage:result.trace.usage});
+      fs.writeFileSync(dir+'/'+label+'-turns.json',JSON.stringify({turns,errors},null,2));console.log(q,turns.at(-1).tools,result.trace.milliseconds);
+    };
+    await shot('card');
+    await getAnswer('有什么特色？',true);await shot('feature');
+    await getAnswer('价格范围如何？');
+    await getAnswer('需要订位吗？');
+    await getAnswer('营业到几点？');
+    await getAnswer('我只剩半小时，附近有什么值得逛的？需要走回来。');
+    await shot('nearby');
+    await p.setViewportSize({width:1280,height:820});await p.waitForTimeout(850);await shot('desktop');
+    await p.locator('.chat-poi').first().click();
+    await p.locator('#modal[open].map-guide').waitFor();
+    assert.ok(await p.locator('.travel-chat').isVisible());
+    await p.locator('#modal img.detail-hero').evaluateAll(images=>Promise.all(images.map(i=>i.decode().catch(()=>{}))));
+    await p.locator('#modal .guide-summary').waitFor({timeout:14000}).catch(()=>{});
+    assert.ok(await p.locator('.travel-chat').isVisible());
+    await p.screenshot({path:dir+'/'+label+'-desktop-card.png'});
+    await p.getByRole('button',{name:'返回对话',exact:true}).click();
+    await p.setViewportSize({width:390,height:844});
+    const candidate=p.locator('.chat-poi').first();await candidate.waitFor();
+    await candidate.click();await p.locator('#modal[open] #place-assistant').waitFor();
+    await p.locator('#modal img.detail-hero').evaluateAll(images=>Promise.all(images.map(i=>i.decode().catch(()=>{}))));
+    await p.locator('.guide-intro .guide-summary').waitFor({timeout:13000}).catch(()=>{});
+    await shot('recommended-place');
+    await p.getByRole('button',{name:'返回对话',exact:true}).click();await p.locator('.travel-chat').waitFor();
+    assert.equal(await p.locator('.place-chat-message.user').count(),5);
+    await p.reload();await p.getByRole('button',{name:'地点',exact:true}).click();await p.locator('#search').fill('鹤鸣茶社');
+    await p.locator('#search-form button[type=submit]').click();await p.locator('[data-place="amap-B0FFH4YYGC"] .place-info').click();
+    await p.locator('[data-open-chat]').click();assert.equal(await p.locator('.place-chat-message.user').count(),5);
+    await p.locator('.chat-menu summary').click();await shot('history');await p.locator('[data-new-chat]').click();
+    assert.equal(await p.locator('.place-chat-message').count(),0);await p.locator('.chat-menu summary').click();
+    await p.locator('[data-thread]').first().click();assert.equal(await p.locator('.place-chat-message.user').count(),5);
+    await p.setViewportSize({width:1280,height:820});await p.waitForTimeout(400);
+    assert.equal(await p.evaluate(()=>localStorage.getItem('manxing-trips-v2')),original);assert.deepEqual(errors,[]);
+    console.log('PASS history / navigation / isolated trip');
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e.message);process.exitCode=1;});

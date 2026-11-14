@@ -1,0 +1,68 @@
+{
+  "at": "2026-11-14T06:49:00.415736+00:00",
+  "pull_request": "https://github.com/hqiang335/4435-travel-assistant/pull/45",
+  "code_commit": "9ff55258dfc08206155b5431847a924cef6b80e8",
+  "base_main": "f02c60ef28f808edd637d1daba7b9941248edf19",
+  "implementation": "committed and pushed",
+  "local_validation": {
+    "unit_tests_passed": 104,
+    "build": "passed",
+    "openspec_main_specs": 4,
+    "change_strict": "passed",
+    "real_workerd_flow": "passed",
+    "real_poi_pairs": 10,
+    "feedback2_browser_checks": 7,
+    "short_followup": "passed"
+  },
+  "code_review": {
+    "mode": "in-place inspection by implementing agent plus regression tests",
+    "external_reviews": 0,
+    "unresolved_review_threads": 0,
+    "fixed": [
+      "named POI identity vs category discovery",
+      "shared containment and nearby negatives",
+      "first-stop validation for all candidates and acceptance",
+      "internal POI rate bucket isolation",
+      "DAY conversation scope",
+      "stream cancellation propagation"
+    ]
+  },
+  "remote_ci": {
+    "status": "blocked before jobs start",
+    "runs": [
+      43567820151,
+      43567912468
+    ],
+    "conclusion": "startup_failure",
+    "jobs": 0,
+    "check_runs": 0,
+    "active_workflow": {
+      "id": 404601315,
+      "path": ".github/workflows/ci.yml",
+      "state": "active"
+    },
+    "failed_run_workflow": {
+      "id": 408199978,
+      "path": "BuildFailed",
+      "name": "",
+      "state": "deleted"
+    },
+    "permissions": {
+      "enabled": true,
+      "allowed_actions": "all"
+    },
+    "failed_jobs_retry": "HTTP 403: This workflow run cannot be retried",
+    "logs": "not found",
+    "full_run_retry": "Rejected: run cannot be rerun; no job started"
+  },
+  "merged": false,
+  "excluded_pr": {
+    "number": 44,
+    "state": "open",
+    "merged": false,
+    "head": "85ecfebeeefdaea6055edf91516af9ba38634672",
+    "changed_by_this_task": false
+  },
+  "next_action": "Restore GitHub Actions execution, rerun CI on latest PR head, inspect reviews again, merge only PR #45 after success; deployment remains separate.",
+  "diagnosis_limit": "The failed run is bound to deleted BuildFailed rather than the active CI. Root cause is not proven; do not infer quota, billing or YAML errors from empty jobs alone."
+}

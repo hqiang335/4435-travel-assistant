@@ -30,6 +30,11 @@ export async function searchPlaces(city, query, signal) {
   result.candidates.forEach(rememberPlace);
   return result;
 }
+export async function placesAtPoint(city, point, signal) {
+  const result = await call('/api/places/near-point', {city,point}, signal);
+  result.candidates.forEach(rememberPlace);
+  return result.candidates;
+}
 export async function fetchPlace(city, id, signal) {
   try {
     const result = await call('/api/places/detail', { city, id }, signal);

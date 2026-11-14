@@ -6,9 +6,10 @@ import { clone, costs, schedule, validate } from '../public/demo/core.js';
 import { createExpense, expenseShares, placeExpenses } from '../public/demo/expenses.js';
 import { openLibrary, writeSavedTrip, readSavedTrip, listSavedTrips, LEGACY_KEY, LIBRARY_KEY } from '../public/demo/trip-store.js';
 
+function openSeededLibrary(store) { if (!store.getItem(LIBRARY_KEY) && !store.getItem(LEGACY_KEY)) store.setItem(LEGACY_KEY, JSON.stringify(legacyInitial())); return openLibrary(store); }
 function storage() { const map = new Map(); return { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v), removeItem: k => map.delete(k) }; }
 test('new out-of-pocket expenses save exact cents without changing itinerary estimates', () => {
-  const store = storage(), { state } = openLibrary(store);
+  const store = storage(), { state } = openSeededLibrary(store);
   assert.equal(state.expenses, undefined);
   const fields = { name: '人民公园', date: state.days[0].date, placeId: 'park', category: '餐饮', amount: '128.50' };
   const expense = createExpense(state, fields);
@@ -63,12 +64,12 @@ test('migration preserves a previously edited v1 plan, its version, and its one 
   assert.equal(state.schema, 2); assert.equal(state.version, 29); assert.equal(state.activities[1].duration, 135);
   assert.equal(undo.state.activities[1].duration, 90); assert.equal(undo.state.id, state.id);
   assert.deepEqual(JSON.parse(store.getItem(LEGACY_KEY)), legacy);
-  assert.deepEqual(openLibrary(store).state, state);
+  assert.deepEqual(openSeededLibrary(store).state, state);
 });
 test('empty v1 plan migrates as empty; missing or corrupt data is never silently overwritten', () => {
   const store = storage(), legacy = legacyInitial(true); legacy.paid = []; legacy.version = 7;
   store.setItem(LEGACY_KEY, JSON.stringify(legacy));
-  assert.equal(openLibrary(store).state.activities.length, 0);
+  assert.equal(openSeededLibrary(store).state.activities.length, 0);
   const broken = storage(); broken.setItem(LEGACY_KEY, '{invalid');
   assert.throws(() => openLibrary(broken)); assert.equal(broken.getItem(LEGACY_KEY), '{invalid'); assert.equal(broken.getItem(LIBRARY_KEY), null);
   const malformed = { schema: 1, active_id: 'wrong-key', trips: { 'wrong-key': initial() }, undos: {} };
@@ -77,11 +78,11 @@ test('empty v1 plan migrates as empty; missing or corrupt data is never silently
   assert.deepEqual(JSON.parse(broken.getItem(LIBRARY_KEY)), malformed);
 });
 test('Chengdu two days, Hangzhou one day and Nanjing three days survive save and reload without replacing earlier trips', () => {
-  const store = storage(), chengdu = openLibrary(store).state;
+  const store = storage(), chengdu = openSeededLibrary(store).state;
   for (const [city, end] of [['杭州', '2026-11-06'], ['南京', '2026-11-08']]) {
     const trip = createTrip({ city, startDate: '2026-11-06', endDate: end, party: 3 });
     writeSavedTrip(store, trip, null, null);
-    assert.deepEqual(openLibrary(store).state, trip);
+    assert.deepEqual(openSeededLibrary(store).state, trip);
   }
   assert.deepEqual(listSavedTrips(store).map(t => [t.city, t.days.length]), [['成都', 2], ['杭州', 1], ['南京', 3]]);
   assert.deepEqual(readSavedTrip(store, chengdu.id), chengdu);
@@ -106,7 +107,7 @@ test('selected POI references persist without provider photos, ratings or full d
   for (const key of ['rating', 'address', 'photos', 'location']) assert.equal(Object.hasOwn(ref, key), false);
 });
 test('saving an old tab refuses to overwrite a newer trip and preserves other trips', () => {
-  const store = storage(), s = openLibrary(store).state, next = clone(s); next.version++;
+  const store = storage(), s = openSeededLibrary(store).state, next = clone(s); next.version++;
   writeSavedTrip(store, next, { state: s, expected: next.version }, s.version);
   const stale = clone(s); stale.version += 2;
   assert.throws(() => writeSavedTrip(store, stale, null, s.version), /VERSION_CONFLICT/);
@@ -117,7 +118,7 @@ test('saving an old tab refuses to overwrite a newer trip and preserves other tr
   assert.deepEqual(readSavedTrip(store, other.id), other);
 });
 test('quota failure leaves the previously saved library unchanged', () => {
-  const store = storage(), s = openLibrary(store).state, raw = store.getItem(LIBRARY_KEY);
+  const store = storage(), s = openSeededLibrary(store).state, raw = store.getItem(LIBRARY_KEY);
   store.setItem = () => { throw Error('QuotaExceededError'); };
   const next = clone(s); next.version++;
   assert.throws(() => writeSavedTrip(store, next, null, s.version), /QuotaExceeded/);

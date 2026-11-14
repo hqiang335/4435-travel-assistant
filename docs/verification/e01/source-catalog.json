@@ -1,0 +1,55 @@
+{
+  "scope": "E01 evidence and E02 input design; not loaded by the product",
+  "checked_on": "2026-11-13",
+  "baseline": "f02c60ef28f808edd637d1daba7b9941248edf19",
+  "coordinate_system": "GCJ-02",
+  "coordinate_system_scope": "Existing AMap references only; FlyAI coordinates do not declare a system and must not be copied onto the AMap map",
+  "supplier_selection": { "preferred_structured_candidates": "flyai_via_verified_official_cli_pending_server_adapter", "optional_external_advisor": "meituan", "meituan_raw_reviews": "unsupported_current_integration", "flyai_raw_reviews": "not_an_available_verified_source", "official_contact": "cancelled_by_user", "evidence": "SUPPLIER-SELECTION.md" },
+  "places": [
+    {
+      "name": "四川博物院",
+      "city": "成都",
+      "ids": { "amap": "B001C7Y7I2", "ctrip_sight": "85913", "ctrip_city": "104" },
+      "identity_evidence": ["官方青华路5号与高德一致", "携程浣花南路251号为同一场馆另一侧地址；名称、电话交叉匹配"],
+      "official_sources": [
+        { "purpose": "overview", "url": "https://www.scmuseum.cn/About/Survey", "verification": "rendered_content_observed", "summary": "始建于1941年的国家一级博物馆，展示巴蜀青铜器、汉代画像砖石、张大千书画等。" },
+        { "purpose": "before_you_go", "url": "https://www.scmuseum.cn/Visit/Guide", "verification": "rendered_content_observed", "facts": ["通常周二至周日09:00–17:00开放，周一闭馆，法定节假日例外。", "通过官方微信公众号预约，携带有效证件；特殊人群及现场登记例外应展开原文核对。", "按预约时段到馆，不能到场应取消预约。", "展厅不带入食品饮料、宠物，大件物品可寄存。"] },
+        { "purpose": "guided_tour", "url": "https://www.scmuseum.cn/Service/JJDL", "verification": "rendered_content_observed", "facts": ["官方人工讲解至少提前3天在公众号预约。", "有免费定时志愿讲解及公众号语音导览，现场安排以当天公告为准。"] }
+      ],
+      "links": [
+        { "kind": "amap_detail", "url": "https://uri.amap.com/poidetail?poiid=B001C7Y7I2&src=manxing&callnative=0", "web_verification": "redirected_to_matching_id_then_captcha", "native_verification": "not_tested" },
+        { "kind": "ctrip_place", "url": "https://you.ctrip.com/sight/chengdu104/85913.html", "web_verification": "name_and_address_observed", "native_verification": "not_tested" },
+        { "kind": "ctrip_mobile_place", "url": "https://gs.ctrip.com/html5/you/sight/104/85913.html", "web_verification": "mobile_emulation_name_observed", "native_verification": "not_tested" }
+      ],
+      "missing_verified_facts": ["官方基础门票价格的本轮直接证据", "场馆官方建议停留时长", "可在本项目公开展示的授权评论"],
+      "review_status": "not_ready_for_public_display"
+    },
+    {
+      "name": "蜀大侠火锅（总府路全国总店）",
+      "city": "成都",
+      "ids": { "amap": "B0FFH60U82", "dianping_shop": "67408602", "ctrip_food": "15286781", "ctrip_city": "104", "meituan_poi_candidate": "93123362" },
+      "identity_evidence": ["官方目录、点评和携程均有总府路门店，商业场街1号", "官方目录为1号附115，高德/携程为1号2层；保留来源差异，具体入口需现场确认", "美团93123362仅由回答和短链携带，落地是App中转页，尚未独立核对目标门店"],
+      "official_sources": [
+        { "purpose": "branch_identity", "url": "https://www.cd-sdx.com/store/map", "verification": "rendered_branch_and_address_observed", "summary": "蜀大侠品牌官网列出的成都总府路火锅门店。目录页不是该店专属预约页。" }
+      ],
+      "links": [
+        { "kind": "amap_detail", "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0", "web_verification": "redirected_to_matching_id_then_captcha", "native_verification": "not_tested" },
+        { "kind": "dianping_place", "url": "https://m.dianping.com/shopshare/67408602", "web_verification": "name_observed_in_mobile_emulation_other_fetch_hit_verification_wall", "native_verification": "not_tested" },
+        { "kind": "ctrip_place", "url": "https://you.ctrip.com/food/chengdu104/15286781.html", "web_verification": "name_branch_and_address_observed_desktop_and_mobile_emulation", "native_verification": "not_tested" },
+        { "kind": "ctrip_mobile_place", "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/104/15286781.html", "web_verification": "name_observed_after_waiting_for_content", "native_verification": "not_tested" },
+        { "kind": "meituan_returned_short_link", "url": "https://dpurl.cn/crVeNn3z", "web_verification": "app_trampoline_only_no_place_content", "native_verification": "not_tested", "use_in_product": false }
+      ],
+      "missing_verified_facts": ["该店官方订位规则", "官方等待时间与停留时长", "官方菜单价格", "可在本项目公开展示的授权评论"],
+      "review_status": "not_ready_for_public_display"
+    }
+  ],
+  "field_contract_for_e02": {
+    "fact": ["value", "provider", "source_url", "checked_at", "published_at", "valid_from", "valid_to", "confidence", "missing_reason"],
+    "rating": ["provider", "value", "scale_max", "count_if_supplied", "source_url", "checked_at"],
+    "review": ["provider", "review_id_if_supplied", "place_mapping", "author", "published_at", "rating_if_supplied", "text", "original_url", "display_permission", "cache_policy", "model_use_policy"],
+    "review_states": ["ready", "no_reviews", "unsupported", "not_authorized", "unconfigured", "unavailable", "unverified_provenance"],
+    "external_link": ["platform", "platform_place_id", "url", "kind", "source", "web_verified_at", "native_verified_device", "fallback_url", "verification_limitations"],
+    "price": ["value_or_range", "currency", "unit", "is_reference", "source_url", "checked_at"],
+    "rules": ["评分来源与评论来源分开，不跨平台合并分数或数量", "餐厅人均不是门票或实付", "未知停留时间保持用户安排，不由评分推断", "一般旅行建议与场馆规定分开", "公众号二维码入口不冒充可直达的网页预约入口", "供应商AI回答不自动升级为原始评论或官方规定", "评论正文不写入行程、分享快照、Service Worker缓存或实验固定事实包"]
+  }
+}

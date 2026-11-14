@@ -1,4 +1,5 @@
 // UI-only coordinates. This view does not provide geographic positions or routing.
+import {activityLabels} from './trip-groups.js';
 const chengdu = {
   tea: [8, 30], park: [24, 73], coffee: [41, 32], lunch: [59, 74],
   museum: [75, 27], hotel: [94, 62], kuan: [13, 29], daci: [56, 72],
@@ -77,10 +78,10 @@ export function renderDiagram(host, view, camera, pick) {
     pin.dataset.activity = row.id;
     pin.style.left = x + '%';
     pin.style.top = y + '%';
-    pin.setAttribute('aria-label', `地图地点 ${i + 1} ${name}`);
+    pin.setAttribute('aria-label', `地图地点 ${activityLabels(view.rows).get(row.id)} ${name}`);
     pin.setAttribute('aria-pressed', String(row.id === view.selected));
     const number = document.createElement('span');
-    number.textContent = String(i + 1);
+    number.textContent = activityLabels(view.rows).get(row.id);
     pin.append(number);
     pin.addEventListener('click', () => pick?.(row.id));
     stage.append(pin);
