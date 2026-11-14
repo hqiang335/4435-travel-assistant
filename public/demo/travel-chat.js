@@ -1,0 +1,122 @@
+import {newId} from './id.js';
+import {threadsFor,newThread,updateThread,migrateOldThreads,rememberUser,memoryContext,forgetMemory,deleteThread} from './assistant-memory.js';
+import {renderBlocks,escapeHTML as e} from './assistant-blocks.js';
+import {rememberPlace} from './places-client.js';
+
+async function readStream(response,onEvent) {
+  if(!response.ok){const d=await response.json().catch(()=>({}));throw Error(d.message||'这次查询暂时不可用');}
+  const reader=response.body.getReader(),decoder=new TextDecoder();let pending='';
+  try{while(true){const {done,value}=await reader.read();pending+=decoder.decode(value,{stream:!done});const lines=pending.split('\n');pending=lines.pop();for(const l of lines.filter(Boolean)){const event=JSON.parse(l);if(event.type==='progress')onEvent(event.label);if(event.type==='result')return event.result;if(event.type==='error')throw Error(event.message);}if(done)throw Error('连接中断，原行程保留，可以重试');}}finally{reader.releaseLock();}
+}
+export function installTravelAssistant(hooks) {
+  const bubble=document.createElement('button');bubble.type='button';bubble.className='assistant-bubble';bubble.setAttribute('aria-label','打开旅行助手');bubble.innerHTML='<span aria-hidden="true">✧</span> 旅行助手';document.body.append(bubble);
+  let drawer=null,thread=null,context=null,busy=false,controller=null,progress=[],error='',historyOpen=false,memoryOpen=false,threads=[],scroll=0,draftTimer=null;
+  const save=change=>updateThread(thread.id,t=>{if(!t)throw Error('对话已失效');change(t);t.updated=Date.now();return t;}).then(t=>thread=t);
+  function refresh(){bubble.hidden=!hooks.getContext()||!!drawer;}
+  function close(){if(!drawer)return;clearTimeout(draftTimer);const draft=thread.draft;void updateThread(thread.id,t=>{t.draft=draft;return t;}).catch(err=>hooks.toast(err.message));scroll=drawer.querySelector('.chat-scroll')?.scrollTop||0;drawer.remove();drawer=null;document.body.classList.remove('chat-is-open');refresh();bubble.focus({preventScroll:true});}
+  function viewport(){if(drawer){drawer.style.height=window.innerWidth<=700?(window.visualViewport?.height||window.innerHeight)+'px':'100dvh';drawer.style.top=window.innerWidth<=700?(window.visualViewport?.offsetTop||0)+'px':'0';}}
+  window.visualViewport?.addEventListener('resize',viewport);
+  window.addEventListener('resize',viewport);
+  window.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&drawer&&!document.querySelector('#modal[open]')){ev.preventDefault();close();}});
+  async function open(scope,question) {
+    const fresh=hooks.getContext();if(!fresh)return;
+    if(busy&&context?.trip.id!==fresh.trip.id)controller?.abort();
+    context=fresh;hooks.prepare?.();
+    try {
+      await migrateOldThreads();threads=await threadsFor(context.trip.id);
+      if(!thread||thread.tripId!==context.trip.id||scope&&(thread.scope.place_id!==scope.place_id||thread.scope.type!==scope.type||thread.scope.day!==scope.day)) {
+        thread=scope?threads.find(t=>t.scope.type===scope.type&&t.scope.place_id===scope.place_id&&t.scope.day===scope.day):threads[0];
+        if(!thread) {thread=newThread(context,scope);await updateThread(thread.id,()=>thread);}
+        scroll=0;
+      }
+      thread=await updateThread(thread.id,t=>t);
+      if(thread.status==='running'&&!busy) {await save(t=>{t.status='interrupted';t.events.push({type:'interrupted',at:Date.now()});});error='上次查询被中断。已保存的问题仍在，可以重新发送。';}
+      if(!drawer){drawer=document.createElement('section');drawer.className='travel-chat assistant-v2';drawer.setAttribute('role','dialog');drawer.setAttribute('aria-label','旅行助手');document.body.append(drawer);document.body.classList.add('chat-is-open');bind();}
+      render();viewport();refresh();if(question)void ask(question);
+    }catch(err){hooks.toast(err.message);}
+  }
+  function title(){return thread.scope.type==='place'?thread.scope.name:thread.scope.type==='day'?'DAY '+thread.scope.day+' · '+context.trip.city:context.trip.city+'之旅';}
+  function render(toEnd=false) {
+    if(!drawer)return;
+    const memories=thread.memory.items.filter(m=>m.active),current=hooks.getContext();
+    drawer.innerHTML=`<header class="chat-head"><button type="button" class="chat-back" aria-label="收起旅行助手" data-chat-close>‹</button><div><small>慢行 · 旅行助手</small><h2>${e(title())}</h2></div><button class="assistant-history" data-chat-history aria-label="历史对话">历史</button></header>
+      <div class="assistant-context"><label>正在讨论 <select aria-label="讨论范围" data-chat-scope ${busy?'disabled':''}><option value="trip" ${thread.scope.type==='trip'?'selected':''}>整段旅行</option>${current.trip.days.map(d=>`<option value="day-${d.day}" ${thread.scope.type==='day'&&thread.scope.day===d.day?'selected':''}>DAY ${d.day} · ${e(d.date.slice(5))}</option>`).join('')}${thread.scope.place_id?`<option value="place" ${thread.scope.type==='place'?'selected':''}>${e(thread.scope.name)}</option>`:''}</select></label><button data-chat-memory>偏好${memories.length?' · '+memories.length:''}</button></div>
+      <div class="chat-scroll place-chat">${historyOpen?`<section class="assistant-history-list"><button data-chat-new>＋ 新对话</button>${threads.map(t=>`<div><button data-chat-thread="${e(t.id)}">${e(t.title)}<small>${e(t.scope.name||('DAY '+(t.scope.day||1)))}</small></button><button data-chat-delete="${e(t.id)}" aria-label="删除对话：${e(t.title)}">删除</button></div>`).join('')}<p class="small">删除只移除对话。旅行偏好可在“偏好”中忘记。</p></section>`:''}
+      ${memoryOpen?`<section class="assistant-memory"><h3>这次旅行的偏好</h3><p class="small">来自你的原话，可直接纠正或忘记。</p>${memories.map(m=>`<div><span>${e(m.text)}</span><button data-chat-forget="${e(m.id)}">忘记</button></div>`).join('')||'<p>暂时没有保存的偏好。</p>'}</section>`:''}
+      ${thread.messages.map(m=>`<article class="place-chat-message ${m.role==='user'?'user':'assistant'}" data-message-id="${e(m.id)}">${m.role==='user'?'<p>'+e(m.content)+'</p>':renderBlocks(m)}</article>`).join('')}
+      ${!thread.messages.length?`<div class="assistant-welcome"><span>✧</span><h3>一起把这趟旅行安排好</h3><p>找一家想坐下来的茶馆，或把今天的路线排得更顺。</p><div><button data-chat-prompt="帮我优化第${context.day}天的景点顺序">优化 DAY ${context.day}</button><button data-chat-prompt="宽窄巷子有哪些正餐和茶馆值得去？">找正餐和茶馆</button></div></div>`:''}
+      <div class="place-chat-status" role="status">${e(busy?progress.at(-1)||'正在查询…':error)}${error&&!busy?'<button data-chat-retry>重试上一问</button>':''}</div></div>
+      <form class="place-question-form chat-compose"><input name="question" aria-label="追问" maxlength="1000" placeholder="说说你想怎么安排…" value="${e(thread.draft)}" autocomplete="off" required><button type="${busy?'button':'submit'}" class="primary" ${busy?'data-chat-stop':''}>${busy?'停止':'发送'}</button></form>`;
+    const sc=drawer.querySelector('.chat-scroll'),last=drawer.querySelector('.place-chat-message:last-of-type');
+    sc.scrollTop=toEnd?(last&&!busy?last.offsetTop-sc.offsetTop:sc.scrollHeight):scroll;
+  }
+  async function ask(question,retry=false,extra={}) {
+    const q=question?.trim();if(!q||busy)return;
+    const fresh=hooks.getContext();if(!fresh||fresh.trip.id!==thread.tripId){error='当前旅行已切换，请重新打开助手';render();return;}
+    context=fresh;busy=true;error='';progress=[];controller=new AbortController();
+    const runId=newId(),threadId=thread.id;
+    try {
+      await save(t=>{t.draft='';t.status='running';t.run_id=runId;if(!retry){const m={id:newId(),role:'user',content:q,scope:structuredClone(t.scope)};t.messages.push(m);rememberUser(t,m);if(t.messages.length===1)t.title=q.slice(0,36);}t.events.push({type:'started',id:runId,at:Date.now(),question:q});});
+      render(true);
+      if(thread.messages.at(-1)?.memory_action?.type==='forget'){
+        const count=thread.messages.at(-1).memory_action.count;
+        await save(t=>{t.messages.push({id:newId(),role:'assistant',content:'已忘记这 '+count+' 条偏好，后续建议不再沿用。',blocks:[]});t.status='idle';});return;
+      }
+      const memory=memoryContext(thread),sentRevision=memory.revision;
+      // The fresh official trip always replaces any old conversation summary.
+      const previous=thread.messages.slice(thread.memory.context_reset_index||0).reverse().find(m=>m.role==='assistant'&&m.task);
+      const previousPlaces=(thread.messages.slice(thread.memory.context_reset_index||0).findLast(m=>m.blocks?.some(b=>b.type==='places'))?.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
+      const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/x-ndjson'},cache:'no-store',signal:controller.signal,body:JSON.stringify({question:q,trip:fresh.trip,day:thread.scope.type==='day'?thread.scope.day:fresh.day,scope:thread.scope,memory,previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra})});
+      const result=await readStream(response,label=>{progress.push(label);if(drawer)drawer.querySelector('.place-chat-status').textContent=label;void updateThread(threadId,t=>{if(t?.run_id===runId)t.events.push({type:'progress',run_id:runId,label,at:Date.now()});return t;}).catch(()=>{});});
+      if(!result.ok)throw Error(result.message||'这次查询没有完成');
+      const stored=await updateThread(threadId,t=>{
+        if(t.run_id!==runId||t.memory.revision!==sentRevision)throw Error('偏好已改变，已停止旧条件的回答。请重新提问');
+        t.messages.push({id:newId(),role:'assistant',content:result.answer,blocks:result.blocks,sources:result.sources,task:result.task,steps:progress,observability:result.observability,route_evidence:result.route_evidence});t.status='idle';t.updated=Date.now();t.events.push({type:'completed',run_id:runId,at:Date.now()});return t;
+      });
+      if(thread.id===threadId)thread=stored;
+      for(const p of (result.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places))if(p.location)rememberPlace(p);
+      hooks.recommend?.((result.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places),result.anchor?.id);
+    }catch(err){error=err.name==='AbortError'?'已停止查询，原行程保留。':err.message;await updateThread(threadId,t=>{if(t?.run_id===runId){t.status='interrupted';t.events.push({type:'interrupted',run_id:runId,at:Date.now()});}return t;}).catch(()=>{});}
+    finally{busy=false;render(true);}
+  }
+  function bind() {
+    drawer.addEventListener('load',ev=>{if(ev.target.matches('.assistant-photos img'))ev.target.hidden=false;},true);
+    drawer.addEventListener('error',ev=>{if(ev.target.matches('.assistant-photos img'))ev.target.hidden=true;},true);
+    drawer.addEventListener('input',ev=>{if(ev.target.name==='question'){thread.draft=ev.target.value;clearTimeout(draftTimer);const id=thread.id,value=thread.draft;draftTimer=setTimeout(()=>updateThread(id,t=>{t.draft=value;return t;}).catch(err=>hooks.toast(err.message)),180);}});
+    drawer.addEventListener('submit',ev=>{ev.preventDefault();clearTimeout(draftTimer);void ask(drawer.querySelector('[name=question]').value);});
+    drawer.addEventListener('change',async ev=>{if(ev.target.matches('[data-chat-scope]')&&!busy){const value=ev.target.value;await save(t=>{t.scope=value==='trip'?{type:'trip'}:value.startsWith('day-')?{type:'day',day:Number(value.slice(4))}:t.scope;});render();}});
+    drawer.addEventListener('click',async ev=>{
+      const b=ev.target.closest('button');if(!b)return;
+      try {
+        if(b.hasAttribute('data-chat-close')){close();return;}
+        if(b.hasAttribute('data-chat-stop')){controller?.abort();return;}
+        if(b.dataset.chatForget){controller?.abort();await save(t=>forgetMemory(t,b.dataset.chatForget));render();return;}
+        if(b.hasAttribute('data-chat-history')){historyOpen=!historyOpen;threads=await threadsFor(context.trip.id);render();return;}
+        if(b.hasAttribute('data-chat-memory')){memoryOpen=!memoryOpen;render();return;}
+        if(busy)return;
+        if(b.dataset.chatDelete){await deleteThread(b.dataset.chatDelete);threads=await threadsFor(context.trip.id);if(thread.id===b.dataset.chatDelete){thread=threads[0]||newThread(context);thread=await updateThread(thread.id,t=>t||thread);}render();return;}
+        if(b.dataset.chatThread){thread=await updateThread(b.dataset.chatThread,t=>t)||thread;historyOpen=false;scroll=0;error='';render(true);return;}
+        if(b.hasAttribute('data-chat-new')){thread=newThread(context);await updateThread(thread.id,()=>thread);historyOpen=false;error='';render();return;}
+        if(b.dataset.chatPrompt){void ask(b.dataset.chatPrompt);return;}
+        if(b.hasAttribute('data-chat-retry')){void ask([...thread.messages].reverse().find(m=>m.role==='user')?.content,true);return;}
+        if(b.dataset.assistantViewRoute){const block=thread.messages.find(m=>m.id===b.dataset.assistantViewRoute)?.blocks?.find(x=>x.type==='route');if(block){close();hooks.showRoute?.(block,()=>open());}return;}
+        const id=b.dataset.assistantMap||b.dataset.assistantAdd||b.dataset.assistantRoute;
+        if(id) {
+          const places=thread.messages.flatMap(m=>(m.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places));const p=places.findLast(p=>p.provider_id===id);
+          if(b.dataset.assistantRoute){void ask('从'+(thread.scope.name||'当前行程的第一站')+'到'+(p?.name||'这个地点')+'怎么去？',false,{selected_destination:id});return;}
+          if(b.dataset.assistantAdd){close();await hooks.addPlace(id,()=>open());return;}
+          close();await hooks.showPlace(id,()=>open());return;
+        }
+        if(b.dataset.assistantAccept) {
+          const proposalId=b.dataset.assistantAccept;
+          const m=thread.messages.find(m=>m.blocks?.some(block=>block.type==='proposal'&&block.proposal.id===proposalId)),proposal=m?.blocks.find(block=>block.type==='proposal').proposal;if(!proposal)return;
+          b.disabled=true;b.textContent='正在保存…';
+          const accepted=await hooks.accept(proposal,thread.id,m.route_evidence);
+          if(accepted){await save(t=>{t.messages.find(x=>x.id===m.id).accepted=true;t.events.push({type:'proposal_accepted',proposal_id:proposal.id,at:Date.now()});});context=hooks.getContext();render();}else{b.disabled=false;b.textContent='接受并更新行程';}
+        }
+      }catch(err){error=err instanceof TypeError?'这一步未完成，请重新打开对话后再试':err.message;render();}
+    });
+  }
+  bubble.onclick=()=>void open();refresh();
+  return {open,close,refresh};
+}

@@ -1,0 +1,62 @@
+{
+  "at": "2026-11-14T06:42:37.730375+00:00",
+  "scope": "E03 plus feedback2 release candidate for PR #45",
+  "unit_tests": {
+    "command": "npm test",
+    "passed": 104,
+    "failed": 0
+  },
+  "build": {
+    "command": "npm run build",
+    "result": "passed"
+  },
+  "openspec": {
+    "change": "e03-travel-assistant",
+    "strict_validate": "passed",
+    "tasks": {
+      "total": 29,
+      "complete": 28,
+      "remaining": 1
+    },
+    "main_specs_passed": 4
+  },
+  "worker": {
+    "runtime": "built Cloudflare Worker on workerd",
+    "real_model": true,
+    "real_amap": true,
+    "fault_injection": [
+      "cancel",
+      "HTTP429"
+    ],
+    "checks": [
+      "built homepage",
+      "along real walking route",
+      "full day proposal",
+      "Worker HMAC accept",
+      "actual persistence",
+      "cancel keeps trip",
+      "rate limit retry keeps trip"
+    ],
+    "errors": []
+  },
+  "baseline_backup": {
+    "files": 101,
+    "sha256_verified": true
+  },
+  "notion_updated": [
+    "4179b3ed3a15818b9cc8e5014acd258b",
+    "4179b3ed3a1580b99f88c37f6c89c262",
+    "4179b3ed3a15814886b1d9070805ad13"
+  ],
+  "published": false,
+  "pull_request": "https://github.com/hqiang335/4435-travel-assistant/pull/45",
+  "feedback2": {
+    "live_pairs_passed": 10,
+    "live_browser_checks": 7,
+    "runtime": "built workerd",
+    "short_followup": "passed",
+    "real_model": true,
+    "real_amap": true
+  },
+  "github_ci": "pending latest commit"
+}

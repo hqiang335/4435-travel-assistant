@@ -78,3 +78,45 @@ test('official directory and links are scoped by place and city; unknown sources
   assert.ok(getPlaceOpenOptions(place).some(l => l.url.includes('85913')));
   assert.equal(normalizePlace({ ...poi, website: 'javascript:alert(1)' }, '成都').website, null);
 });
+
+test('research reads original text, rejects another branch and skips unreadable snippets', async () => {
+  const {researchPlace} = await import('../lib/place-research.mjs');
+  const place={name:'钟水饺(人民公园店)',city:'成都'};
+  const urls=[];
+  const articles=await researchPlace(place,'用餐',{DEEPSEEK_API_KEY:'test'}, {webFetch:async (url,opts)=>{
+    urls.push(new URL(url).pathname);
+    if(url.endsWith('/search')) return Response.json({results:[
+      {url:'https://a.example/other',title:'钟水饺玉林店',content:'钟水饺(玉林店)的采访'},
+      {url:'https://b.example/park',title:'茶社旁',content:'人民公园内的钟水饺有红油水饺'},
+      {url:'https://c.example/park',title:'没有原文',snippet:'人民公园的钟水饺'},
+    ]});
+    assert.deepEqual(JSON.parse(opts.body),{url:'https://c.example/park'});
+    return new Response('',{status:503});
+  }});
+  assert.deepEqual(articles.map(a=>a.url),['https://b.example/park']);assert.deepEqual(urls,['/v1/tools/search','/v1/tools/fetch']);
+});
+
+test('the traveler gets an actionable booking answer, without a policy inferred from a visitor or a historical price', async () => {
+  const tea={...poi,id:'B0FFH4YYGC',name:'鹤鸣茶社',type:'餐饮服务;茶艺馆',biz_ext:{cost:'39'},website:'unverified.example'};
+  let steps=0;
+  const result=await answerPlaceQuestion({...input,provider_id:tea.id,question:'四个人今晚需要提前订座吗？人均多少钱？'},env,{
+    providerFetch:async ()=>Response.json({status:'1',pois:[tea]}),
+    webFetch:async ()=>Response.json({results:[{title:'游客体验',url:'https://unverified.example/post',date:new Date().toISOString(),content:'鹤鸣茶社茶价15元，游客说可以订座。'}]}),
+    modelFetch:async ()=>{steps++;if(steps===1)return call(1,'get_place_details');if(steps===2)return call(2,'research_place','{"topic":"茶价 订座"}');
+      return completion(3,{content:'茶价15元，可以订座。[article-1]'});},
+  });
+  assert.match(result.answer,/39 元/);assert.doesNotMatch(result.answer,/15元|可以订座/);
+  assert.equal(result.phone,tea.tel);assert.deepEqual(result.sources.map(s=>s.id),['amap-place']);
+});
+
+test('map taps use a bounded area, keep the city and leave ambiguous hits selectable', async () => {
+  const {handlePlaceRequest}=await import('../lib/place-service.mjs');
+  const records=[poi,{...poi,id:'BOTHER000',name:'别的店'},{...poi,id:'BFALSE000',cityname:'深圳市'}];
+  const lookup=point=>handlePlaceRequest(new Request('https://demo.test/api/places/near-point?'+new URLSearchParams({city:'成都',point})),env,async url=>{
+    const u=new URL(url);assert.equal(u.pathname,'/v3/place/around');assert.equal(u.searchParams.get('radius'),'65');
+    return Response.json({status:'1',pois:records});
+  });
+  assert.equal((await lookup('185,30')).status,400);
+  const result=await (await lookup('104.034127,30.660792')).json();
+  assert.equal(result.requires_selection,true);assert.deepEqual(result.candidates.map(p=>p.provider_id),[poi.id,'BOTHER000']);
+});

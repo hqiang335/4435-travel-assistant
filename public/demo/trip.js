@@ -1,6 +1,7 @@
 import { newId } from './id.js';
 import { places as fixturePlaces, legacyInitial } from './fixtures.js';
 import { isExpense } from './expenses.js';
+import {hierarchyErrors} from './trip-groups.js';
 
 export const clone = value => JSON.parse(JSON.stringify(value));
 const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,96}$/.test(value) && !['__proto__', 'prototype', 'constructor'].includes(value);
@@ -71,6 +72,7 @@ export function isTrip(s) {
     if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !Number.isInteger(a.duration) || a.duration < 15 || a.duration > 1439 || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
     ids.add(a.id);
   }
+  if(hierarchyErrors(s).length)return false;
   if (s.expenses !== undefined) {
     const dates = new Set(s.days.map(d => d.date));
     if (!Array.isArray(s.expenses) || s.expenses.length > 200 || !s.expenses.every(e => isExpense(e, dates)) ||

@@ -1,4 +1,4 @@
-import { clone, initial, isTrip, migrateTrip } from './trip.js';
+import { clone, isTrip, migrateTrip } from './trip.js';
 export const LIBRARY_KEY = 'manxing-trips-v2';
 export const LEGACY_KEY = 'manxing-prototype-v1';
 function read(storage) {
@@ -15,7 +15,8 @@ export function openLibrary(storage) {
   const library = read(storage);
   if (!Object.keys(library.trips).length) {
     const raw = storage.getItem(LEGACY_KEY);
-    const state = raw ? migrateTrip(JSON.parse(raw)) : initial();
+    if (!raw) return { state: null, undo: null };
+    const state = migrateTrip(JSON.parse(raw));
     library.trips[state.id] = state;
     library.active_id = state.id;
     try {
@@ -45,4 +46,12 @@ export function writeSavedTrip(storage, state, undo, expectedVersion) {
   else delete lib.undos[state.id];
   // One complete library write; do not mutate storage if serialization or quota fails.
   storage.setItem(LIBRARY_KEY, JSON.stringify(lib));
+}
+// All application writers share this lock, including manual edits and active-trip switches.
+// The synchronous function remains the transaction body and the storage adapter for unit tests.
+export async function writeSavedTripCoordinated(storage,state,undo,expectedVersion) {
+  const next=clone(state), previousUndo=undo?clone(undo):null;
+  const write=()=>writeSavedTrip(storage,next,previousUndo,expectedVersion);
+  if(globalThis.navigator?.locks) return navigator.locks.request('manxing-trip-library',write);
+  return write();
 }

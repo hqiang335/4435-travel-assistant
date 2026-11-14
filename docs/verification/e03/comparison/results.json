@@ -1,0 +1,713 @@
+{
+  "at": "2026-11-14T05:06:36.847Z",
+  "method": "Frozen real evidence; one run per variant. Diagnostic only; no statistical model ranking.",
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "pricing_checked": "2026-11-14",
+  "amap_calls": 0,
+  "amap_cost": "not billed by this frozen-evidence comparison",
+  "rows": [
+    {
+      "model": "deepseek-flash",
+      "name": "basic-poi-only",
+      "output": {
+        "answer": {
+          "intro": "目前没有符合人均80元以内、且属于正餐或茶馆的候选店铺可推荐。建议放宽预算、扩大范围到宽窄巷子周边其他街区，或稍后再查。",
+          "selected": [],
+          "tip": "可先按川菜馆或茶馆分类扩大检索范围，避开甜品店和茶叶零售店。"
+        },
+        "valid_ids": true,
+        "selected_count": 0
+      },
+      "trace": [
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 971,
+          "usage": {
+            "prompt_tokens": 329,
+            "completion_tokens": 72,
+            "total_tokens": 401,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 201
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 329,
+        "output_tokens": 72,
+        "cache_hit_tokens": 128,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 971,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.000073734,
+        "peak_estimate": 0.000147468
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "name": "rich-data-recommendation",
+      "output": {
+        "answer": {
+          "intro": "吃饭可以挑景区内外的川菜或菌火锅，想歇脚就选茶馆；这几家都在人均80元以内。",
+          "selected": [
+            {
+              "id": "B001C7YAGC",
+              "reason": "景区内川菜正餐，人均76元，符合预算。"
+            },
+            {
+              "id": "B0HG3ZCZ9M",
+              "reason": "菌火锅正餐，人均69元，评分4.6，适合吃饭。"
+            },
+            {
+              "id": "B001C8O73D",
+              "reason": "景区内茶馆兼中餐，人均73元，可正餐也可歇脚。"
+            },
+            {
+              "id": "B001C7YDGR",
+              "reason": "景区内茶艺馆，人均68元，评分4.5，适合歇脚。"
+            },
+            {
+              "id": "B0K3XU05TI",
+              "reason": "景区内茶馆，人均26元，便宜适合歇脚。"
+            }
+          ],
+          "tip": "甜品不选；小吃店未纳入正餐推荐，若只想简单吃点可自行考虑。"
+        },
+        "valid_ids": true,
+        "selected_count": 5
+      },
+      "trace": [
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 1856,
+          "usage": {
+            "prompt_tokens": 1001,
+            "completion_tokens": 204,
+            "total_tokens": 1205,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 745
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1001,
+        "output_tokens": 204,
+        "cache_hit_tokens": 256,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 1857,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.000234918,
+        "peak_estimate": 0.000469836
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "name": "single-context-planner",
+      "output": {
+        "answer": {
+          "order": [
+            "test-stop-0",
+            "test-stop-2",
+            "test-stop-3",
+            "test-stop-1"
+          ],
+          "durations": [
+            {
+              "id": "test-stop-0",
+              "minutes": 60
+            },
+            {
+              "id": "test-stop-1",
+              "minutes": 60
+            },
+            {
+              "id": "test-stop-2",
+              "minutes": 60
+            },
+            {
+              "id": "test-stop-3",
+              "minutes": 60
+            }
+          ],
+          "summary": "固定鹤鸣茶社首站，将其余三点按宽窄巷子→成都博物馆→武侯祠的地理顺路顺序重排以减少往返。"
+        },
+        "preserves_all": true,
+        "preserves_fixed": true
+      },
+      "trace": [
+        {
+          "role": "planner",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 1319,
+          "usage": {
+            "prompt_tokens": 388,
+            "completion_tokens": 109,
+            "total_tokens": 497,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 388
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 388,
+        "output_tokens": 109,
+        "cache_hit_tokens": 0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 1320,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.0001236,
+        "peak_estimate": 0.0002472
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "name": "coordinator-planner-reviewer",
+      "output": {
+        "task": {
+          "intent": "optimize",
+          "day": 1,
+          "anchor": null,
+          "kinds": [],
+          "scope": "inside",
+          "keyword": "",
+          "budget": null,
+          "exclude_terms": [],
+          "change_choices": false,
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "operation": "reorder",
+          "target": null,
+          "minutes": null,
+          "clarification": null
+        },
+        "answer": {
+          "order": [
+            "test-stop-0",
+            "test-stop-3",
+            "test-stop-2",
+            "test-stop-1"
+          ],
+          "durations": [
+            {
+              "id": "test-stop-0",
+              "minutes": 60
+            },
+            {
+              "id": "test-stop-3",
+              "minutes": 60
+            },
+            {
+              "id": "test-stop-2",
+              "minutes": 60
+            },
+            {
+              "id": "test-stop-1",
+              "minutes": 60
+            }
+          ],
+          "summary": "在保留鹤鸣茶社9:00固定首站及全部停留60分钟的前提下，将武侯祠调整至最后，按博物馆-宽窄巷子-武侯祠顺序减少首日往返绕行。"
+        },
+        "review": {
+          "pass": true,
+          "issues": [],
+          "summary": "候选顺序保留了全部4个景点及各自的60分钟停留时间，鹤鸣茶社锁定在9:00不变，且未跨日；用户仅要求调整第一天顺序，现有信息未发现漏点、错分店或类别预算问题。缺少真实路线与交通证据，不能声称节省时间。"
+        },
+        "preserves_all": true,
+        "correct_intent": true
+      },
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 870,
+          "usage": {
+            "prompt_tokens": 1142,
+            "completion_tokens": 76,
+            "total_tokens": 1218,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 886
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "role": "planner",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 1351,
+          "usage": {
+            "prompt_tokens": 390,
+            "completion_tokens": 123,
+            "total_tokens": 513,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 390
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "role": "reviewer",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 1558,
+          "usage": {
+            "prompt_tokens": 590,
+            "completion_tokens": 76,
+            "total_tokens": 666,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 590
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2122,
+        "output_tokens": 275,
+        "cache_hit_tokens": 256,
+        "model_calls": 3,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 3783,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.000445668,
+        "peak_estimate": 0.000891336
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "name": "reviewer-rejects-injected-missing-stop",
+      "output": {
+        "review": {
+          "pass": false,
+          "issues": [
+            {
+              "code": "MISSING_POI",
+              "message": "候选行程漏掉原行程中的成都博物馆，未落实“保留全部景点”。",
+              "activity_id": "test-stop-3"
+            }
+          ],
+          "summary": "未通过：候选缺少成都博物馆，违反保留全部景点的要求。"
+        },
+        "rejected": true
+      },
+      "trace": [
+        {
+          "role": "reviewer",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 727,
+          "usage": {
+            "prompt_tokens": 531,
+            "completion_tokens": 63,
+            "total_tokens": 594,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 531
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 531,
+        "output_tokens": 63,
+        "cache_hit_tokens": 0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 729,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.00011745,
+        "peak_estimate": 0.0002349
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "name": "basic-poi-only",
+      "output": {
+        "answer": {
+          "intro": "宽窄巷子附近80元以内的话，吃正餐可以看看川菜小馆，坐坐就选茶馆；这次没有符合条件的候选。",
+          "selected": [],
+          "tip": "可以适当放宽预算或扩大搜索范围后再看。"
+        },
+        "valid_ids": true,
+        "selected_count": 0
+      },
+      "trace": [
+        {
+          "role": "researcher",
+          "model": "deepseek-v4-pro",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 1188,
+          "usage": {
+            "prompt_tokens": 326,
+            "completion_tokens": 53,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 326
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 326,
+        "output_tokens": 53,
+        "cache_hit_tokens": 0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 1188,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.00032010000000000003,
+        "peak_estimate": 0.0006402000000000001
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "name": "rich-data-recommendation",
+      "output": {
+        "answer": {
+          "intro": "吃饭可以选川菜，想歇脚就挑茶馆；这几家都在你的预算内。",
+          "selected": [
+            {
+              "id": "B001C7YAGC",
+              "reason": "川菜馆，人均76元，宽窄巷子景区内，有多个川菜选择。"
+            },
+            {
+              "id": "B001C8O73D",
+              "reason": "茶馆兼川菜，人均73元，宽窄巷子景区内。"
+            },
+            {
+              "id": "B0K12CD4L9",
+              "reason": "餐饮店，人均76元，宽窄巷子景区内。"
+            },
+            {
+              "id": "B001C7YDGR",
+              "reason": "茶馆，人均68元，评分4.5，宽窄巷子景区内。"
+            },
+            {
+              "id": "B0HG3ZCZ9M",
+              "reason": "菌火锅，人均69元，评分4.6，宽窄巷子街区。"
+            },
+            {
+              "id": "B0K3XU05TI",
+              "reason": "茶馆，人均26元，评分4.5，宽窄巷子景区内。"
+            }
+          ]
+        },
+        "valid_ids": true,
+        "selected_count": 6
+      },
+      "trace": [
+        {
+          "role": "researcher",
+          "model": "deepseek-v4-pro",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 2579,
+          "usage": {
+            "prompt_tokens": 998,
+            "completion_tokens": 279,
+            "total_tokens": 1277,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 742
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 998,
+        "output_tokens": 279,
+        "cache_hit_tokens": 256,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 2583,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.001047772,
+        "peak_estimate": 0.002095544
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "name": "single-context-planner",
+      "output": {
+        "answer": {
+          "order": [
+            "test-stop-0",
+            "test-stop-1",
+            "test-stop-2",
+            "test-stop-3"
+          ],
+          "durations": [],
+          "summary": "保留固定首站及原始顺序，未调整任何景点。"
+        },
+        "preserves_all": true,
+        "preserves_fixed": true
+      },
+      "trace": [
+        {
+          "role": "planner",
+          "model": "deepseek-v4-pro",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 1336,
+          "usage": {
+            "prompt_tokens": 385,
+            "completion_tokens": 62,
+            "total_tokens": 447,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 385
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 385,
+        "output_tokens": 62,
+        "cache_hit_tokens": 0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 1336,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.00037686,
+        "peak_estimate": 0.00075372
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "name": "coordinator-planner-reviewer",
+      "output": {
+        "task": {
+          "intent": "optimize",
+          "day": 1,
+          "anchor": null,
+          "kinds": [],
+          "scope": "nearby",
+          "keyword": "",
+          "budget": null,
+          "exclude_terms": [],
+          "change_choices": false,
+          "origin": null,
+          "destination": null,
+          "mode": null,
+          "operation": "reorder",
+          "target": null,
+          "minutes": null,
+          "clarification": null
+        },
+        "answer": {
+          "order": [
+            "test-stop-0",
+            "test-stop-1",
+            "test-stop-2",
+            "test-stop-3"
+          ],
+          "durations": [],
+          "summary": "保留全部景点和停留时间，维持原顺序。"
+        },
+        "review": {
+          "pass": true,
+          "issues": [],
+          "summary": "候选顺序与原始计划一致，保留了全部景点和停留时间，锁定的鹤鸣茶社仍在首位且时间未变。"
+        },
+        "preserves_all": true,
+        "correct_intent": true
+      },
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-v4-pro",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 1396,
+          "usage": {
+            "prompt_tokens": 1139,
+            "completion_tokens": 111,
+            "total_tokens": 1250,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1139
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "role": "planner",
+          "model": "deepseek-v4-pro",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 1508,
+          "usage": {
+            "prompt_tokens": 387,
+            "completion_tokens": 60,
+            "total_tokens": 447,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 387
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "role": "reviewer",
+          "model": "deepseek-v4-pro",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 1204,
+          "usage": {
+            "prompt_tokens": 587,
+            "completion_tokens": 46,
+            "total_tokens": 633,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 587
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 2113,
+        "output_tokens": 217,
+        "cache_hit_tokens": 0,
+        "model_calls": 3,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 4112,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.0018242400000000002,
+        "peak_estimate": 0.0036484800000000004
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "name": "reviewer-rejects-injected-missing-stop",
+      "output": {
+        "review": {
+          "pass": false,
+          "issues": [
+            {
+              "code": "MISSING_POI",
+              "message": "用户要求保留全部景点，但候选方案漏掉“成都博物馆”（test-stop-3），该景点未出现在候选列表中。",
+              "activity_id": "test-stop-3"
+            }
+          ],
+          "summary": "候选方案遗漏用户要求保留的景点成都博物馆，未满足保留全部景点的意图。"
+        },
+        "rejected": true
+      },
+      "trace": [
+        {
+          "role": "reviewer",
+          "model": "deepseek-v4-pro",
+          "skill": "travel-skills/1.0.1",
+          "milliseconds": 2033,
+          "usage": {
+            "prompt_tokens": 528,
+            "completion_tokens": 99,
+            "total_tokens": 627,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 528
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "input_tokens": 528,
+        "output_tokens": 99,
+        "cache_hit_tokens": 0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0
+      },
+      "elapsed_ms": 2034,
+      "skill_version": "travel-skills/1.0.1",
+      "cost": {
+        "currency": "USD",
+        "off_peak_estimate": 0.0005445,
+        "peak_estimate": 0.001089
+      }
+    }
+  ]
+}

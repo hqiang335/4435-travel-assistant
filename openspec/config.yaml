@@ -1,0 +1,42 @@
+schema: spec-driven
+
+context: |
+  Language: zh-CN
+  All artifacts must be written in zh-CN.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Project: 慢行旅行助手，prototype-v1，hqiang335/4435-travel-assistant。
+  Notion 是团队需求与进度入口；每个 OpenSpec change 记录对应页面、所采用的需求版本和验收条件。
+  E03: https://app.notion.com/p/4179b3ed3a15818b9cc8e5014acd258b
+  执行清单: https://app.notion.com/p/4179b3ed3a15814886b1d9070805ad13
+  先检查实际代码、Git 基线、未提交改动和最新计划，不能把设计当作已实现。
+  现有栈包含浏览器 demo、TripStore、Node/Next 兼容服务与 Cloudflare Worker；复用当前地图与交通功能。
+  E03 优先打通现有高德 POI、路线、完整 Trip 上下文，再加入其他数据源。Trip.schema 2 与协议版本分开管理。
+  设计为按需调用 Coordinator、Researcher、Planner、Reviewer；程序负责约束校验、预算、事件和受控提交。
+  运行时记忆区分会话、当前 Trip、明确偏好、工作状态与有时效的证据；用户可纠正与忘记。
+  AI 提案经用户接受后必须实际保存，列表、时间、地图和刷新后的状态一致，支持撤回。
+  关键验收例为鹤鸣茶社、宽窄巷子内找店、地铁导航和完整 DAY1 重排，同时使用其他城市留出样本。
+  OpenSpec Skills 服务于开发；旅行助手运行时 Skill 需要单独实现加载器、工具限制和回归样本。
+
+rules:
+  proposal:
+    - 写清用户可见问题、对应 Notion 阶段、范围、依赖与当前实现证据；不凭任务名称声称能力已存在。
+  specs:
+    - 需求用可观察行为与 WHEN/THEN 场景描述，覆盖成功与影响该功能的关键失败路径。
+    - 涉及改程时覆盖完整目标 DAY、固定项、版本冲突、明确接受、实际保存和撤回；不得用文本回复代替提交。
+    - 涉及记忆时覆盖作用域、明确来源、纠正、忘记和旧异步结果不能恢复已失效偏好。
+  design:
+    - 说明输入输出、数据来源、状态归属、持久化、失效与失败恢复；图应有文字解释。
+    - 工具返回、确定性校验、模型建议和用户动作各自标清；模型不得伪造评分、路线或验证完成事件。
+  tasks:
+    - 按用户流程拆分可验收任务，每项附完成证据；实现与相应检查同阶段推进。
+    - UI 任务包含真实浏览器截图审查与必要修正，区分真实 API、离线回放和模拟数据。
+
+operations:
+  apply:
+    guidance:
+      - 在当前已授权范围内持续实施；保留已有工作区改动，需求有变化时同步相关规格。
+      - 开始前核对最新 Notion、Git 基线与现有 change，执行与改动风险相称的验证。
+      - 更新任务状态以实际实现和证据为准；未测试、未接入或未部署的部分明确标注。
+  archive:
+    guidance:
+      - 汇总实际验证结果与未完成项，并同步对应 Notion 进度；结构校验通过不等于产品验收通过。

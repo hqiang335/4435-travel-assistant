@@ -1,0 +1,1093 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:manxing:agent-message:0.1.0",
+  "title": "Travel Agent message contract 0.1.0 — design artifact, not a runtime authorization boundary",
+  "oneOf": [
+    {
+      "properties": {
+        "message_type": {
+          "const": "goal"
+        },
+        "actor": {
+          "const": "interaction_agent"
+        },
+        "payload": {
+          "$ref": "#/definitions/goal"
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "recommendations"
+        },
+        "actor": {
+          "const": "recommendation_agent"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/candidate"
+              },
+              "maxItems": 12
+            }
+          },
+          "required": [
+            "candidates"
+          ]
+        },
+        "authorization_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "planning_feedback"
+        },
+        "actor": {
+          "const": "planning_agent"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/feedback"
+              },
+              "maxItems": 12
+            }
+          },
+          "required": [
+            "items"
+          ]
+        },
+        "authorization_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "proposal_draft"
+        },
+        "actor": {
+          "const": "planning_agent"
+        },
+        "payload": {
+          "$ref": "#/definitions/draft"
+        },
+        "authorization_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "validation_report"
+        },
+        "actor": {
+          "const": "domain_service"
+        },
+        "payload": {
+          "$ref": "#/definitions/validation"
+        },
+        "authorization_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "accept_request"
+        },
+        "actor": {
+          "const": "user_client"
+        },
+        "payload": {
+          "$ref": "#/definitions/accept"
+        },
+        "authorization_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "undo_request"
+        },
+        "actor": {
+          "const": "user_client"
+        },
+        "payload": {
+          "$ref": "#/definitions/undo"
+        },
+        "authorization_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "commit_result"
+        },
+        "actor": {
+          "const": "trip_service"
+        },
+        "payload": {
+          "$ref": "#/definitions/commit"
+        },
+        "authorization_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "error"
+        },
+        "actor": {
+          "const": "domain_service"
+        },
+        "payload": {
+          "$ref": "#/definitions/error"
+        },
+        "authorization_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "amap",
+            "fixture"
+          ]
+        },
+        "provider_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "provider",
+        "provider_id",
+        "city"
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "unset",
+            "confirmed"
+          ]
+        },
+        "limit_fen": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "enum": [
+            "per_person",
+            "group"
+          ]
+        },
+        "includes_intercity": {
+          "type": "boolean"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "limit_fen",
+        "scope",
+        "includes_intercity",
+        "source_ref"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "limit_fen": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "source_ref": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,80}$"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "limit_fen": {
+                "type": "null"
+              },
+              "source_ref": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grant_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "source": {
+          "enum": [
+            "user_request",
+            "user_selection"
+          ]
+        },
+        "allowed_operations": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "set_duration",
+              "set_start",
+              "move_activity",
+              "insert_activity",
+              "remove_activity",
+              "set_mode"
+            ]
+          },
+          "maxItems": 6
+        },
+        "activity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "maxItems": 80
+        },
+        "day_numbers": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "maxItems": 14
+        },
+        "allowed_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "walking",
+              "transit",
+              "subway",
+              "driving"
+            ]
+          },
+          "maxItems": 4
+        },
+        "budget": {
+          "$ref": "#/definitions/budget"
+        }
+      },
+      "required": [
+        "grant_ref",
+        "source",
+        "allowed_operations",
+        "activity_ids",
+        "day_numbers",
+        "allowed_modes",
+        "budget"
+      ]
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "goal_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "intent": {
+          "enum": [
+            "extend_stay",
+            "find_meal",
+            "initial_plan",
+            "reduce_walking",
+            "rain_indoor",
+            "find_facility"
+          ]
+        },
+        "request_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "preference_scope": {
+          "enum": [
+            "request",
+            "trip",
+            "persistent"
+          ]
+        },
+        "location_required": {
+          "type": "boolean"
+        },
+        "clarifications": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 10
+        },
+        "requested_operations": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "enum": [
+              "set_duration",
+              "set_start",
+              "move_activity",
+              "insert_activity",
+              "remove_activity",
+              "set_mode"
+            ]
+          }
+        },
+        "requested_activity_ids": {
+          "type": "array",
+          "maxItems": 80,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          }
+        }
+      },
+      "required": [
+        "goal_id",
+        "intent",
+        "request_text",
+        "preference_scope",
+        "location_required",
+        "clarifications",
+        "requested_operations",
+        "requested_activity_ids"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "entity": {
+          "$ref": "#/definitions/entity"
+        },
+        "place_ref_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "maxItems": 20
+        },
+        "unresolved_items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "candidate_id",
+        "entity",
+        "place_ref_id",
+        "reason",
+        "evidence_refs",
+        "unresolved_items"
+      ]
+    },
+    "operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "set_duration"
+            },
+            "activity_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "duration_minutes": {
+              "type": "integer",
+              "minimum": 15,
+              "maximum": 1439
+            }
+          },
+          "required": [
+            "op",
+            "activity_id",
+            "duration_minutes"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "set_start"
+            },
+            "activity_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "start_minute": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            }
+          },
+          "required": [
+            "op",
+            "activity_id",
+            "start_minute"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "move_activity"
+            },
+            "activity_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 14
+            },
+            "after_activity_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,80}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "activity_id",
+            "day",
+            "after_activity_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "insert_activity"
+            },
+            "activity_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "place_ref_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 14
+            },
+            "after_activity_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,80}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "duration_minutes": {
+              "type": "integer",
+              "minimum": 15,
+              "maximum": 1439
+            }
+          },
+          "required": [
+            "op",
+            "activity_id",
+            "place_ref_id",
+            "day",
+            "after_activity_id",
+            "duration_minutes"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "remove_activity"
+            },
+            "activity_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "op",
+            "activity_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "set_mode"
+            },
+            "activity_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "mode": {
+              "enum": [
+                "walking",
+                "transit",
+                "subway",
+                "driving"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "activity_id",
+            "mode"
+          ]
+        }
+      ]
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "status": {
+          "enum": [
+            "feasible",
+            "conflict",
+            "unknown"
+          ]
+        },
+        "constraint_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "maxItems": 20
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "requested_alternative": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "candidate_id",
+        "status",
+        "constraint_refs",
+        "reason",
+        "requested_alternative"
+      ]
+    },
+    "draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "goal_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/operation"
+          },
+          "maxItems": 20
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "maxItems": 40
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 20
+        },
+        "unresolved_items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 20
+        },
+        "solver_outcome": {
+          "enum": [
+            "feasible",
+            "infeasible",
+            "unknown",
+            "timeout_no_solution"
+          ]
+        },
+        "solver_scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "proposal_id",
+        "goal_id",
+        "operations",
+        "evidence_refs",
+        "assumptions",
+        "unresolved_items",
+        "solver_outcome",
+        "solver_scope"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "category": {
+          "enum": [
+            "structure",
+            "identity",
+            "authorization",
+            "frozen",
+            "timing",
+            "opening_hours",
+            "budget_limit",
+            "cost_completeness",
+            "evidence",
+            "context",
+            "version"
+          ]
+        },
+        "required_for_acceptance": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "check_id",
+        "category",
+        "required_for_acceptance",
+        "status",
+        "reason",
+        "evidence_refs"
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/check"
+          },
+          "maxItems": 40
+        },
+        "acceptance": {
+          "enum": [
+            "ready",
+            "blocked",
+            "needs_data"
+          ]
+        },
+        "verified_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 20
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "proposal_id",
+        "checks",
+        "acceptance",
+        "verified_scope",
+        "warnings"
+      ]
+    },
+    "accept": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "expected_version",
+        "idempotency_key"
+      ]
+    },
+    "undo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "change_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      },
+      "required": [
+        "change_id",
+        "expected_version",
+        "idempotency_key"
+      ]
+    },
+    "commit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "change_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "previous_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "new_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "change_id",
+        "previous_version",
+        "new_version",
+        "idempotency_key"
+      ]
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "NEEDS_CLARIFICATION",
+            "PLACE_AMBIGUOUS",
+            "UNKNOWN_PLACE",
+            "UNAUTHORIZED_OPERATION",
+            "FROZEN_ACTIVITY",
+            "ROUTE_UNAVAILABLE",
+            "DATA_STALE",
+            "BUDGET_INCOMPLETE",
+            "CONSTRAINT_CONFLICT",
+            "VERSION_CONFLICT",
+            "IDEMPOTENCY_CONFLICT",
+            "MODEL_UNAVAILABLE",
+            "RESOURCE_LIMIT",
+            "CONTEXT_UNAVAILABLE",
+            "PROPOSAL_EXPIRED",
+            "MISSING_REQUIRED_CHECKS",
+            "INVALID_OPERATION_REFERENCE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "message_type": {
+      "enum": [
+        "goal",
+        "recommendations",
+        "planning_feedback",
+        "proposal_draft",
+        "validation_report",
+        "accept_request",
+        "undo_request",
+        "commit_result",
+        "error"
+      ]
+    },
+    "actor": {
+      "enum": [
+        "interaction_agent",
+        "recommendation_agent",
+        "planning_agent",
+        "domain_service",
+        "user_client",
+        "trip_service"
+      ]
+    },
+    "message_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+    },
+    "trip_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+    },
+    "base_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "context_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "authorization_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "contract_version",
+    "message_type",
+    "actor",
+    "message_id",
+    "run_id",
+    "trip_id",
+    "snapshot_id",
+    "base_version",
+    "context_ref",
+    "payload",
+    "authorization_ref"
+  ]
+}
