@@ -10,12 +10,33 @@ async function readStream(response,onEvent) {
 }
 export function installTravelAssistant(hooks) {
   const bubble=document.createElement('button');bubble.type='button';bubble.className='assistant-bubble';bubble.setAttribute('aria-label','打开旅行助手');bubble.innerHTML='<span aria-hidden="true">✧</span> 旅行助手';document.body.append(bubble);
-  let drawer=null,thread=null,context=null,busy=false,controller=null,progress=[],error='',historyOpen=false,memoryOpen=false,threads=[],scroll=0,draftTimer=null;
+  let drawer=null,thread=null,context=null,busy=false,controller=null,progress=[],error='',historyOpen=false,memoryOpen=false,threads=[],scroll=0,draftTimer=null,launcherFrame=null;
   const save=change=>updateThread(thread.id,t=>{if(!t)throw Error('对话已失效');change(t);t.updated=Date.now();return t;}).then(t=>thread=t);
-  function refresh(){bubble.hidden=!hooks.getContext()||!!drawer;}
+  function refresh(){
+    bubble.hidden=!hooks.getContext()||!!drawer;
+    cancelAnimationFrame(launcherFrame);
+    // The map's compact card already uses the lower-right corner for Details.
+    // Dock the same launcher in its handle after the shell has rendered.
+    launcherFrame=requestAnimationFrame(()=>{
+      const handle=document.querySelector('.map-sheet .sheet-handle');
+      const parent=handle||document.body;
+      if(bubble.parentElement!==parent)parent.append(bubble);
+    });
+  }
   function close(){if(!drawer)return;clearTimeout(draftTimer);const draft=thread.draft;void updateThread(thread.id,t=>{t.draft=draft;return t;}).catch(err=>hooks.toast(err.message));scroll=drawer.querySelector('.chat-scroll')?.scrollTop||0;drawer.remove();drawer=null;document.body.classList.remove('chat-is-open');refresh();bubble.focus({preventScroll:true});}
-  function viewport(){if(drawer){drawer.style.height=window.innerWidth<=700?(window.visualViewport?.height||window.innerHeight)+'px':'100dvh';drawer.style.top=window.innerWidth<=700?(window.visualViewport?.offsetTop||0)+'px':'0';}}
+  function viewport(){
+    if(!drawer)return;
+    const shell=document.querySelector('.app-shell')?.getBoundingClientRect();
+    const visible=window.visualViewport;
+    const visibleTop=visible?.offsetTop||0;
+    const top=Math.max(shell?.top||0,visibleTop);
+    const bottom=Math.min(shell?.bottom||window.innerHeight,visibleTop+(visible?.height||window.innerHeight));
+    // Keep the composer above the phone keyboard without moving the map workspace.
+    drawer.style.top=top+'px';
+    drawer.style.height=Math.max(0,bottom-top)+'px';
+  }
   window.visualViewport?.addEventListener('resize',viewport);
+  window.visualViewport?.addEventListener('scroll',viewport);
   window.addEventListener('resize',viewport);
   window.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&drawer&&!document.querySelector('#modal[open]')){ev.preventDefault();close();}});
   async function open(scope,question) {
