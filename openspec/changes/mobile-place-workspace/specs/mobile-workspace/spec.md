@@ -24,6 +24,10 @@
 - **WHEN** 使用 320px 手机宽度、横屏或缩短可见高度并输入长问题
 - **THEN** 标题和正文可换行，输入和发送区留在可见范围，返回后草稿及会话保留
 
+#### Scenario: Content-sized forms in a modal
+- **WHEN** 用户在WebKit或Chromium打开新建行程、编辑时间、记账或简短提示弹窗
+- **THEN** 正文按内容获得可读高度；内容较多时仅正文纵向滚动，表单字段不会横向撑开面板，关闭及底部操作保持可触达
+
 ### Requirement: Real hosted mobile trial
 系统 SHALL 提供已部署的 HTTPS Sites 地址供手机访问，并保留既有站点身份、访问范围和浏览器存储兼容性。
 

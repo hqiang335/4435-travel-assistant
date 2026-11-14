@@ -2,6 +2,8 @@
 
 手机地址：https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site
 
+当前线上为 **版本10**：修复用户iPhone反馈的常规弹窗正文压扁。原生WebKit复现后修复，10项WebKit、28项Chrome及线上新建保存检查通过；见 [弹窗反馈修复与截图](dialog-feedback/README.md)。以下保留首轮版本9工作台适配的记录。
+
 Sites 版本 **9** 已发布，源提交 `c55394efae4aeb0699242dbdb35bd598b8ab0dc5`，发布记录见 `deployment.json`。GitHub 实现基于 PR #45 已合并的 main `2aaa396`，在 `codex/mobile-ui-sites` 单独保留；组员 #44 不在本轮范围。Sites 源只含应用与构建所需文件，模型通过服务端环境变量配置。本文件不包含密钥。
 
 版本9仅清理发布源码中本机依赖软链接的跟踪，应用构建产物与已实测的版本8逐字节相同（SHA-256见deployment.json）；未重复计作一轮模型实测。
