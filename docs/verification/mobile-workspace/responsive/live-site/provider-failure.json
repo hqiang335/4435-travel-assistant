@@ -1,0 +1,78 @@
+{
+  "base": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site",
+  "versionDuringProbe": 11,
+  "attempts": [
+    {
+      "stage": "after creating seven real places and routes",
+      "result": "failed when reopening Hemings detail",
+      "error": "locator #modal.map-guide[open] timed out; provider detail subsequently returned 502"
+    },
+    {
+      "stage": "create real starter again",
+      "result": "no itinerary created",
+      "error": "provider unavailable; .app-shell timed out"
+    }
+  ],
+  "verified": {
+    "freshRealStarterOnFirstAttempt": true,
+    "realRoutesOnFirstAttempt": true,
+    "hostedLayoutReplay": {
+      "desktop": [
+        1440,
+        960
+      ],
+      "mobile": [
+        390,
+        844
+      ],
+      "passed": true
+    },
+    "localLiveThreeConversations": true
+  },
+  "notVerified": [
+    "Production complete real assistant flow after this deployment",
+    "Physical iPhone keyboard"
+  ],
+  "providerResponse": {
+    "status": 502,
+    "code": "PROVIDER_UNAVAILABLE",
+    "message": "地点查询失败或超时，已保存的行程仍可使用"
+  },
+  "events": [
+    {
+      "timestamp": "2026-11-14T10:56:57.574Z",
+      "path": "/api/places/detail",
+      "query": {
+        "city": "成都",
+        "id": "B001C7YCM4"
+      },
+      "outcome": "canceled",
+      "wallTimeMs": 8323,
+      "requestId": "b33a54081daeb37040c09969c5e4e181"
+    },
+    {
+      "timestamp": "2026-11-14T10:56:57.300Z",
+      "path": "/api/places/detail",
+      "query": {
+        "city": "成都",
+        "id": "B0FFH4YYGC"
+      },
+      "status": 502,
+      "outcome": "ok",
+      "wallTimeMs": 9999,
+      "requestId": "b6e73dc17e99360b25a9d3f7ef0f2584"
+    },
+    {
+      "timestamp": "2026-11-14T10:56:47.021Z",
+      "path": "/api/places/detail",
+      "query": {
+        "city": "成都",
+        "id": "B001C7X8QA"
+      },
+      "status": 502,
+      "outcome": "ok",
+      "wallTimeMs": 10000,
+      "requestId": "bef4135c7e1b78035563c96406746740"
+    }
+  ]
+}

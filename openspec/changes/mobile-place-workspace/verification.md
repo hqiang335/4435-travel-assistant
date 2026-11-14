@@ -1,3 +1,22 @@
+# Verification Report: responsive follow-up
+
+当前验收见 `docs/verification/mobile-workspace/responsive/README.md`。用户新要求取代首轮桌面480px约束；现为≥960px全宽桌面、窄屏移动布局。手机聊天直接使用visualViewport，隔离地图；真实成都行程、可拖动气泡、面板动效、临时标记取消均已实现。
+
+107项Node测试、8尺寸浏览器回归、6项原生WKWebView、地图选择生命周期、本地真实高德与DeepSeek三问及即时刷新保存通过。正式构建、TypeScript、OpenSpec strict、diff检查通过。原技能来源、截图和实测边界记录在当前报告。Sites版本12已发布，原网址双端布局复验通过（真实POI记录回放）；线上首次7站与路线成功，后续地点接口502超时，完整线上三问未通过。
+
+| 维度 | 当前结果 |
+| --- | --- |
+| 完整性 | 7项新增需求均有实现；4.7包含发布、验收记录与同步，不等于所有外部服务可用性通过 |
+| 正确性 | 工作台、表单、键盘隔离、拖动/动效、临时选择、真实模板有浏览器/单测证据；HTTPS部署确认成功；实体手机键盘与此次线上完整对话尚未验证 |
+| 一致性 | 保留原生JS/CSS结构，≥960px桌面与窄屏移动重排，地点身份和父子关系复用既有校验；旧存档兼容 |
+
+需求对应：Stable workspace boundaries → style.css/ui-interactions.js；Usable visible mobile viewport →共用dialog-body/响应式样式；Real hosted mobile trial →部署版本12与线上记录；Isolated keyboard-safe conversation → travel-chat.js；Direct manipulation and motion → ui-interactions.js；Temporary map selection lifecycle → map.js/app.js；Real starter trip → starter-trip.js及starter-trip.test.mjs。
+
+保留WARNING：真实iPhone软键盘、地址栏变化、主屏幕模式尚由用户复验。macOS WKWebView和visualViewport模拟均不作真机证明。Sites到高德的超时与完整线上对话需复验；真实复合问题回答覆盖不足另记Agent质量后续，不夸大为完全达到参考产品。该变更保留打开，不归档。
+
+---
+以下为首轮及表单修复的历史验收记录；其中480px桌面方案和可见视口交集已被本轮替代。
+
 # Verification Report: mobile-place-workspace
 
 ## Summary

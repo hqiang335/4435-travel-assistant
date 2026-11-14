@@ -12,7 +12,7 @@ export function place(id, state) {
         return null;
     const live = livePlace(id);
     return { ...ref, area: ref.area || ref.city, ...(live ? {
-        name: live.name, area: live.address || live.city, address: live.address, district: live.district,
+        name: live.name, kind: live.category?.split(';').filter(Boolean).at(-1)||ref.kind, area: live.address || live.city, address: live.address, district: live.district,
         category: live.category, location: live.location, rating: live.rating, photos: live.photos,
         opening_hours: live.opening_hours, source: live.source,
     } : {}) };

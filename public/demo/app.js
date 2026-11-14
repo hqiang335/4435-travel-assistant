@@ -1,5 +1,7 @@
-import { attachMap, mapControl, retryMap, focusMapPlace, markChatPlaces,showChatRoute,clearChatRoute } from './map.js';
-import { clone, place as rawPlace, time, initial, schedule, validate, costs, proposal, applyProposal, differences, isTrip, createTrip, migrateTrip, placeReference, dayNumbers } from './core.js';
+import {isDesktop, panelMotion, cancelMotion, animateSheet} from './ui-interactions.js';
+import {createChengduStarter} from './starter-trip.js';
+import { attachMap, mapControl, retryMap, clearFocusedMapPlace, focusMapPlace, markChatPlaces,showChatRoute,clearChatRoute } from './map.js';
+import { clone, place as rawPlace, time, schedule, validate, costs, proposal, applyProposal, differences, isTrip, createTrip, migrateTrip, placeReference, dayNumbers } from './core.js';
 import { openLibrary, readSavedTrip, readSavedUndo, writeSavedTrip, writeSavedTripCoordinated, listSavedTrips, LIBRARY_KEY } from './trip-store.js';
 import { placesAtPoint, searchPlaces, fetchPlace, livePlace } from './places-client.js';
 import { ensureRoutes } from './routing.js';
@@ -23,7 +25,7 @@ const checkedPlaces = new Set(), scrollPositions = new Map();
 let renderedView = '', renderedTrip = '', renderedDay = 1;
 let expandedStop = null, moreReturn = null;
 let mapStopToReveal = null, mapPickSequence = 0, returnToChat = null;
-let entryMode = null, conversionDraft = null;
+let entryMode = null, conversionDraft = null, starterController = null, modalTransition = 0;
 let assistantUI = null;
 
 let state, readonly = false, tab = 'plan', selected = 'a2', day = 1, undo = null, pending = null, mapFocus = false, storageOK = true, sheet = 'half', installEvent = null;
@@ -155,6 +157,8 @@ async function commit(next, protect = true) {
 }
 function modal(title, body, footer = '', mapCard = false) {
     const d = $('#modal');
+    const entering=!d.open; ++modalTransition; cancelMotion(d); d.inert=false;
+    starterController?.abort();starterController=null;
     if (d.dataset.panel === 'more') {
         moreReturn = moreMenuPosition();
         delete d.dataset.panel;
@@ -165,6 +169,7 @@ function modal(title, body, footer = '', mapCard = false) {
     if (d.open && d.matches(':modal') === mapCard) d.close();
     if (!d.open) { if (mapCard) d.show(); else d.showModal(); }
     document.body.classList.add('modal-open');
+    if(entering)requestAnimationFrame(()=>{if(d.open)void panelMotion(d,true,d.classList.contains('map-guide')&&isDesktop()?'x':'y');});
 }
 function close({ dismiss = false } = {}) {
     const d = $('#modal');
@@ -174,8 +179,11 @@ function close({ dismiss = false } = {}) {
     moreReturn = null;
     if (!dismiss && previous) { showMore(previous); return; }
     delete d.dataset.panel;
-    d.close();
-    document.body.classList.remove('modal-open');
+    starterController?.abort(); starterController=null;
+    if(d.classList.contains('map-guide')){++mapPickSequence;clearFocusedMapPlace();}
+    const transition=++modalTransition;
+    const finish=()=>{if(transition!==modalTransition)return;d.close();d.inert=false;document.body.classList.remove('modal-open');};
+    if(dismiss){cancelMotion(d);finish();}else{d.inert=true;void panelMotion(d,false,isDesktop()&&d.classList.contains('map-guide')?'x':'y').then(finish);}
     const resume = returnToChat;
     returnToChat = null;
     if (!dismiss && resume) resume();
@@ -249,13 +257,14 @@ function viewContext() {
     const firstAdded = added[0];
     const addedPlace = firstAdded && { id: firstAdded.id, day: firstAdded.day,
         name: added.length === 1 ? placeForView(firstAdded.place)?.name || '地点' : '已选的 ' + added.length + ' 个地点' };
-    return { state, rows: schedule(state, day), day, selected, expandedStop, tab, mapFocus, sheet, undo, readonly, storageOK, routeStatus,
+    return { state, rows: schedule(state, day), day, selected, expandedStop, tab, mapFocus, sheet:isDesktop()?'expanded':sheet, undo, readonly, storageOK, routeStatus,
         searchQuery, searchStatus, searchMessage, searchResults, addedPlace, placesFilter, sampleMode, samplePlaces: sampleMode ? samplePlaces(state.city) : [], checked: checkedPlaces, online: navigator.onLine,
         mobile: /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1,
         place: placeForView };
 }
 const scrollKey = (trip, view, date, slot) => [trip, view, view === 'map' || view === 'plan' ? date : '', slot].join(':');
 function render({ refresh = true } = {}) {
+    const previousSheet=$('.map-sheet')?.getBoundingClientRect();
     assistantUI?.refresh();
     if (entryMode) { $('#app').innerHTML = welcomeHTML(entryMode === 'recovery'); return; }
     const nextView = mapFocus ? 'map' : tab;
@@ -290,10 +299,11 @@ function render({ refresh = true } = {}) {
     renderedView = nextView; renderedTrip = state.id; renderedDay = day;
     const mapPanel = $('.map-sheet');
     const panelHeight = mapPanel?.getBoundingClientRect().height || 0;
-    if (sheet === 'half' && mapPanel) mapPanel.parentElement.style.setProperty('--sheet-size', panelHeight + 'px');
+    animateSheet(previousSheet,mapPanel);
+    if (!isDesktop() && sheet === 'half' && mapPanel) mapPanel.parentElement.style.setProperty('--sheet-size', panelHeight + 'px');
     void attachMap(document.getElementById('map-host'), { rows, places: Object.keys(state.place_refs).map(id => rawPlace(id, state)), selected, day,
         // AMap's avoid order is top, bottom, left, right.
-        onPoint: point => void pickMapPoint(point), onPoi: id => void openMapPlace(id), city: state.city, tripId: state.id, routeSource: state.route_source, padding: [80, panelHeight + 65, 35, 35] }, id => {
+        onBlank:()=>{++mapPickSequence;if($('#modal').open&&$('#modal').classList.contains('map-guide'))close({dismiss:true});}, onPoi: id => void openMapPlace(id), city: state.city, tripId: state.id, routeSource: state.route_source, padding: isDesktop()?[95,65,390,80]:[80, panelHeight + 65, 35, 35] }, id => {
         selected = id;
         mapStopToReveal = id;
         if (expandedStop !== id) expandedStop = null;
@@ -323,7 +333,7 @@ async function openMapPlace(providerId, resume = null) {
         const { place: record } = await fetchPlace(state.city, providerId);
         if (state.id !== trip || seq !== mapPickSequence || !mapFocus) return;
         const back = resume || resumePlaceChat() || returnToChat;
-        if (!window.matchMedia('(min-width:701px)').matches) closePlaceChat();
+        if (!window.matchMedia('(min-width:960px)').matches) closePlaceChat();
         returnToChat = back;
         focusMapPlace(record, !!resume);
         const activity = state.activities.find(a => (state.place_refs[a.place]?.providerId === providerId || a.place === 'amap-'+providerId) && a.day === day);
@@ -331,8 +341,9 @@ async function openMapPlace(providerId, resume = null) {
         if (seq===mapPickSequence) focusMapPlace(record,true);
     } catch (error) { if (seq === mapPickSequence) toast(error.message); }
 }
-function detail(id, showExpenses = false) { const a = state.activities.find(a => a.id === id); if (a)
-    showPlace(a.place, a, showExpenses); }
+function detail(id, showExpenses = false) { const a = state.activities.find(a => a.id === id); if (a) {
+    ++mapPickSequence;clearFocusedMapPlace();void showPlace(a.place, a, showExpenses);
+} }
 async function showPlace(id, activity = null, showExpenses = false, savedDate = '', freshRecord = null) {
     const p = placeForView(id), ref = state.place_refs[id];
     const providerId = ref?.providerId || p?.provider_id;
@@ -704,9 +715,9 @@ if (action === 'edit')
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
     const link = document.createElement('a'); link.href = url; link.download = '慢行-原始存档备份.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 } if (action === 'reset') {
-    modal('打开一份新的成都演示样例？', '<p>会保留当前计划，另存一份演示样例。</p>', '<button class="primary" data-action="confirm-reset">打开演示样例</button>');
+    starterTripForm();
 } if (action === 'confirm-reset' && !readonly) {
-    openNewTrip(initial());
+    void submitStarter();
 } if (action === 'trips') {
     tripList();
 } if (action === 'open-trip') {
@@ -904,6 +915,7 @@ function showMore(previous = null) {
     <div class="tools-grid">
       ${button('trips', '我的本机行程', icon('list') + ' 我的行程', '', '', readonly ? 'disabled' : '')}
       ${button('new', '新建行程', icon('plus') + ' 新建行程', '', '', readonly ? 'disabled' : '')}
+      ${button('reset', '成都两日慢游', '成都两日慢游', '', '', readonly ? 'disabled' : '')}
       ${button('undo', '撤回上次修改', icon('undo') + ' 撤回上次修改', '', '', !undo || readonly ? 'disabled' : '')}
       ${button('share', '分享只读快照', icon('arrow') + ' 分享快照')}
       ${button('export', '导出行程备份', icon('wallet') + ' 导出备份')}
@@ -912,7 +924,6 @@ function showMore(previous = null) {
       ${button('help', '使用与数据说明', icon('info') + ' 使用说明')}
     </div>
     <details class="kept more-tools"><summary>演示工具</summary><div class="tools-grid">
-      ${button('reset', '打开成都样例', '打开成都样例', '', '', readonly ? 'disabled' : '')}
       ${button('adjust', '规则调整', '规则调整', '', '', readonly ? 'disabled' : '')}
       ${button('rain', '下雨调整演示', '下雨调整演示', '', '', readonly ? 'disabled' : '')}
       ${button('failure', '模拟接口失败', '模拟接口失败')}
@@ -997,6 +1008,21 @@ async function submitNewTrip(form) {
     catch (error) {
         toast(error.message);
     }
+}
+function starterTripForm() {
+    modal('成都两日慢游', '<p>公园里喝茶，街巷中散步，再去书店坐一坐。每一站都会查询真实地点，交通随行程计算。</p><div class="starter-days"><section><h3>DAY 1 · 老成都的慢生活</h3><p>人民公园 → 园内鹤鸣茶社 → 宽窄巷子</p></section><section><h3>DAY 2 · 街区、书店与古寺</h3><p>春熙路 → 太古里（含方所书店）→ 大慈寺</p></section></div><form id="starter-form"><label class="field">出发日期<input type="date" name="date" value="'+localToday()+'" required></label><p class="small">这是可自由调整的游览建议，不含预订或消费记录。创建后，原行程仍会保留。</p><p class="starter-progress" role="status"></p></form>', '<button class="secondary" data-action="close">取消</button><button class="primary" data-action="confirm-reset">创建这份行程</button>');
+    $('#modal').dataset.panel='starter';
+    $('#starter-form').addEventListener('submit',event=>{event.preventDefault();event.stopPropagation();void submitStarter();});
+}
+async function submitStarter() {
+    const form=$('#starter-form');if(!form||starterController||!form.reportValidity())return;
+    const controller=new AbortController();starterController=controller;
+    const submit=$('[data-action="confirm-reset"]');submit.disabled=true;submit.textContent='正在准备…';
+    try {
+        const next=await createChengduStarter(form.elements.date.value,{signal:controller.signal,progress:label=>{if(form.isConnected)form.querySelector('.starter-progress').textContent=label;}});
+        if(!controller.signal.aborted&&form.isConnected)await openNewTrip(next);
+    } catch(error) {if(!controller.signal.aborted&&form.isConnected){form.querySelector('.starter-progress').textContent='';$('#modal .form-feedback').textContent=error.message;}}
+    finally {if(starterController===controller)starterController=null;if(submit.isConnected){submit.disabled=false;submit.textContent='创建这份行程';}}
 }
 async function openNewTrip(next) {
     if (readonly)
@@ -1170,3 +1196,7 @@ function showLocked(id) {
     const a = state.activities.find(a => a.id === id);
     modal('这项安排已锁定', `<p><strong>${place(a.place).name}</strong><br>${esc(a.reason)}</p><p>建议不能修改此项。若你主动解除锁定，之后编辑会重新计算时间；这不会更改或取消任何外部预约。</p>`, `<button class="secondary" data-action="close">继续保留</button><button class="primary" data-action="confirm-unlock" data-id="${id}">我确认解除锁定</button>`);
 }
+
+window.matchMedia('(min-width:960px)').addEventListener('change',()=>render({refresh:false}));
+
+document.addEventListener('error',event=>{if(event.target.matches?.('img[data-place-thumbnail]'))event.target.hidden=true;},true);

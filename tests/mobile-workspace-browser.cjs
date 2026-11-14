@@ -44,7 +44,7 @@ const within=(inner,outer,label)=>{assert.ok(inner&&outer,label+' exists');asser
    await page.getByRole('button',{name:'打开旅行助手',exact:true}).click();
    const chat=page.locator('.travel-chat');await chat.waitFor();
    within(await chat.boundingBox(),shellBefore,'chat');
-   assert.deepEqual(await page.locator('.app-shell').boundingBox(),shellBefore,'opening chat preserves workspace');
+   assert.deepEqual(await page.locator('.app-shell').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};}),shellBefore,'opening chat preserves workspace');
    const draft='鹤鸣茶社喝茶后，帮我优化 DAY1 的顺序';
    await page.locator('.chat-compose input').fill(draft);
    await page.getByRole('button',{name:'历史对话',exact:true}).click();

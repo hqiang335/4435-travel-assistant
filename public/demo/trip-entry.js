@@ -2,7 +2,7 @@ import { createTrip, placeReference, validDate } from './trip.js';
 
 export const localToday = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());
 export function welcomeHTML(recovery = false) {
-  return `<main class="trip-welcome"><span class="welcome-brand">慢行 · 旅行助手</span><div class="welcome-art" aria-hidden="true"><span>出发</span><i></i><b>慢慢逛，好好玩。</b></div><h1>${recovery ? '先找回你的行程' : '下一站，想去哪？'}</h1><p>${recovery ? '本机资料暂时无法读取。先下载原始备份，你的旧行程仍保留在这个浏览器。' : '把想去的地方放在一起，边聊边安排。路线、时间和每一站，都清清楚楚。'}</p><div class="welcome-actions">${recovery ? '<button class="primary" data-action="export-storage">下载原始备份</button><button class="secondary" data-action="reload">重新读取</button>' : '<button class="primary" data-action="new">开始一份旅行 <span aria-hidden="true">↗</span></button><button class="secondary" data-action="reset">先看看成都示例</button>'}</div><small>行程保存在当前浏览器，随时回来继续安排。</small></main>`;
+  return `<main class="trip-welcome"><span class="welcome-brand">慢行 · 旅行助手</span><div class="welcome-art" aria-hidden="true"><span>出发</span><i></i><b>慢慢逛，好好玩。</b></div><h1>${recovery ? '先找回你的行程' : '下一站，想去哪？'}</h1><p>${recovery ? '本机资料暂时无法读取。先下载原始备份，你的旧行程仍保留在这个浏览器。' : '把想去的地方放在一起，边聊边安排。路线、时间和每一站，都清清楚楚。'}</p><div class="welcome-actions">${recovery ? '<button class="primary" data-action="export-storage">下载原始备份</button><button class="secondary" data-action="reload">重新读取</button>' : '<button class="primary" data-action="new">开始一份旅行 <span aria-hidden="true">↗</span></button><button class="secondary" data-action="reset">试试成都两日慢游</button>'}</div><small>行程保存在当前浏览器，随时回来继续安排。</small></main>`;
 }
 
 export function convertSampleTrip(source, mappings, startDate) {
