@@ -1,17 +1,50 @@
 import {activityLabels} from './trip-groups.js';
 export const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const e=escapeHTML;
-function safeUrl(value) {try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+function safeUrl(value) {try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:'&&u.hostname==='dpurl.cn')&&!u.username&&!u.password?u.href:'';}catch{return '';}}
 export function safeMarkdown(text,sources=[]) {
-  const inline=value=>e(value).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/\[([a-z][a-z0-9-]*)\]/g,(_,id)=>{
+  const inline=value=>e(value).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/\[([a-zA-Z][a-zA-Z0-9_-]*)\]/g,(token,id)=>{
     const index=sources.findIndex(s=>s.id===id), url=safeUrl(sources[index]?.url);
-    return url?`<a class="guide-cite" href="${e(url)}" target="_blank" rel="noopener noreferrer">[${index+1}]</a>`:'';
+    return index<0?token:url?`<a class="guide-cite" href="${e(url)}" target="_blank" rel="noopener noreferrer">[${index+1}]</a>`:'';
   });
-  return String(text||'').split(/\n\s*\n/).map(part=>{
+  const paragraph=part=>{
     const lines=part.split('\n');
     if(lines.every(s=>/^\s*[-*]\s|^\s*\d+[.、]\s/.test(s)))return '<ul>'+lines.map(s=>'<li>'+inline(s.replace(/^\s*(?:[-*]|\d+[.、])\s*/,''))+'</li>').join('')+'</ul>';
     return '<p>'+inline(part.replace(/^#{1,4}\s/gm,'')).replace(/\n/g,'<br>')+'</p>';
-  }).join('');
+  };
+  const cells=line=>{
+    const result=[''];let escaped=false;
+    for(const char of line.trim()){
+      if(escaped){result[result.length-1]+=(char==='|'?'':'\\')+char;escaped=false;}
+      else if(char==='\\')escaped=true;
+      else if(char==='|')result.push('');
+      else result[result.length-1]+=char;
+    }
+    if(escaped)result[result.length-1]+='\\';
+    if(result.length>1&&!result[0].trim())result.shift();
+    if(result.length>1&&!result.at(-1).trim())result.pop();
+    return result.map(cell=>cell.trim());
+  };
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n'),output=[],pending=[];
+  const flush=()=>{if(pending.length){output.push(paragraph(pending.join('\n')));pending.length=0;}};
+  for(let index=0;index<lines.length;index++){
+    const header=cells(lines[index]),separator=index+1<lines.length?cells(lines[index+1]):[];
+    if(header.length>1&&header.length===separator.length&&separator.every(cell=>/^:?-{3,}:?$/.test(cell))){
+      flush();
+      const alignment=separator.map(cell=>cell.startsWith(':')&&cell.endsWith(':')?'center':cell.endsWith(':')?'right':'left');
+      const cellHTML=(row,tag)=>header.map((_,column)=>`<${tag}${tag==='th'?' scope="col"':''} class="markdown-align-${alignment[column]}">${inline(row[column]||'')}</${tag}>`).join('');
+      const rows=[];index+=2;
+      while(index<lines.length&&lines[index].trim()){
+        const row=cells(lines[index]);
+        if(row.length<2||row.length>header.length)break;
+        rows.push('<tr>'+cellHTML(row,'td')+'</tr>');index++;
+      }
+      index--;
+      output.push('<div class="assistant-table-scroll" tabindex="0" role="region" aria-label="资料表格，可横向滚动"><table class="assistant-markdown-table"><thead><tr>'+cellHTML(header,'th')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>');
+    }else if(!lines[index].trim())flush();
+    else pending.push(lines[index]);
+  }
+  flush();return output.join('');
 }
 function placeCard(p) {
   const metrics=[p.rating!=null?'★ '+p.rating:null,p.average_spend!=null?'参考人均 ¥'+p.average_spend:null,p.relation?.label].filter(Boolean);
@@ -23,6 +56,18 @@ function placeCard(p) {
     ${p.opening_today?'<p class="assistant-hours">今日 '+e(p.opening_today)+'</p>':p.opening_hours?'<p class="assistant-hours">营业 '+e(p.opening_hours)+'</p>':''}
     ${photos.length?'<div class="assistant-photos">'+photos.map(x=>`<img src="${e(x.url)}" alt="${e(p.name)}照片" referrerpolicy="no-referrer">`).join('')+'</div>':''}
     <div class="assistant-card-actions"><button data-assistant-map="${e(p.provider_id)}">看地图 ↗</button><button data-assistant-route="${e(p.provider_id)}">怎么去</button><button data-assistant-add="${e(p.provider_id)}">排入行程</button></div></section>`;
+}
+function supplierAdvice(block) {
+  const label={meituan:'美团',flyai:'飞猪'}[block.provider]||'旅行平台';
+  const date=new Date(block.queried_at);
+  const queried=Number.isNaN(date.getTime())?'':date.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
+  // Supplier text remains complete and separate from our synthesis. Only
+  // HTTPS and Meituan's original dpurl.cn shortlinks become anchors;
+  // upstream HTML is never executed and shortlinks are not silently rewritten.
+  const links=(block.sources||[]).filter(source=>safeUrl(source.url));
+  const text=String(block.text||'');
+  if(!text)return '';
+  return `<details class="assistant-supplier"><summary>查看${label}提供的建议</summary><p class="assistant-supplier-meta">${label}原文${queried?' · 查询于 '+e(queried):''}</p><div class="assistant-supplier-text">${e(text)}</div>${links.length?'<div class="assistant-supplier-links">'+links.map(source=>`<a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.label||source.title||'查看来源')} ↗</a>`).join('')+'</div>':''}</details>`;
 }
 function routeCard(block,id) {
   const r=block.route;
@@ -49,7 +94,8 @@ export function renderBlocks(message) {
     }else if(block.type==='contact'){
       const phone=String(block.phone).split(/[;,，、]/)[0].replace(/[^+\d-]/g,'');
       if(phone.length>=7)html+=`<section class="assistant-contact"><strong>${e(block.name)}</strong><a href="tel:${e(phone)}">拨打门店电话 · ${e(phone)}</a><p class="small">可确认是否需要订位、到店时间和人数。</p></section>`;
-    }else if(block.type==='route')html+=routeCard(block,message.id);
+    }else if(block.type==='supplier_advice')html+=supplierAdvice(block);
+    else if(block.type==='route')html+=routeCard(block,message.id);
     else if(block.type==='proposal') {
       const p=block.proposal;
       const rows=items=>{const labels=activityLabels(items);return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+e(labels.get(a.id))+'</span>'+e(a.name)+' <small>'+e(a.time)+'</small></li>').join('');};
