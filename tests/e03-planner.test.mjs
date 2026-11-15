@@ -67,3 +67,15 @@ test('an early morning preference still constrains actual scheduling after ten l
  const proposal=result.blocks.find(b=>b.type==='proposal')?.proposal;assert.ok(proposal,result.answer);
  assert.deepEqual(proposal.next.activities.map(a=>a.id),['a','c','b']);assert.ok(proposal.after.find(a=>a.id==='c').start<720);
 });
+test('planner and signed acceptance permit evening plans without an end constraint',async()=>{
+ const input=example();input.trip.days[0].start=1020;input.trip.activities.forEach(a=>a.duration=90);
+ assert.equal(input.trip.days[0].end,null);
+ const result=await planTripChange(input,{day:1,operation:'reorder'},env,runtime([]),dependencies);
+ const proposal=result.blocks.find(b=>b.type==='proposal')?.proposal;assert.ok(proposal,result.answer);
+ assert.ok(proposal.after.at(-1).end>1080);
+ const accepted=await acceptTripProposal({proposal,current:input.trip,memory_revision:0},env);
+ assert.equal(accepted.next.days[0].end,null);
+ input.trip.days[0].end=1080;
+ const limited=await planTripChange(input,{day:1,operation:'reorder'},env,runtime([]),dependencies);
+ assert.equal(limited.blocks.some(b=>b.type==='proposal'),false);
+});

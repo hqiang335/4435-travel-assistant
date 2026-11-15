@@ -1,0 +1,106 @@
+{
+  "evidence_files": [
+    "writer-comparison/comparison.json",
+    "writer-no-meituan/comparison.json"
+  ],
+  "manual_acceptance": "not_passed_content_quality",
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "high",
+      "cases": [
+        "city_restaurants",
+        "kuanzhai_guide",
+        "qingyang_compound",
+        "restaurant_type_regression",
+        "zifei_reservation",
+        "kuanzhai_dining"
+      ],
+      "version": "layer-two-working-tree",
+      "issue": "六题正文完全缺少逐条引用，sources数组存在；raw_model_responses证明原始模型未输出引用。",
+      "stage": "writer_generation",
+      "status": "unresolved_in_this_matrix"
+    },
+    {
+      "id": "F02",
+      "severity": "high",
+      "cases": [
+        "zifei_reservation"
+      ],
+      "version": "both_layer_two_variants",
+      "issue": "需要/需要提前联系订位开头；把接受订位与美团建议当一致支持，后文未知不能抵消开头过强结论。",
+      "stage": "claim_strength",
+      "status": "unresolved_in_this_matrix"
+    },
+    {
+      "id": "F03",
+      "severity": "high",
+      "cases": [
+        "city_constraints"
+      ],
+      "version": "both_layer_two_variants",
+      "issue": "新双源将鳝鱼归为内脏；领域组把未证实清汤/鸳鸯及钵钵鸡清汤做法当可点选项，未可靠履行忌口与辣度条件。",
+      "stage": "constraints_and_menu_support",
+      "status": "unresolved_in_this_matrix"
+    },
+    {
+      "id": "F04",
+      "severity": "high",
+      "cases": [
+        "damiao_dishes"
+      ],
+      "version": "layer-two-domain-frozen",
+      "issue": "证据抽取把通用字段标题门店招牌特色判作错误分店，连带排除5条美团主张，模型因此说美团没有给出具体菜名。",
+      "stage": "evidence_selection",
+      "status": "unresolved_in_this_matrix"
+    },
+    {
+      "id": "F05",
+      "severity": "high",
+      "cases": [
+        "damiao_dishes"
+      ],
+      "version": "layer-two-working-tree-R3",
+      "issue": "统一给毛肚、鹅肠、黄喉涮10至15秒的烹煮时间；没有可证明适用于具体食材状态的安全依据。",
+      "stage": "unsafe_specificity",
+      "status": "unresolved_in_this_matrix"
+    },
+    {
+      "id": "F06",
+      "severity": "high",
+      "cases": [
+        "damiao_dishes"
+      ],
+      "version": "layer-two-working-tree",
+      "issue": "高德原字段11:00至22:00被写为11:00至22:30并引用amap-place，混入网页时间，合法引用ID不代表事实归属正确。",
+      "stage": "cross_source_field_mixing",
+      "status": "unresolved_in_this_matrix"
+    },
+    {
+      "id": "F07",
+      "severity": "high",
+      "cases": [
+        "qingyang_compound"
+      ],
+      "version": "both_layer_two_variants",
+      "issue": "面对17:20与17:30停止入场资料差异，选择17:30并用于明确安排；预约未知保留得较好，但开放时间冲突未稳定保留。",
+      "stage": "conflicting_time_rules",
+      "status": "unresolved_in_this_matrix"
+    },
+    {
+      "id": "F08",
+      "severity": "medium",
+      "cases": [
+        "city_restaurants",
+        "city_constraints",
+        "damiao_dishes",
+        "zifei_reservation",
+        "kuanzhai_dining"
+      ],
+      "version": "layer_two_variants",
+      "issue": "正文与总结/取舍/小贴士仍多次重述选店、菜品或电话确认；部分答案仍逐平台研究叙事。",
+      "stage": "answer_organization",
+      "status": "unresolved_in_this_matrix"
+    }
+  ]
+}

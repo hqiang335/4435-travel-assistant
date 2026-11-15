@@ -1,0 +1,70 @@
+{
+  "base": "http://127.0.0.1:4198",
+  "actualSdk": true,
+  "actualPoi": true,
+  "historyMessages": "synthetic persisted long conversation",
+  "screenshots": [
+    "map-before",
+    "map-first",
+    "map-after",
+    "daily-time-optional",
+    "history-1440",
+    "history-390",
+    "history-320"
+  ],
+  "checks": [
+    "native AMap labels retain zoom/center and show loading card within 250ms",
+    "600 minute visit ending at 19:00 saves with no deadline and survives reload",
+    "explicit deadline enforces constraint; clear, reload and undo work",
+    "history immediately visible at desktop/390/320; closing restores reading position and draft",
+    "history switching and new conversation work"
+  ],
+  "map": {
+    "before": {
+      "zoom": 19,
+      "center": [
+        104.0552,
+        30.6634
+      ]
+    },
+    "after": {
+      "zoom": 19,
+      "center": [
+        104.0552,
+        30.6634
+      ]
+    },
+    "first": {
+      "hotspot": {
+        "id": "B0FFIL06X6",
+        "name": "宽巷子3号",
+        "at": 3606
+      },
+      "firstFrame": {
+        "delay": 18.200000002980232,
+        "title": "宽巷子3号"
+      },
+      "title": "宽巷子3号(宽窄巷子店)"
+    },
+    "second": {
+      "hotspot": {
+        "id": "B0K3XU05TI",
+        "name": "鲁班茶肆",
+        "at": 4330.5
+      },
+      "firstFrame": {
+        "delay": 19.600000001490116,
+        "title": "鲁班茶肆"
+      }
+    }
+  },
+  "pageErrors": [],
+  "controlledSlowNetwork": {
+    "sdk": "event test double",
+    "poi": "captured live records",
+    "delayMs": 2000,
+    "oldResponseIgnored": true,
+    "closeStaysClosed": true,
+    "repeatReusesCache": true
+  }
+}

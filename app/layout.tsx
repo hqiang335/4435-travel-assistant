@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
-  title: '慢行 · 旅行工作台', description: '手机优先的旅游 Agent Demo。编辑行程、查看地图、确认调整。',
+  title: '慢行 · 旅行工作台', description: '慢行旅行助手。查询真实地点、规划旅行路线，在手机与电脑上继续你的行程。',
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, title: '慢行', statusBarStyle: 'default' },
   icons: { icon: '/favicon.svg', apple: '/icons/icon-192.png' },

@@ -36,7 +36,11 @@ export function markChatPlaces(places, origin) {
     }
     if (nearbyMarkers.length) map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],false,[75,95,70,70],18);
 }
-export function focusMapPlace(record, force=false) {
+export function clearFocusedMapPlace() {
+    if (exploreMarker) map?.remove(exploreMarker);
+    exploreMarker=null; exploreRecord=null;
+}
+export function focusMapPlace(record, force=false, preserveViewport=false) {
     if (!record?.location) return;
     if (!force && exploreRecord?.provider_id === record.provider_id && exploreMarker && map) return;
     if (suggestionOrigin && suggestionOrigin !== record.provider_id && !suggestionIds.has(record.provider_id) && map) {
@@ -48,13 +52,14 @@ export function focusMapPlace(record, force=false) {
     if (!map || !canvas?.isConnected) return;
     if (exploreMarker) map.remove(exploreMarker);
     const target = document.createElement('button');
-    target.className = 'explore-marker'; target.textContent = record.name;
+    target.className = 'explore-marker'; target.dataset.temporaryPoi = record.provider_id; target.textContent = record.name;
     target.onclick = event => {event.stopPropagation(); view?.onPoi?.(record.provider_id);};
     exploreMarker = new window.AMap.Marker({position:pos, content:target, anchor:'bottom-center',zIndex:240,title:record.name});
     map.add(exploreMarker);
+    if (preserveViewport) return;
     map.setZoomAndCenter(17,pos,true);
     const guide = document.querySelector('dialog.map-guide[open]');
-    if (guide && window.matchMedia('(max-width:700px)').matches && typeof map.panBy==='function') {
+    if (guide && window.matchMedia('(max-width:959px)').matches && typeof map.panBy==='function') {
         const bounds=canvas.getBoundingClientRect();
         const visible=Math.max(65,guide.getBoundingClientRect().top-bounds.top);
         map.panBy(0,Math.round(visible*0.62-bounds.height/2),0);
@@ -110,6 +115,7 @@ async function sdk(config) {
     return sdkPromise;
 }
 async function resolvePlaces(places) {
+    if(!places.length)return;
     await new Promise((resolve, reject) => { const timer = setTimeout(() => reject(Error('地点服务加载超时')), 12000); window.AMap.plugin('AMap.PlaceSearch', () => { clearTimeout(timer); resolve(); }); });
     for (const p of places.filter(p => p.providerId && !details.has(p.id))) {
         const query = () => new Promise(resolve => { const search = new window.AMap.PlaceSearch({ city: '成都', extensions: 'base' }); const timer = setTimeout(() => resolve(false), 12000); search.getDetails(p.providerId, (status, result) => { clearTimeout(timer); const poi = result?.poiList?.pois?.[0], loc = poi?.location; if (status === 'complete' && loc) {
@@ -201,10 +207,12 @@ function sync() {
     const fitKey = day + ':' + rows.map(a => a.id).join(',') + ':' + JSON.stringify(view.padding);
     const padding = view.padding || [65, 45, 115, 45], fitted = fitKey !== lastFit;
     if (fitted && markers.length) {
-        map.setFitView(markers, false, padding, 16);
+        if (!view.preserveViewport && !exploreRecord) map.setFitView(markers, false, padding, 16);
+        // Remember layout changes even when selection intentionally keeps the
+        // camera, so later route hydration cannot refit the same view.
         lastFit = fitKey;
     }
-    if (!fitted && selection !== selected) {
+    if (!fitted && selection !== selected && !view.preserveViewport && !exploreRecord) {
         const a = rows.find(a => a.id === selected), p = a && places.find(p => p.id === a.place), loc = p && locationOf(p);
         if (loc) {
             const pixel = map.lngLatToContainer(loc), x = pixel.getX(), y = pixel.getY();
@@ -278,25 +286,24 @@ export async function attachMap(host, data, pick) {
         const centers = { '成都': [104.065, 30.657], '杭州': [120.155, 30.274], '南京': [118.797, 32.06] };
         lastTrip = active.tripId;
         map = new AMap.Map(canvas, { viewMode: '2D', zoom: centers[active.city] ? 12 : 4, center: centers[active.city] || [104, 35], resizeEnable: true, showIndoorMap: false, isHotspot:true });
-        let pickTimer, lastHotspot = 0;
+        let blankTimer, lastHotspot = 0;
         const hotspot = e => {
             const id = e?.id || e?.poi?.id || e?.poiId;
             if (!id) return false;
-            clearTimeout(pickTimer); lastHotspot = Date.now();
-            view?.onPoi?.(id);
+            clearTimeout(blankTimer); lastHotspot = Date.now();
+            view?.onPoi?.(id, e?.name || e?.poi?.name);
             return true;
         };
         map.on?.('hotspotclick', hotspot);
         map.on?.('click', event => {
             if (Date.now()-lastHotspot < 320 || hotspot(event)) return;
-            const lng = event.lnglat?.getLng?.(), lat = event.lnglat?.getLat?.();
-            if (!Number.isFinite(lng) || !Number.isFinite(lat) || (map.getZoom?.() || 0) < 15) return;
-            clearTimeout(pickTimer);
-            pickTimer = setTimeout(()=>view?.onPoint?.(lng.toFixed(6)+','+lat.toFixed(6)),180);
+            clearTimeout(blankTimer);
+            // A hotspot event may arrive after the generic map click.
+            blankTimer = setTimeout(()=>{clearFocusedMapPlace();view?.onBlank?.();},180);
         });
         if (exploreRecord) focusMapPlace(exploreRecord,true);
         if (active.city === '成都')
-            await resolvePlaces([...active.places.filter(p => !p.id.startsWith('amap-')), { id: 'chunxi', providerId: 'B001C8RQLM' }]);
+            await resolvePlaces(active.places.filter(p => !p.id.startsWith('amap-')));
         sync();
         if (exploreRecord && exploreRecord.city.replace(/市$/, '')===active.city.replace(/市$/,'')) focusMapPlace(exploreRecord,true);
         if(pendingSuggestions){const {places,origin}=pendingSuggestions;pendingSuggestions=null;markChatPlaces(places,origin);}

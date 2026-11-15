@@ -1,0 +1,1574 @@
+{
+  "schema_version": 1,
+  "protocol": "supplier-first-six-cases-v1",
+  "captured_at": "2026-11-14T15:08:36.151Z",
+  "evidence_mode": "live",
+  "execution_environment": "local_harness_using_server_modules",
+  "deployed_application_verified": false,
+  "supplier_execution": "hosted_probe",
+  "backend_url": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site/api/suppliers/probe",
+  "groups": [
+    "R5"
+  ],
+  "cases": [
+    {
+      "task": {
+        "city": "成都",
+        "visit_date": "2026-11-21",
+        "preferences": {
+          "party_size": 4
+        },
+        "id": "zifei_reservation",
+        "scope": "place",
+        "intent": "place",
+        "answer_kind": "dining",
+        "topics": [
+          "reservation"
+        ],
+        "entity": {
+          "name": "子非(宽窄巷子店)",
+          "address": "宽巷子25号",
+          "city": "成都",
+          "kind": "restaurant"
+        },
+        "question": "成都宽窄巷子的子非餐厅需要订位吗？"
+      },
+      "base": {
+        "place": null,
+        "candidates": [],
+        "sources": [],
+        "errors": [
+          {
+            "stage": "place_identity",
+            "code": "ambiguous"
+          }
+        ]
+      },
+      "supplier_results": [
+        {
+          "request": {
+            "city": "成都",
+            "query": "成都宽窄巷子的子非餐厅需要订位吗？",
+            "question": "成都宽窄巷子的子非餐厅需要订位吗？",
+            "visit_date": "2026-11-21",
+            "scope": "place",
+            "entity": {
+              "name": "子非(宽窄巷子店)",
+              "address": "宽巷子25号",
+              "city": "成都",
+              "kind": "restaurant"
+            },
+            "topics": [
+              "reservation"
+            ],
+            "preferences": {
+              "party_size": 4
+            },
+            "provider": "meituan",
+            "tool": "consult"
+          },
+          "result": {
+            "request_id": "06b3e365-66a9-49d3-a59b-4b6dbc31980b",
+            "provider": "meituan",
+            "tool": "consult",
+            "queried_at": "2026-11-14T15:08:36.614Z",
+            "result_kind": "supplier_advice",
+            "request_context": {
+              "provider": "meituan",
+              "tool": "consult",
+              "city": "成都",
+              "query": "成都宽窄巷子的子非餐厅需要订位吗？",
+              "visit_date": "2026-11-21",
+              "scope": "place",
+              "entity": {
+                "name": "子非(宽窄巷子店)",
+                "address": "宽巷子25号",
+                "city": "成都"
+              },
+              "topics": [
+                "reservation"
+              ],
+              "preferences": {
+                "party_size": 4
+              },
+              "parameters": {},
+              "expected_kind": null
+            },
+            "content": {
+              "text": "**子非（宽窄巷子店）是需要提前订位的哦**！餐厅支持电话预订，且提供多种包厢和特色座位，建议提前联系确认，以免到店后等待时间过长～😊\n\n[**子非（宽窄巷子店）**](http://dpurl.cn/hbV4E4Yz)\n**预订方式**：餐厅支持电话预订，建议提前致电确认座位与包厢情况。\n**座位类型**：提供双人包厢、10人以下包厢、10-20人包厢及20人以上大桌，还有特色座位与沙发位可选。\n**餐厅特色**：位于宽窄巷子深巷内的古色古香庭院餐厅，主打川菜，店内常有戏剧表演与民乐演奏，环境复古怀旧。\n**设施服务**：提供免费WiFi、宝宝椅、充电宝及冷暖空调，支持微信、支付宝等多种支付方式。\n\n📍 以上推荐已在地图上按 1 个区域标注，可在 App 内查看。\n\n🔍 **小贴士**：宽窄巷子周边游客较多，用餐高峰期排队人数可能较多，建议提前电话预约包厢或大桌；如果你还想了解**周边景点游玩路线**或**其他特色川菜馆**，随时告诉小团哦～\n\n</answer>",
+              "data": null,
+              "system_message": ""
+            },
+            "sources": [
+              {
+                "id": "supplier-meituan-06b3e365-66a9-49d3-a59b-4b6dbc31980b-1",
+                "label": "dpurl.cn",
+                "provider": "meituan",
+                "url": "http://dpurl.cn/hbV4E4Yz",
+                "checked_at": "2026-11-14T15:08:36.614Z",
+                "verified": false,
+                "kind": "supplier_link"
+              }
+            ],
+            "items": [],
+            "raw_response": {
+              "result": "SUCCESS",
+              "data": "**子非（宽窄巷子店）是需要提前订位的哦**！餐厅支持电话预订，且提供多种包厢和特色座位，建议提前联系确认，以免到店后等待时间过长～😊\n\n[**子非（宽窄巷子店）**](http://dpurl.cn/hbV4E4Yz)\n**预订方式**：餐厅支持电话预订，建议提前致电确认座位与包厢情况。\n**座位类型**：提供双人包厢、10人以下包厢、10-20人包厢及20人以上大桌，还有特色座位与沙发位可选。\n**餐厅特色**：位于宽窄巷子深巷内的古色古香庭院餐厅，主打川菜，店内常有戏剧表演与民乐演奏，环境复古怀旧。\n**设施服务**：提供免费WiFi、宝宝椅、充电宝及冷暖空调，支持微信、支付宝等多种支付方式。\n\n📍 以上推荐已在地图上按 1 个区域标注，可在 App 内查看。\n\n🔍 **小贴士**：宽窄巷子周边游客较多，用餐高峰期排队人数可能较多，建议提前电话预约包厢或大桌；如果你还想了解**周边景点游玩路线**或**其他特色川菜馆**，随时告诉小团哦～\n\n</answer>",
+              "agentHint": "",
+              "errorInfo": null,
+              "code": 0,
+              "msg": "success"
+            },
+            "missing_fields": [],
+            "coverage": {
+              "verified": false,
+              "original_reviews": false
+            },
+            "ok": true,
+            "status": "ok",
+            "metrics": {
+              "elapsed_ms": 10042,
+              "requests": 1
+            },
+            "error": null,
+            "transport_evidence": {
+              "evidence_mode": "live_hosted_supplier",
+              "endpoint": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site/api/suppliers/probe",
+              "received_at": "2026-11-14T15:08:46.729Z"
+            }
+          },
+          "events": [],
+          "captured_at": "2026-11-14T15:08:46.729Z",
+          "observed_duration_ms": 10346
+        },
+        {
+          "request": {
+            "city": "成都",
+            "query": "成都宽窄巷子的子非餐厅需要订位吗？",
+            "question": "成都宽窄巷子的子非餐厅需要订位吗？",
+            "visit_date": "2026-11-21",
+            "scope": "place",
+            "entity": {
+              "name": "子非(宽窄巷子店)",
+              "address": "宽巷子25号",
+              "city": "成都",
+              "kind": "restaurant"
+            },
+            "topics": [
+              "reservation"
+            ],
+            "preferences": {
+              "party_size": 4
+            },
+            "provider": "flyai",
+            "tool": "consult"
+          },
+          "result": {
+            "request_id": "e81abced-db9d-47e6-997e-960ee6a59f55",
+            "provider": "flyai",
+            "tool": "consult",
+            "queried_at": "2026-11-14T15:08:46.955Z",
+            "result_kind": "supplier_advice",
+            "request_context": {
+              "provider": "flyai",
+              "tool": "consult",
+              "city": "成都",
+              "query": "成都宽窄巷子的子非餐厅需要订位吗？",
+              "visit_date": "2026-11-21",
+              "scope": "place",
+              "entity": {
+                "name": "子非(宽窄巷子店)",
+                "address": "宽巷子25号",
+                "city": "成都"
+              },
+              "topics": [
+                "reservation"
+              ],
+              "preferences": {
+                "party_size": 4
+              },
+              "parameters": {},
+              "expected_kind": null
+            },
+            "content": {
+              "text": "## 结论\n\n**飞猪平台数据中没有「子非（宽窄巷子店）」这家餐厅的记录**，因此我无法基于飞猪数据确认它是否需要订位。请在前往前直接联系餐厅确认。\n\n## 检索情况（基于飞猪搜索结果）\n\n- 在成都 POI 库中按名称检索「子非」：无结果\n- 按地址「宽巷子25号」检索：无结果\n- 按「宽巷子」检索到的宽巷子沿线实体仅有：宽坐(宽巷子店)、眉州东坡(宽窄巷子景区店)、三联韬奋书店等，**均非子非**\n\n## 可参考的宽窄巷子信息\n\n**[宽窄巷子景区](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2AkQQQ)**\n- **亮点**：由宽巷子、窄巷子、井巷子组成的清代古街道群，青黛砖瓦四合院落；全天开放，建议游览 2 小时\n- **交通**：地铁 4 号线「宽窄巷子」站；地铁 2 号线「人民公园」站步行可达；宽窄巷子地铁站 B 口步行约 60 米\n- **权衡**：商业气息较浓，节假日（含周末）人流拥挤；巷内高档餐厅较多，热门餐厅在周末晚市常需提前订位\n\n**[眉州东坡(宽窄巷子景区店)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4YRPcn)**\n- **位置**：窄巷子 38 号 1 栋，宽窄巷子地铁站 B 口步行约 240 米\n- **推荐理由**：若子非无法订到，可作为同区域川菜备选（东坡肘子、麻婆豆腐）\n- **权衡**：飞猪详情未提供营业时间与订位信息\n\n## 关于订位的建议（非平台数据，仅供参考）\n\n- 2026-11-21 是**周六**，宽窄巷子一带晚餐时段客流大；4 人同行建议提前电话预约\n- 巷内私房菜/院落餐厅常见做法是提前 1–3 天电话订位，部分需付定金——具体政策须以餐厅答复为准\n- 建议通过餐厅官方渠道核实：是否接受订位、4 人是否有最低消费、到店保留时长\n\n**说明**：以上仅为旅行资料与建议，不涉及预订或下单；飞猪数据中缺少该餐厅的订位政策信息，请勿据此判断一定需要或不需要订位。",
+              "data": null,
+              "system_message": null
+            },
+            "sources": [
+              {
+                "id": "supplier-flyai-e81abced-db9d-47e6-997e-960ee6a59f55-1",
+                "label": "router.feizhu.com",
+                "provider": "flyai",
+                "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2AkQQQ",
+                "checked_at": "2026-11-14T15:08:46.955Z",
+                "verified": false,
+                "kind": "supplier_link"
+              },
+              {
+                "id": "supplier-flyai-e81abced-db9d-47e6-997e-960ee6a59f55-2",
+                "label": "router.feizhu.com",
+                "provider": "flyai",
+                "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4YRPcn",
+                "checked_at": "2026-11-14T15:08:46.955Z",
+                "verified": false,
+                "kind": "supplier_link"
+              }
+            ],
+            "items": [],
+            "raw_response": {
+              "data": "## 结论\n\n**飞猪平台数据中没有「子非（宽窄巷子店）」这家餐厅的记录**，因此我无法基于飞猪数据确认它是否需要订位。请在前往前直接联系餐厅确认。\n\n## 检索情况（基于飞猪搜索结果）\n\n- 在成都 POI 库中按名称检索「子非」：无结果\n- 按地址「宽巷子25号」检索：无结果\n- 按「宽巷子」检索到的宽巷子沿线实体仅有：宽坐(宽巷子店)、眉州东坡(宽窄巷子景区店)、三联韬奋书店等，**均非子非**\n\n## 可参考的宽窄巷子信息\n\n**[宽窄巷子景区](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2AkQQQ)**\n- **亮点**：由宽巷子、窄巷子、井巷子组成的清代古街道群，青黛砖瓦四合院落；全天开放，建议游览 2 小时\n- **交通**：地铁 4 号线「宽窄巷子」站；地铁 2 号线「人民公园」站步行可达；宽窄巷子地铁站 B 口步行约 60 米\n- **权衡**：商业气息较浓，节假日（含周末）人流拥挤；巷内高档餐厅较多，热门餐厅在周末晚市常需提前订位\n\n**[眉州东坡(宽窄巷子景区店)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4YRPcn)**\n- **位置**：窄巷子 38 号 1 栋，宽窄巷子地铁站 B 口步行约 240 米\n- **推荐理由**：若子非无法订到，可作为同区域川菜备选（东坡肘子、麻婆豆腐）\n- **权衡**：飞猪详情未提供营业时间与订位信息\n\n## 关于订位的建议（非平台数据，仅供参考）\n\n- 2026-11-21 是**周六**，宽窄巷子一带晚餐时段客流大；4 人同行建议提前电话预约\n- 巷内私房菜/院落餐厅常见做法是提前 1–3 天电话订位，部分需付定金——具体政策须以餐厅答复为准\n- 建议通过餐厅官方渠道核实：是否接受订位、4 人是否有最低消费、到店保留时长\n\n**说明**：以上仅为旅行资料与建议，不涉及预订或下单；飞猪数据中缺少该餐厅的订位政策信息，请勿据此判断一定需要或不需要订位。",
+              "message": "success",
+              "status": 0,
+              "systemMessage": null
+            },
+            "missing_fields": [],
+            "coverage": {
+              "verified": false,
+              "original_reviews": false
+            },
+            "ok": true,
+            "status": "ok",
+            "metrics": {
+              "elapsed_ms": 11746,
+              "requests": 1
+            },
+            "error": null,
+            "transport_evidence": {
+              "evidence_mode": "live_hosted_supplier",
+              "endpoint": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site/api/suppliers/probe",
+              "received_at": "2026-11-14T15:08:58.778Z"
+            }
+          },
+          "events": [],
+          "captured_at": "2026-11-14T15:08:58.778Z",
+          "observed_duration_ms": 12041
+        }
+      ],
+      "supplements": {
+        "R5": {
+          "result": {
+            "articles": [
+              {
+                "id": "web-mwgjjrqa-i7fpv-1",
+                "label": "2026 子非(寬窄巷子店) (寬窄巷子/中醫學院附近地區, 成都) – 菜單、評論及資訊 | Trip.com",
+                "provider": "Trip.com",
+                "url": "https://tw.trip.com/restaurant/china/chengdu/detail/zi-fei-11384450/?curr=USD&locale=zh-TW",
+                "published_at": null,
+                "checked_at": "2026-11-14T15:08:59.270Z",
+                "passage": "子非(宽窄巷子店) # 子非(寬窄巷子店) ||$$-$$$ 4.6/5 絕佳 85條評論 成都的全球旅客精選餐廳第 20 名 143 餐廳環境 菜色 甜點 ## 概覽 菜色 特色 評論 目前關閉|17:00-21:00 顯示更多 +862886633737 成都市寬巷子25號 在地圖內查看 ## 熱門餐點 顯示全部 花開富貴 招牌子非雞 春華秋實 鳥籠吊燒乳鴿 ## 特色 查看所有特色 實用資訊:Visa 卡銀聯卡 特色與氛圍:名廚歷史建築庭院 設施:兒童餐椅免費 Wi-Fi提供充電服務接受訂位 ## 評論 撰寫評論 4.6/5 極好 85條評論 部分用戶評論已由Google翻譯 全部 (85) 最新 照片評論 (10) 好評 (61) 負評 (2) - 5.0/5極好翻譯 - 4.0/5很好原文 - 4.0/5很好翻譯 - 4.0/5很好翻譯 - 1 - 2 - 3 - 4 - 5 - 20 已隱藏 23 則較早的評論 Trip Moments(1) 四川成都西岭雪山 Grace.Morgan*72 收藏此餐廳 收藏 讀取中... ### 特色 實用資訊 付款方式大來國際萬事達卡Visa 卡銀聯卡美國運通卡JCB 卡Discover 信用卡行動支付接受卡片 特色與氛圍 營業 10 年名廚表演歷史建築庭院 設施 接受訂位兒童餐椅免費 Wi-Fi提供充電服務室內洗手間特大桌 (10 人以上)大桌 (8–10 人)空調包場 讀取中... 讀取中... 讀取中..."
+              },
+              {
+                "id": "web-mwgjjrqa-i7fpv-2",
+                "label": "宽窄巷子情侣今晚去哪吃？3档预算+4个避坑，主街网红店慎入+FAQ",
+                "provider": "手机新浪网",
+                "url": "https://3g.sina.com.cn/gc/article/niterwu0161707.html",
+                "published_at": "2026-09-26T16:00:00+00:00",
+                "checked_at": "2026-11-14T15:08:59.271Z",
+                "passage": " 来源 街巷广角 2026-09-27 摘要 情侣今晚在宽窄巷子吃饭,别在主街网红店打转。预算40-50元/人去奎星楼街,吃冒椒火辣或大龙燚;想院落氛围选宽巷子6号听香,夜间有民谣,提前预约;纪念日选子非宽窄店人均500元或宽巷子3号。主街小吃均价15-25元,出巷50米约5折;打车易堵,微辣等于外地中辣。 今晚情侣在宽窄巷子吃饭,最稳的答案不是主街网红店,而是:预算有限去奎星楼街,想院落氛围去宽巷子6号听香,重要纪念日去子非宽窄店或宽巷子3号。听香2008年开业,位于宽巷子6号,距宽窄巷子地铁站B口步行410米,营业11:00-14:00、17:00-21:00,夜间有民谣演出,有时有变脸或古筝,赠送冰粉或甜点需提前预约;宽巷子3号做私家川菜,晚市17:00-21:00,宵夜21:00-凌晨01:00(夏季到02:00),适合情侣约会;子非宽窄店人均500元左右,全独立包间,晚间更私密。主街只适合拍照,不建议消费。 🍲 院落川菜🎸 夜间民谣💰 人均50也能吃🚇 地铁B口410米⚠️ 主街慎消费 01今晚先按预算选:50元、院落、私宴三档 先看核心结论:奎星楼街才是宽窄巷子的后厨房,离主街仅50米开外,500米小街密集驻扎20多家本地老店,人均40元就能吃到撑。实测推荐三样:冒椒火辣串串下午5点开始排队,牛肉和郡肝是招牌,汤底是成都老火锅味型,人均50元,两个人80元能吃80根串加一份脑花;二孃鸡爪爪每天卖出3000多只,配酸辣粉和冰汤圆;路边蛋烘糕推车大爷做了12年,奶油肉松味3.5元一个。想吃正餐火锅,拐到泡桐树街的大龙燚火锅宽窄店,牛油锅底58元,毛肚、黄喉、鹅肠三件套标配,两个人180元就能吃撑。 如果情侣今晚要的是安静和氛围,宽巷子6号听香更合适。它2008年创立,建筑是青砖黛瓦的二层西式小阁楼,坐落在古树环绕的老院落中,店内有露天庭院、包间和下午茶空间,夜间可提供民谣演出,有时也有变脸或古筝演出;服务上有时会赠送冰粉或甜点,但需提前"
+              },
+              {
+                "id": "web-mwgjjrqa-i7fpv-3",
+                "label": "成都包间川菜餐厅怎么选？实测6家，人均50-500元，分场景推荐+FAQ",
+                "provider": "手机新浪网",
+                "url": "https://www.sina.cn/gc/article/nitmkkv3374694.html",
+                "published_at": "2026-09-28T16:00:00+00:00",
+                "checked_at": "2026-11-14T15:08:59.272Z",
+                "passage": "# 成都包间川菜餐厅怎么选?实测6家,人均50-500元,分场景推荐+FAQ 来源 城隅行者 2026-09-29 摘要 成都包间川菜餐厅从人均50元到500元全覆盖。商务宴请首选子非(宽窄巷子清代四合院)或华尔道夫运·中餐厅(50楼双子塔景观包间);家庭聚餐推荐一相逢家宴馆(22个包间)或听香(宽窄巷子老院子);性价比选大厨小味(人均50-70元)。预订需提前2-3天,注意最低消费。 01开篇·结论前置 成都找有包间的川菜餐厅,答案很简单:人均50元到500元都有合适选择,关键看场景。商务宴请带外地朋友,闭眼选子非(宽窄巷子清代四合院)或华尔道夫运·中餐厅(50楼双子塔景观包间);家庭聚餐讲排面也讲实惠,一相逢家宴馆(22个包间)和听香(宽窄巷子老院子)最稳;想省钱又要有独立空间,大厨小味(人均50-70元)和锦水苑(人均60-80元)能8个人花不到400元。本文基于成都6家实测和公开数据,帮你3分钟锁定最适合的那间。 🍽️ 有包间🌶️ 川菜💰 人均50-500👥 商务宴请🎉 家庭聚餐 02商务宴请·高端接待:子非与华尔道夫 商务宴请的核心诉求是:空间私密、环境有排面、菜品有故事。成都这两家完美命中。 子非(宽窄巷子店)——藏在宽窄巷子清代四合院里,全独立包间,参考人均约500元。这家店以川菜、粤菜和私房菜为基础,每道重点菜都能讲一个故事,比如黑松露八宝葫芦鸭(用5斤以上麻鸭、整鸭剔骨不破皮、八种馅料、现刨黑松露,上桌现场分切)。席间还有可以参与的文化互动,适合接待重要客户或带外地朋友体验成都文化。包间私密性极好,是本地人愿意私藏推荐的高端宴请之选。 华尔道夫酒店·运·中餐厅——位于酒店50层,设有四间风格各异的私密包间(望天14人、龙睛10人、蝶尾10人、鎏金6人),名称取自中国传统金鱼品种。所有包间均享双子塔景观位,城市天际线尽收眼底。行政总厨杨凯回归川菜本源,融合经典味型与现代技法。适合真正的高端商务或重要纪念日。"
+              }
+            ],
+            "sources": [
+              {
+                "id": "web-mwgjjrqa-i7fpv-1",
+                "label": "2026 子非(寬窄巷子店) (寬窄巷子/中醫學院附近地區, 成都) – 菜單、評論及資訊 | Trip.com",
+                "provider": "Trip.com",
+                "url": "https://tw.trip.com/restaurant/china/chengdu/detail/zi-fei-11384450/?curr=USD&locale=zh-TW",
+                "published_at": null,
+                "checked_at": "2026-11-14T15:08:59.270Z"
+              },
+              {
+                "id": "web-mwgjjrqa-i7fpv-2",
+                "label": "宽窄巷子情侣今晚去哪吃？3档预算+4个避坑，主街网红店慎入+FAQ",
+                "provider": "手机新浪网",
+                "url": "https://3g.sina.com.cn/gc/article/niterwu0161707.html",
+                "published_at": "2026-09-26T16:00:00+00:00",
+                "checked_at": "2026-11-14T15:08:59.271Z"
+              },
+              {
+                "id": "web-mwgjjrqa-i7fpv-3",
+                "label": "成都包间川菜餐厅怎么选？实测6家，人均50-500元，分场景推荐+FAQ",
+                "provider": "手机新浪网",
+                "url": "https://www.sina.cn/gc/article/nitmkkv3374694.html",
+                "published_at": "2026-09-28T16:00:00+00:00",
+                "checked_at": "2026-11-14T15:08:59.272Z"
+              }
+            ],
+            "research_reason": "policy_verification",
+            "errors": []
+          },
+          "events": [
+            {
+              "articles": [
+                {
+                  "id": "web-mwgjjrqa-i7fpv-1",
+                  "label": "2026 子非(寬窄巷子店) (寬窄巷子/中醫學院附近地區, 成都) – 菜單、評論及資訊 | Trip.com",
+                  "provider": "Trip.com",
+                  "url": "https://tw.trip.com/restaurant/china/chengdu/detail/zi-fei-11384450/?curr=USD&locale=zh-TW",
+                  "published_at": null,
+                  "checked_at": "2026-11-14T15:08:59.270Z",
+                  "passage": "子非(宽窄巷子店) # 子非(寬窄巷子店) ||$$-$$$ 4.6/5 絕佳 85條評論 成都的全球旅客精選餐廳第 20 名 143 餐廳環境 菜色 甜點 ## 概覽 菜色 特色 評論 目前關閉|17:00-21:00 顯示更多 +862886633737 成都市寬巷子25號 在地圖內查看 ## 熱門餐點 顯示全部 花開富貴 招牌子非雞 春華秋實 鳥籠吊燒乳鴿 ## 特色 查看所有特色 實用資訊:Visa 卡銀聯卡 特色與氛圍:名廚歷史建築庭院 設施:兒童餐椅免費 Wi-Fi提供充電服務接受訂位 ## 評論 撰寫評論 4.6/5 極好 85條評論 部分用戶評論已由Google翻譯 全部 (85) 最新 照片評論 (10) 好評 (61) 負評 (2) - 5.0/5極好翻譯 - 4.0/5很好原文 - 4.0/5很好翻譯 - 4.0/5很好翻譯 - 1 - 2 - 3 - 4 - 5 - 20 已隱藏 23 則較早的評論 Trip Moments(1) 四川成都西岭雪山 Grace.Morgan*72 收藏此餐廳 收藏 讀取中... ### 特色 實用資訊 付款方式大來國際萬事達卡Visa 卡銀聯卡美國運通卡JCB 卡Discover 信用卡行動支付接受卡片 特色與氛圍 營業 10 年名廚表演歷史建築庭院 設施 接受訂位兒童餐椅免費 Wi-Fi提供充電服務室內洗手間特大桌 (10 人以上)大桌 (8–10 人)空調包場 讀取中... 讀取中... 讀取中..."
+                },
+                {
+                  "id": "web-mwgjjrqa-i7fpv-2",
+                  "label": "宽窄巷子情侣今晚去哪吃？3档预算+4个避坑，主街网红店慎入+FAQ",
+                  "provider": "手机新浪网",
+                  "url": "https://3g.sina.com.cn/gc/article/niterwu0161707.html",
+                  "published_at": "2026-09-26T16:00:00+00:00",
+                  "checked_at": "2026-11-14T15:08:59.271Z",
+                  "passage": " 来源 街巷广角 2026-09-27 摘要 情侣今晚在宽窄巷子吃饭,别在主街网红店打转。预算40-50元/人去奎星楼街,吃冒椒火辣或大龙燚;想院落氛围选宽巷子6号听香,夜间有民谣,提前预约;纪念日选子非宽窄店人均500元或宽巷子3号。主街小吃均价15-25元,出巷50米约5折;打车易堵,微辣等于外地中辣。 今晚情侣在宽窄巷子吃饭,最稳的答案不是主街网红店,而是:预算有限去奎星楼街,想院落氛围去宽巷子6号听香,重要纪念日去子非宽窄店或宽巷子3号。听香2008年开业,位于宽巷子6号,距宽窄巷子地铁站B口步行410米,营业11:00-14:00、17:00-21:00,夜间有民谣演出,有时有变脸或古筝,赠送冰粉或甜点需提前预约;宽巷子3号做私家川菜,晚市17:00-21:00,宵夜21:00-凌晨01:00(夏季到02:00),适合情侣约会;子非宽窄店人均500元左右,全独立包间,晚间更私密。主街只适合拍照,不建议消费。 🍲 院落川菜🎸 夜间民谣💰 人均50也能吃🚇 地铁B口410米⚠️ 主街慎消费 01今晚先按预算选:50元、院落、私宴三档 先看核心结论:奎星楼街才是宽窄巷子的后厨房,离主街仅50米开外,500米小街密集驻扎20多家本地老店,人均40元就能吃到撑。实测推荐三样:冒椒火辣串串下午5点开始排队,牛肉和郡肝是招牌,汤底是成都老火锅味型,人均50元,两个人80元能吃80根串加一份脑花;二孃鸡爪爪每天卖出3000多只,配酸辣粉和冰汤圆;路边蛋烘糕推车大爷做了12年,奶油肉松味3.5元一个。想吃正餐火锅,拐到泡桐树街的大龙燚火锅宽窄店,牛油锅底58元,毛肚、黄喉、鹅肠三件套标配,两个人180元就能吃撑。 如果情侣今晚要的是安静和氛围,宽巷子6号听香更合适。它2008年创立,建筑是青砖黛瓦的二层西式小阁楼,坐落在古树环绕的老院落中,店内有露天庭院、包间和下午茶空间,夜间可提供民谣演出,有时也有变脸或古筝演出;服务上有时会赠送冰粉或甜点,但需提前"
+                },
+                {
+                  "id": "web-mwgjjrqa-i7fpv-3",
+                  "label": "成都包间川菜餐厅怎么选？实测6家，人均50-500元，分场景推荐+FAQ",
+                  "provider": "手机新浪网",
+                  "url": "https://www.sina.cn/gc/article/nitmkkv3374694.html",
+                  "published_at": "2026-09-28T16:00:00+00:00",
+                  "checked_at": "2026-11-14T15:08:59.272Z",
+                  "passage": "# 成都包间川菜餐厅怎么选?实测6家,人均50-500元,分场景推荐+FAQ 来源 城隅行者 2026-09-29 摘要 成都包间川菜餐厅从人均50元到500元全覆盖。商务宴请首选子非(宽窄巷子清代四合院)或华尔道夫运·中餐厅(50楼双子塔景观包间);家庭聚餐推荐一相逢家宴馆(22个包间)或听香(宽窄巷子老院子);性价比选大厨小味(人均50-70元)。预订需提前2-3天,注意最低消费。 01开篇·结论前置 成都找有包间的川菜餐厅,答案很简单:人均50元到500元都有合适选择,关键看场景。商务宴请带外地朋友,闭眼选子非(宽窄巷子清代四合院)或华尔道夫运·中餐厅(50楼双子塔景观包间);家庭聚餐讲排面也讲实惠,一相逢家宴馆(22个包间)和听香(宽窄巷子老院子)最稳;想省钱又要有独立空间,大厨小味(人均50-70元)和锦水苑(人均60-80元)能8个人花不到400元。本文基于成都6家实测和公开数据,帮你3分钟锁定最适合的那间。 🍽️ 有包间🌶️ 川菜💰 人均50-500👥 商务宴请🎉 家庭聚餐 02商务宴请·高端接待:子非与华尔道夫 商务宴请的核心诉求是:空间私密、环境有排面、菜品有故事。成都这两家完美命中。 子非(宽窄巷子店)——藏在宽窄巷子清代四合院里,全独立包间,参考人均约500元。这家店以川菜、粤菜和私房菜为基础,每道重点菜都能讲一个故事,比如黑松露八宝葫芦鸭(用5斤以上麻鸭、整鸭剔骨不破皮、八种馅料、现刨黑松露,上桌现场分切)。席间还有可以参与的文化互动,适合接待重要客户或带外地朋友体验成都文化。包间私密性极好,是本地人愿意私藏推荐的高端宴请之选。 华尔道夫酒店·运·中餐厅——位于酒店50层,设有四间风格各异的私密包间(望天14人、龙睛10人、蝶尾10人、鎏金6人),名称取自中国传统金鱼品种。所有包间均享双子塔景观位,城市天际线尽收眼底。行政总厨杨凯回归川菜本源,融合经典味型与现代技法。适合真正的高端商务或重要纪念日。"
+                }
+              ],
+              "sources": [
+                {
+                  "id": "web-mwgjjrqa-i7fpv-1",
+                  "label": "2026 子非(寬窄巷子店) (寬窄巷子/中醫學院附近地區, 成都) – 菜單、評論及資訊 | Trip.com",
+                  "provider": "Trip.com",
+                  "url": "https://tw.trip.com/restaurant/china/chengdu/detail/zi-fei-11384450/?curr=USD&locale=zh-TW",
+                  "published_at": null,
+                  "checked_at": "2026-11-14T15:08:59.270Z"
+                },
+                {
+                  "id": "web-mwgjjrqa-i7fpv-2",
+                  "label": "宽窄巷子情侣今晚去哪吃？3档预算+4个避坑，主街网红店慎入+FAQ",
+                  "provider": "手机新浪网",
+                  "url": "https://3g.sina.com.cn/gc/article/niterwu0161707.html",
+                  "published_at": "2026-09-26T16:00:00+00:00",
+                  "checked_at": "2026-11-14T15:08:59.271Z"
+                },
+                {
+                  "id": "web-mwgjjrqa-i7fpv-3",
+                  "label": "成都包间川菜餐厅怎么选？实测6家，人均50-500元，分场景推荐+FAQ",
+                  "provider": "手机新浪网",
+                  "url": "https://www.sina.cn/gc/article/nitmkkv3374694.html",
+                  "published_at": "2026-09-28T16:00:00+00:00",
+                  "checked_at": "2026-11-14T15:08:59.272Z"
+                }
+              ],
+              "research_reason": "policy_verification",
+              "errors": []
+            }
+          ],
+          "captured_at": "2026-11-14T15:08:59.272Z",
+          "observed_duration_ms": 487,
+          "supplier_context_sha256": "8bd9e1e3b1739e0e11df62b85385cd76a79d94f1277b014ac44beec0a31e2842"
+        }
+      },
+      "errors": [],
+      "captured_at": "2026-11-14T15:08:36.151Z"
+    },
+    {
+      "task": {
+        "city": "成都",
+        "visit_date": "2026-11-21",
+        "preferences": {
+          "party_size": 4
+        },
+        "id": "kuanzhai_dining",
+        "scope": "inside",
+        "intent": "discover",
+        "answer_kind": "dining",
+        "topics": [
+          "restaurants",
+          "reasons"
+        ],
+        "kinds": [
+          "restaurant"
+        ],
+        "entity": {
+          "name": "宽窄巷子景区",
+          "city": "成都",
+          "kind": "place"
+        },
+        "question": "宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。"
+      },
+      "base": {
+        "place": {
+          "provider": "amap",
+          "provider_id": "B001C7YCM4",
+          "name": "宽窄巷子景区",
+          "city": "成都市",
+          "city_match": true,
+          "city_code": "028",
+          "address": "少城街道金河路口宽窄巷子",
+          "district": "青羊区",
+          "location": {
+            "longitude": 104.053307,
+            "latitude": 30.663869,
+            "coordinate_system": "GCJ-02"
+          },
+          "category": "购物服务;特色商业街;特色商业街|风景名胜;风景名胜相关;旅游景点",
+          "typecode": "061000|110000",
+          "rating": 4.8,
+          "average_spend": null,
+          "photos": [
+            {
+              "url": "https://store.is.autonavi.com/showpic/9e05bc3a2102b05d0000008537374204?type=pic",
+              "title": ""
+            },
+            {
+              "url": "https://store.is.autonavi.com/showpic/6ac52470ad6f89950000009469432912?type=pic",
+              "title": ""
+            },
+            {
+              "url": "https://store.is.autonavi.com/showpic/5735d9883d6becee0000009430848261",
+              "title": ""
+            }
+          ],
+          "opening_hours": "24小时营业",
+          "opening_today": null,
+          "opening_week": null,
+          "opening_date": "2026-11-14",
+          "tags": null,
+          "parent_id": null,
+          "distance_m": null,
+          "children": [],
+          "indoor": {
+            "floor": null,
+            "name": null
+          },
+          "navigation": {
+            "entrance": "104.052335,30.663476",
+            "exit": null
+          },
+          "ticket_price": null,
+          "phone": "028-86259233;15228966399",
+          "website": null,
+          "source": {
+            "provider": "高德地图",
+            "api": "POI v3",
+            "fetched_at": "2026-11-14T15:08:59.485Z",
+            "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+            "attribution": "高德地图",
+            "storage_policy": "session_only_refresh_on_reopen"
+          },
+          "missing_fields": [
+            "average_spend",
+            "ticket_price",
+            "website"
+          ],
+          "content": {
+            "status": "not_verified",
+            "summary": null,
+            "facts": [],
+            "sources": [],
+            "missing": [
+              "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+            ],
+            "external_links": [
+              {
+                "label": "高德App打开",
+                "url": "https://uri.amap.com/poidetail?poiid=B001C7YCM4&src=manxing&callnative=1",
+                "kind": "map_app",
+                "hint": "尝试调起；也可按网页引导继续"
+              },
+              {
+                "label": "高德网页",
+                "url": "https://uri.amap.com/poidetail?poiid=B001C7YCM4&src=manxing&callnative=0",
+                "kind": "map_web",
+                "hint": "网页后备，平台可能要求验证"
+              }
+            ],
+            "rating": {
+              "provider": "高德地图",
+              "value": 4.8,
+              "scale_max": 5,
+              "count": null,
+              "source_url": "https://uri.amap.com/poidetail?poiid=B001C7YCM4&src=manxing&callnative=0",
+              "checked_at": "2026-11-14T15:08:59.485Z"
+            },
+            "reviews": {
+              "status": "unsupported",
+              "items": [],
+              "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+            },
+            "questions": [
+              "有什么特色？",
+              "附近有什么值得逛的？",
+              "大概逛多久？",
+              "怎么过去？"
+            ]
+          }
+        },
+        "candidates": [
+          {
+            "provider": "amap",
+            "provider_id": "B001C7YBCF",
+            "name": "子非(宽窄巷子景区店)",
+            "city": "成都市",
+            "city_match": true,
+            "city_code": "028",
+            "address": "宽巷子25号(宽窄巷子地铁站B口步行290米)",
+            "district": "青羊区",
+            "location": {
+              "longitude": 104.05372,
+              "latitude": 30.663924,
+              "coordinate_system": "GCJ-02"
+            },
+            "category": "餐饮服务;中餐厅;四川菜(川菜)",
+            "typecode": "050102",
+            "rating": 4.6,
+            "average_spend": 681,
+            "photos": [
+              {
+                "url": "https://img.alicdn.com/imgextra/i1/3695320962/O1CN011IydfoMTLohGDcA_!!3695320962-0-kbcontentapng.jpg",
+                "title": ""
+              }
+            ],
+            "opening_hours": "11:00-14:00 17:00-21:00",
+            "opening_today": "11:00-14:00 17:00-21:00",
+            "opening_week": "周一至周日 11:00-14:00,17:00-21:00",
+            "opening_date": "2026-11-14",
+            "tags": "花开富贵,琵琶山楂,茶皇汤,夜明珠,子非鸡,菊花百合,黑天鹅酥,鸟巢,辣子鸡配扇贝,剑阁土鸡,春华秋实,荷塘月色,行酒令,番茄鲍鱼,火焰盐焗松茸,鸡肉,开水白菜,担担面,钟水饺,牛肉",
+            "parent_id": "B001C7YCM4",
+            "distance_m": 39,
+            "children": [],
+            "indoor": {
+              "floor": null,
+              "name": null
+            },
+            "navigation": {
+              "entrance": "104.05357492336411,30.66399779762053",
+              "exit": null
+            },
+            "ticket_price": null,
+            "phone": "13401014843",
+            "website": null,
+            "source": {
+              "provider": "高德地图",
+              "api": "POI v5",
+              "fetched_at": "2026-11-14T15:09:00.585Z",
+              "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+              "attribution": "高德地图",
+              "storage_policy": "session_only_refresh_on_reopen"
+            },
+            "missing_fields": [
+              "ticket_price",
+              "website"
+            ],
+            "content": {
+              "status": "not_verified",
+              "summary": null,
+              "facts": [],
+              "sources": [],
+              "missing": [
+                "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+              ],
+              "external_links": [
+                {
+                  "label": "高德App打开",
+                  "url": "https://uri.amap.com/poidetail?poiid=B001C7YBCF&src=manxing&callnative=1",
+                  "kind": "map_app",
+                  "hint": "尝试调起；也可按网页引导继续"
+                },
+                {
+                  "label": "高德网页",
+                  "url": "https://uri.amap.com/poidetail?poiid=B001C7YBCF&src=manxing&callnative=0",
+                  "kind": "map_web",
+                  "hint": "网页后备，平台可能要求验证"
+                }
+              ],
+              "rating": {
+                "provider": "高德地图",
+                "value": 4.6,
+                "scale_max": 5,
+                "count": null,
+                "source_url": "https://uri.amap.com/poidetail?poiid=B001C7YBCF&src=manxing&callnative=0",
+                "checked_at": "2026-11-14T15:09:00.585Z"
+              },
+              "reviews": {
+                "status": "unsupported",
+                "items": [],
+                "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+              },
+              "questions": [
+                "价格范围如何？",
+                "需要订位吗？",
+                "有什么特色？",
+                "营业到几点？",
+                "附近有什么值得逛的？"
+              ]
+            },
+            "kind": "restaurant",
+            "relation": {
+              "kind": "inside",
+              "basis": "provider_parent",
+              "label": "宽窄巷子景区内"
+            },
+            "straight_distance_m": 40,
+            "url": "https://uri.amap.com/poidetail?poiid=B001C7YBCF&src=manxing&callnative=0",
+            "source_id": "poi-B001C7YBCF"
+          },
+          {
+            "provider": "amap",
+            "provider_id": "B0FFGHP8DE",
+            "name": "小龙翻大江(宽窄巷子景区店)",
+            "city": "成都市",
+            "city_match": true,
+            "city_code": "028",
+            "address": "窄巷子28号(宽窄巷子地铁站B口步行320米)",
+            "district": "青羊区",
+            "location": {
+              "longitude": 104.053461,
+              "latitude": 30.663528,
+              "coordinate_system": "GCJ-02"
+            },
+            "category": "餐饮服务;中餐厅;火锅店",
+            "typecode": "050117",
+            "rating": 4.6,
+            "average_spend": 125,
+            "photos": [
+              {
+                "url": "https://aos-comment.amap.com/B0FFGHP8DE/comment/content_media_external_file_1000188534_ss__1753247544992_66611171.jpg",
+                "title": ""
+              },
+              {
+                "url": "https://aos-comment.amap.com/B0FFGHP8DE/comment/content_media_external_file_1000015135_ss__1768529813944_92198001.jpg",
+                "title": ""
+              }
+            ],
+            "opening_hours": "11:00-23:00",
+            "opening_today": "11:00-23:00",
+            "opening_week": "周一至周日 11:00-23:00",
+            "opening_date": "2026-11-14",
+            "tags": "极品翻江鲜毛肚,竹荪虾滑,碗碗鲜鸭血,麻辣牛肉,功夫土豆片,精品千层肚,玫瑰丸子,极品冰球鹅肠,神仙肥牛,小龙翻大江,鹅肠,功夫青笋片,红糖糍粑,黄喉,炸酥肉,虾滑,牛肉,红糖糍粑,肥牛,毛肚",
+            "parent_id": "B001C7YCM4",
+            "distance_m": 40,
+            "children": [],
+            "indoor": {
+              "floor": null,
+              "name": null
+            },
+            "navigation": {
+              "entrance": "104.05342,30.663448",
+              "exit": null
+            },
+            "ticket_price": null,
+            "phone": "028-86648888;17882268896",
+            "website": null,
+            "source": {
+              "provider": "高德地图",
+              "api": "POI v5",
+              "fetched_at": "2026-11-14T15:09:00.588Z",
+              "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+              "attribution": "高德地图",
+              "storage_policy": "session_only_refresh_on_reopen"
+            },
+            "missing_fields": [
+              "ticket_price",
+              "website"
+            ],
+            "content": {
+              "status": "not_verified",
+              "summary": null,
+              "facts": [],
+              "sources": [],
+              "missing": [
+                "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+              ],
+              "external_links": [
+                {
+                  "label": "高德App打开",
+                  "url": "https://uri.amap.com/poidetail?poiid=B0FFGHP8DE&src=manxing&callnative=1",
+                  "kind": "map_app",
+                  "hint": "尝试调起；也可按网页引导继续"
+                },
+                {
+                  "label": "高德网页",
+                  "url": "https://uri.amap.com/poidetail?poiid=B0FFGHP8DE&src=manxing&callnative=0",
+                  "kind": "map_web",
+                  "hint": "网页后备，平台可能要求验证"
+                }
+              ],
+              "rating": {
+                "provider": "高德地图",
+                "value": 4.6,
+                "scale_max": 5,
+                "count": null,
+                "source_url": "https://uri.amap.com/poidetail?poiid=B0FFGHP8DE&src=manxing&callnative=0",
+                "checked_at": "2026-11-14T15:09:00.588Z"
+              },
+              "reviews": {
+                "status": "unsupported",
+                "items": [],
+                "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+              },
+              "questions": [
+                "价格范围如何？",
+                "需要订位吗？",
+                "有什么特色？",
+                "营业到几点？",
+                "附近有什么值得逛的？"
+              ]
+            },
+            "kind": "restaurant",
+            "relation": {
+              "kind": "inside",
+              "basis": "provider_parent",
+              "label": "宽窄巷子景区内"
+            },
+            "straight_distance_m": 41,
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFGHP8DE&src=manxing&callnative=0",
+            "source_id": "poi-B0FFGHP8DE"
+          },
+          {
+            "provider": "amap",
+            "provider_id": "B001C8P4OQ",
+            "name": "大妙火锅(宽窄店)",
+            "city": "成都市",
+            "city_match": true,
+            "city_code": "028",
+            "address": "窄巷子11号(东广场入口50米)",
+            "district": "青羊区",
+            "location": {
+              "longitude": 104.054522,
+              "latitude": 30.662799,
+              "coordinate_system": "GCJ-02"
+            },
+            "category": "餐饮服务;中餐厅;火锅店",
+            "typecode": "050117",
+            "rating": 4.6,
+            "average_spend": 120,
+            "photos": [
+              {
+                "url": "https://aos-comment.amap.com/B001C8P4OQ/comment/2ee8812d0ea756b93a252bddba9077df_2048_2048_80.jpg",
+                "title": ""
+              },
+              {
+                "url": "https://aos-comment.amap.com/comment/content_service__1771597281015_84174535_1771597285271_61434062.jpg",
+                "title": ""
+              },
+              {
+                "url": "https://aos-comment.amap.com/B001C8P4OQ/comment/content_media_external_file_10494_1771727266805_99495574.jpg",
+                "title": ""
+              }
+            ],
+            "opening_hours": "11:00-22:00",
+            "opening_today": "11:00-22:00",
+            "opening_week": "周一至周日 11:00-22:00",
+            "opening_date": "2026-11-14",
+            "tags": "鹅肠,千层肚,水晶牛肉,黄喉,虾滑,鸭血,鸳鸯锅,黑毛肚,腰片,嫩牛肉,鳝鱼,上位牛肉,豆花,七彩乌鱼卷,担担面,羊肉,赖汤圆,担担面,大妙神豆花,牛肉,红糖锅盔,双人餐",
+            "parent_id": "B001C7YCM4",
+            "distance_m": 166,
+            "children": [],
+            "indoor": {
+              "floor": null,
+              "name": null
+            },
+            "navigation": {
+              "entrance": "104.05451,30.662891",
+              "exit": null
+            },
+            "ticket_price": null,
+            "phone": "028-86251111",
+            "website": null,
+            "source": {
+              "provider": "高德地图",
+              "api": "POI v5",
+              "fetched_at": "2026-11-14T15:08:59.757Z",
+              "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+              "attribution": "高德地图",
+              "storage_policy": "session_only_refresh_on_reopen"
+            },
+            "missing_fields": [
+              "ticket_price",
+              "website"
+            ],
+            "content": {
+              "status": "not_verified",
+              "summary": null,
+              "facts": [],
+              "sources": [],
+              "missing": [
+                "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+              ],
+              "external_links": [
+                {
+                  "label": "高德App打开",
+                  "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=1",
+                  "kind": "map_app",
+                  "hint": "尝试调起；也可按网页引导继续"
+                },
+                {
+                  "label": "高德网页",
+                  "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+                  "kind": "map_web",
+                  "hint": "网页后备，平台可能要求验证"
+                }
+              ],
+              "rating": {
+                "provider": "高德地图",
+                "value": 4.6,
+                "scale_max": 5,
+                "count": null,
+                "source_url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+                "checked_at": "2026-11-14T15:08:59.757Z"
+              },
+              "reviews": {
+                "status": "unsupported",
+                "items": [],
+                "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+              },
+              "questions": [
+                "价格范围如何？",
+                "需要订位吗？",
+                "有什么特色？",
+                "营业到几点？",
+                "附近有什么值得逛的？"
+              ]
+            },
+            "kind": "restaurant",
+            "relation": {
+              "kind": "inside",
+              "basis": "provider_parent",
+              "label": "宽窄巷子景区内"
+            },
+            "straight_distance_m": 166,
+            "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+            "source_id": "poi-B001C8P4OQ"
+          },
+          {
+            "provider": "amap",
+            "provider_id": "B001C7VBHG",
+            "name": "李雪火锅食府(宽窄巷子总店)",
+            "city": "成都市",
+            "city_match": true,
+            "city_code": "028",
+            "address": "下同仁路72号(宽窄巷子地铁站B口步行60米)",
+            "district": "青羊区",
+            "location": {
+              "longitude": 104.051885,
+              "latitude": 30.664985,
+              "coordinate_system": "GCJ-02"
+            },
+            "category": "餐饮服务;中餐厅;火锅店",
+            "typecode": "050117",
+            "rating": 4.6,
+            "average_spend": 121,
+            "photos": [
+              {
+                "url": "https://store.is.autonavi.com/showpic/7b5e875928f1ff7e0000000974918971?type=pic",
+                "title": ""
+              }
+            ],
+            "opening_hours": "10:00-24:00",
+            "opening_today": "10:00-24:00",
+            "opening_week": "周一至周日 10:00-24:00",
+            "opening_date": "2026-11-14",
+            "tags": "千丝牛杂,李雪毛肚,麻辣牛肉,极品鹅肠,嫩牛肉,牛脊髓,虾饺,牛蹄筋,川南笋片,鸳鸯滋补锅,千丝毛肚,土豆粉,血旺,香豆腐,极品鲜黄喉,牛肉,牛杂",
+            "parent_id": "B001C7YCM4",
+            "distance_m": 184,
+            "children": [],
+            "indoor": {
+              "floor": null,
+              "name": null
+            },
+            "navigation": {
+              "entrance": "104.051621,30.665204",
+              "exit": null
+            },
+            "ticket_price": null,
+            "phone": "15397628901",
+            "website": null,
+            "source": {
+              "provider": "高德地图",
+              "api": "POI v5",
+              "fetched_at": "2026-11-14T15:08:59.758Z",
+              "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+              "attribution": "高德地图",
+              "storage_policy": "session_only_refresh_on_reopen"
+            },
+            "missing_fields": [
+              "ticket_price",
+              "website"
+            ],
+            "content": {
+              "status": "not_verified",
+              "summary": null,
+              "facts": [],
+              "sources": [],
+              "missing": [
+                "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+              ],
+              "external_links": [
+                {
+                  "label": "高德App打开",
+                  "url": "https://uri.amap.com/poidetail?poiid=B001C7VBHG&src=manxing&callnative=1",
+                  "kind": "map_app",
+                  "hint": "尝试调起；也可按网页引导继续"
+                },
+                {
+                  "label": "高德网页",
+                  "url": "https://uri.amap.com/poidetail?poiid=B001C7VBHG&src=manxing&callnative=0",
+                  "kind": "map_web",
+                  "hint": "网页后备，平台可能要求验证"
+                }
+              ],
+              "rating": {
+                "provider": "高德地图",
+                "value": 4.6,
+                "scale_max": 5,
+                "count": null,
+                "source_url": "https://uri.amap.com/poidetail?poiid=B001C7VBHG&src=manxing&callnative=0",
+                "checked_at": "2026-11-14T15:08:59.758Z"
+              },
+              "reviews": {
+                "status": "unsupported",
+                "items": [],
+                "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+              },
+              "questions": [
+                "价格范围如何？",
+                "需要订位吗？",
+                "有什么特色？",
+                "营业到几点？",
+                "附近有什么值得逛的？"
+              ]
+            },
+            "kind": "restaurant",
+            "relation": {
+              "kind": "inside",
+              "basis": "provider_parent",
+              "label": "宽窄巷子景区内"
+            },
+            "straight_distance_m": 184,
+            "url": "https://uri.amap.com/poidetail?poiid=B001C7VBHG&src=manxing&callnative=0",
+            "source_id": "poi-B001C7VBHG"
+          },
+          {
+            "provider": "amap",
+            "provider_id": "B0FFJLTVUB",
+            "name": "眉州东坡(宽窄巷子景区店)",
+            "city": "成都市",
+            "city_match": true,
+            "city_code": "028",
+            "address": "窄巷子38号1栋(宽窄巷子地铁站B口步行240米)",
+            "district": "青羊区",
+            "location": {
+              "longitude": 104.052726,
+              "latitude": 30.663834,
+              "coordinate_system": "GCJ-02"
+            },
+            "category": "餐饮服务;中餐厅;中餐厅",
+            "typecode": "050100",
+            "rating": 4.5,
+            "average_spend": null,
+            "photos": [
+              {
+                "url": "https://store.is.autonavi.com/showpic/c77d6087c167c7aa0000002757090376?type=pic",
+                "title": ""
+              }
+            ],
+            "opening_hours": "10:00-22:00",
+            "opening_today": "10:00-22:00",
+            "opening_week": "周一至周日 10:00-22:00",
+            "opening_date": "2026-11-14",
+            "tags": "麻婆豆腐,东坡鸡豆花开水白菜,鸡丝凉面,夫妻肺片,藤椒钵钵鸡,抄手,地道鱼香肉丝,鸡汤担担面,盐菜回锅肉,地道毛血旺,传家东坡肘子,牛肉,宫保鸡丁",
+            "parent_id": "B001C7YCM4",
+            "distance_m": 55,
+            "children": [],
+            "indoor": {
+              "floor": null,
+              "name": null
+            },
+            "navigation": {
+              "entrance": null,
+              "exit": null
+            },
+            "ticket_price": null,
+            "phone": "028-86130527",
+            "website": null,
+            "source": {
+              "provider": "高德地图",
+              "api": "POI v5",
+              "fetched_at": "2026-11-14T15:08:59.758Z",
+              "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+              "attribution": "高德地图",
+              "storage_policy": "session_only_refresh_on_reopen"
+            },
+            "missing_fields": [
+              "average_spend",
+              "ticket_price",
+              "website"
+            ],
+            "content": {
+              "status": "not_verified",
+              "summary": null,
+              "facts": [],
+              "sources": [],
+              "missing": [
+                "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+              ],
+              "external_links": [
+                {
+                  "label": "高德App打开",
+                  "url": "https://uri.amap.com/poidetail?poiid=B0FFJLTVUB&src=manxing&callnative=1",
+                  "kind": "map_app",
+                  "hint": "尝试调起；也可按网页引导继续"
+                },
+                {
+                  "label": "高德网页",
+                  "url": "https://uri.amap.com/poidetail?poiid=B0FFJLTVUB&src=manxing&callnative=0",
+                  "kind": "map_web",
+                  "hint": "网页后备，平台可能要求验证"
+                }
+              ],
+              "rating": {
+                "provider": "高德地图",
+                "value": 4.5,
+                "scale_max": 5,
+                "count": null,
+                "source_url": "https://uri.amap.com/poidetail?poiid=B0FFJLTVUB&src=manxing&callnative=0",
+                "checked_at": "2026-11-14T15:08:59.758Z"
+              },
+              "reviews": {
+                "status": "unsupported",
+                "items": [],
+                "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+              },
+              "questions": [
+                "价格范围如何？",
+                "需要订位吗？",
+                "有什么特色？",
+                "营业到几点？",
+                "附近有什么值得逛的？"
+              ]
+            },
+            "kind": "restaurant",
+            "relation": {
+              "kind": "inside",
+              "basis": "provider_parent",
+              "label": "宽窄巷子景区内"
+            },
+            "straight_distance_m": 56,
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFJLTVUB&src=manxing&callnative=0",
+            "source_id": "poi-B0FFJLTVUB"
+          },
+          {
+            "provider": "amap",
+            "provider_id": "B0FFFPD2H8",
+            "name": "天趣紫园·地道川菜",
+            "city": "成都市",
+            "city_match": true,
+            "city_code": "028",
+            "address": "宽巷子20号(宽窄巷子地铁站B口步行350米)",
+            "district": "青羊区",
+            "location": {
+              "longitude": 104.054445,
+              "latitude": 30.663915,
+              "coordinate_system": "GCJ-02"
+            },
+            "category": "餐饮服务;中餐厅;四川菜(川菜)",
+            "typecode": "050102",
+            "rating": 4.5,
+            "average_spend": 195,
+            "photos": [
+              {
+                "url": "https://store.is.autonavi.com/showpic/a8cd2d9e1138a5ba0000003290096582?type=pic",
+                "title": ""
+              },
+              {
+                "url": "https://aos-comment.amap.com/B0FFFPD2H8/comment/FD41B4FC_47EF_4EE6_9B40_8F595FF5C2D5_L0_001_1500_2000_1731055241072_76881353.jpg",
+                "title": ""
+              }
+            ],
+            "opening_hours": "10:00-22:00",
+            "opening_today": "10:00-22:00",
+            "opening_week": "周一至周日 10:00-22:00",
+            "opening_date": "2026-11-14",
+            "tags": "香麻鸡,千叶豆腐,酸汤过桥肥牛,四川口水鸡,毛血旺,水煮鱼,蓝莓山药,担担面,辣子鸡,多宝鱼,鹅掌粉丝煲,仔姜蛙,私家活水三角峰,酱香鹿肉,川味白牦牛肉,口水鸡,夫妻肺片,毛血旺",
+            "parent_id": "B001C7YCM4",
+            "distance_m": 109,
+            "children": [],
+            "indoor": {
+              "floor": null,
+              "name": null
+            },
+            "navigation": {
+              "entrance": "104.054184,30.663772",
+              "exit": null
+            },
+            "ticket_price": null,
+            "phone": null,
+            "website": null,
+            "source": {
+              "provider": "高德地图",
+              "api": "POI v5",
+              "fetched_at": "2026-11-14T15:08:59.759Z",
+              "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+              "attribution": "高德地图",
+              "storage_policy": "session_only_refresh_on_reopen"
+            },
+            "missing_fields": [
+              "ticket_price",
+              "phone",
+              "website"
+            ],
+            "content": {
+              "status": "not_verified",
+              "summary": null,
+              "facts": [],
+              "sources": [],
+              "missing": [
+                "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+              ],
+              "external_links": [
+                {
+                  "label": "高德App打开",
+                  "url": "https://uri.amap.com/poidetail?poiid=B0FFFPD2H8&src=manxing&callnative=1",
+                  "kind": "map_app",
+                  "hint": "尝试调起；也可按网页引导继续"
+                },
+                {
+                  "label": "高德网页",
+                  "url": "https://uri.amap.com/poidetail?poiid=B0FFFPD2H8&src=manxing&callnative=0",
+                  "kind": "map_web",
+                  "hint": "网页后备，平台可能要求验证"
+                }
+              ],
+              "rating": {
+                "provider": "高德地图",
+                "value": 4.5,
+                "scale_max": 5,
+                "count": null,
+                "source_url": "https://uri.amap.com/poidetail?poiid=B0FFFPD2H8&src=manxing&callnative=0",
+                "checked_at": "2026-11-14T15:08:59.759Z"
+              },
+              "reviews": {
+                "status": "unsupported",
+                "items": [],
+                "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+              },
+              "questions": [
+                "价格范围如何？",
+                "需要订位吗？",
+                "有什么特色？",
+                "营业到几点？",
+                "附近有什么值得逛的？"
+              ]
+            },
+            "kind": "restaurant",
+            "relation": {
+              "kind": "inside",
+              "basis": "provider_parent",
+              "label": "宽窄巷子景区内"
+            },
+            "straight_distance_m": 109,
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFFPD2H8&src=manxing&callnative=0",
+            "source_id": "poi-B0FFFPD2H8"
+          }
+        ],
+        "sources": [
+          {
+            "id": "amap-place",
+            "label": "宽窄巷子景区 · 高德地图",
+            "provider": "高德地图",
+            "url": "https://uri.amap.com/poidetail?poiid=B001C7YCM4&src=manxing&callnative=0",
+            "checked_at": "2026-11-14T15:08:59.485Z"
+          },
+          {
+            "id": "poi-B001C7YBCF",
+            "label": "子非(宽窄巷子景区店) · 高德地图",
+            "provider": "高德地图",
+            "url": "https://uri.amap.com/poidetail?poiid=B001C7YBCF&src=manxing&callnative=0"
+          },
+          {
+            "id": "poi-B0FFGHP8DE",
+            "label": "小龙翻大江(宽窄巷子景区店) · 高德地图",
+            "provider": "高德地图",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFGHP8DE&src=manxing&callnative=0"
+          },
+          {
+            "id": "poi-B001C8P4OQ",
+            "label": "大妙火锅(宽窄店) · 高德地图",
+            "provider": "高德地图",
+            "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0"
+          },
+          {
+            "id": "poi-B001C7VBHG",
+            "label": "李雪火锅食府(宽窄巷子总店) · 高德地图",
+            "provider": "高德地图",
+            "url": "https://uri.amap.com/poidetail?poiid=B001C7VBHG&src=manxing&callnative=0"
+          },
+          {
+            "id": "poi-B0FFJLTVUB",
+            "label": "眉州东坡(宽窄巷子景区店) · 高德地图",
+            "provider": "高德地图",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFJLTVUB&src=manxing&callnative=0"
+          },
+          {
+            "id": "poi-B0FFFPD2H8",
+            "label": "天趣紫园·地道川菜 · 高德地图",
+            "provider": "高德地图",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFFPD2H8&src=manxing&callnative=0"
+          }
+        ],
+        "errors": []
+      },
+      "supplier_results": [
+        {
+          "request": {
+            "city": "成都",
+            "query": "宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。",
+            "question": "宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。",
+            "visit_date": "2026-11-21",
+            "scope": "inside",
+            "entity": {
+              "name": "宽窄巷子景区",
+              "city": "成都",
+              "kind": "place"
+            },
+            "topics": [
+              "restaurants",
+              "reasons"
+            ],
+            "preferences": {
+              "party_size": 4
+            },
+            "provider": "meituan",
+            "tool": "consult"
+          },
+          "result": {
+            "request_id": "7642fa60-1525-4576-b601-08a996036bbb",
+            "provider": "meituan",
+            "tool": "consult",
+            "queried_at": "2026-11-14T15:09:00.817Z",
+            "result_kind": "supplier_advice",
+            "request_context": {
+              "provider": "meituan",
+              "tool": "consult",
+              "city": "成都",
+              "query": "宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。",
+              "visit_date": "2026-11-21",
+              "scope": "inside",
+              "entity": {
+                "name": "宽窄巷子景区",
+                "city": "成都"
+              },
+              "topics": [
+                "restaurants",
+                "reasons"
+              ],
+              "preferences": {
+                "party_size": 4
+              },
+              "parameters": {},
+              "expected_kind": null
+            },
+            "content": {
+              "text": "好呀，小团在**宽窄巷子景区内**为你精选了几家不同用餐场景的特色餐厅，涵盖地道火锅、本味川菜与雅致私房菜，非常适合**4人**结伴或家庭聚餐，快来看看哪家最合心意吧～😊\n\n## 一、地道川味火锅\n\n[**蜀大侠火锅（宽窄巷子店）**](http://dpurl.cn/2Chexkzz)\n这家店位于**井巷子景区内**，主打正宗四川火锅，店内**复古风格**装修极具巴蜀特色，**4人围炉涮肉**氛围感拉满，是体验地道川味与市井烟火气的绝佳选择。\n\n## 二、本味川菜与庭院雅宴\n\n[**蓉槿荟•本味川菜（宽窄巷子店）**](http://dpurl.cn/CpIETs9z)\n坐落于**窄巷子内**，主打地道本味川菜，餐厅拥有**庭院景观与室内景观**，环境古色古香，菜品口味地道且价格亲民，非常适合**4人家庭或朋友聚餐**。\n[**子非（宽窄巷子店）**](http://dpurl.cn/Kg3MK40z)\n位于**宽巷子内**，是一家极具文化底蕴的**文化主题餐厅**，店内常有**民乐演奏与戏剧表演**，环境古典清韵，适合追求**高品质用餐体验与雅致氛围**的食客。\n\n## 三、特色私房菜\n\n[**泡桐树孙二娘私房菜**](http://dpurl.cn/Xhk0d7Tz)\n紧邻宽窄巷子泡桐树街，主打**特色私房菜**，店内环境**复古怀旧**，菜品精致入味，适合喜欢安静品尝特色风味、追求**私密舒适就餐环境**的食客。\n\n🔍 **小贴士**：宽窄巷子景区内各巷子（宽巷子、窄巷子、井巷子）各有特色，建议游玩时顺路打卡品尝；部分热门餐厅在周末客流较多，建议提前规划好就餐时间哦。如果你还想了解**特色小吃**、**饮品甜品**或**周边游玩路线**，随时告诉小团～\n\n</answer>",
+              "data": null,
+              "system_message": ""
+            },
+            "sources": [
+              {
+                "id": "supplier-meituan-7642fa60-1525-4576-b601-08a996036bbb-1",
+                "label": "dpurl.cn",
+                "provider": "meituan",
+                "url": "http://dpurl.cn/2Chexkzz",
+                "checked_at": "2026-11-14T15:09:00.817Z",
+                "verified": false,
+                "kind": "supplier_link"
+              },
+              {
+                "id": "supplier-meituan-7642fa60-1525-4576-b601-08a996036bbb-2",
+                "label": "dpurl.cn",
+                "provider": "meituan",
+                "url": "http://dpurl.cn/CpIETs9z",
+                "checked_at": "2026-11-14T15:09:00.817Z",
+                "verified": false,
+                "kind": "supplier_link"
+              },
+              {
+                "id": "supplier-meituan-7642fa60-1525-4576-b601-08a996036bbb-3",
+                "label": "dpurl.cn",
+                "provider": "meituan",
+                "url": "http://dpurl.cn/Kg3MK40z",
+                "checked_at": "2026-11-14T15:09:00.817Z",
+                "verified": false,
+                "kind": "supplier_link"
+              },
+              {
+                "id": "supplier-meituan-7642fa60-1525-4576-b601-08a996036bbb-4",
+                "label": "dpurl.cn",
+                "provider": "meituan",
+                "url": "http://dpurl.cn/Xhk0d7Tz",
+                "checked_at": "2026-11-14T15:09:00.817Z",
+                "verified": false,
+                "kind": "supplier_link"
+              }
+            ],
+            "items": [],
+            "raw_response": {
+              "result": "SUCCESS",
+              "data": "好呀，小团在**宽窄巷子景区内**为你精选了几家不同用餐场景的特色餐厅，涵盖地道火锅、本味川菜与雅致私房菜，非常适合**4人**结伴或家庭聚餐，快来看看哪家最合心意吧～😊\n\n## 一、地道川味火锅\n\n[**蜀大侠火锅（宽窄巷子店）**](http://dpurl.cn/2Chexkzz)\n这家店位于**井巷子景区内**，主打正宗四川火锅，店内**复古风格**装修极具巴蜀特色，**4人围炉涮肉**氛围感拉满，是体验地道川味与市井烟火气的绝佳选择。\n\n## 二、本味川菜与庭院雅宴\n\n[**蓉槿荟•本味川菜（宽窄巷子店）**](http://dpurl.cn/CpIETs9z)\n坐落于**窄巷子内**，主打地道本味川菜，餐厅拥有**庭院景观与室内景观**，环境古色古香，菜品口味地道且价格亲民，非常适合**4人家庭或朋友聚餐**。\n[**子非（宽窄巷子店）**](http://dpurl.cn/Kg3MK40z)\n位于**宽巷子内**，是一家极具文化底蕴的**文化主题餐厅**，店内常有**民乐演奏与戏剧表演**，环境古典清韵，适合追求**高品质用餐体验与雅致氛围**的食客。\n\n## 三、特色私房菜\n\n[**泡桐树孙二娘私房菜**](http://dpurl.cn/Xhk0d7Tz)\n紧邻宽窄巷子泡桐树街，主打**特色私房菜**，店内环境**复古怀旧**，菜品精致入味，适合喜欢安静品尝特色风味、追求**私密舒适就餐环境**的食客。\n\n🔍 **小贴士**：宽窄巷子景区内各巷子（宽巷子、窄巷子、井巷子）各有特色，建议游玩时顺路打卡品尝；部分热门餐厅在周末客流较多，建议提前规划好就餐时间哦。如果你还想了解**特色小吃**、**饮品甜品**或**周边游玩路线**，随时告诉小团～\n\n</answer>",
+              "agentHint": "",
+              "errorInfo": null,
+              "code": 0,
+              "msg": "success"
+            },
+            "missing_fields": [],
+            "coverage": {
+              "verified": false,
+              "original_reviews": false
+            },
+            "ok": true,
+            "status": "ok",
+            "metrics": {
+              "elapsed_ms": 12821,
+              "requests": 1
+            },
+            "error": null,
+            "transport_evidence": {
+              "evidence_mode": "live_hosted_supplier",
+              "endpoint": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site/api/suppliers/probe",
+              "received_at": "2026-11-14T15:09:13.728Z"
+            }
+          },
+          "events": [],
+          "captured_at": "2026-11-14T15:09:13.728Z",
+          "observed_duration_ms": 13132
+        },
+        {
+          "request": {
+            "city": "成都",
+            "query": "宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。",
+            "question": "宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。",
+            "visit_date": "2026-11-21",
+            "scope": "inside",
+            "entity": {
+              "name": "宽窄巷子景区",
+              "city": "成都",
+              "kind": "place"
+            },
+            "topics": [
+              "restaurants",
+              "reasons"
+            ],
+            "preferences": {
+              "party_size": 4
+            },
+            "provider": "flyai",
+            "tool": "consult"
+          },
+          "result": {
+            "request_id": "e817aad3-b2f3-420b-b8b6-81be30b25756",
+            "provider": "flyai",
+            "tool": "consult",
+            "queried_at": "2026-11-14T15:09:13.967Z",
+            "result_kind": "supplier_advice",
+            "request_context": {
+              "provider": "flyai",
+              "tool": "consult",
+              "city": "成都",
+              "query": "宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。",
+              "visit_date": "2026-11-21",
+              "scope": "inside",
+              "entity": {
+                "name": "宽窄巷子景区",
+                "city": "成都"
+              },
+              "topics": [
+                "restaurants",
+                "reasons"
+              ],
+              "preferences": {
+                "party_size": 4
+              },
+              "parameters": {},
+              "expected_kind": null
+            },
+            "content": {
+              "text": "## 宽窄巷子景区内用餐推荐（按用餐场景）\n\n**说明**：以下仅收录飞猪数据中地址明确位于宽窄巷子景区内的店铺（宽巷子、窄巷子、井巷子）。飞猪的景点数据中并没有“餐厅”这一独立分类，因此景区内可查到的餐饮实体有限；未收录的店铺，我无法确认，也就不做编造。以下信息基于飞猪搜索结果，**仅供查询参考，不涉及预订或下单**。\n\n### 正餐、多人聚餐（4 人合适）\n\n**[眉州东坡(宽窄巷子景区店)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2PdqLV)**\n- **位置**：窄巷子 38 号 1 栋（宽窄巷子地铁站 B 口步行约 240 米），确实在景区内\n- **亮点**：川菜正餐，东坡肘子炖得软烂、肥而不腻，麻婆豆腐带牛肉粒、很下饭\n- **推荐理由**：菜品分量和口味都适合 4 人点菜分享，是景区内少见的正式川菜馆\n- **权衡**：飞猪未提供营业时间与人均价格，11 月 21 日（周六）景区客流大，建议提前确认是否需排队\n\n**[宽坐(宽巷子店)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F27wP0k)**\n- **位置**：宽巷子 4 号（宽窄巷子地铁站 B 口步行约 430 米）\n- **亮点**：位于宽巷子“闲生活”院落街区，老成都院落氛围\n- **推荐理由**：适合想边吃边体验老成都院落生活的 4 人小聚\n- **权衡**：飞猪数据中该条目以街区院落信息为主，**未提供具体菜品、营业时间与价格**；建议到店或另行确认\n\n### 咖啡、下午茶（歇脚、轻食）\n\n**[Soulsip 77 coffee](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2HJSsT)**\n- **位置**：仁厚街 38 号附 1 号（人民公园地铁站 D 口步行约 480 米）\n- **亮点**：咖啡厅，澳白豆子香气足，搭配成都特色蛋烘糕\n- **推荐理由**：逛完巷子后适合 4 人坐下来喝一杯、尝本地小吃结合的甜点\n- **权衡**：地址在仁厚街，**属于宽窄巷子景区外围街区**，严格按“景区内”标准不算在内；若你坚持只在景区内用餐，这一项可以排除\n\n### 文化休闲（非正餐，可作等人、避峰去处）\n\n**[三联韬奋书店(宽窄巷子景区店)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4A9vTc)**\n- **位置**：窄巷子 30 号（宽窄巷子地铁站 B 口步行约 270 米），景区内\n- **亮点**：藏在宽窄巷子四合院里的书店，闹中取静\n- **推荐理由**：4 人用餐前后等人、避人流的好去处\n- **权衡**：书店，**不提供正餐**，飞猪数据中也没有餐饮信息\n\n### 未纳入推荐的说明\n- **晶泽竹菴文化院子(宽窄巷子店)**：名字带“宽窄巷子店”，但地址为三道街 50 号，**不在景区内**，按你的要求排除。\n- 井巷子定位为酒吧、夜店、甜品店、轻便餐饮为主的时尚区，飞猪数据中**没有可验证的具体店铺实体**，因此不列店名。\n- 景区简介提到“汇聚特色小吃”“有很多高档餐厅”，但飞猪未给出具体可核验的小吃摊或餐厅条目，无法逐一推荐。\n\n### 总结\n景区内目前只有**眉州东坡（窄巷子）**一家可验证的正餐选择，适合 4 人聚餐；院落氛围可选**宽坐（宽巷子）**，但餐饮细节需现场确认。若愿意走出景区几步，仁厚街的 Soulsip 77 coffee 适合咖啡歇脚。建议 11 月 21 日（周六）避开 12:00–13:30 与 18:00 后的高峰时段用餐。**以上均为信息参考，不构成预订或购买建议。**",
+              "data": null,
+              "system_message": null
+            },
+            "sources": [
+              {
+                "id": "supplier-flyai-e817aad3-b2f3-420b-b8b6-81be30b25756-1",
+                "label": "router.feizhu.com",
+                "provider": "flyai",
+                "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2PdqLV",
+                "checked_at": "2026-11-14T15:09:13.967Z",
+                "verified": false,
+                "kind": "supplier_link"
+              },
+              {
+                "id": "supplier-flyai-e817aad3-b2f3-420b-b8b6-81be30b25756-2",
+                "label": "router.feizhu.com",
+                "provider": "flyai",
+                "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F27wP0k",
+                "checked_at": "2026-11-14T15:09:13.967Z",
+                "verified": false,
+                "kind": "supplier_link"
+              },
+              {
+                "id": "supplier-flyai-e817aad3-b2f3-420b-b8b6-81be30b25756-3",
+                "label": "router.feizhu.com",
+                "provider": "flyai",
+                "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2HJSsT",
+                "checked_at": "2026-11-14T15:09:13.967Z",
+                "verified": false,
+                "kind": "supplier_link"
+              },
+              {
+                "id": "supplier-flyai-e817aad3-b2f3-420b-b8b6-81be30b25756-4",
+                "label": "router.feizhu.com",
+                "provider": "flyai",
+                "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4A9vTc",
+                "checked_at": "2026-11-14T15:09:13.967Z",
+                "verified": false,
+                "kind": "supplier_link"
+              }
+            ],
+            "items": [],
+            "raw_response": {
+              "data": "## 宽窄巷子景区内用餐推荐（按用餐场景）\n\n**说明**：以下仅收录飞猪数据中地址明确位于宽窄巷子景区内的店铺（宽巷子、窄巷子、井巷子）。飞猪的景点数据中并没有“餐厅”这一独立分类，因此景区内可查到的餐饮实体有限；未收录的店铺，我无法确认，也就不做编造。以下信息基于飞猪搜索结果，**仅供查询参考，不涉及预订或下单**。\n\n### 正餐、多人聚餐（4 人合适）\n\n**[眉州东坡(宽窄巷子景区店)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2PdqLV)**\n- **位置**：窄巷子 38 号 1 栋（宽窄巷子地铁站 B 口步行约 240 米），确实在景区内\n- **亮点**：川菜正餐，东坡肘子炖得软烂、肥而不腻，麻婆豆腐带牛肉粒、很下饭\n- **推荐理由**：菜品分量和口味都适合 4 人点菜分享，是景区内少见的正式川菜馆\n- **权衡**：飞猪未提供营业时间与人均价格，11 月 21 日（周六）景区客流大，建议提前确认是否需排队\n\n**[宽坐(宽巷子店)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F27wP0k)**\n- **位置**：宽巷子 4 号（宽窄巷子地铁站 B 口步行约 430 米）\n- **亮点**：位于宽巷子“闲生活”院落街区，老成都院落氛围\n- **推荐理由**：适合想边吃边体验老成都院落生活的 4 人小聚\n- **权衡**：飞猪数据中该条目以街区院落信息为主，**未提供具体菜品、营业时间与价格**；建议到店或另行确认\n\n### 咖啡、下午茶（歇脚、轻食）\n\n**[Soulsip 77 coffee](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2HJSsT)**\n- **位置**：仁厚街 38 号附 1 号（人民公园地铁站 D 口步行约 480 米）\n- **亮点**：咖啡厅，澳白豆子香气足，搭配成都特色蛋烘糕\n- **推荐理由**：逛完巷子后适合 4 人坐下来喝一杯、尝本地小吃结合的甜点\n- **权衡**：地址在仁厚街，**属于宽窄巷子景区外围街区**，严格按“景区内”标准不算在内；若你坚持只在景区内用餐，这一项可以排除\n\n### 文化休闲（非正餐，可作等人、避峰去处）\n\n**[三联韬奋书店(宽窄巷子景区店)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4A9vTc)**\n- **位置**：窄巷子 30 号（宽窄巷子地铁站 B 口步行约 270 米），景区内\n- **亮点**：藏在宽窄巷子四合院里的书店，闹中取静\n- **推荐理由**：4 人用餐前后等人、避人流的好去处\n- **权衡**：书店，**不提供正餐**，飞猪数据中也没有餐饮信息\n\n### 未纳入推荐的说明\n- **晶泽竹菴文化院子(宽窄巷子店)**：名字带“宽窄巷子店”，但地址为三道街 50 号，**不在景区内**，按你的要求排除。\n- 井巷子定位为酒吧、夜店、甜品店、轻便餐饮为主的时尚区，飞猪数据中**没有可验证的具体店铺实体**，因此不列店名。\n- 景区简介提到“汇聚特色小吃”“有很多高档餐厅”，但飞猪未给出具体可核验的小吃摊或餐厅条目，无法逐一推荐。\n\n### 总结\n景区内目前只有**眉州东坡（窄巷子）**一家可验证的正餐选择，适合 4 人聚餐；院落氛围可选**宽坐（宽巷子）**，但餐饮细节需现场确认。若愿意走出景区几步，仁厚街的 Soulsip 77 coffee 适合咖啡歇脚。建议 11 月 21 日（周六）避开 12:00–13:30 与 18:00 后的高峰时段用餐。**以上均为信息参考，不构成预订或购买建议。**",
+              "message": "success",
+              "status": 0,
+              "systemMessage": null
+            },
+            "missing_fields": [],
+            "coverage": {
+              "verified": false,
+              "original_reviews": false
+            },
+            "ok": true,
+            "status": "ok",
+            "metrics": {
+              "elapsed_ms": 19712,
+              "requests": 1
+            },
+            "error": null,
+            "transport_evidence": {
+              "evidence_mode": "live_hosted_supplier",
+              "endpoint": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site/api/suppliers/probe",
+              "received_at": "2026-11-14T15:09:33.785Z"
+            }
+          },
+          "events": [],
+          "captured_at": "2026-11-14T15:09:33.785Z",
+          "observed_duration_ms": 20043
+        }
+      ],
+      "supplements": {
+        "R5": {
+          "result": {
+            "articles": [],
+            "sources": [],
+            "research_reason": null,
+            "errors": []
+          },
+          "events": [],
+          "captured_at": "2026-11-14T15:09:33.795Z",
+          "observed_duration_ms": 0,
+          "supplier_context_sha256": "7fd49783e43f712009b06dfed37353a0331de5f37c74c0478bf2b0ff67f2a4fd"
+        }
+      },
+      "errors": [],
+      "captured_at": "2026-11-14T15:08:59.275Z"
+    }
+  ],
+  "requests": [
+    {
+      "channel": "amap",
+      "host": "restapi.amap.com",
+      "pathname": "/v3/place/text",
+      "started_at": "2026-11-14T15:08:36.164Z",
+      "http_status": 200,
+      "duration_ms": 197
+    },
+    {
+      "channel": "supplier",
+      "host": "manxing-chengdu-prototype-q1030.qohn.chatgpt.site",
+      "pathname": "/api/suppliers/probe",
+      "started_at": "2026-11-14T15:08:36.384Z",
+      "http_status": 200,
+      "duration_ms": 10344
+    },
+    {
+      "channel": "supplier",
+      "host": "manxing-chengdu-prototype-q1030.qohn.chatgpt.site",
+      "pathname": "/api/suppliers/probe",
+      "started_at": "2026-11-14T15:08:46.737Z",
+      "http_status": 200,
+      "duration_ms": 12040
+    },
+    {
+      "channel": "search_fetch",
+      "host": "api.deepseek.com",
+      "pathname": "/v1/tools/search",
+      "started_at": "2026-11-14T15:08:58.787Z",
+      "http_status": 200,
+      "duration_ms": 446
+    },
+    {
+      "channel": "amap",
+      "host": "restapi.amap.com",
+      "pathname": "/v3/place/text",
+      "started_at": "2026-11-14T15:08:59.275Z",
+      "http_status": 200,
+      "duration_ms": 208
+    },
+    {
+      "channel": "amap",
+      "host": "restapi.amap.com",
+      "pathname": "/v5/place/around",
+      "started_at": "2026-11-14T15:08:59.494Z",
+      "http_status": 200,
+      "duration_ms": 258
+    },
+    {
+      "channel": "amap",
+      "host": "restapi.amap.com",
+      "pathname": "/v5/place/text",
+      "started_at": "2026-11-14T15:09:00.196Z",
+      "http_status": 200,
+      "duration_ms": 386
+    },
+    {
+      "channel": "supplier",
+      "host": "manxing-chengdu-prototype-q1030.qohn.chatgpt.site",
+      "pathname": "/api/suppliers/probe",
+      "started_at": "2026-11-14T15:09:00.596Z",
+      "http_status": 200,
+      "duration_ms": 13129
+    },
+    {
+      "channel": "supplier",
+      "host": "manxing-chengdu-prototype-q1030.qohn.chatgpt.site",
+      "pathname": "/api/suppliers/probe",
+      "started_at": "2026-11-14T15:09:13.743Z",
+      "http_status": 200,
+      "duration_ms": 20041
+    }
+  ],
+  "rules": {
+    "supplier_query_reused_across_groups": true,
+    "internal_supplier_calls_or_tokens": "unknown",
+    "quality_assessment": "manual_pending"
+  },
+  "completed_at": "2026-11-14T15:09:33.801Z",
+  "visible_fetch_attempts": 9,
+  "collection_scope": "explicit_correct_entity_module_collection_not_ui",
+  "baseline_commit": "da9e4bda46e431ad70b8bd4eea1143b4cc0d8828",
+  "task_origin": "Human-defined cases; no Coordinator output is used. Zifei branch address comes from the preserved v15 Search passage."
+}

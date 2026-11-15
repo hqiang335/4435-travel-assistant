@@ -1,5 +1,6 @@
 import { icon } from './mobile-ui.js';
 import { newId } from './id.js';
+import { renderBlocks, revealSourceRecord } from './assistant-blocks.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function href(value) {
@@ -91,16 +92,17 @@ function save(thread) {
 function createThread(ctx,date) {
   return {id:newId(),trip:ctx.tripId,city:ctx.city,date,place:{id:ctx.providerId,name:ctx.name},messages:[],title:ctx.name};
 }
+function recommendationsFor(message) {
+  const places=[...(message.blocks||[]).filter(b=>b?.type==='places').flatMap(b=>b.places||[]),...(message.recommendations||[])];
+  return [...new Map(places.filter(p=>p?.provider_id).map(p=>[p.provider_id,p])).values()];
+}
 function citedMessage(message) {
-  const sources=message.sources||[];
-  const text=message.content.split(/(\[[a-z][a-z0-9-]+\])/g).map(part=>{
-    if(!/^\[[a-z][a-z0-9-]*\]$/.test(part)) return escape(part);
-    const i=sources.findIndex(s=>'['+s.id+']'===part);
-    return i<0?'':anchor('['+(i+1)+']',sources[i].url,'guide-cite');
-  }).join('');
+  // Reuse the main chat's safe formatting and complete supplier original-text
+  // renderer. This read-only drawer keeps its existing map-only place actions.
+  const blocks=(message.blocks||[]).filter(b=>['supplier_advice','contact'].includes(b?.type));
+  const content=renderBlocks({...message,blocks,recommendations:[],steps:[]});
   const phone=String(message.phone||'').split(/[;,；]/)[0].replace(/[^+\d]/g,'');
-  return `<p>${text}</p>${phone ? '<a class="guide-call" href="tel:'+escape(phone)+'">拨打门店电话 ↗</a>' : ''}${(message.recommendations||[]).map(p=>`<button type="button" class="chat-poi" data-map-poi="${escape(p.provider_id)}"><span><b>${escape(p.name)}</b><small>${escape(p.category)}${p.outward?' · 步行约 '+p.outward.minutes+' 分钟':''}${p.back?' · 返回约 '+p.back.minutes+' 分钟':''}</small></span><span>地图 ↗</span></button>`).join('')}
-    ${sources.length?`<details class="chat-sources"><summary>${sources.length} 个出处</summary>${sources.map(s=>anchor(s.label,s.url)).join('')}</details>`:''}`;
+  return `${content}${phone && !blocks.some(b=>b.type==='contact') ? '<a class="guide-call" href="tel:'+escape(phone)+'">拨打门店电话 ↗</a>' : ''}${recommendationsFor(message).map(p=>`<button type="button" class="chat-poi" data-map-poi="${escape(p.provider_id)}"><span><b>${escape(p.name)}</b><small>${escape(p.category)}${p.outward?' · 步行约 '+p.outward.minutes+' 分钟':''}${p.back?' · 返回约 '+p.back.minutes+' 分钟':''}</small></span><span>地图 ↗</span></button>`).join('')}`;
 }
 async function receive(response,onProgress) {
   if(!response.ok) { const e=await response.json().catch(()=>({})); throw Error(e.message||'查询暂时不可用，稍后再试'); }
@@ -184,8 +186,11 @@ function showChat(ctx,thread,question) {
       if(disposed)return;
       if(!result.ok || result.place?.provider_id!==thread.place.id || result.visit_date!==(thread.date||null))throw Error('请重新打开当前地点');
       addArticles(ctx.city.replace(/市$/,'')+'|'+thread.place.id,result.articles);
-      ctx.mapSuggestions?.(result.recommendations || [], thread.place.id);
-      thread.messages.push({role:'assistant',phone:result.phone,content:result.answer,sources:result.sources,steps:progress,recommendations:(result.recommendations||[]).map(p=>({provider_id:p.provider_id,name:p.name,category:p.category,outward:p.outward,back:p.back}))});
+      const recommendations=recommendationsFor(result);
+      ctx.mapSuggestions?.(recommendations, thread.place.id);
+      thread.messages.push({role:'assistant',phone:result.phone,content:result.answer,sources:result.sources,steps:progress,
+        blocks:(result.blocks||[]).filter(b=>['supplier_advice','contact'].includes(b?.type)),
+        recommendations:recommendations.map(p=>({provider_id:p.provider_id,name:p.name,category:p.category,outward:p.outward,back:p.back}))});
       if(thread.messages.length>24)thread.messages.splice(0,thread.messages.length-24);
       save(thread);
     }catch(e){if(!disposed){error=e.message||'连接中断';failed=q;}}
@@ -198,6 +203,7 @@ function showChat(ctx,thread,question) {
   });
   drawer.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.sourceRecord){revealSourceRecord(b);return;}
     if(b.matches('.chat-back')){backToPlace();return;}
     if(b.dataset.mapPoi){ctx.showRecommendation(b.dataset.mapPoi,()=>showChat(ctx,thread));return;}
     if(b.hasAttribute('data-retry')){ask(failed,true);return;}

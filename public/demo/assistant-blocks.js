@@ -1,17 +1,91 @@
 import {activityLabels} from './trip-groups.js';
 export const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const e=escapeHTML;
-function safeUrl(value) {try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+function safeUrl(value) {try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:'&&u.hostname==='dpurl.cn')&&!u.username&&!u.password?u.href:'';}catch{return '';}}
 export function safeMarkdown(text,sources=[]) {
-  const inline=value=>e(value).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/\[([a-z][a-z0-9-]*)\]/g,(_,id)=>{
-    const index=sources.findIndex(s=>s.id===id), url=safeUrl(sources[index]?.url);
-    return url?`<a class="guide-cite" href="${e(url)}" target="_blank" rel="noopener noreferrer">[${index+1}]</a>`:'';
-  });
-  return String(text||'').split(/\n\s*\n/).map(part=>{
-    const lines=part.split('\n');
-    if(lines.every(s=>/^\s*[-*]\s|^\s*\d+[.、]\s/.test(s)))return '<ul>'+lines.map(s=>'<li>'+inline(s.replace(/^\s*(?:[-*]|\d+[.、])\s*/,''))+'</li>').join('')+'</ul>';
-    return '<p>'+inline(part.replace(/^#{1,4}\s/gm,'')).replace(/\n/g,'<br>')+'</p>';
-  }).join('');
+  const inline=(value,depth=0)=>{
+    if(depth>3)return e(value);
+    const pattern=/(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|\[[^\]\n]+\]\([^\s)]+\)|\[[a-zA-Z][a-zA-Z0-9_-]*\])/g;
+    let html='',at=0;
+    for(const match of value.matchAll(pattern)){
+      html+=e(value.slice(at,match.index));const token=match[0];at=match.index+token.length;
+      if(token.startsWith('`'))html+='<code>'+e(token.slice(1,-1))+'</code>';
+      else if(token.startsWith('**'))html+='<strong>'+inline(token.slice(2,-2),depth+1)+'</strong>';
+      else if(token.startsWith('*'))html+='<em>'+inline(token.slice(1,-1),depth+1)+'</em>';
+      else {
+        const link=token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if(link){const url=safeUrl(link[2]);html+=url?`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(link[1])}</a>`:e(link[1]);continue;}
+        const id=token.slice(1,-1),index=sources.findIndex(source=>source.id===id),source=sources[index],url=safeUrl(source?.url);
+        if(index<0){html+=e(token);continue;}
+        const label=`查看依据 ${index+1}：${source.label||'资料来源'}`;
+        if(source.record_id)html+=`<button type="button" class="guide-cite source-record-cite" data-source-record="${e(source.record_id)}" aria-label="${e(label)}">[${index+1}]</button>`;
+        else if(url)html+=`<a class="guide-cite" href="${e(url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(label)}">[${index+1}]</a>`;
+      }
+    }
+    return html+e(value.slice(at));
+  };
+  const cells=line=>{
+    const result=[''];let escaped=false;
+    for(const char of line.trim()){
+      if(escaped){result[result.length-1]+=(char==='|'?'':'\\')+char;escaped=false;}
+      else if(char==='\\')escaped=true;
+      else if(char==='|')result.push('');
+      else result[result.length-1]+=char;
+    }
+    if(escaped)result[result.length-1]+='\\';
+    if(result.length>1&&!result[0].trim())result.shift();
+    if(result.length>1&&!result.at(-1).trim())result.pop();
+    return result.map(cell=>cell.trim());
+  };
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n'),output=[];
+  const marker=line=>/^(\s*)([-*+]\s+|\d+[.、)]\s+)(.*)$/.exec(line);
+  const isTable=i=>{const h=cells(lines[i]||''),s=cells(lines[i+1]||'');return h.length>1&&h.length===s.length&&s.every(cell=>/^:?-{3,}:?$/.test(cell));};
+  const renderList=start=>{
+    let index=start;const first=marker(lines[index]),indent=first[1].length,ordered=/\d/.test(first[2]),tag=ordered?'ol':'ul';
+    let html='<'+tag+(ordered&&parseInt(first[2])!==1?' start="'+parseInt(first[2])+'"':'')+'>';
+    while(index<lines.length){
+      const item=marker(lines[index]);if(!item||item[1].length!==indent||/\d/.test(item[2])!==ordered)break;
+      html+='<li>'+inline(item[3]);index++;
+      while(index<lines.length){
+        const next=marker(lines[index]);
+        if(next&&next[1].length>indent){const nested=renderList(index);html+=nested.html;index=nested.index;}
+        else if(!next&&/^\s+\S/.test(lines[index])&&lines[index].match(/^\s*/)[0].length>indent){html+='<br>'+inline(lines[index].trim());index++;}
+        else break;
+      }
+      html+='</li>';
+      if(lines[index]===''&&marker(lines[index+1]||'')?.[1].length===indent)index++;
+    }
+    return {html:html+'</'+tag+'>',index};
+  };
+  for(let index=0;index<lines.length;){
+    const line=lines[index];if(!line.trim()){index++;continue;}
+    if(/^\s*```/.test(line)){
+      const code=[];index++;while(index<lines.length&&!/^\s*```/.test(lines[index]))code.push(lines[index++]);if(index<lines.length)index++;
+      output.push('<pre><code>'+e(code.join('\n'))+'</code></pre>');continue;
+    }
+    const heading=/^\s*(#{1,6})\s+(.+)$/.exec(line);
+    if(heading){const level=heading[1].length<=3?3:4;output.push(`<h${level}>${inline(heading[2])}</h${level}>`);index++;continue;}
+    if(/^\s*(?:---+|\*\*\*+)\s*$/.test(line)){output.push('<hr>');index++;continue;}
+    if(/^\s*>\s?/.test(line)){
+      const quote=[];while(index<lines.length&&/^\s*>\s?/.test(lines[index]))quote.push(lines[index++].replace(/^\s*>\s?/,''));
+      output.push('<blockquote>'+quote.map(value=>inline(value)).join('<br>')+'</blockquote>');continue;
+    }
+    if(isTable(index)){
+      const header=cells(line),separator=cells(lines[index+1]),alignment=separator.map(cell=>cell.startsWith(':')&&cell.endsWith(':')?'center':cell.endsWith(':')?'right':'left');
+      const cellHTML=(row,tag)=>header.map((_,column)=>`<${tag}${tag==='th'?' scope="col"':''} class="markdown-align-${alignment[column]}">${inline(row[column]||'')}</${tag}>`).join('');
+      const rows=[];index+=2;
+      while(index<lines.length&&lines[index].trim()){
+        const row=cells(lines[index]);if(row.length<2||row.length>header.length)break;
+        rows.push('<tr>'+cellHTML(row,'td')+'</tr>');index++;
+      }
+      output.push('<div class="assistant-table-scroll" tabindex="0" role="region" aria-label="资料表格，可横向滚动"><table class="assistant-markdown-table'+(header.length===2?' compact-table':'')+'"><thead><tr>'+cellHTML(header,'th')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>');continue;
+    }
+    if(marker(line)){const list=renderList(index);output.push(list.html);index=list.index;continue;}
+    const paragraph=[line];index++;
+    while(index<lines.length&&lines[index].trim()&&!/^\s*(?:#{1,6}\s|>|```|---+$)/.test(lines[index])&&!marker(lines[index])&&!isTable(index))paragraph.push(lines[index++]);
+    output.push('<p>'+paragraph.map(value=>inline(value)).join('<br>')+'</p>');
+  }
+  return output.join('');
 }
 function placeCard(p) {
   const metrics=[p.rating!=null?'★ '+p.rating:null,p.average_spend!=null?'参考人均 ¥'+p.average_spend:null,p.relation?.label].filter(Boolean);
@@ -19,10 +93,42 @@ function placeCard(p) {
   return `<section class="assistant-place" data-card-poi="${e(p.provider_id)}"><div class="assistant-card-title"><h3>${e(p.name)}</h3><span>${e({restaurant:'正餐',tea:'茶馆',cafe:'咖啡',visit:'逛逛'}[p.kind]||'地点')}</span></div>
     ${metrics.length?'<p class="assistant-metrics">'+metrics.map(e).join(' · ')+'</p>':''}
     ${p.reason?'<p>'+e(p.reason)+'</p>':''}${p.address?'<p class="assistant-address">'+e(p.address)+'</p>':''}
-    ${p.tags?'<p class="assistant-special"><b>特色</b> '+e(p.tags.split(/[;,，、]/).slice(0,5).join(' · '))+'</p>':''}
+    ${p.tags?'<p class="assistant-special"><b>'+(['restaurant','food'].includes(p.kind)?'菜品线索':'地点标签')+'</b> '+e(p.tags.split(/[;,，、]/).slice(0,5).join(' · '))+'</p>':''}
     ${p.opening_today?'<p class="assistant-hours">今日 '+e(p.opening_today)+'</p>':p.opening_hours?'<p class="assistant-hours">营业 '+e(p.opening_hours)+'</p>':''}
-    ${photos.length?'<div class="assistant-photos">'+photos.map(x=>`<img src="${e(x.url)}" alt="${e(p.name)}照片" hidden referrerpolicy="no-referrer">`).join('')+'</div>':''}
+    ${photos.length?'<div class="assistant-photos">'+photos.map(x=>`<img src="${e(x.url)}" alt="${e(p.name)}照片" referrerpolicy="no-referrer">`).join('')+'</div>':''}
     <div class="assistant-card-actions"><button data-assistant-map="${e(p.provider_id)}">看地图 ↗</button><button data-assistant-route="${e(p.provider_id)}">怎么去</button><button data-assistant-add="${e(p.provider_id)}">排入行程</button></div></section>`;
+}
+function supplierAdvice(block) {
+  const label={meituan:'美团',flyai:'飞猪'}[block.provider]||'旅行平台';
+  const date=new Date(block.queried_at);
+  const queried=Number.isNaN(date.getTime())?'':date.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
+  // Supplier text remains complete and separate from our synthesis. Only
+  // HTTPS and Meituan's original dpurl.cn shortlinks become anchors;
+  // upstream HTML is never executed and shortlinks are not silently rewritten.
+  const links=(block.sources||[]).filter(source=>safeUrl(source.url));
+  const text=String(block.text||'');
+  if(!text)return '';
+  return `<details class="assistant-supplier"${block.record_id?` data-source-record-detail="${e(block.record_id)}" tabindex="-1"`:''}><summary>查看${label}提供的建议</summary><p class="assistant-supplier-meta">${label}原文${queried?' · 查询于 '+e(queried):''}</p><div class="assistant-supplier-text">${e(text)}</div>${links.length?'<div class="assistant-supplier-links">'+links.map(source=>`<a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.label||source.title||'查看来源')} ↗</a>`).join('')+'</div>':''}</details>`;
+}
+// Keep references scoped to their own message, including reopened history.
+// Supplier record citations are local evidence, never an invented web URL.
+export function revealSourceRecord(button) {
+  const id=button?.dataset?.sourceRecord;
+  if(!id)return false;
+  const message=button.closest('.place-chat-message');
+  const target=[...(message?.querySelectorAll('[data-source-record-detail]')||[])].find(node=>node.dataset.sourceRecordDetail===id);
+  if(!target)return false;
+  for(let node=target;node&&node!==message;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+  target.focus({preventScroll:true});
+  // scrollIntoView also scrolls overflow:hidden ancestors, which can hide the
+  // fixed drawer header/composer after opening a long source. Move only the
+  // message viewport, and reveal the source's heading instead of its full text.
+  const pane=target.closest('.chat-scroll');
+  if(pane){
+    const bounds=pane.getBoundingClientRect(),heading=(target.querySelector('summary')||target).getBoundingClientRect();
+    if(heading.top<bounds.top+8||heading.bottom>bounds.bottom-8)pane.scrollTop+=heading.top-bounds.top-8;
+  }
+  return true;
 }
 function routeCard(block,id) {
   const r=block.route;
@@ -41,7 +147,9 @@ function routeCard(block,id) {
   return `<section class="assistant-route"><h3>${e(block.from.name)} → ${e(block.to.name)}</h3><p class="assistant-metrics">${summary.map(e).join(' · ')}</p><ol>${stages.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="assistant-card-actions"><button data-assistant-view-route="${e(id)}">在地图上查看</button>${block.navigation_url&&safeUrl(block.navigation_url)?`<a class="assistant-route-link" href="${e(block.navigation_url)}" target="_blank" rel="noopener noreferrer">打开高德导航 ↗</a>`:''}</div></section>`;
 }
 export function renderBlocks(message) {
-  let html=safeMarkdown(message.content||'',message.sources||[]);
+  let html='<div class="assistant-prose">'+safeMarkdown(message.content||'',message.sources||[])+'</div>';
+  if(message.partial)html+='<p class="assistant-partial-note">'+e(message.partial_note||'回答尚未完成，以上内容已保留。')+'</p>';
+  const originals=[];
   for(const block of message.blocks||[]) {
     if(block.type==='places') {
       html+=block.places.slice(0,3).map(placeCard).join('');
@@ -49,7 +157,8 @@ export function renderBlocks(message) {
     }else if(block.type==='contact'){
       const phone=String(block.phone).split(/[;,，、]/)[0].replace(/[^+\d-]/g,'');
       if(phone.length>=7)html+=`<section class="assistant-contact"><strong>${e(block.name)}</strong><a href="tel:${e(phone)}">拨打门店电话 · ${e(phone)}</a><p class="small">可确认是否需要订位、到店时间和人数。</p></section>`;
-    }else if(block.type==='route')html+=routeCard(block,message.id);
+    }else if(block.type==='supplier_advice')originals.push(supplierAdvice(block));
+    else if(block.type==='route')html+=routeCard(block,message.id);
     else if(block.type==='proposal') {
       const p=block.proposal;
       const rows=items=>{const labels=activityLabels(items);return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+e(labels.get(a.id))+'</span>'+e(a.name)+' <small>'+e(a.time)+'</small></li>').join('');};
@@ -57,7 +166,7 @@ export function renderBlocks(message) {
     }
   }
   if(!message.blocks?.length&&message.recommendations?.length) html+=message.recommendations.map(placeCard).join('');
-  if(message.sources?.length) html+=`<details class="chat-sources"><summary>查看资料来源</summary>${message.sources.map(s=>safeUrl(s.url)?`<a href="${e(s.url)}" target="_blank" rel="noopener noreferrer">${e(s.label)}</a>`:'').join('')}</details>`;
-  if(message.steps?.length) html+=`<details class="chat-steps"><summary>查看查询过程</summary>${message.steps.map(x=>'<div>'+e(typeof x==='string'?x:x.label)+'</div>').join('')}</details>`;
+  if(message.sources?.length||originals.some(Boolean)) html+=`<details class="chat-sources"><summary>查看资料来源</summary>${(message.sources||[]).map((s,index)=>s.record_id?`<button type="button" class="source-record-link" data-source-record="${e(s.record_id)}">[${index+1}] ${e(s.label||'原始资料')}</button>`:safeUrl(s.url)?`<a href="${e(s.url)}" target="_blank" rel="noopener noreferrer">[${index+1}] ${e(s.label)}</a>`:'').join('')}${originals.join('')}</details>`;
+  if(message.steps?.length) html+=`<details class="chat-steps"><summary>查看查询过程</summary>${[...new Set(message.steps.map(x=>typeof x==='string'?x:x.label))].map(x=>'<div>'+e(x)+'</div>').join('')}</details>`;
   return html;
 }

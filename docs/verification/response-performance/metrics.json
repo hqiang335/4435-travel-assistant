@@ -1,0 +1,4124 @@
+{
+  "generated_at": "2026-11-14T20:13:01.418Z",
+  "quantile": "Linear interpolation, index=(n-1)*p (type 7).",
+  "limitations": [
+    "Three observations per path. p95 is a descriptive sample tail, not an SLA.",
+    "Same hosted origin, deepseek-flash, itinerary date 2026-11-21 and party of two; sequential within each round.",
+    "Versions tested sequentially, not randomly interleaved; supplier contents and network conditions can vary.",
+    "Success latency excludes failed answers; all failed attempts remain counted and listed.",
+    "first_content excludes loading/progress; input/output tokens are model usage, cache_hit_tokens are provider prompt cache, evidence_cache is application raw-evidence reuse.",
+    "Desktop Chrome with mobile viewport is not a physical-device test."
+  ],
+  "versions": {
+    "baseline-v19-live": {
+      "label": "baseline-v19",
+      "source_file": "baseline-v19-live/results.json",
+      "finished": true,
+      "started_at": "2026-11-14T19:04:14.147Z",
+      "finished_at": "2026-11-14T19:10:40.907Z",
+      "overall": {
+        "attempted": 21,
+        "completed": 21,
+        "ok": 16,
+        "failed": 5,
+        "first_status_seconds": {
+          "n": 21,
+          "p50": 1.433,
+          "p95": 1.603,
+          "min": 1.302,
+          "max": 2.479
+        },
+        "first_content_seconds": {
+          "n": 16,
+          "p50": 18.768,
+          "p95": 35.254,
+          "min": 2.261,
+          "max": 36.011
+        },
+        "complete_seconds": {
+          "n": 16,
+          "p50": 18.769,
+          "p95": 35.255,
+          "min": 2.262,
+          "max": 36.011
+        },
+        "progressive_rows": 0,
+        "routes": [
+          "unrecorded_baseline"
+        ],
+        "usage_observed": 16,
+        "usage": {
+          "model_calls": {
+            "n": 16,
+            "p50": 3,
+            "p95": 3,
+            "min": 1,
+            "max": 3
+          },
+          "tool_calls": {
+            "n": 16,
+            "p50": 3,
+            "p95": 3,
+            "min": 1,
+            "max": 3
+          },
+          "provider_calls": {
+            "n": 16,
+            "p50": 1,
+            "p95": 1,
+            "min": 1,
+            "max": 1
+          },
+          "supplier_calls": {
+            "n": 16,
+            "p50": 1,
+            "p95": 2,
+            "min": 0,
+            "max": 2
+          },
+          "web_calls": {
+            "n": 16,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "input_tokens": {
+            "n": 16,
+            "p50": 7465.5,
+            "p95": 16442.25,
+            "min": 1278,
+            "max": 17076
+          },
+          "output_tokens": {
+            "n": 16,
+            "p50": 475.5,
+            "p95": 1644,
+            "min": 116,
+            "max": 1950
+          },
+          "cache_hit_tokens": {
+            "n": 16,
+            "p50": 2176,
+            "p95": 2752,
+            "min": 896,
+            "max": 2944
+          }
+        },
+        "evidence_cache": {
+          "observed": 0,
+          "hits": 0,
+          "misses": 0
+        },
+        "errors": [
+          {
+            "round": 2,
+            "id": "ticket",
+            "code": "WRITER_REVIEW_FAILED",
+            "reason": "REVIEW_NEW_FACT",
+            "message": "回答依据检查未完成，请重试",
+            "elapsed_ms": 25409.70000000298
+          },
+          {
+            "round": 2,
+            "id": "repeat_ticket",
+            "code": "WRITER_REVIEW_FAILED",
+            "reason": "REVIEW_NEW_FACT",
+            "message": "回答依据检查未完成，请重试",
+            "elapsed_ms": 23671.19999999553
+          },
+          {
+            "round": 3,
+            "id": "ticket",
+            "code": "error",
+            "message": "回答结构未通过检查，请重试",
+            "elapsed_ms": 2330.89999999851
+          },
+          {
+            "round": 3,
+            "id": "summary",
+            "code": "WRITER_REVIEW_FAILED",
+            "reason": "REVIEW_SUPPORT_INVALID",
+            "message": "回答依据检查未完成，请重试",
+            "elapsed_ms": 18532.19999999553
+          },
+          {
+            "round": 3,
+            "id": "overview",
+            "code": "WRITER_REVIEW_FAILED",
+            "reason": "REVIEW_SUPPORT_INVALID",
+            "message": "回答依据检查未完成，请重试",
+            "elapsed_ms": 30908.60000000149
+          }
+        ]
+      },
+      "cases": {
+        "greeting": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 1.517,
+            "p95": 1.594,
+            "min": 1.438,
+            "max": 1.603
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 2.98,
+            "p95": 3.039,
+            "min": 2.768,
+            "max": 3.046
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 2.98,
+            "p95": 3.039,
+            "min": 2.768,
+            "max": 3.046
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "unrecorded_baseline"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 1279,
+              "p95": 1279.9,
+              "min": 1278,
+              "max": 1280
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 138,
+              "p95": 151.5,
+              "min": 131,
+              "max": 153
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 896,
+              "p95": 896,
+              "min": 896,
+              "max": 896
+            }
+          },
+          "evidence_cache": {
+            "observed": 0,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "field": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 1.426,
+            "p95": 1.428,
+            "min": 1.412,
+            "max": 1.428
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 4.936,
+            "p95": 5.282,
+            "min": 2.261,
+            "max": 5.32
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 4.937,
+            "p95": 5.283,
+            "min": 2.262,
+            "max": 5.321
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "unrecorded_baseline"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 3,
+              "p95": 3,
+              "min": 1,
+              "max": 3
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4187,
+              "p95": 4267.1,
+              "min": 1452,
+              "max": 4276
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 218,
+              "p95": 294.5,
+              "min": 116,
+              "max": 303
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2176,
+              "p95": 2521.6,
+              "min": 896,
+              "max": 2560
+            }
+          },
+          "evidence_cache": {
+            "observed": 0,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 1,
+          "failed": 2,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 1.446,
+            "p95": 1.5,
+            "min": 1.428,
+            "max": 1.506
+          },
+          "first_content_seconds": {
+            "n": 1,
+            "p50": 20.896,
+            "p95": 20.896,
+            "min": 20.896,
+            "max": 20.896
+          },
+          "complete_seconds": {
+            "n": 1,
+            "p50": 20.897,
+            "p95": 20.897,
+            "min": 20.897,
+            "max": 20.897
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "unrecorded_baseline"
+          ],
+          "usage_observed": 1,
+          "usage": {
+            "model_calls": {
+              "n": 1,
+              "p50": 3,
+              "p95": 3,
+              "min": 3,
+              "max": 3
+            },
+            "tool_calls": {
+              "n": 1,
+              "p50": 3,
+              "p95": 3,
+              "min": 3,
+              "max": 3
+            },
+            "provider_calls": {
+              "n": 1,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 1,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 1,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "input_tokens": {
+              "n": 1,
+              "p50": 15804,
+              "p95": 15804,
+              "min": 15804,
+              "max": 15804
+            },
+            "output_tokens": {
+              "n": 1,
+              "p50": 1388,
+              "p95": 1388,
+              "min": 1388,
+              "max": 1388
+            },
+            "cache_hit_tokens": {
+              "n": 1,
+              "p50": 2176,
+              "p95": 2176,
+              "min": 2176,
+              "max": 2176
+            }
+          },
+          "evidence_cache": {
+            "observed": 0,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": [
+            {
+              "round": 2,
+              "id": "ticket",
+              "code": "WRITER_REVIEW_FAILED",
+              "reason": "REVIEW_NEW_FACT",
+              "message": "回答依据检查未完成，请重试",
+              "elapsed_ms": 25409.70000000298
+            },
+            {
+              "round": 3,
+              "id": "ticket",
+              "code": "error",
+              "message": "回答结构未通过检查，请重试",
+              "elapsed_ms": 2330.89999999851
+            }
+          ]
+        },
+        "repeat_ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 2,
+          "failed": 1,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 1.393,
+            "p95": 1.447,
+            "min": 1.302,
+            "max": 1.453
+          },
+          "first_content_seconds": {
+            "n": 2,
+            "p50": 22.245,
+            "p95": 22.381,
+            "min": 22.094,
+            "max": 22.396
+          },
+          "complete_seconds": {
+            "n": 2,
+            "p50": 22.245,
+            "p95": 22.382,
+            "min": 22.094,
+            "max": 22.397
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "unrecorded_baseline"
+          ],
+          "usage_observed": 2,
+          "usage": {
+            "model_calls": {
+              "n": 2,
+              "p50": 3,
+              "p95": 3,
+              "min": 3,
+              "max": 3
+            },
+            "tool_calls": {
+              "n": 2,
+              "p50": 3,
+              "p95": 3,
+              "min": 3,
+              "max": 3
+            },
+            "provider_calls": {
+              "n": 2,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 2,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 2,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "input_tokens": {
+              "n": 2,
+              "p50": 16653.5,
+              "p95": 17033.75,
+              "min": 16231,
+              "max": 17076
+            },
+            "output_tokens": {
+              "n": 2,
+              "p50": 1663.5,
+              "p95": 1921.35,
+              "min": 1377,
+              "max": 1950
+            },
+            "cache_hit_tokens": {
+              "n": 2,
+              "p50": 2816,
+              "p95": 2931.2,
+              "min": 2688,
+              "max": 2944
+            }
+          },
+          "evidence_cache": {
+            "observed": 0,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": [
+            {
+              "round": 2,
+              "id": "repeat_ticket",
+              "code": "WRITER_REVIEW_FAILED",
+              "reason": "REVIEW_NEW_FACT",
+              "message": "回答依据检查未完成，请重试",
+              "elapsed_ms": 23671.19999999553
+            }
+          ]
+        },
+        "summary": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 2,
+          "failed": 1,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 1.402,
+            "p95": 1.428,
+            "min": 1.369,
+            "max": 1.431
+          },
+          "first_content_seconds": {
+            "n": 2,
+            "p50": 10.127,
+            "p95": 15.989,
+            "min": 3.614,
+            "max": 16.64
+          },
+          "complete_seconds": {
+            "n": 2,
+            "p50": 10.128,
+            "p95": 15.989,
+            "min": 3.614,
+            "max": 16.641
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "unrecorded_baseline"
+          ],
+          "usage_observed": 2,
+          "usage": {
+            "model_calls": {
+              "n": 2,
+              "p50": 2.5,
+              "p95": 2.95,
+              "min": 2,
+              "max": 3
+            },
+            "tool_calls": {
+              "n": 2,
+              "p50": 2,
+              "p95": 2.9,
+              "min": 1,
+              "max": 3
+            },
+            "provider_calls": {
+              "n": 2,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 2,
+              "p50": 0.5,
+              "p95": 0.95,
+              "min": 0,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 2,
+              "p50": 0.5,
+              "p95": 0.95,
+              "min": 0,
+              "max": 1
+            },
+            "input_tokens": {
+              "n": 2,
+              "p50": 8198,
+              "p95": 12713.3,
+              "min": 3181,
+              "max": 13215
+            },
+            "output_tokens": {
+              "n": 2,
+              "p50": 294,
+              "p95": 414.6,
+              "min": 160,
+              "max": 428
+            },
+            "cache_hit_tokens": {
+              "n": 2,
+              "p50": 1984,
+              "p95": 2156.8,
+              "min": 1792,
+              "max": 2176
+            }
+          },
+          "evidence_cache": {
+            "observed": 0,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": [
+            {
+              "round": 3,
+              "id": "summary",
+              "code": "WRITER_REVIEW_FAILED",
+              "reason": "REVIEW_SUPPORT_INVALID",
+              "message": "回答依据检查未完成，请重试",
+              "elapsed_ms": 18532.19999999553
+            }
+          ]
+        },
+        "duration": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 1.467,
+            "p95": 2.378,
+            "min": 1.433,
+            "max": 2.479
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 33.16,
+            "p95": 35.725,
+            "min": 31.566,
+            "max": 36.011
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 33.16,
+            "p95": 35.726,
+            "min": 31.567,
+            "max": 36.011
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "unrecorded_baseline"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 3,
+              "p95": 3,
+              "min": 3,
+              "max": 3
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 3,
+              "p95": 3,
+              "min": 3,
+              "max": 3
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 7936,
+              "p95": 9525.4,
+              "min": 7899,
+              "max": 9702
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 1237,
+              "p95": 1366.6,
+              "min": 523,
+              "max": 1381
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2304,
+              "p95": 2304,
+              "min": 2176,
+              "max": 2304
+            }
+          },
+          "evidence_cache": {
+            "observed": 0,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "overview": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 2,
+          "failed": 1,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 1.449,
+            "p95": 1.515,
+            "min": 1.424,
+            "max": 1.522
+          },
+          "first_content_seconds": {
+            "n": 2,
+            "p50": 34.863,
+            "p95": 34.988,
+            "min": 34.723,
+            "max": 35.002
+          },
+          "complete_seconds": {
+            "n": 2,
+            "p50": 34.863,
+            "p95": 34.989,
+            "min": 34.723,
+            "max": 35.002
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "unrecorded_baseline"
+          ],
+          "usage_observed": 2,
+          "usage": {
+            "model_calls": {
+              "n": 2,
+              "p50": 3,
+              "p95": 3,
+              "min": 3,
+              "max": 3
+            },
+            "tool_calls": {
+              "n": 2,
+              "p50": 3,
+              "p95": 3,
+              "min": 3,
+              "max": 3
+            },
+            "provider_calls": {
+              "n": 2,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 2,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "web_calls": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 2,
+              "p50": 8878.5,
+              "p95": 10540.35,
+              "min": 7032,
+              "max": 10725
+            },
+            "output_tokens": {
+              "n": 2,
+              "p50": 1527.5,
+              "p95": 1540.55,
+              "min": 1513,
+              "max": 1542
+            },
+            "cache_hit_tokens": {
+              "n": 2,
+              "p50": 2240,
+              "p95": 2297.6,
+              "min": 2176,
+              "max": 2304
+            }
+          },
+          "evidence_cache": {
+            "observed": 0,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": [
+            {
+              "round": 3,
+              "id": "overview",
+              "code": "WRITER_REVIEW_FAILED",
+              "reason": "REVIEW_SUPPORT_INVALID",
+              "message": "回答依据检查未完成，请重试",
+              "elapsed_ms": 30908.60000000149
+            }
+          ]
+        }
+      }
+    },
+    "after-v20-live": {
+      "label": "response-v20",
+      "source_file": "after-v20-live/results.json",
+      "finished": true,
+      "started_at": "2026-11-14T19:29:21.048Z",
+      "finished_at": "2026-11-14T19:33:12.844Z",
+      "overall": {
+        "attempted": 21,
+        "completed": 21,
+        "ok": 21,
+        "failed": 0,
+        "first_status_seconds": {
+          "n": 21,
+          "p50": 0.447,
+          "p95": 0.581,
+          "min": 0.39,
+          "max": 0.647
+        },
+        "first_content_seconds": {
+          "n": 21,
+          "p50": 4.26,
+          "p95": 33.146,
+          "min": 0.437,
+          "max": 34.59
+        },
+        "complete_seconds": {
+          "n": 21,
+          "p50": 4.26,
+          "p95": 33.146,
+          "min": 0.437,
+          "max": 34.592
+        },
+        "progressive_rows": 0,
+        "routes": [
+          "fast:greeting",
+          "fast:place_field",
+          "standard:selected_place",
+          "fast:summary"
+        ],
+        "usage_observed": 21,
+        "usage": {
+          "model_calls": {
+            "n": 21,
+            "p50": 2,
+            "p95": 2,
+            "min": 0,
+            "max": 3
+          },
+          "tool_calls": {
+            "n": 21,
+            "p50": 1,
+            "p95": 2,
+            "min": 0,
+            "max": 2
+          },
+          "provider_calls": {
+            "n": 21,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "supplier_calls": {
+            "n": 21,
+            "p50": 0,
+            "p95": 2,
+            "min": 0,
+            "max": 2
+          },
+          "web_calls": {
+            "n": 21,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "input_tokens": {
+            "n": 21,
+            "p50": 3790,
+            "p95": 4949,
+            "min": 0,
+            "max": 6517
+          },
+          "output_tokens": {
+            "n": 21,
+            "p50": 290,
+            "p95": 1118,
+            "min": 0,
+            "max": 1559
+          },
+          "cache_hit_tokens": {
+            "n": 21,
+            "p50": 2048,
+            "p95": 3968,
+            "min": 0,
+            "max": 4224
+          }
+        },
+        "evidence_cache": {
+          "observed": 21,
+          "hits": 18,
+          "misses": 24
+        },
+        "errors": []
+      },
+      "cases": {
+        "greeting": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.443,
+            "p95": 0.505,
+            "min": 0.437,
+            "max": 0.512
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 0.443,
+            "p95": 0.505,
+            "min": 0.437,
+            "max": 0.512
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 0.443,
+            "p95": 0.505,
+            "min": 0.437,
+            "max": 0.512
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:greeting"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "field": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.454,
+            "p95": 0.628,
+            "min": 0.39,
+            "max": 0.647
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 1.376,
+            "p95": 1.51,
+            "min": 1.366,
+            "max": 1.525
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 1.376,
+            "p95": 1.511,
+            "min": 1.367,
+            "max": 1.526
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:place_field"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 3
+          },
+          "errors": []
+        },
+        "ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.415,
+            "p95": 0.459,
+            "min": 0.405,
+            "max": 0.464
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 16.661,
+            "p95": 18.043,
+            "min": 15.793,
+            "max": 18.196
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 16.662,
+            "p95": 18.043,
+            "min": 15.794,
+            "max": 18.197
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4600,
+              "p95": 4914.1,
+              "min": 4564,
+              "max": 4949
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 848,
+              "p95": 1019.9,
+              "min": 303,
+              "max": 1039
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2048,
+              "p95": 2048,
+              "min": 2048,
+              "max": 2048
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 3,
+            "misses": 6
+          },
+          "errors": []
+        },
+        "repeat_ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.438,
+            "p95": 0.458,
+            "min": 0.429,
+            "max": 0.46
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 4.26,
+            "p95": 4.568,
+            "min": 3.967,
+            "max": 4.603
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 4.26,
+            "p95": 4.568,
+            "min": 3.967,
+            "max": 4.603
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4569,
+              "p95": 4906.5,
+              "min": 4558,
+              "max": 4944
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 290,
+              "p95": 425.9,
+              "min": 256,
+              "max": 441
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 3968,
+              "p95": 4198.4,
+              "min": 3712,
+              "max": 4224
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 6,
+            "misses": 3
+          },
+          "errors": []
+        },
+        "summary": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.429,
+            "p95": 0.445,
+            "min": 0.418,
+            "max": 0.447
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 2.055,
+            "p95": 2.218,
+            "min": 1.677,
+            "max": 2.236
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 2.056,
+            "p95": 2.219,
+            "min": 1.677,
+            "max": 2.237
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:summary"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 312,
+              "p95": 348.9,
+              "min": 307,
+              "max": 353
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 158,
+              "p95": 196.7,
+              "min": 139,
+              "max": 201
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 3,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "duration": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.488,
+            "p95": 0.571,
+            "min": 0.462,
+            "max": 0.581
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 15.752,
+            "p95": 18.498,
+            "min": 15.247,
+            "max": 18.803
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 15.753,
+            "p95": 18.498,
+            "min": 15.248,
+            "max": 18.803
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 3790,
+              "p95": 4049.2,
+              "min": 3606,
+              "max": 4078
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 579,
+              "p95": 902.1,
+              "min": 457,
+              "max": 938
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2048,
+              "p95": 2048,
+              "min": 2048,
+              "max": 2048
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 9
+          },
+          "errors": []
+        },
+        "overview": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.456,
+            "p95": 0.478,
+            "min": 0.44,
+            "max": 0.48
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 33.146,
+            "p95": 34.446,
+            "min": 30.924,
+            "max": 34.59
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 33.146,
+            "p95": 34.447,
+            "min": 30.924,
+            "max": 34.592
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2.9,
+              "min": 2,
+              "max": 3
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4631,
+              "p95": 6328.4,
+              "min": 4173,
+              "max": 6517
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 1118,
+              "p95": 1514.9,
+              "min": 893,
+              "max": 1559
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2048,
+              "p95": 3776,
+              "min": 2048,
+              "max": 3968
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 6,
+            "misses": 3
+          },
+          "errors": []
+        }
+      }
+    },
+    "after-v21-live": {
+      "label": "v21-a885020",
+      "source_file": "after-v21-live/results.json",
+      "finished": true,
+      "started_at": "2026-11-14T19:40:56.003Z",
+      "finished_at": "2026-11-14T19:44:47.245Z",
+      "overall": {
+        "attempted": 21,
+        "completed": 21,
+        "ok": 20,
+        "failed": 1,
+        "first_status_seconds": {
+          "n": 21,
+          "p50": 0.433,
+          "p95": 0.504,
+          "min": 0.4,
+          "max": 0.631
+        },
+        "first_content_seconds": {
+          "n": 20,
+          "p50": 6.889,
+          "p95": 25.833,
+          "min": 0.417,
+          "max": 26.793
+        },
+        "complete_seconds": {
+          "n": 20,
+          "p50": 6.89,
+          "p95": 29.355,
+          "min": 0.417,
+          "max": 32.094
+        },
+        "progressive_rows": 4,
+        "routes": [
+          "fast:greeting",
+          "fast:place_field",
+          "standard:selected_place",
+          "fast:summary"
+        ],
+        "usage_observed": 21,
+        "usage": {
+          "model_calls": {
+            "n": 21,
+            "p50": 2,
+            "p95": 2,
+            "min": 0,
+            "max": 3
+          },
+          "tool_calls": {
+            "n": 21,
+            "p50": 1,
+            "p95": 2,
+            "min": 0,
+            "max": 2
+          },
+          "provider_calls": {
+            "n": 21,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "supplier_calls": {
+            "n": 21,
+            "p50": 0,
+            "p95": 2,
+            "min": 0,
+            "max": 2
+          },
+          "web_calls": {
+            "n": 21,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "input_tokens": {
+            "n": 21,
+            "p50": 3741,
+            "p95": 5284,
+            "min": 0,
+            "max": 8204
+          },
+          "output_tokens": {
+            "n": 21,
+            "p50": 490,
+            "p95": 1411,
+            "min": 0,
+            "max": 1787
+          },
+          "cache_hit_tokens": {
+            "n": 21,
+            "p50": 2176,
+            "p95": 3200,
+            "min": 0,
+            "max": 6912
+          }
+        },
+        "evidence_cache": {
+          "observed": 21,
+          "hits": 18,
+          "misses": 24
+        },
+        "errors": [
+          {
+            "round": 1,
+            "id": "repeat_ticket",
+            "code": "WRITER_REVIEW_FAILED",
+            "reason": "REVIEW_SUPPORT_INVALID",
+            "message": "部分内容与来源未能对应，暂未显示这些结论。已确认内容保留，可重试继续核对。",
+            "elapsed_ms": 9982.5
+          }
+        ]
+      },
+      "cases": {
+        "greeting": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.472,
+            "p95": 0.615,
+            "min": 0.417,
+            "max": 0.631
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 0.472,
+            "p95": 0.615,
+            "min": 0.417,
+            "max": 0.631
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 0.472,
+            "p95": 0.615,
+            "min": 0.417,
+            "max": 0.631
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:greeting"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "field": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.427,
+            "p95": 0.436,
+            "min": 0.407,
+            "max": 0.437
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 1.392,
+            "p95": 1.666,
+            "min": 1.389,
+            "max": 1.697
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 1.393,
+            "p95": 1.667,
+            "min": 1.39,
+            "max": 1.697
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:place_field"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 3
+          },
+          "errors": []
+        },
+        "ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.426,
+            "p95": 0.496,
+            "min": 0.4,
+            "max": 0.504
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 19.359,
+            "p95": 20.694,
+            "min": 19.329,
+            "max": 20.842
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 19.36,
+            "p95": 20.695,
+            "min": 19.33,
+            "max": 20.843
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4792,
+              "p95": 5234.8,
+              "min": 4681,
+              "max": 5284
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 1386,
+              "p95": 1408.5,
+              "min": 1271,
+              "max": 1411
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2176,
+              "p95": 2176,
+              "min": 512,
+              "max": 2176
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 3,
+            "misses": 6
+          },
+          "errors": []
+        },
+        "repeat_ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 2,
+          "failed": 1,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.415,
+            "p95": 0.435,
+            "min": 0.413,
+            "max": 0.438
+          },
+          "first_content_seconds": {
+            "n": 2,
+            "p50": 6.889,
+            "p95": 7.176,
+            "min": 6.57,
+            "max": 7.208
+          },
+          "complete_seconds": {
+            "n": 2,
+            "p50": 6.89,
+            "p95": 7.177,
+            "min": 6.571,
+            "max": 7.209
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2.9,
+              "min": 2,
+              "max": 3
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4436,
+              "p95": 7827.2,
+              "min": 4293,
+              "max": 8204
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 1073,
+              "p95": 1715.6,
+              "min": 875,
+              "max": 1787
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 3200,
+              "p95": 6540.8,
+              "min": 3200,
+              "max": 6912
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 6,
+            "misses": 3
+          },
+          "errors": [
+            {
+              "round": 1,
+              "id": "repeat_ticket",
+              "code": "WRITER_REVIEW_FAILED",
+              "reason": "REVIEW_SUPPORT_INVALID",
+              "message": "部分内容与来源未能对应，暂未显示这些结论。已确认内容保留，可重试继续核对。",
+              "elapsed_ms": 9982.5
+            }
+          ]
+        },
+        "summary": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.442,
+            "p95": 0.45,
+            "min": 0.409,
+            "max": 0.451
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 2.165,
+            "p95": 2.254,
+            "min": 1.996,
+            "max": 2.264
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 2.165,
+            "p95": 2.254,
+            "min": 1.997,
+            "max": 2.264
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:summary"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 419,
+              "p95": 460.4,
+              "min": 366,
+              "max": 465
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 262,
+              "p95": 292.6,
+              "min": 201,
+              "max": 296
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 3,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "duration": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.433,
+            "p95": 0.451,
+            "min": 0.42,
+            "max": 0.453
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 13.87,
+            "p95": 17.086,
+            "min": 13.416,
+            "max": 17.444
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 16.672,
+            "p95": 17.367,
+            "min": 15.072,
+            "max": 17.444
+          },
+          "progressive_rows": 2,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 3741,
+              "p95": 3874.2,
+              "min": 3721,
+              "max": 3889
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 490,
+              "p95": 703.3,
+              "min": 258,
+              "max": 727
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2176,
+              "p95": 2176,
+              "min": 2176,
+              "max": 2176
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 9
+          },
+          "errors": []
+        },
+        "overview": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.438,
+            "p95": 0.464,
+            "min": 0.414,
+            "max": 0.467
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 25.783,
+            "p95": 26.692,
+            "min": 16.913,
+            "max": 26.793
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 29.21,
+            "p95": 31.805,
+            "min": 16.913,
+            "max": 32.094
+          },
+          "progressive_rows": 2,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 1,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 1,
+              "max": 2
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4180,
+              "p95": 4187.2,
+              "min": 3826,
+              "max": 4188
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 602,
+              "p95": 975.5,
+              "min": 581,
+              "max": 1017
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2176,
+              "p95": 2176,
+              "min": 2176,
+              "max": 2176
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 6,
+            "misses": 3
+          },
+          "errors": []
+        }
+      }
+    },
+    "after-v22-live": {
+      "label": "v22-732bf6c",
+      "source_file": "after-v22-live/results.json",
+      "finished": true,
+      "started_at": "2026-11-14T19:50:52.780Z",
+      "finished_at": "2026-11-14T19:54:25.760Z",
+      "overall": {
+        "attempted": 21,
+        "completed": 21,
+        "ok": 21,
+        "failed": 0,
+        "first_status_seconds": {
+          "n": 21,
+          "p50": 0.476,
+          "p95": 0.85,
+          "min": 0.433,
+          "max": 1.231
+        },
+        "first_content_seconds": {
+          "n": 21,
+          "p50": 5.642,
+          "p95": 24.156,
+          "min": 0.439,
+          "max": 32.789
+        },
+        "complete_seconds": {
+          "n": 21,
+          "p50": 5.643,
+          "p95": 30.483,
+          "min": 0.439,
+          "max": 32.789
+        },
+        "progressive_rows": 5,
+        "routes": [
+          "fast:greeting",
+          "fast:place_field",
+          "standard:selected_place",
+          "fast:summary"
+        ],
+        "usage_observed": 21,
+        "usage": {
+          "model_calls": {
+            "n": 21,
+            "p50": 2,
+            "p95": 2,
+            "min": 0,
+            "max": 3
+          },
+          "tool_calls": {
+            "n": 21,
+            "p50": 1,
+            "p95": 2,
+            "min": 0,
+            "max": 2
+          },
+          "provider_calls": {
+            "n": 21,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "supplier_calls": {
+            "n": 21,
+            "p50": 0,
+            "p95": 2,
+            "min": 0,
+            "max": 2
+          },
+          "web_calls": {
+            "n": 21,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "input_tokens": {
+            "n": 21,
+            "p50": 3754,
+            "p95": 4711,
+            "min": 0,
+            "max": 5712
+          },
+          "output_tokens": {
+            "n": 21,
+            "p50": 264,
+            "p95": 868,
+            "min": 0,
+            "max": 1257
+          },
+          "cache_hit_tokens": {
+            "n": 21,
+            "p50": 2432,
+            "p95": 4093,
+            "min": 0,
+            "max": 4224
+          }
+        },
+        "evidence_cache": {
+          "observed": 21,
+          "hits": 18,
+          "misses": 24
+        },
+        "errors": []
+      },
+      "cases": {
+        "greeting": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.46,
+            "p95": 0.466,
+            "min": 0.439,
+            "max": 0.467
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 0.46,
+            "p95": 0.466,
+            "min": 0.439,
+            "max": 0.467
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 0.46,
+            "p95": 0.466,
+            "min": 0.439,
+            "max": 0.467
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:greeting"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "field": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.488,
+            "p95": 0.807,
+            "min": 0.464,
+            "max": 0.843
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 1.654,
+            "p95": 1.673,
+            "min": 1.576,
+            "max": 1.675
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 1.654,
+            "p95": 1.674,
+            "min": 1.577,
+            "max": 1.676
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:place_field"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 3
+          },
+          "errors": []
+        },
+        "ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.631,
+            "p95": 0.78,
+            "min": 0.462,
+            "max": 0.797
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 15.411,
+            "p95": 16.833,
+            "min": 14.377,
+            "max": 16.991
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 15.411,
+            "p95": 16.834,
+            "min": 14.377,
+            "max": 16.992
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4272,
+              "p95": 4542,
+              "min": 4271,
+              "max": 4572
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 264,
+              "p95": 646.5,
+              "min": 186,
+              "max": 689
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2432,
+              "p95": 2432,
+              "min": 512,
+              "max": 2432
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 3,
+            "misses": 6
+          },
+          "errors": []
+        },
+        "repeat_ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.465,
+            "p95": 0.811,
+            "min": 0.433,
+            "max": 0.85
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 5.642,
+            "p95": 6.308,
+            "min": 5.034,
+            "max": 6.382
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 5.643,
+            "p95": 6.309,
+            "min": 5.034,
+            "max": 6.383
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4586,
+              "p95": 4698.5,
+              "min": 4557,
+              "max": 4711
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 733,
+              "p95": 827.5,
+              "min": 723,
+              "max": 838
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 3456,
+              "p95": 4029.3,
+              "min": 3328,
+              "max": 4093
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 6,
+            "misses": 3
+          },
+          "errors": []
+        },
+        "summary": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.494,
+            "p95": 1.157,
+            "min": 0.459,
+            "max": 1.231
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 2.054,
+            "p95": 2.715,
+            "min": 1.96,
+            "max": 2.789
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 2.055,
+            "p95": 2.716,
+            "min": 1.961,
+            "max": 2.789
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:summary"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 361,
+              "p95": 362.8,
+              "min": 347,
+              "max": 363
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 142,
+              "p95": 174.4,
+              "min": 133,
+              "max": 178
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 3,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "duration": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.496,
+            "p95": 0.793,
+            "min": 0.453,
+            "max": 0.826
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 13.255,
+            "p95": 13.407,
+            "min": 11.613,
+            "max": 13.424
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 15.34,
+            "p95": 15.993,
+            "min": 14.051,
+            "max": 16.065
+          },
+          "progressive_rows": 3,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 3754,
+              "p95": 3848.5,
+              "min": 3739,
+              "max": 3859
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 322,
+              "p95": 451.6,
+              "min": 314,
+              "max": 466
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2432,
+              "p95": 2432,
+              "min": 2432,
+              "max": 2432
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 9
+          },
+          "errors": []
+        },
+        "overview": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.476,
+            "p95": 0.482,
+            "min": 0.459,
+            "max": 0.483
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 24.156,
+            "p95": 31.925,
+            "min": 11.334,
+            "max": 32.789
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 30.483,
+            "p95": 32.558,
+            "min": 18.634,
+            "max": 32.789
+          },
+          "progressive_rows": 2,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2.9,
+              "min": 2,
+              "max": 3
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 1,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 1,
+              "max": 2
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4465,
+              "p95": 5587.3,
+              "min": 4451,
+              "max": 5712
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 868,
+              "p95": 1218.1,
+              "min": 832,
+              "max": 1257
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2432,
+              "p95": 4044.8,
+              "min": 2432,
+              "max": 4224
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 6,
+            "misses": 3
+          },
+          "errors": []
+        }
+      }
+    },
+    "after-v23-live": {
+      "label": "v23-19f8447",
+      "source_file": "after-v23-live/results.json",
+      "finished": true,
+      "started_at": "2026-11-14T19:58:06.099Z",
+      "finished_at": "2026-11-14T20:01:02.932Z",
+      "overall": {
+        "attempted": 21,
+        "completed": 21,
+        "ok": 20,
+        "failed": 1,
+        "first_status_seconds": {
+          "n": 20,
+          "p50": 0.457,
+          "p95": 0.855,
+          "min": 0.408,
+          "max": 1.89
+        },
+        "first_content_seconds": {
+          "n": 20,
+          "p50": 4.767,
+          "p95": 15.865,
+          "min": 0.408,
+          "max": 19.143
+        },
+        "complete_seconds": {
+          "n": 20,
+          "p50": 4.768,
+          "p95": 17.779,
+          "min": 0.408,
+          "max": 19.144
+        },
+        "progressive_rows": 5,
+        "routes": [
+          "fast:greeting",
+          "fast:place_field",
+          "standard:selected_place",
+          "fast:summary"
+        ],
+        "usage_observed": 20,
+        "usage": {
+          "model_calls": {
+            "n": 20,
+            "p50": 1.5,
+            "p95": 2,
+            "min": 0,
+            "max": 2
+          },
+          "tool_calls": {
+            "n": 20,
+            "p50": 1,
+            "p95": 2,
+            "min": 0,
+            "max": 2
+          },
+          "provider_calls": {
+            "n": 20,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "supplier_calls": {
+            "n": 20,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "web_calls": {
+            "n": 20,
+            "p50": 0,
+            "p95": 1,
+            "min": 0,
+            "max": 1
+          },
+          "input_tokens": {
+            "n": 20,
+            "p50": 3114,
+            "p95": 4841.65,
+            "min": 0,
+            "max": 4949
+          },
+          "output_tokens": {
+            "n": 20,
+            "p50": 223.5,
+            "p95": 825.75,
+            "min": 0,
+            "max": 1106
+          },
+          "cache_hit_tokens": {
+            "n": 20,
+            "p50": 2112,
+            "p95": 3980.8,
+            "min": 0,
+            "max": 4224
+          }
+        },
+        "evidence_cache": {
+          "observed": 20,
+          "hits": 16,
+          "misses": 23
+        },
+        "errors": [
+          {
+            "round": 1,
+            "id": "overview",
+            "code": "transport_error",
+            "message": "page.evaluate: TypeError: network error"
+          }
+        ]
+      },
+      "cases": {
+        "greeting": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.552,
+            "p95": 1.756,
+            "min": 0.408,
+            "max": 1.89
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 0.552,
+            "p95": 1.756,
+            "min": 0.408,
+            "max": 1.89
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 0.552,
+            "p95": 1.757,
+            "min": 0.408,
+            "max": 1.89
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:greeting"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "field": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.444,
+            "p95": 0.481,
+            "min": 0.411,
+            "max": 0.485
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 1.615,
+            "p95": 2.092,
+            "min": 1.4,
+            "max": 2.145
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 1.615,
+            "p95": 2.093,
+            "min": 1.4,
+            "max": 2.146
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:place_field"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 3
+          },
+          "errors": []
+        },
+        "ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.431,
+            "p95": 0.763,
+            "min": 0.428,
+            "max": 0.8
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 15.693,
+            "p95": 18.798,
+            "min": 13.587,
+            "max": 19.143
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 15.694,
+            "p95": 18.799,
+            "min": 13.588,
+            "max": 19.144
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4836,
+              "p95": 4937.7,
+              "min": 4090,
+              "max": 4949
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 291,
+              "p95": 1024.5,
+              "min": 237,
+              "max": 1106
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2432,
+              "p95": 2432,
+              "min": 2432,
+              "max": 2432
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 3,
+            "misses": 6
+          },
+          "errors": []
+        },
+        "repeat_ticket": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.47,
+            "p95": 0.654,
+            "min": 0.417,
+            "max": 0.674
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 4.885,
+            "p95": 12.535,
+            "min": 4.649,
+            "max": 13.385
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 4.885,
+            "p95": 12.536,
+            "min": 4.651,
+            "max": 13.386
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0.9,
+              "min": 0,
+              "max": 1
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0.9,
+              "min": 0,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 4825,
+              "p95": 4827.7,
+              "min": 4334,
+              "max": 4828
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 479,
+              "p95": 479.9,
+              "min": 226,
+              "max": 480
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 3968,
+              "p95": 4198.4,
+              "min": 2816,
+              "max": 4224
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 6,
+            "misses": 3
+          },
+          "errors": []
+        },
+        "summary": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.495,
+            "p95": 0.657,
+            "min": 0.428,
+            "max": 0.676
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 1.935,
+            "p95": 2.152,
+            "min": 1.475,
+            "max": 2.176
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 1.936,
+            "p95": 2.152,
+            "min": 1.475,
+            "max": 2.176
+          },
+          "progressive_rows": 0,
+          "routes": [
+            "fast:summary"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 386,
+              "p95": 408.5,
+              "min": 366,
+              "max": 411
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 121,
+              "p95": 125.5,
+              "min": 92,
+              "max": 126
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 128,
+              "p95": 243.2,
+              "min": 128,
+              "max": 256
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 3,
+            "misses": 0
+          },
+          "errors": []
+        },
+        "duration": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 3,
+          "failed": 0,
+          "first_status_seconds": {
+            "n": 3,
+            "p50": 0.436,
+            "p95": 0.623,
+            "min": 0.414,
+            "max": 0.643
+          },
+          "first_content_seconds": {
+            "n": 3,
+            "p50": 13.464,
+            "p95": 14.684,
+            "min": 9.925,
+            "max": 14.82
+          },
+          "complete_seconds": {
+            "n": 3,
+            "p50": 15.145,
+            "p95": 16.938,
+            "min": 12.286,
+            "max": 17.138
+          },
+          "progressive_rows": 3,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 3,
+          "usage": {
+            "model_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 1,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 3,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "provider_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "supplier_calls": {
+              "n": 3,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 3,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 3,
+              "p50": 3713,
+              "p95": 3900.2,
+              "min": 2515,
+              "max": 3921
+            },
+            "output_tokens": {
+              "n": 3,
+              "p50": 372,
+              "p95": 378.3,
+              "min": 221,
+              "max": 379
+            },
+            "cache_hit_tokens": {
+              "n": 3,
+              "p50": 2432,
+              "p95": 2432,
+              "min": 1792,
+              "max": 2432
+            }
+          },
+          "evidence_cache": {
+            "observed": 3,
+            "hits": 0,
+            "misses": 9
+          },
+          "errors": []
+        },
+        "overview": {
+          "attempted": 3,
+          "completed": 3,
+          "ok": 2,
+          "failed": 1,
+          "first_status_seconds": {
+            "n": 2,
+            "p50": 0.45,
+            "p95": 0.484,
+            "min": 0.413,
+            "max": 0.488
+          },
+          "first_content_seconds": {
+            "n": 2,
+            "p50": 10.874,
+            "p95": 12.589,
+            "min": 8.968,
+            "max": 12.78
+          },
+          "complete_seconds": {
+            "n": 2,
+            "p50": 14.538,
+            "p95": 17.39,
+            "min": 11.368,
+            "max": 17.707
+          },
+          "progressive_rows": 2,
+          "routes": [
+            "standard:selected_place"
+          ],
+          "usage_observed": 2,
+          "usage": {
+            "model_calls": {
+              "n": 2,
+              "p50": 2,
+              "p95": 2,
+              "min": 2,
+              "max": 2
+            },
+            "tool_calls": {
+              "n": 2,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "provider_calls": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "supplier_calls": {
+              "n": 2,
+              "p50": 1,
+              "p95": 1,
+              "min": 1,
+              "max": 1
+            },
+            "web_calls": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0,
+              "min": 0,
+              "max": 0
+            },
+            "input_tokens": {
+              "n": 2,
+              "p50": 4334.5,
+              "p95": 4351.15,
+              "min": 4316,
+              "max": 4353
+            },
+            "output_tokens": {
+              "n": 2,
+              "p50": 618.5,
+              "p95": 791.75,
+              "min": 426,
+              "max": 811
+            },
+            "cache_hit_tokens": {
+              "n": 2,
+              "p50": 2432,
+              "p95": 2432,
+              "min": 2432,
+              "max": 2432
+            }
+          },
+          "evidence_cache": {
+            "observed": 2,
+            "hits": 4,
+            "misses": 2
+          },
+          "errors": [
+            {
+              "round": 1,
+              "id": "overview",
+              "code": "transport_error",
+              "message": "page.evaluate: TypeError: network error"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "recovery_observation": {
+    "source": "transport-recovery-v23/results.json",
+    "separate_from_primary_comparison": true,
+    "attempted": 3,
+    "completed": 3,
+    "ok": 3,
+    "failed": 0,
+    "first_status_seconds": {
+      "n": 3,
+      "p50": 0.457,
+      "p95": 0.49,
+      "min": 0.421,
+      "max": 0.493
+    },
+    "first_content_seconds": {
+      "n": 3,
+      "p50": 15.387,
+      "p95": 15.49,
+      "min": 14.618,
+      "max": 15.501
+    },
+    "complete_seconds": {
+      "n": 3,
+      "p50": 18.553,
+      "p95": 18.811,
+      "min": 17.677,
+      "max": 18.84
+    },
+    "progressive_rows": 3,
+    "routes": [
+      "standard:selected_place"
+    ],
+    "usage_observed": 3,
+    "usage": {
+      "model_calls": {
+        "n": 3,
+        "p50": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "n": 3,
+        "p50": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "provider_calls": {
+        "n": 3,
+        "p50": 1,
+        "p95": 1,
+        "min": 1,
+        "max": 1
+      },
+      "supplier_calls": {
+        "n": 3,
+        "p50": 1,
+        "p95": 1,
+        "min": 1,
+        "max": 1
+      },
+      "web_calls": {
+        "n": 3,
+        "p50": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "input_tokens": {
+        "n": 3,
+        "p50": 4265,
+        "p95": 4524.2,
+        "min": 4196,
+        "max": 4553
+      },
+      "output_tokens": {
+        "n": 3,
+        "p50": 481,
+        "p95": 602.5,
+        "min": 459,
+        "max": 616
+      },
+      "cache_hit_tokens": {
+        "n": 3,
+        "p50": 2432,
+        "p95": 2432,
+        "min": 2432,
+        "max": 2432
+      }
+    },
+    "evidence_cache": {
+      "observed": 3,
+      "hits": 0,
+      "misses": 9
+    },
+    "errors": []
+  }
+}

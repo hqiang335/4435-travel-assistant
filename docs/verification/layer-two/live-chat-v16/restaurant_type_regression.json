@@ -1,0 +1,2335 @@
+{
+  "id": "restaurant_type_regression",
+  "question": "查询成都蜀大侠火锅总府路全国总店（商业场街1号2层）的餐厅资料和点菜建议；不要返回酒店或不相关旅游商品。",
+  "started_at": "2026-11-14T15:50:26.628Z",
+  "page_errors": [],
+  "assistant_requests": [
+    {
+      "at": "2026-11-14T15:50:34.449Z",
+      "method": "POST",
+      "pathname": "/api/assistant",
+      "body": {
+        "question": "查询成都蜀大侠火锅总府路全国总店（商业场街1号2层）的餐厅资料和点菜建议；不要返回酒店或不相关旅游商品。",
+        "trip": {
+          "schema": 2,
+          "id": "e9a63daa-d31b-4ecd-b82b-5223f5443c1d",
+          "version": 1,
+          "city": "成都",
+          "timezone": "Asia/Shanghai",
+          "currency": "CNY",
+          "title": "成都 · 1天行程",
+          "party": 4,
+          "budget": 600,
+          "budget_scope": "per_person_excluding_intercity",
+          "day": 1,
+          "days": [
+            {
+              "day": 1,
+              "date": "2026-11-21",
+              "start": 540,
+              "end": 1080
+            }
+          ],
+          "place_refs": {},
+          "favorites": [],
+          "activities": [],
+          "paid": [],
+          "expenses": [],
+          "route_source": "amap",
+          "date_source": "user_confirmed"
+        },
+        "day": 1,
+        "scope": {
+          "type": "day",
+          "day": 1
+        },
+        "memory": {
+          "revision": 0,
+          "items": [],
+          "summary_state": {
+            "covered_messages": {
+              "from": 0,
+              "to": 0
+            },
+            "source_message_ids": [
+              "4c581b2d-316d-44ff-8ee1-efb1ac098903"
+            ],
+            "confirmed_constraints": [],
+            "negative_constraints": [],
+            "preferences": [],
+            "selected_entities": [],
+            "decisions": [],
+            "open_questions": []
+          },
+          "summary": [],
+          "history": [
+            {
+              "role": "user",
+              "content": "查询成都蜀大侠火锅总府路全国总店（商业场街1号2层）的餐厅资料和点菜建议；不要返回酒店或不相关旅游商品。",
+              "scope": {
+                "type": "day",
+                "day": 1
+              }
+            }
+          ]
+        },
+        "recent_places": [],
+        "exclude_ids": []
+      }
+    }
+  ],
+  "status": "checks_passed_requires_content_review",
+  "trip_before": {
+    "schema": 2,
+    "id": "e9a63daa-d31b-4ecd-b82b-5223f5443c1d",
+    "version": 1,
+    "city": "成都",
+    "timezone": "Asia/Shanghai",
+    "currency": "CNY",
+    "title": "成都 · 1天行程",
+    "party": 4,
+    "budget": 600,
+    "budget_scope": "per_person_excluding_intercity",
+    "day": 1,
+    "days": [
+      {
+        "day": 1,
+        "date": "2026-11-21",
+        "start": 540,
+        "end": 1080
+      }
+    ],
+    "place_refs": {},
+    "favorites": [],
+    "activities": [],
+    "paid": [],
+    "expenses": [],
+    "route_source": "amap",
+    "date_source": "user_confirmed"
+  },
+  "ui_scope": "day-1",
+  "http_status": 200,
+  "content_type": "application/x-ndjson; charset=utf-8",
+  "elapsed_ms": 31403,
+  "response_ndjson_file": "restaurant_type_regression-response.ndjson",
+  "events": [
+    {
+      "type": "progress",
+      "label": "正在理解这次旅行安排"
+    },
+    {
+      "type": "progress",
+      "label": "正在核对门店与景点资料"
+    },
+    {
+      "type": "progress",
+      "label": "正在核对相关规则与门店资料"
+    },
+    {
+      "type": "progress",
+      "label": "正在查找相关游玩资料"
+    },
+    {
+      "type": "progress",
+      "label": "已读 3 篇地点原文"
+    },
+    {
+      "type": "result",
+      "result": {
+        "ok": true,
+        "answer": "这家店是蜀大侠火锅（总府路全国总店），资料显示位于商业场街1号一带。高德字段显示评分4.6、参考人均约92元、营业时段为00:00—03:00及11:00—24:00；人均与评分为平台参考，不是实际消费保证。[amap-place] 地址门牌存在不同写法：官网门店目录写“商业场街1号”并提及“1号附115”，高德与第三方页面写“1号2层”，到店时按“商业场街1号2层”寻找，入口不一致时以现场标识或电话确认。[sdx-directory][web-mwgl1noj-yw5rh-2] 另有第三方页面给出“09:30—次日00:00”的营业时间，与高德时段不一致；晚间或凌晨前往前建议先电话确认当天营业时间，高德所附电话为15228806623、17882395382，品牌加盟热线不能当作本店订位电话。[amap-place][web-mwgl1noj-yw5rh-1][sdx-directory]\n\n点菜可以按“锅底＋招牌荤菜＋小吃＋解辣甜品＋蔬菜”来搭配，不必照着网页菜名逐道点。携程页面列出的本店特色菜包括鸳鸯锅、大侠水牛毛肚、精品千层肚、冰川鹅肠、鲜猪黄喉、贵妃牛肉、巴蜀麻辣牛肉、花千骨、藤椒牛排、神仙肥牛、大侠熟牛肉、我爱小郡肝、血旺、土豆、红糖糍粑、现炸酥肉、锡箔烧酥肉、大侠上上签、宽粉等；这些是页面汇总的特色菜名，可当作点单方向，不能据此保证当天全部在售、份量或价格。[web-mwgl1noj-yw5rh-2] 高德标签也提到巴蜀麻辣牛肉、双人餐、牛肉，可作为询问店员时验证的点单方向。[amap-place] 有用户点评提到牛油锅底浓郁，并推荐花千骨、贵妃牛肉，可作为口味偏好参考，但不是官方结论。[web-mwgl1noj-yw5rh-2]\n\n两人吃的话，建议先点鸳鸯锅或牛油锅底，再从毛肚、千层肚、鹅肠、黄喉里选两三样，配一份牛肉类（贵妃牛肉或巴蜀麻辣牛肉），加一份花千骨或小郡肝，最后用红糖糍粑、现炸酥肉和一份蔬菜收尾；人多再补齐肥牛、上上签、宽粉等。想控制预算就少点重复的荤菜和饮料，人均92元只是参考。[amap-place][web-mwgl1noj-yw5rh-2] 品牌资料里提到“一帅九将”菜品体系，但没有给出本店当前具体菜单，所以只能作为了解品牌风格的背景，不能当成总府路店必点清单。[web-mwgl1noj-yw5rh-3]\n\n是否需要预约：现有资料只能说明第三方平台把“接受订位”列为设施信息，不能据此确认本店当前接受订位或有空位。[web-mwgl1noj-yw5rh-1] 11月21日去之前，建议直接打门店电话问当天能否订位、排队情况和入口位置；如果电话打不通，就按现场取号安排，不要默认到场一定有座。\n\n**小贴士**\n到店前先电话确认入口是“商业场街1号2层”还是“1号附115”，并问清当天营业截止时间和能否订位；点菜时把网页菜名当作询问方向，以店内当日菜单和价格为准。[sdx-directory][web-mwgl1noj-yw5rh-2]",
+        "sources": [
+          {
+            "id": "amap-place",
+            "label": "蜀大侠火锅(总府路全国总店) · 高德地图",
+            "provider": "amap",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+            "checked_at": "2026-11-14T15:50:39.686Z",
+            "kind": "platform_fields"
+          },
+          {
+            "id": "sdx-directory",
+            "label": "蜀大侠 · 官方门店目录",
+            "url": "https://www.cd-sdx.com/store/map",
+            "provider": "场所官方",
+            "checked_at": "2026-11-13",
+            "kind": "curated_source"
+          },
+          {
+            "id": "web-mwgl1noj-yw5rh-1",
+            "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+            "provider": "Trip.com",
+            "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+            "published_at": null,
+            "checked_at": "2026-11-14T15:50:53.496Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "蜀大侠火锅(总府路全国总店)",
+            "kind": "web_passage"
+          },
+          {
+            "id": "web-mwgl1noj-yw5rh-2",
+            "label": "蜀大侠火锅(总府路店)",
+            "provider": "携程",
+            "url": "https://you.ctrip.com/food/104/15286781.html",
+            "published_at": "2026-07-30T16:00:00+00:00",
+            "checked_at": "2026-11-14T15:50:53.496Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "蜀大侠火锅(总府路全国总店)",
+            "kind": "web_passage"
+          },
+          {
+            "id": "web-mwgl1noj-yw5rh-3",
+            "label": "蜀大侠火锅(总府路全国总店)",
+            "provider": "Apple Maps: Directions, Guides & Traffic",
+            "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+            "published_at": null,
+            "checked_at": "2026-11-14T15:50:53.496Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "蜀大侠火锅(总府路全国总店)",
+            "kind": "web_passage"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "supplier_advice",
+            "id": "record-meituan-1jowg4h",
+            "record_id": "record-meituan-1jowg4h",
+            "provider": "meituan",
+            "queried_at": "2026-11-14T15:50:39.686Z",
+            "text": "小团为你整理了**蜀大侠火锅（总府路店）**的餐厅资料与点菜建议，这家店位于春熙路商圈，评分高达4.8分，非常适合打卡体验～😊\n\n[**蜀大侠火锅（总府路店）**](http://dpurl.cn/yhk2lEzz)\n**餐厅概况**：位于锦江区商业场街1号2层（春熙路/太古里商圈），是一家评分高达4.8分的**复古武侠主题餐厅**，店内古色古香、明厨亮灶，提供双人包厢及10-20人大桌，支持在线排队与自助点餐。\n**锅底推荐**：首选**招牌牛油红锅**，牛油醇厚、越煮越香；若不能吃太辣，可选择**番茄鸳鸯锅**，浓郁开胃。\n**必点招牌**：推荐点**“一帅九将”经典组合**，包含太极双滑、贵妃牛肉、大侠醉毛肚、豪气千层肚等，荤素搭配丰富。\n**特色创意**：推荐**辣卤耙肥肠**（软糯入味）、**九阳神功爆浆海鸭蛋虾滑**（蛋黄醇香），以及各类特色卤味与毛肚。\n**就餐服务**：提供免费WiFi、充电宝、宝宝椅，支持微信/支付宝/刷卡等多种支付方式，且提供夜宵服务。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品请以门店实际供应为准。春熙路商圈饭点客流较多，建议提前在线排队或电话预订哦～如果你还想了解周边景点或交通路线，随时告诉小团！\n\n</answer>",
+            "sources": [
+              {
+                "id": "supplier-meituan-0a015866-a6cc-4a8e-9af9-1884d14f43fd-1",
+                "label": "dpurl.cn",
+                "provider": "meituan",
+                "url": "http://dpurl.cn/yhk2lEzz",
+                "checked_at": "2026-11-14T15:50:39.686Z",
+                "verified": false,
+                "kind": "supplier_link"
+              }
+            ]
+          }
+        ],
+        "supplier_results": [
+          {
+            "provider": "meituan",
+            "status": "ok",
+            "error": null,
+            "metrics": {
+              "elapsed_ms": 13277,
+              "requests": 1
+            },
+            "request_id": "0a015866-a6cc-4a8e-9af9-1884d14f43fd"
+          }
+        ],
+        "research_status": {
+          "articles": [
+            {
+              "id": "web-mwgl1noj-yw5rh-1",
+              "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+              "provider": "Trip.com",
+              "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+              "published_at": null,
+              "checked_at": "2026-11-14T15:50:53.496Z",
+              "passage": "蜀大侠火锅(总府路店) # 蜀大俠火鍋(總府路店) ||$ 4.0/5 超棒 7條評論 35 餐廳環境 菜色 外部環境 ## 概覽 特色 評論 營業中|09:30-隔天00:00 顯示更多 +862886666757 商業場街1號2層 在地圖內查看 ## 特色 查看所有特色 實用資訊:行動支付接受卡片 設施:有停車位兒童餐椅免費 Wi-Fi提供充電服務 ## 評論 撰寫評論 4.0/5 很好 7條評論 部分用戶評論已由Google翻譯 全部 (7) 最新 照片評論 (1) 好評 (1) 已隱藏 7 則較早的評論 Trip Moments(4) Authentic Sichuan Hot Pot at Shu Daxia in Chengdu 🌶️🍲 Anyi C. 安妮 只有成都人才知道這是什麼菜⋯⋯ Nora[new jeans 不會吧!還有人沒吃過暴富肥牛桶 vasquez.the.valdez 聽我勸!!成都火鍋就去這家吃!!!。 BlazeBlitz_123 收藏此餐廳 收藏 讀取中... ### 特色 實用資訊 付款方式行動支付接受卡片 設施 接受訂位有停車位兒童餐椅外送免費 Wi-Fi提供充電服務吸菸區室內洗手間收費停車場特大桌 (10 人以上)大桌 (8–10 人)零接觸外送預訂自助點餐 讀取中... 讀取中...",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "蜀大侠火锅(总府路全国总店)"
+            },
+            {
+              "id": "web-mwgl1noj-yw5rh-2",
+              "label": "蜀大侠火锅(总府路店)",
+              "provider": "携程",
+              "url": "https://you.ctrip.com/food/104/15286781.html",
+              "published_at": "2026-07-30T16:00:00+00:00",
+              "checked_at": "2026-11-14T15:50:53.496Z",
+              "passage": "搜索城市/景点/游记/问答/住宿 搜索 我的主页 成都CHENGDU 景点 住宿 美食 购物 游记 当地向导 旅游度假 # 蜀大侠火锅(总府路店) Shudaxia Hot Pot (zongfulu) 概览与点评 ## 餐厅介绍 ## 本店特色美食 血旺,土豆,贵妃牛肉,大侠水牛毛肚,精品千层肚,花千骨,红糖糍粑,冰川鹅肠,巴蜀麻辣牛肉,我爱小郡肝,藤椒牛排,鸳鸯锅,神仙肥牛,锡箔烧酥肉,现炸酥肉,大侠熟牛肉,鲜猪黄喉,大侠上上签,宽粉 查看地图 游友点评(7 条点评) 4/5分 口味4 环境4 服务4 全部(7) ◆ 好评(1) 智能排序 YoYo_7T9X5E8X 口味:4环境:4服务:4 蜀大侠🔥江湖主题老火锅!牛油锅底浓郁,花千骨、贵妃牛肉闭眼冲,沉浸式武侠吃火锅体验! 2026-07-31 发布点评 有用 1-1 / 1条点评 到页/1页 ### 餐厅信息 人 均:¥91(来自用户反馈) 电 话:+862886666757 +862886715157 地 址:商业场街1号2层 免责申明:*仅提供信息展示,如信息有误请及时联系我们 ### 附近的酒店 更多 成都太古里大慈寺亚朵酒店 834条点评 距离1km 成都东大明宇豪雅饭店(春熙路太古里店) 8752条点评 距离1.6km 成都太古里春熙美居酒店 22998条点评 距离357m Pagoda君亭设计酒店(成都春熙路太古里店) 14425条点评 距离242m 成都太古里IFS亚朵S酒店 1321条点评 距离173m ### 更多热门餐馆 全部餐馆 四川岷山饭店·THE RIVER HOUSE西餐厅 117条点评 距离1.6km 马旺子·川小馆 358条点评 距离874m 小龙翻大江文化火锅(宽窄店) 199条点评 距离2.5km 易老妈蹄花.特色川菜(人民公园总店) 437条点评 距离1.8km 张烤鸭·川菜·非",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "蜀大侠火锅(总府路全国总店)"
+            },
+            {
+              "id": "web-mwgl1noj-yw5rh-3",
+              "label": "蜀大侠火锅(总府路全国总店)",
+              "provider": "Apple Maps: Directions, Guides & Traffic",
+              "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+              "published_at": null,
+              "checked_at": "2026-11-14T15:50:53.496Z",
+              "passage": "# 蜀大侠火锅(总府路全国总店) # 蜀大侠火锅(总府路全国总店) 四川火锅 · 商业场 营业时间 休息 人均消费 ¥92 ## 关于 公司创立于2015年11月,同年12月8日开了蜀大侠西玉龙店,2016年成都直营门店新开6家,2021年成都直营门店扩至22家,店店生意火爆;至今为止全国门店数量多达600家,家家生意火爆。 蜀大侠之“蜀”——味源巴蜀,传承经典。蜀大侠之“大”——天大、地大、人亦大,代表蜀大侠必须做强做大。蜀大侠之“侠”——引申为助人,武侠·仁侠·义侠,是一种精神也是一种社会追求。 产品是我们的标杆,蜀大侠的“一帅九将”开辟了火锅菜品的新纪元,以做中餐的方式做火锅菜品。视觉决定味觉,在保证菜品的丰富与多样性基础上,用颜值开启消费者的味觉。 更多更少 ## 推荐菜 ## 评分及评论 ## 实用信息 免费Wi-Fi 停车场 接受信用卡 外卖 无烟区 吸烟区 宝宝椅 更多",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "蜀大侠火锅(总府路全国总店)"
+            }
+          ],
+          "sources": [
+            {
+              "id": "web-mwgl1noj-yw5rh-1",
+              "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+              "provider": "Trip.com",
+              "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+              "published_at": null,
+              "checked_at": "2026-11-14T15:50:53.496Z",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "蜀大侠火锅(总府路全国总店)"
+            },
+            {
+              "id": "web-mwgl1noj-yw5rh-2",
+              "label": "蜀大侠火锅(总府路店)",
+              "provider": "携程",
+              "url": "https://you.ctrip.com/food/104/15286781.html",
+              "published_at": "2026-07-30T16:00:00+00:00",
+              "checked_at": "2026-11-14T15:50:53.496Z",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "蜀大侠火锅(总府路全国总店)"
+            },
+            {
+              "id": "web-mwgl1noj-yw5rh-3",
+              "label": "蜀大侠火锅(总府路全国总店)",
+              "provider": "Apple Maps: Directions, Guides & Traffic",
+              "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+              "published_at": null,
+              "checked_at": "2026-11-14T15:50:53.496Z",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "蜀大侠火锅(总府路全国总店)"
+            }
+          ],
+          "research_reason": "basis_verification",
+          "errors": []
+        },
+        "routing": {
+          "version": "supplier-routing/2.0.0",
+          "strategy": "domain",
+          "domain": "food",
+          "required_topics": [
+            "dishes"
+          ],
+          "initial_providers": [
+            "meituan"
+          ],
+          "secondary_provider": "flyai",
+          "available_providers": [
+            "meituan",
+            "flyai"
+          ],
+          "evidence_mode": "live",
+          "supplement": {
+            "provider": null,
+            "reason": "no_complementary_content_gap",
+            "topics": [],
+            "status": "not_needed"
+          }
+        },
+        "phase_timings": [
+          {
+            "phase": "base_evidence",
+            "start_ms": 0,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 13277,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 13277,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 13277,
+            "milliseconds": 533,
+            "status": "ok",
+            "reason": "basis_verification",
+            "topics": [
+              "dishes"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 13810,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 13810,
+            "milliseconds": 11556,
+            "status": "ok"
+          }
+        ],
+        "evidence_summary": {
+          "version": "research-evidence/1.1.0",
+          "claims": 20,
+          "gaps": [
+            {
+              "topic": "dishes",
+              "kind": "basis",
+              "reason": "direct_current_evidence_not_verified",
+              "claim_ids": [
+                "claim-kes6x1",
+                "claim-cutgoh",
+                "claim-138om32",
+                "claim-1g3ieg0",
+                "claim-ap9yxz"
+              ]
+            }
+          ],
+          "excluded_count": 5
+        },
+        "writer_trace": {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "usage": {
+            "prompt_tokens": 4881,
+            "completion_tokens": 1002,
+            "total_tokens": 5883,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 3985
+          },
+          "milliseconds": 11556,
+          "composition_milliseconds": 6600,
+          "review": {
+            "version": "answer-evidence-review/1.1.0",
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims"
+            ],
+            "model_calls": 1,
+            "milliseconds": 4956,
+            "edited_paragraphs": 3,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "usage": {
+              "prompt_tokens": 4232,
+              "completion_tokens": 1149,
+              "total_tokens": 5381,
+              "prompt_tokens_details": {
+                "cached_tokens": 384
+              },
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 3848
+            }
+          },
+          "skill_version": "travel-skills/1.4.0",
+          "calls": [
+            {
+              "role": "researcher",
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "model_calls": 2,
+              "composition_calls": 1,
+              "usage": {
+                "prompt_tokens": 4881,
+                "completion_tokens": 1002,
+                "total_tokens": 5883,
+                "prompt_tokens_details": {
+                  "cached_tokens": 896
+                },
+                "prompt_cache_hit_tokens": 896,
+                "prompt_cache_miss_tokens": 3985
+              },
+              "milliseconds": 11556,
+              "composition_milliseconds": 6600,
+              "review": {
+                "version": "answer-evidence-review/1.1.0",
+                "needed": true,
+                "reasons": [
+                  "decision_sensitive_claims"
+                ],
+                "model_calls": 1,
+                "milliseconds": 4956,
+                "edited_paragraphs": 3,
+                "syntax_repaired": false,
+                "contact_corrections": 0,
+                "usage": {
+                  "prompt_tokens": 4232,
+                  "completion_tokens": 1149,
+                  "total_tokens": 5381,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 384
+                  },
+                  "prompt_cache_hit_tokens": 384,
+                  "prompt_cache_miss_tokens": 3848
+                }
+              },
+              "skill_version": "travel-skills/1.4.0"
+            }
+          ]
+        },
+        "trace": {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "usage": {
+            "prompt_tokens": 4881,
+            "completion_tokens": 1002,
+            "total_tokens": 5883,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 3985
+          },
+          "milliseconds": 11556,
+          "composition_milliseconds": 6600,
+          "review": {
+            "version": "answer-evidence-review/1.1.0",
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims"
+            ],
+            "model_calls": 1,
+            "milliseconds": 4956,
+            "edited_paragraphs": 3,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "usage": {
+              "prompt_tokens": 4232,
+              "completion_tokens": 1149,
+              "total_tokens": 5381,
+              "prompt_tokens_details": {
+                "cached_tokens": 384
+              },
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 3848
+            }
+          },
+          "skill_version": "travel-skills/1.4.0",
+          "calls": [
+            {
+              "role": "researcher",
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "model_calls": 2,
+              "composition_calls": 1,
+              "usage": {
+                "prompt_tokens": 4881,
+                "completion_tokens": 1002,
+                "total_tokens": 5883,
+                "prompt_tokens_details": {
+                  "cached_tokens": 896
+                },
+                "prompt_cache_hit_tokens": 896,
+                "prompt_cache_miss_tokens": 3985
+              },
+              "milliseconds": 11556,
+              "composition_milliseconds": 6600,
+              "review": {
+                "version": "answer-evidence-review/1.1.0",
+                "needed": true,
+                "reasons": [
+                  "decision_sensitive_claims"
+                ],
+                "model_calls": 1,
+                "milliseconds": 4956,
+                "edited_paragraphs": 3,
+                "syntax_repaired": false,
+                "contact_corrections": 0,
+                "usage": {
+                  "prompt_tokens": 4232,
+                  "completion_tokens": 1149,
+                  "total_tokens": 5381,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 384
+                  },
+                  "prompt_cache_hit_tokens": 384,
+                  "prompt_cache_miss_tokens": 3848
+                }
+              },
+              "skill_version": "travel-skills/1.4.0"
+            }
+          ]
+        },
+        "place": {
+          "provider": "amap",
+          "provider_id": "B0FFH60U82",
+          "name": "蜀大侠火锅(总府路全国总店)",
+          "city": "成都市",
+          "city_match": true,
+          "city_code": "028",
+          "address": "商业街1号2层",
+          "district": "锦江区",
+          "location": {
+            "longitude": 104.078805,
+            "latitude": 30.658251,
+            "coordinate_system": "GCJ-02"
+          },
+          "category": "餐饮服务;中餐厅;火锅店",
+          "typecode": "050117",
+          "rating": 4.6,
+          "average_spend": 92,
+          "photos": [
+            {
+              "url": "https://aos-comment.amap.com/B0FFH60U82/comment/content_media_external_file_1000_1756452869544_16763068.jpg",
+              "title": ""
+            }
+          ],
+          "opening_hours": "00:00-03:00 11:00-24:00",
+          "opening_today": "00:00-03:00 11:00-24:00",
+          "opening_week": "周一至周日 00:00-03:00,11:00-24:00",
+          "opening_date": "2026-11-14",
+          "tags": "巴蜀麻辣牛肉,双人餐,牛肉",
+          "parent_id": "B0FFGJDRR6",
+          "distance_m": null,
+          "children": [],
+          "indoor": {
+            "floor": null,
+            "name": null
+          },
+          "navigation": {
+            "entrance": "104.078593,30.658071",
+            "exit": null
+          },
+          "ticket_price": null,
+          "phone": "15228806623;17882395382",
+          "website": null,
+          "source": {
+            "provider": "高德地图",
+            "api": "POI v5",
+            "fetched_at": "2026-11-14T15:50:39.686Z",
+            "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+            "attribution": "高德地图",
+            "storage_policy": "session_only_refresh_on_reopen"
+          },
+          "missing_fields": [
+            "ticket_price",
+            "website"
+          ],
+          "content": {
+            "status": "curated_verified",
+            "verified_at": "2026-11-13",
+            "freshness": "人工核验摘要，不是实时公告；临时政策须回原站核对",
+            "summary": {
+              "text": "蜀大侠品牌官网列出的成都总府路火锅门店，位于商业场街1号。具体入口以门店确认为准。",
+              "source_ids": [
+                "sdx-directory"
+              ]
+            },
+            "facts": [
+              {
+                "topic": "门店核对",
+                "text": "官网目录写商业场街1号附115，高德与携程写1号2层；请核对入口，品牌加盟热线不能当作本店订位电话。",
+                "source_ids": [
+                  "sdx-directory"
+                ]
+              }
+            ],
+            "sources": [
+              {
+                "id": "sdx-directory",
+                "label": "蜀大侠 · 官方门店目录",
+                "url": "https://www.cd-sdx.com/store/map",
+                "provider": "场所官方",
+                "checked_at": "2026-11-13"
+              }
+            ],
+            "missing": [
+              "本店官方订位与实时排队规则未取得",
+              "官方菜单价格未取得，高德人均仅供参考",
+              "推荐菜品与官方建议用餐时长未核验"
+            ],
+            "external_links": [
+              {
+                "label": "高德App打开",
+                "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=1",
+                "kind": "map_app",
+                "hint": "尝试调起；也可按网页引导继续"
+              },
+              {
+                "label": "高德网页",
+                "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+                "kind": "map_web",
+                "hint": "网页后备，平台可能要求验证"
+              },
+              {
+                "label": "官方网站",
+                "url": "https://www.cd-sdx.com/store/map",
+                "kind": "official",
+                "hint": "已独立核对所属场所"
+              },
+              {
+                "label": "大众点评门店页",
+                "url": "https://m.dianping.com/shopshare/67408602",
+                "kind": "platform",
+                "hint": "总府路全国总店；可按网页引导打开App，可能遇验证"
+              },
+              {
+                "label": "携程餐厅页",
+                "url": "https://you.ctrip.com/food/chengdu104/15286781.html",
+                "kind": "platform",
+                "hint": "同一门店的网页后备"
+              }
+            ],
+            "rating": {
+              "provider": "高德地图",
+              "value": 4.6,
+              "scale_max": 5,
+              "count": null,
+              "source_url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+              "checked_at": "2026-11-14T15:50:39.686Z"
+            },
+            "reviews": {
+              "status": "unsupported",
+              "items": [],
+              "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+            },
+            "questions": [
+              "价格范围如何？",
+              "需要订位吗？",
+              "有什么特色？",
+              "营业到几点？",
+              "附近有什么值得逛的？"
+            ]
+          }
+        },
+        "visit_date": "2026-11-21",
+        "articles": [
+          {
+            "id": "web-mwgl1noj-yw5rh-1",
+            "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+            "provider": "Trip.com",
+            "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+            "published_at": null,
+            "checked_at": "2026-11-14T15:50:53.496Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "蜀大侠火锅(总府路全国总店)"
+          },
+          {
+            "id": "web-mwgl1noj-yw5rh-2",
+            "label": "蜀大侠火锅(总府路店)",
+            "provider": "携程",
+            "url": "https://you.ctrip.com/food/104/15286781.html",
+            "published_at": "2026-07-30T16:00:00+00:00",
+            "checked_at": "2026-11-14T15:50:53.496Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "蜀大侠火锅(总府路全国总店)"
+          },
+          {
+            "id": "web-mwgl1noj-yw5rh-3",
+            "label": "蜀大侠火锅(总府路全国总店)",
+            "provider": "Apple Maps: Directions, Guides & Traffic",
+            "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+            "published_at": null,
+            "checked_at": "2026-11-14T15:50:53.496Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "蜀大侠火锅(总府路全国总店)"
+          }
+        ],
+        "links": [
+          {
+            "label": "高德App打开",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=1",
+            "kind": "map_app",
+            "hint": "尝试调起；也可按网页引导继续"
+          },
+          {
+            "label": "高德网页",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+            "kind": "map_web",
+            "hint": "网页后备，平台可能要求验证"
+          },
+          {
+            "label": "官方网站",
+            "url": "https://www.cd-sdx.com/store/map",
+            "kind": "official",
+            "hint": "已独立核对所属场所"
+          },
+          {
+            "label": "大众点评门店页",
+            "url": "https://m.dianping.com/shopshare/67408602",
+            "kind": "platform",
+            "hint": "总府路全国总店；可按网页引导打开App，可能遇验证"
+          },
+          {
+            "label": "携程餐厅页",
+            "url": "https://you.ctrip.com/food/chengdu104/15286781.html",
+            "kind": "platform",
+            "hint": "同一门店的网页后备"
+          }
+        ],
+        "task": {
+          "city": "成都",
+          "answer_kind": "recommendations",
+          "topics": [
+            "餐厅资料",
+            "点菜建议"
+          ],
+          "intent": "place",
+          "day": 1,
+          "anchor": "蜀大侠火锅(总府路全国总店)",
+          "kinds": [
+            "restaurant"
+          ],
+          "scope": "inside",
+          "keyword": "",
+          "budget": null,
+          "exclude_terms": [
+            "酒店",
+            "旅游商品"
+          ],
+          "change_choices": false,
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "operation": "reorder",
+          "target": null,
+          "new_place": "蜀大侠火锅(总府路全国总店)",
+          "first_stop": null,
+          "minutes": null,
+          "clarification": null,
+          "resolved_question": "查询成都蜀大侠火锅总府路全国总店（商业场街1号2层）的餐厅资料和点菜建议；不要返回酒店或不相关旅游商品。"
+        },
+        "observability": {
+          "trace": [
+            {
+              "role": "coordinator",
+              "model": "deepseek-flash",
+              "skill": "travel-skills/1.4.0",
+              "milliseconds": 1475,
+              "usage": {
+                "prompt_tokens": 1394,
+                "completion_tokens": 182,
+                "total_tokens": 1576,
+                "prompt_tokens_details": {
+                  "cached_tokens": 896
+                },
+                "prompt_cache_hit_tokens": 896,
+                "prompt_cache_miss_tokens": 498
+              },
+              "finish_reason": "stop"
+            },
+            {
+              "provider": "amap",
+              "path": "/v3/place/text",
+              "attempt": 1
+            },
+            {
+              "tool": "resolve_places",
+              "input": {
+                "city": "成都",
+                "text": "蜀大侠火锅(总府路全国总店)"
+              },
+              "status": "ok",
+              "milliseconds": 2600
+            },
+            {
+              "provider": "amap",
+              "path": "/v5/place/detail",
+              "attempt": 1
+            },
+            {
+              "tool": "get_place_details",
+              "input": {
+                "city": "成都",
+                "provider_id": "B0FFH60U82"
+              },
+              "status": "ok",
+              "milliseconds": 995
+            },
+            {
+              "phase": "base_evidence",
+              "start_ms": 0,
+              "milliseconds": 0,
+              "status": "ok"
+            },
+            {
+              "tool": "supplier_meituan",
+              "input": {
+                "city": "成都",
+                "scope": "place",
+                "topics": [
+                  "餐厅资料",
+                  "点菜建议"
+                ]
+              },
+              "status": "ok",
+              "milliseconds": 13277
+            },
+            {
+              "phase": "primary_suppliers",
+              "start_ms": 0,
+              "milliseconds": 13277,
+              "status": "ok",
+              "providers": [
+                "meituan"
+              ]
+            },
+            {
+              "phase": "evidence_selection",
+              "start_ms": 13277,
+              "milliseconds": 0,
+              "status": "ok"
+            },
+            {
+              "tool": "research_web",
+              "input": {
+                "host": "api.deepseek.com"
+              },
+              "status": "ok",
+              "milliseconds": 528
+            },
+            {
+              "phase": "web_supplement",
+              "start_ms": 13277,
+              "milliseconds": 533,
+              "status": "ok",
+              "reason": "basis_verification",
+              "topics": [
+                "dishes"
+              ]
+            },
+            {
+              "phase": "evidence_selection",
+              "start_ms": 13810,
+              "milliseconds": 0,
+              "status": "ok"
+            },
+            {
+              "role": "researcher",
+              "model": "deepseek-flash",
+              "skill": "travel-skills/1.4.0",
+              "milliseconds": 6600,
+              "usage": {
+                "prompt_tokens": 4881,
+                "completion_tokens": 1002,
+                "total_tokens": 5883,
+                "prompt_tokens_details": {
+                  "cached_tokens": 896
+                },
+                "prompt_cache_hit_tokens": 896,
+                "prompt_cache_miss_tokens": 3985
+              },
+              "finish_reason": "stop"
+            },
+            {
+              "role": "researcher_review",
+              "model": "deepseek-flash",
+              "skill": "travel-skills/1.4.0",
+              "milliseconds": 4956,
+              "usage": {
+                "prompt_tokens": 4232,
+                "completion_tokens": 1149,
+                "total_tokens": 5381,
+                "prompt_tokens_details": {
+                  "cached_tokens": 384
+                },
+                "prompt_cache_hit_tokens": 384,
+                "prompt_cache_miss_tokens": 3848
+              },
+              "finish_reason": "stop"
+            },
+            {
+              "phase": "writer",
+              "start_ms": 13810,
+              "milliseconds": 11556,
+              "status": "ok"
+            }
+          ],
+          "usage": {
+            "input_tokens": 10507,
+            "output_tokens": 2333,
+            "cache_hit_tokens": 2176,
+            "model_calls": 3,
+            "tool_calls": 4,
+            "provider_calls": 2,
+            "web_calls": 1,
+            "supplier_calls": 1
+          },
+          "elapsed_ms": 30436,
+          "skill_version": "travel-skills/1.4.0",
+          "model": "deepseek-flash"
+        },
+        "memory_revision": 0
+      }
+    }
+  ],
+  "result": {
+    "ok": true,
+    "answer": "这家店是蜀大侠火锅（总府路全国总店），资料显示位于商业场街1号一带。高德字段显示评分4.6、参考人均约92元、营业时段为00:00—03:00及11:00—24:00；人均与评分为平台参考，不是实际消费保证。[amap-place] 地址门牌存在不同写法：官网门店目录写“商业场街1号”并提及“1号附115”，高德与第三方页面写“1号2层”，到店时按“商业场街1号2层”寻找，入口不一致时以现场标识或电话确认。[sdx-directory][web-mwgl1noj-yw5rh-2] 另有第三方页面给出“09:30—次日00:00”的营业时间，与高德时段不一致；晚间或凌晨前往前建议先电话确认当天营业时间，高德所附电话为15228806623、17882395382，品牌加盟热线不能当作本店订位电话。[amap-place][web-mwgl1noj-yw5rh-1][sdx-directory]\n\n点菜可以按“锅底＋招牌荤菜＋小吃＋解辣甜品＋蔬菜”来搭配，不必照着网页菜名逐道点。携程页面列出的本店特色菜包括鸳鸯锅、大侠水牛毛肚、精品千层肚、冰川鹅肠、鲜猪黄喉、贵妃牛肉、巴蜀麻辣牛肉、花千骨、藤椒牛排、神仙肥牛、大侠熟牛肉、我爱小郡肝、血旺、土豆、红糖糍粑、现炸酥肉、锡箔烧酥肉、大侠上上签、宽粉等；这些是页面汇总的特色菜名，可当作点单方向，不能据此保证当天全部在售、份量或价格。[web-mwgl1noj-yw5rh-2] 高德标签也提到巴蜀麻辣牛肉、双人餐、牛肉，可作为询问店员时验证的点单方向。[amap-place] 有用户点评提到牛油锅底浓郁，并推荐花千骨、贵妃牛肉，可作为口味偏好参考，但不是官方结论。[web-mwgl1noj-yw5rh-2]\n\n两人吃的话，建议先点鸳鸯锅或牛油锅底，再从毛肚、千层肚、鹅肠、黄喉里选两三样，配一份牛肉类（贵妃牛肉或巴蜀麻辣牛肉），加一份花千骨或小郡肝，最后用红糖糍粑、现炸酥肉和一份蔬菜收尾；人多再补齐肥牛、上上签、宽粉等。想控制预算就少点重复的荤菜和饮料，人均92元只是参考。[amap-place][web-mwgl1noj-yw5rh-2] 品牌资料里提到“一帅九将”菜品体系，但没有给出本店当前具体菜单，所以只能作为了解品牌风格的背景，不能当成总府路店必点清单。[web-mwgl1noj-yw5rh-3]\n\n是否需要预约：现有资料只能说明第三方平台把“接受订位”列为设施信息，不能据此确认本店当前接受订位或有空位。[web-mwgl1noj-yw5rh-1] 11月21日去之前，建议直接打门店电话问当天能否订位、排队情况和入口位置；如果电话打不通，就按现场取号安排，不要默认到场一定有座。\n\n**小贴士**\n到店前先电话确认入口是“商业场街1号2层”还是“1号附115”，并问清当天营业截止时间和能否订位；点菜时把网页菜名当作询问方向，以店内当日菜单和价格为准。[sdx-directory][web-mwgl1noj-yw5rh-2]",
+    "sources": [
+      {
+        "id": "amap-place",
+        "label": "蜀大侠火锅(总府路全国总店) · 高德地图",
+        "provider": "amap",
+        "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+        "checked_at": "2026-11-14T15:50:39.686Z",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "sdx-directory",
+        "label": "蜀大侠 · 官方门店目录",
+        "url": "https://www.cd-sdx.com/store/map",
+        "provider": "场所官方",
+        "checked_at": "2026-11-13",
+        "kind": "curated_source"
+      },
+      {
+        "id": "web-mwgl1noj-yw5rh-1",
+        "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+        "provider": "Trip.com",
+        "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+        "published_at": null,
+        "checked_at": "2026-11-14T15:50:53.496Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "蜀大侠火锅(总府路全国总店)",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mwgl1noj-yw5rh-2",
+        "label": "蜀大侠火锅(总府路店)",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/food/104/15286781.html",
+        "published_at": "2026-07-30T16:00:00+00:00",
+        "checked_at": "2026-11-14T15:50:53.496Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "蜀大侠火锅(总府路全国总店)",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mwgl1noj-yw5rh-3",
+        "label": "蜀大侠火锅(总府路全国总店)",
+        "provider": "Apple Maps: Directions, Guides & Traffic",
+        "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+        "published_at": null,
+        "checked_at": "2026-11-14T15:50:53.496Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "蜀大侠火锅(总府路全国总店)",
+        "kind": "web_passage"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "id": "record-meituan-1jowg4h",
+        "record_id": "record-meituan-1jowg4h",
+        "provider": "meituan",
+        "queried_at": "2026-11-14T15:50:39.686Z",
+        "text": "小团为你整理了**蜀大侠火锅（总府路店）**的餐厅资料与点菜建议，这家店位于春熙路商圈，评分高达4.8分，非常适合打卡体验～😊\n\n[**蜀大侠火锅（总府路店）**](http://dpurl.cn/yhk2lEzz)\n**餐厅概况**：位于锦江区商业场街1号2层（春熙路/太古里商圈），是一家评分高达4.8分的**复古武侠主题餐厅**，店内古色古香、明厨亮灶，提供双人包厢及10-20人大桌，支持在线排队与自助点餐。\n**锅底推荐**：首选**招牌牛油红锅**，牛油醇厚、越煮越香；若不能吃太辣，可选择**番茄鸳鸯锅**，浓郁开胃。\n**必点招牌**：推荐点**“一帅九将”经典组合**，包含太极双滑、贵妃牛肉、大侠醉毛肚、豪气千层肚等，荤素搭配丰富。\n**特色创意**：推荐**辣卤耙肥肠**（软糯入味）、**九阳神功爆浆海鸭蛋虾滑**（蛋黄醇香），以及各类特色卤味与毛肚。\n**就餐服务**：提供免费WiFi、充电宝、宝宝椅，支持微信/支付宝/刷卡等多种支付方式，且提供夜宵服务。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品请以门店实际供应为准。春熙路商圈饭点客流较多，建议提前在线排队或电话预订哦～如果你还想了解周边景点或交通路线，随时告诉小团！\n\n</answer>",
+        "sources": [
+          {
+            "id": "supplier-meituan-0a015866-a6cc-4a8e-9af9-1884d14f43fd-1",
+            "label": "dpurl.cn",
+            "provider": "meituan",
+            "url": "http://dpurl.cn/yhk2lEzz",
+            "checked_at": "2026-11-14T15:50:39.686Z",
+            "verified": false,
+            "kind": "supplier_link"
+          }
+        ]
+      }
+    ],
+    "supplier_results": [
+      {
+        "provider": "meituan",
+        "status": "ok",
+        "error": null,
+        "metrics": {
+          "elapsed_ms": 13277,
+          "requests": 1
+        },
+        "request_id": "0a015866-a6cc-4a8e-9af9-1884d14f43fd"
+      }
+    ],
+    "research_status": {
+      "articles": [
+        {
+          "id": "web-mwgl1noj-yw5rh-1",
+          "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+          "provider": "Trip.com",
+          "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+          "published_at": null,
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "passage": "蜀大侠火锅(总府路店) # 蜀大俠火鍋(總府路店) ||$ 4.0/5 超棒 7條評論 35 餐廳環境 菜色 外部環境 ## 概覽 特色 評論 營業中|09:30-隔天00:00 顯示更多 +862886666757 商業場街1號2層 在地圖內查看 ## 特色 查看所有特色 實用資訊:行動支付接受卡片 設施:有停車位兒童餐椅免費 Wi-Fi提供充電服務 ## 評論 撰寫評論 4.0/5 很好 7條評論 部分用戶評論已由Google翻譯 全部 (7) 最新 照片評論 (1) 好評 (1) 已隱藏 7 則較早的評論 Trip Moments(4) Authentic Sichuan Hot Pot at Shu Daxia in Chengdu 🌶️🍲 Anyi C. 安妮 只有成都人才知道這是什麼菜⋯⋯ Nora[new jeans 不會吧!還有人沒吃過暴富肥牛桶 vasquez.the.valdez 聽我勸!!成都火鍋就去這家吃!!!。 BlazeBlitz_123 收藏此餐廳 收藏 讀取中... ### 特色 實用資訊 付款方式行動支付接受卡片 設施 接受訂位有停車位兒童餐椅外送免費 Wi-Fi提供充電服務吸菸區室內洗手間收費停車場特大桌 (10 人以上)大桌 (8–10 人)零接觸外送預訂自助點餐 讀取中... 讀取中...",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        },
+        {
+          "id": "web-mwgl1noj-yw5rh-2",
+          "label": "蜀大侠火锅(总府路店)",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/104/15286781.html",
+          "published_at": "2026-07-30T16:00:00+00:00",
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "passage": "搜索城市/景点/游记/问答/住宿 搜索 我的主页 成都CHENGDU 景点 住宿 美食 购物 游记 当地向导 旅游度假 # 蜀大侠火锅(总府路店) Shudaxia Hot Pot (zongfulu) 概览与点评 ## 餐厅介绍 ## 本店特色美食 血旺,土豆,贵妃牛肉,大侠水牛毛肚,精品千层肚,花千骨,红糖糍粑,冰川鹅肠,巴蜀麻辣牛肉,我爱小郡肝,藤椒牛排,鸳鸯锅,神仙肥牛,锡箔烧酥肉,现炸酥肉,大侠熟牛肉,鲜猪黄喉,大侠上上签,宽粉 查看地图 游友点评(7 条点评) 4/5分 口味4 环境4 服务4 全部(7) ◆ 好评(1) 智能排序 YoYo_7T9X5E8X 口味:4环境:4服务:4 蜀大侠🔥江湖主题老火锅!牛油锅底浓郁,花千骨、贵妃牛肉闭眼冲,沉浸式武侠吃火锅体验! 2026-07-31 发布点评 有用 1-1 / 1条点评 到页/1页 ### 餐厅信息 人 均:¥91(来自用户反馈) 电 话:+862886666757 +862886715157 地 址:商业场街1号2层 免责申明:*仅提供信息展示,如信息有误请及时联系我们 ### 附近的酒店 更多 成都太古里大慈寺亚朵酒店 834条点评 距离1km 成都东大明宇豪雅饭店(春熙路太古里店) 8752条点评 距离1.6km 成都太古里春熙美居酒店 22998条点评 距离357m Pagoda君亭设计酒店(成都春熙路太古里店) 14425条点评 距离242m 成都太古里IFS亚朵S酒店 1321条点评 距离173m ### 更多热门餐馆 全部餐馆 四川岷山饭店·THE RIVER HOUSE西餐厅 117条点评 距离1.6km 马旺子·川小馆 358条点评 距离874m 小龙翻大江文化火锅(宽窄店) 199条点评 距离2.5km 易老妈蹄花.特色川菜(人民公园总店) 437条点评 距离1.8km 张烤鸭·川菜·非",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        },
+        {
+          "id": "web-mwgl1noj-yw5rh-3",
+          "label": "蜀大侠火锅(总府路全国总店)",
+          "provider": "Apple Maps: Directions, Guides & Traffic",
+          "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+          "published_at": null,
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "passage": "# 蜀大侠火锅(总府路全国总店) # 蜀大侠火锅(总府路全国总店) 四川火锅 · 商业场 营业时间 休息 人均消费 ¥92 ## 关于 公司创立于2015年11月,同年12月8日开了蜀大侠西玉龙店,2016年成都直营门店新开6家,2021年成都直营门店扩至22家,店店生意火爆;至今为止全国门店数量多达600家,家家生意火爆。 蜀大侠之“蜀”——味源巴蜀,传承经典。蜀大侠之“大”——天大、地大、人亦大,代表蜀大侠必须做强做大。蜀大侠之“侠”——引申为助人,武侠·仁侠·义侠,是一种精神也是一种社会追求。 产品是我们的标杆,蜀大侠的“一帅九将”开辟了火锅菜品的新纪元,以做中餐的方式做火锅菜品。视觉决定味觉,在保证菜品的丰富与多样性基础上,用颜值开启消费者的味觉。 更多更少 ## 推荐菜 ## 评分及评论 ## 实用信息 免费Wi-Fi 停车场 接受信用卡 外卖 无烟区 吸烟区 宝宝椅 更多",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        }
+      ],
+      "sources": [
+        {
+          "id": "web-mwgl1noj-yw5rh-1",
+          "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+          "provider": "Trip.com",
+          "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+          "published_at": null,
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        },
+        {
+          "id": "web-mwgl1noj-yw5rh-2",
+          "label": "蜀大侠火锅(总府路店)",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/104/15286781.html",
+          "published_at": "2026-07-30T16:00:00+00:00",
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        },
+        {
+          "id": "web-mwgl1noj-yw5rh-3",
+          "label": "蜀大侠火锅(总府路全国总店)",
+          "provider": "Apple Maps: Directions, Guides & Traffic",
+          "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+          "published_at": null,
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        }
+      ],
+      "research_reason": "basis_verification",
+      "errors": []
+    },
+    "routing": {
+      "version": "supplier-routing/2.0.0",
+      "strategy": "domain",
+      "domain": "food",
+      "required_topics": [
+        "dishes"
+      ],
+      "initial_providers": [
+        "meituan"
+      ],
+      "secondary_provider": "flyai",
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": null,
+        "reason": "no_complementary_content_gap",
+        "topics": [],
+        "status": "not_needed"
+      }
+    },
+    "phase_timings": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 0,
+        "milliseconds": 13277,
+        "status": "ok",
+        "providers": [
+          "meituan"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 13277,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 13277,
+        "milliseconds": 533,
+        "status": "ok",
+        "reason": "basis_verification",
+        "topics": [
+          "dishes"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 13810,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 13810,
+        "milliseconds": 11556,
+        "status": "ok"
+      }
+    ],
+    "evidence_summary": {
+      "version": "research-evidence/1.1.0",
+      "claims": 20,
+      "gaps": [
+        {
+          "topic": "dishes",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-kes6x1",
+            "claim-cutgoh",
+            "claim-138om32",
+            "claim-1g3ieg0",
+            "claim-ap9yxz"
+          ]
+        }
+      ],
+      "excluded_count": 5
+    },
+    "writer_trace": {
+      "role": "researcher",
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "model_calls": 2,
+      "composition_calls": 1,
+      "usage": {
+        "prompt_tokens": 4881,
+        "completion_tokens": 1002,
+        "total_tokens": 5883,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 3985
+      },
+      "milliseconds": 11556,
+      "composition_milliseconds": 6600,
+      "review": {
+        "version": "answer-evidence-review/1.1.0",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims"
+        ],
+        "model_calls": 1,
+        "milliseconds": 4956,
+        "edited_paragraphs": 3,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "usage": {
+          "prompt_tokens": 4232,
+          "completion_tokens": 1149,
+          "total_tokens": 5381,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 3848
+        }
+      },
+      "skill_version": "travel-skills/1.4.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "usage": {
+            "prompt_tokens": 4881,
+            "completion_tokens": 1002,
+            "total_tokens": 5883,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 3985
+          },
+          "milliseconds": 11556,
+          "composition_milliseconds": 6600,
+          "review": {
+            "version": "answer-evidence-review/1.1.0",
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims"
+            ],
+            "model_calls": 1,
+            "milliseconds": 4956,
+            "edited_paragraphs": 3,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "usage": {
+              "prompt_tokens": 4232,
+              "completion_tokens": 1149,
+              "total_tokens": 5381,
+              "prompt_tokens_details": {
+                "cached_tokens": 384
+              },
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 3848
+            }
+          },
+          "skill_version": "travel-skills/1.4.0"
+        }
+      ]
+    },
+    "trace": {
+      "role": "researcher",
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "model_calls": 2,
+      "composition_calls": 1,
+      "usage": {
+        "prompt_tokens": 4881,
+        "completion_tokens": 1002,
+        "total_tokens": 5883,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 3985
+      },
+      "milliseconds": 11556,
+      "composition_milliseconds": 6600,
+      "review": {
+        "version": "answer-evidence-review/1.1.0",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims"
+        ],
+        "model_calls": 1,
+        "milliseconds": 4956,
+        "edited_paragraphs": 3,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "usage": {
+          "prompt_tokens": 4232,
+          "completion_tokens": 1149,
+          "total_tokens": 5381,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 3848
+        }
+      },
+      "skill_version": "travel-skills/1.4.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "usage": {
+            "prompt_tokens": 4881,
+            "completion_tokens": 1002,
+            "total_tokens": 5883,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 3985
+          },
+          "milliseconds": 11556,
+          "composition_milliseconds": 6600,
+          "review": {
+            "version": "answer-evidence-review/1.1.0",
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims"
+            ],
+            "model_calls": 1,
+            "milliseconds": 4956,
+            "edited_paragraphs": 3,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "usage": {
+              "prompt_tokens": 4232,
+              "completion_tokens": 1149,
+              "total_tokens": 5381,
+              "prompt_tokens_details": {
+                "cached_tokens": 384
+              },
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 3848
+            }
+          },
+          "skill_version": "travel-skills/1.4.0"
+        }
+      ]
+    },
+    "place": {
+      "provider": "amap",
+      "provider_id": "B0FFH60U82",
+      "name": "蜀大侠火锅(总府路全国总店)",
+      "city": "成都市",
+      "city_match": true,
+      "city_code": "028",
+      "address": "商业街1号2层",
+      "district": "锦江区",
+      "location": {
+        "longitude": 104.078805,
+        "latitude": 30.658251,
+        "coordinate_system": "GCJ-02"
+      },
+      "category": "餐饮服务;中餐厅;火锅店",
+      "typecode": "050117",
+      "rating": 4.6,
+      "average_spend": 92,
+      "photos": [
+        {
+          "url": "https://aos-comment.amap.com/B0FFH60U82/comment/content_media_external_file_1000_1756452869544_16763068.jpg",
+          "title": ""
+        }
+      ],
+      "opening_hours": "00:00-03:00 11:00-24:00",
+      "opening_today": "00:00-03:00 11:00-24:00",
+      "opening_week": "周一至周日 00:00-03:00,11:00-24:00",
+      "opening_date": "2026-11-14",
+      "tags": "巴蜀麻辣牛肉,双人餐,牛肉",
+      "parent_id": "B0FFGJDRR6",
+      "distance_m": null,
+      "children": [],
+      "indoor": {
+        "floor": null,
+        "name": null
+      },
+      "navigation": {
+        "entrance": "104.078593,30.658071",
+        "exit": null
+      },
+      "ticket_price": null,
+      "phone": "15228806623;17882395382",
+      "website": null,
+      "source": {
+        "provider": "高德地图",
+        "api": "POI v5",
+        "fetched_at": "2026-11-14T15:50:39.686Z",
+        "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+        "attribution": "高德地图",
+        "storage_policy": "session_only_refresh_on_reopen"
+      },
+      "missing_fields": [
+        "ticket_price",
+        "website"
+      ],
+      "content": {
+        "status": "curated_verified",
+        "verified_at": "2026-11-13",
+        "freshness": "人工核验摘要，不是实时公告；临时政策须回原站核对",
+        "summary": {
+          "text": "蜀大侠品牌官网列出的成都总府路火锅门店，位于商业场街1号。具体入口以门店确认为准。",
+          "source_ids": [
+            "sdx-directory"
+          ]
+        },
+        "facts": [
+          {
+            "topic": "门店核对",
+            "text": "官网目录写商业场街1号附115，高德与携程写1号2层；请核对入口，品牌加盟热线不能当作本店订位电话。",
+            "source_ids": [
+              "sdx-directory"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "sdx-directory",
+            "label": "蜀大侠 · 官方门店目录",
+            "url": "https://www.cd-sdx.com/store/map",
+            "provider": "场所官方",
+            "checked_at": "2026-11-13"
+          }
+        ],
+        "missing": [
+          "本店官方订位与实时排队规则未取得",
+          "官方菜单价格未取得，高德人均仅供参考",
+          "推荐菜品与官方建议用餐时长未核验"
+        ],
+        "external_links": [
+          {
+            "label": "高德App打开",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=1",
+            "kind": "map_app",
+            "hint": "尝试调起；也可按网页引导继续"
+          },
+          {
+            "label": "高德网页",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+            "kind": "map_web",
+            "hint": "网页后备，平台可能要求验证"
+          },
+          {
+            "label": "官方网站",
+            "url": "https://www.cd-sdx.com/store/map",
+            "kind": "official",
+            "hint": "已独立核对所属场所"
+          },
+          {
+            "label": "大众点评门店页",
+            "url": "https://m.dianping.com/shopshare/67408602",
+            "kind": "platform",
+            "hint": "总府路全国总店；可按网页引导打开App，可能遇验证"
+          },
+          {
+            "label": "携程餐厅页",
+            "url": "https://you.ctrip.com/food/chengdu104/15286781.html",
+            "kind": "platform",
+            "hint": "同一门店的网页后备"
+          }
+        ],
+        "rating": {
+          "provider": "高德地图",
+          "value": 4.6,
+          "scale_max": 5,
+          "count": null,
+          "source_url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+          "checked_at": "2026-11-14T15:50:39.686Z"
+        },
+        "reviews": {
+          "status": "unsupported",
+          "items": [],
+          "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+        },
+        "questions": [
+          "价格范围如何？",
+          "需要订位吗？",
+          "有什么特色？",
+          "营业到几点？",
+          "附近有什么值得逛的？"
+        ]
+      }
+    },
+    "visit_date": "2026-11-21",
+    "articles": [
+      {
+        "id": "web-mwgl1noj-yw5rh-1",
+        "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+        "provider": "Trip.com",
+        "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+        "published_at": null,
+        "checked_at": "2026-11-14T15:50:53.496Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "蜀大侠火锅(总府路全国总店)"
+      },
+      {
+        "id": "web-mwgl1noj-yw5rh-2",
+        "label": "蜀大侠火锅(总府路店)",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/food/104/15286781.html",
+        "published_at": "2026-07-30T16:00:00+00:00",
+        "checked_at": "2026-11-14T15:50:53.496Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "蜀大侠火锅(总府路全国总店)"
+      },
+      {
+        "id": "web-mwgl1noj-yw5rh-3",
+        "label": "蜀大侠火锅(总府路全国总店)",
+        "provider": "Apple Maps: Directions, Guides & Traffic",
+        "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+        "published_at": null,
+        "checked_at": "2026-11-14T15:50:53.496Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "蜀大侠火锅(总府路全国总店)"
+      }
+    ],
+    "links": [
+      {
+        "label": "高德App打开",
+        "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=1",
+        "kind": "map_app",
+        "hint": "尝试调起；也可按网页引导继续"
+      },
+      {
+        "label": "高德网页",
+        "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+        "kind": "map_web",
+        "hint": "网页后备，平台可能要求验证"
+      },
+      {
+        "label": "官方网站",
+        "url": "https://www.cd-sdx.com/store/map",
+        "kind": "official",
+        "hint": "已独立核对所属场所"
+      },
+      {
+        "label": "大众点评门店页",
+        "url": "https://m.dianping.com/shopshare/67408602",
+        "kind": "platform",
+        "hint": "总府路全国总店；可按网页引导打开App，可能遇验证"
+      },
+      {
+        "label": "携程餐厅页",
+        "url": "https://you.ctrip.com/food/chengdu104/15286781.html",
+        "kind": "platform",
+        "hint": "同一门店的网页后备"
+      }
+    ],
+    "task": {
+      "city": "成都",
+      "answer_kind": "recommendations",
+      "topics": [
+        "餐厅资料",
+        "点菜建议"
+      ],
+      "intent": "place",
+      "day": 1,
+      "anchor": "蜀大侠火锅(总府路全国总店)",
+      "kinds": [
+        "restaurant"
+      ],
+      "scope": "inside",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [
+        "酒店",
+        "旅游商品"
+      ],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "new_place": "蜀大侠火锅(总府路全国总店)",
+      "first_stop": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "查询成都蜀大侠火锅总府路全国总店（商业场街1号2层）的餐厅资料和点菜建议；不要返回酒店或不相关旅游商品。"
+    },
+    "observability": {
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.4.0",
+          "milliseconds": 1475,
+          "usage": {
+            "prompt_tokens": 1394,
+            "completion_tokens": 182,
+            "total_tokens": 1576,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 498
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "provider": "amap",
+          "path": "/v3/place/text",
+          "attempt": 1
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "成都",
+            "text": "蜀大侠火锅(总府路全国总店)"
+          },
+          "status": "ok",
+          "milliseconds": 2600
+        },
+        {
+          "provider": "amap",
+          "path": "/v5/place/detail",
+          "attempt": 1
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "成都",
+            "provider_id": "B0FFH60U82"
+          },
+          "status": "ok",
+          "milliseconds": 995
+        },
+        {
+          "phase": "base_evidence",
+          "start_ms": 0,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "tool": "supplier_meituan",
+          "input": {
+            "city": "成都",
+            "scope": "place",
+            "topics": [
+              "餐厅资料",
+              "点菜建议"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 13277
+        },
+        {
+          "phase": "primary_suppliers",
+          "start_ms": 0,
+          "milliseconds": 13277,
+          "status": "ok",
+          "providers": [
+            "meituan"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 13277,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 528
+        },
+        {
+          "phase": "web_supplement",
+          "start_ms": 13277,
+          "milliseconds": 533,
+          "status": "ok",
+          "reason": "basis_verification",
+          "topics": [
+            "dishes"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 13810,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.4.0",
+          "milliseconds": 6600,
+          "usage": {
+            "prompt_tokens": 4881,
+            "completion_tokens": 1002,
+            "total_tokens": 5883,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 3985
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "role": "researcher_review",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.4.0",
+          "milliseconds": 4956,
+          "usage": {
+            "prompt_tokens": 4232,
+            "completion_tokens": 1149,
+            "total_tokens": 5381,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 3848
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "phase": "writer",
+          "start_ms": 13810,
+          "milliseconds": 11556,
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input_tokens": 10507,
+        "output_tokens": 2333,
+        "cache_hit_tokens": 2176,
+        "model_calls": 3,
+        "tool_calls": 4,
+        "provider_calls": 2,
+        "web_calls": 1,
+        "supplier_calls": 1
+      },
+      "elapsed_ms": 30436,
+      "skill_version": "travel-skills/1.4.0",
+      "model": "deepseek-flash"
+    },
+    "memory_revision": 0
+  },
+  "stream_errors": [],
+  "rendered_answer": [
+    "这家店是蜀大侠火锅（总府路全国总店），资料显示位于商业场街1号一带。高德字段显示评分4.6、参考人均约92元、营业时段为00:00—03:00及11:00—24:00；人均与评分为平台参考，不是实际消费保证。[1] 地址门牌存在不同写法：官网门店目录写“商业场街1号”并提及“1号附115”，高德与第三方页面写“1号2层”，到店时按“商业场街1号2层”寻找，入口不一致时以现场标识或电话确认。[2][4] 另有第三方页面给出“09:30—次日00:00”的营业时间，与高德时段不一致；晚间或凌晨前往前建议先电话确认当天营业时间，高德所附电话为15228806623、17882395382，品牌加盟热线不能当作本店订位电话。[1][3][2]点菜可以按“锅底＋招牌荤菜＋小吃＋解辣甜品＋蔬菜”来搭配，不必照着网页菜名逐道点。携程页面列出的本店特色菜包括鸳鸯锅、大侠水牛毛肚、精品千层肚、冰川鹅肠、鲜猪黄喉、贵妃牛肉、巴蜀麻辣牛肉、花千骨、藤椒牛排、神仙肥牛、大侠熟牛肉、我爱小郡肝、血旺、土豆、红糖糍粑、现炸酥肉、锡箔烧酥肉、大侠上上签、宽粉等；这些是页面汇总的特色菜名，可当作点单方向，不能据此保证当天全部在售、份量或价格。[4] 高德标签也提到巴蜀麻辣牛肉、双人餐、牛肉，可作为询问店员时验证的点单方向。[1] 有用户点评提到牛油锅底浓郁，并推荐花千骨、贵妃牛肉，可作为口味偏好参考，但不是官方结论。[4]两人吃的话，建议先点鸳鸯锅或牛油锅底，再从毛肚、千层肚、鹅肠、黄喉里选两三样，配一份牛肉类（贵妃牛肉或巴蜀麻辣牛肉），加一份花千骨或小郡肝，最后用红糖糍粑、现炸酥肉和一份蔬菜收尾；人多再补齐肥牛、上上签、宽粉等。想控制预算就少点重复的荤菜和饮料，人均92元只是参考。[1][4] 品牌资料里提到“一帅九将”菜品体系，但没有给出本店当前具体菜单，所以只能作为了解品牌风格的背景，不能当成总府路店必点清单。[5]是否需要预约：现有资料只能说明第三方平台把“接受订位”列为设施信息，不能据此确认本店当前接受订位或有空位。[3] 11月21日去之前，建议直接打门店电话问当天能否订位、排队情况和入口位置；如果电话打不通，就按现场取号安排，不要默认到场一定有座。小贴士到店前先电话确认入口是“商业场街1号2层”还是“1号附115”，并问清当天营业截止时间和能否订位；点菜时把网页菜名当作询问方向，以店内当日菜单和价格为准。[2][4]查看资料来源[1] 蜀大侠火锅(总府路全国总店) · 高德地图[2] 蜀大侠 · 官方门店目录[3] 蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com[4] 蜀大侠火锅(总府路店)[5] 蜀大侠火锅(总府路全国总店)查看美团提供的建议美团原文 · 查询于 2026/11/14 23:50:39小团为你整理了**蜀大侠火锅（总府路店）**的餐厅资料与点菜建议，这家店位于春熙路商圈，评分高达4.8分，非常适合打卡体验～😊\n\n[**蜀大侠火锅（总府路店）**](http://dpurl.cn/yhk2lEzz)\n**餐厅概况**：位于锦江区商业场街1号2层（春熙路/太古里商圈），是一家评分高达4.8分的**复古武侠主题餐厅**，店内古色古香、明厨亮灶，提供双人包厢及10-20人大桌，支持在线排队与自助点餐。\n**锅底推荐**：首选**招牌牛油红锅**，牛油醇厚、越煮越香；若不能吃太辣，可选择**番茄鸳鸯锅**，浓郁开胃。\n**必点招牌**：推荐点**“一帅九将”经典组合**，包含太极双滑、贵妃牛肉、大侠醉毛肚、豪气千层肚等，荤素搭配丰富。\n**特色创意**：推荐**辣卤耙肥肠**（软糯入味）、**九阳神功爆浆海鸭蛋虾滑**（蛋黄醇香），以及各类特色卤味与毛肚。\n**就餐服务**：提供免费WiFi、充电宝、宝宝椅，支持微信/支付宝/刷卡等多种支付方式，且提供夜宵服务。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品请以门店实际供应为准。春熙路商圈饭点客流较多，建议提前在线排队或电话预订哦～如果你还想了解周边景点或交通路线，随时告诉小团！\n\n</answer>dpurl.cn ↗查看查询过程正在理解这次旅行安排正在核对门店与景点资料正在核对相关规则与门店资料正在查找相关游玩资料已读 3 篇地点原文"
+  ],
+  "render_timing": {
+    "started_at": 7437.70000000298,
+    "first_visible_assistant_text": {
+      "milliseconds": 31380.60000000149,
+      "text": "这家店是蜀大侠火锅（总府路全国总店），资料显示位于商业场街1号一带。高德字段显示评分4.6、参考人均约92元、营业时段为00:00—03:00及11:00—24:00；人均与评分为平台参考，不是实际消费保证。[1] 地址门牌存在不同写法：官网门店目录写“商业场街1号”并提及“1号附115”，高德与第三方页面写“1号2层”，到店时按“商业场街1号2层”寻找，入口不一致时以现场标识或电话确认。[2][4] 另有第三方页面给出“09:30—次日00:00”的营业时间，与高德时段不一致；晚间或凌晨前往前建议先电话确认当天营业时间，高德所附电话为15228806623、17882395382，品牌加盟热线不能当作本店订位电话。[1][3][2]点菜可以按“锅底＋招牌荤菜＋小吃＋解辣甜品＋蔬菜”来搭配，不必照着网页菜名逐道点。携程页面列出的本店特色菜包括鸳鸯锅、大侠水牛毛肚、精品千层肚、冰川鹅肠、鲜猪黄喉、贵妃牛肉、巴蜀麻辣牛肉、花千骨、藤椒牛排、神仙肥牛、大侠熟牛肉、我爱小郡肝、血旺、土豆、红糖糍粑、现炸酥肉、锡箔烧酥肉、大侠上上签、宽粉等；这些是页面汇总的特色菜名，可当作点单方向，不能据此保证当天全部在售、份量或价格。[4] 高德标签也提到巴蜀麻辣牛肉、双人餐、牛肉，可作为询问店员时验证的点单方向。[1] 有用户点评提到牛油锅底浓郁，并推荐花千骨、贵妃牛肉，可作为口味偏好参考，但不是官方结论。[4]两人吃的话，建议先点鸳鸯锅或牛油锅底，再从毛肚、千层肚、鹅肠、黄喉里选两三样，配一份牛肉类（贵妃牛肉或巴蜀麻辣牛肉），加一份花千骨或小郡肝，最后用红糖糍粑、现炸酥肉和一份蔬菜收尾；人多再补齐肥牛、上上签、宽粉等。想控制预算就少点重复的荤菜和饮料，人均92元只是参考。[1][4] 品牌资料里提到“一帅九将”菜品体系，但没有给出本店当前具体菜单，所以只能作为了解品牌风格的背景，不能当成总府路店必点清单。[5]是否需要预约：现有资料只能说明第三方平台把“接受订位”列为设施信息，不能据此确认本店当前接受订位或有空位。[3] 11月21日去之前，建议直接打门店电话问当天能否订位、排队情况和入口位置；如果电话打不通，就按现场取号安排，不要默认到场一定有座。小贴士到店前先电话确认入口是“商业场街1号2层”还是“1号附115”，并问清当天营业截止时间和能否订位；点菜时把网页菜名当作询问方向，以店内当日菜单和价格为准。[2][4]查看资料来源[1] 蜀大侠火锅(总府路全国总店) · 高德地图[2] 蜀大侠 · 官方门店目录[3] 蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com[4] 蜀大侠火锅(总府路店)[5] 蜀大侠火锅(总府路全国总店)查看美团提供的建议美团原文 · 查询于 2026/11/14 23:50:39小团为你整理了**蜀大侠火锅（总府路店）**的餐厅资料与点菜建议，这家店位于春熙路商圈，评分高达4.8分，非常适合打卡体验～😊\n\n[**蜀大侠火锅（总府路店）**](http://dpurl.cn/yhk2lEzz)\n**餐厅概况**：位于锦江区商业场街1号2层（春熙路/太古里商圈），是一家评分高达4.8分的**复古武侠主题餐厅**，店内古色古香、明厨亮灶，提供双人包厢及10-20人大桌，支持在线排队与自助点餐。\n**锅底推荐**：首选**招牌牛油红锅**，牛油醇厚、越煮越香；若不能吃太辣，可选择**番茄鸳鸯锅**，浓郁开胃。\n**必点招牌**：推荐点**“一帅九将”经典组合**，包含太极双滑、贵妃牛肉、大侠醉毛肚、豪气千层肚等，荤素搭配丰富。\n**特色创意**：推荐**辣卤耙肥肠**（软糯入味）、**九阳神功爆浆海鸭蛋虾滑**（蛋黄醇香），以及各类特色卤味与毛肚。\n**就餐服务**：提供免费WiFi、充电宝、宝宝椅，支持微信/支付宝/刷卡等多种支付方式，且提供夜宵服务。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品请以门店实际供应为准。春熙路商圈饭点客流较多，建议提前在线排队或电话预订哦～如果你还想了解周边景点或交通路线，随时告诉小团！\n\n</answer>dpurl.cn ↗查看查询过程正在理解这次旅行安排正在核对门店与景点资料正在核对相关规则与门店资料正在查找相关游玩资料已读 3 篇地点原文"
+    }
+  },
+  "ui_status": "",
+  "rendered_supplier_originals": [
+    "小团为你整理了**蜀大侠火锅（总府路店）**的餐厅资料与点菜建议，这家店位于春熙路商圈，评分高达4.8分，非常适合打卡体验～😊\n\n[**蜀大侠火锅（总府路店）**](http://dpurl.cn/yhk2lEzz)\n**餐厅概况**：位于锦江区商业场街1号2层（春熙路/太古里商圈），是一家评分高达4.8分的**复古武侠主题餐厅**，店内古色古香、明厨亮灶，提供双人包厢及10-20人大桌，支持在线排队与自助点餐。\n**锅底推荐**：首选**招牌牛油红锅**，牛油醇厚、越煮越香；若不能吃太辣，可选择**番茄鸳鸯锅**，浓郁开胃。\n**必点招牌**：推荐点**“一帅九将”经典组合**，包含太极双滑、贵妃牛肉、大侠醉毛肚、豪气千层肚等，荤素搭配丰富。\n**特色创意**：推荐**辣卤耙肥肠**（软糯入味）、**九阳神功爆浆海鸭蛋虾滑**（蛋黄醇香），以及各类特色卤味与毛肚。\n**就餐服务**：提供免费WiFi、充电宝、宝宝椅，支持微信/支付宝/刷卡等多种支付方式，且提供夜宵服务。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品请以门店实际供应为准。春熙路商圈饭点客流较多，建议提前在线排队或电话预订哦～如果你还想了解周边景点或交通路线，随时告诉小团！\n\n</answer>"
+  ],
+  "citations": [
+    {
+      "type": "external",
+      "text": "[1]",
+      "record_id": null,
+      "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[2]",
+      "record_id": null,
+      "url": "https://www.cd-sdx.com/store/map",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[4]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/104/15286781.html",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[1]",
+      "record_id": null,
+      "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[3]",
+      "record_id": null,
+      "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[2]",
+      "record_id": null,
+      "url": "https://www.cd-sdx.com/store/map",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[4]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/104/15286781.html",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[1]",
+      "record_id": null,
+      "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[4]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/104/15286781.html",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[1]",
+      "record_id": null,
+      "url": "https://uri.amap.com/poidetail?poiid=B0FFH60U82&src=manxing&callnative=0",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[4]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/104/15286781.html",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[5]",
+      "record_id": null,
+      "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[3]",
+      "record_id": null,
+      "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[2]",
+      "record_id": null,
+      "url": "https://www.cd-sdx.com/store/map",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[4]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/104/15286781.html",
+      "matching_record_count": null
+    }
+  ],
+  "supplier_blocks": [
+    {
+      "provider": "meituan",
+      "characters": 559,
+      "queried_at": "2026-11-14T15:50:39.686Z",
+      "source_count": 1
+    }
+  ],
+  "trace_summary": {
+    "usage": {
+      "input_tokens": 10507,
+      "output_tokens": 2333,
+      "cache_hit_tokens": 2176,
+      "model_calls": 3,
+      "tool_calls": 4,
+      "provider_calls": 2,
+      "web_calls": 1,
+      "supplier_calls": 1
+    },
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.4.0",
+        "milliseconds": 1475,
+        "usage": {
+          "prompt_tokens": 1394,
+          "completion_tokens": 182,
+          "total_tokens": 1576,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 498
+        },
+        "finish_reason": "stop"
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "attempt": 1
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "成都",
+          "text": "蜀大侠火锅(总府路全国总店)"
+        },
+        "status": "ok",
+        "milliseconds": 2600
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/place/detail",
+        "attempt": 1
+      },
+      {
+        "tool": "get_place_details",
+        "input": {
+          "city": "成都",
+          "provider_id": "B0FFH60U82"
+        },
+        "status": "ok",
+        "milliseconds": 995
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "成都",
+          "scope": "place",
+          "topics": [
+            "餐厅资料",
+            "点菜建议"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 13277
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 0,
+        "milliseconds": 13277,
+        "status": "ok",
+        "providers": [
+          "meituan"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 13277,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 528
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 13277,
+        "milliseconds": 533,
+        "status": "ok",
+        "reason": "basis_verification",
+        "topics": [
+          "dishes"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 13810,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.4.0",
+        "milliseconds": 6600,
+        "usage": {
+          "prompt_tokens": 4881,
+          "completion_tokens": 1002,
+          "total_tokens": 5883,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 3985
+        },
+        "finish_reason": "stop"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.4.0",
+        "milliseconds": 4956,
+        "usage": {
+          "prompt_tokens": 4232,
+          "completion_tokens": 1149,
+          "total_tokens": 5381,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 3848
+        },
+        "finish_reason": "stop"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 13810,
+        "milliseconds": 11556,
+        "status": "ok"
+      }
+    ],
+    "research_status": {
+      "articles": [
+        {
+          "id": "web-mwgl1noj-yw5rh-1",
+          "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+          "provider": "Trip.com",
+          "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+          "published_at": null,
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "passage": "蜀大侠火锅(总府路店) # 蜀大俠火鍋(總府路店) ||$ 4.0/5 超棒 7條評論 35 餐廳環境 菜色 外部環境 ## 概覽 特色 評論 營業中|09:30-隔天00:00 顯示更多 +862886666757 商業場街1號2層 在地圖內查看 ## 特色 查看所有特色 實用資訊:行動支付接受卡片 設施:有停車位兒童餐椅免費 Wi-Fi提供充電服務 ## 評論 撰寫評論 4.0/5 很好 7條評論 部分用戶評論已由Google翻譯 全部 (7) 最新 照片評論 (1) 好評 (1) 已隱藏 7 則較早的評論 Trip Moments(4) Authentic Sichuan Hot Pot at Shu Daxia in Chengdu 🌶️🍲 Anyi C. 安妮 只有成都人才知道這是什麼菜⋯⋯ Nora[new jeans 不會吧!還有人沒吃過暴富肥牛桶 vasquez.the.valdez 聽我勸!!成都火鍋就去這家吃!!!。 BlazeBlitz_123 收藏此餐廳 收藏 讀取中... ### 特色 實用資訊 付款方式行動支付接受卡片 設施 接受訂位有停車位兒童餐椅外送免費 Wi-Fi提供充電服務吸菸區室內洗手間收費停車場特大桌 (10 人以上)大桌 (8–10 人)零接觸外送預訂自助點餐 讀取中... 讀取中...",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        },
+        {
+          "id": "web-mwgl1noj-yw5rh-2",
+          "label": "蜀大侠火锅(总府路店)",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/104/15286781.html",
+          "published_at": "2026-07-30T16:00:00+00:00",
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "passage": "搜索城市/景点/游记/问答/住宿 搜索 我的主页 成都CHENGDU 景点 住宿 美食 购物 游记 当地向导 旅游度假 # 蜀大侠火锅(总府路店) Shudaxia Hot Pot (zongfulu) 概览与点评 ## 餐厅介绍 ## 本店特色美食 血旺,土豆,贵妃牛肉,大侠水牛毛肚,精品千层肚,花千骨,红糖糍粑,冰川鹅肠,巴蜀麻辣牛肉,我爱小郡肝,藤椒牛排,鸳鸯锅,神仙肥牛,锡箔烧酥肉,现炸酥肉,大侠熟牛肉,鲜猪黄喉,大侠上上签,宽粉 查看地图 游友点评(7 条点评) 4/5分 口味4 环境4 服务4 全部(7) ◆ 好评(1) 智能排序 YoYo_7T9X5E8X 口味:4环境:4服务:4 蜀大侠🔥江湖主题老火锅!牛油锅底浓郁,花千骨、贵妃牛肉闭眼冲,沉浸式武侠吃火锅体验! 2026-07-31 发布点评 有用 1-1 / 1条点评 到页/1页 ### 餐厅信息 人 均:¥91(来自用户反馈) 电 话:+862886666757 +862886715157 地 址:商业场街1号2层 免责申明:*仅提供信息展示,如信息有误请及时联系我们 ### 附近的酒店 更多 成都太古里大慈寺亚朵酒店 834条点评 距离1km 成都东大明宇豪雅饭店(春熙路太古里店) 8752条点评 距离1.6km 成都太古里春熙美居酒店 22998条点评 距离357m Pagoda君亭设计酒店(成都春熙路太古里店) 14425条点评 距离242m 成都太古里IFS亚朵S酒店 1321条点评 距离173m ### 更多热门餐馆 全部餐馆 四川岷山饭店·THE RIVER HOUSE西餐厅 117条点评 距离1.6km 马旺子·川小馆 358条点评 距离874m 小龙翻大江文化火锅(宽窄店) 199条点评 距离2.5km 易老妈蹄花.特色川菜(人民公园总店) 437条点评 距离1.8km 张烤鸭·川菜·非",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        },
+        {
+          "id": "web-mwgl1noj-yw5rh-3",
+          "label": "蜀大侠火锅(总府路全国总店)",
+          "provider": "Apple Maps: Directions, Guides & Traffic",
+          "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+          "published_at": null,
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "passage": "# 蜀大侠火锅(总府路全国总店) # 蜀大侠火锅(总府路全国总店) 四川火锅 · 商业场 营业时间 休息 人均消费 ¥92 ## 关于 公司创立于2015年11月,同年12月8日开了蜀大侠西玉龙店,2016年成都直营门店新开6家,2021年成都直营门店扩至22家,店店生意火爆;至今为止全国门店数量多达600家,家家生意火爆。 蜀大侠之“蜀”——味源巴蜀,传承经典。蜀大侠之“大”——天大、地大、人亦大,代表蜀大侠必须做强做大。蜀大侠之“侠”——引申为助人,武侠·仁侠·义侠,是一种精神也是一种社会追求。 产品是我们的标杆,蜀大侠的“一帅九将”开辟了火锅菜品的新纪元,以做中餐的方式做火锅菜品。视觉决定味觉,在保证菜品的丰富与多样性基础上,用颜值开启消费者的味觉。 更多更少 ## 推荐菜 ## 评分及评论 ## 实用信息 免费Wi-Fi 停车场 接受信用卡 外卖 无烟区 吸烟区 宝宝椅 更多",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        }
+      ],
+      "sources": [
+        {
+          "id": "web-mwgl1noj-yw5rh-1",
+          "label": "蜀大俠火鍋(總府路店) (春熙路/太古里商業區, 成都) – 菜單、評論及資訊 | Trip.com",
+          "provider": "Trip.com",
+          "url": "https://tw.trip.com/restaurant/china/chengdu/detail/shudaxia-hot-pot-30561566/",
+          "published_at": null,
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        },
+        {
+          "id": "web-mwgl1noj-yw5rh-2",
+          "label": "蜀大侠火锅(总府路店)",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/104/15286781.html",
+          "published_at": "2026-07-30T16:00:00+00:00",
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        },
+        {
+          "id": "web-mwgl1noj-yw5rh-3",
+          "label": "蜀大侠火锅(总府路全国总店)",
+          "provider": "Apple Maps: Directions, Guides & Traffic",
+          "url": "https://maps.apple.com/place?place-id=H2710I3F9A1A049872F&address=%E4%B8%AD%E5%9B%BD%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%94%A6%E6%B1%9F%E5%8C%BA%E5%95%86%E4%B8%9A%E8%A1%971%E5%8F%B72%E5%B1%82&coordinate=30.658251%2C104.078805&name=%E8%9C%80%E5%A4%A7%E4%BE%A0%E7%81%AB%E9%94%85%28%E6%80%BB%E5%BA%9C%E8%B7%AF%E5%85%A8%E5%9B%BD%E6%80%BB%E5%BA%97%29&_provider=57879",
+          "published_at": null,
+          "checked_at": "2026-11-14T15:50:53.496Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "蜀大侠火锅(总府路全国总店)"
+        }
+      ],
+      "research_reason": "basis_verification",
+      "errors": []
+    },
+    "supplier_results": [
+      {
+        "provider": "meituan",
+        "status": "ok",
+        "error": null,
+        "metrics": {
+          "elapsed_ms": 13277,
+          "requests": 1
+        },
+        "request_id": "0a015866-a6cc-4a8e-9af9-1884d14f43fd"
+      }
+    ]
+  },
+  "trip_after": {
+    "schema": 2,
+    "id": "e9a63daa-d31b-4ecd-b82b-5223f5443c1d",
+    "version": 1,
+    "city": "成都",
+    "timezone": "Asia/Shanghai",
+    "currency": "CNY",
+    "title": "成都 · 1天行程",
+    "party": 4,
+    "budget": 600,
+    "budget_scope": "per_person_excluding_intercity",
+    "day": 1,
+    "days": [
+      {
+        "day": 1,
+        "date": "2026-11-21",
+        "start": 540,
+        "end": 1080
+      }
+    ],
+    "place_refs": {},
+    "favorites": [],
+    "activities": [],
+    "paid": [],
+    "expenses": [],
+    "route_source": "amap",
+    "date_source": "user_confirmed"
+  },
+  "checks": {
+    "one_real_ui_send": true,
+    "new_empty_trip": true,
+    "discussion_scope_unchanged": true,
+    "completed_result": true,
+    "answer_rendered": true,
+    "supplier_originals_complete": true,
+    "record_citations_resolve": true,
+    "record_citation_open": true,
+    "trip_unchanged": true,
+    "no_proposal": true
+  },
+  "screenshots": [
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "path": "restaurant_type_regression-mobile.png",
+      "supplier_original_path": "restaurant_type_regression-mobile-supplier-original.png",
+      "horizontal_overflow": {
+        "document": false,
+        "chat": false
+      }
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 960
+      },
+      "path": "restaurant_type_regression-desktop.png",
+      "supplier_original_path": "restaurant_type_regression-desktop-supplier-original.png",
+      "horizontal_overflow": {
+        "document": false,
+        "chat": false
+      }
+    }
+  ],
+  "finished_at": "2026-11-14T15:51:06.565Z"
+}

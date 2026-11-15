@@ -1,0 +1,14 @@
+import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const output=path.join(root,'work/flyai-deployment');
+await mkdir(path.join(output,'api'),{recursive:true});
+const service=path.join(root,'services/flyai-bridge');
+for(const file of ['package.json','package-lock.json','vercel.json','api/index.mjs'])await copyFile(path.join(service,file),path.join(output,file));
+const bridge=await readFile(path.join(service,'bridge.mjs'),'utf8');
+const sharedImport="from '../../lib/travel-suppliers.mjs'";
+if(!bridge.includes(sharedImport))throw Error('Shared module import changed: review packaging.');
+await writeFile(path.join(output,'bridge.mjs'),bridge.replace(sharedImport,"from './travel-suppliers.mjs'"));
+await copyFile(path.join(root,'lib/travel-suppliers.mjs'),path.join(output,'travel-suppliers.mjs'));
+console.log(output);

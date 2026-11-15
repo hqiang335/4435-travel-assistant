@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "regions": ["hkg1"],
+  "functions": {
+    "api/index.mjs": {
+      "maxDuration": 180,
+      "includeFiles": "node_modules/@fly-ai/flyai-cli/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/healthz", "destination": "/api/index" },
+    { "source": "/v1/flyai/query", "destination": "/api/index" }
+  ]
+}

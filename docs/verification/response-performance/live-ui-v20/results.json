@@ -1,0 +1,643 @@
+{
+  "mode": "real_hosted_chat_ui",
+  "mocking": false,
+  "physical_device": false,
+  "setup": "Isolated trip and selected-place conversation seeded through real persistence API, using real Amap search result.",
+  "rows": [
+    {
+      "id": "ticket",
+      "question": "门票多少钱",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v20/ticket-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 844,
+            "height": 844
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v20/ticket-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 988,
+            "height": 1000
+          }
+        }
+      ],
+      "elapsed_ms": 16894,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": true,
+          "answer": "有网络信息提到成都博物馆免费参观、分时限流，并需提前线上实名预约；该信息发布于2026年9月，尚未确认是否适用于2026年11月21日当天。[web-mwgsxci4-qww67-3]\n\n你计划2026年11月21日和2人前往，票价、特展是否单独收费以及当天是否仍有预约名额，现有资料均尚未确认；可参考的信息是常规参观免费、需提前线上实名预约，但该信息发布于2026年9月，不能确定适用于当日。[web-mwgsxci4-qww67-3][record-flyai-14p55qv] 建议出行前通过成都博物馆官网或官方公告核实票价及预约要求。[record-flyai-14p55qv]"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": null,
+      "observability": {
+        "trace": [
+          {
+            "provider": "amap",
+            "path": "/v5/place/detail",
+            "attempt": 1
+          },
+          {
+            "tool": "get_place_details",
+            "input": {
+              "city": "成都",
+              "provider_id": "B001C8SBG2"
+            },
+            "status": "ok",
+            "milliseconds": 1087
+          },
+          {
+            "phase": "base_evidence",
+            "start_ms": 0,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "tool": "supplier_flyai",
+            "input": {
+              "city": "成都",
+              "scope": "place",
+              "topics": [
+                "ticket"
+              ]
+            },
+            "status": "ok",
+            "milliseconds": 9122
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 9122,
+            "status": "ok",
+            "providers": [
+              "flyai"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 9122,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "tool": "research_web",
+            "input": {
+              "host": "api.deepseek.com"
+            },
+            "status": "ok",
+            "milliseconds": 537
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 9122,
+            "milliseconds": 617,
+            "status": "ok",
+            "reason": "basis_verification",
+            "topics": [
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 9739,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "role": "researcher",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 2026,
+            "first_token_ms": 439,
+            "usage": {
+              "prompt_tokens": 2828,
+              "completion_tokens": 179,
+              "total_tokens": 3007,
+              "prompt_tokens_details": {
+                "cached_tokens": 1536
+              },
+              "prompt_cache_hit_tokens": 1536,
+              "prompt_cache_miss_tokens": 1292
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "role": "researcher_review",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 3250,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 1598,
+              "completion_tokens": 522,
+              "total_tokens": 2120,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 1086
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 9739,
+            "milliseconds": 5276,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 4426,
+          "output_tokens": 701,
+          "cache_hit_tokens": 2048,
+          "model_calls": 2,
+          "tool_calls": 3,
+          "provider_calls": 1,
+          "web_calls": 1,
+          "supplier_calls": 1
+        },
+        "elapsed_ms": 16102,
+        "first_progress_ms": 1087,
+        "first_content_ms": 16102,
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "new_session",
+          "hits": 0,
+          "misses": 3,
+          "events": [
+            {
+              "kind": "place",
+              "status": "miss",
+              "reason": "not_cached"
+            },
+            {
+              "kind": "evidence",
+              "status": "miss",
+              "reason": "not_cached"
+            },
+            {
+              "kind": "draft",
+              "status": "miss",
+              "reason": "not_cached"
+            }
+          ]
+        }
+      },
+      "answer": "有网络信息提到成都博物馆免费参观、分时限流，并需提前线上实名预约；该信息发布于2026年9月，尚未确认是否适用于2026年11月21日当天。[web-mwgsxci4-qww67-3]\n\n你计划2026年11月21日和2人前往，票价、特展是否单独收费以及当天是否仍有预约名额，现有资料均尚未确认；可参考的信息是常规参观免费、需提前线上实名预约，但该信息发布于2026年9月，不能确定适用于当日。[web-mwgsxci4-qww67-3][record-flyai-14p55qv] 建议出行前通过成都博物馆官网或官方公告核实票价及预约要求。[record-flyai-14p55qv]",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    },
+    {
+      "id": "summary",
+      "question": "简短一点",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v20/summary-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 737,
+            "height": 844
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v20/summary-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 881,
+            "height": 1000
+          }
+        }
+      ],
+      "elapsed_ms": 1896,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": true,
+          "answer": "有网络信息提到成都博物馆免费参观、分时限流，并需提前线上实名预约；该信息发布于2026年9月，尚未确认是否适用于2026年11月21日当天。[web-mwgsxci4-qww67-3]\n\n你计划2026年11月21日和2人前往，票价、特展是否单独收费以及当天是否仍有预约名额，现有资料均尚未确认；可参考的信息是常规参观免费、需提前线上实名预约，但该信息发布于2026年9月，不能确定适用于当日。[web-mwgsxci4-qww67-3][record-flyai-14p55qv] 建议出行前通过成都博物馆官网或官方公告核实票价及预约要求。[record-flyai-14p55qv]"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": null,
+      "observability": {
+        "trace": [
+          {
+            "role": "presenter",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 1350,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 323,
+              "completion_tokens": 173,
+              "total_tokens": 496,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 323
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 323,
+          "output_tokens": 173,
+          "cache_hit_tokens": 0,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "provider_calls": 0,
+          "web_calls": 0,
+          "supplier_calls": 0
+        },
+        "elapsed_ms": 1350,
+        "first_progress_ms": 0,
+        "first_content_ms": 1350,
+        "route": "fast:summary",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "resumed",
+          "hits": 1,
+          "misses": 0,
+          "events": [
+            {
+              "kind": "answer",
+              "status": "hit",
+              "reason": "applicable"
+            }
+          ]
+        }
+      },
+      "answer": "有网络信息提到成都博物馆免费参观、分时限流，并需提前线上实名预约；该信息发布于2026年9月，尚未确认是否适用于2026年11月21日当天。[web-mwgsxci4-qww67-3]\n\n你计划2026年11月21日和2人前往，票价、特展是否单独收费以及当天是否仍有预约名额，现有资料均尚未确认；可参考的信息是常规参观免费、需提前线上实名预约，但该信息发布于2026年9月，不能确定适用于当日。[web-mwgsxci4-qww67-3][record-flyai-14p55qv] 建议出行前通过成都博物馆官网或官方公告核实票价及预约要求。[record-flyai-14p55qv]",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    },
+    {
+      "id": "guide",
+      "question": "有讲解或导览吗？",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v20/guide-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 563,
+            "height": 844
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v20/guide-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 707,
+            "height": 1000
+          }
+        }
+      ],
+      "elapsed_ms": 17299,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": true,
+          "answer": "目前尚不能确认成都博物馆是否有讲解或导览服务，**具体场次、费用和预约方式请以官方渠道当天公布为准**，你11月21日到访前建议先电话或官方渠道确认。[amap-place]\n\n按常见情况，可以优先考虑：\n\n- **馆内人工讲解/定时导览**：可到馆后询问服务台当天是否有定时场次、是否需现场集合。\n- **语音导览/电子讲解**：可现场询问是否提供租借或扫码讲解；两人同行也方便各听各的。\n- **提前电话确认**：可拨打 028-68277011 询问当日讲解安排、是否需要预约及收费 [amap-place]。\n\n供应商信息也提示，参观前应以官方渠道公布的最新导览安排为准 [record-flyai-1h7g0xk]。"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": null,
+      "observability": {
+        "trace": [
+          {
+            "tool": "supplier_flyai",
+            "input": {
+              "city": "成都",
+              "scope": "place",
+              "topics": [
+                "guide_service"
+              ]
+            },
+            "status": "ok",
+            "milliseconds": 11542
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 11542,
+            "status": "ok",
+            "providers": [
+              "flyai"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 11542,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 11542,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "role": "researcher",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 2506,
+            "first_token_ms": 437,
+            "usage": {
+              "prompt_tokens": 2526,
+              "completion_tokens": 269,
+              "total_tokens": 2795,
+              "prompt_tokens_details": {
+                "cached_tokens": 1536
+              },
+              "prompt_cache_hit_tokens": 1536,
+              "prompt_cache_miss_tokens": 990
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "role": "researcher_review",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 2599,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 1046,
+              "completion_tokens": 433,
+              "total_tokens": 1479,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 534
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 11542,
+            "milliseconds": 5105,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 3572,
+          "output_tokens": 702,
+          "cache_hit_tokens": 2048,
+          "model_calls": 2,
+          "tool_calls": 1,
+          "provider_calls": 0,
+          "web_calls": 0,
+          "supplier_calls": 1
+        },
+        "elapsed_ms": 16647,
+        "first_progress_ms": 0,
+        "first_content_ms": 16647,
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "resumed",
+          "hits": 2,
+          "misses": 1,
+          "events": [
+            {
+              "kind": "place",
+              "status": "hit",
+              "reason": "applicable"
+            },
+            {
+              "kind": "evidence",
+              "status": "hit",
+              "reason": "applicable"
+            },
+            {
+              "kind": "draft",
+              "status": "miss",
+              "reason": "not_cached"
+            }
+          ]
+        }
+      },
+      "answer": "目前尚不能确认成都博物馆是否有讲解或导览服务，**具体场次、费用和预约方式请以官方渠道当天公布为准**，你11月21日到访前建议先电话或官方渠道确认。[amap-place]\n\n按常见情况，可以优先考虑：\n\n- **馆内人工讲解/定时导览**：可到馆后询问服务台当天是否有定时场次、是否需现场集合。\n- **语音导览/电子讲解**：可现场询问是否提供租借或扫码讲解；两人同行也方便各听各的。\n- **提前电话确认**：可拨打 028-68277011 询问当日讲解安排、是否需要预约及收费 [amap-place]。\n\n供应商信息也提示，参观前应以官方渠道公布的最新导览安排为准 [record-flyai-1h7g0xk]。",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    }
+  ],
+  "errors": [],
+  "place": {
+    "provider": "amap",
+    "provider_id": "B001C8SBG2",
+    "name": "成都博物馆",
+    "city": "成都市",
+    "city_match": true,
+    "city_code": "028",
+    "address": "小河街1号",
+    "district": "青羊区",
+    "location": {
+      "longitude": 104.063749,
+      "latitude": 30.657297,
+      "coordinate_system": "GCJ-02"
+    },
+    "category": "科教文化服务;博物馆;博物馆",
+    "typecode": "140100",
+    "rating": 4.8,
+    "average_spend": null,
+    "photos": [
+      {
+        "url": "https://comment-oss-online.oss-cn-wulanchabu.aliyuncs.com/B001C8SBG2/headerImg/content_media_external_images_media_430_1651815910144_4885fc78.jpg",
+        "title": ""
+      }
+    ],
+    "opening_hours": "07/04-08/31 周二–周四, 周日 09:00–18:30开放 最晚进入18:00；07/04-08/31 周五–周六 09:00–20:30开放 最晚进入20:00；07/04-08/31 周一 全天不开放；01/01-07/03 周一 全天不开放；09/01-12/31 周一 全天不开放；01/01-07/03 周二–周四, 周日 09:00–17:00开放 最晚进入16:30；09/",
+    "opening_today": null,
+    "opening_week": null,
+    "opening_date": "2026-11-15",
+    "tags": null,
+    "parent_id": null,
+    "distance_m": null,
+    "children": [],
+    "indoor": {
+      "floor": null,
+      "name": null
+    },
+    "navigation": {
+      "entrance": "104.06428,30.656979",
+      "exit": null
+    },
+    "ticket_price": null,
+    "phone": "028-68277011",
+    "website": null,
+    "source": {
+      "provider": "高德地图",
+      "api": "POI v3",
+      "fetched_at": "2026-11-14T19:31:14.466Z",
+      "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+      "attribution": "高德地图",
+      "storage_policy": "session_only_refresh_on_reopen"
+    },
+    "missing_fields": [
+      "average_spend",
+      "ticket_price",
+      "website"
+    ],
+    "content": {
+      "status": "not_verified",
+      "summary": null,
+      "facts": [],
+      "sources": [],
+      "missing": [
+        "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+      ],
+      "external_links": [
+        {
+          "label": "高德App打开",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C8SBG2&src=manxing&callnative=1",
+          "kind": "map_app",
+          "hint": "尝试调起；也可按网页引导继续"
+        },
+        {
+          "label": "高德网页",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C8SBG2&src=manxing&callnative=0",
+          "kind": "map_web",
+          "hint": "网页后备，平台可能要求验证"
+        }
+      ],
+      "rating": {
+        "provider": "高德地图",
+        "value": 4.8,
+        "scale_max": 5,
+        "count": null,
+        "source_url": "https://uri.amap.com/poidetail?poiid=B001C8SBG2&src=manxing&callnative=0",
+        "checked_at": "2026-11-14T19:31:14.466Z"
+      },
+      "reviews": {
+        "status": "unsupported",
+        "items": [],
+        "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+      },
+      "questions": [
+        "需要预约吗？",
+        "有讲解或导览吗？",
+        "大概逛多久？",
+        "门票多少钱？",
+        "几点关门？",
+        "附近有什么值得逛的？"
+      ]
+    }
+  },
+  "status": "failed",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 3\n\n    at file:///Users/q/Desktop/%E5%A4%A7%E5%9B%9B/AI%E4%BA%A4%E4%BA%92%E5%BC%8F%E7%B3%BB%E7%BB%9F/%E6%97%85%E6%B8%B8Agent/prototype-v1/tests/response-live-ui.mjs:43:95"
+}
