@@ -1,0 +1,82 @@
+{
+  "changeName": "adaptive-response-performance",
+  "changeDir": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/proposal.md"
+    ],
+    "specs": [
+      "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/specs/assistant-conversation-memory/spec.md",
+      "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/specs/assistant-response-execution/spec.md"
+    ],
+    "design": [
+      "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/design.md"
+    ],
+    "tasks": [
+      "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 6,
+    "complete": 6,
+    "remaining": 0
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 实现严格快速路径、选点问题免协调及服务端有界证据缓存；验证问候、名称提取、字段、格式追问、实体/日期/人数/忌口变化、缓存过期与隔离。",
+      "done": true,
+      "sourcePath": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/tasks.md",
+      "line": 5
+    },
+    {
+      "id": "2",
+      "description": "1.2 按问题精简材料并收窄语义审校；保留引用/电话检查，验证既有预约、菜单、忌口、错分店、过期材料和失败恢复反例。",
+      "done": true,
+      "sourcePath": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/tasks.md",
+      "line": 6
+    },
+    {
+      "id": "3",
+      "description": "2.1 实现模型流读取、已检查块发布、序号及首显指标；验证高风险草稿不泄露、取消、流中断、失败重试及旧 JSON 响应兼容。",
+      "done": true,
+      "sourcePath": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/tasks.md",
+      "line": 10
+    },
+    {
+      "id": "4",
+      "description": "2.2 更新安全 Markdown、层次与流式消息生命周期；通过手机/桌面截图检查标题、列表、表格、引用、历史、滚动、取消、地图和业务按钮。",
+      "done": true,
+      "sourcePath": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/tasks.md",
+      "line": 11
+    },
+    {
+      "id": "5",
+      "description": "3.1 对当前变更运行相关回归及构建，执行固定证据与真实接口重复样本；逐题评估答案，保留失败并修复复测，产出路径/调用/token/缓存/首显/总耗时 p50/p95 记录。",
+      "done": true,
+      "sourcePath": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/tasks.md",
+      "line": 15
+    },
+    {
+      "id": "6",
+      "description": "3.2 发布到原 Sites 并验证实际界面，完成实现/验收报告、OpenSpec 验证与对应 Notion 进度，明确尚未被证据证明的边界。",
+      "done": true,
+      "sourcePath": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/openspec/changes/adaptive-response-performance/tasks.md",
+      "line": 16
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "all_done",
+  "instruction": "All tracked tasks are complete.\nReview or verify the change as appropriate before archiving.",
+  "context": "Language: zh-CN\nAll artifacts must be written in zh-CN.\nKeep OpenSpec structural headings and SHALL/MUST keywords in English.\nProject: 慢行旅行助手，prototype-v1，hqiang335/4435-travel-assistant。\nNotion 是团队需求与进度入口；每个 OpenSpec change 记录对应页面、所采用的需求版本和验收条件。\nE03: https://app.notion.com/p/4179b3ed3a15818b9cc8e5014acd258b\n执行清单: https://app.notion.com/p/4179b3ed3a15814886b1d9070805ad13\n先检查实际代码、Git 基线、未提交改动和最新计划，不能把设计当作已实现。\n现有栈包含浏览器 demo、TripStore、Node/Next 兼容服务与 Cloudflare Worker；复用当前地图与交通功能。\nE03 优先打通现有高德 POI、路线、完整 Trip 上下文，再加入其他数据源。Trip.schema 2 与协议版本分开管理。\n设计为按需调用 Coordinator、Researcher、Planner、Reviewer；程序负责约束校验、预算、事件和受控提交。\n运行时记忆区分会话、当前 Trip、明确偏好、工作状态与有时效的证据；用户可纠正与忘记。\nAI 提案经用户接受后必须实际保存，列表、时间、地图和刷新后的状态一致，支持撤回。\n关键验收例为鹤鸣茶社、宽窄巷子内找店、地铁导航和完整 DAY1 重排，同时使用其他城市留出样本。\nOpenSpec Skills 服务于开发；旅行助手运行时 Skill 需要单独实现加载器、工具限制和回归样本。\n",
+  "operationGuidance": [
+    "在当前已授权范围内持续实施；保留已有工作区改动，需求有变化时同步相关规格。",
+    "开始前核对最新 Notion、Git 基线与现有 change，执行与改动风险相称的验证。",
+    "更新任务状态以实际实现和证据为准；未测试、未接入或未部署的部分明确标注。"
+  ],
+  "root": {
+    "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1",
+    "source": "nearest"
+  }
+}

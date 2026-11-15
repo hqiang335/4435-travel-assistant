@@ -1,0 +1,2279 @@
+{
+  "id": "damiao_dishes",
+  "question": "四个人去成都大妙火锅宽窄店，微辣，推荐怎么点菜？请区分这家门店菜单、品牌代表菜和平台建议。",
+  "started_at": "2026-11-14T16:08:27.944Z",
+  "page_errors": [],
+  "assistant_requests": [
+    {
+      "at": "2026-11-14T16:08:32.180Z",
+      "method": "POST",
+      "pathname": "/api/assistant",
+      "body": {
+        "question": "四个人去成都大妙火锅宽窄店，微辣，推荐怎么点菜？请区分这家门店菜单、品牌代表菜和平台建议。",
+        "trip": {
+          "schema": 2,
+          "id": "ff6bd602-8d4e-4dda-a5ef-ae4bfbada6b7",
+          "version": 1,
+          "city": "成都",
+          "timezone": "Asia/Shanghai",
+          "currency": "CNY",
+          "title": "成都 · 1天行程",
+          "party": 4,
+          "budget": 600,
+          "budget_scope": "per_person_excluding_intercity",
+          "day": 1,
+          "days": [
+            {
+              "day": 1,
+              "date": "2026-11-21",
+              "start": 540,
+              "end": 1080
+            }
+          ],
+          "place_refs": {},
+          "favorites": [],
+          "activities": [],
+          "paid": [],
+          "expenses": [],
+          "route_source": "amap",
+          "date_source": "user_confirmed"
+        },
+        "day": 1,
+        "scope": {
+          "type": "day",
+          "day": 1
+        },
+        "memory": {
+          "revision": 0,
+          "items": [],
+          "summary_state": {
+            "covered_messages": {
+              "from": 0,
+              "to": 0
+            },
+            "source_message_ids": [
+              "6ff4e49a-d005-489f-b507-0d55b86cc016"
+            ],
+            "confirmed_constraints": [],
+            "negative_constraints": [],
+            "preferences": [],
+            "selected_entities": [],
+            "decisions": [],
+            "open_questions": []
+          },
+          "summary": [],
+          "history": [
+            {
+              "role": "user",
+              "content": "四个人去成都大妙火锅宽窄店，微辣，推荐怎么点菜？请区分这家门店菜单、品牌代表菜和平台建议。",
+              "scope": {
+                "type": "day",
+                "day": 1
+              }
+            }
+          ]
+        },
+        "recent_places": [],
+        "exclude_ids": []
+      }
+    }
+  ],
+  "status": "checks_passed_requires_content_review",
+  "trip_before": {
+    "schema": 2,
+    "id": "ff6bd602-8d4e-4dda-a5ef-ae4bfbada6b7",
+    "version": 1,
+    "city": "成都",
+    "timezone": "Asia/Shanghai",
+    "currency": "CNY",
+    "title": "成都 · 1天行程",
+    "party": 4,
+    "budget": 600,
+    "budget_scope": "per_person_excluding_intercity",
+    "day": 1,
+    "days": [
+      {
+        "day": 1,
+        "date": "2026-11-21",
+        "start": 540,
+        "end": 1080
+      }
+    ],
+    "place_refs": {},
+    "favorites": [],
+    "activities": [],
+    "paid": [],
+    "expenses": [],
+    "route_source": "amap",
+    "date_source": "user_confirmed"
+  },
+  "ui_scope": "day-1",
+  "http_status": 200,
+  "content_type": "application/x-ndjson; charset=utf-8",
+  "elapsed_ms": 33424,
+  "response_ndjson_file": "damiao_dishes-response.ndjson",
+  "events": [
+    {
+      "type": "progress",
+      "label": "正在理解这次旅行安排"
+    },
+    {
+      "type": "progress",
+      "label": "正在核对门店与景点资料"
+    },
+    {
+      "type": "progress",
+      "label": "正在核对相关规则与门店资料"
+    },
+    {
+      "type": "progress",
+      "label": "正在核对相关规则与门店资料"
+    },
+    {
+      "type": "progress",
+      "label": "已读 3 篇地点原文"
+    },
+    {
+      "type": "result",
+      "result": {
+        "ok": true,
+        "answer": "四个人在宽窄店吃微辣，最稳妥的点法是先按“荤菜打底、素菜穿插、主食收尾”的结构来配，再结合这家店的实际标签和评价做取舍。需要先分清楚三类信息：高德标签和第三方点评里列出的“本店特色美食”只是点单线索，不等于当前门店菜单；供应商AI提到的“品牌代表菜”未经独立核验，只能作为询问方向；已读页面里的用餐反馈才是具体的参考体验。\n\n锅底方面，这家店位于旅游区，有评价提到锅底使用清油而非重口味牛油、辣度有所降低，但川味火锅的爽快滋味依旧。[web-mwgloraq-f18pc-1] 因此点微辣是合理的；高德标签里也有“鸳鸯锅”[amap-place]，如果同桌有人对辣度敏感，可以到店询问是否还能选鸳鸯锅形式。供应商AI称这家店主打18年纯清油锅底、微辣能尝到清油醇厚香气[record-meituan-1uroktu]，这只能作为参考，不能当作当前门店的锅底规则。\n\n荤菜部分，可以优先从高德标签和点评中反复出现的菜品里挑：千层肚、鹅肠、黄喉、毛肚、水晶牛肉、嫩牛肉、虾滑、鸭血都在列[amap-place][web-mwgloraq-f18pc-1]。这些是点单方向，具体是否在售、份量和价格要现场看菜单。有一条点评提到“菜品份量不多，3个人吃四人餐差不多，4个人估计有点不够”[web-mwgloraq-f18pc-1]，所以四个人不要只按四人套餐估算，可以适当加一两道荤菜；另一条点评说“肉很大块，而且酥肉炸的很香”[web-mwgloraq-f18pc-3]，如果喜欢炸物，川味酥肉可以作为小吃方向。供应商AI把雪花肥牛、鳕鱼玫瑰、千层肚、功夫土豆列为“品牌代表菜”[record-meituan-1uroktu]，这些名字可以作为到店询问的参考，但不宜直接说成这家门店当前的招牌或必点。\n\n素菜和主食方面，高德标签里有豆花、担担面、赖汤圆、红糖锅盔[amap-place]，点评里也出现大妙神豆腐/大妙神豆花[web-mwgloraq-f18pc-1][web-mwgloraq-f18pc-3]。豆花类可以作为清口菜，担担面、红糖锅盔这类主食小吃适合最后垫肚子。功夫土豆可以作为素菜里的一个选择方向，但同样要以现场菜单为准，具体口感和涮煮方式建议询问店员。\n\n一个实用的四人微辣搭配思路是：锅底点微辣（或询问鸳鸯锅），荤菜先选3—4道（比如千层肚、鹅肠/黄喉、牛肉类、虾滑或鸭血中的几样），再配1—2道素菜或豆花，最后用担担面或红糖锅盔收尾。如果店员推荐的套餐份量偏小，可以再加一道荤菜。价格方面，有评价提到“价格不便宜，毕竟地段好”[web-mwgloraq-f18pc-1]，高德参考人均120元[amap-place]，但两人实付450元的点评[web-mwgloraq-f18pc-3]说明实际消费会因点菜浮动，预算要留出余量。\n\n是否需要预约：现有资料不能确认这家店必须预约或支持订位，电话028-86251111只证明联系方式存在[amap-place]，不能推出接受订位。如果是2026年11月21日去，建议出发前打电话问一下当天是否建议提前订位、微辣锅底和鸳鸯锅是否可选，以及当天川剧表演时间（历史评价曾提到晚上七点左右有半小时川剧表演[web-mwgloraq-f18pc-1]，但表演时间尚未核实，不能用于安排当天行程）。\n\n**小贴士**\n四人点菜时先按“荤菜3—4道、素菜1—2道、主食小吃收尾”来点，不够再加；点评提示四人餐对4个人可能偏少，不要只按套餐估算。到店先确认微辣锅底和鸳鸯锅能否选，再问一下当天的表演时间。[web-mwgloraq-f18pc-1]",
+        "sources": [
+          {
+            "id": "amap-place",
+            "label": "大妙火锅(宽窄店) · 高德地图",
+            "provider": "amap",
+            "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+            "checked_at": "2026-11-14T16:08:37.407Z",
+            "kind": "platform_fields"
+          },
+          {
+            "id": "record-meituan-1uroktu",
+            "record_id": "record-meituan-1uroktu",
+            "kind": "supplier_record",
+            "provider": "meituan",
+            "label": "美团生成资料",
+            "url": null,
+            "checked_at": "2026-11-14T16:08:37.407Z",
+            "verified": false
+          },
+          {
+            "id": "web-mwgloraq-f18pc-1",
+            "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+            "provider": "携程",
+            "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+            "published_at": null,
+            "checked_at": "2026-11-14T16:08:51.259Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "大妙火锅(宽窄店)",
+            "kind": "web_passage"
+          },
+          {
+            "id": "web-mwgloraq-f18pc-2",
+            "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+            "provider": "携程",
+            "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+            "published_at": null,
+            "checked_at": "2026-11-14T16:08:51.259Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "大妙火锅(宽窄店)",
+            "kind": "web_passage"
+          },
+          {
+            "id": "web-mwgloraq-f18pc-3",
+            "label": "大妙火锅(宽窄店)",
+            "provider": "携程",
+            "url": "https://you.ctrip.com/food/104/341991.html",
+            "published_at": null,
+            "checked_at": "2026-11-14T16:08:51.259Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "大妙火锅(宽窄店)",
+            "kind": "web_passage"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "supplier_advice",
+            "id": "record-meituan-1uroktu",
+            "record_id": "record-meituan-1uroktu",
+            "provider": "meituan",
+            "queried_at": "2026-11-14T16:08:37.407Z",
+            "text": "为你整理了**大妙火锅·非物质文化遗产（宽窄店）**的四人微辣点菜攻略！这家店主打非遗川剧变脸表演与18年纯清油锅底，微辣口味既能品尝到清油的醇厚香气，又不会过于刺激，非常适合四人聚餐～\n\n[**大妙火锅·非物质文化遗产（宽窄店）**](http://dpurl.cn/39cvMnHz)\n**品牌代表菜**：雪花肥牛（纹理漂亮、入口奶香浓郁）、鳕鱼玫瑰（鳕鱼肉做成玫瑰造型，口感细腻嫩滑）、千层肚（新鲜爽脆、挂汁入味）、功夫土豆（切得极薄，涮烫几秒即熟，爽脆入味）。\n**门店特色菜**：黑毛肚、嫩牛肉、鲜鳝鱼、肥肠、手工豆花、现炸酥肉以及担担面（火锅后吃一碗担担面非常解腻）。\n**四人微辣点菜建议**：建议点1-2份招牌清油锅底；肉类推荐雪花肥牛1份、嫩牛肉/黑毛肚各1份；素菜与特色搭配推荐千层肚1份、功夫土豆1份、手工豆花1份、现炸酥肉1份；主食可加一份担担面，四人微辣搭配荤素均衡，刚好吃得舒服又尽兴。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品与价格请以门店实际菜单为准。店内每晚有川剧变脸等非遗现场表演，建议提前到店占个好位置观赏哦！如果你还想了解宽窄巷子周边的游玩路线或交通指南，随时告诉小团～\n\n</answer>",
+            "sources": [
+              {
+                "id": "supplier-meituan-b95c3b49-c6ec-4372-aa36-00061dead885-1",
+                "label": "dpurl.cn",
+                "provider": "meituan",
+                "url": "http://dpurl.cn/39cvMnHz",
+                "checked_at": "2026-11-14T16:08:37.407Z",
+                "verified": false,
+                "kind": "supplier_link"
+              }
+            ]
+          }
+        ],
+        "supplier_results": [
+          {
+            "provider": "meituan",
+            "status": "ok",
+            "error": null,
+            "metrics": {
+              "elapsed_ms": 13331,
+              "requests": 1
+            },
+            "request_id": "b95c3b49-c6ec-4372-aa36-00061dead885"
+          }
+        ],
+        "research_status": {
+          "articles": [
+            {
+              "id": "web-mwgloraq-f18pc-1",
+              "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+              "provider": "携程",
+              "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+              "published_at": null,
+              "checked_at": "2026-11-14T16:08:51.259Z",
+              "passage": "- 4分 分享餐厅 - 83条点评 | 写点评 - 大妙火锅总是喜欢开在景点旁边,新都的大妙就是在老桂湖公园的大门旁。之前没有吃过,美国第一夫人米歇尔当时到成都就吃的这家,就专门带着... 来自 E12****626 的点评 ## 概览与点评 ## 餐厅介绍 这家店是大妙火锅在宽窄巷子的分店,奥巴马夫人曾经在这里用餐。环境没得说,古色古香中有时尚气息,和宽窄巷子的气质很搭。火可能因为在旅游区,所以锅底使用了清油而不是重口味的牛油,辣度也有所降低,但川味火锅的爽快滋味依旧,毛肚、鸭血、鹅肠一应俱全。每天晚上七点左右,还有半个小时的川剧表演可看。价格不便宜,毕竟地段好,服务还是挺不错的。 ## 本店特色美食 鲜鸭血 , 草原千层肚 , 香菇酿虾滑 , 大妙神豆腐 , 水晶牛肉 , 雪花肥牛 , 极品毛肚 , 极品猪黄喉 , 传统鸳鸯锅 , 精品鲜鹅肠 , 本味牛肉 , 川味酥肉 , 鹅肠 , 鲜毛肚 , 火锅 , 虾滑 , 大妙神豆花 , 至品猪黄喉 注:地图位置标注仅供参考,具体情况以实际道路标实信息为准。 - 4/5分 - 口味 4.1 - 环境 4.2 - 服务 4.0 - 口味:4 环境:4 服务:4 - 大妙火锅总是喜欢开在景点旁边,新都的大妙就是在老桂湖公园的大门旁。之前没有吃过,美国第一夫人米歇尔当时到成都就吃的这家,就专门带着爸妈一起去。味道还算可以,不是那种又香又麻又辣那种重庆火锅,就是成都这边好多连锁店那种平淡将就的口味。中午去的,人不多,菜品份量不多,3个人吃四人餐差不多,但是4个人估计有点不够。去的时候肥牛没有了,然后换成五花肉,结果五花肉也没了,最后换的酥肉,但是基本全是肥肉,有点失望...不过环境不错,不愧是专门在景点周围开。照片是都快吃完了才想起照的,卖相不怎么好看,刚端上来的时候",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "大妙火锅(宽窄店)"
+            },
+            {
+              "id": "web-mwgloraq-f18pc-2",
+              "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+              "provider": "携程",
+              "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+              "published_at": null,
+              "checked_at": "2026-11-14T16:08:51.259Z",
+              "passage": "/人川菜 距餐厅3.1km 马旺子·川小馆 2026亚洲100美食必打卡 4.5分 ¥117/人川菜 宫保茄香虾球(3898人推荐) | 百年老店 距餐厅2.7km 成都尼依格罗酒店·玥轩YUE HIN(IFS国际金融中心店) 入选成都高端餐厅榜 4.5分 ¥267/人粤菜 主营传统粤菜,季节变换的菜单充满惊喜 新品 距餐厅7km 成都大鼎世纪大酒店·阳光咖啡厅 单人单次自助早餐 随时退 过期退 周末、法定节假日通用 8.6折 新品 距餐厅7km 成都大鼎世纪大酒店·阳光咖啡厅 单人单次自助早餐 随时退 过期退 周末、法定节假日通用 成都美食必打卡榜,旅行必打卡美食 周边热门推荐 距餐厅3.7km THE BRIDGE 廊桥 成都高端餐厅榜 No.8 4.5分 ¥450/人川菜 距餐厅589m 玉芝兰 2026中国100高端餐厅 4.6分 ¥1916/人川菜 成都超热门火锅店 吃一顿火锅,才算来过成都!城市遍地火锅店,寻找成都火锅天花板,一起看下吧! 距餐厅123m 小龙翻大江文化火锅(宽窄店) 入选成都美食必打卡榜 4.2分 ¥110/人火锅 醇浓锅底喷香诱人,川蜀曲艺精彩纷呈。 边吃火锅边欣赏国粹 距餐厅2.7km 成都尼依格罗酒店·玥轩YUE HIN(IFS国际金融中心店) 入选成都高端餐厅榜 4.5分 ¥267/人粤菜 主营传统粤菜,季节变换的菜单充满惊喜 距餐厅<100m 宽巷子3号 4.5分 ¥298/人川菜 仿古院落赏禅意园林,私房形式呈现新派川菜 距餐厅3.1km 马旺子·川小馆 2026亚洲100美食必打卡 4.5分 ¥117/人川菜 宫保茄香虾球(3898人推荐) | 百年老店 成都必打卡📍宽窄巷子里的大妙火锅太绝了🔥 帕德纳特文征明",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "大妙火锅(宽窄店)"
+            },
+            {
+              "id": "web-mwgloraq-f18pc-3",
+              "label": "大妙火锅(宽窄店)",
+              "provider": "携程",
+              "url": "https://you.ctrip.com/food/104/341991.html",
+              "published_at": null,
+              "checked_at": "2026-11-14T16:08:51.259Z",
+              "passage": "搜索城市/景点/游记/问答/住宿 搜索 我的主页 成都CHENGDU 景点 住宿 美食 购物 游记 当地向导 旅游度假 # 大妙火锅(宽窄店) Da Miao Hotpot (ZhaiXiangZi) 3.4分 118条点评| 写点评 整体味道还不错,但在成都这个美食之都来说,就显得有些普通了,肉很大块,而且酥肉炸的很香,因为开在了宽窄巷子里,人还是很多的,建议下午1点时去吃,人会少很多,价格偏贵,真的偏贵,2个人吃了450块 来自 小只旅行记 的点评 概览与点评 ## 餐厅介绍 这家店是大妙火锅在宽窄巷子的分店,奥巴马夫人曾经在这里用餐。环境没得说,古色古香中有时尚气息,和宽窄巷子的气质很搭。火可能因为在旅游区,所以锅底使用了清油而不是重口味的牛油,辣度也有所降低,但川味火锅的爽快滋味依旧,毛肚、鸭血、鹅肠一应俱全。每天晚上七点左右,还有半个小时的川剧表演可看。价格不便宜,毕竟地段好,服务还是挺不错的。 ## 本店特色美食 虾滑,极品猪黄喉,精品鲜鹅肠,草原千层肚,火锅,极品毛肚,水晶牛肉,大妙神豆腐,传统鸳鸯锅,香菇酿虾滑,鲜毛肚,鹅肠,鲜鸭血,本味牛肉,大妙神豆花,雪花肥牛,至品猪黄喉,川味酥肉 查看地图 游友点评(118 条点评) 写点评 3.4/5分 口味3.9 环境3.4 服务2.9 全部(118) ◆ 好评(4) 差评(2) 智能排序 YoYo_3S6C6X9H 王林近携 口味:3环境:3服务:3 青羊区窄巷子11号。挂面牛肉,香菇酿虾滑,极品黄猪狗侯,极品毛肚,澳洲肥牛,宜宾细苕粉,大秒自制火锅,雪花肥牛,有表演,味道不错,边吃边看,不亦乐乎。 2021-02-11 发布点评 有用 YoYo_1P4P6I3D 青栀如初🎉🌹✨💍🎐 口味:4环境:2服务:1 口味还行,服务态度太差了,根本没有人 2020-07-29 发布点评 有用 1-9 / 9条点评 到",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "大妙火锅(宽窄店)"
+            }
+          ],
+          "sources": [
+            {
+              "id": "web-mwgloraq-f18pc-1",
+              "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+              "provider": "携程",
+              "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+              "published_at": null,
+              "checked_at": "2026-11-14T16:08:51.259Z",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "大妙火锅(宽窄店)"
+            },
+            {
+              "id": "web-mwgloraq-f18pc-2",
+              "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+              "provider": "携程",
+              "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+              "published_at": null,
+              "checked_at": "2026-11-14T16:08:51.259Z",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "大妙火锅(宽窄店)"
+            },
+            {
+              "id": "web-mwgloraq-f18pc-3",
+              "label": "大妙火锅(宽窄店)",
+              "provider": "携程",
+              "url": "https://you.ctrip.com/food/104/341991.html",
+              "published_at": null,
+              "checked_at": "2026-11-14T16:08:51.259Z",
+              "retrieval_kind": "read_content",
+              "publisher_type": "unverified",
+              "publisher_verified": false,
+              "source_kind": "web_passage",
+              "verification_status": "unverified",
+              "entity_name": "大妙火锅(宽窄店)"
+            }
+          ],
+          "research_reason": "basis_verification",
+          "errors": []
+        },
+        "routing": {
+          "version": "supplier-routing/2.0.0",
+          "strategy": "domain",
+          "domain": "food",
+          "required_topics": [
+            "dishes"
+          ],
+          "initial_providers": [
+            "meituan"
+          ],
+          "secondary_provider": "flyai",
+          "available_providers": [
+            "meituan",
+            "flyai"
+          ],
+          "evidence_mode": "live",
+          "supplement": {
+            "provider": null,
+            "reason": "no_complementary_content_gap",
+            "topics": [],
+            "status": "not_needed"
+          }
+        },
+        "phase_timings": [
+          {
+            "phase": "base_evidence",
+            "start_ms": 0,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 13331,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 13331,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 13331,
+            "milliseconds": 521,
+            "status": "ok",
+            "reason": "basis_verification",
+            "topics": [
+              "dishes"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 13852,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 13852,
+            "milliseconds": 13578,
+            "status": "ok"
+          }
+        ],
+        "evidence_summary": {
+          "version": "research-evidence/1.2.0",
+          "claims": 34,
+          "gaps": [
+            {
+              "topic": "dishes",
+              "kind": "basis",
+              "reason": "direct_current_evidence_not_verified",
+              "claim_ids": [
+                "claim-soqwpt",
+                "claim-64pywu",
+                "claim-ns2cm8",
+                "claim-13npwzi",
+                "claim-5noq6g",
+                "claim-1wws5v0",
+                "claim-4a3ycu",
+                "claim-1eleaui",
+                "claim-1qaxpis",
+                "claim-14kz4bc",
+                "claim-k704sh",
+                "claim-it13zn",
+                "claim-l3zbj0",
+                "claim-1osfgn5"
+              ]
+            }
+          ],
+          "excluded_count": 4
+        },
+        "writer_trace": {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "usage": {
+            "prompt_tokens": 4860,
+            "completion_tokens": 1075,
+            "total_tokens": 5935,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 3836
+          },
+          "milliseconds": 13578,
+          "composition_milliseconds": 7172,
+          "review": {
+            "version": "answer-evidence-review/1.1.1",
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims",
+              "supplier_generated_material"
+            ],
+            "model_calls": 1,
+            "milliseconds": 6406,
+            "edited_paragraphs": 4,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "usage": {
+              "prompt_tokens": 5064,
+              "completion_tokens": 1571,
+              "total_tokens": 6635,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 4552
+            }
+          },
+          "skill_version": "travel-skills/1.4.0",
+          "calls": [
+            {
+              "role": "researcher",
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "model_calls": 2,
+              "composition_calls": 1,
+              "usage": {
+                "prompt_tokens": 4860,
+                "completion_tokens": 1075,
+                "total_tokens": 5935,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1024
+                },
+                "prompt_cache_hit_tokens": 1024,
+                "prompt_cache_miss_tokens": 3836
+              },
+              "milliseconds": 13578,
+              "composition_milliseconds": 7172,
+              "review": {
+                "version": "answer-evidence-review/1.1.1",
+                "needed": true,
+                "reasons": [
+                  "decision_sensitive_claims",
+                  "supplier_generated_material"
+                ],
+                "model_calls": 1,
+                "milliseconds": 6406,
+                "edited_paragraphs": 4,
+                "syntax_repaired": false,
+                "contact_corrections": 0,
+                "usage": {
+                  "prompt_tokens": 5064,
+                  "completion_tokens": 1571,
+                  "total_tokens": 6635,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 512
+                  },
+                  "prompt_cache_hit_tokens": 512,
+                  "prompt_cache_miss_tokens": 4552
+                }
+              },
+              "skill_version": "travel-skills/1.4.0"
+            }
+          ]
+        },
+        "trace": {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "usage": {
+            "prompt_tokens": 4860,
+            "completion_tokens": 1075,
+            "total_tokens": 5935,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 3836
+          },
+          "milliseconds": 13578,
+          "composition_milliseconds": 7172,
+          "review": {
+            "version": "answer-evidence-review/1.1.1",
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims",
+              "supplier_generated_material"
+            ],
+            "model_calls": 1,
+            "milliseconds": 6406,
+            "edited_paragraphs": 4,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "usage": {
+              "prompt_tokens": 5064,
+              "completion_tokens": 1571,
+              "total_tokens": 6635,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 4552
+            }
+          },
+          "skill_version": "travel-skills/1.4.0",
+          "calls": [
+            {
+              "role": "researcher",
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "model_calls": 2,
+              "composition_calls": 1,
+              "usage": {
+                "prompt_tokens": 4860,
+                "completion_tokens": 1075,
+                "total_tokens": 5935,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1024
+                },
+                "prompt_cache_hit_tokens": 1024,
+                "prompt_cache_miss_tokens": 3836
+              },
+              "milliseconds": 13578,
+              "composition_milliseconds": 7172,
+              "review": {
+                "version": "answer-evidence-review/1.1.1",
+                "needed": true,
+                "reasons": [
+                  "decision_sensitive_claims",
+                  "supplier_generated_material"
+                ],
+                "model_calls": 1,
+                "milliseconds": 6406,
+                "edited_paragraphs": 4,
+                "syntax_repaired": false,
+                "contact_corrections": 0,
+                "usage": {
+                  "prompt_tokens": 5064,
+                  "completion_tokens": 1571,
+                  "total_tokens": 6635,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 512
+                  },
+                  "prompt_cache_hit_tokens": 512,
+                  "prompt_cache_miss_tokens": 4552
+                }
+              },
+              "skill_version": "travel-skills/1.4.0"
+            }
+          ]
+        },
+        "place": {
+          "provider": "amap",
+          "provider_id": "B001C8P4OQ",
+          "name": "大妙火锅(宽窄店)",
+          "city": "成都市",
+          "city_match": true,
+          "city_code": "028",
+          "address": "窄巷子11号(东广场入口50米)",
+          "district": "青羊区",
+          "location": {
+            "longitude": 104.054522,
+            "latitude": 30.662799,
+            "coordinate_system": "GCJ-02"
+          },
+          "category": "餐饮服务;中餐厅;火锅店",
+          "typecode": "050117",
+          "rating": 4.6,
+          "average_spend": 120,
+          "photos": [
+            {
+              "url": "https://aos-comment.amap.com/B001C8P4OQ/comment/2ee8812d0ea756b93a252bddba9077df_2048_2048_80.jpg",
+              "title": ""
+            },
+            {
+              "url": "https://aos-comment.amap.com/comment/content_service__1771597281015_84174535_1771597285271_61434062.jpg",
+              "title": ""
+            },
+            {
+              "url": "https://aos-comment.amap.com/B001C8P4OQ/comment/content_media_external_file_10494_1771727266805_99495574.jpg",
+              "title": ""
+            }
+          ],
+          "opening_hours": "11:00-22:00",
+          "opening_today": "11:00-22:00",
+          "opening_week": "周一至周日 11:00-22:00",
+          "opening_date": "2026-11-15",
+          "tags": "鹅肠,千层肚,水晶牛肉,黄喉,虾滑,鸭血,鸳鸯锅,黑毛肚,腰片,嫩牛肉,鳝鱼,上位牛肉,豆花,七彩乌鱼卷,担担面,羊肉,赖汤圆,担担面,大妙神豆花,牛肉,红糖锅盔,双人餐",
+          "parent_id": "B001C7YCM4",
+          "distance_m": null,
+          "children": [],
+          "indoor": {
+            "floor": null,
+            "name": null
+          },
+          "navigation": {
+            "entrance": "104.05451,30.662891",
+            "exit": null
+          },
+          "ticket_price": null,
+          "phone": "028-86251111",
+          "website": null,
+          "source": {
+            "provider": "高德地图",
+            "api": "POI v5",
+            "fetched_at": "2026-11-14T16:08:37.407Z",
+            "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+            "attribution": "高德地图",
+            "storage_policy": "session_only_refresh_on_reopen"
+          },
+          "missing_fields": [
+            "ticket_price",
+            "website"
+          ],
+          "content": {
+            "status": "not_verified",
+            "summary": null,
+            "facts": [],
+            "sources": [],
+            "missing": [
+              "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+            ],
+            "external_links": [
+              {
+                "label": "高德App打开",
+                "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=1",
+                "kind": "map_app",
+                "hint": "尝试调起；也可按网页引导继续"
+              },
+              {
+                "label": "高德网页",
+                "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+                "kind": "map_web",
+                "hint": "网页后备，平台可能要求验证"
+              }
+            ],
+            "rating": {
+              "provider": "高德地图",
+              "value": 4.6,
+              "scale_max": 5,
+              "count": null,
+              "source_url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+              "checked_at": "2026-11-14T16:08:37.407Z"
+            },
+            "reviews": {
+              "status": "unsupported",
+              "items": [],
+              "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+            },
+            "questions": [
+              "价格范围如何？",
+              "需要订位吗？",
+              "有什么特色？",
+              "营业到几点？",
+              "附近有什么值得逛的？"
+            ]
+          }
+        },
+        "visit_date": "2026-11-21",
+        "articles": [
+          {
+            "id": "web-mwgloraq-f18pc-1",
+            "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+            "provider": "携程",
+            "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+            "published_at": null,
+            "checked_at": "2026-11-14T16:08:51.259Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "大妙火锅(宽窄店)"
+          },
+          {
+            "id": "web-mwgloraq-f18pc-2",
+            "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+            "provider": "携程",
+            "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+            "published_at": null,
+            "checked_at": "2026-11-14T16:08:51.259Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "大妙火锅(宽窄店)"
+          },
+          {
+            "id": "web-mwgloraq-f18pc-3",
+            "label": "大妙火锅(宽窄店)",
+            "provider": "携程",
+            "url": "https://you.ctrip.com/food/104/341991.html",
+            "published_at": null,
+            "checked_at": "2026-11-14T16:08:51.259Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "大妙火锅(宽窄店)"
+          }
+        ],
+        "links": [
+          {
+            "label": "高德App打开",
+            "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=1",
+            "kind": "map_app",
+            "hint": "尝试调起；也可按网页引导继续"
+          },
+          {
+            "label": "高德网页",
+            "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+            "kind": "map_web",
+            "hint": "网页后备，平台可能要求验证"
+          }
+        ],
+        "task": {
+          "city": "成都",
+          "answer_kind": "dishes",
+          "topics": [
+            "四人点菜推荐",
+            "微辣锅底与菜品搭配",
+            "区分门店菜单、品牌代表菜与平台建议"
+          ],
+          "intent": "place",
+          "day": 1,
+          "anchor": "大妙火锅(宽窄店)",
+          "kinds": [
+            "restaurant",
+            "food"
+          ],
+          "scope": "inside",
+          "keyword": "",
+          "budget": null,
+          "exclude_terms": [],
+          "change_choices": false,
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "operation": "reorder",
+          "target": null,
+          "new_place": null,
+          "first_stop": null,
+          "minutes": null,
+          "clarification": null,
+          "resolved_question": "四个人去成都大妙火锅宽窄店，微辣，推荐怎么点菜？请区分这家门店菜单、品牌代表菜和平台建议。"
+        },
+        "observability": {
+          "trace": [
+            {
+              "role": "coordinator",
+              "model": "deepseek-flash",
+              "skill": "travel-skills/1.4.0",
+              "milliseconds": 1434,
+              "usage": {
+                "prompt_tokens": 1381,
+                "completion_tokens": 174,
+                "total_tokens": 1555,
+                "prompt_tokens_details": {
+                  "cached_tokens": 896
+                },
+                "prompt_cache_hit_tokens": 896,
+                "prompt_cache_miss_tokens": 485
+              },
+              "finish_reason": "stop"
+            },
+            {
+              "provider": "amap",
+              "path": "/v3/place/text",
+              "attempt": 1
+            },
+            {
+              "tool": "resolve_places",
+              "input": {
+                "city": "成都",
+                "text": "大妙火锅(宽窄店)"
+              },
+              "status": "ok",
+              "milliseconds": 1855
+            },
+            {
+              "provider": "amap",
+              "path": "/v5/place/detail",
+              "attempt": 1
+            },
+            {
+              "tool": "get_place_details",
+              "input": {
+                "city": "成都",
+                "provider_id": "B001C8P4OQ"
+              },
+              "status": "ok",
+              "milliseconds": 1749
+            },
+            {
+              "phase": "base_evidence",
+              "start_ms": 0,
+              "milliseconds": 0,
+              "status": "ok"
+            },
+            {
+              "tool": "supplier_meituan",
+              "input": {
+                "city": "成都",
+                "scope": "place",
+                "topics": [
+                  "四人点菜推荐",
+                  "微辣锅底与菜品搭配",
+                  "区分门店菜单、品牌代表菜与平台建议"
+                ]
+              },
+              "status": "ok",
+              "milliseconds": 13331
+            },
+            {
+              "phase": "primary_suppliers",
+              "start_ms": 0,
+              "milliseconds": 13331,
+              "status": "ok",
+              "providers": [
+                "meituan"
+              ]
+            },
+            {
+              "phase": "evidence_selection",
+              "start_ms": 13331,
+              "milliseconds": 0,
+              "status": "ok"
+            },
+            {
+              "tool": "research_web",
+              "input": {
+                "host": "api.deepseek.com"
+              },
+              "status": "ok",
+              "milliseconds": 517
+            },
+            {
+              "phase": "web_supplement",
+              "start_ms": 13331,
+              "milliseconds": 521,
+              "status": "ok",
+              "reason": "basis_verification",
+              "topics": [
+                "dishes"
+              ]
+            },
+            {
+              "phase": "evidence_selection",
+              "start_ms": 13852,
+              "milliseconds": 0,
+              "status": "ok"
+            },
+            {
+              "role": "researcher",
+              "model": "deepseek-flash",
+              "skill": "travel-skills/1.4.0",
+              "milliseconds": 7172,
+              "usage": {
+                "prompt_tokens": 4860,
+                "completion_tokens": 1075,
+                "total_tokens": 5935,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1024
+                },
+                "prompt_cache_hit_tokens": 1024,
+                "prompt_cache_miss_tokens": 3836
+              },
+              "finish_reason": "stop"
+            },
+            {
+              "role": "researcher_review",
+              "model": "deepseek-flash",
+              "skill": "travel-skills/1.4.0",
+              "milliseconds": 6406,
+              "usage": {
+                "prompt_tokens": 5064,
+                "completion_tokens": 1571,
+                "total_tokens": 6635,
+                "prompt_tokens_details": {
+                  "cached_tokens": 512
+                },
+                "prompt_cache_hit_tokens": 512,
+                "prompt_cache_miss_tokens": 4552
+              },
+              "finish_reason": "stop"
+            },
+            {
+              "phase": "writer",
+              "start_ms": 13852,
+              "milliseconds": 13578,
+              "status": "ok"
+            }
+          ],
+          "usage": {
+            "input_tokens": 11305,
+            "output_tokens": 2820,
+            "cache_hit_tokens": 2432,
+            "model_calls": 3,
+            "tool_calls": 4,
+            "provider_calls": 2,
+            "web_calls": 1,
+            "supplier_calls": 1
+          },
+          "elapsed_ms": 32468,
+          "skill_version": "travel-skills/1.4.0",
+          "model": "deepseek-flash"
+        },
+        "memory_revision": 0
+      }
+    }
+  ],
+  "result": {
+    "ok": true,
+    "answer": "四个人在宽窄店吃微辣，最稳妥的点法是先按“荤菜打底、素菜穿插、主食收尾”的结构来配，再结合这家店的实际标签和评价做取舍。需要先分清楚三类信息：高德标签和第三方点评里列出的“本店特色美食”只是点单线索，不等于当前门店菜单；供应商AI提到的“品牌代表菜”未经独立核验，只能作为询问方向；已读页面里的用餐反馈才是具体的参考体验。\n\n锅底方面，这家店位于旅游区，有评价提到锅底使用清油而非重口味牛油、辣度有所降低，但川味火锅的爽快滋味依旧。[web-mwgloraq-f18pc-1] 因此点微辣是合理的；高德标签里也有“鸳鸯锅”[amap-place]，如果同桌有人对辣度敏感，可以到店询问是否还能选鸳鸯锅形式。供应商AI称这家店主打18年纯清油锅底、微辣能尝到清油醇厚香气[record-meituan-1uroktu]，这只能作为参考，不能当作当前门店的锅底规则。\n\n荤菜部分，可以优先从高德标签和点评中反复出现的菜品里挑：千层肚、鹅肠、黄喉、毛肚、水晶牛肉、嫩牛肉、虾滑、鸭血都在列[amap-place][web-mwgloraq-f18pc-1]。这些是点单方向，具体是否在售、份量和价格要现场看菜单。有一条点评提到“菜品份量不多，3个人吃四人餐差不多，4个人估计有点不够”[web-mwgloraq-f18pc-1]，所以四个人不要只按四人套餐估算，可以适当加一两道荤菜；另一条点评说“肉很大块，而且酥肉炸的很香”[web-mwgloraq-f18pc-3]，如果喜欢炸物，川味酥肉可以作为小吃方向。供应商AI把雪花肥牛、鳕鱼玫瑰、千层肚、功夫土豆列为“品牌代表菜”[record-meituan-1uroktu]，这些名字可以作为到店询问的参考，但不宜直接说成这家门店当前的招牌或必点。\n\n素菜和主食方面，高德标签里有豆花、担担面、赖汤圆、红糖锅盔[amap-place]，点评里也出现大妙神豆腐/大妙神豆花[web-mwgloraq-f18pc-1][web-mwgloraq-f18pc-3]。豆花类可以作为清口菜，担担面、红糖锅盔这类主食小吃适合最后垫肚子。功夫土豆可以作为素菜里的一个选择方向，但同样要以现场菜单为准，具体口感和涮煮方式建议询问店员。\n\n一个实用的四人微辣搭配思路是：锅底点微辣（或询问鸳鸯锅），荤菜先选3—4道（比如千层肚、鹅肠/黄喉、牛肉类、虾滑或鸭血中的几样），再配1—2道素菜或豆花，最后用担担面或红糖锅盔收尾。如果店员推荐的套餐份量偏小，可以再加一道荤菜。价格方面，有评价提到“价格不便宜，毕竟地段好”[web-mwgloraq-f18pc-1]，高德参考人均120元[amap-place]，但两人实付450元的点评[web-mwgloraq-f18pc-3]说明实际消费会因点菜浮动，预算要留出余量。\n\n是否需要预约：现有资料不能确认这家店必须预约或支持订位，电话028-86251111只证明联系方式存在[amap-place]，不能推出接受订位。如果是2026年11月21日去，建议出发前打电话问一下当天是否建议提前订位、微辣锅底和鸳鸯锅是否可选，以及当天川剧表演时间（历史评价曾提到晚上七点左右有半小时川剧表演[web-mwgloraq-f18pc-1]，但表演时间尚未核实，不能用于安排当天行程）。\n\n**小贴士**\n四人点菜时先按“荤菜3—4道、素菜1—2道、主食小吃收尾”来点，不够再加；点评提示四人餐对4个人可能偏少，不要只按套餐估算。到店先确认微辣锅底和鸳鸯锅能否选，再问一下当天的表演时间。[web-mwgloraq-f18pc-1]",
+    "sources": [
+      {
+        "id": "amap-place",
+        "label": "大妙火锅(宽窄店) · 高德地图",
+        "provider": "amap",
+        "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+        "checked_at": "2026-11-14T16:08:37.407Z",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "record-meituan-1uroktu",
+        "record_id": "record-meituan-1uroktu",
+        "kind": "supplier_record",
+        "provider": "meituan",
+        "label": "美团生成资料",
+        "url": null,
+        "checked_at": "2026-11-14T16:08:37.407Z",
+        "verified": false
+      },
+      {
+        "id": "web-mwgloraq-f18pc-1",
+        "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+        "published_at": null,
+        "checked_at": "2026-11-14T16:08:51.259Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "大妙火锅(宽窄店)",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mwgloraq-f18pc-2",
+        "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+        "provider": "携程",
+        "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+        "published_at": null,
+        "checked_at": "2026-11-14T16:08:51.259Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "大妙火锅(宽窄店)",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mwgloraq-f18pc-3",
+        "label": "大妙火锅(宽窄店)",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/food/104/341991.html",
+        "published_at": null,
+        "checked_at": "2026-11-14T16:08:51.259Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "大妙火锅(宽窄店)",
+        "kind": "web_passage"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "id": "record-meituan-1uroktu",
+        "record_id": "record-meituan-1uroktu",
+        "provider": "meituan",
+        "queried_at": "2026-11-14T16:08:37.407Z",
+        "text": "为你整理了**大妙火锅·非物质文化遗产（宽窄店）**的四人微辣点菜攻略！这家店主打非遗川剧变脸表演与18年纯清油锅底，微辣口味既能品尝到清油的醇厚香气，又不会过于刺激，非常适合四人聚餐～\n\n[**大妙火锅·非物质文化遗产（宽窄店）**](http://dpurl.cn/39cvMnHz)\n**品牌代表菜**：雪花肥牛（纹理漂亮、入口奶香浓郁）、鳕鱼玫瑰（鳕鱼肉做成玫瑰造型，口感细腻嫩滑）、千层肚（新鲜爽脆、挂汁入味）、功夫土豆（切得极薄，涮烫几秒即熟，爽脆入味）。\n**门店特色菜**：黑毛肚、嫩牛肉、鲜鳝鱼、肥肠、手工豆花、现炸酥肉以及担担面（火锅后吃一碗担担面非常解腻）。\n**四人微辣点菜建议**：建议点1-2份招牌清油锅底；肉类推荐雪花肥牛1份、嫩牛肉/黑毛肚各1份；素菜与特色搭配推荐千层肚1份、功夫土豆1份、手工豆花1份、现炸酥肉1份；主食可加一份担担面，四人微辣搭配荤素均衡，刚好吃得舒服又尽兴。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品与价格请以门店实际菜单为准。店内每晚有川剧变脸等非遗现场表演，建议提前到店占个好位置观赏哦！如果你还想了解宽窄巷子周边的游玩路线或交通指南，随时告诉小团～\n\n</answer>",
+        "sources": [
+          {
+            "id": "supplier-meituan-b95c3b49-c6ec-4372-aa36-00061dead885-1",
+            "label": "dpurl.cn",
+            "provider": "meituan",
+            "url": "http://dpurl.cn/39cvMnHz",
+            "checked_at": "2026-11-14T16:08:37.407Z",
+            "verified": false,
+            "kind": "supplier_link"
+          }
+        ]
+      }
+    ],
+    "supplier_results": [
+      {
+        "provider": "meituan",
+        "status": "ok",
+        "error": null,
+        "metrics": {
+          "elapsed_ms": 13331,
+          "requests": 1
+        },
+        "request_id": "b95c3b49-c6ec-4372-aa36-00061dead885"
+      }
+    ],
+    "research_status": {
+      "articles": [
+        {
+          "id": "web-mwgloraq-f18pc-1",
+          "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "passage": "- 4分 分享餐厅 - 83条点评 | 写点评 - 大妙火锅总是喜欢开在景点旁边,新都的大妙就是在老桂湖公园的大门旁。之前没有吃过,美国第一夫人米歇尔当时到成都就吃的这家,就专门带着... 来自 E12****626 的点评 ## 概览与点评 ## 餐厅介绍 这家店是大妙火锅在宽窄巷子的分店,奥巴马夫人曾经在这里用餐。环境没得说,古色古香中有时尚气息,和宽窄巷子的气质很搭。火可能因为在旅游区,所以锅底使用了清油而不是重口味的牛油,辣度也有所降低,但川味火锅的爽快滋味依旧,毛肚、鸭血、鹅肠一应俱全。每天晚上七点左右,还有半个小时的川剧表演可看。价格不便宜,毕竟地段好,服务还是挺不错的。 ## 本店特色美食 鲜鸭血 , 草原千层肚 , 香菇酿虾滑 , 大妙神豆腐 , 水晶牛肉 , 雪花肥牛 , 极品毛肚 , 极品猪黄喉 , 传统鸳鸯锅 , 精品鲜鹅肠 , 本味牛肉 , 川味酥肉 , 鹅肠 , 鲜毛肚 , 火锅 , 虾滑 , 大妙神豆花 , 至品猪黄喉 注:地图位置标注仅供参考,具体情况以实际道路标实信息为准。 - 4/5分 - 口味 4.1 - 环境 4.2 - 服务 4.0 - 口味:4 环境:4 服务:4 - 大妙火锅总是喜欢开在景点旁边,新都的大妙就是在老桂湖公园的大门旁。之前没有吃过,美国第一夫人米歇尔当时到成都就吃的这家,就专门带着爸妈一起去。味道还算可以,不是那种又香又麻又辣那种重庆火锅,就是成都这边好多连锁店那种平淡将就的口味。中午去的,人不多,菜品份量不多,3个人吃四人餐差不多,但是4个人估计有点不够。去的时候肥牛没有了,然后换成五花肉,结果五花肉也没了,最后换的酥肉,但是基本全是肥肉,有点失望...不过环境不错,不愧是专门在景点周围开。照片是都快吃完了才想起照的,卖相不怎么好看,刚端上来的时候",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        },
+        {
+          "id": "web-mwgloraq-f18pc-2",
+          "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+          "provider": "携程",
+          "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "passage": "/人川菜 距餐厅3.1km 马旺子·川小馆 2026亚洲100美食必打卡 4.5分 ¥117/人川菜 宫保茄香虾球(3898人推荐) | 百年老店 距餐厅2.7km 成都尼依格罗酒店·玥轩YUE HIN(IFS国际金融中心店) 入选成都高端餐厅榜 4.5分 ¥267/人粤菜 主营传统粤菜,季节变换的菜单充满惊喜 新品 距餐厅7km 成都大鼎世纪大酒店·阳光咖啡厅 单人单次自助早餐 随时退 过期退 周末、法定节假日通用 8.6折 新品 距餐厅7km 成都大鼎世纪大酒店·阳光咖啡厅 单人单次自助早餐 随时退 过期退 周末、法定节假日通用 成都美食必打卡榜,旅行必打卡美食 周边热门推荐 距餐厅3.7km THE BRIDGE 廊桥 成都高端餐厅榜 No.8 4.5分 ¥450/人川菜 距餐厅589m 玉芝兰 2026中国100高端餐厅 4.6分 ¥1916/人川菜 成都超热门火锅店 吃一顿火锅,才算来过成都!城市遍地火锅店,寻找成都火锅天花板,一起看下吧! 距餐厅123m 小龙翻大江文化火锅(宽窄店) 入选成都美食必打卡榜 4.2分 ¥110/人火锅 醇浓锅底喷香诱人,川蜀曲艺精彩纷呈。 边吃火锅边欣赏国粹 距餐厅2.7km 成都尼依格罗酒店·玥轩YUE HIN(IFS国际金融中心店) 入选成都高端餐厅榜 4.5分 ¥267/人粤菜 主营传统粤菜,季节变换的菜单充满惊喜 距餐厅<100m 宽巷子3号 4.5分 ¥298/人川菜 仿古院落赏禅意园林,私房形式呈现新派川菜 距餐厅3.1km 马旺子·川小馆 2026亚洲100美食必打卡 4.5分 ¥117/人川菜 宫保茄香虾球(3898人推荐) | 百年老店 成都必打卡📍宽窄巷子里的大妙火锅太绝了🔥 帕德纳特文征明",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        },
+        {
+          "id": "web-mwgloraq-f18pc-3",
+          "label": "大妙火锅(宽窄店)",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/104/341991.html",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "passage": "搜索城市/景点/游记/问答/住宿 搜索 我的主页 成都CHENGDU 景点 住宿 美食 购物 游记 当地向导 旅游度假 # 大妙火锅(宽窄店) Da Miao Hotpot (ZhaiXiangZi) 3.4分 118条点评| 写点评 整体味道还不错,但在成都这个美食之都来说,就显得有些普通了,肉很大块,而且酥肉炸的很香,因为开在了宽窄巷子里,人还是很多的,建议下午1点时去吃,人会少很多,价格偏贵,真的偏贵,2个人吃了450块 来自 小只旅行记 的点评 概览与点评 ## 餐厅介绍 这家店是大妙火锅在宽窄巷子的分店,奥巴马夫人曾经在这里用餐。环境没得说,古色古香中有时尚气息,和宽窄巷子的气质很搭。火可能因为在旅游区,所以锅底使用了清油而不是重口味的牛油,辣度也有所降低,但川味火锅的爽快滋味依旧,毛肚、鸭血、鹅肠一应俱全。每天晚上七点左右,还有半个小时的川剧表演可看。价格不便宜,毕竟地段好,服务还是挺不错的。 ## 本店特色美食 虾滑,极品猪黄喉,精品鲜鹅肠,草原千层肚,火锅,极品毛肚,水晶牛肉,大妙神豆腐,传统鸳鸯锅,香菇酿虾滑,鲜毛肚,鹅肠,鲜鸭血,本味牛肉,大妙神豆花,雪花肥牛,至品猪黄喉,川味酥肉 查看地图 游友点评(118 条点评) 写点评 3.4/5分 口味3.9 环境3.4 服务2.9 全部(118) ◆ 好评(4) 差评(2) 智能排序 YoYo_3S6C6X9H 王林近携 口味:3环境:3服务:3 青羊区窄巷子11号。挂面牛肉,香菇酿虾滑,极品黄猪狗侯,极品毛肚,澳洲肥牛,宜宾细苕粉,大秒自制火锅,雪花肥牛,有表演,味道不错,边吃边看,不亦乐乎。 2021-02-11 发布点评 有用 YoYo_1P4P6I3D 青栀如初🎉🌹✨💍🎐 口味:4环境:2服务:1 口味还行,服务态度太差了,根本没有人 2020-07-29 发布点评 有用 1-9 / 9条点评 到",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        }
+      ],
+      "sources": [
+        {
+          "id": "web-mwgloraq-f18pc-1",
+          "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        },
+        {
+          "id": "web-mwgloraq-f18pc-2",
+          "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+          "provider": "携程",
+          "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        },
+        {
+          "id": "web-mwgloraq-f18pc-3",
+          "label": "大妙火锅(宽窄店)",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/104/341991.html",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        }
+      ],
+      "research_reason": "basis_verification",
+      "errors": []
+    },
+    "routing": {
+      "version": "supplier-routing/2.0.0",
+      "strategy": "domain",
+      "domain": "food",
+      "required_topics": [
+        "dishes"
+      ],
+      "initial_providers": [
+        "meituan"
+      ],
+      "secondary_provider": "flyai",
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": null,
+        "reason": "no_complementary_content_gap",
+        "topics": [],
+        "status": "not_needed"
+      }
+    },
+    "phase_timings": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 0,
+        "milliseconds": 13331,
+        "status": "ok",
+        "providers": [
+          "meituan"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 13331,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 13331,
+        "milliseconds": 521,
+        "status": "ok",
+        "reason": "basis_verification",
+        "topics": [
+          "dishes"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 13852,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 13852,
+        "milliseconds": 13578,
+        "status": "ok"
+      }
+    ],
+    "evidence_summary": {
+      "version": "research-evidence/1.2.0",
+      "claims": 34,
+      "gaps": [
+        {
+          "topic": "dishes",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-soqwpt",
+            "claim-64pywu",
+            "claim-ns2cm8",
+            "claim-13npwzi",
+            "claim-5noq6g",
+            "claim-1wws5v0",
+            "claim-4a3ycu",
+            "claim-1eleaui",
+            "claim-1qaxpis",
+            "claim-14kz4bc",
+            "claim-k704sh",
+            "claim-it13zn",
+            "claim-l3zbj0",
+            "claim-1osfgn5"
+          ]
+        }
+      ],
+      "excluded_count": 4
+    },
+    "writer_trace": {
+      "role": "researcher",
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "model_calls": 2,
+      "composition_calls": 1,
+      "usage": {
+        "prompt_tokens": 4860,
+        "completion_tokens": 1075,
+        "total_tokens": 5935,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 3836
+      },
+      "milliseconds": 13578,
+      "composition_milliseconds": 7172,
+      "review": {
+        "version": "answer-evidence-review/1.1.1",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "supplier_generated_material"
+        ],
+        "model_calls": 1,
+        "milliseconds": 6406,
+        "edited_paragraphs": 4,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "usage": {
+          "prompt_tokens": 5064,
+          "completion_tokens": 1571,
+          "total_tokens": 6635,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 4552
+        }
+      },
+      "skill_version": "travel-skills/1.4.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "usage": {
+            "prompt_tokens": 4860,
+            "completion_tokens": 1075,
+            "total_tokens": 5935,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 3836
+          },
+          "milliseconds": 13578,
+          "composition_milliseconds": 7172,
+          "review": {
+            "version": "answer-evidence-review/1.1.1",
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims",
+              "supplier_generated_material"
+            ],
+            "model_calls": 1,
+            "milliseconds": 6406,
+            "edited_paragraphs": 4,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "usage": {
+              "prompt_tokens": 5064,
+              "completion_tokens": 1571,
+              "total_tokens": 6635,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 4552
+            }
+          },
+          "skill_version": "travel-skills/1.4.0"
+        }
+      ]
+    },
+    "trace": {
+      "role": "researcher",
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "model_calls": 2,
+      "composition_calls": 1,
+      "usage": {
+        "prompt_tokens": 4860,
+        "completion_tokens": 1075,
+        "total_tokens": 5935,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 3836
+      },
+      "milliseconds": 13578,
+      "composition_milliseconds": 7172,
+      "review": {
+        "version": "answer-evidence-review/1.1.1",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "supplier_generated_material"
+        ],
+        "model_calls": 1,
+        "milliseconds": 6406,
+        "edited_paragraphs": 4,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "usage": {
+          "prompt_tokens": 5064,
+          "completion_tokens": 1571,
+          "total_tokens": 6635,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 4552
+        }
+      },
+      "skill_version": "travel-skills/1.4.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "usage": {
+            "prompt_tokens": 4860,
+            "completion_tokens": 1075,
+            "total_tokens": 5935,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 3836
+          },
+          "milliseconds": 13578,
+          "composition_milliseconds": 7172,
+          "review": {
+            "version": "answer-evidence-review/1.1.1",
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims",
+              "supplier_generated_material"
+            ],
+            "model_calls": 1,
+            "milliseconds": 6406,
+            "edited_paragraphs": 4,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "usage": {
+              "prompt_tokens": 5064,
+              "completion_tokens": 1571,
+              "total_tokens": 6635,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 4552
+            }
+          },
+          "skill_version": "travel-skills/1.4.0"
+        }
+      ]
+    },
+    "place": {
+      "provider": "amap",
+      "provider_id": "B001C8P4OQ",
+      "name": "大妙火锅(宽窄店)",
+      "city": "成都市",
+      "city_match": true,
+      "city_code": "028",
+      "address": "窄巷子11号(东广场入口50米)",
+      "district": "青羊区",
+      "location": {
+        "longitude": 104.054522,
+        "latitude": 30.662799,
+        "coordinate_system": "GCJ-02"
+      },
+      "category": "餐饮服务;中餐厅;火锅店",
+      "typecode": "050117",
+      "rating": 4.6,
+      "average_spend": 120,
+      "photos": [
+        {
+          "url": "https://aos-comment.amap.com/B001C8P4OQ/comment/2ee8812d0ea756b93a252bddba9077df_2048_2048_80.jpg",
+          "title": ""
+        },
+        {
+          "url": "https://aos-comment.amap.com/comment/content_service__1771597281015_84174535_1771597285271_61434062.jpg",
+          "title": ""
+        },
+        {
+          "url": "https://aos-comment.amap.com/B001C8P4OQ/comment/content_media_external_file_10494_1771727266805_99495574.jpg",
+          "title": ""
+        }
+      ],
+      "opening_hours": "11:00-22:00",
+      "opening_today": "11:00-22:00",
+      "opening_week": "周一至周日 11:00-22:00",
+      "opening_date": "2026-11-15",
+      "tags": "鹅肠,千层肚,水晶牛肉,黄喉,虾滑,鸭血,鸳鸯锅,黑毛肚,腰片,嫩牛肉,鳝鱼,上位牛肉,豆花,七彩乌鱼卷,担担面,羊肉,赖汤圆,担担面,大妙神豆花,牛肉,红糖锅盔,双人餐",
+      "parent_id": "B001C7YCM4",
+      "distance_m": null,
+      "children": [],
+      "indoor": {
+        "floor": null,
+        "name": null
+      },
+      "navigation": {
+        "entrance": "104.05451,30.662891",
+        "exit": null
+      },
+      "ticket_price": null,
+      "phone": "028-86251111",
+      "website": null,
+      "source": {
+        "provider": "高德地图",
+        "api": "POI v5",
+        "fetched_at": "2026-11-14T16:08:37.407Z",
+        "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+        "attribution": "高德地图",
+        "storage_policy": "session_only_refresh_on_reopen"
+      },
+      "missing_fields": [
+        "ticket_price",
+        "website"
+      ],
+      "content": {
+        "status": "not_verified",
+        "summary": null,
+        "facts": [],
+        "sources": [],
+        "missing": [
+          "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+        ],
+        "external_links": [
+          {
+            "label": "高德App打开",
+            "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=1",
+            "kind": "map_app",
+            "hint": "尝试调起；也可按网页引导继续"
+          },
+          {
+            "label": "高德网页",
+            "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+            "kind": "map_web",
+            "hint": "网页后备，平台可能要求验证"
+          }
+        ],
+        "rating": {
+          "provider": "高德地图",
+          "value": 4.6,
+          "scale_max": 5,
+          "count": null,
+          "source_url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+          "checked_at": "2026-11-14T16:08:37.407Z"
+        },
+        "reviews": {
+          "status": "unsupported",
+          "items": [],
+          "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+        },
+        "questions": [
+          "价格范围如何？",
+          "需要订位吗？",
+          "有什么特色？",
+          "营业到几点？",
+          "附近有什么值得逛的？"
+        ]
+      }
+    },
+    "visit_date": "2026-11-21",
+    "articles": [
+      {
+        "id": "web-mwgloraq-f18pc-1",
+        "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+        "published_at": null,
+        "checked_at": "2026-11-14T16:08:51.259Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "大妙火锅(宽窄店)"
+      },
+      {
+        "id": "web-mwgloraq-f18pc-2",
+        "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+        "provider": "携程",
+        "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+        "published_at": null,
+        "checked_at": "2026-11-14T16:08:51.259Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "大妙火锅(宽窄店)"
+      },
+      {
+        "id": "web-mwgloraq-f18pc-3",
+        "label": "大妙火锅(宽窄店)",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/food/104/341991.html",
+        "published_at": null,
+        "checked_at": "2026-11-14T16:08:51.259Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "大妙火锅(宽窄店)"
+      }
+    ],
+    "links": [
+      {
+        "label": "高德App打开",
+        "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=1",
+        "kind": "map_app",
+        "hint": "尝试调起；也可按网页引导继续"
+      },
+      {
+        "label": "高德网页",
+        "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+        "kind": "map_web",
+        "hint": "网页后备，平台可能要求验证"
+      }
+    ],
+    "task": {
+      "city": "成都",
+      "answer_kind": "dishes",
+      "topics": [
+        "四人点菜推荐",
+        "微辣锅底与菜品搭配",
+        "区分门店菜单、品牌代表菜与平台建议"
+      ],
+      "intent": "place",
+      "day": 1,
+      "anchor": "大妙火锅(宽窄店)",
+      "kinds": [
+        "restaurant",
+        "food"
+      ],
+      "scope": "inside",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "new_place": null,
+      "first_stop": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "四个人去成都大妙火锅宽窄店，微辣，推荐怎么点菜？请区分这家门店菜单、品牌代表菜和平台建议。"
+    },
+    "observability": {
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.4.0",
+          "milliseconds": 1434,
+          "usage": {
+            "prompt_tokens": 1381,
+            "completion_tokens": 174,
+            "total_tokens": 1555,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 485
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "provider": "amap",
+          "path": "/v3/place/text",
+          "attempt": 1
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "成都",
+            "text": "大妙火锅(宽窄店)"
+          },
+          "status": "ok",
+          "milliseconds": 1855
+        },
+        {
+          "provider": "amap",
+          "path": "/v5/place/detail",
+          "attempt": 1
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "成都",
+            "provider_id": "B001C8P4OQ"
+          },
+          "status": "ok",
+          "milliseconds": 1749
+        },
+        {
+          "phase": "base_evidence",
+          "start_ms": 0,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "tool": "supplier_meituan",
+          "input": {
+            "city": "成都",
+            "scope": "place",
+            "topics": [
+              "四人点菜推荐",
+              "微辣锅底与菜品搭配",
+              "区分门店菜单、品牌代表菜与平台建议"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 13331
+        },
+        {
+          "phase": "primary_suppliers",
+          "start_ms": 0,
+          "milliseconds": 13331,
+          "status": "ok",
+          "providers": [
+            "meituan"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 13331,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 517
+        },
+        {
+          "phase": "web_supplement",
+          "start_ms": 13331,
+          "milliseconds": 521,
+          "status": "ok",
+          "reason": "basis_verification",
+          "topics": [
+            "dishes"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 13852,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.4.0",
+          "milliseconds": 7172,
+          "usage": {
+            "prompt_tokens": 4860,
+            "completion_tokens": 1075,
+            "total_tokens": 5935,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 3836
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "role": "researcher_review",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.4.0",
+          "milliseconds": 6406,
+          "usage": {
+            "prompt_tokens": 5064,
+            "completion_tokens": 1571,
+            "total_tokens": 6635,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 4552
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "phase": "writer",
+          "start_ms": 13852,
+          "milliseconds": 13578,
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input_tokens": 11305,
+        "output_tokens": 2820,
+        "cache_hit_tokens": 2432,
+        "model_calls": 3,
+        "tool_calls": 4,
+        "provider_calls": 2,
+        "web_calls": 1,
+        "supplier_calls": 1
+      },
+      "elapsed_ms": 32468,
+      "skill_version": "travel-skills/1.4.0",
+      "model": "deepseek-flash"
+    },
+    "memory_revision": 0
+  },
+  "stream_errors": [],
+  "rendered_answer": [
+    "四个人在宽窄店吃微辣，最稳妥的点法是先按“荤菜打底、素菜穿插、主食收尾”的结构来配，再结合这家店的实际标签和评价做取舍。需要先分清楚三类信息：高德标签和第三方点评里列出的“本店特色美食”只是点单线索，不等于当前门店菜单；供应商AI提到的“品牌代表菜”未经独立核验，只能作为询问方向；已读页面里的用餐反馈才是具体的参考体验。锅底方面，这家店位于旅游区，有评价提到锅底使用清油而非重口味牛油、辣度有所降低，但川味火锅的爽快滋味依旧。[3] 因此点微辣是合理的；高德标签里也有“鸳鸯锅”[1]，如果同桌有人对辣度敏感，可以到店询问是否还能选鸳鸯锅形式。供应商AI称这家店主打18年纯清油锅底、微辣能尝到清油醇厚香气[2]，这只能作为参考，不能当作当前门店的锅底规则。荤菜部分，可以优先从高德标签和点评中反复出现的菜品里挑：千层肚、鹅肠、黄喉、毛肚、水晶牛肉、嫩牛肉、虾滑、鸭血都在列[1][3]。这些是点单方向，具体是否在售、份量和价格要现场看菜单。有一条点评提到“菜品份量不多，3个人吃四人餐差不多，4个人估计有点不够”[3]，所以四个人不要只按四人套餐估算，可以适当加一两道荤菜；另一条点评说“肉很大块，而且酥肉炸的很香”[5]，如果喜欢炸物，川味酥肉可以作为小吃方向。供应商AI把雪花肥牛、鳕鱼玫瑰、千层肚、功夫土豆列为“品牌代表菜”[2]，这些名字可以作为到店询问的参考，但不宜直接说成这家门店当前的招牌或必点。素菜和主食方面，高德标签里有豆花、担担面、赖汤圆、红糖锅盔[1]，点评里也出现大妙神豆腐/大妙神豆花[3][5]。豆花类可以作为清口菜，担担面、红糖锅盔这类主食小吃适合最后垫肚子。功夫土豆可以作为素菜里的一个选择方向，但同样要以现场菜单为准，具体口感和涮煮方式建议询问店员。一个实用的四人微辣搭配思路是：锅底点微辣（或询问鸳鸯锅），荤菜先选3—4道（比如千层肚、鹅肠/黄喉、牛肉类、虾滑或鸭血中的几样），再配1—2道素菜或豆花，最后用担担面或红糖锅盔收尾。如果店员推荐的套餐份量偏小，可以再加一道荤菜。价格方面，有评价提到“价格不便宜，毕竟地段好”[3]，高德参考人均120元[1]，但两人实付450元的点评[5]说明实际消费会因点菜浮动，预算要留出余量。是否需要预约：现有资料不能确认这家店必须预约或支持订位，电话028-86251111只证明联系方式存在[1]，不能推出接受订位。如果是2026年11月21日去，建议出发前打电话问一下当天是否建议提前订位、微辣锅底和鸳鸯锅是否可选，以及当天川剧表演时间（历史评价曾提到晚上七点左右有半小时川剧表演[3]，但表演时间尚未核实，不能用于安排当天行程）。小贴士四人点菜时先按“荤菜3—4道、素菜1—2道、主食小吃收尾”来点，不够再加；点评提示四人餐对4个人可能偏少，不要只按套餐估算。到店先确认微辣锅底和鸳鸯锅能否选，再问一下当天的表演时间。[3]查看资料来源[1] 大妙火锅(宽窄店) · 高德地图[2] 美团生成资料[3] 成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅[4] 成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】[5] 大妙火锅(宽窄店)查看美团提供的建议美团原文 · 查询于 2026/11/15 00:08:37为你整理了**大妙火锅·非物质文化遗产（宽窄店）**的四人微辣点菜攻略！这家店主打非遗川剧变脸表演与18年纯清油锅底，微辣口味既能品尝到清油的醇厚香气，又不会过于刺激，非常适合四人聚餐～\n\n[**大妙火锅·非物质文化遗产（宽窄店）**](http://dpurl.cn/39cvMnHz)\n**品牌代表菜**：雪花肥牛（纹理漂亮、入口奶香浓郁）、鳕鱼玫瑰（鳕鱼肉做成玫瑰造型，口感细腻嫩滑）、千层肚（新鲜爽脆、挂汁入味）、功夫土豆（切得极薄，涮烫几秒即熟，爽脆入味）。\n**门店特色菜**：黑毛肚、嫩牛肉、鲜鳝鱼、肥肠、手工豆花、现炸酥肉以及担担面（火锅后吃一碗担担面非常解腻）。\n**四人微辣点菜建议**：建议点1-2份招牌清油锅底；肉类推荐雪花肥牛1份、嫩牛肉/黑毛肚各1份；素菜与特色搭配推荐千层肚1份、功夫土豆1份、手工豆花1份、现炸酥肉1份；主食可加一份担担面，四人微辣搭配荤素均衡，刚好吃得舒服又尽兴。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品与价格请以门店实际菜单为准。店内每晚有川剧变脸等非遗现场表演，建议提前到店占个好位置观赏哦！如果你还想了解宽窄巷子周边的游玩路线或交通指南，随时告诉小团～\n\n</answer>dpurl.cn ↗查看查询过程正在理解这次旅行安排正在核对门店与景点资料正在核对相关规则与门店资料正在核对相关规则与门店资料已读 3 篇地点原文"
+  ],
+  "render_timing": {
+    "started_at": 3856.5,
+    "first_visible_assistant_text": {
+      "milliseconds": 33408.89999999851,
+      "text": "四个人在宽窄店吃微辣，最稳妥的点法是先按“荤菜打底、素菜穿插、主食收尾”的结构来配，再结合这家店的实际标签和评价做取舍。需要先分清楚三类信息：高德标签和第三方点评里列出的“本店特色美食”只是点单线索，不等于当前门店菜单；供应商AI提到的“品牌代表菜”未经独立核验，只能作为询问方向；已读页面里的用餐反馈才是具体的参考体验。锅底方面，这家店位于旅游区，有评价提到锅底使用清油而非重口味牛油、辣度有所降低，但川味火锅的爽快滋味依旧。[3] 因此点微辣是合理的；高德标签里也有“鸳鸯锅”[1]，如果同桌有人对辣度敏感，可以到店询问是否还能选鸳鸯锅形式。供应商AI称这家店主打18年纯清油锅底、微辣能尝到清油醇厚香气[2]，这只能作为参考，不能当作当前门店的锅底规则。荤菜部分，可以优先从高德标签和点评中反复出现的菜品里挑：千层肚、鹅肠、黄喉、毛肚、水晶牛肉、嫩牛肉、虾滑、鸭血都在列[1][3]。这些是点单方向，具体是否在售、份量和价格要现场看菜单。有一条点评提到“菜品份量不多，3个人吃四人餐差不多，4个人估计有点不够”[3]，所以四个人不要只按四人套餐估算，可以适当加一两道荤菜；另一条点评说“肉很大块，而且酥肉炸的很香”[5]，如果喜欢炸物，川味酥肉可以作为小吃方向。供应商AI把雪花肥牛、鳕鱼玫瑰、千层肚、功夫土豆列为“品牌代表菜”[2]，这些名字可以作为到店询问的参考，但不宜直接说成这家门店当前的招牌或必点。素菜和主食方面，高德标签里有豆花、担担面、赖汤圆、红糖锅盔[1]，点评里也出现大妙神豆腐/大妙神豆花[3][5]。豆花类可以作为清口菜，担担面、红糖锅盔这类主食小吃适合最后垫肚子。功夫土豆可以作为素菜里的一个选择方向，但同样要以现场菜单为准，具体口感和涮煮方式建议询问店员。一个实用的四人微辣搭配思路是：锅底点微辣（或询问鸳鸯锅），荤菜先选3—4道（比如千层肚、鹅肠/黄喉、牛肉类、虾滑或鸭血中的几样），再配1—2道素菜或豆花，最后用担担面或红糖锅盔收尾。如果店员推荐的套餐份量偏小，可以再加一道荤菜。价格方面，有评价提到“价格不便宜，毕竟地段好”[3]，高德参考人均120元[1]，但两人实付450元的点评[5]说明实际消费会因点菜浮动，预算要留出余量。是否需要预约：现有资料不能确认这家店必须预约或支持订位，电话028-86251111只证明联系方式存在[1]，不能推出接受订位。如果是2026年11月21日去，建议出发前打电话问一下当天是否建议提前订位、微辣锅底和鸳鸯锅是否可选，以及当天川剧表演时间（历史评价曾提到晚上七点左右有半小时川剧表演[3]，但表演时间尚未核实，不能用于安排当天行程）。小贴士四人点菜时先按“荤菜3—4道、素菜1—2道、主食小吃收尾”来点，不够再加；点评提示四人餐对4个人可能偏少，不要只按套餐估算。到店先确认微辣锅底和鸳鸯锅能否选，再问一下当天的表演时间。[3]查看资料来源[1] 大妙火锅(宽窄店) · 高德地图[2] 美团生成资料[3] 成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅[4] 成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】[5] 大妙火锅(宽窄店)查看美团提供的建议美团原文 · 查询于 2026/11/15 00:08:37为你整理了**大妙火锅·非物质文化遗产（宽窄店）**的四人微辣点菜攻略！这家店主打非遗川剧变脸表演与18年纯清油锅底，微辣口味既能品尝到清油的醇厚香气，又不会过于刺激，非常适合四人聚餐～\n\n[**大妙火锅·非物质文化遗产（宽窄店）**](http://dpurl.cn/39cvMnHz)\n**品牌代表菜**：雪花肥牛（纹理漂亮、入口奶香浓郁）、鳕鱼玫瑰（鳕鱼肉做成玫瑰造型，口感细腻嫩滑）、千层肚（新鲜爽脆、挂汁入味）、功夫土豆（切得极薄，涮烫几秒即熟，爽脆入味）。\n**门店特色菜**：黑毛肚、嫩牛肉、鲜鳝鱼、肥肠、手工豆花、现炸酥肉以及担担面（火锅后吃一碗担担面非常解腻）。\n**四人微辣点菜建议**：建议点1-2份招牌清油锅底；肉类推荐雪花肥牛1份、嫩牛肉/黑毛肚各1份；素菜与特色搭配推荐千层肚1份、功夫土豆1份、手工豆花1份、现炸酥肉1份；主食可加一份担担面，四人微辣搭配荤素均衡，刚好吃得舒服又尽兴。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品与价格请以门店实际菜单为准。店内每晚有川剧变脸等非遗现场表演，建议提前到店占个好位置观赏哦！如果你还想了解宽窄巷子周边的游玩路线或交通指南，随时告诉小团～\n\n</answer>dpurl.cn ↗查看查询过程正在理解这次旅行安排正在核对门店与景点资料正在核对相关规则与门店资料正在核对相关规则与门店资料已读 3 篇地点原文"
+    }
+  },
+  "ui_status": "",
+  "rendered_supplier_originals": [
+    "为你整理了**大妙火锅·非物质文化遗产（宽窄店）**的四人微辣点菜攻略！这家店主打非遗川剧变脸表演与18年纯清油锅底，微辣口味既能品尝到清油的醇厚香气，又不会过于刺激，非常适合四人聚餐～\n\n[**大妙火锅·非物质文化遗产（宽窄店）**](http://dpurl.cn/39cvMnHz)\n**品牌代表菜**：雪花肥牛（纹理漂亮、入口奶香浓郁）、鳕鱼玫瑰（鳕鱼肉做成玫瑰造型，口感细腻嫩滑）、千层肚（新鲜爽脆、挂汁入味）、功夫土豆（切得极薄，涮烫几秒即熟，爽脆入味）。\n**门店特色菜**：黑毛肚、嫩牛肉、鲜鳝鱼、肥肠、手工豆花、现炸酥肉以及担担面（火锅后吃一碗担担面非常解腻）。\n**四人微辣点菜建议**：建议点1-2份招牌清油锅底；肉类推荐雪花肥牛1份、嫩牛肉/黑毛肚各1份；素菜与特色搭配推荐千层肚1份、功夫土豆1份、手工豆花1份、现炸酥肉1份；主食可加一份担担面，四人微辣搭配荤素均衡，刚好吃得舒服又尽兴。\n\n🔍 **小贴士**：温馨提示：以上点菜建议来源于公开网络数据，仅供参考，具体菜品与价格请以门店实际菜单为准。店内每晚有川剧变脸等非遗现场表演，建议提前到店占个好位置观赏哦！如果你还想了解宽窄巷子周边的游玩路线或交通指南，随时告诉小团～\n\n</answer>"
+  ],
+  "citations": [
+    {
+      "type": "external",
+      "text": "[3]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[1]",
+      "record_id": null,
+      "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+      "matching_record_count": null
+    },
+    {
+      "type": "record",
+      "text": "[2]",
+      "record_id": "record-meituan-1uroktu",
+      "url": null,
+      "matching_record_count": 1
+    },
+    {
+      "type": "external",
+      "text": "[1]",
+      "record_id": null,
+      "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[3]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[3]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[5]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/104/341991.html",
+      "matching_record_count": null
+    },
+    {
+      "type": "record",
+      "text": "[2]",
+      "record_id": "record-meituan-1uroktu",
+      "url": null,
+      "matching_record_count": 1
+    },
+    {
+      "type": "external",
+      "text": "[1]",
+      "record_id": null,
+      "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[3]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[5]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/104/341991.html",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[3]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[1]",
+      "record_id": null,
+      "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[5]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/104/341991.html",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[1]",
+      "record_id": null,
+      "url": "https://uri.amap.com/poidetail?poiid=B001C8P4OQ&src=manxing&callnative=0",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[3]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+      "matching_record_count": null
+    },
+    {
+      "type": "external",
+      "text": "[3]",
+      "record_id": null,
+      "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+      "matching_record_count": null
+    }
+  ],
+  "record_citation_open": {
+    "record_id": "record-meituan-1uroktu",
+    "detail_open": true,
+    "parent_sources_open": true
+  },
+  "supplier_blocks": [
+    {
+      "provider": "meituan",
+      "characters": 538,
+      "queried_at": "2026-11-14T16:08:37.407Z",
+      "source_count": 1
+    }
+  ],
+  "trace_summary": {
+    "usage": {
+      "input_tokens": 11305,
+      "output_tokens": 2820,
+      "cache_hit_tokens": 2432,
+      "model_calls": 3,
+      "tool_calls": 4,
+      "provider_calls": 2,
+      "web_calls": 1,
+      "supplier_calls": 1
+    },
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.4.0",
+        "milliseconds": 1434,
+        "usage": {
+          "prompt_tokens": 1381,
+          "completion_tokens": 174,
+          "total_tokens": 1555,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 485
+        },
+        "finish_reason": "stop"
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "attempt": 1
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "成都",
+          "text": "大妙火锅(宽窄店)"
+        },
+        "status": "ok",
+        "milliseconds": 1855
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/place/detail",
+        "attempt": 1
+      },
+      {
+        "tool": "get_place_details",
+        "input": {
+          "city": "成都",
+          "provider_id": "B001C8P4OQ"
+        },
+        "status": "ok",
+        "milliseconds": 1749
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "成都",
+          "scope": "place",
+          "topics": [
+            "四人点菜推荐",
+            "微辣锅底与菜品搭配",
+            "区分门店菜单、品牌代表菜与平台建议"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 13331
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 0,
+        "milliseconds": 13331,
+        "status": "ok",
+        "providers": [
+          "meituan"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 13331,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 517
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 13331,
+        "milliseconds": 521,
+        "status": "ok",
+        "reason": "basis_verification",
+        "topics": [
+          "dishes"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 13852,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.4.0",
+        "milliseconds": 7172,
+        "usage": {
+          "prompt_tokens": 4860,
+          "completion_tokens": 1075,
+          "total_tokens": 5935,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 3836
+        },
+        "finish_reason": "stop"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.4.0",
+        "milliseconds": 6406,
+        "usage": {
+          "prompt_tokens": 5064,
+          "completion_tokens": 1571,
+          "total_tokens": 6635,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 4552
+        },
+        "finish_reason": "stop"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 13852,
+        "milliseconds": 13578,
+        "status": "ok"
+      }
+    ],
+    "research_status": {
+      "articles": [
+        {
+          "id": "web-mwgloraq-f18pc-1",
+          "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "passage": "- 4分 分享餐厅 - 83条点评 | 写点评 - 大妙火锅总是喜欢开在景点旁边,新都的大妙就是在老桂湖公园的大门旁。之前没有吃过,美国第一夫人米歇尔当时到成都就吃的这家,就专门带着... 来自 E12****626 的点评 ## 概览与点评 ## 餐厅介绍 这家店是大妙火锅在宽窄巷子的分店,奥巴马夫人曾经在这里用餐。环境没得说,古色古香中有时尚气息,和宽窄巷子的气质很搭。火可能因为在旅游区,所以锅底使用了清油而不是重口味的牛油,辣度也有所降低,但川味火锅的爽快滋味依旧,毛肚、鸭血、鹅肠一应俱全。每天晚上七点左右,还有半个小时的川剧表演可看。价格不便宜,毕竟地段好,服务还是挺不错的。 ## 本店特色美食 鲜鸭血 , 草原千层肚 , 香菇酿虾滑 , 大妙神豆腐 , 水晶牛肉 , 雪花肥牛 , 极品毛肚 , 极品猪黄喉 , 传统鸳鸯锅 , 精品鲜鹅肠 , 本味牛肉 , 川味酥肉 , 鹅肠 , 鲜毛肚 , 火锅 , 虾滑 , 大妙神豆花 , 至品猪黄喉 注:地图位置标注仅供参考,具体情况以实际道路标实信息为准。 - 4/5分 - 口味 4.1 - 环境 4.2 - 服务 4.0 - 口味:4 环境:4 服务:4 - 大妙火锅总是喜欢开在景点旁边,新都的大妙就是在老桂湖公园的大门旁。之前没有吃过,美国第一夫人米歇尔当时到成都就吃的这家,就专门带着爸妈一起去。味道还算可以,不是那种又香又麻又辣那种重庆火锅,就是成都这边好多连锁店那种平淡将就的口味。中午去的,人不多,菜品份量不多,3个人吃四人餐差不多,但是4个人估计有点不够。去的时候肥牛没有了,然后换成五花肉,结果五花肉也没了,最后换的酥肉,但是基本全是肥肉,有点失望...不过环境不错,不愧是专门在景点周围开。照片是都快吃完了才想起照的,卖相不怎么好看,刚端上来的时候",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        },
+        {
+          "id": "web-mwgloraq-f18pc-2",
+          "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+          "provider": "携程",
+          "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "passage": "/人川菜 距餐厅3.1km 马旺子·川小馆 2026亚洲100美食必打卡 4.5分 ¥117/人川菜 宫保茄香虾球(3898人推荐) | 百年老店 距餐厅2.7km 成都尼依格罗酒店·玥轩YUE HIN(IFS国际金融中心店) 入选成都高端餐厅榜 4.5分 ¥267/人粤菜 主营传统粤菜,季节变换的菜单充满惊喜 新品 距餐厅7km 成都大鼎世纪大酒店·阳光咖啡厅 单人单次自助早餐 随时退 过期退 周末、法定节假日通用 8.6折 新品 距餐厅7km 成都大鼎世纪大酒店·阳光咖啡厅 单人单次自助早餐 随时退 过期退 周末、法定节假日通用 成都美食必打卡榜,旅行必打卡美食 周边热门推荐 距餐厅3.7km THE BRIDGE 廊桥 成都高端餐厅榜 No.8 4.5分 ¥450/人川菜 距餐厅589m 玉芝兰 2026中国100高端餐厅 4.6分 ¥1916/人川菜 成都超热门火锅店 吃一顿火锅,才算来过成都!城市遍地火锅店,寻找成都火锅天花板,一起看下吧! 距餐厅123m 小龙翻大江文化火锅(宽窄店) 入选成都美食必打卡榜 4.2分 ¥110/人火锅 醇浓锅底喷香诱人,川蜀曲艺精彩纷呈。 边吃火锅边欣赏国粹 距餐厅2.7km 成都尼依格罗酒店·玥轩YUE HIN(IFS国际金融中心店) 入选成都高端餐厅榜 4.5分 ¥267/人粤菜 主营传统粤菜,季节变换的菜单充满惊喜 距餐厅<100m 宽巷子3号 4.5分 ¥298/人川菜 仿古院落赏禅意园林,私房形式呈现新派川菜 距餐厅3.1km 马旺子·川小馆 2026亚洲100美食必打卡 4.5分 ¥117/人川菜 宫保茄香虾球(3898人推荐) | 百年老店 成都必打卡📍宽窄巷子里的大妙火锅太绝了🔥 帕德纳特文征明",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        },
+        {
+          "id": "web-mwgloraq-f18pc-3",
+          "label": "大妙火锅(宽窄店)",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/104/341991.html",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "passage": "搜索城市/景点/游记/问答/住宿 搜索 我的主页 成都CHENGDU 景点 住宿 美食 购物 游记 当地向导 旅游度假 # 大妙火锅(宽窄店) Da Miao Hotpot (ZhaiXiangZi) 3.4分 118条点评| 写点评 整体味道还不错,但在成都这个美食之都来说,就显得有些普通了,肉很大块,而且酥肉炸的很香,因为开在了宽窄巷子里,人还是很多的,建议下午1点时去吃,人会少很多,价格偏贵,真的偏贵,2个人吃了450块 来自 小只旅行记 的点评 概览与点评 ## 餐厅介绍 这家店是大妙火锅在宽窄巷子的分店,奥巴马夫人曾经在这里用餐。环境没得说,古色古香中有时尚气息,和宽窄巷子的气质很搭。火可能因为在旅游区,所以锅底使用了清油而不是重口味的牛油,辣度也有所降低,但川味火锅的爽快滋味依旧,毛肚、鸭血、鹅肠一应俱全。每天晚上七点左右,还有半个小时的川剧表演可看。价格不便宜,毕竟地段好,服务还是挺不错的。 ## 本店特色美食 虾滑,极品猪黄喉,精品鲜鹅肠,草原千层肚,火锅,极品毛肚,水晶牛肉,大妙神豆腐,传统鸳鸯锅,香菇酿虾滑,鲜毛肚,鹅肠,鲜鸭血,本味牛肉,大妙神豆花,雪花肥牛,至品猪黄喉,川味酥肉 查看地图 游友点评(118 条点评) 写点评 3.4/5分 口味3.9 环境3.4 服务2.9 全部(118) ◆ 好评(4) 差评(2) 智能排序 YoYo_3S6C6X9H 王林近携 口味:3环境:3服务:3 青羊区窄巷子11号。挂面牛肉,香菇酿虾滑,极品黄猪狗侯,极品毛肚,澳洲肥牛,宜宾细苕粉,大秒自制火锅,雪花肥牛,有表演,味道不错,边吃边看,不亦乐乎。 2021-02-11 发布点评 有用 YoYo_1P4P6I3D 青栀如初🎉🌹✨💍🎐 口味:4环境:2服务:1 口味还行,服务态度太差了,根本没有人 2020-07-29 发布点评 有用 1-9 / 9条点评 到",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        }
+      ],
+      "sources": [
+        {
+          "id": "web-mwgloraq-f18pc-1",
+          "label": "成都大妙火锅(宽窄店)攻略,大妙火锅(宽窄店)特色菜推荐/菜单/人均消费/电话/地址/菜系/点评/营业时间【携程美食】 - - 4分 分享餐厅",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/sichuan100009/341991.html#1",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        },
+        {
+          "id": "web-mwgloraq-f18pc-2",
+          "label": "成都大妙火锅(宽窄巷子店)攻略,大妙火锅(宽窄巷子店)套餐/特色菜品推荐_菜单/人均消费/电话/地址/菜系/点评/营业时间_餐厅介绍_哪个菜好吃【携程美食】",
+          "provider": "携程",
+          "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/100009/341991.html",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        },
+        {
+          "id": "web-mwgloraq-f18pc-3",
+          "label": "大妙火锅(宽窄店)",
+          "provider": "携程",
+          "url": "https://you.ctrip.com/food/104/341991.html",
+          "published_at": null,
+          "checked_at": "2026-11-14T16:08:51.259Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "大妙火锅(宽窄店)"
+        }
+      ],
+      "research_reason": "basis_verification",
+      "errors": []
+    },
+    "supplier_results": [
+      {
+        "provider": "meituan",
+        "status": "ok",
+        "error": null,
+        "metrics": {
+          "elapsed_ms": 13331,
+          "requests": 1
+        },
+        "request_id": "b95c3b49-c6ec-4372-aa36-00061dead885"
+      }
+    ]
+  },
+  "trip_after": {
+    "schema": 2,
+    "id": "ff6bd602-8d4e-4dda-a5ef-ae4bfbada6b7",
+    "version": 1,
+    "city": "成都",
+    "timezone": "Asia/Shanghai",
+    "currency": "CNY",
+    "title": "成都 · 1天行程",
+    "party": 4,
+    "budget": 600,
+    "budget_scope": "per_person_excluding_intercity",
+    "day": 1,
+    "days": [
+      {
+        "day": 1,
+        "date": "2026-11-21",
+        "start": 540,
+        "end": 1080
+      }
+    ],
+    "place_refs": {},
+    "favorites": [],
+    "activities": [],
+    "paid": [],
+    "expenses": [],
+    "route_source": "amap",
+    "date_source": "user_confirmed"
+  },
+  "checks": {
+    "one_real_ui_send": true,
+    "new_empty_trip": true,
+    "discussion_scope_unchanged": true,
+    "completed_result": true,
+    "answer_rendered": true,
+    "supplier_originals_complete": true,
+    "record_citations_resolve": true,
+    "record_citation_open": true,
+    "trip_unchanged": true,
+    "no_proposal": true
+  },
+  "screenshots": [
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "path": "damiao_dishes-mobile.png",
+      "supplier_original_path": "damiao_dishes-mobile-supplier-original.png",
+      "horizontal_overflow": {
+        "document": false,
+        "chat": false
+      }
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 960
+      },
+      "path": "damiao_dishes-desktop.png",
+      "supplier_original_path": "damiao_dishes-desktop-supplier-original.png",
+      "horizontal_overflow": {
+        "document": false,
+        "chat": false
+      }
+    }
+  ],
+  "finished_at": "2026-11-14T16:09:06.280Z"
+}

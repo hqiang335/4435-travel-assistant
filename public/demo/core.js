@@ -73,8 +73,8 @@ export function validate(next, base, protect = true) {
             const window = next.days.find(w => w.day === d);
             if (a.start !== null && a.start < window.start)
                 errors.push('活动早于当日可用时段');
-            if (a.end !== null && a.end > window.end)
-                errors.push('活动超出当日可用时段');
+            if (a.end !== null && a.end > (window.end ?? 1440))
+                errors.push(window.end === null ? '活动超出当天，请缩短停留或安排到下一天' : '活动超出当日可用时段');
         }
     }
     return [...new Set(errors)];

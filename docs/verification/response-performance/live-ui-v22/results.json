@@ -1,0 +1,687 @@
+{
+  "mode": "real_hosted_chat_ui",
+  "mocking": false,
+  "physical_device": false,
+  "setup": "Isolated trip and selected-place conversation seeded through real persistence API, using real Amap search result.",
+  "rows": [
+    {
+      "id": "duration",
+      "question": "大概逛多久？",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v22/duration-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 844,
+            "height": 844
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v22/duration-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 988,
+            "height": 1000
+          }
+        }
+      ],
+      "elapsed_ms": 18021,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": false,
+          "answer": "**成都欢乐谷想玩得从容，建议留一整天；只想抓重点项目，5–7小时也够。** 飞猪资料给的建议游玩时间是1天，按“主要设备＋一两场表演、不走亲子全天路线”来玩，大约5–7小时就能收尾。[record-flyai-ix05i8]"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 2,
+          "complete": true,
+          "answer": "**成都欢乐谷想玩得从容，建议留一整天；只想抓重点项目，5–7小时也够。** 飞猪资料给的建议游玩时间是1天，按“主要设备＋一两场表演、不走亲子全天路线”来玩，大约5–7小时就能收尾。[record-flyai-ix05i8]\n\n目前关于11月21日当天的实际开放时段尚未确认，因此无法据此推算有效游玩时长。可参考的一般建议是：两人当天早点入园、把热门项目排在前面；若时间紧张，可按约5–7小时规划主要项目加一两场表演。[record-flyai-ix05i8]\n\n具体当天几点闭园、项目排队情况和演出场次会直接影响你能玩多少，出发前以官方渠道当日信息为准。"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": 15132,
+      "observability": {
+        "trace": [
+          {
+            "provider": "amap",
+            "path": "/v5/place/detail",
+            "attempt": 1
+          },
+          {
+            "tool": "get_place_details",
+            "input": {
+              "city": "成都",
+              "provider_id": "B001C80821"
+            },
+            "status": "ok",
+            "milliseconds": 999
+          },
+          {
+            "phase": "base_evidence",
+            "start_ms": 0,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "tool": "supplier_flyai",
+            "input": {
+              "city": "成都",
+              "scope": "place",
+              "topics": [
+                "duration"
+              ]
+            },
+            "status": "ok",
+            "milliseconds": 11902
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 11902,
+            "status": "ok",
+            "providers": [
+              "flyai"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 11902,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 11902,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "role": "researcher",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 2231,
+            "first_token_ms": 388,
+            "usage": {
+              "prompt_tokens": 2553,
+              "completion_tokens": 201,
+              "total_tokens": 2754,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 2553
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "role": "researcher_review",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 1967,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 1395,
+              "completion_tokens": 311,
+              "total_tokens": 1706,
+              "prompt_tokens_details": {
+                "cached_tokens": 640
+              },
+              "prompt_cache_hit_tokens": 640,
+              "prompt_cache_miss_tokens": 755
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 11902,
+            "milliseconds": 4198,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 3948,
+          "output_tokens": 512,
+          "cache_hit_tokens": 640,
+          "model_calls": 2,
+          "tool_calls": 2,
+          "provider_calls": 1,
+          "web_calls": 0,
+          "supplier_calls": 1
+        },
+        "elapsed_ms": 17099,
+        "first_progress_ms": 999,
+        "first_content_ms": 14429,
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "new_session",
+          "hits": 0,
+          "misses": 3,
+          "events": [
+            {
+              "kind": "place",
+              "status": "miss",
+              "reason": "not_cached"
+            },
+            {
+              "kind": "evidence",
+              "status": "miss",
+              "reason": "not_cached"
+            },
+            {
+              "kind": "draft",
+              "status": "miss",
+              "reason": "not_cached"
+            }
+          ]
+        }
+      },
+      "answer": "**成都欢乐谷想玩得从容，建议留一整天；只想抓重点项目，5–7小时也够。** 飞猪资料给的建议游玩时间是1天，按“主要设备＋一两场表演、不走亲子全天路线”来玩，大约5–7小时就能收尾。[record-flyai-ix05i8]\n\n目前关于11月21日当天的实际开放时段尚未确认，因此无法据此推算有效游玩时长。可参考的一般建议是：两人当天早点入园、把热门项目排在前面；若时间紧张，可按约5–7小时规划主要项目加一两场表演。[record-flyai-ix05i8]\n\n具体当天几点闭园、项目排队情况和演出场次会直接影响你能玩多少，出发前以官方渠道当日信息为准。",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    },
+    {
+      "id": "overview",
+      "question": "介绍一下",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v22/overview-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 844,
+            "height": 844
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v22/overview-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 988,
+            "height": 1000
+          }
+        }
+      ],
+      "elapsed_ms": 31778,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": false,
+          "answer": "成都欢乐谷是偏刺激项目的大型主题乐园，适合两人一起刷过山车、蹦极这类高强度项目，路线可以按「阳光港—高空蹦极—飞跃地中海家庭过山车—云霄飞龙—墨西哥大草帽」串起来，主要打卡高空蹦极、飞跃地中海、雪域飞龙和墨西哥大草帽[record-meituan-oo6q1]。"
+        },
+        {
+          "type": "answer",
+          "sequence": 2,
+          "complete": false,
+          "answer": "成都欢乐谷是偏刺激项目的大型主题乐园，适合两人一起刷过山车、蹦极这类高强度项目，路线可以按「阳光港—高空蹦极—飞跃地中海家庭过山车—云霄飞龙—墨西哥大草帽」串起来，主要打卡高空蹦极、飞跃地中海、雪域飞龙和墨西哥大草帽[record-meituan-oo6q1]。\n\n### 玩法侧重\n- **想玩心跳：** 把体力最好的时段留给王牌过山车和高空挑战项目，集中体验速度和失重感[record-meituan-oo6q1]。\n- **想轻松一点：** 可以走阳光港—欢乐剧场—旋转飞椅—天旋地转—森林剧场的温和路线，打卡欢乐剧场演艺、天旋地转、水上摩天轮和夜间光影秀[record-meituan-oo6q1]。\n- **带低龄小朋友：** 动线偏温和，可去魔幻城堡、无动力设施和萌宠互动区域[record-meituan-oo6q1]。你们两人出行的话，这条更适合作为傍晚放松或穿插休息的备选。"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 3,
+          "complete": true,
+          "answer": "成都欢乐谷是偏刺激项目的大型主题乐园，适合两人一起刷过山车、蹦极这类高强度项目，路线可以按「阳光港—高空蹦极—飞跃地中海家庭过山车—云霄飞龙—墨西哥大草帽」串起来，主要打卡高空蹦极、飞跃地中海、雪域飞龙和墨西哥大草帽[record-meituan-oo6q1]。\n\n### 玩法侧重\n- **想玩心跳：** 把体力最好的时段留给王牌过山车和高空挑战项目，集中体验速度和失重感[record-meituan-oo6q1]。\n- **想轻松一点：** 可以走阳光港—欢乐剧场—旋转飞椅—天旋地转—森林剧场的温和路线，打卡欢乐剧场演艺、天旋地转、水上摩天轮和夜间光影秀[record-meituan-oo6q1]。\n- **带低龄小朋友：** 动线偏温和，可去魔幻城堡、无动力设施和萌宠互动区域[record-meituan-oo6q1]。你们两人出行的话，这条更适合作为傍晚放松或穿插休息的备选。\n\n### 安排建议\n傍晚入园可以漫游光影区，看夜间演艺和灯光秀[record-meituan-oo6q1]。具体当天开放到几点、各项目场次和是否检修、蹦极等极限项目的参与条件，出发前仍需在景区当天公告或购票页面核对；票价也按当天票种为准，当前资料未包含2026-11-21的实际票价。"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": 28087.5,
+      "observability": {
+        "trace": [
+          {
+            "tool": "supplier_flyai",
+            "input": {
+              "city": "成都",
+              "scope": "place",
+              "topics": [
+                "overview"
+              ]
+            },
+            "status": "ok",
+            "milliseconds": 11239
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 11239,
+            "status": "ok",
+            "providers": [
+              "flyai"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 11239,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "tool": "supplier_meituan",
+            "input": {
+              "city": "成都",
+              "scope": "place",
+              "topics": [
+                "itinerary"
+              ]
+            },
+            "status": "ok",
+            "milliseconds": 14729
+          },
+          {
+            "phase": "complementary_supplier",
+            "start_ms": 11239,
+            "milliseconds": 14729,
+            "status": "ok",
+            "provider": "meituan",
+            "reason": "missing_applicable_content"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 25968,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 25968,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "role": "researcher",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 3526,
+            "first_token_ms": 399,
+            "usage": {
+              "prompt_tokens": 2830,
+              "completion_tokens": 452,
+              "total_tokens": 3282,
+              "prompt_tokens_details": {
+                "cached_tokens": 1408
+              },
+              "prompt_cache_hit_tokens": 1408,
+              "prompt_cache_miss_tokens": 1422
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "role": "researcher_review",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 1075,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 1546,
+              "completion_tokens": 37,
+              "total_tokens": 1583,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 1034
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 25968,
+            "milliseconds": 4601,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 4376,
+          "output_tokens": 489,
+          "cache_hit_tokens": 1920,
+          "model_calls": 2,
+          "tool_calls": 2,
+          "provider_calls": 0,
+          "web_calls": 0,
+          "supplier_calls": 2
+        },
+        "elapsed_ms": 30569,
+        "first_progress_ms": 0,
+        "first_content_ms": 27510,
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "resumed",
+          "hits": 2,
+          "misses": 1,
+          "events": [
+            {
+              "kind": "place",
+              "status": "hit",
+              "reason": "applicable"
+            },
+            {
+              "kind": "evidence",
+              "status": "hit",
+              "reason": "applicable"
+            },
+            {
+              "kind": "draft",
+              "status": "miss",
+              "reason": "not_cached"
+            }
+          ]
+        }
+      },
+      "answer": "成都欢乐谷是偏刺激项目的大型主题乐园，适合两人一起刷过山车、蹦极这类高强度项目，路线可以按「阳光港—高空蹦极—飞跃地中海家庭过山车—云霄飞龙—墨西哥大草帽」串起来，主要打卡高空蹦极、飞跃地中海、雪域飞龙和墨西哥大草帽[record-meituan-oo6q1]。\n\n### 玩法侧重\n- **想玩心跳：** 把体力最好的时段留给王牌过山车和高空挑战项目，集中体验速度和失重感[record-meituan-oo6q1]。\n- **想轻松一点：** 可以走阳光港—欢乐剧场—旋转飞椅—天旋地转—森林剧场的温和路线，打卡欢乐剧场演艺、天旋地转、水上摩天轮和夜间光影秀[record-meituan-oo6q1]。\n- **带低龄小朋友：** 动线偏温和，可去魔幻城堡、无动力设施和萌宠互动区域[record-meituan-oo6q1]。你们两人出行的话，这条更适合作为傍晚放松或穿插休息的备选。\n\n### 安排建议\n傍晚入园可以漫游光影区，看夜间演艺和灯光秀[record-meituan-oo6q1]。具体当天开放到几点、各项目场次和是否检修、蹦极等极限项目的参与条件，出发前仍需在景区当天公告或购票页面核对；票价也按当天票种为准，当前资料未包含2026-11-21的实际票价。",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    },
+    {
+      "id": "summary",
+      "question": "简短一点",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v22/summary-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 707,
+            "height": 844
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v22/summary-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 851,
+            "height": 1000
+          }
+        }
+      ],
+      "elapsed_ms": 3514,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": true,
+          "answer": "成都欢乐谷是偏刺激项目的大型主题乐园，适合两人刷过山车、蹦极等高强度项目。刺激路线可按「阳光港—高空蹦极—飞跃地中海家庭过山车—云霄飞龙—墨西哥大草帽」串起来，主要打卡高空蹦极、飞跃地中海、雪域飞龙和墨西哥大草帽[record-meituan-oo6q1]。\n\n### 玩法侧重\n- **想玩心跳：** 体力最好的时段留给王牌过山车和高空挑战项目，集中体验速度和失重感[record-meituan-oo6q1]。\n- **想轻松一点：** 可走阳光港—欢乐剧场—旋转飞椅—天旋地转—森林剧场的温和路线，打卡欢乐剧场演艺、天旋地转、水上摩天轮和夜间光影秀[record-meituan-oo6q1]。\n- **带低龄小朋友：** 动线偏温和，可去魔幻城堡、无动力设施和萌宠互动区域[record-meituan-oo6q1]。你们两人出行的话，这条更适合作为傍晚放松或穿插休息的备选。\n\n### 安排建议\n傍晚入园可以漫游光影区，看夜间演艺和灯光秀[record-meituan-oo6q1]。出发前仍需在景区当天公告或购票页面核对开放时间、各项目场次与检修情况、蹦极等极限项目的参与条件；票价按当天票种为准，当前资料未包含2026-11-21的实际票价。"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": 3517.60000000149,
+      "observability": {
+        "trace": [
+          {
+            "role": "presenter",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 2164,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 527,
+              "completion_tokens": 337,
+              "total_tokens": 864,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 527
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 527,
+          "output_tokens": 337,
+          "cache_hit_tokens": 0,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "provider_calls": 0,
+          "web_calls": 0,
+          "supplier_calls": 0
+        },
+        "elapsed_ms": 2164,
+        "first_progress_ms": 0,
+        "first_content_ms": 2164,
+        "route": "fast:summary",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "resumed",
+          "hits": 1,
+          "misses": 0,
+          "events": [
+            {
+              "kind": "answer",
+              "status": "hit",
+              "reason": "applicable"
+            }
+          ]
+        }
+      },
+      "answer": "成都欢乐谷是偏刺激项目的大型主题乐园，适合两人刷过山车、蹦极等高强度项目。刺激路线可按「阳光港—高空蹦极—飞跃地中海家庭过山车—云霄飞龙—墨西哥大草帽」串起来，主要打卡高空蹦极、飞跃地中海、雪域飞龙和墨西哥大草帽[record-meituan-oo6q1]。\n\n### 玩法侧重\n- **想玩心跳：** 体力最好的时段留给王牌过山车和高空挑战项目，集中体验速度和失重感[record-meituan-oo6q1]。\n- **想轻松一点：** 可走阳光港—欢乐剧场—旋转飞椅—天旋地转—森林剧场的温和路线，打卡欢乐剧场演艺、天旋地转、水上摩天轮和夜间光影秀[record-meituan-oo6q1]。\n- **带低龄小朋友：** 动线偏温和，可去魔幻城堡、无动力设施和萌宠互动区域[record-meituan-oo6q1]。你们两人出行的话，这条更适合作为傍晚放松或穿插休息的备选。\n\n### 安排建议\n傍晚入园可以漫游光影区，看夜间演艺和灯光秀[record-meituan-oo6q1]。出发前仍需在景区当天公告或购票页面核对开放时间、各项目场次与检修情况、蹦极等极限项目的参与条件；票价按当天票种为准，当前资料未包含2026-11-21的实际票价。",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    }
+  ],
+  "errors": [],
+  "place": {
+    "provider": "amap",
+    "provider_id": "B001C80821",
+    "name": "成都欢乐谷",
+    "city": "成都市",
+    "city_match": true,
+    "city_code": "028",
+    "address": "西华街道西华大道16号",
+    "district": "金牛区",
+    "location": {
+      "longitude": 104.032415,
+      "latitude": 30.719292,
+      "coordinate_system": "GCJ-02"
+    },
+    "category": "体育休闲服务;休闲场所;游乐场",
+    "typecode": "080501",
+    "rating": 4.7,
+    "average_spend": null,
+    "photos": [],
+    "opening_hours": "10:00-22:00 10:00-22:00",
+    "opening_today": null,
+    "opening_week": null,
+    "opening_date": "2026-11-15",
+    "tags": null,
+    "parent_id": null,
+    "distance_m": null,
+    "children": [],
+    "indoor": {
+      "floor": null,
+      "name": null
+    },
+    "navigation": {
+      "entrance": "104.032564,30.718698",
+      "exit": null
+    },
+    "ticket_price": null,
+    "phone": "028-61898118",
+    "website": "https://www.happyvalley.cn/",
+    "source": {
+      "provider": "高德地图",
+      "api": "POI v3",
+      "fetched_at": "2026-11-14T19:50:55.839Z",
+      "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+      "attribution": "高德地图",
+      "storage_policy": "session_only_refresh_on_reopen"
+    },
+    "missing_fields": [
+      "average_spend",
+      "ticket_price",
+      "photos"
+    ],
+    "content": {
+      "status": "not_verified",
+      "summary": null,
+      "facts": [],
+      "sources": [],
+      "missing": [
+        "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+      ],
+      "external_links": [
+        {
+          "label": "高德App打开",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=1",
+          "kind": "map_app",
+          "hint": "尝试调起；也可按网页引导继续"
+        },
+        {
+          "label": "高德网页",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=0",
+          "kind": "map_web",
+          "hint": "网页后备，平台可能要求验证"
+        },
+        {
+          "label": "高德提供的网站",
+          "url": "https://www.happyvalley.cn/",
+          "kind": "unverified_website",
+          "hint": "官方属性尚未核验"
+        }
+      ],
+      "rating": {
+        "provider": "高德地图",
+        "value": 4.7,
+        "scale_max": 5,
+        "count": null,
+        "source_url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=0",
+        "checked_at": "2026-11-14T19:50:55.839Z"
+      },
+      "reviews": {
+        "status": "unsupported",
+        "items": [],
+        "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+      },
+      "questions": [
+        "有什么特色？",
+        "附近有什么值得逛的？",
+        "大概逛多久？",
+        "怎么过去？"
+      ]
+    }
+  },
+  "reload_preserved": true,
+  "source_checks": [
+    {
+      "path": "/demo/travel-chat.js",
+      "matches": true
+    },
+    {
+      "path": "/demo/assistant-blocks.js",
+      "matches": true
+    },
+    {
+      "path": "/demo/assistant-stream.js",
+      "matches": true
+    },
+    {
+      "path": "/demo/style.css",
+      "matches": true
+    },
+    {
+      "path": "/sw.js",
+      "matches": true
+    }
+  ],
+  "status": "passed"
+}

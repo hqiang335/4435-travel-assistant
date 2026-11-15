@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
 import {build} from 'esbuild';
 import {Miniflare} from 'miniflare';
 
@@ -57,7 +58,7 @@ try{
   assert.equal(result.calls.length,9);
   assert.ok(result.calls.every(call=>call.redirect==='manual'&&call.has_authorization));
   assert.ok(result.calls.every(call=>!call.url.includes('redirect-target.invalid')));
-  const directory=fileURLToPath(new URL('../docs/verification/supplier-integration/',import.meta.url));
+  const directory=process.env.SUPPLIER_WORKER_OUTPUT_DIR?resolve(process.env.SUPPLIER_WORKER_OUTPUT_DIR)+'/':fileURLToPath(new URL('../docs/verification/supplier-integration/',import.meta.url));
   await mkdir(directory,{recursive:true});
   await writeFile(directory+'worker-compat.json',JSON.stringify({checked_at:new Date().toISOString(),evidence_mode:'actual_workerd_synthetic_transport',external_requests_sent:0,passed:true,checks:{manual_request_accepted:true,successful_suppliers:true,search_and_fetch_success:true,redirects_rejected:true,credential_forwarding_to_redirect:false},calls:result.calls},null,2));
   console.log('PASS actual workerd: both suppliers and Search/Fetch accept manual; 302 never forwards credentials');

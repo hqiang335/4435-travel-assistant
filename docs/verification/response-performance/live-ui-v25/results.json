@@ -1,0 +1,682 @@
+{
+  "mode": "real_hosted_chat_ui",
+  "mocking": false,
+  "physical_device": false,
+  "setup": "Isolated trip and selected-place conversation seeded through real persistence API, using real Amap search result.",
+  "rows": [
+    {
+      "id": "duration",
+      "question": "大概逛多久？",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v25/duration-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 844,
+            "height": 844,
+            "header_top": 0,
+            "drawer_top": 0,
+            "drawer_bottom": 844,
+            "drawer_scroll": 0
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v25/duration-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 988,
+            "height": 1000,
+            "header_top": 84,
+            "drawer_top": 84,
+            "drawer_bottom": 988,
+            "drawer_scroll": 0
+          }
+        }
+      ],
+      "elapsed_ms": 17376,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": true,
+          "answer": "两个人去成都欢乐谷，想玩得从容些，**可参考按大半天到一整天来安排**。资料中的“游览建议”写的是建议游玩1天[record-flyai-kkesr4]；但具体排队与演出场次会影响实际用时，尚未确认，建议出行前以园区当日公告为准，再决定投入半天还是整天[record-flyai-kkesr4]。\n\n如果只打算玩半天，可提前挑好最想玩的项目，优先安排，不必为了走遍园区平均分配时间。排队和演出场次会明显影响实际用时，入园后先看一下当天的项目排队和演出安排，再决定顺序。"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": 17367.5,
+      "observability": {
+        "trace": [
+          {
+            "provider": "amap",
+            "path": "/v5/place/detail",
+            "attempt": 1
+          },
+          {
+            "tool": "get_place_details",
+            "input": {
+              "city": "成都",
+              "provider_id": "B001C80821"
+            },
+            "status": "ok",
+            "milliseconds": 973
+          },
+          {
+            "phase": "base_evidence",
+            "start_ms": 0,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "tool": "supplier_flyai",
+            "input": {
+              "city": "成都",
+              "scope": "place",
+              "topics": [
+                "duration"
+              ]
+            },
+            "status": "ok",
+            "milliseconds": 10858
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 10858,
+            "status": "ok",
+            "providers": [
+              "flyai"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 10858,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 10858,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "role": "researcher",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 1948,
+            "first_token_ms": 379,
+            "usage": {
+              "prompt_tokens": 2568,
+              "completion_tokens": 197,
+              "total_tokens": 2765,
+              "prompt_tokens_details": {
+                "cached_tokens": 1792
+              },
+              "prompt_cache_hit_tokens": 1792,
+              "prompt_cache_miss_tokens": 776
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "role": "researcher_review",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 2874,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 1496,
+              "completion_tokens": 514,
+              "total_tokens": 2010,
+              "prompt_tokens_details": {
+                "cached_tokens": 640
+              },
+              "prompt_cache_hit_tokens": 640,
+              "prompt_cache_miss_tokens": 856
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 10858,
+            "milliseconds": 4822,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 4064,
+          "output_tokens": 711,
+          "cache_hit_tokens": 2432,
+          "model_calls": 2,
+          "tool_calls": 2,
+          "provider_calls": 1,
+          "web_calls": 0,
+          "supplier_calls": 1
+        },
+        "elapsed_ms": 16653,
+        "first_progress_ms": 973,
+        "first_content_ms": 16653,
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "new_session",
+          "hits": 0,
+          "misses": 3,
+          "events": [
+            {
+              "kind": "place",
+              "status": "miss",
+              "reason": "not_cached"
+            },
+            {
+              "kind": "evidence",
+              "status": "miss",
+              "reason": "not_cached"
+            },
+            {
+              "kind": "draft",
+              "status": "miss",
+              "reason": "not_cached"
+            }
+          ]
+        }
+      },
+      "answer": "两个人去成都欢乐谷，想玩得从容些，**可参考按大半天到一整天来安排**。资料中的“游览建议”写的是建议游玩1天[record-flyai-kkesr4]；但具体排队与演出场次会影响实际用时，尚未确认，建议出行前以园区当日公告为准，再决定投入半天还是整天[record-flyai-kkesr4]。\n\n如果只打算玩半天，可提前挑好最想玩的项目，优先安排，不必为了走遍园区平均分配时间。排队和演出场次会明显影响实际用时，入园后先看一下当天的项目排队和演出安排，再决定顺序。",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    },
+    {
+      "id": "overview",
+      "question": "介绍一下",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v25/overview-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 844,
+            "height": 844,
+            "header_top": 0,
+            "drawer_top": 0,
+            "drawer_bottom": 844,
+            "drawer_scroll": 0
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v25/overview-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 988,
+            "height": 1000,
+            "header_top": 84,
+            "drawer_top": 84,
+            "drawer_bottom": 988,
+            "drawer_scroll": 0
+          }
+        }
+      ],
+      "elapsed_ms": 18115,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": false,
+          "answer": "成都欢乐谷最值得看的是它作为大型综合主题乐园的丰富项目组合：由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区域组成，园区内有130余项体验观赏项目，包括43项娱乐设备、58处人文生态景观、10项艺术表演和20项主题游戏[record-flyai-b3vu7h]。晚上有灯光秀可赏，魔幻城堡也值得逛[record-flyai-b3vu7h]。"
+        },
+        {
+          "type": "answer",
+          "sequence": 2,
+          "complete": false,
+          "answer": "成都欢乐谷最值得看的是它作为大型综合主题乐园的丰富项目组合：由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区域组成，园区内有130余项体验观赏项目，包括43项娱乐设备、58处人文生态景观、10项艺术表演和20项主题游戏[record-flyai-b3vu7h]。晚上有灯光秀可赏，魔幻城堡也值得逛[record-flyai-b3vu7h]。\n\n### 怎么安排\n建议按**一整天**来玩：园区面积较大、可玩的项目多，半天不够[record-flyai-b3vu7h]。比较顺的节奏是白天集中玩设备和主题区，傍晚留下来看夜景灯光秀[record-flyai-b3vu7h]。"
+        },
+        {
+          "type": "answer",
+          "sequence": 3,
+          "complete": false,
+          "answer": "成都欢乐谷最值得看的是它作为大型综合主题乐园的丰富项目组合：由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区域组成，园区内有130余项体验观赏项目，包括43项娱乐设备、58处人文生态景观、10项艺术表演和20项主题游戏[record-flyai-b3vu7h]。晚上有灯光秀可赏，魔幻城堡也值得逛[record-flyai-b3vu7h]。\n\n### 怎么安排\n建议按**一整天**来玩：园区面积较大、可玩的项目多，半天不够[record-flyai-b3vu7h]。比较顺的节奏是白天集中玩设备和主题区，傍晚留下来看夜景灯光秀[record-flyai-b3vu7h]。\n\n想追求刺激的话，飞跃地中海这类项目可优先考虑；但刺激度较高，恐高或容易晕车的同行者要谨慎选择[record-flyai-b3vu7h]。"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 4,
+          "complete": true,
+          "answer": "成都欢乐谷最值得看的是它作为大型综合主题乐园的丰富项目组合：由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区域组成，园区内有130余项体验观赏项目，包括43项娱乐设备、58处人文生态景观、10项艺术表演和20项主题游戏[record-flyai-b3vu7h]。晚上有灯光秀可赏，魔幻城堡也值得逛[record-flyai-b3vu7h]。\n\n### 怎么安排\n建议按**一整天**来玩：园区面积较大、可玩的项目多，半天不够[record-flyai-b3vu7h]。比较顺的节奏是白天集中玩设备和主题区，傍晚留下来看夜景灯光秀[record-flyai-b3vu7h]。\n\n想追求刺激的话，飞跃地中海这类项目可优先考虑；但刺激度较高，恐高或容易晕车的同行者要谨慎选择[record-flyai-b3vu7h]。\n\n### 当天要注意\n11月21日前往时，闭园和停止入园的具体时间尚未确认；供应商提供的线索提到18:00闭园、17:00停止入园，但这不能作为当前安排依据，建议出行前查询官方公告确认当天开放时间。实名预约或购票的要求同样尚未确认，两人出行可提前通过官方渠道查看是否需要实名预约及购票。[record-flyai-b3vu7h]\n\n地铁6号线西华大道站D口距园区约0.6公里，也可乘48路、119路、715A路公交到“地铁西华大道站”[record-flyai-b3vu7h]。"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": 14402.39999999851,
+      "observability": {
+        "trace": [
+          {
+            "tool": "supplier_flyai",
+            "input": {
+              "city": "成都",
+              "scope": "place",
+              "topics": [
+                "overview"
+              ]
+            },
+            "status": "ok",
+            "milliseconds": 12481
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 12481,
+            "status": "ok",
+            "providers": [
+              "flyai"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12481,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12481,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "role": "researcher",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 3035,
+            "first_token_ms": 362,
+            "usage": {
+              "prompt_tokens": 2858,
+              "completion_tokens": 421,
+              "total_tokens": 3279,
+              "prompt_tokens_details": {
+                "cached_tokens": 1792
+              },
+              "prompt_cache_hit_tokens": 1792,
+              "prompt_cache_miss_tokens": 1066
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "role": "researcher_review",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 1923,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 1684,
+              "completion_tokens": 286,
+              "total_tokens": 1970,
+              "prompt_tokens_details": {
+                "cached_tokens": 640
+              },
+              "prompt_cache_hit_tokens": 640,
+              "prompt_cache_miss_tokens": 1044
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 12481,
+            "milliseconds": 4958,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 4542,
+          "output_tokens": 707,
+          "cache_hit_tokens": 2432,
+          "model_calls": 2,
+          "tool_calls": 1,
+          "provider_calls": 0,
+          "web_calls": 0,
+          "supplier_calls": 1
+        },
+        "elapsed_ms": 17439,
+        "first_progress_ms": 0,
+        "first_content_ms": 13928,
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "resumed",
+          "hits": 2,
+          "misses": 1,
+          "events": [
+            {
+              "kind": "place",
+              "status": "hit",
+              "reason": "applicable"
+            },
+            {
+              "kind": "evidence",
+              "status": "hit",
+              "reason": "applicable"
+            },
+            {
+              "kind": "draft",
+              "status": "miss",
+              "reason": "not_cached"
+            }
+          ]
+        }
+      },
+      "answer": "成都欢乐谷最值得看的是它作为大型综合主题乐园的丰富项目组合：由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区域组成，园区内有130余项体验观赏项目，包括43项娱乐设备、58处人文生态景观、10项艺术表演和20项主题游戏[record-flyai-b3vu7h]。晚上有灯光秀可赏，魔幻城堡也值得逛[record-flyai-b3vu7h]。\n\n### 怎么安排\n建议按**一整天**来玩：园区面积较大、可玩的项目多，半天不够[record-flyai-b3vu7h]。比较顺的节奏是白天集中玩设备和主题区，傍晚留下来看夜景灯光秀[record-flyai-b3vu7h]。\n\n想追求刺激的话，飞跃地中海这类项目可优先考虑；但刺激度较高，恐高或容易晕车的同行者要谨慎选择[record-flyai-b3vu7h]。\n\n### 当天要注意\n11月21日前往时，闭园和停止入园的具体时间尚未确认；供应商提供的线索提到18:00闭园、17:00停止入园，但这不能作为当前安排依据，建议出行前查询官方公告确认当天开放时间。实名预约或购票的要求同样尚未确认，两人出行可提前通过官方渠道查看是否需要实名预约及购票。[record-flyai-b3vu7h]\n\n地铁6号线西华大道站D口距园区约0.6公里，也可乘48路、119路、715A路公交到“地铁西华大道站”[record-flyai-b3vu7h]。",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    },
+    {
+      "id": "summary",
+      "question": "简短一点",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v25/summary-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 844,
+            "height": 844,
+            "header_top": 0,
+            "drawer_top": 0,
+            "drawer_bottom": 844,
+            "drawer_scroll": 0
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v25/summary-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 988,
+            "height": 1000,
+            "header_top": 84,
+            "drawer_top": 84,
+            "drawer_bottom": 988,
+            "drawer_scroll": 0
+          }
+        }
+      ],
+      "elapsed_ms": 2514,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": true,
+          "answer": "成都欢乐谷是大型综合主题乐园，有七大主题区、130余项体验观赏项目（43项娱乐设备、58处人文生态景观、10项艺术表演、20项主题游戏），晚上有灯光秀，魔幻城堡值得逛[record-flyai-b3vu7h]。\n\n建议按**一整天**玩：白天集中玩设备和主题区，傍晚留下来看夜景灯光秀；半天不够[record-flyai-b3vu7h]。追求刺激可优先考虑飞跃地中海这类项目，但恐高或容易晕车的同行者要谨慎[record-flyai-b3vu7h]。\n\n11月21日闭园和停止入园时间尚未确认（供应商线索提到18:00闭园、17:00停止入园，不能作为安排依据），建议出行前查官方公告确认；实名预约或购票要求同样尚未确认，可提前通过官方渠道查看。[record-flyai-b3vu7h]\n\n地铁6号线西华大道站D口距园区约0.6公里，也可乘48路、119路、715A路公交到“地铁西华大道站”[record-flyai-b3vu7h]。"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": 2518.5999999940395,
+      "observability": {
+        "trace": [
+          {
+            "role": "presenter",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 2021,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 633,
+              "completion_tokens": 258,
+              "total_tokens": 891,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 377
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 633,
+          "output_tokens": 258,
+          "cache_hit_tokens": 256,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "provider_calls": 0,
+          "web_calls": 0,
+          "supplier_calls": 0
+        },
+        "elapsed_ms": 2021,
+        "first_progress_ms": 0,
+        "first_content_ms": 2021,
+        "route": "fast:summary",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "resumed",
+          "hits": 1,
+          "misses": 0,
+          "events": [
+            {
+              "kind": "answer",
+              "status": "hit",
+              "reason": "applicable"
+            }
+          ]
+        }
+      },
+      "answer": "成都欢乐谷是大型综合主题乐园，有七大主题区、130余项体验观赏项目（43项娱乐设备、58处人文生态景观、10项艺术表演、20项主题游戏），晚上有灯光秀，魔幻城堡值得逛[record-flyai-b3vu7h]。\n\n建议按**一整天**玩：白天集中玩设备和主题区，傍晚留下来看夜景灯光秀；半天不够[record-flyai-b3vu7h]。追求刺激可优先考虑飞跃地中海这类项目，但恐高或容易晕车的同行者要谨慎[record-flyai-b3vu7h]。\n\n11月21日闭园和停止入园时间尚未确认（供应商线索提到18:00闭园、17:00停止入园，不能作为安排依据），建议出行前查官方公告确认；实名预约或购票要求同样尚未确认，可提前通过官方渠道查看。[record-flyai-b3vu7h]\n\n地铁6号线西华大道站D口距园区约0.6公里，也可乘48路、119路、715A路公交到“地铁西华大道站”[record-flyai-b3vu7h]。",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    }
+  ],
+  "errors": [],
+  "place": {
+    "provider": "amap",
+    "provider_id": "B001C80821",
+    "name": "成都欢乐谷",
+    "city": "成都市",
+    "city_match": true,
+    "city_code": "028",
+    "address": "西华街道西华大道16号",
+    "district": "金牛区",
+    "location": {
+      "longitude": 104.032415,
+      "latitude": 30.719292,
+      "coordinate_system": "GCJ-02"
+    },
+    "category": "体育休闲服务;休闲场所;游乐场",
+    "typecode": "080501",
+    "rating": 4.7,
+    "average_spend": null,
+    "photos": [],
+    "opening_hours": "10:00-22:00 10:00-22:00",
+    "opening_today": null,
+    "opening_week": null,
+    "opening_date": "2026-11-15",
+    "tags": null,
+    "parent_id": null,
+    "distance_m": null,
+    "children": [],
+    "indoor": {
+      "floor": null,
+      "name": null
+    },
+    "navigation": {
+      "entrance": "104.032564,30.718698",
+      "exit": null
+    },
+    "ticket_price": null,
+    "phone": "028-61898118",
+    "website": "https://www.happyvalley.cn/",
+    "source": {
+      "provider": "高德地图",
+      "api": "POI v3",
+      "fetched_at": "2026-11-14T20:13:35.888Z",
+      "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+      "attribution": "高德地图",
+      "storage_policy": "session_only_refresh_on_reopen"
+    },
+    "missing_fields": [
+      "average_spend",
+      "ticket_price",
+      "photos"
+    ],
+    "content": {
+      "status": "not_verified",
+      "summary": null,
+      "facts": [],
+      "sources": [],
+      "missing": [
+        "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+      ],
+      "external_links": [
+        {
+          "label": "高德App打开",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=1",
+          "kind": "map_app",
+          "hint": "尝试调起；也可按网页引导继续"
+        },
+        {
+          "label": "高德网页",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=0",
+          "kind": "map_web",
+          "hint": "网页后备，平台可能要求验证"
+        },
+        {
+          "label": "高德提供的网站",
+          "url": "https://www.happyvalley.cn/",
+          "kind": "unverified_website",
+          "hint": "官方属性尚未核验"
+        }
+      ],
+      "rating": {
+        "provider": "高德地图",
+        "value": 4.7,
+        "scale_max": 5,
+        "count": null,
+        "source_url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=0",
+        "checked_at": "2026-11-14T20:13:35.888Z"
+      },
+      "reviews": {
+        "status": "unsupported",
+        "items": [],
+        "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+      },
+      "questions": [
+        "有什么特色？",
+        "附近有什么值得逛的？",
+        "大概逛多久？",
+        "怎么过去？"
+      ]
+    }
+  },
+  "reload_preserved": true,
+  "source_checks": [
+    {
+      "path": "/demo/travel-chat.js",
+      "matches": true
+    },
+    {
+      "path": "/demo/assistant-blocks.js",
+      "matches": true
+    },
+    {
+      "path": "/demo/assistant-stream.js",
+      "matches": true
+    },
+    {
+      "path": "/demo/style.css",
+      "matches": true
+    },
+    {
+      "path": "/sw.js",
+      "matches": true
+    }
+  ],
+  "status": "passed"
+}

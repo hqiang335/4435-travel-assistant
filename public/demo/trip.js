@@ -17,7 +17,7 @@ export function dateRange(start, end) {
   if (count < 1 || count > 14) throw Error('结束日期须不早于开始日期，本轮支持 1–14 天');
   return Array.from({ length: count }, (_, i) => new Date(Date.parse(start) + i * 86400000).toISOString().slice(0, 10));
 }
-export function createTrip({ city, startDate, endDate, party = 2, title, dayStart = 540, dayEnd = 1080, firstDayStart = dayStart, lastDayEnd = dayEnd }) {
+export function createTrip({ city, startDate, endDate, party = 2, title, dayStart = 540, dayEnd = null, firstDayStart = dayStart, lastDayEnd = dayEnd }) {
   const dates = dateRange(startDate, endDate);
   const state = {
     schema: 2, id: newId(), version: 1,
@@ -58,7 +58,7 @@ export function migrateTrip(input) {
 export function initial(empty = false) { return migrateTrip(legacyInitial(empty)); }
 export function isTrip(s) {
   if (!s || s.schema !== 2 || !identifier(s.id) || !Number.isInteger(s.version) || s.version < 1 || !plainText(s.title) || !plainText(s.city, 30) || s.timezone !== 'Asia/Shanghai' || s.currency !== 'CNY' || !Number.isInteger(s.party) || s.party < 1 || s.party > 20 || !finite(s.budget) || s.budget < 0) return false;
-  if (!Array.isArray(s.days) || !s.days.length || s.days.length > 14 || s.days.some((d, i) => d?.day !== i + 1 || !validDate(d.date) || !minute(d.start) || !minute(d.end) || d.start >= d.end || (i > 0 && Date.parse(d.date) - Date.parse(s.days[i - 1].date) !== 86400000))) return false;
+  if (!Array.isArray(s.days) || !s.days.length || s.days.length > 14 || s.days.some((d, i) => d?.day !== i + 1 || !validDate(d.date) || !minute(d.start) || d.start === 1440 || (d.end !== null && (!minute(d.end) || d.start >= d.end)) || (i > 0 && Date.parse(d.date) - Date.parse(s.days[i - 1].date) !== 86400000))) return false;
   if (!s.place_refs || Array.isArray(s.place_refs) || typeof s.place_refs !== 'object' || Object.keys(s.place_refs).length > 200) return false;
   for (const [id, p] of Object.entries(s.place_refs)) {
     if (!identifier(id) || p?.id !== id || !plainText(p.name) || p.city !== s.city || p.coordinateSystem !== 'GCJ-02' || !['amap', 'fixture'].includes(p.provider) || (p.providerId !== null && (typeof p.providerId !== 'string' || !/^[A-Z0-9]{5,32}$/i.test(p.providerId)))) return false;

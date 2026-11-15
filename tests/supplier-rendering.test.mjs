@@ -44,3 +44,12 @@ test('ordinary pipes and malformed tables remain readable text',()=>{
   const text='标题 | 普通文字\n这不是表格分隔行\n\n保持 [vegan] 和 **加粗**。';
   const html=renderBlocks({content:text});assert.ok(!html.includes('<table'));assert.ok(html.includes('标题 | 普通文字'));assert.ok(html.includes('[vegan]'));assert.ok(html.includes('<strong>加粗</strong>'));
 });
+
+test('supplier record citations open local originals instead of unrelated attached web links',()=>{
+  const html=renderBlocks({content:'可先确认订位。[record-meituan-test]',sources:[{id:'record-meituan-test',record_id:'raw-test',kind:'supplier_record',label:'美团咨询原文'}],blocks:[{type:'supplier_advice',record_id:'raw-test',provider:'meituan',text:'电话订位线索',sources:[{url:'https://example.com/scenic',label:'附带景区链接'}]}]});
+  assert.match(html,/class="guide-cite source-record-cite" data-source-record="raw-test"/);
+  assert.match(html,/data-source-record-detail="raw-test"/);
+  assert.equal((html.match(/class="chat-sources"/g)||[]).length,1);
+  assert.ok(html.indexOf('class="chat-sources"')<html.indexOf('class="assistant-supplier"'));
+  assert.doesNotMatch(html,/class="guide-cite" href="https:\/\/example.com\/scenic"/);
+});

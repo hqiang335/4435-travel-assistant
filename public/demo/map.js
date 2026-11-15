@@ -40,7 +40,7 @@ export function clearFocusedMapPlace() {
     if (exploreMarker) map?.remove(exploreMarker);
     exploreMarker=null; exploreRecord=null;
 }
-export function focusMapPlace(record, force=false) {
+export function focusMapPlace(record, force=false, preserveViewport=false) {
     if (!record?.location) return;
     if (!force && exploreRecord?.provider_id === record.provider_id && exploreMarker && map) return;
     if (suggestionOrigin && suggestionOrigin !== record.provider_id && !suggestionIds.has(record.provider_id) && map) {
@@ -56,6 +56,7 @@ export function focusMapPlace(record, force=false) {
     target.onclick = event => {event.stopPropagation(); view?.onPoi?.(record.provider_id);};
     exploreMarker = new window.AMap.Marker({position:pos, content:target, anchor:'bottom-center',zIndex:240,title:record.name});
     map.add(exploreMarker);
+    if (preserveViewport) return;
     map.setZoomAndCenter(17,pos,true);
     const guide = document.querySelector('dialog.map-guide[open]');
     if (guide && window.matchMedia('(max-width:959px)').matches && typeof map.panBy==='function') {
@@ -206,10 +207,12 @@ function sync() {
     const fitKey = day + ':' + rows.map(a => a.id).join(',') + ':' + JSON.stringify(view.padding);
     const padding = view.padding || [65, 45, 115, 45], fitted = fitKey !== lastFit;
     if (fitted && markers.length) {
-        map.setFitView(markers, false, padding, 16);
+        if (!view.preserveViewport && !exploreRecord) map.setFitView(markers, false, padding, 16);
+        // Remember layout changes even when selection intentionally keeps the
+        // camera, so later route hydration cannot refit the same view.
         lastFit = fitKey;
     }
-    if (!fitted && selection !== selected) {
+    if (!fitted && selection !== selected && !view.preserveViewport && !exploreRecord) {
         const a = rows.find(a => a.id === selected), p = a && places.find(p => p.id === a.place), loc = p && locationOf(p);
         if (loc) {
             const pixel = map.lngLatToContainer(loc), x = pixel.getX(), y = pixel.getY();
@@ -288,7 +291,7 @@ export async function attachMap(host, data, pick) {
             const id = e?.id || e?.poi?.id || e?.poiId;
             if (!id) return false;
             clearTimeout(blankTimer); lastHotspot = Date.now();
-            view?.onPoi?.(id);
+            view?.onPoi?.(id, e?.name || e?.poi?.name);
             return true;
         };
         map.on?.('hotspotclick', hotspot);

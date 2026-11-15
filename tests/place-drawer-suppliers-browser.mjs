@@ -35,14 +35,18 @@ const {chromium}=await import(process.env.PLAYWRIGHT_MODULE_PATH?pathToFileURL(p
       }
       requests++;
       if(replayResult)return route.fulfill({json:replayResult});
-      const common={ok:true,place:{provider_id:'BTEST001'},visit_date:null,sources:[{id:'supplier-meituan-test',label:'示例来源',url:'https://example.com/source'}]};
-      return route.fulfill({json:requests===1?{...common,answer:'**综合建议**\n\n可去看看。[supplier-meituan-test]',blocks:[{type:'places',places:[candidate]},{type:'supplier_advice',provider:'meituan',queried_at:'2026-11-14T00:00:00Z',text:original,sources:[{url:'javascript:alert(1)',label:'不可用链接'}]}],recommendations:[candidate]}:
+      const common={ok:true,place:{provider_id:'BTEST001'},visit_date:null,sources:[{id:'supplier-meituan-test',label:'示例来源',kind:'supplier_record',record_id:'test-record'}]};
+      return route.fulfill({json:requests===1?{...common,answer:'**综合建议**\n\n可去看看。[supplier-meituan-test]',blocks:[{type:'places',places:[candidate]},{type:'supplier_advice',record_id:'test-record',provider:'meituan',queried_at:'2026-11-14T00:00:00Z',text:original,sources:[{url:'javascript:alert(1)',label:'不可用链接'}]}],recommendations:[candidate]}:
         {...common,answer:'旧格式回答',phone:'028-12345678',recommendations:[{provider_id:'BLEGACY1',name:'历史格式候选',category:'公园',outward:{minutes:8},back:{minutes:9}}]}});
     });
     await page.goto(origin);
     await page.getByRole('button',{name:'打开测试对话'}).click();
     const message=page.locator('.place-chat-message.assistant').first();
-    await message.locator('.assistant-supplier').waitFor();
+    await message.locator('.assistant-supplier').waitFor({state:'attached'});
+    assert.equal(await message.locator('.chat-sources').getAttribute('open'),null);
+    await message.locator('.source-record-cite').click();
+    assert.equal(await message.locator('.chat-sources').evaluate(node=>node.open),true);
+    assert.equal(await message.locator('.assistant-supplier').evaluate(node=>node.open),true);
     assert.equal(await message.locator('.assistant-supplier-text').textContent(),original);
     assert.equal(await message.locator('script').count(),0);
     assert.equal(await message.locator('a[href^="javascript:"]').count(),0);
@@ -58,6 +62,8 @@ const {chromium}=await import(process.env.PLAYWRIGHT_MODULE_PATH?pathToFileURL(p
     await page.reload();await page.getByRole('button',{name:'打开测试对话'}).click();
     await page.locator('.place-chat-message.assistant').nth(1).waitFor();
     assert.equal(await page.locator('.assistant-supplier-text').textContent(),original);
+    await page.locator('.place-chat-message.assistant').first().locator('.source-record-cite').click();
+    assert.equal(await page.locator('.place-chat-message.assistant').first().locator('.assistant-supplier').evaluate(node=>node.open),true);
     const legacy=page.locator('.place-chat-message.assistant').nth(1);
     assert.match(await legacy.innerText(),/旧格式回答/);
     assert.match(await legacy.locator('.chat-poi').innerText(),/步行约 8 分钟.*返回约 9 分钟/);

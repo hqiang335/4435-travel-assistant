@@ -1,0 +1,625 @@
+{
+  "mode": "real_hosted_chat_ui",
+  "mocking": false,
+  "physical_device": false,
+  "setup": "Isolated trip and selected-place conversation seeded through real persistence API, using real Amap search result.",
+  "rows": [
+    {
+      "id": "duration",
+      "question": "大概逛多久？",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v24/duration-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 844,
+            "height": 844,
+            "header_top": 0,
+            "drawer_top": 0,
+            "drawer_bottom": 844,
+            "drawer_scroll": 0
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v24/duration-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 988,
+            "height": 1000,
+            "header_top": 84,
+            "drawer_top": 84,
+            "drawer_bottom": 988,
+            "drawer_scroll": 0
+          }
+        }
+      ],
+      "elapsed_ms": 15955,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": false,
+          "answer": "**如果打算把主要项目都玩到，建议给成都欢乐谷留一整天，约6—8小时。** 园区项目量较大，单个项目的排队会明显拉长总时长，开园就入园、先排热门项目会更从容。[record-flyai-5kzjx0]"
+        },
+        {
+          "type": "answer",
+          "sequence": 2,
+          "complete": false,
+          "answer": "**如果打算把主要项目都玩到，建议给成都欢乐谷留一整天，约6—8小时。** 园区项目量较大，单个项目的排队会明显拉长总时长，开园就入园、先排热门项目会更从容。[record-flyai-5kzjx0]\n\n如果你们两人只挑部分主题区或刺激项目玩，**4—5小时也能逛下来**；周末、节假日排队更久，实际耗时可能接近甚至超过8小时。[record-flyai-5kzjx0] 因此，按半天玩就选重点取舍，想玩全就按全天安排。"
+        },
+        {
+          "type": "answer",
+          "sequence": 3,
+          "complete": true,
+          "answer": "**如果打算把主要项目都玩到，建议给成都欢乐谷留一整天，约6—8小时。** 园区项目量较大，单个项目的排队会明显拉长总时长，开园就入园、先排热门项目会更从容。[record-flyai-5kzjx0]\n\n如果你们两人只挑部分主题区或刺激项目玩，**4—5小时也能逛下来**；周末、节假日排队更久，实际耗时可能接近甚至超过8小时。[record-flyai-5kzjx0] 因此，按半天玩就选重点取舍，想玩全就按全天安排。"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": 15110.69999999553,
+      "observability": {
+        "trace": [
+          {
+            "provider": "amap",
+            "path": "/v5/place/detail",
+            "attempt": 1
+          },
+          {
+            "tool": "get_place_details",
+            "input": {
+              "city": "成都",
+              "provider_id": "B001C80821"
+            },
+            "status": "ok",
+            "milliseconds": 984
+          },
+          {
+            "phase": "base_evidence",
+            "start_ms": 0,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "tool": "supplier_flyai",
+            "input": {
+              "city": "成都",
+              "scope": "place",
+              "topics": [
+                "duration"
+              ]
+            },
+            "status": "ok",
+            "milliseconds": 12267
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 12267,
+            "status": "ok",
+            "providers": [
+              "flyai"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12267,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12267,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "role": "researcher",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 1864,
+            "first_token_ms": 365,
+            "usage": {
+              "prompt_tokens": 2622,
+              "completion_tokens": 203,
+              "total_tokens": 2825,
+              "prompt_tokens_details": {
+                "cached_tokens": 1792
+              },
+              "prompt_cache_hit_tokens": 1792,
+              "prompt_cache_miss_tokens": 830
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 12267,
+            "milliseconds": 1864,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 2622,
+          "output_tokens": 203,
+          "cache_hit_tokens": 1792,
+          "model_calls": 1,
+          "tool_calls": 2,
+          "provider_calls": 1,
+          "web_calls": 0,
+          "supplier_calls": 1
+        },
+        "elapsed_ms": 15115,
+        "first_progress_ms": 984,
+        "first_content_ms": 14399,
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "new_session",
+          "hits": 0,
+          "misses": 3,
+          "events": [
+            {
+              "kind": "place",
+              "status": "miss",
+              "reason": "not_cached"
+            },
+            {
+              "kind": "evidence",
+              "status": "miss",
+              "reason": "not_cached"
+            },
+            {
+              "kind": "draft",
+              "status": "miss",
+              "reason": "not_cached"
+            }
+          ]
+        }
+      },
+      "answer": "**如果打算把主要项目都玩到，建议给成都欢乐谷留一整天，约6—8小时。** 园区项目量较大，单个项目的排队会明显拉长总时长，开园就入园、先排热门项目会更从容。[record-flyai-5kzjx0]\n\n如果你们两人只挑部分主题区或刺激项目玩，**4—5小时也能逛下来**；周末、节假日排队更久，实际耗时可能接近甚至超过8小时。[record-flyai-5kzjx0] 因此，按半天玩就选重点取舍，想玩全就按全天安排。",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    },
+    {
+      "id": "overview",
+      "question": "介绍一下",
+      "status": "ok",
+      "screenshots": [
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v24/overview-390.png",
+          "metrics": {
+            "viewport": 390,
+            "width": 390,
+            "chat": 390,
+            "client": 390,
+            "compose_bottom": 844,
+            "height": 844,
+            "header_top": 0,
+            "drawer_top": 0,
+            "drawer_bottom": 844,
+            "drawer_scroll": 0
+          }
+        },
+        {
+          "path": "/Users/q/Desktop/大四/AI交互式系统/旅游Agent/prototype-v1/docs/verification/response-performance/live-ui-v24/overview-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "width": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose_bottom": 988,
+            "height": 1000,
+            "header_top": 84,
+            "drawer_top": 84,
+            "drawer_bottom": 988,
+            "drawer_scroll": 0
+          }
+        }
+      ],
+      "elapsed_ms": 17468,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": false,
+          "answer": "**成都欢乐谷最值得看的是大型主题乐园的整体氛围和过山车类刺激项目**：园区由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区组成，含130余项体验观赏项目（43项游乐设备、58处人文生态景观、10项艺术表演、20项主题游戏等），适合两人花一整天慢慢玩。[record-flyai-1ba1wgj]"
+        },
+        {
+          "type": "answer",
+          "sequence": 2,
+          "complete": false,
+          "answer": "**成都欢乐谷最值得看的是大型主题乐园的整体氛围和过山车类刺激项目**：园区由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区组成，含130余项体验观赏项目（43项游乐设备、58处人文生态景观、10项艺术表演、20项主题游戏等），适合两人花一整天慢慢玩。[record-flyai-1ba1wgj]\n\n### 游玩看点\n- **刺激项目**：飞跃地中海是园内口碑较高的过山车，兼具高空俯冲与多段翻滚轨道，失重感强，喜欢刺激的可以优先安排。[record-flyai-1ba1wgj]\n- **氛围体验**：魔幻城堡与夜赏灯光秀是常见特色标签，适合刺激项目之外穿插安排。[record-flyai-1ba1wgj]"
+        },
+        {
+          "type": "answer",
+          "sequence": 3,
+          "complete": false,
+          "answer": "**成都欢乐谷最值得看的是大型主题乐园的整体氛围和过山车类刺激项目**：园区由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区组成，含130余项体验观赏项目（43项游乐设备、58处人文生态景观、10项艺术表演、20项主题游戏等），适合两人花一整天慢慢玩。[record-flyai-1ba1wgj]\n\n### 游玩看点\n- **刺激项目**：飞跃地中海是园内口碑较高的过山车，兼具高空俯冲与多段翻滚轨道，失重感强，喜欢刺激的可以优先安排。[record-flyai-1ba1wgj]\n- **氛围体验**：魔幻城堡与夜赏灯光秀是常见特色标签，适合刺激项目之外穿插安排。[record-flyai-1ba1wgj]\n\n### 安排建议\n园区体量较大，**建议预留约一整天**，不必急着赶场，可按主题区顺路游玩、把过山车放在体力好的时段。[record-flyai-1ba1wgj]"
+        },
+        {
+          "type": "answer",
+          "sequence": 4,
+          "complete": false,
+          "answer": "**成都欢乐谷最值得看的是大型主题乐园的整体氛围和过山车类刺激项目**：园区由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区组成，含130余项体验观赏项目（43项游乐设备、58处人文生态景观、10项艺术表演、20项主题游戏等），适合两人花一整天慢慢玩。[record-flyai-1ba1wgj]\n\n### 游玩看点\n- **刺激项目**：飞跃地中海是园内口碑较高的过山车，兼具高空俯冲与多段翻滚轨道，失重感强，喜欢刺激的可以优先安排。[record-flyai-1ba1wgj]\n- **氛围体验**：魔幻城堡与夜赏灯光秀是常见特色标签，适合刺激项目之外穿插安排。[record-flyai-1ba1wgj]\n\n### 安排建议\n园区体量较大，**建议预留约一整天**，不必急着赶场，可按主题区顺路游玩、把过山车放在体力好的时段。[record-flyai-1ba1wgj]\n\n前往可乘地铁6号线西华大道站D口出，步行约0.6公里；公交48路、119路、715A路也可到达。[record-flyai-1ba1wgj]"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 5,
+          "complete": true,
+          "answer": "**成都欢乐谷最值得看的是大型主题乐园的整体氛围和过山车类刺激项目**：园区由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区组成，含130余项体验观赏项目（43项游乐设备、58处人文生态景观、10项艺术表演、20项主题游戏等），适合两人花一整天慢慢玩。[record-flyai-1ba1wgj]\n\n### 游玩看点\n- **刺激项目**：飞跃地中海是园内口碑较高的过山车，兼具高空俯冲与多段翻滚轨道，失重感强，喜欢刺激的可以优先安排。[record-flyai-1ba1wgj]\n- **氛围体验**：魔幻城堡与夜赏灯光秀是常见特色标签，适合刺激项目之外穿插安排。[record-flyai-1ba1wgj]\n\n### 安排建议\n园区体量较大，**建议预留约一整天**，不必急着赶场，可按主题区顺路游玩、把过山车放在体力好的时段。[record-flyai-1ba1wgj]\n\n前往可乘地铁6号线西华大道站D口出，步行约0.6公里；公交48路、119路、715A路也可到达。[record-flyai-1ba1wgj]\n\n11月21日当天的具体开园时间、票价、夜场灯光秀是否开放及临时检修闭项，现有资料未标注，出行前建议在官方渠道或购票平台核对当日场次与票价后再定行程。[record-flyai-1ba1wgj]"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": 14218.70000000298,
+      "observability": {
+        "trace": [
+          {
+            "tool": "supplier_flyai",
+            "input": {
+              "city": "成都",
+              "scope": "place",
+              "topics": [
+                "overview"
+              ]
+            },
+            "status": "ok",
+            "milliseconds": 12355
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 0,
+            "milliseconds": 12355,
+            "status": "ok",
+            "providers": [
+              "flyai"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12355,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12355,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "role": "researcher",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 3207,
+            "first_token_ms": 371,
+            "usage": {
+              "prompt_tokens": 2777,
+              "completion_tokens": 437,
+              "total_tokens": 3214,
+              "prompt_tokens_details": {
+                "cached_tokens": 1792
+              },
+              "prompt_cache_hit_tokens": 1792,
+              "prompt_cache_miss_tokens": 985
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "role": "researcher_review",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 1288,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 1571,
+              "completion_tokens": 33,
+              "total_tokens": 1604,
+              "prompt_tokens_details": {
+                "cached_tokens": 640
+              },
+              "prompt_cache_hit_tokens": 640,
+              "prompt_cache_miss_tokens": 931
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 12355,
+            "milliseconds": 4495,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 4348,
+          "output_tokens": 470,
+          "cache_hit_tokens": 2432,
+          "model_calls": 2,
+          "tool_calls": 1,
+          "provider_calls": 0,
+          "web_calls": 0,
+          "supplier_calls": 1
+        },
+        "elapsed_ms": 16850,
+        "first_progress_ms": 0,
+        "first_content_ms": 13683,
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "resumed",
+          "hits": 2,
+          "misses": 1,
+          "events": [
+            {
+              "kind": "place",
+              "status": "hit",
+              "reason": "applicable"
+            },
+            {
+              "kind": "evidence",
+              "status": "hit",
+              "reason": "applicable"
+            },
+            {
+              "kind": "draft",
+              "status": "miss",
+              "reason": "not_cached"
+            }
+          ]
+        }
+      },
+      "answer": "**成都欢乐谷最值得看的是大型主题乐园的整体氛围和过山车类刺激项目**：园区由阳光港、欢乐时光、加勒比旋风、巴蜀迷情、飞行岛、魔幻城堡、飞跃地中海七大主题区组成，含130余项体验观赏项目（43项游乐设备、58处人文生态景观、10项艺术表演、20项主题游戏等），适合两人花一整天慢慢玩。[record-flyai-1ba1wgj]\n\n### 游玩看点\n- **刺激项目**：飞跃地中海是园内口碑较高的过山车，兼具高空俯冲与多段翻滚轨道，失重感强，喜欢刺激的可以优先安排。[record-flyai-1ba1wgj]\n- **氛围体验**：魔幻城堡与夜赏灯光秀是常见特色标签，适合刺激项目之外穿插安排。[record-flyai-1ba1wgj]\n\n### 安排建议\n园区体量较大，**建议预留约一整天**，不必急着赶场，可按主题区顺路游玩、把过山车放在体力好的时段。[record-flyai-1ba1wgj]\n\n前往可乘地铁6号线西华大道站D口出，步行约0.6公里；公交48路、119路、715A路也可到达。[record-flyai-1ba1wgj]\n\n11月21日当天的具体开园时间、票价、夜场灯光秀是否开放及临时检修闭项，现有资料未标注，出行前建议在官方渠道或购票平台核对当日场次与票价后再定行程。[record-flyai-1ba1wgj]",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    },
+    {
+      "id": "summary",
+      "question": "简短一点",
+      "status": "ok",
+      "screenshots": [],
+      "elapsed_ms": 2628,
+      "events": [
+        {
+          "type": "session"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "progress"
+        },
+        {
+          "type": "answer",
+          "sequence": 1,
+          "complete": true,
+          "answer": "**成都欢乐谷适合花一整天玩主题乐园，重点看大型主题区氛围和过山车类刺激项目**，园内有七大主题区、130余项体验观赏项目（含43项游乐设备等）。[record-flyai-1ba1wgj]\n\n- **刺激项目**：飞跃地中海是口碑较高的过山车，高空俯冲加多段翻滚，失重感强，喜欢刺激可优先安排。[record-flyai-1ba1wgj]\n- **氛围体验**：魔幻城堡与夜赏灯光秀可穿插在刺激项目之外。[record-flyai-1ba1wgj]\n- **安排**：园区体量大，建议预留约一整天，按主题区顺路游玩，把过山车放在体力好的时段。[record-flyai-1ba1wgj]\n- **交通**：地铁6号线西华大道站D口出步行约0.6公里；公交48路、119路、715A路也可到达。[record-flyai-1ba1wgj]\n\n11月21日当天的开园时间、票价、夜场灯光秀是否开放及临时检修闭项，现有资料未标注，出行前建议在官方渠道或购票平台核对当日场次与票价后再定行程。[record-flyai-1ba1wgj]"
+        },
+        {
+          "type": "result"
+        }
+      ],
+      "first_content_ms": 2631.9000000059605,
+      "observability": {
+        "trace": [
+          {
+            "role": "presenter",
+            "model": "deepseek-flash",
+            "skill": "travel-skills/1.5.0",
+            "milliseconds": 1975,
+            "first_token_ms": null,
+            "usage": {
+              "prompt_tokens": 624,
+              "completion_tokens": 295,
+              "total_tokens": 919,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 368
+            },
+            "finish_reason": "stop",
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "input_tokens": 624,
+          "output_tokens": 295,
+          "cache_hit_tokens": 256,
+          "model_calls": 1,
+          "tool_calls": 0,
+          "provider_calls": 0,
+          "web_calls": 0,
+          "supplier_calls": 0
+        },
+        "elapsed_ms": 1975,
+        "first_progress_ms": 0,
+        "first_content_ms": 1975,
+        "route": "fast:summary",
+        "skill_version": "travel-skills/1.5.0",
+        "model": "deepseek-flash",
+        "evidence_cache": {
+          "scope": "server_conversation",
+          "persistence": "ephemeral",
+          "session": "resumed",
+          "hits": 1,
+          "misses": 0,
+          "events": [
+            {
+              "kind": "answer",
+              "status": "hit",
+              "reason": "applicable"
+            }
+          ]
+        }
+      },
+      "answer": "**成都欢乐谷适合花一整天玩主题乐园，重点看大型主题区氛围和过山车类刺激项目**，园内有七大主题区、130余项体验观赏项目（含43项游乐设备等）。[record-flyai-1ba1wgj]\n\n- **刺激项目**：飞跃地中海是口碑较高的过山车，高空俯冲加多段翻滚，失重感强，喜欢刺激可优先安排。[record-flyai-1ba1wgj]\n- **氛围体验**：魔幻城堡与夜赏灯光秀可穿插在刺激项目之外。[record-flyai-1ba1wgj]\n- **安排**：园区体量大，建议预留约一整天，按主题区顺路游玩，把过山车放在体力好的时段。[record-flyai-1ba1wgj]\n- **交通**：地铁6号线西华大道站D口出步行约0.6公里；公交48路、119路、715A路也可到达。[record-flyai-1ba1wgj]\n\n11月21日当天的开园时间、票价、夜场灯光秀是否开放及临时检修闭项，现有资料未标注，出行前建议在官方渠道或购票平台核对当日场次与票价后再定行程。[record-flyai-1ba1wgj]",
+      "ui_status": "",
+      "typography": {
+        "fontSize": "16px",
+        "lineHeight": "27.2px"
+      },
+      "record_citation_open": true
+    }
+  ],
+  "errors": [],
+  "place": {
+    "provider": "amap",
+    "provider_id": "B001C80821",
+    "name": "成都欢乐谷",
+    "city": "成都市",
+    "city_match": true,
+    "city_code": "028",
+    "address": "西华街道西华大道16号",
+    "district": "金牛区",
+    "location": {
+      "longitude": 104.032415,
+      "latitude": 30.719292,
+      "coordinate_system": "GCJ-02"
+    },
+    "category": "体育休闲服务;休闲场所;游乐场",
+    "typecode": "080501",
+    "rating": 4.7,
+    "average_spend": null,
+    "photos": [],
+    "opening_hours": "10:00-22:00 10:00-22:00",
+    "opening_today": null,
+    "opening_week": null,
+    "opening_date": "2026-11-15",
+    "tags": null,
+    "parent_id": null,
+    "distance_m": null,
+    "children": [],
+    "indoor": {
+      "floor": null,
+      "name": null
+    },
+    "navigation": {
+      "entrance": "104.032564,30.718698",
+      "exit": null
+    },
+    "ticket_price": null,
+    "phone": "028-61898118",
+    "website": "https://www.happyvalley.cn/",
+    "source": {
+      "provider": "高德地图",
+      "api": "POI v3",
+      "fetched_at": "2026-11-14T20:07:52.441Z",
+      "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch",
+      "attribution": "高德地图",
+      "storage_policy": "session_only_refresh_on_reopen"
+    },
+    "missing_fields": [
+      "average_spend",
+      "ticket_price",
+      "photos"
+    ],
+    "content": {
+      "status": "not_verified",
+      "summary": null,
+      "facts": [],
+      "sources": [],
+      "missing": [
+        "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+      ],
+      "external_links": [
+        {
+          "label": "高德App打开",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=1",
+          "kind": "map_app",
+          "hint": "尝试调起；也可按网页引导继续"
+        },
+        {
+          "label": "高德网页",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=0",
+          "kind": "map_web",
+          "hint": "网页后备，平台可能要求验证"
+        },
+        {
+          "label": "高德提供的网站",
+          "url": "https://www.happyvalley.cn/",
+          "kind": "unverified_website",
+          "hint": "官方属性尚未核验"
+        }
+      ],
+      "rating": {
+        "provider": "高德地图",
+        "value": 4.7,
+        "scale_max": 5,
+        "count": null,
+        "source_url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=0",
+        "checked_at": "2026-11-14T20:07:52.441Z"
+      },
+      "reviews": {
+        "status": "unsupported",
+        "items": [],
+        "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。"
+      },
+      "questions": [
+        "有什么特色？",
+        "附近有什么值得逛的？",
+        "大概逛多久？",
+        "怎么过去？"
+      ]
+    }
+  },
+  "status": "failed",
+  "failure": "AssertionError [ERR_ASSERTION]: source reveal must keep header visible\n    at file:///Users/q/Desktop/%E5%A4%A7%E5%9B%9B/AI%E4%BA%A4%E4%BA%92%E5%BC%8F%E7%B3%BB%E7%BB%9F/%E6%97%85%E6%B8%B8Agent/prototype-v1/tests/response-live-ui.mjs:39:695"
+}

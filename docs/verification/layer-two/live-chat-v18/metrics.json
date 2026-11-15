@@ -1,0 +1,383 @@
+{
+  "release": "v18",
+  "deployed_source": "b03c400bb942b3da931115234d18dc6eea0fca5f",
+  "environment_revision": 5,
+  "review_version": "answer-evidence-review/1.1.1",
+  "evidence_version": "research-evidence/1.2.1",
+  "provenance": "parent reported deployment succeeded; check actual successful response version fields",
+  "scope": "two targeted post-change live UI cases; all earlier failures preserved",
+  "cases_in_order": [
+    "kuanzhai_dining",
+    "zifei_reservation"
+  ],
+  "live_site": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site",
+  "retry_policy": "one UI send per isolated context and empty trip; no retries",
+  "started_at": "2026-11-14T16:17:28.158Z",
+  "finished_at": "2026-11-14T16:18:38.065Z",
+  "browser": "157.0.8103.52",
+  "cases": [
+    {
+      "case_id": "kuanzhai_dining",
+      "answer_received": true,
+      "http_status": 200,
+      "first_assistant_dom_ms": 30245.60000000149,
+      "complete_response_ms": 30263,
+      "coordinator_ms": 1688,
+      "composition_ms": 9150,
+      "review_ms": 5026,
+      "phases": [
+        {
+          "phase": "base_evidence",
+          "start_ms": 0,
+          "milliseconds": 7061,
+          "status": "ok"
+        },
+        {
+          "phase": "primary_suppliers",
+          "start_ms": 0,
+          "milliseconds": 11073,
+          "status": "ok",
+          "providers": [
+            "meituan"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 11073,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 11073,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "writer",
+          "start_ms": 11073,
+          "milliseconds": 14176,
+          "status": "ok"
+        }
+      ],
+      "actual_supplier_order": [
+        {
+          "tool": "supplier_meituan",
+          "status": "ok",
+          "milliseconds": 11073
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.0.0",
+        "strategy": "domain",
+        "domain": "food",
+        "required_topics": [
+          "recommendations"
+        ],
+        "initial_providers": [
+          "meituan"
+        ],
+        "secondary_provider": "flyai",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "usage": {
+        "input_tokens": 10190,
+        "output_tokens": 2675,
+        "cache_hit_tokens": 2176,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "provider_calls": 5,
+        "web_calls": 0,
+        "supplier_calls": 1
+      },
+      "review": {
+        "version": "answer-evidence-review/1.1.1",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "supplier_generated_material"
+        ],
+        "model_calls": 1,
+        "milliseconds": 5026,
+        "edited_paragraphs": 2,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "usage": {
+          "prompt_tokens": 4608,
+          "completion_tokens": 917,
+          "total_tokens": 5525,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 4224
+        }
+      },
+      "evidence": {
+        "version": "research-evidence/1.2.1",
+        "claims": 65,
+        "gaps": [],
+        "excluded_count": 14
+      },
+      "scoped_candidates": [
+        {
+          "name": "子非(宽窄巷子景区店)",
+          "provider_id": "B001C7YBCF",
+          "address": "宽巷子25号(宽窄巷子地铁站B口步行290米)",
+          "parent_id": "B001C7YCM4",
+          "relation": {
+            "kind": "inside",
+            "basis": "provider_parent",
+            "label": "宽窄巷子景区内"
+          },
+          "source_id": "poi-B001C7YBCF"
+        },
+        {
+          "name": "天趣紫园·地道川菜",
+          "provider_id": "B0FFFPD2H8",
+          "address": "宽巷子20号(宽窄巷子地铁站B口步行350米)",
+          "parent_id": "B001C7YCM4",
+          "relation": {
+            "kind": "inside",
+            "basis": "provider_parent",
+            "label": "宽窄巷子景区内"
+          },
+          "source_id": "poi-B0FFFPD2H8"
+        },
+        {
+          "name": "宽巷子3号(宽窄巷子店)",
+          "provider_id": "B0FFIL06X6",
+          "address": "宽巷子3号(宽窄巷子地铁站B口步行410米)",
+          "parent_id": "B001C7YCM4",
+          "relation": {
+            "kind": "inside",
+            "basis": "provider_parent",
+            "label": "宽窄巷子景区内"
+          },
+          "source_id": "poi-B0FFIL06X6"
+        },
+        {
+          "name": "小龙翻大江(宽窄巷子景区店)",
+          "provider_id": "B0FFGHP8DE",
+          "address": "窄巷子28号(宽窄巷子地铁站B口步行320米)",
+          "parent_id": "B001C7YCM4",
+          "relation": {
+            "kind": "inside",
+            "basis": "provider_parent",
+            "label": "宽窄巷子景区内"
+          },
+          "source_id": "poi-B0FFGHP8DE"
+        },
+        {
+          "name": "见山书院(宽窄巷子景区店)",
+          "provider_id": "B001C8O73D",
+          "address": "宽巷子22号(宽窄巷子地铁站B口步行320米)",
+          "parent_id": "B001C7YCM4",
+          "relation": {
+            "kind": "inside",
+            "basis": "provider_parent",
+            "label": "宽窄巷子景区内"
+          },
+          "source_id": "poi-B001C8O73D"
+        },
+        {
+          "name": "轩轩小院(宽窄巷子景区店)",
+          "provider_id": "B001C8X9BT",
+          "address": "宽巷子42号(近同仁路)",
+          "parent_id": "B001C7YCM4",
+          "relation": {
+            "kind": "inside",
+            "basis": "provider_parent",
+            "label": "宽窄巷子景区内"
+          },
+          "source_id": "poi-B001C8X9BT"
+        }
+      ],
+      "all_candidates_bound_to_container": true,
+      "citation_count": 14,
+      "record_citation_count": 2,
+      "record_citation_click": {
+        "record_id": "record-meituan-4ec9c",
+        "detail_open": true,
+        "parent_sources_open": true
+      },
+      "stream_errors": [],
+      "trip_unchanged": true,
+      "horizontal_overflow": false
+    },
+    {
+      "case_id": "zifei_reservation",
+      "answer_received": true,
+      "http_status": 200,
+      "first_assistant_dom_ms": 24270.30000000447,
+      "complete_response_ms": 24265,
+      "coordinator_ms": 1500,
+      "composition_ms": 3395,
+      "review_ms": 4159,
+      "phases": [
+        {
+          "phase": "base_evidence",
+          "start_ms": 0,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "primary_suppliers",
+          "start_ms": 0,
+          "milliseconds": 10224,
+          "status": "ok",
+          "providers": [
+            "meituan"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 10224,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "web_supplement",
+          "start_ms": 10224,
+          "milliseconds": 520,
+          "status": "ok",
+          "reason": "basis_verification",
+          "topics": [
+            "booking"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 10744,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "writer",
+          "start_ms": 10744,
+          "milliseconds": 7554,
+          "status": "ok"
+        }
+      ],
+      "actual_supplier_order": [
+        {
+          "tool": "supplier_meituan",
+          "status": "ok",
+          "milliseconds": 10224
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.0.0",
+        "strategy": "domain",
+        "domain": "food",
+        "required_topics": [
+          "booking"
+        ],
+        "initial_providers": [
+          "meituan"
+        ],
+        "secondary_provider": "flyai",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "usage": {
+        "input_tokens": 14378,
+        "output_tokens": 1523,
+        "cache_hit_tokens": 2176,
+        "model_calls": 3,
+        "tool_calls": 3,
+        "provider_calls": 1,
+        "web_calls": 1,
+        "supplier_calls": 1
+      },
+      "review": {
+        "version": "answer-evidence-review/1.1.1",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "supplier_generated_material"
+        ],
+        "model_calls": 1,
+        "milliseconds": 4159,
+        "edited_paragraphs": 3,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "usage": {
+          "prompt_tokens": 6344,
+          "completion_tokens": 921,
+          "total_tokens": 7265,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 5960
+        }
+      },
+      "evidence": {
+        "version": "research-evidence/1.2.1",
+        "claims": 63,
+        "gaps": [
+          {
+            "topic": "booking",
+            "kind": "basis",
+            "reason": "direct_current_evidence_not_verified",
+            "claim_ids": [
+              "claim-10ksewo",
+              "claim-1tg8hs1",
+              "claim-1492xya",
+              "claim-13levvr",
+              "claim-ov92fn",
+              "claim-vdhdm0",
+              "claim-axgovs",
+              "claim-s2hscz",
+              "claim-tuv0u9",
+              "claim-1ijqfvw",
+              "claim-1p2u304",
+              "claim-g918tu",
+              "claim-1c93xu4",
+              "claim-zqag8c",
+              "claim-mbmvvn",
+              "claim-1q65j6b",
+              "claim-1f4t758"
+            ]
+          }
+        ],
+        "excluded_count": 0
+      },
+      "scoped_candidates": [],
+      "all_candidates_bound_to_container": false,
+      "citation_count": 5,
+      "record_citation_count": 0,
+      "record_citation_click": null,
+      "stream_errors": [],
+      "trip_unchanged": true,
+      "horizontal_overflow": false
+    }
+  ],
+  "summary": {
+    "questions": 2,
+    "answers": 2,
+    "failures": 0,
+    "all_trips_unchanged": true,
+    "not_a_complete_eight_case_matrix": true
+  }
+}

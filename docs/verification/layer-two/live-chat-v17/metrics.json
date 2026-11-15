@@ -1,0 +1,433 @@
+{
+  "release": "v17",
+  "deployed_source": "e44a1934942162d2e090f6e00ca4663e08bc05a7",
+  "environment_revision": 5,
+  "review_version": "answer-evidence-review/1.1.1",
+  "evidence_version": "1.2.0",
+  "provenance": "parent reported deployment succeeded; runtime version fields will be verified from each successful result",
+  "scope": "targeted post-change live browser verification; not a rerun of all eight cases",
+  "cases_in_order": [
+    "kuanzhai_guide",
+    "damiao_dishes",
+    "zifei_reservation",
+    "kuanzhai_dining"
+  ],
+  "live_site": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site",
+  "previous_results_preserved": "../live-chat-v16",
+  "retry_policy": "one UI send per isolated empty trip; no implicit retry",
+  "started_at": "2026-11-14T16:07:45.983Z",
+  "finished_at": "2026-11-14T16:09:47.311Z",
+  "browser": "157.0.8103.52",
+  "cases": [
+    {
+      "case_id": "kuanzhai_guide",
+      "answer_received": true,
+      "http_status": 200,
+      "first_assistant_dom_ms": 32121,
+      "complete_response_ms": 32139,
+      "coordinator_ms": 1425,
+      "composition_ms": 6792,
+      "review_ms": 6593,
+      "phases": [
+        {
+          "phase": "base_evidence",
+          "start_ms": 0,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "primary_suppliers",
+          "start_ms": 0,
+          "milliseconds": 14408,
+          "status": "ok",
+          "providers": [
+            "flyai"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 14408,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 14408,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "writer",
+          "start_ms": 14408,
+          "milliseconds": 13385,
+          "status": "ok"
+        }
+      ],
+      "actual_supplier_order": [
+        {
+          "tool": "supplier_flyai",
+          "status": "ok",
+          "milliseconds": 14408
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.0.0",
+        "strategy": "domain",
+        "domain": "attraction",
+        "required_topics": [
+          "features",
+          "activities",
+          "itinerary"
+        ],
+        "initial_providers": [
+          "flyai"
+        ],
+        "secondary_provider": "meituan",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "usage": {
+        "input_tokens": 8114,
+        "output_tokens": 2814,
+        "cache_hit_tokens": 2304,
+        "model_calls": 3,
+        "tool_calls": 2,
+        "provider_calls": 1,
+        "web_calls": 0,
+        "supplier_calls": 1
+      },
+      "review": {
+        "version": "answer-evidence-review/1.1.1",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "supplier_generated_material"
+        ],
+        "model_calls": 1,
+        "milliseconds": 6593,
+        "edited_paragraphs": 3,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "usage": {
+          "prompt_tokens": 3561,
+          "completion_tokens": 1560,
+          "total_tokens": 5121,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 3049
+        }
+      },
+      "evidence_version": "research-evidence/1.2.0",
+      "citation_count": 14,
+      "record_citation_count": 14,
+      "record_citation_click": {
+        "record_id": "record-flyai-3uv4t",
+        "detail_open": true,
+        "parent_sources_open": true
+      },
+      "stream_errors": [],
+      "trip_unchanged": true,
+      "horizontal_overflow": false
+    },
+    {
+      "case_id": "damiao_dishes",
+      "answer_received": true,
+      "http_status": 200,
+      "first_assistant_dom_ms": 33408.89999999851,
+      "complete_response_ms": 33424,
+      "coordinator_ms": 1434,
+      "composition_ms": 7172,
+      "review_ms": 6406,
+      "phases": [
+        {
+          "phase": "base_evidence",
+          "start_ms": 0,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "primary_suppliers",
+          "start_ms": 0,
+          "milliseconds": 13331,
+          "status": "ok",
+          "providers": [
+            "meituan"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 13331,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "web_supplement",
+          "start_ms": 13331,
+          "milliseconds": 521,
+          "status": "ok",
+          "reason": "basis_verification",
+          "topics": [
+            "dishes"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 13852,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "writer",
+          "start_ms": 13852,
+          "milliseconds": 13578,
+          "status": "ok"
+        }
+      ],
+      "actual_supplier_order": [
+        {
+          "tool": "supplier_meituan",
+          "status": "ok",
+          "milliseconds": 13331
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.0.0",
+        "strategy": "domain",
+        "domain": "food",
+        "required_topics": [
+          "dishes"
+        ],
+        "initial_providers": [
+          "meituan"
+        ],
+        "secondary_provider": "flyai",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "usage": {
+        "input_tokens": 11305,
+        "output_tokens": 2820,
+        "cache_hit_tokens": 2432,
+        "model_calls": 3,
+        "tool_calls": 4,
+        "provider_calls": 2,
+        "web_calls": 1,
+        "supplier_calls": 1
+      },
+      "review": {
+        "version": "answer-evidence-review/1.1.1",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "supplier_generated_material"
+        ],
+        "model_calls": 1,
+        "milliseconds": 6406,
+        "edited_paragraphs": 4,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "usage": {
+          "prompt_tokens": 5064,
+          "completion_tokens": 1571,
+          "total_tokens": 6635,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 4552
+        }
+      },
+      "evidence_version": "research-evidence/1.2.0",
+      "citation_count": 17,
+      "record_citation_count": 2,
+      "record_citation_click": {
+        "record_id": "record-meituan-1uroktu",
+        "detail_open": true,
+        "parent_sources_open": true
+      },
+      "stream_errors": [],
+      "trip_unchanged": true,
+      "horizontal_overflow": false
+    },
+    {
+      "case_id": "zifei_reservation",
+      "answer_received": true,
+      "http_status": 200,
+      "first_assistant_dom_ms": 25068.19999999553,
+      "complete_response_ms": 25082,
+      "coordinator_ms": 1221,
+      "composition_ms": 4922,
+      "review_ms": 5309,
+      "phases": [
+        {
+          "phase": "base_evidence",
+          "start_ms": 0,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "primary_suppliers",
+          "start_ms": 0,
+          "milliseconds": 10021,
+          "status": "ok",
+          "providers": [
+            "meituan"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 10021,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "web_supplement",
+          "start_ms": 10021,
+          "milliseconds": 520,
+          "status": "ok",
+          "reason": "basis_verification",
+          "topics": [
+            "booking"
+          ]
+        },
+        {
+          "phase": "evidence_selection",
+          "start_ms": 10541,
+          "milliseconds": 0,
+          "status": "ok"
+        },
+        {
+          "phase": "writer",
+          "start_ms": 10541,
+          "milliseconds": 10231,
+          "status": "ok"
+        }
+      ],
+      "actual_supplier_order": [
+        {
+          "tool": "supplier_meituan",
+          "status": "ok",
+          "milliseconds": 10021
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.0.0",
+        "strategy": "domain",
+        "domain": "food",
+        "required_topics": [
+          "booking"
+        ],
+        "initial_providers": [
+          "meituan"
+        ],
+        "secondary_provider": "flyai",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "usage": {
+        "input_tokens": 14538,
+        "output_tokens": 1904,
+        "cache_hit_tokens": 2304,
+        "model_calls": 3,
+        "tool_calls": 3,
+        "provider_calls": 1,
+        "web_calls": 1,
+        "supplier_calls": 1
+      },
+      "review": {
+        "version": "answer-evidence-review/1.1.1",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "supplier_generated_material"
+        ],
+        "model_calls": 1,
+        "milliseconds": 5309,
+        "edited_paragraphs": 4,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "usage": {
+          "prompt_tokens": 6462,
+          "completion_tokens": 1090,
+          "total_tokens": 7552,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 5950
+        }
+      },
+      "evidence_version": "research-evidence/1.2.0",
+      "citation_count": 7,
+      "record_citation_count": 0,
+      "record_citation_click": null,
+      "stream_errors": [],
+      "trip_unchanged": true,
+      "horizontal_overflow": false
+    },
+    {
+      "case_id": "kuanzhai_dining",
+      "answer_received": false,
+      "http_status": 200,
+      "first_assistant_dom_ms": null,
+      "complete_response_ms": 2496,
+      "coordinator_ms": null,
+      "composition_ms": null,
+      "review_ms": null,
+      "phases": null,
+      "actual_supplier_order": [],
+      "routing": null,
+      "usage": null,
+      "review": null,
+      "evidence_version": null,
+      "citation_count": 0,
+      "record_citation_count": 0,
+      "record_citation_click": null,
+      "stream_errors": [
+        {
+          "type": "error",
+          "message": "这次没有准确理解你的要求，请换个说法或指出具体地点"
+        }
+      ],
+      "trip_unchanged": true,
+      "horizontal_overflow": false
+    }
+  ],
+  "summary": {
+    "questions": 4,
+    "answers": 3,
+    "failures": 1,
+    "all_trips_unchanged": true,
+    "failed_case_usage_and_stage_unavailable": true,
+    "not_a_complete_eight_case_matrix": true
+  }
+}

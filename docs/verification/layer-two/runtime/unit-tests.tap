@@ -1,0 +1,1281 @@
+TAP version 13
+# Subtest: supplier material, policy risk and missing citations trigger bounded review
+ok 1 - supplier material, policy risk and missing citations trigger bounded review
+  ---
+  duration_ms: 6.10475
+  ...
+# Subtest: only uniquely addressed original paragraphs can be patched; ordinary brackets survive
+ok 2 - only uniquely addressed original paragraphs can be patched; ordinary brackets survive
+  ---
+  duration_ms: 2.88
+  ...
+# Subtest: invalid source, unsupported claim-source mapping and invented numerical facts are rejected
+ok 3 - invalid source, unsupported claim-source mapping and invented numerical facts are rejected
+  ---
+  duration_ms: 0.491667
+  ...
+# Subtest: pure unknown needs no manufactured map citation; factual unreferenced draft is not silently accepted
+ok 4 - pure unknown needs no manufactured map citation; factual unreferenced draft is not silently accepted
+  ---
+  duration_ms: 0.211875
+  ...
+# Subtest: review uses same model transport, no research tools, and retains local changes and measured calls
+ok 5 - review uses same model transport, no research tools, and retains local changes and measured calls
+  ---
+  duration_ms: 51.96825
+  ...
+# Subtest: review failure is retained and unsafe original is not returned
+ok 6 - review failure is retained and unsafe original is not returned
+  ---
+  duration_ms: 0.800583
+  ...
+# Subtest: cancellation passes through without another model call or fallback answer
+ok 7 - cancellation passes through without another model call or fallback answer
+  ---
+  duration_ms: 0.359167
+  ...
+# Subtest: only intact review edits with misplaced known metadata can be parsed
+ok 8 - only intact review edits with misplaced known metadata can be parsed
+  ---
+  duration_ms: 0.241208
+  ...
+# Subtest: an original valid citation may survive a patch without being redeclared; invented citation cannot
+ok 9 - an original valid citation may survive a patch without being redeclared; invented citation cannot
+  ---
+  duration_ms: 0.210042
+  ...
+# Subtest: declared supported citations can be rendered without a second model call
+ok 10 - declared supported citations can be rendered without a second model call
+  ---
+  duration_ms: 0.60625
+  ...
+# Subtest: phone formatting cannot alter source digits or choose between ambiguous numbers
+ok 11 - phone formatting cannot alter source digits or choose between ambiguous numbers
+  ---
+  duration_ms: 0.902791
+  ...
+# Subtest: a candidate restaurant phone cannot be overwritten by its surrounding district phone
+ok 12 - a candidate restaurant phone cannot be overwritten by its surrounding district phone
+  ---
+  duration_ms: 0.096959
+  ...
+# Subtest: a redundant no-op review entry cannot block an already cited unchanged paragraph
+ok 13 - a redundant no-op review entry cannot block an already cited unchanged paragraph
+  ---
+  duration_ms: 0.104208
+  ...
+# Subtest: default fixture respects all fixed appointments
+ok 14 - default fixture respects all fixed appointments
+  ---
+  duration_ms: 28.465541
+  ...
+# Subtest: 45 minute change does not mutate base; both options protect frozen items
+ok 15 - 45 minute change does not mutate base; both options protect frozen items
+  ---
+  duration_ms: 2.050333
+  ...
+# Subtest: known conflict is rejected; no silent relaxation
+ok 16 - known conflict is rejected; no silent relaxation
+  ---
+  duration_ms: 0.458334
+  ...
+# Subtest: stale and repeated acceptance is rejected
+ok 17 - stale and repeated acceptance is rejected
+  ---
+  duration_ms: 1.17075
+  ...
+# Subtest: unknown route and fare remain unknown
+ok 18 - unknown route and fare remain unknown
+  ---
+  duration_ms: 0.518625
+  ...
+# Subtest: paid hotel survives removal and cannot disappear from expenses
+ok 19 - paid hotel survives removal and cannot disappear from expenses
+  ---
+  duration_ms: 0.193917
+  ...
+# Subtest: completed and locked mutations rejected
+ok 20 - completed and locked mutations rejected
+  ---
+  duration_ms: 0.515917
+  ...
+# Subtest: unfinished activity cannot be moved before completed history
+ok 21 - unfinished activity cannot be moved before completed history
+  ---
+  duration_ms: 0.341417
+  ...
+# Subtest: uncertainty propagates through subsequent scheduled times
+ok 22 - uncertainty propagates through subsequent scheduled times
+  ---
+  duration_ms: 0.5395
+  ...
+# Subtest: malformed external snapshot activity IDs rejected before HTML rendering
+ok 23 - malformed external snapshot activity IDs rejected before HTML rendering
+  ---
+  duration_ms: 0.461417
+  ...
+# Subtest: real POI replay retains business and nested transit station data
+ok 24 - real POI replay retains business and nested transit station data
+  ---
+  duration_ms: 124.701791
+  ...
+# Subtest: place query cache includes category, budget, exclusions and anchor; keywords never erase types
+ok 25 - place query cache includes category, budget, exclusions and anchor; keywords never erase types
+  ---
+  duration_ms: 1408.883917
+  ...
+# Subtest: constraints retain source beyond six turns, accumulate dislikes and forget cannot re-enter summary
+ok 26 - constraints retain source beyond six turns, accumulate dislikes and forget cannot re-enter summary
+  ---
+  duration_ms: 7.176875
+  ...
+# Subtest: safe legacy markdown renders emphasis and refuses executable markup or source links
+ok 27 - safe legacy markdown renders emphasis and refuses executable markup or source links
+  ---
+  duration_ms: 2.677708
+  ...
+# Subtest: deterministic reviewer rejects deleted stops, fixed edits, cross-day mutations and changed accounts
+ok 28 - deterministic reviewer rejects deleted stops, fixed edits, cross-day mutations and changed accounts
+  ---
+  duration_ms: 3.832542
+  ...
+# Subtest: real multi-city pairs use the same evidence for manual grouping and discovery; neighbours stay separate
+ok 29 - real multi-city pairs use the same evidence for manual grouping and discovery; neighbours stay separate
+  ---
+  duration_ms: 18.58325
+  ...
+# Subtest: bounded ancestor chains work but nearby, station references and a distant namesake do not
+ok 30 - bounded ancestor chains work but nearby, station references and a distant namesake do not
+  ---
+  duration_ms: 0.325458
+  ...
+# Subtest: named addition resolves the requested shop and never substitutes an unrelated nearby result
+ok 31 - named addition resolves the requested shop and never substitutes an unrelated nearby result
+  ---
+  duration_ms: 1.539958
+  ...
+# Subtest: named addition keeps the requested POI, inserts into its site and survives signed acceptance
+ok 32 - named addition keeps the requested POI, inserts into its site and survives signed acceptance
+  ---
+  duration_ms: 1375.907458
+  ...
+# Subtest: first stop is a hard requirement for every candidate and acceptance, including fixed conflicts
+ok 33 - first stop is a hard requirement for every candidate and acceptance, including fixed conflicts
+  ---
+  duration_ms: 2737.736625
+  ...
+# Subtest: reordering a previously flat bookstore groups it under Taikoo Li and preserves the remembered first stop
+ok 34 - reordering a previously flat bookstore groups it under Taikoo Li and preserves the remembered first stop
+  ---
+  duration_ms: 2054.664666
+  ...
+# Subtest: invalid planner deletion cannot be blessed by an approving reviewer
+ok 35 - invalid planner deletion cannot be blessed by an approving reviewer
+  ---
+  duration_ms: 10.982417
+  ...
+# Subtest: signed proposal accepts once at its version; tampering, newer trip and changed memory fail
+ok 36 - signed proposal accepts once at its version; tampering, newer trip and changed memory fail
+  ---
+  duration_ms: 2057.485209
+  ...
+# Subtest: a cancelled/budget-exhausted run never returns an acceptable proposal
+ok 37 - a cancelled/budget-exhausted run never returns an acceptable proposal
+  ---
+  duration_ms: 0.528167
+  ...
+# Subtest: a replacement that misses a reservation feeds back to research once and is reviewed again
+ok 38 - a replacement that misses a reservation feeds back to research once and is reviewed again
+  ---
+  duration_ms: 3436.929083
+  ...
+# Subtest: optimization can repair an older flat park/tea itinerary using verified parent identity
+ok 39 - optimization can repair an older flat park/tea itinerary using verified parent identity
+  ---
+  duration_ms: 2053.709667
+  ...
+# Subtest: an early morning preference still constrains actual scheduling after ten later messages
+ok 40 - an early morning preference still constrains actual scheduling after ten later messages
+  ---
+  duration_ms: 2053.887875
+  ...
+# Subtest: shared runtime counts legacy and role models, provider attempts and rejects before a seventh model call
+ok 41 - shared runtime counts legacy and role models, provider attempts and rejects before a seventh model call
+  ---
+  duration_ms: 19.561583
+  ...
+# Subtest: cancelled runtime cannot start tools or models
+ok 42 - cancelled runtime cannot start tools or models
+  ---
+  duration_ms: 1.221417
+  ...
+# Subtest: a model phase timeout cancels its transport without replacing the request cancellation signal
+ok 43 - a model phase timeout cancels its transport without replacing the request cancellation signal
+  ---
+  duration_ms: 1.003542
+  ...
+# Subtest: request cancellation still aborts a model transport with its own independent phase signal
+ok 44 - request cancellation still aborts a model transport with its own independent phase signal
+  ---
+  duration_ms: 0.441334
+  ...
+# Subtest: HTTP boundary rejects cross-origin and rate-limits before additional model work
+ok 45 - HTTP boundary rejects cross-origin and rate-limits before additional model work
+  ---
+  duration_ms: 19.204417
+  ...
+# Subtest: cancelling the response stream aborts in-flight provider/model work
+ok 46 - cancelling the response stream aborts in-flight provider/model work
+  ---
+  duration_ms: 1.130125
+  ...
+# Subtest: review diagnostics expose only approved fields in JSON failures
+ok 47 - review diagnostics expose only approved fields in JSON failures
+  ---
+  duration_ms: 4.201416
+  ...
+# Subtest: review diagnostics expose only approved fields in NDJSON failures
+ok 48 - review diagnostics expose only approved fields in NDJSON failures
+  ---
+  duration_ms: 1.470792
+  ...
+# Subtest: bridge authenticates before executing and its health check never contacts the supplier
+ok 49 - bridge authenticates before executing and its health check never contacts the supplier
+  ---
+  duration_ms: 2.46025
+  ...
+# Subtest: standalone streams and serverless parsed bodies use the same protocol
+ok 50 - standalone streams and serverless parsed bodies use the same protocol
+  ---
+  duration_ms: 5.06075
+  ...
+# Subtest: bridge preserves long Chinese history for parsed and streamed bodies and enforces the byte limit
+ok 51 - bridge preserves long Chinese history for parsed and streamed bodies and enforces the byte limit
+  ---
+  duration_ms: 4.800167
+  ...
+# Subtest: bridge concurrency is bounded and a completed request releases its slot
+ok 52 - bridge concurrency is bounded and a completed request releases its slot
+  ---
+  duration_ms: 1.592041
+  ...
+# Subtest: missing credentials and CLI integrity mismatch stop before spawning
+ok 53 - missing credentials and CLI integrity mismatch stop before spawning
+  ---
+  duration_ms: 1.735292
+  ...
+# Subtest: verified CLI execution keeps Chinese across chunks, passes no shell, and redacts secrets
+ok 54 - verified CLI execution keeps Chinese across chunks, passes no shell, and redacts secrets
+  ---
+  duration_ms: 2.627958
+  ...
+# Subtest: verified CLI child is terminated on timeout or caller cancellation
+ok 55 - verified CLI child is terminated on timeout or caller cancellation
+  ---
+  duration_ms: 9.116958
+  ...
+# Subtest: all plan-only paths read no credentials, import no runtime, launch no browser, and send no requests
+ok 56 - all plan-only paths read no credentials, import no runtime, launch no browser, and send no requests
+  ---
+  duration_ms: 6.138375
+  ...
+# Subtest: new fixed tasks preserve a restaurant entity and a contained dining task under real supplier contracts
+ok 57 - new fixed tasks preserve a restaurant entity and a contained dining task under real supplier contracts
+  ---
+  duration_ms: 0.913042
+  ...
+# Subtest: composition and review capture separate prompts, raw responses, hooks, tokens, and preserved review failure
+ok 58 - composition and review capture separate prompts, raw responses, hooks, tokens, and preserved review failure
+  ---
+  duration_ms: 15.358541
+  ...
+# Subtest: paired writers receive identical frozen evidence; empty captures stay empty and missing captures reject
+ok 59 - paired writers receive identical frozen evidence; empty captures stay empty and missing captures reject
+  ---
+  duration_ms: 0.255542
+  ...
+# Subtest: raw model failures remain observable without retries; later paired writer still runs with original input
+ok 60 - raw model failures remain observable without retries; later paired writer still runs with original input
+  ---
+  duration_ms: 5.281667
+  ...
+# Subtest: replay dependencies block attempted live research and do not label an empty output as a pass
+ok 61 - replay dependencies block attempted live research and do not label an empty output as a pass
+  ---
+  duration_ms: 1.899791
+  ...
+# Subtest: domain ablation uses production decisions and does not count reindexed retained passages as lost
+ok 62 - domain ablation uses production decisions and does not count reindexed retained passages as lost
+  ---
+  duration_ms: 6.908042
+  ...
+# Subtest: real SDK tool loop executes bound tools, returns provenance and usage, and exposes no keys
+ok 63 - real SDK tool loop executes bound tools, returns provenance and usage, and exposes no keys
+  ---
+  duration_ms: 49.223375
+  ...
+# Subtest: HTTP rejects model/tool injection, bad dates, oversized payloads and cross-site requests before any provider call
+ok 64 - HTTP rejects model/tool injection, bad dates, oversized payloads and cross-site requests before any provider call
+  ---
+  duration_ms: 4.393292
+  ...
+# Subtest: a model cannot change the scoped place via tool arguments
+ok 65 - a model cannot change the scoped place via tool arguments
+  ---
+  duration_ms: 7.242041
+  ...
+# Subtest: wrong-city or missing upstream place is not replaced by curated facts or a model guess
+ok 66 - wrong-city or missing upstream place is not replaced by curated facts or a model guess
+  ---
+  duration_ms: 10.438333
+  ...
+# Subtest: provider authentication/quota failures are redacted and original trip input is not accepted
+ok 67 - provider authentication/quota failures are redacted and original trip input is not accepted
+  ---
+  duration_ms: 3.01525
+  ...
+# Subtest: bounded agent loop stops on repeated tools and never returns an empty success
+ok 68 - bounded agent loop stops on repeated tools and never returns an empty success
+  ---
+  duration_ms: 8.402792
+  ...
+# Subtest: official directory and links are scoped by place and city; unknown sources remain unknown
+ok 69 - official directory and links are scoped by place and city; unknown sources remain unknown
+  ---
+  duration_ms: 0.400084
+  ...
+# Subtest: research reads original text, rejects another branch and skips unreadable snippets
+ok 70 - research reads original text, rejects another branch and skips unreadable snippets
+  ---
+  duration_ms: 1.91925
+  ...
+# Subtest: the traveler gets an actionable booking answer, without a policy inferred from a visitor or a historical price
+ok 71 - the traveler gets an actionable booking answer, without a policy inferred from a visitor or a historical price
+  ---
+  duration_ms: 8.387458
+  ...
+# Subtest: map taps use a bounded area, keep the city and leave ambiguous hits selectable
+ok 72 - map taps use a bounded area, keep the city and leave ambiguous hits selectable
+  ---
+  duration_ms: 2.448042
+  ...
+# Subtest: search uses Web Service key, bounds upstream query and flags candidates for manual selection
+ok 73 - search uses Web Service key, bounds upstream query and flags candidates for manual selection
+  ---
+  duration_ms: 33.769209
+  ...
+# Subtest: out-of-city POIs cannot silently enter results or pass detail validation
+ok 74 - out-of-city POIs cannot silently enter results or pass detail validation
+  ---
+  duration_ms: 1.365167
+  ...
+# Subtest: missing fields remain null; zero rating is not mistaken for missing; averages are not ticket prices
+ok 75 - missing fields remain null; zero rating is not mistaken for missing; averages are not ticket prices
+  ---
+  duration_ms: 0.443041
+  ...
+# Subtest: Agent-facing tools share the browser contract without making internal HTTP requests
+ok 76 - Agent-facing tools share the browser contract without making internal HTTP requests
+  ---
+  duration_ms: 5.244542
+  ...
+# Subtest: malformed inputs, cross-site calls and missing configuration never call upstream
+ok 77 - malformed inputs, cross-site calls and missing configuration never call upstream
+  ---
+  duration_ms: 1.436292
+  ...
+# Subtest: upstream errors, quota rejection, non-JSON and redirects are explicit and never leak provider credentials
+ok 78 - upstream errors, quota rejection, non-JSON and redirects are explicit and never leak provider credentials
+  ---
+  duration_ms: 4.147042
+  ...
+# Subtest: detail validates the returned ID, and rate limits repeated requests
+ok 79 - detail validates the returned ID, and rate limits repeated requests
+  ---
+  duration_ms: 6.201917
+  ...
+# Subtest: short QPS rejection is retryable, while daily quota rejection is not automatically retried
+ok 80 - short QPS rejection is retryable, while daily quota rejection is not automatically retried
+  ---
+  duration_ms: 0.349584
+  ...
+# Subtest: internal tools do not share a synthetic client rate bucket; HTTP cannot bypass its own limit
+ok 81 - internal tools do not share a synthetic client rate bucket; HTTP cannot bypass its own limit
+  ---
+  duration_ms: 20.259292
+  ...
+# Subtest: supplier advice cites the immutable record, never its unread attached URL
+ok 82 - supplier advice cites the immutable record, never its unread attached URL
+  ---
+  duration_ms: 6.664167
+  ...
+# Subtest: absence logs and another provider failure stay outside writer material while useful uncertainty remains
+ok 83 - absence logs and another provider failure stay outside writer material while useful uncertainty remains
+  ---
+  duration_ms: 0.697792
+  ...
+# Subtest: explicit text entity remains usable without a map ID and wrong branch never supplies its menu
+ok 84 - explicit text entity remains usable without a map ID and wrong branch never supplies its menu
+  ---
+  duration_ms: 1.068709
+  ...
+# Subtest: Amap tags retain their own attribution and do not establish current dishes
+ok 85 - Amap tags retain their own attribution and do not establish current dishes
+  ---
+  duration_ms: 0.477583
+  ...
+# Subtest: missing dish content and missing direct menu basis trigger different gaps without using length
+ok 86 - missing dish content and missing direct menu basis trigger different gaps without using length
+  ---
+  duration_ms: 0.266666
+  ...
+# Subtest: a read web passage preserves publisher and dates without inferring official status from a title or URL
+ok 87 - a read web passage preserves publisher and dates without inferring official status from a title or URL
+  ---
+  duration_ms: 0.215542
+  ...
+# Subtest: expired explicit validity excludes policy material and date of query never becomes publication date
+ok 88 - expired explicit validity excludes policy material and date of query never becomes publication date
+  ---
+  duration_ms: 0.103375
+  ...
+# Subtest: opposite explicit policy claims remain conflicting, suggestions and absent data are not votes
+ok 89 - opposite explicit policy claims remain conflicting, suggestions and absent data are not votes
+  ---
+  duration_ms: 0.296791
+  ...
+# Subtest: real-shaped merchant links yield textual candidates and outside-scope descriptions exclude their material
+ok 90 - real-shaped merchant links yield textual candidates and outside-scope descriptions exclude their material
+  ---
+  duration_ms: 1.017
+  ...
+# Subtest: same-root web and supplier links do not create an independent verification
+ok 91 - same-root web and supplier links do not create an independent verification
+  ---
+  duration_ms: 1.09975
+  ...
+# Subtest: writer receives relevant task conditions and no raw sources or research logs
+ok 92 - writer receives relevant task conditions and no raw sources or research logs
+  ---
+  duration_ms: 0.265375
+  ...
+# Subtest: versioned skills cover target-shop routing and natural synthesis without output quotas
+ok 93 - versioned skills cover target-shop routing and natural synthesis without output quotas
+  ---
+  duration_ms: 0.095208
+  ...
+# Subtest: known official publisher and actual relevant passage remove a basis gap without certifying policy truth
+ok 94 - known official publisher and actual relevant passage remove a basis gap without certifying policy truth
+  ---
+  duration_ms: 0.103292
+  ...
+# Subtest: saved real v15 dining data keeps six inside map candidates and excludes nearby shops and non-meal venues
+ok 95 - saved real v15 dining data keeps six inside map candidates and excludes nearby shops and non-meal venues
+  ---
+  duration_ms: 4.484041
+  ...
+# Subtest: saved real v15 Zifei absence does not turn a district or another restaurant into target-shop evidence
+ok 96 - saved real v15 Zifei absence does not turn a district or another restaurant into target-shop evidence
+  ---
+  duration_ms: 2.573542
+  ...
+# Subtest: saved real Shudaxia name formatting variants retain useful advice and compact prompts stay below the full ledger
+ok 97 - saved real Shudaxia name formatting variants retain useful advice and compact prompts stay below the full ledger
+  ---
+  duration_ms: 17.902417
+  ...
+# Subtest: discovery prose cannot restore excluded or known-over-budget shops and unknown prices remain unconfirmed
+ok 98 - discovery prose cannot restore excluded or known-over-budget shops and unknown prices remain unconfirmed
+  ---
+  duration_ms: 1.553916
+  ...
+# Subtest: actual Damiao data retains dish headings without treating them as stores and isolates generic cooking advice
+ok 99 - actual Damiao data retains dish headings without treating them as stores and isolates generic cooking advice
+  ---
+  duration_ms: 4.17125
+  ...
+# Subtest: dietary guarantees and marketing are withheld while original supporting record and useful restaurant clues remain
+ok 100 - dietary guarantees and marketing are withheld while original supporting record and useful restaurant clues remain
+  ---
+  duration_ms: 0.429166
+  ...
+# Subtest: saved Amap phone strings reach claim support and writer place/candidates without formatting or digit changes
+ok 101 - saved Amap phone strings reach claim support and writer place/candidates without formatting or digit changes
+  ---
+  duration_ms: 2.256625
+  ...
+# Subtest: inside recommendations need per-shop position proof; an area title or branch label is insufficient
+ok 102 - inside recommendations need per-shop position proof; an area title or branch label is insufficient
+  ---
+  duration_ms: 0.340708
+  ...
+# Subtest: inside and area map relations authorize same-entity prose while unknown map relations do not
+ok 103 - inside and area map relations authorize same-entity prose while unknown map relations do not
+  ---
+  duration_ms: 0.676041
+  ...
+# Subtest: explicit plain-text supplier or read-web position is usable inside without any map ID
+ok 104 - explicit plain-text supplier or read-web position is usable inside without any map ID
+  ---
+  duration_ms: 0.262875
+  ...
+# Subtest: real v16 global inside claim cannot admit Houjiyun from its street address alone
+ok 105 - real v16 global inside claim cannot admit Houjiyun from its street address alone
+  ---
+  duration_ms: 1.78925
+  ...
+# Subtest: strict restaurant scope does not remove the area own reservation or guide information
+ok 106 - strict restaurant scope does not remove the area own reservation or guide information
+  ---
+  duration_ms: 0.287167
+  ...
+# Subtest: same-host rules and notices survive while identical URLs deduplicate
+ok 107 - same-host rules and notices survive while identical URLs deduplicate
+  ---
+  duration_ms: 21.090333
+  ...
+# Subtest: rule separated from identity overview is retained without using a search snippet
+ok 108 - rule separated from identity overview is retained without using a search snippet
+  ---
+  duration_ms: 0.533959
+  ...
+# Subtest: unverified multi-place article cannot lend a distant rule to an unbranched restaurant
+ok 109 - unverified multi-place article cannot lend a distant rule to an unbranched restaurant
+  ---
+  duration_ms: 0.554708
+  ...
+# Subtest: branch-specific content cannot borrow a distant different branch menu
+ok 110 - branch-specific content cannot borrow a distant different branch menu
+  ---
+  duration_ms: 0.746625
+  ...
+# Subtest: known official directory is read through existing Fetch even when Search fails
+ok 111 - known official directory is read through existing Fetch even when Search fails
+  ---
+  duration_ms: 1.977875
+  ...
+# Subtest: v5 walking requests duration and polyline, retains unsupported departure-time semantics
+ok 112 - v5 walking requests duration and polyline, retains unsupported departure-time semantics
+  ---
+  duration_ms: 24.906167
+  ...
+# Subtest: v5 transit sends actual departure, includes transfers and preserves missing exits
+ok 113 - v5 transit sends actual departure, includes transfers and preserves missing exits
+  ---
+  duration_ms: 2.251292
+  ...
+# Subtest: only version-specific permission failure falls back, once, preserving OD and time
+ok 114 - only version-specific permission failure falls back, once, preserving OD and time
+  ---
+  duration_ms: 1.080916
+  ...
+# Subtest: quota and signing errors do not cause fallback or leak upstream messages
+ok 115 - quota and signing errors do not cause fallback or leak upstream messages
+  ---
+  duration_ms: 2.769375
+  ...
+# Subtest: malformed coordinates, dates, modes, coordinate systems and cross-site requests are rejected before provider
+ok 116 - malformed coordinates, dates, modes, coordinate systems and cross-site requests are rejected before provider
+  ---
+  duration_ms: 1.800416
+  ...
+# Subtest: empty, incomplete and unsupported segments never become zero-minute journeys
+ok 117 - empty, incomplete and unsupported segments never become zero-minute journeys
+  ---
+  duration_ms: 0.285208
+  ...
+# Subtest: route tools share browser normalization, with bounded failures on invalid JSON, network and redirect
+ok 118 - route tools share browser normalization, with bounded failures on invalid JSON, network and redirect
+  ---
+  duration_ms: 2.916042
+  ...
+# Subtest: subway preference sends strategy 7 and never labels a bus-only route as subway
+ok 119 - subway preference sends strategy 7 and never labels a bus-only route as subway
+  ---
+  duration_ms: 0.7005
+  ...
+# Subtest: driving uses provider duration and group taxi estimate, not tolls or a ride-hailing quote
+ok 120 - driving uses provider duration and group taxi estimate, not tolls or a ride-hailing quote
+  ---
+  duration_ms: 0.65275
+  ...
+# Subtest: walking can load geometry without a departure; subway cannot guess a departure
+ok 121 - walking can load geometry without a departure; subway cannot guess a departure
+  ---
+  duration_ms: 0.614417
+  ...
+# Subtest: sequential route requests use computed finish times; duration edit only refetches affected transit legs
+ok 122 - sequential route requests use computed finish times; duration edit only refetches affected transit legs
+  ---
+  duration_ms: 5.61925
+  ...
+# Subtest: unknown leg propagates until fixed time anchor; protected appointment is never moved
+ok 123 - unknown leg propagates until fixed time anchor; protected appointment is never moved
+  ---
+  duration_ms: 0.448292
+  ...
+# Subtest: real transport duration detects lateness and completed/locked fields stay protected
+ok 124 - real transport duration detects lateness and completed/locked fields stay protected
+  ---
+  duration_ms: 2.032917
+  ...
+# Subtest: walking geometry can be reused at a new departure, while transit and date changes must query again
+ok 125 - walking geometry can be reused at a new departure, while transit and date changes must query again
+  ---
+  duration_ms: 16.849166
+  ...
+# Subtest: overlapping requests coalesce and ephemeral transport results never enter the saved state
+ok 126 - overlapping requests coalesce and ephemeral transport results never enter the saved state
+  ---
+  duration_ms: 18.6395
+  ...
+# Subtest: expired responses and cancellation cannot authorize stale transport
+ok 127 - expired responses and cancellation cannot authorize stale transport
+  ---
+  duration_ms: 0.591375
+  ...
+# Subtest: reordering, removing and moving across days query the new adjacent OD instead of reusing an old matrix
+ok 128 - reordering, removing and moving across days query the new adjacent OD instead of reusing an old matrix
+  ---
+  duration_ms: 1.447167
+  ...
+# Map provider request failed Error Unexpected provider redirect
+# Subtest: browser config never includes the security code
+ok 129 - browser config never includes the security code
+  ---
+  duration_ms: 1.086834
+  ...
+# Subtest: proxy limits upstream destination and overrides credentials
+ok 130 - proxy limits upstream destination and overrides credentials
+  ---
+  duration_ms: 16.2715
+  ...
+# Subtest: cross-site access and unconfigured proxy do not reach provider
+ok 131 - cross-site access and unconfigured proxy do not reach provider
+  ---
+  duration_ms: 1.319542
+  ...
+# Subtest: edge proxy uses supported manual redirects and never follows a provider redirect
+ok 132 - edge proxy uses supported manual redirects and never follows a provider redirect
+  ---
+  duration_ms: 3.519875
+  ...
+# Subtest: validated SDK JSONP has executable JavaScript MIME type with nosniff
+ok 133 - validated SDK JSONP has executable JavaScript MIME type with nosniff
+  ---
+  duration_ms: 1.741291
+  ...
+# Subtest: SDK initialization log uses the fixed provider proxy and retains JSONP and credential checks
+ok 134 - SDK initialization log uses the fixed provider proxy and retains JSONP and credential checks
+  ---
+  duration_ms: 1.068375
+  ...
+# Subtest: cache clone survives browser consuming the navigate response before cache storage opens
+ok 135 - cache clone survives browser consuming the navigate response before cache storage opens
+  ---
+  duration_ms: 16.204667
+  ...
+# Subtest: cache clone survives browser consuming the cors response before cache storage opens
+ok 136 - cache clone survives browser consuming the cors response before cache storage opens
+  ---
+  duration_ms: 1.206708
+  ...
+# Subtest: cache write failure does not reject a successful online response or leave an unhandled task
+ok 137 - cache write failure does not reject a successful online response or leave an unhandled task
+  ---
+  duration_ms: 1.367791
+  ...
+# Subtest: offline navigation and own assets use saved content; missing content produces a network error
+ok 138 - offline navigation and own assets use saved content; missing content produces a network error
+  ---
+  duration_ms: 1.0515
+  ...
+# Subtest: provider, API and non-GET requests bypass the cache; unsuccessful responses are not saved
+ok 139 - provider, API and non-GET requests bypass the cache; unsuccessful responses are not saved
+  ---
+  duration_ms: 0.966833
+  ...
+# Subtest: real starter validates provider identities, two containment groups and has no booked/paid fixtures
+ok 140 - real starter validates provider identities, two containment groups and has no booked/paid fixtures
+  ---
+  duration_ms: 4.996916
+  ...
+# Subtest: starter rejects mismatched identities and missing containment instead of substituting fixtures
+ok 141 - starter rejects mismatched identities and missing containment instead of substituting fixtures
+  ---
+  duration_ms: 1.341125
+  ...
+# Subtest: cancelling preparation stops before requesting more locations
+ok 142 - cancelling preparation stops before requesting more locations
+  ---
+  duration_ms: 0.388541
+  ...
+# Subtest: Coordinator accepts every supported distinct category and normalizes only known nullable defaults
+ok 143 - Coordinator accepts every supported distinct category and normalizes only known nullable defaults
+  ---
+  duration_ms: 19.2985
+  ...
+# Subtest: trip party size reaches the research writer without overwriting an explicit meal party question
+ok 144 - trip party size reaches the research writer without overwriting an explicit meal party question
+  ---
+  duration_ms: 8.547875
+  ...
+# Subtest: invalid Coordinator fields retain safe field diagnostics in JSON
+ok 145 - invalid Coordinator fields retain safe field diagnostics in JSON
+  ---
+  duration_ms: 1.748834
+  ...
+# Subtest: invalid Coordinator fields retain safe field diagnostics in NDJSON
+ok 146 - invalid Coordinator fields retain safe field diagnostics in NDJSON
+  ---
+  duration_ms: 1.232959
+  ...
+# Subtest: a non-object Coordinator plan fails the contract rather than crashing during normalization
+ok 147 - a non-object Coordinator plan fails the contract rather than crashing during normalization
+  ---
+  duration_ms: 0.773167
+  ...
+# Subtest: city request precedes old anchor handling, retains partial supplier success and never mutates the trip
+ok 148 - city request precedes old anchor handling, retains partial supplier success and never mutates the trip
+  ---
+  duration_ms: 21.789375
+  ...
+# Subtest: city discovery uses city text search without coordinates and unknown spend does not satisfy a hard budget
+ok 149 - city discovery uses city text search without coordinates and unknown spend does not satisfy a hard budget
+  ---
+  duration_ms: 0.586084
+  ...
+# Subtest: compound place answer keeps useful supplier material while Search supplements only the policy gap
+ok 150 - compound place answer keeps useful supplier material while Search supplements only the policy gap
+  ---
+  duration_ms: 2.959542
+  ...
+# Subtest: Search is disabled in a controlled source-only comparison and unavailable configuration is explicit
+ok 151 - Search is disabled in a controlled source-only comparison and unavailable configuration is explicit
+  ---
+  duration_ms: 0.380417
+  ...
+# Subtest: shared writer retains a complete long answer and source IDs without imposing an output length quota
+ok 152 - shared writer retains a complete long answer and source IDs without imposing an output length quota
+  ---
+  duration_ms: 0.871875
+  ...
+# Subtest: writer repairs citation shapes observed in the real R2 and R4 comparison without deleting ordinary brackets
+ok 153 - writer repairs citation shapes observed in the real R2 and R4 comparison without deleting ordinary brackets
+  ---
+  duration_ms: 1.14025
+  ...
+# Subtest: base evidence gives the shared writer curated text, not merely official links
+ok 154 - base evidence gives the shared writer curated text, not merely official links
+  ---
+  duration_ms: 0.651959
+  ...
+# Subtest: the standalone bound place endpoint uses the same supplier writer and preserves source-only permissions
+ok 155 - the standalone bound place endpoint uses the same supplier writer and preserves source-only permissions
+  ---
+  duration_ms: 2.336333
+  ...
+# Subtest: public request cannot inject frozen supplier evidence or disable research permissions
+ok 156 - public request cannot inject frozen supplier evidence or disable research permissions
+  ---
+  duration_ms: 1.7915
+  ...
+# Subtest: configured production supplier transport is actually called and counted, without frozen evidence
+ok 157 - configured production supplier transport is actually called and counted, without frozen evidence
+  ---
+  duration_ms: 3.464708
+  ...
+# Subtest: a missing map identity preserves supplier text without claiming a verified map place
+ok 158 - a missing map identity preserves supplier text without claiming a verified map place
+  ---
+  duration_ms: 1.705917
+  ...
+# Subtest: a single mismatching restaurant branch is not silently bound as base evidence
+ok 159 - a single mismatching restaurant branch is not silently bound as base evidence
+  ---
+  duration_ms: 0.58075
+  ...
+# Subtest: inside area alias discovery uses parent/address containment rather than treating nearby shops as inside
+ok 160 - inside area alias discovery uses parent/address containment rather than treating nearby shops as inside
+  ---
+  duration_ms: 709.721
+  ...
+# Subtest: conservative area alias does not bind two scenic aliases
+ok 161 - conservative area alias does not bind two scenic aliases
+  ---
+  duration_ms: 3.552917
+  ...
+# Subtest: conservative area alias does not bind non-scenic category
+ok 162 - conservative area alias does not bind non-scenic category
+  ---
+  duration_ms: 1.176
+  ...
+# Subtest: conservative area alias does not bind restaurant branch
+ok 163 - conservative area alias does not bind restaurant branch
+  ---
+  duration_ms: 1.093084
+  ...
+# Subtest: conservative area alias does not bind place guide remains strict
+ok 164 - conservative area alias does not bind place guide remains strict
+  ---
+  duration_ms: 1.310417
+  ...
+# Subtest: frozen unresolved base evidence stays offline without server-owned current area candidates
+ok 165 - frozen unresolved base evidence stays offline without server-owned current area candidates
+  ---
+  duration_ms: 0.50125
+  ...
+# Subtest: unbound place research continues with the live candidate shape: 宽窄巷子
+ok 166 - unbound place research continues with the live candidate shape: 宽窄巷子
+  ---
+  duration_ms: 5.728666
+  ...
+# Subtest: unbound place research continues with the live candidate shape: 青羊宫
+ok 167 - unbound place research continues with the live candidate shape: 青羊宫
+  ---
+  duration_ms: 3.9975
+  ...
+# Subtest: unbound place research continues with the live candidate shape: 大妙火锅宽窄店
+ok 168 - unbound place research continues with the live candidate shape: 大妙火锅宽窄店
+  ---
+  duration_ms: 1.891542
+  ...
+# Subtest: a selected different branch cannot replace the named branch during read-only research
+ok 169 - a selected different branch cannot replace the named branch during read-only research
+  ---
+  duration_ms: 2.769917
+  ...
+# Subtest: ambiguous navigation still requires a selected destination and never calls suppliers
+ok 170 - ambiguous navigation still requires a selected destination and never calls suppliers
+  ---
+  duration_ms: 1.226792
+  ...
+# Subtest: supplier queries retain parsed follow-up conditions and user history
+ok 171 - supplier queries retain parsed follow-up conditions and user history
+  ---
+  duration_ms: 0.202584
+  ...
+# Subtest: inside dining reuses the unique scenic area alias from the real resolve shape without a duplicate lookup
+ok 172 - inside dining reuses the unique scenic area alias from the real resolve shape without a duplicate lookup
+  ---
+  duration_ms: 712.604
+  ...
+# Subtest: an explicit restaurant inside a district supersedes the mistaken Coordinator district anchor
+ok 173 - an explicit restaurant inside a district supersedes the mistaken Coordinator district anchor
+  ---
+  duration_ms: 4.083791
+  ...
+# Subtest: the same selected place detail is fetched once within the request
+ok 174 - the same selected place detail is fetched once within the request
+  ---
+  duration_ms: 2.397125
+  ...
+# Subtest: explicit dining fallback preserves the branch and usable supplier evidence: 子非(宽窄巷子店)
+ok 175 - explicit dining fallback preserves the branch and usable supplier evidence: 子非(宽窄巷子店)
+  ---
+  duration_ms: 1.888833
+  ...
+# Subtest: explicit dining fallback preserves the branch and usable supplier evidence: null
+ok 176 - explicit dining fallback preserves the branch and usable supplier evidence: null
+  ---
+  duration_ms: 1.373458
+  ...
+# Subtest: default and non-live collection never load runtime or read the requested credential file
+ok 177 - default and non-live collection never load runtime or read the requested credential file
+  ---
+  duration_ms: 1.526167
+  ...
+# Subtest: CLI collection action does not overwrite the live evidence mode with the word collect
+ok 178 - CLI collection action does not overwrite the live evidence mode with the word collect
+  ---
+  duration_ms: 6.921458
+  ...
+# Subtest: all fifteen real adapter contracts accept the six cases before any network access
+ok 179 - all fifteen real adapter contracts accept the six cases before any network access
+  ---
+  duration_ms: 0.53025
+  ...
+# Subtest: hosted probes send server token only in authorization and require the hosted evidence marker
+ok 180 - hosted probes send server token only in authorization and require the hosted evidence marker
+  ---
+  duration_ms: 9.916792
+  ...
+# Subtest: case protocol rejects unknown selectors and keeps city questions free of anchors
+ok 181 - case protocol rejects unknown selectors and keeps city questions free of anchors
+  ---
+  duration_ms: 0.5155
+  ...
+# Subtest: six cases collect each provider/tool once and reuse the same base in all six groups
+ok 182 - six cases collect each provider/tool once and reuse the same base in all six groups
+  ---
+  duration_ms: 52.897667
+  ...
+# Subtest: Search collection is off for supplier-only groups and R5 receives both supplier results
+ok 183 - Search collection is off for supplier-only groups and R5 receives both supplier results
+  ---
+  duration_ms: 0.531833
+  ...
+# Subtest: partial failures remain in raw evidence; absent captures cannot silently become a comparison group
+ok 184 - partial failures remain in raw evidence; absent captures cannot silently become a comparison group
+  ---
+  duration_ms: 0.935042
+  ...
+# Subtest: synthetic captures cannot be labelled real replay and stored credentials are recursively redacted
+ok 185 - synthetic captures cannot be labelled real replay and stored credentials are recursively redacted
+  ---
+  duration_ms: 0.636
+  ...
+# Subtest: writer failures retain evidence and later groups continue with no automatic quality pass
+ok 186 - writer failures retain evidence and later groups continue with no automatic quality pass
+  ---
+  duration_ms: 0.988375
+  ...
+# Subtest: R1/R5 use the shared writer-requested research pass without repeating suppliers
+ok 187 - R1/R5 use the shared writer-requested research pass without repeating suppliers
+  ---
+  duration_ms: 1.7215
+  ...
+# Subtest: the actual shared writer receives frozen supplier text and captures its real request without authorization
+ok 188 - the actual shared writer receives frozen supplier text and captures its real request without authorization
+  ---
+  duration_ms: 16.215625
+  ...
+# Subtest: probe refuses unconfigured or wrong authorization before any supplier query
+ok 189 - probe refuses unconfigured or wrong authorization before any supplier query
+  ---
+  duration_ms: 31.532208
+  ...
+# Subtest: authorized probe cannot override upstream URL or execution options
+ok 190 - authorized probe cannot override upstream URL or execution options
+  ---
+  duration_ms: 1.029875
+  ...
+# Subtest: probe rejects oversized bodies and unknown tools
+ok 191 - probe rejects oversized bodies and unknown tools
+  ---
+  duration_ms: 1.238583
+  ...
+# Subtest: probe forwards long Chinese history without truncating under the shared byte limit
+ok 192 - probe forwards long Chinese history without truncating under the shared byte limit
+  ---
+  duration_ms: 0.871667
+  ...
+# Subtest: supplier advice preserves complete original text and escapes HTML
+ok 193 - supplier advice preserves complete original text and escapes HTML
+  ---
+  duration_ms: 15.029791
+  ...
+# Subtest: legacy responses still render without supplier blocks
+ok 194 - legacy responses still render without supplier blocks
+  ---
+  duration_ms: 0.320083
+  ...
+# Subtest: real Amap uppercase IDs render as citations and original Meituan shortlinks remain usable
+ok 195 - real Amap uppercase IDs render as citations and original Meituan shortlinks remain usable
+  ---
+  duration_ms: 0.26725
+  ...
+# Subtest: real restaurant-answer table shapes render cells, emphasis and citations without raw HTML execution
+ok 196 - real restaurant-answer table shapes render cells, emphasis and citations without raw HTML execution
+  ---
+  duration_ms: 0.402625
+  ...
+# Subtest: ordinary pipes and malformed tables remain readable text
+ok 197 - ordinary pipes and malformed tables remain readable text
+  ---
+  duration_ms: 0.1945
+  ...
+# Subtest: supplier record citations open local originals instead of unrelated attached web links
+ok 198 - supplier record citations open local originals instead of unrelated attached web links
+  ---
+  duration_ms: 0.185125
+  ...
+# Subtest: domain policy routes food, attraction and compound tasks without requiring an anchor
+ok 199 - domain policy routes food, attraction and compound tasks without requiring an anchor
+  ---
+  duration_ms: 1.479958
+  ...
+# Subtest: only relevant content gaps justify a complementary AI; basis and conflict require independent evidence
+ok 200 - only relevant content gaps justify a complementary AI; basis and conflict require independent evidence
+  ---
+  duration_ms: 0.132959
+  ...
+# Subtest: inside discovery eating questions request shops, while an explicit menu request still requests dishes
+ok 201 - inside discovery eating questions request shops, while an explicit menu request still requests dishes
+  ---
+  duration_ms: 0.3265
+  ...
+# Subtest: inside shop discovery with useful primary recommendations does not query a second supplier for menus
+ok 202 - inside shop discovery with useful primary recommendations does not query a second supplier for menus
+  ---
+  duration_ms: 17.000459
+  ...
+# Subtest: sufficient primary material goes through one writer and retains raw records separately
+ok 203 - sufficient primary material goes through one writer and retains raw records separately
+  ---
+  duration_ms: 1.179875
+  ...
+# Subtest: failed primary retains diagnostics while a complementary provider contributes missing content
+ok 204 - failed primary retains diagnostics while a complementary provider contributes missing content
+  ---
+  duration_ms: 2.641625
+  ...
+# Subtest: policy basis search occurs before composition, with no second supplier or second writer
+ok 205 - policy basis search occurs before composition, with no second supplier or second writer
+  ---
+  duration_ms: 3.497334
+  ...
+# Subtest: frozen single-source comparison cannot silently query another configured supplier
+ok 206 - frozen single-source comparison cannot silently query another configured supplier
+  ---
+  duration_ms: 1.103584
+  ...
+# Subtest: base identity work and supplier work start independently and preserve text on map failure
+ok 207 - base identity work and supplier work start independently and preserve text on map failure
+  ---
+  duration_ms: 3.928083
+  ...
+# Subtest: a bare restaurant map ID is identified before routing a generic reservation question
+ok 208 - a bare restaurant map ID is identified before routing a generic reservation question
+  ---
+  duration_ms: 15.974125
+  ...
+# Subtest: request-local supplier cache deduplicates simultaneous identical input and isolates changed conditions
+ok 209 - request-local supplier cache deduplicates simultaneous identical input and isolates changed conditions
+  ---
+  duration_ms: 0.395541
+  ...
+# Subtest: abort cancels the research run and never becomes a fallback answer
+ok 210 - abort cancels the research run and never becomes a fallback answer
+  ---
+  duration_ms: 0.512083
+  ...
+# Subtest: invalid writer JSON retains an internal redacted failure record and no public raw completion
+ok 211 - invalid writer JSON retains an internal redacted failure record and no public raw completion
+  ---
+  duration_ms: 0.550125
+  ...
+# Subtest: unknown internal record references are removed while normal brackets and exact duplicate tips remain safe
+ok 212 - unknown internal record references are removed while normal brackets and exact duplicate tips remain safe
+  ---
+  duration_ms: 1.181333
+  ...
+# Subtest: browser wrapper dry runs do not launch Chrome or read credential files
+ok 213 - browser wrapper dry runs do not launch Chrome or read credential files
+  ---
+  duration_ms: 2.468042
+  ...
+# Subtest: only the configured public site origin is accepted before Chrome launches
+ok 214 - only the configured public site origin is accepted before Chrome launches
+  ---
+  duration_ms: 0.496125
+  ...
+# Subtest: same-origin probes use browser transport while Amap and Search stay native
+ok 215 - same-origin probes use browser transport while Amap and Search stay native
+  ---
+  duration_ms: 11.156417
+  ...
+# Subtest: default or legacy auto makes one walking query without mode comparisons; manual modes are honored
+ok 216 - default or legacy auto makes one walking query without mode comparisons; manual modes are honored
+  ---
+  duration_ms: 16.152375
+  ...
+# Subtest: a route query stops on quota/network failure and a synchronous fetch failure is retryable
+ok 217 - a route query stops on quota/network failure and a synchronous fetch failure is retryable
+  ---
+  duration_ms: 0.550208
+  ...
+# Subtest: one missing leg names its cause downstream; later walking geometry still loads without inventing arrival time
+ok 218 - one missing leg names its cause downstream; later walking geometry still loads without inventing arrival time
+  ---
+  duration_ms: 1.235458
+  ...
+# Subtest: manual start and end define an editable plan, survive serialization and still reject impossible arrival
+ok 219 - manual start and end define an editable plan, survive serialization and still reject impossible arrival
+  ---
+  duration_ms: 1.342125
+  ...
+# Subtest: long stays are limited by the actual day window and proposals expose a rest option only when one exists
+ok 220 - long stays are limited by the actual day window and proposals expose a rest option only when one exists
+  ---
+  duration_ms: 0.371708
+  ...
+# Subtest: taxi group reference cost is divided among travelers
+ok 221 - taxi group reference cost is divided among travelers
+  ---
+  duration_ms: 0.242
+  ...
+# Subtest: navigation has named endpoints, correct mode, coordinates and native handoff only on phones
+ok 222 - navigation has named endpoints, correct mode, coordinates and native handoff only on phones
+  ---
+  duration_ms: 0.191541
+  ...
+# Subtest: a failed POI lookup retains the actionable error, which clears on recovery
+ok 223 - a failed POI lookup retains the actionable error, which clears on recovery
+  ---
+  duration_ms: 3.793834
+  ...
+# Subtest: POI client retries a transient QPS rejection once but does not retry an exhausted quota
+ok 224 - POI client retries a transient QPS rejection once but does not retry an exhausted quota
+  ---
+  duration_ms: 2306.601459
+  ...
+# Subtest: long Chinese history reaches each supplier intact while oversized preferences send no requests
+ok 225 - long Chinese history reaches each supplier intact while oversized preferences send no requests
+  ---
+  duration_ms: 13.417458
+  ...
+# Subtest: missing or unsafe configuration sends no requests; invalid inputs never reach a provider
+ok 226 - missing or unsafe configuration sends no requests; invalid inputs never reach a provider
+  ---
+  duration_ms: 0.466709
+  ...
+# Subtest: Meituan uses the observed HTTP contract and retains complete prose, provenance and platform hint
+ok 227 - Meituan uses the observed HTTP contract and retains complete prose, provenance and platform hint
+  ---
+  duration_ms: 0.941167
+  ...
+# Subtest: success responses and diagnostics cannot echo configured credentials
+ok 228 - success responses and diagnostics cannot echo configured credentials
+  ---
+  duration_ms: 0.587166
+  ...
+# Subtest: FlyAI bold Markdown links retain the encoded destination without closing formatting
+ok 229 - FlyAI bold Markdown links retain the encoded destination without closing formatting
+  ---
+  duration_ms: 0.989959
+  ...
+# Subtest: Markdown destinations stop before adjacent Chinese prose and preserve legal URL parentheses
+ok 230 - Markdown destinations stop before adjacent Chinese prose and preserve legal URL parentheses
+  ---
+  duration_ms: 0.413041
+  ...
+# Subtest: Vercel automation bypass is bridge-only and removed if an upstream response echoes it
+ok 231 - Vercel automation bypass is bridge-only and removed if an upstream response echoes it
+  ---
+  duration_ms: 0.803875
+  ...
+# Subtest: FlyAI requests the configured handler and preserves free/unknown distinctions and unmapped coordinates
+ok 232 - FlyAI requests the configured handler and preserves free/unknown distinctions and unmapped coordinates
+  ---
+  duration_ms: 0.920167
+  ...
+# Subtest: empty successful business responses remain empty, while wrong products retain diagnostic evidence
+ok 233 - empty successful business responses remain empty, while wrong products retain diagnostic evidence
+  ---
+  duration_ms: 0.545334
+  ...
+# Subtest: authentication, rate limits, bridge errors and malformed payloads remain distinct
+ok 234 - authentication, rate limits, bridge errors and malformed payloads remain distinct
+  ---
+  duration_ms: 1.438042
+  ...
+# Subtest: cancellation and timeout are bounded even when a test transport ignores AbortSignal
+ok 235 - cancellation and timeout are bounded even when a test transport ignores AbortSignal
+  ---
+  duration_ms: 12.429916
+  ...
+# Subtest: oversized responses fail instead of silently truncating a successful answer
+ok 236 - oversized responses fail instead of silently truncating a successful answer
+  ---
+  duration_ms: 4.386833
+  ...
+# Subtest: CLI arguments are a fixed read-only mapping, not user-supplied commands
+ok 237 - CLI arguments are a fixed read-only mapping, not user-supplied commands
+  ---
+  duration_ms: 0.390208
+  ...
+# Subtest: first visit has no implicit trip or persistent sample
+ok 238 - first visit has no implicit trip or persistent sample
+  ---
+  duration_ms: 2.428542
+  ...
+# Subtest: conversion requires all choices, preserves original, creates real dates without sample appointments or bills
+ok 239 - conversion requires all choices, preserves original, creates real dates without sample appointments or bills
+  ---
+  duration_ms: 1.471542
+  ...
+# Subtest: reading broken library never replaces it with a new sample
+ok 240 - reading broken library never replaces it with a new sample
+  ---
+  duration_ms: 0.093542
+  ...
+# Subtest: verified contained POI inserts into park group and keeps both durations
+ok 241 - verified contained POI inserts into park group and keeps both durations
+  ---
+  duration_ms: 2.925416
+  ...
+# Subtest: split, cross-day or cyclic groups are refused as invalid persisted trips
+ok 242 - split, cross-day or cyclic groups are refused as invalid persisted trips
+  ---
+  duration_ms: 0.589
+  ...
+# Subtest: new out-of-pocket expenses save exact cents without changing itinerary estimates
+ok 243 - new out-of-pocket expenses save exact cents without changing itinerary estimates
+  ---
+  duration_ms: 4.418125
+  ...
+# Subtest: expense split preserves the selected people and adds up to the exact total in cents
+ok 244 - expense split preserves the selected people and adds up to the exact total in cents
+  ---
+  duration_ms: 0.451417
+  ...
+# Subtest: place expense badges match the recorded date and place ID
+ok 245 - place expense badges match the recorded date and place ID
+  ---
+  duration_ms: 0.220458
+  ...
+# Subtest: migration preserves a previously edited v1 plan, its version, and its one undo; original keys stay intact
+ok 246 - migration preserves a previously edited v1 plan, its version, and its one undo; original keys stay intact
+  ---
+  duration_ms: 0.681458
+  ...
+# Subtest: empty v1 plan migrates as empty; missing or corrupt data is never silently overwritten
+ok 247 - empty v1 plan migrates as empty; missing or corrupt data is never silently overwritten
+  ---
+  duration_ms: 0.265459
+  ...
+# Subtest: Chengdu two days, Hangzhou one day and Nanjing three days survive save and reload without replacing earlier trips
+ok 248 - Chengdu two days, Hangzhou one day and Nanjing three days survive save and reload without replacing earlier trips
+  ---
+  duration_ms: 0.666542
+  ...
+# Subtest: daily windows control scheduling, including first/last half-days; locked late events are rejected
+ok 249 - daily windows control scheduling, including first/last half-days; locked late events are rejected
+  ---
+  duration_ms: 0.326625
+  ...
+# Subtest: invalid dates, backwards ranges and windows cannot create an apparently valid trip
+ok 250 - invalid dates, backwards ranges and windows cannot create an apparently valid trip
+  ---
+  duration_ms: 0.14625
+  ...
+# Subtest: selected POI references persist without provider photos, ratings or full detail blobs
+ok 251 - selected POI references persist without provider photos, ratings or full detail blobs
+  ---
+  duration_ms: 0.30925
+  ...
+# Subtest: saving an old tab refuses to overwrite a newer trip and preserves other trips
+ok 252 - saving an old tab refuses to overwrite a newer trip and preserves other trips
+  ---
+  duration_ms: 1.11375
+  ...
+# Subtest: quota failure leaves the previously saved library unchanged
+ok 253 - quota failure leaves the previously saved library unchanged
+  ---
+  duration_ms: 0.287083
+  ...
+# Subtest: LAN-generated IDs preserve unique valid trip identity without randomUUID
+ok 254 - LAN-generated IDs preserve unique valid trip identity without randomUUID
+  ---
+  duration_ms: 1.401292
+  ...
+1..254
+# tests 254
+# suites 0
+# pass 254
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9752.848625

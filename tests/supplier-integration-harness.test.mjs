@@ -180,8 +180,10 @@ test('the actual shared writer receives frozen supplier text and captures its re
   const { writeEvidenceAnswer } = await import('../lib/assistant-research.mjs');
   const captured = [];
   const output = await writeEvidenceAnswer({ question: cases[0].question, city: '成都', candidates: [], articles: [], sources: [],
-    supplier_results: [{ provider: 'meituan', ok: true, status: 'ok', result_kind: 'advice', content: { text: 'SYNTHETIC UNIQUE SUPPLIER PASSAGE' }, sources: [] }] },
-  { DEEPSEEK_API_KEY: env.EXAMPLE_API_KEY }, { onWriterInput: value => captured.push(value), modelFetch: async (_url, request) => {
+    supplier_results: [{ provider: 'meituan', ok: true, status: 'ok', result_kind: 'advice', content: { text: '成都餐厅推荐：SYNTHETIC UNIQUE SUPPLIER PASSAGE，适合朋友聚餐。' }, sources: [] }] },
+  // This legacy harness assertion isolates composition. Semantic review has its
+  // own transport, provenance and failure tests in answer-evidence-review.
+  { DEEPSEEK_API_KEY: env.EXAMPLE_API_KEY }, { answerReviewer:async answer=>({answer,trace:{model_calls:0}}),onWriterInput: value => captured.push(value), modelFetch: async (_url, request) => {
     assert.ok(request.body.includes('SYNTHETIC UNIQUE SUPPLIER PASSAGE'));
     return Response.json({ model: 'synthetic-returned-model', choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({ answer: 'SYNTHETIC ANSWER', selected: [], needs_research: [] }) } }], usage: { total_tokens: 5 } });
   } });

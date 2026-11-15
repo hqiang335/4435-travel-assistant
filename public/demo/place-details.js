@@ -1,6 +1,6 @@
 import { icon } from './mobile-ui.js';
 import { newId } from './id.js';
-import { renderBlocks } from './assistant-blocks.js';
+import { renderBlocks, revealSourceRecord } from './assistant-blocks.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function href(value) {
@@ -203,6 +203,7 @@ function showChat(ctx,thread,question) {
   });
   drawer.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.sourceRecord){revealSourceRecord(b);return;}
     if(b.matches('.chat-back')){backToPlace();return;}
     if(b.dataset.mapPoi){ctx.showRecommendation(b.dataset.mapPoi,()=>showChat(ctx,thread));return;}
     if(b.hasAttribute('data-retry')){ask(failed,true);return;}
