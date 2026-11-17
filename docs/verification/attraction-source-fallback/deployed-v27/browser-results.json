@@ -1,0 +1,423 @@
+{
+  "requests": [
+    {
+      "answer": "**成都动物园票价**（旅游平台页面展示，已找到以下票种）：\n\n- **门票成人票(非中国大陆籍游客)-标准价：20元**。[web-mwl09oqa-fgfgh-web-1]\n- **成人票：20元起**。[web-mwl09oqa-fgfgh-web-2]\n- **儿童票：10元起**。[web-mwl09oqa-fgfgh-web-2]\n- **学生票：10元起**。[web-mwl09oqa-fgfgh-web-2]\n\n### 注意事项\n\n- 以上是公布或页面展示价；指定日期售价、可售票种及余票需在购票页选择日期后确认。\n- 可打开去哪儿的对应票务页面选择日期查看。[web-mwl09oqa-fgfgh-web-1]",
+      "complete": true,
+      "elapsed_ms": 3272,
+      "observability": {
+        "elapsed_ms": 2318,
+        "evidence_cache": {
+          "events": [
+            {
+              "kind": "place",
+              "reason": "not_cached",
+              "status": "miss"
+            },
+            {
+              "kind": "evidence",
+              "reason": "not_cached",
+              "status": "miss"
+            }
+          ],
+          "hits": 0,
+          "misses": 2,
+          "persistence": "ephemeral",
+          "scope": "server_conversation",
+          "session": "new_session"
+        },
+        "first_content_ms": 2318,
+        "first_progress_ms": 1042,
+        "model": "deepseek-flash",
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.6.0",
+        "trace": [
+          {
+            "attempt": 1,
+            "path": "/v5/place/detail",
+            "provider": "amap"
+          },
+          {
+            "input": {
+              "city": "成都",
+              "provider_id": "B001C8MXRO"
+            },
+            "milliseconds": 1042,
+            "status": "ok",
+            "tool": "get_place_details"
+          },
+          {
+            "milliseconds": 0,
+            "phase": "base_evidence",
+            "start_ms": 0,
+            "status": "ok"
+          },
+          {
+            "milliseconds": 0,
+            "phase": "evidence_selection",
+            "start_ms": 0,
+            "status": "ok"
+          },
+          {
+            "input": {
+              "host": "api.deepseek.com"
+            },
+            "milliseconds": 646,
+            "status": "ok",
+            "tool": "research_web"
+          },
+          {
+            "input": {
+              "host": "api.deepseek.com"
+            },
+            "milliseconds": 542,
+            "status": "ok",
+            "tool": "research_web"
+          },
+          {
+            "milliseconds": 1276,
+            "phase": "web_supplement",
+            "reason": "official_facts",
+            "start_ms": 0,
+            "status": "ok",
+            "topics": [
+              "ticket"
+            ]
+          },
+          {
+            "milliseconds": 0,
+            "phase": "evidence_selection",
+            "start_ms": 1276,
+            "status": "ok"
+          },
+          {
+            "milliseconds": 0,
+            "phase": "writer",
+            "start_ms": 1276,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "cache_hit_tokens": 0,
+          "input_tokens": 0,
+          "model_calls": 0,
+          "output_tokens": 0,
+          "provider_calls": 1,
+          "supplier_calls": 0,
+          "tool_calls": 3,
+          "web_calls": 2
+        }
+      },
+      "question": "票价信息",
+      "scope": {
+        "name": "成都动物园",
+        "place_id": "B001C8MXRO",
+        "type": "place"
+      },
+      "sources": [
+        {
+          "checked_at": "2026-11-17T18:08:06.514Z",
+          "id": "amap-place",
+          "kind": "platform_fields",
+          "label": "成都动物园 · 高德地图",
+          "provider": "amap",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C8MXRO&src=manxing&callnative=0"
+        },
+        {
+          "checked_at": "2026-11-17T18:08:07.166Z",
+          "entity_bound": true,
+          "entity_name": "成都动物园",
+          "id": "web-mwl09oqa-fgfgh-web-1",
+          "kind": "web_passage",
+          "label": "成都动物园门票成人票(非中国大陆籍游客)-标准价",
+          "provider": "去哪儿",
+          "published_at": null,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "read_checks": {
+            "availability": "not_checked",
+            "price_kind": "platform_display",
+            "source_class": "travel_platform",
+            "visit_date": "2026-11-18"
+          },
+          "retrieval_kind": "read_content",
+          "source_kind": "web_passage",
+          "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=1699190010",
+          "verification_status": "unverified"
+        },
+        {
+          "checked_at": "2026-11-17T18:08:07.166Z",
+          "entity_bound": true,
+          "entity_name": "成都动物园",
+          "id": "web-mwl09oqa-fgfgh-web-2",
+          "kind": "web_passage",
+          "label": "成都动物园",
+          "provider": "去哪儿",
+          "published_at": null,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "read_checks": {
+            "availability": "not_checked",
+            "price_kind": "platform_display",
+            "source_class": "travel_platform",
+            "visit_date": "2026-11-18"
+          },
+          "retrieval_kind": "read_content",
+          "source_kind": "web_passage",
+          "url": "https://touch.piao.qunar.com/touch/detail_2449731608.html",
+          "verification_status": "unverified"
+        },
+        {
+          "checked_at": "2026-11-17T18:08:07.790Z",
+          "entity_bound": true,
+          "entity_name": "成都动物园",
+          "id": "web-mwl09oqa-fgfgh-web-3",
+          "kind": "web_passage",
+          "label": "2025成都动物园门票多少钱？（含优惠免票政策）- 成都本地宝",
+          "provider": "m.cd.bendibao.com",
+          "published_at": "2025-07-22T16:00:00+00:00",
+          "publisher_type": "web_publisher",
+          "publisher_verified": false,
+          "read_checks": {
+            "availability": "not_checked",
+            "price_kind": "published",
+            "source_class": "web_publisher",
+            "visit_date": "2026-11-18"
+          },
+          "retrieval_kind": "read_content",
+          "source_kind": "web_passage",
+          "url": "https://m.cd.bendibao.com/mip/159949.shtm",
+          "verification_status": "unverified"
+        }
+      ],
+      "started_at": "2026-11-17T18:08:05.038Z",
+      "status": 200,
+      "trace": {
+        "calls": [
+          {
+            "composition_calls": 0,
+            "composition_milliseconds": 0,
+            "milliseconds": 0,
+            "model_calls": 0,
+            "official_checks": [],
+            "presentation": "ticket_catalog",
+            "role": "researcher",
+            "skill_version": "travel-skills/1.6.0",
+            "ticket_rows": 4
+          }
+        ],
+        "composition_calls": 0,
+        "composition_milliseconds": 0,
+        "milliseconds": 0,
+        "model_calls": 0,
+        "official_checks": [],
+        "presentation": "ticket_catalog",
+        "role": "researcher",
+        "skill_version": "travel-skills/1.6.0",
+        "ticket_rows": 4
+      }
+    },
+    {
+      "answer": "**成都欢乐谷票价**（旅游平台页面展示，已找到以下票种）：\n\n- **成人票：230元起**。[web-mwl0e27w-wyw2e-web-1]\n\n### 注意事项\n\n- 以上是公布或页面展示价；指定日期售价、可售票种及余票需在购票页选择日期后确认。\n- 可打开去哪儿的对应票务页面选择日期查看。[web-mwl0e27w-wyw2e-web-1]",
+      "complete": true,
+      "elapsed_ms": 2283,
+      "observability": {
+        "elapsed_ms": 1684,
+        "evidence_cache": {
+          "events": [
+            {
+              "kind": "place",
+              "reason": "not_cached",
+              "status": "miss"
+            },
+            {
+              "kind": "evidence",
+              "reason": "not_cached",
+              "status": "miss"
+            }
+          ],
+          "hits": 0,
+          "misses": 2,
+          "persistence": "ephemeral",
+          "scope": "server_conversation",
+          "session": "new_session"
+        },
+        "first_content_ms": 1684,
+        "first_progress_ms": 968,
+        "model": "deepseek-flash",
+        "route": "standard:selected_place",
+        "skill_version": "travel-skills/1.6.0",
+        "trace": [
+          {
+            "attempt": 1,
+            "path": "/v5/place/detail",
+            "provider": "amap"
+          },
+          {
+            "input": {
+              "city": "成都",
+              "provider_id": "B001C80821"
+            },
+            "milliseconds": 968,
+            "status": "ok",
+            "tool": "get_place_details"
+          },
+          {
+            "milliseconds": 0,
+            "phase": "base_evidence",
+            "start_ms": 0,
+            "status": "ok"
+          },
+          {
+            "milliseconds": 0,
+            "phase": "evidence_selection",
+            "start_ms": 0,
+            "status": "ok"
+          },
+          {
+            "input": {
+              "host": "api.deepseek.com"
+            },
+            "milliseconds": 716,
+            "status": "ok",
+            "tool": "research_web"
+          },
+          {
+            "milliseconds": 716,
+            "phase": "web_supplement",
+            "reason": "official_facts",
+            "start_ms": 0,
+            "status": "ok",
+            "topics": [
+              "ticket"
+            ]
+          },
+          {
+            "milliseconds": 0,
+            "phase": "evidence_selection",
+            "start_ms": 716,
+            "status": "ok"
+          },
+          {
+            "milliseconds": 0,
+            "phase": "writer",
+            "start_ms": 716,
+            "status": "ok"
+          }
+        ],
+        "usage": {
+          "cache_hit_tokens": 0,
+          "input_tokens": 0,
+          "model_calls": 0,
+          "output_tokens": 0,
+          "provider_calls": 1,
+          "supplier_calls": 0,
+          "tool_calls": 2,
+          "web_calls": 1
+        }
+      },
+      "question": "欢乐谷票价",
+      "scope": {
+        "name": "成都欢乐谷",
+        "place_id": "B001C80821",
+        "type": "place"
+      },
+      "sources": [
+        {
+          "checked_at": "2026-11-17T18:11:30.620Z",
+          "id": "amap-place",
+          "kind": "platform_fields",
+          "label": "成都欢乐谷 · 高德地图",
+          "provider": "amap",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=0"
+        },
+        {
+          "checked_at": "2026-11-17T18:11:31.336Z",
+          "entity_bound": true,
+          "entity_name": "成都欢乐谷",
+          "id": "web-mwl0e27w-wyw2e-web-1",
+          "kind": "web_passage",
+          "label": "成都欢乐谷",
+          "provider": "去哪儿",
+          "published_at": null,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "read_checks": {
+            "availability": "not_checked",
+            "price_kind": "platform_display",
+            "source_class": "travel_platform",
+            "visit_date": "2026-11-18"
+          },
+          "retrieval_kind": "read_content",
+          "source_kind": "web_passage",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "verification_status": "unverified"
+        },
+        {
+          "checked_at": "2026-11-17T18:11:31.336Z",
+          "entity_bound": true,
+          "entity_name": "成都欢乐谷",
+          "id": "web-mwl0e27w-wyw2e-web-2",
+          "kind": "web_passage",
+          "label": "成都欢乐谷全日门票青少年票(或学生)-标准价",
+          "provider": "去哪儿",
+          "published_at": null,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "read_checks": {
+            "availability": "not_checked",
+            "price_kind": "platform_display",
+            "source_class": "travel_platform",
+            "visit_date": "2026-11-18"
+          },
+          "retrieval_kind": "read_content",
+          "source_kind": "web_passage",
+          "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=374410055",
+          "verification_status": "unverified"
+        }
+      ],
+      "started_at": "2026-11-17T18:11:29.227Z",
+      "status": 200,
+      "trace": {
+        "calls": [
+          {
+            "composition_calls": 0,
+            "composition_milliseconds": 0,
+            "milliseconds": 0,
+            "model_calls": 0,
+            "official_checks": [],
+            "presentation": "ticket_catalog",
+            "role": "researcher",
+            "skill_version": "travel-skills/1.6.0",
+            "ticket_rows": 1
+          }
+        ],
+        "composition_calls": 0,
+        "composition_milliseconds": 0,
+        "milliseconds": 0,
+        "model_calls": 0,
+        "official_checks": [],
+        "presentation": "ticket_catalog",
+        "role": "researcher",
+        "skill_version": "travel-skills/1.6.0",
+        "ticket_rows": 1
+      }
+    }
+  ],
+  "trip": {
+    "city": "成都",
+    "party": 2
+  },
+  "ui": {
+    "answers": [
+      {
+        "headings": [
+          "注意事项"
+        ],
+        "lists": 3,
+        "text": "成都欢乐谷票价（旅游平台页面展示，已找到以下票种）：\n\n成人票：230元起。[2]\n注意事项\n以上是公布或页面展示价；指定日期售价、可售票种及余票需在购票页选择日期后确认。\n可打开去哪儿的对应票务页面选择日期查看。[2]"
+      }
+    ],
+    "document_width": 390,
+    "width": 390
+  }
+}

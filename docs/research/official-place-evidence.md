@@ -1,5 +1,7 @@
 # 官网事实读取流程
 
+> 这是 v26 官网读取能力的历史实现说明。v27 已按用户最新要求改成**旅游平台优先、官网补缺**；通用正文、按需读图和日期校验继续复用。当前检索顺序、票价格式及新增动物园回归见 [11月18日后续报告](platform-first-ticket-feedback.md)。
+
 更新：2026-11-18。实现对应 OpenSpec `official-place-research`；实际数据与速度见 [回归报告](../verification/official-place-research/RESULTS.md)。
 
 ## 现在如何取得信息

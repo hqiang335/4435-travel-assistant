@@ -82,3 +82,16 @@ test('platform subcategories cannot reclassify a VR exhibition or tour as ordina
   const raw=frozen.calls.flatMap(c=>c.body.results||[]).find(r=>r.url.startsWith('https://touch.piao.qunar.com'));
   const blocks=attractionBlocks(raw,poi,['ticket'],date);assert.equal(blocks.flatMap(b=>b.ticket_facts||[]).length,0);
 });
+test('an adult amount cannot hide an advertised child or student ticket without a price',async()=>{
+  let supplements=0,searches=0;
+  const articles=await researchAttractionWeb(place,'票价信息',env,{officialFallback:()=>{supplements++;return {articles:[article('成人票：20元/人\n\n学生票：10元/人；限全日制学生')]};},webFetch:async(url)=>{
+    if(url.endsWith('/fetch'))return Response.json({title:place.name+'学生票',content:'# '+place.name+'学生票\n\n限全日制学生；价格请选日期'});
+    searches++;return Response.json({results:[
+      {title:place.name,url:'https://piao.qunar.com/touch/detail_9616.html',content:'# '+place.name+'\n\n### 门票\n\n成人票：20元/人\n\n优待政策：儿童票（身高1.2米以下）'},
+      {title:place.name+'学生票',url:'https://piao.qunar.com/touch/productdetail.htm?productId=2',content:'# '+place.name+'学生票\n\n限全日制学生；价格请选日期'},
+    ]});
+  }});
+  assert.equal(supplements,1);assert.equal(searches,2);
+  const catalog=buildTicketCatalog({place,question:'票价信息',visit_date:date,articles});
+  assert.deepEqual(catalog.entries.map(e=>e.amount),[20,10]);
+});

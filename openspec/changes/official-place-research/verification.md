@@ -1,5 +1,25 @@
 # Verification
 
+## 当前结论：Sites v28（2026-11-18）
+
+按用户最新要求改为旅游平台优先、官网补缺；本次10/10任务完成，8项要求及15个场景均有实现／测试或真实回归证据。下方v26记录保留其历史结论，当前范围以下述新增检查及[最终证据目录](../../../docs/verification/attraction-source-fallback/README.md)为准。
+
+| 新增要求 | 实现 | 验证 |
+| --- | --- | --- |
+| General attraction source discovery | `lib/attraction-web-research.mjs`、`place-research.mjs` | 未配置官网、薄摘要补读、同名异地、评论／套餐／VR父商品过滤；真实动物园及无官网配置实验 |
+| Constrained ticket presentation | `lib/ticket-presentation.mjs`、`assistant-research.mjs`、`agent-skills.mjs`、`assistant-fast-path.mjs` | 两人不等于两成人；泛问票价列出已找到的票种，未问合计不计算；保留起价、图片条件、日期及引用；复合问题仍使用一般流程 |
+| Travel platform first retrieval | `lib/attraction-web-research.mjs` | 一次平台Search优先；足够则不读官网；缺已发现票种金额／优惠资格时补查；完整套餐页不重复Fetch；18秒研究预算不等于端到端SLA |
+
+- **完整性**：最终309/309 Node测试、相关ESLint、OpenSpec严格校验、生产构建及差异检查通过。真实workerd合成传输检查通过，不代表所有图片小字准确。
+- **准确性**：动物园及原三景点真实接口回归保存；中间套餐错价、VR错价和慢请求也保留。v27线上发现学生商品无价格时提前停止的缺口，v28已增加自动回归并修复。
+- **界面与速度**：动物园v27手机宽度真实流程3.272秒；v28欢乐谷完整流程11.484秒、后端9.573秒，输出8收费票＋2免票，0成稿模型调用、1次图片识别，旧缓存未命中。390/320像素无横向溢出，未进行真机测试。最终v28本地动物园／欢乐谷为0.961／3.829秒，不与线上混算。
+- **发布与同步**：Sites v28已发布原网址；PR #47承载修改，未合入main；获用户授权的两页Notion摘要追加成功。GitHub Actions仍有startup_failure、0 jobs，不能称为CI通过。
+- **一致性**：没有新增美团／飞猪接口，没有新增动物园专属URL或价格答案。保留原来的完整正文、官网栏目、按需读图及日期校验；既有无关副本和其他任务保持不变。
+
+当前没有阻塞此次实现交付的CRITICAL问题。WARNING保留：平台与官网价格不证明日期库存；平台登录页覆盖不完整；OCR小字及活动专名仍有限制；预约／活动和复合回答仍有措辞冗余，活动目录不完整；地图卡原有一致性任务未纳入本次解决；PR仍待独立验收及可运行的远端CI。
+
+## 历史结论：v26
+
 日期：2026-11-18。变更：`official-place-research`。本地实现与验证完成，随后已推送 PR #47 并发布 Sites v26；未归档。详细结果见 [回归报告](../../../docs/verification/official-place-research/RESULTS.md)，后续线上证据见该报告第 8 节。
 
 ## Completeness

@@ -2,16 +2,16 @@
 
 ## Purpose
 
-让游客查询景点的价格、预约、开放及活动时，取得绑定正确地点的官网资料，保留完整条件和来源；在信息不可得或日期不适用时表达明确边界，减少无增益检索等待，且能复用于其他城市和地点。
+让游客查询景点的价格、预约、开放及活动时，优先取得旅游平台整理的同地点资料，缺项再查官网；保留完整条件和来源，在信息不可得或日期不适用时表达明确边界，减少无增益检索等待，且能复用于其他城市和地点。
 
 ## ADDED Requirements
 
 ### Requirement: Topic directed official research
-系统 SHALL 对具体地点的官方事实问题优先读取已核验官网相关栏目；未知官网不得凭搜索标题升级信任，栏目失败可用现有搜索有界回退。
+系统 SHALL 在旅游平台证据缺失所问事实或适用条件时，直接读取已核验官网相关栏目；未知官网不得凭搜索标题升级信任，栏目失败可用现有搜索有界回退。
 
 #### Scenario: Known official column
-- **WHEN** 用户询问有已核验栏目地点的票价、预约或当期活动
-- **THEN** 先读相关栏目，不等待美团／飞猪生成同类资料；攻略及餐饮原有能力仍可用
+- **WHEN** 用户询问有已核验栏目地点的票价、预约或当期活动，且平台正文缺项
+- **THEN** 直接补读相关栏目，不等待美团／飞猪生成同类资料；攻略及餐饮原有能力仍可用
 
 #### Scenario: Unlisted place and unsafe page
 - **WHEN** 新地点未在目录内或页面跳转到非许可地址／返回验证码
@@ -58,7 +58,7 @@
 - **THEN** 同题比较票价、预约、活动事实和耗时，失败样本保留，正文／图片／日期条件均有检查
 
 ### Requirement: General attraction source discovery
-系统 SHALL 在没有已核验官网栏目或栏目资料不足时有界搜索场所网站及旅游平台公开正文；存在搜索content字段不等于读到了票价。来源身份、平台起价和库存必须分开。
+系统 SHALL 有界搜索旅游平台公开正文，缺项时补查场所网站等来源；不以存在已核验官网栏目为前提。存在搜索content字段不等于读到了票价，来源身份、平台起价和库存必须分开。
 
 #### Scenario: Unlisted zoo with a thin search result
 - **WHEN** 未配置地点的搜索结果只有标题、栏目链接或日期，没有所问价格
@@ -80,12 +80,12 @@
 - **THEN** 这些条件随该票种保留并可追溯引用，不能为了精简改成无条件价格
 
 ### Requirement: Travel platform first retrieval
-The system SHALL search readable travel-platform attraction and ticket pages before reading official columns. It SHALL supplement from venue sources when prices, eligibility conditions or date-specific events are missing, without adding supplier APIs. Complete pages containing only bundles SHALL NOT be repeatedly fetched as if they were empty summaries.
+系统 SHALL 在读取官网栏目之前，优先搜索可读的旅游平台景点页和票务页。缺少票价、优惠资格或当期活动时 SHALL 从场所来源补充，不新增供应商接口。已经完整读取但仅包含套餐的页面 SHALL NOT 被当作空摘要反复补抓。
 
 #### Scenario: Sufficient platform evidence
-- **WHEN** a platform provides bound ordinary ticket information and relevant conditions
-- **THEN** the system returns that evidence without requiring a website or a second search
+- **WHEN** 平台提供已绑定正确地点的普通票价及相关条件
+- **THEN** 直接使用该证据，不要求地点具有官网或必须再搜索一次
 
 #### Scenario: Platform sells only bundles
-- **WHEN** the platform page contains only admission-plus-service products
-- **THEN** the bundle prices are excluded from ordinary ticket answers and venue evidence is sought within the shared deadline
+- **WHEN** 平台页面只包含门票与附加服务组合商品
+- **THEN** 不把套餐价格列作普通门票，并在共享时限内寻找场所证据

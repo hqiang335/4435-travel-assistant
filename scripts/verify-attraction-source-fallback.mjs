@@ -19,7 +19,7 @@ for(const [id,provider_id,question] of cases.filter(c=>!selected.length||selecte
       if(type.includes('json'))c.response=await response.clone().json();else if(type.includes('text'))c.response_text=await response.clone().text();else c.response_bytes=(await response.clone().arrayBuffer()).byteLength;return response;
     }catch(e){c.error=e.message;throw e;}finally{c.ms=Date.now()-at;row.calls.push(c);}};
   try{row.result=await answerPlaceQuestion({city:'成都',provider_id,question,visit_date:row.visit_date},env,{webFetch:transport('web'),modelFetch:transport('model'),providerFetch:transport('map'),signal:AbortSignal.timeout(65000),report:message=>row.progress.push(message),onResearchResult:value=>row.retrieval=value,onResearchPhase:p=>row.phases.push(p)});}catch(e){row.error={message:e.message,code:e.code};}
-  row.total_ms=Date.now()-started;await fs.writeFile(path,JSON.stringify(clean(row),null,2)+'\n');console.log(JSON.stringify({id,total_ms:row.total_ms,error:row.error,answer:row.result?.answer,calls:row.calls.map(c=>({kind:c.kind,url:c.url,ms:c.ms}))}));
+  row.total_ms=Date.now()-started;await fs.writeFile(path,JSON.stringify(clean(row),null,2)+'\n');console.log(JSON.stringify(clean({id,total_ms:row.total_ms,error:row.error,answer:row.result?.answer,calls:row.calls.map(c=>({kind:c.kind,url:c.url,ms:c.ms}))})));
 }
 if(!selected.length||selected.includes('without-website')){
   const path=resolve(directory,'without-website.json');if(!await fs.access(path).then(()=>true,()=>false)){
