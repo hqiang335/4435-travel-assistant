@@ -1,0 +1,987 @@
+{
+  "checked_at": "2026-11-17T16:43:27.333Z",
+  "baseline_commit": "1f8bcc3cc362d5753bebb15b5f48a10d67c705d5",
+  "date_of_visit": "2026-11-18",
+  "configuration": {
+    "meituan": true,
+    "flyai": false,
+    "new_ota_interfaces": 0
+  },
+  "method": "One frozen final nine-case run per arm, concurrency 2, local complete place backend with real transports; no browser/Coordinator/host overhead; baseline failed case timing included in all-case median.",
+  "stats": {
+    "baseline": {
+      "cases": 9,
+      "successes": 8,
+      "median_all_ms": 21239,
+      "mean_all_ms": 21135.777777777777,
+      "max_all_ms": 25863,
+      "supplier_requests": 9,
+      "search_requests": 7,
+      "vision_requests": 0
+    },
+    "verified": {
+      "cases": 9,
+      "successes": 9,
+      "median_all_ms": 8175,
+      "mean_all_ms": 7184,
+      "max_all_ms": 10766,
+      "supplier_requests": 0,
+      "search_requests": 4,
+      "vision_requests": 1
+    }
+  },
+  "median_reduction_percent": 61.509487263995474,
+  "successful_paired": {
+    "n": 8,
+    "baseline_median_ms": 21863,
+    "optimized_median_ms": 6792.5
+  },
+  "rows": [
+    {
+      "id": "happy-events",
+      "baseline": {
+        "total_ms": 25824,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 146,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 147,
+            "milliseconds": 14809,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 14956,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 14957,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 14958,
+            "milliseconds": 10866,
+            "status": "ok"
+          }
+        ],
+        "requests": 4,
+        "supplier_requests": 1,
+        "search_requests": 0,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 10864,
+        "data_ms": 14808
+      },
+      "optimized": {
+        "total_ms": 4445,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 96,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 96,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 96,
+            "milliseconds": 136,
+            "status": "ok",
+            "reason": "official_facts",
+            "topics": [
+              "activities"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 232,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 232,
+            "milliseconds": 4211,
+            "status": "ok"
+          }
+        ],
+        "requests": 4,
+        "supplier_requests": 0,
+        "search_requests": 0,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 4207,
+        "data_ms": 112
+      },
+      "reduction_percent": 82.8
+    },
+    {
+      "id": "happy-reservation",
+      "baseline": {
+        "total_ms": 24782,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 254,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 254,
+            "milliseconds": 10946,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 11200,
+            "milliseconds": 13,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 11214,
+            "milliseconds": 410,
+            "status": "ok",
+            "reason": "basis_verification",
+            "topics": [
+              "reservation"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 11624,
+            "milliseconds": 8,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 11632,
+            "milliseconds": 13139,
+            "status": "ok"
+          }
+        ],
+        "requests": 5,
+        "supplier_requests": 1,
+        "search_requests": 1,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 13127,
+        "data_ms": 11347
+      },
+      "optimized": {
+        "total_ms": 8175,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 179,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 179,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 180,
+            "milliseconds": 481,
+            "status": "ok",
+            "reason": "official_facts",
+            "topics": [
+              "reservation",
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 661,
+            "milliseconds": 10,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 671,
+            "milliseconds": 7501,
+            "status": "ok"
+          }
+        ],
+        "requests": 5,
+        "supplier_requests": 0,
+        "search_requests": 1,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 7486,
+        "data_ms": 470
+      },
+      "reduction_percent": 67
+    },
+    {
+      "id": "happy-ticket",
+      "baseline": {
+        "total_ms": 16140,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 199,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 199,
+            "milliseconds": 11059,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 11258,
+            "milliseconds": 4,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 11262,
+            "milliseconds": 357,
+            "status": "ok",
+            "reason": "basis_verification",
+            "topics": [
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 11619,
+            "milliseconds": 7,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 11626,
+            "milliseconds": 4512,
+            "status": "ok"
+          }
+        ],
+        "requests": 5,
+        "supplier_requests": 1,
+        "search_requests": 1,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 4494,
+        "data_ms": 11413
+      },
+      "optimized": {
+        "total_ms": 9511,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 142,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 143,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 144,
+            "milliseconds": 3144,
+            "status": "ok",
+            "reason": "official_facts",
+            "topics": [
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 3288,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 3289,
+            "milliseconds": 6222,
+            "status": "ok"
+          }
+        ],
+        "requests": 6,
+        "supplier_requests": 0,
+        "search_requests": 0,
+        "fetch_requests": 0,
+        "vision_requests": 1,
+        "model_ms": 6216,
+        "data_ms": 2969
+      },
+      "reduction_percent": 41.1
+    },
+    {
+      "id": "museum-events",
+      "baseline": {
+        "total_ms": 19721,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 92,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 92,
+            "milliseconds": 14219,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 14312,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 14313,
+            "milliseconds": 470,
+            "status": "ok",
+            "reason": "content_gap",
+            "topics": [
+              "activities"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 14784,
+            "milliseconds": 5,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 14789,
+            "milliseconds": 4932,
+            "status": "ok"
+          }
+        ],
+        "requests": 5,
+        "supplier_requests": 1,
+        "search_requests": 1,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 4927,
+        "data_ms": 14685
+      },
+      "optimized": {
+        "total_ms": 5410,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 120,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 120,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 121,
+            "milliseconds": 474,
+            "status": "ok",
+            "reason": "official_facts",
+            "topics": [
+              "activities"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 595,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 596,
+            "milliseconds": 4814,
+            "status": "ok"
+          }
+        ],
+        "requests": 5,
+        "supplier_requests": 0,
+        "search_requests": 1,
+        "fetch_requests": 1,
+        "vision_requests": 0,
+        "model_ms": 4811,
+        "data_ms": 462
+      },
+      "reduction_percent": 72.6
+    },
+    {
+      "id": "museum-reservation",
+      "baseline": {
+        "total_ms": 16650,
+        "status": "error",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 94,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 94,
+            "milliseconds": 12579,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12673,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 12674,
+            "milliseconds": 341,
+            "status": "ok",
+            "reason": "basis_verification",
+            "topics": [
+              "reservation"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 13015,
+            "milliseconds": 5,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 13020,
+            "milliseconds": 3630,
+            "status": "WRITER_REVIEW_FAILED"
+          }
+        ],
+        "requests": 6,
+        "supplier_requests": 1,
+        "search_requests": 1,
+        "fetch_requests": 2,
+        "vision_requests": 0,
+        "model_ms": 3626,
+        "data_ms": 13246
+      },
+      "optimized": {
+        "total_ms": 9592,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 99,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 99,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 99,
+            "milliseconds": 106,
+            "status": "ok",
+            "reason": "official_facts",
+            "topics": [
+              "reservation",
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 205,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 206,
+            "milliseconds": 9385,
+            "status": "ok"
+          }
+        ],
+        "requests": 4,
+        "supplier_requests": 0,
+        "search_requests": 0,
+        "fetch_requests": 1,
+        "vision_requests": 0,
+        "model_ms": 9383,
+        "data_ms": 103
+      },
+      "reduction_percent": 42.4
+    },
+    {
+      "id": "museum-ticket",
+      "baseline": {
+        "total_ms": 25863,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 115,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 115,
+            "milliseconds": 12857,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12972,
+            "milliseconds": 3,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 12975,
+            "milliseconds": 3705,
+            "status": "ok",
+            "reason": "basis_verification",
+            "topics": [
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 16680,
+            "milliseconds": 5,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 16686,
+            "milliseconds": 9176,
+            "status": "ok"
+          }
+        ],
+        "requests": 7,
+        "supplier_requests": 1,
+        "search_requests": 1,
+        "fetch_requests": 2,
+        "vision_requests": 0,
+        "model_ms": 9170,
+        "data_ms": 20113
+      },
+      "optimized": {
+        "total_ms": 10766,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 108,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 109,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 110,
+            "milliseconds": 560,
+            "status": "ok",
+            "reason": "official_facts",
+            "topics": [
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 670,
+            "milliseconds": 4,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 674,
+            "milliseconds": 10092,
+            "status": "ok"
+          }
+        ],
+        "requests": 5,
+        "supplier_requests": 0,
+        "search_requests": 1,
+        "fetch_requests": 1,
+        "vision_requests": 0,
+        "model_ms": 10088,
+        "data_ms": 550
+      },
+      "reduction_percent": 58.4
+    },
+    {
+      "id": "panda-events",
+      "baseline": {
+        "total_ms": 22487,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 94,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 94,
+            "milliseconds": 15738,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 15832,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 15833,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 15834,
+            "milliseconds": 6653,
+            "status": "ok"
+          }
+        ],
+        "requests": 4,
+        "supplier_requests": 1,
+        "search_requests": 0,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 6650,
+        "data_ms": 15737
+      },
+      "optimized": {
+        "total_ms": 3790,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 116,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 117,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 117,
+            "milliseconds": 585,
+            "status": "ok",
+            "reason": "official_facts",
+            "topics": [
+              "activities"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 703,
+            "milliseconds": 2,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 705,
+            "milliseconds": 3084,
+            "status": "ok"
+          }
+        ],
+        "requests": 5,
+        "supplier_requests": 0,
+        "search_requests": 1,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 3080,
+        "data_ms": 552
+      },
+      "reduction_percent": 83.1
+    },
+    {
+      "id": "panda-reservation",
+      "baseline": {
+        "total_ms": 17516,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 109,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 109,
+            "milliseconds": 12052,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12162,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 12163,
+            "milliseconds": 382,
+            "status": "ok",
+            "reason": "basis_verification",
+            "topics": [
+              "reservation"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12545,
+            "milliseconds": 3,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 12548,
+            "milliseconds": 4967,
+            "status": "ok"
+          }
+        ],
+        "requests": 5,
+        "supplier_requests": 1,
+        "search_requests": 1,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 4961,
+        "data_ms": 12432
+      },
+      "optimized": {
+        "total_ms": 4509,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 123,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 124,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 124,
+            "milliseconds": 94,
+            "status": "ok",
+            "reason": "official_facts",
+            "topics": [
+              "reservation",
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 218,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 218,
+            "milliseconds": 4290,
+            "status": "ok"
+          }
+        ],
+        "requests": 4,
+        "supplier_requests": 0,
+        "search_requests": 0,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 4286,
+        "data_ms": 74
+      },
+      "reduction_percent": 74.3
+    },
+    {
+      "id": "panda-ticket",
+      "baseline": {
+        "total_ms": 21239,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 96,
+            "status": "ok"
+          },
+          {
+            "phase": "primary_suppliers",
+            "start_ms": 96,
+            "milliseconds": 12126,
+            "status": "ok",
+            "providers": [
+              "meituan"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12222,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 12224,
+            "milliseconds": 358,
+            "status": "ok",
+            "reason": "basis_verification",
+            "topics": [
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 12582,
+            "milliseconds": 5,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 12587,
+            "milliseconds": 8652,
+            "status": "ok"
+          }
+        ],
+        "requests": 5,
+        "supplier_requests": 1,
+        "search_requests": 1,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 8646,
+        "data_ms": 12481
+      },
+      "optimized": {
+        "total_ms": 8458,
+        "status": "ok",
+        "phases": [
+          {
+            "phase": "identity",
+            "start_ms": 0,
+            "milliseconds": 185,
+            "status": "ok"
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 186,
+            "milliseconds": 0,
+            "status": "ok"
+          },
+          {
+            "phase": "web_supplement",
+            "start_ms": 186,
+            "milliseconds": 260,
+            "status": "ok",
+            "reason": "official_facts",
+            "topics": [
+              "ticket"
+            ]
+          },
+          {
+            "phase": "evidence_selection",
+            "start_ms": 446,
+            "milliseconds": 1,
+            "status": "ok"
+          },
+          {
+            "phase": "writer",
+            "start_ms": 447,
+            "milliseconds": 8011,
+            "status": "ok"
+          }
+        ],
+        "requests": 4,
+        "supplier_requests": 0,
+        "search_requests": 0,
+        "fetch_requests": 0,
+        "vision_requests": 0,
+        "model_ms": 8004,
+        "data_ms": 237
+      },
+      "reduction_percent": 60.2
+    }
+  ]
+}

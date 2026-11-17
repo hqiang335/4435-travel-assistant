@@ -1,0 +1,877 @@
+{
+  "id": "panda-ticket",
+  "arm": "new",
+  "mode": "live_retrieval_only",
+  "started_at": "2026-11-17T16:12:14.467Z",
+  "visit_date": "2026-11-18",
+  "question": "2026-11-18普通成人单次票价与优惠票种；区分官网公布价、当日可售价和余票。",
+  "place": {
+    "id": "panda",
+    "provider": "amap",
+    "provider_id": "B001C7WE5S",
+    "name": "成都大熊猫繁育研究基地",
+    "city": "成都"
+  },
+  "configured_suppliers": {
+    "meituan": true,
+    "flyai": false
+  },
+  "calls": [
+    {
+      "kind": "web",
+      "url": "https://www.panda.org.cn/cn/service/ticket/",
+      "method": "GET",
+      "started_ms": 10,
+      "http_status": 200,
+      "content_type": "text/html",
+      "response_text": "<!doctype html>\r\n<html >\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<meta http-equiv=\"Content-Language\" content=\"zh-CN\" />\r\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n<title>票务服务 - 成都大熊猫繁育研究基地</title>\r\n<meta name=\"format-detection\" content=\"telephone=no\" />\r\n<link rel=\"stylesheet\" href=\"/skin/public/assets/base/layout.css\">\r\n<link rel=\"stylesheet\" href=\"/skin/public/assets/iconfont/iconfont.css?v=20250311\">\r\n<link rel=\"stylesheet\" href=\"/skin/public/assets/font/log.css\">\r\n<link rel=\"stylesheet\" href=\"/skin/cn/css/style.css?v=202309270202\">\r\n<link rel=\"stylesheet\" href=\"/skin/public/js/layui/css/layui.css\">\r\n<script type=\"application/javascript\" src=\"/skin/public/js/jquery2.1.4/jquery.min.js\"></script>\r\n<script charset=\"UTF-8\" id=\"LA_COLLECT\" src=\"/skin/public/js/la/js-sdk-pro.min.js\"></script>\r\n<script>LA.init({id: \"3MsmHkiV86cQfjqx\",ck: \"3MsmHkiV86cQfjqx\", autoTrack: true, prefix: 'event'})</script>\r\n<script type=\"application/javascript\" src=\"/skin/public/js/es6/html5shiv-printshiv.min.js\"></script>\r\n<script type=\"application/javascript\" src=\"/skin/public/js/panda/panda.js?v=202309270202\"></script>\r\n\t<script type=\"module\">\r\n\t\timport {\r\n\t\t\tMonitor\r\n\t\t} from '/skin/public/js/la/js-sdk-perf.esm.min.js';\r\n\t\tnew Monitor().init({\r\n\t\t\tid: \"3MtO71GUrymEMTbr\",\r\n\t\t});\r\n\t</script>\r\n<!--<link rel=\"stylesheet\" href=\"/skin/cn/css/temp.css\">-->\r\n<link rel=\"stylesheet\" href=\"/skin/cn/css/content.css\">\r\n</head>\r\n<body>\r\n<div class=\"maxw\" id=\"maxw\">\r\n        <div class=\"PCIndexLayout\">\t\r\n             <div class=\"header-wrap whiteBg\">\r\n                <div class=\"logo\">\r\n                    <a href=\"/cn\"><img src=\"https://file.panda.org.cn/skin/cn/images/LOGO2.png\"></a>\r\n                </div>\r\n                <div class=\"nav-wrap\">\r\n                    <div class=\"list-box\" onclick=\"sethref('/cn/')\"><span class=\"navtitle\"><i class=\"iconfont icon-shouye-01\"></i><span class=\"name\">首页</span></span>\r\n                    </div>\r\n                    <div class=\"list-box\" onclick=\"sethref('/ar.html',1)\"><span class=\"navtitle\"><i class=\"iconfont icon-kanquanjing\"></i><span class=\"name\">虚拟景区</span></span>\r\n                    </div>\r\n                                                            <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/news')\"><i class=\"iconfont icon-24gf-newspaper4\"></i><span class=\"name\">基地动态</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/news/news')\">基地动态</p>\r\n                                                    <p onclick=\"sethref('/cn/news/interesting')\">熊猫趣闻</p>\r\n                                                    <p onclick=\"sethref('/cn/news/events')\">焦点活动</p>\r\n                                                    <p onclick=\"sethref('/cn/news/notice')\">单位公告</p>\r\n                                                    <p onclick=\"sethref('/cn/news/truth')\">科普辟谣</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/service')\"><i class=\"iconfont icon-fuwu\"></i><span class=\"name\">游客服务</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/service/opentime')\">开放时间</p>\r\n                                                    <p onclick=\"sethref('/cn/service/ticket')\">票务服务</p>\r\n                                                    <p onclick=\"sethref('/cn/service/sightseeingbus')\">观光车服务</p>\r\n                                                    <p onclick=\"sethref('/cn/service/explain')\">讲解服务</p>\r\n                                                    <p onclick=\"sethref('/cn/service/map')\">导览地图</p>\r\n                                                    <p onclick=\"sethref('/cn/service/foodandshop')\">餐饮、购物</p>\r\n                                                    <p onclick=\"sethref('/cn/service/transit')\">出行方式</p>\r\n                                                    <p onclick=\"sethref('/cn/service/notice')\">游客须知</p>\r\n                                                    <p onclick=\"sethref('/cn/service/health')\">医疗服务</p>\r\n                                                    <p onclick=\"sethref('/cn/service/lostandfound')\">失物招领</p>\r\n                                                    <p onclick=\"sethref('/cn/service/ontact')\">联系我们</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/research')\"><i class=\"iconfont icon-keyanxitong\"></i><span class=\"name\">科研保护</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/research/monograph')\">学术交流</p>\r\n                                                    <p onclick=\"sethref('/cn/research/importance')\">实验室概况</p>\r\n                                                    <p onclick=\"sethref('/cn/research/institutions')\">实验室组织架构</p>\r\n                                                    <p onclick=\"sethref('/cn/research/team')\">研究队伍</p>\r\n                                                    <p onclick=\"sethref('/cn/research/achievements')\">科研项目及成果</p>\r\n                                                    <p onclick=\"sethref('/cn/research/results')\">研究方向及内容</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/animal')\"><i class=\"iconfont icon-dianshangjiashangcheng\"></i><span class=\"name\">动物之家</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/animal/feeding')\">饲养动态</p>\r\n                                                    <p onclick=\"sethref('/cn/animal/stockman')\">奶爸奶妈</p>\r\n                                                    <p onclick=\"sethref('/cn/animal/preventionandcure')\">疾病防治</p>\r\n                                                    <p onclick=\"sethref('/cn/animal/hospital')\">熊猫医院</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/education')\"><i class=\"iconfont icon-jiaoyu\"></i><span class=\"name\">科普教育</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/education/introduction')\">科普教育介绍</p>\r\n                                                    <p onclick=\"sethref('/cn/education/framework')\">科普场馆</p>\r\n                                                    <p onclick=\"sethref('/cn/education/activityreservation')\">活动介绍</p>\r\n                                                    <p onclick=\"sethref('/cn/education/trends')\">科普动态</p>\r\n                                                    <p onclick=\"sethref('/cn/education/volunteers')\">志愿者之家</p>\r\n                                                    <p onclick=\"sethref('/cn/education/database')\">科普资料库</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/culture')\"><i class=\"iconfont icon-wenhuayule\"></i><span class=\"name\">熊猫文化</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/culture/activities')\">熊猫新鲜事</p>\r\n                                                    <p onclick=\"sethref('/cn/culture/videos')\">熊猫视频</p>\r\n                                                    <p onclick=\"sethref('/cn/culture/wallpapers')\">熊猫壁纸</p>\r\n                                                    <p onclick=\"sethref('/cn/culture/music')\">熊猫音乐</p>\r\n                                                    <p onclick=\"sethref('/cn/culture/artgroup')\">熊猫艺术团</p>\r\n                                                    <p onclick=\"sethref('/cn/culture/films')\">熊猫纪录片</p>\r\n                                                    <p onclick=\"sethref('/cn/culture/artgallery')\">熊猫美术馆</p>\r\n                                                    <p onclick=\"sethref('/cn/culture/tiktok')\">官方新媒体</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/cooperate')\"><i class=\"iconfont icon-hezuoshixin\"></i><span class=\"name\">对外合作</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/cooperate/domestic')\">国内合作</p>\r\n                                                    <p onclick=\"sethref('/cn/cooperate/international')\">国际合作</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/building')\"><i class=\"iconfont icon-dangwugongkai1\"></i><span class=\"name\">党建工作</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/building/building')\">党的建设</p>\r\n                                                    <p onclick=\"sethref('/cn/building/news')\">新闻动态</p>\r\n                                                    <p onclick=\"sethref('/cn/building/house')\">职工之家</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/pandavalley')\"><i class=\"iconfont icon-a-ziyuan21\"></i><span class=\"name\">熊猫谷</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/pandavalley/tour')\">玩转熊猫谷</p>\r\n                                                    <p onclick=\"sethref('/cn/pandavalley/tickets')\">购票及预约</p>\r\n                                                    <p onclick=\"sethref('/cn/pandavalley/album')\">熊猫谷相册</p>\r\n                                                    <p onclick=\"sethref('/cn/pandavalley/news')\">要闻速递</p>\r\n                                                    <p onclick=\"sethref('/cn/pandavalley/map')\">地图导览</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/support')\"><i class=\"iconfont icon-aixintongdao\"></i><span class=\"name\">爱心支持</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/support/donators')\">爱心名录</p>\r\n                                                    <p onclick=\"sethref('/cn/support/support')\">捐助我们</p>\r\n                                                </div>\r\n                    </div>\r\n                                                                                <div class=\"list-box\"><span class=\"navtitle\" onclick=\"sethref('/cn/about')\"><i class=\"iconfont icon-guanyuwo\"></i><span class=\"name\">关于我们</span></span>\r\n                        <div class=\"list-child\">\r\n\t\t\t\t\t                                <p onclick=\"sethref('/cn/about/introduction')\">基地简介</p>\r\n                                                    <p onclick=\"sethref('/cn/about/organizations')\">组织机构</p>\r\n                                                </div>\r\n                    </div>\r\n                                                        </div>\r\n                <div class=\"btn-wrap\">\r\n                    <div class=\"languageSelection\">\r\n                        <div id=\"langname\">简体中文</div>\r\n                        <div class=\"el-divider el-divider--vertical\">\r\n                        </div><i class=\"iconfont sign icon-sanjiao\"></i>\r\n                        <div class=\"list-child\">\r\n                            <p onclick=\"sethref('/cn/',2,1)\" id=\"jtzw\">简体中文</p>\r\n                            <p onclick=\"sethref('/cn/',2,2)\" id=\"ftzw\">繁體中文</p>\r\n                            <p onclick=\"sethref('/en/')\">English</p>\r\n                            <p onclick=\"sethref('/jp/')\" id=\"rby\">日本語</p>\r\n                            <p onclick=\"sethref('/yd/')\" id=\"ydb\">易读版</p>\r\n                        </div>\r\n                    </div>\r\n                    <div class=\"btn\"><i class=\"iconfont caidan icon-caidan\"></i></div>\r\n                </div>\r\n            </div>\r\n        <!--//banner-->\r\n                <div  class=\"banner\"  style=\"background-image: url('https://file.panda.org.cn/p/2023/07-02/1028498a65353f407ff861c7ccfcefff.jpg'); background-repeat: no-repeat; background-position-y: 50%; background-size: cover;\">\r\n            <div class=\"title\">\r\n                <p>游客服务</p><i>细心、贴心、暖心，搭建全心全意服务桥梁</i>\r\n                <div class=\"banner-down-btn\"><img src=\"https://file.panda.org.cn/skin/cn/images/down-btn.png\"></div>\r\n            </div>\r\n        </div>\r\n                <!--//content-->\r\n        <div class=\"content\">\r\n            <div class=\"main\">\r\n                <div>\r\n                    <div class=\"box\">\r\n                        <div class=\"title\"> 票务服务 </div>\r\n\r\n                    </div>\r\n                    <div class=\"text\">\r\n                        \r\n                        <div>\r\n                           <p style=\"text-align: left; line-height: 2em;\"><strong>1、全线上实名预约：</strong></p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\">景区最大限流人数为8.5万人次/日，所有游客均须线上<span style=\"color:#ff0000;\">实名预约，并携带预约时填写的本人有效身份证件核验后入园</span>；60周岁及以上老年人、6周岁或1.3米以下儿童可免预约，凭本人有效身份证件核验后入园。</p>\r\n\r\n<p style=\"text-align: left; line-height: 2em;\"><strong>2、开放时间：</strong></p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\"><strong>每年11月至次年2月</strong>&mdash;&mdash;上午票入园时间：8:00-12:00；下午票入园时间：12:00-16:30；17:30开始清园。</p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\"><strong>每年3月至10月</strong>&mdash;&mdash;上午票入园时间：7:30-12:00；下午票入园时间：12:00-17:00；18:00开始清园。</p>\r\n\r\n<p style=\"text-align: left; line-height: 2em;\"><strong>3、预订时间：</strong></p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\">可线上提前<span style=\"color:#ff0000;\">14日</span>预订门票。当日门票售完即止，预订下午票游客请勿提前到场，以免长时间等候。</p>\r\n\r\n<p style=\"text-align: left; line-height: 2em;\"><strong>4、预订渠道：</strong></p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\">请通过官方微信公众号、微信小程序或官方授权平台：&ldquo;美团&rdquo;APP、&ldquo;携程旅行&rdquo;APP、&ldquo;抖音&rdquo;APP、&ldquo;同程旅行&rdquo;APP、&ldquo;成都景区直通车&rdquo;微信公众号、&ldquo;成都旅游观光巴士&rdquo;微信公众号预订门票。</p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\">旅行社/团队请点击<a href=\"https://panda-api.giantpanda.org.cn/api-api/app/clientHelper/pass/h5LoginV2?merchantNo=E888888871\" target=\"_blank\">&ldquo;网页版&rdquo;</a>预订。</p>\r\n\r\n<p style=\"text-indent: 0em; line-height: 2em; text-align: center;\"><img alt=\"\" src=\"https://file.panda.org.cn/d/file/p/2026/09-10/dc6e6910fb7405c9ae42a24861f3a4c4.jpg\" style=\"width: 400px; height: 450px;\" /></p>\r\n\r\n<p style=\"line-height: 2em;\"><span><span style=\"text-decoration:none\"><span style=\"list-style:none\"><span style=\"color:#2c2929\"><span style=\"font-family:微软雅黑\"><span style=\"font-style:normal\"><span style=\"font-variant-ligatures:normal\"><span style=\"font-weight:400\"><span style=\"white-space:normal\"><span style=\"background-color:#ffffff\"><strong>5、退票规则：</strong></span></span></span></span></span></span></span></span></span></span></p>\r\n\r\n<p style=\"line-height: 2em; text-indent: 2em;\">门票游玩当日有效，过期作废，一经使用，概不退款！如未使用，请于参观当天下午17:00时起30天内自行通过原订票渠道退款；逾期不予退款，系统自动核销。该规则从2026年8月27日起实行，不溯及既往。</p>\r\n\r\n<p style=\"line-height: 2em;\"><span><span style=\"text-decoration:none\"><span style=\"list-style:none\"><span style=\"color:#2c2929\"><span style=\"font-family:微软雅黑\"><span style=\"font-style:normal\"><span style=\"font-variant-ligatures:normal\"><span style=\"font-weight:400\"><span style=\"white-space:normal\"><span style=\"background-color:#ffffff\"><strong>6、开具发票：</strong></span></span></span></span></span></span></span></span></span></span></p>\r\n\r\n<p style=\"line-height: 2em; text-indent: 2em;\">门票使用后，如需发票，请通过您购票的渠道申请。官方微信小程序购票的游客，请于参观日期起<span style=\"color:#ff0000;\">一年内（请注意开票期限，超期无法开票！）</span>点击&ldquo;我的&rdquo;-&ldquo;发票开取&rdquo;，填写相关发票信息自行申请开票，电子发票申请后在7个工作日内发送到您填写的电子邮箱里。</p>\r\n\r\n<p style=\"line-height: 2em;\"><span><span style=\"text-decoration:none\"><span style=\"list-style:none\"><span style=\"color:#2c2929\"><span style=\"font-family:微软雅黑\"><span style=\"font-style:normal\"><span style=\"font-variant-ligatures:normal\"><span style=\"font-weight:400\"><span style=\"white-space:normal\"><span style=\"background-color:#ffffff\"><strong>7、注意事项：</strong></span></span></span></span></span></span></span></span></span></span></p>\r\n\r\n<p style=\"line-height: 2em; text-indent: 2em;\"><span><span style=\"text-decoration:none\"><span style=\"list-style:none\"><span style=\"color:#2c2929\"><span style=\"font-family:微软雅黑\"><span style=\"font-style:normal\"><span style=\"font-variant-ligatures:normal\"><span style=\"font-weight:400\"><span style=\"white-space:normal\"><span style=\"background-color:#ffffff\">请勿通过任何非官方公布的渠道购票，一人一证一票，非本人无法入园；请勿相信任何收费的&ldquo;快速入园&rdquo;说法。</span></span></span></span></span></span></span></span></span></span><br />\r\n<br />\r\n&nbsp;</p>\r\n\r\n<table class=\"Table\" style=\"border-collapse:collapse; width:100%; border:none; font-family:&quot;Times New Roman&quot;; font-size:13px\">\r\n\t<tbody>\r\n\t\t<tr>\r\n\t\t\t<td colspan=\"4\" style=\"border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0); width: 916px; padding: 0px 7px; text-align: center;\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:16.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">景区门票价格及相关须知</font></span></span></span></span></b></span></span></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:114px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:1px solid #000000\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">门票种类</font></span></span></span></span></b></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:237px; padding:0px 7px 0px 7px; border-top:1px solid #000000; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">价格及购买人群</font></span></span></span></span></b></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:220px; padding:0px 7px 0px 7px; border-top:1px solid #000000; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">使用规则</font></span></span></span></span></b></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:342px; padding:0px 7px 0px 7px; border-top:1px solid #000000; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">入园规则</font></span></span></span></span></b></span></span></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:114px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:1px solid #000000\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">成人票</font></span></span></span></span></b></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:237px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">55元/人</font></span></span></span></span></b><br />\r\n\t\t\t<span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">限</font><font face=\"宋体\">18岁（不含）-59岁（含）人群</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:220px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">仅限本人参观当天按照预订的</font></span></span></span></span><b><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">上下午时间段</font></span></span></span></span></b><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">入园一次。</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:342px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">预订成功后凭本人相关<strong>身份证件原件</strong>（含身份证、社保卡、护照、台湾居民来往大陆通行证、港澳来往内地相关证件、外国人永久居留身份证）<strong>前往&ldquo;有身份证件原件验票通道&rdquo;</strong>刷证入园；<strong>无身份证件原件</strong>的出示本人相关身份证件照片<strong>前往&ldquo;无身份证件原件验票通道&rdquo;</strong>核验后入园，下同。</font></span></span></span></span></span></span></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:114px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:1px solid #000000\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">学生票</font></span></span></span></span></b></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:237px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">27元/人</font></span></span></span></span></b><br />\r\n\t\t\t<span style=\"font-size:9.5000pt\"><span style=\"font-family:宋体\"><font face=\"宋体\">限</font></span></span><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">本科及以下在读学生，不含成人教育</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:220px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">仅限本人参观当天按照预订的</font></span></span></span></span><b><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">上下午时间段</font></span></span></span></span></b><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">入园一次。</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:342px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><font face=\"宋体\">1、预订成功后7周岁（含）-18周岁（含）未成年人凭<span style=\"color:#ff0000;\"><strong>身份证</strong></span>件或<span style=\"color:#ff0000;\"><strong>户口簿</strong></span>核验后入园；<br />\r\n\t\t\t2、18周岁（不含）以上者需同时出示本人<span style=\"color:#ff0000;\"><strong>有效学生证</strong></span>和<span style=\"color:#ff0000;\"><strong>身份证</strong></span>件核验后入园；<br />\r\n\t\t\t3、若不符合学生购票条件或证件不全者<strong>请补差价入园</strong>。</font></span></span></span></span></span></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:114px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:1px solid #000000\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">老年人</font></span></span></span></span></b></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:237px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">免票（无需预约）</font></span></span></span></span></b><br />\r\n\t\t\t<span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">限</font><font face=\"宋体\">60岁（含）以上人群</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:220px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">仅限本人参观当天入园一次。</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:342px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">老年人凭本人身份证件原件核验后入园。</font></span></span></span></span></span></span></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:114px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:1px solid #000000\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">儿童</font></span></span></span></span></b></span></span><br />\r\n\t\t\t&nbsp;</td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:237px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">免票（无需预约）</font></span></span></span></span></b><br />\r\n\t\t\t<span style=\"font-size:9.5000pt\"><span style=\"font-family:宋体\"><font face=\"宋体\">限</font></span></span><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">6周岁（含）或1.3米以下儿童</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:220px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">仅限本人参观当天入园一次。</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:342px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">出示相关身份证件核验后入园。</font></span></span></span></span><br />\r\n\t\t\t&nbsp;</span></span></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:114px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:1px solid #000000\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">优待人群免费票</font></span></span></span></span></b></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid black; width:237px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">免费不免票</font></span></span></span></span></b><br />\r\n\t\t\t<span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">限现役军人、退役军人、军人&ldquo;三属&rdquo;（即：烈士遗属、因公牺牲军人遗属、病故军人遗属）、残疾军人、退休军人、国家综合性消防救援队伍人员、成都基干民兵、残疾人、带团导游、&ldquo;首来族&rdquo;台湾游客、持四川工匠证书、持熊猫护照、持成都特级教师荣誉证书、持&ldquo;成都市无偿献血优待卡&rdquo;A、B、C卡、成都在职教师7-9月免费（以上仅限本人）；军残证1-4级的陪护1名、老干部离休荣誉证本人及1名陪护、离休干部荣誉证本人及1名陪护、残疾证1-2级的陪护1名、天府英才A卡或新重庆人才卡A、B、C、D卡本人及3名亲友</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid black; width:220px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">仅限本人参观当天按照预订的</font></span></span></span></span><b><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">上下午时间段</font></span></span></span></span></b><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">入园一次。</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid black; width:342px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid #000000; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"vertical-align:top\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">1、所有符合免票政策的游客预订成功后，本人均须凭中华人民共和国相关部门颁发的相关有效免票证件及身份证件核验后入园。<br />\r\n\t\t\t2、带团导游除身份证件外，另需提供导游证及行程计划单。<br />\r\n\t\t\t3、&ldquo;成都在职教师&rdquo;指成都市市属高校、直属（直管）学校（具体学校名单详见&ldquo;成都市教育局&rdquo;官网）和成都市各区（市）县教育行政部门管理的各级各类中小学（幼儿园）在职教师。入园时除需出示身份证件外，另需提供在职教师相关证明。<br />\r\n\t\t\t4、&ldquo;首来族&rdquo;台湾游客凭签发次数为01的台湾居民来往大陆通行证核验后入园。<br />\r\n\t\t\t5、成都人才服务卡电子卡（人才码）A/B/C本人及3名亲友请在&ldquo;成都市智慧人才服务平台&rdquo;小程序进行预订，预订成功后刷本人人才码或身份证件入园；亲友凭本人身份证件核验后入园（亲友须和符合条件的人才同时入园，否则亲友无法享受优待）。<br />\r\n\t\t\t以上证件不齐或无法提供者，请补差价入园。</font></span></span></span></span></span></span></span></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:114px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid black; border-left:1px solid #000000\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">单人年票</font></span></span></span></span></b></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid black; width:237px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid black; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">168元/年</font></span></span></span></span></b><br />\r\n\t\t\t<span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">限</font><font face=\"宋体\">7-59周岁人群</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid black; width:220px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid black; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">1、仅限本人游览参观使用。<br />\r\n\t\t\t2、购买成功后，在有效期内每日限入园一次，入园时间：<br />\r\n\t\t\t1月、2月、11月、12月入园时间:8:00-16:30;闭园时间:17:30；<br />\r\n\t\t\t3月至10月入园时间:7:30-17:00;闭园时间:18:00。</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid black; width:342px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid black; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">预订成功后<strong>凭本人身份证件</strong>核验后入园。</font></span></span></span></span></span></span></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"border-bottom:1px solid #000000; width:114px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid black; border-left:1px solid #000000\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">兑换码</font></span></span></span></span></b></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid black; width:237px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid black; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><b><span style=\"font-size:14.0000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:bold\"><font face=\"宋体\">直接兑换</font></span></span></span></span></b><br />\r\n\t\t\t<span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">限已获得电子兑换码的游客，通过</font></span></span></span></span><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"font-weight:normal\"><font face=\"宋体\">&ldquo;成都大熊猫繁育研究基地&rdquo;微信公众号，点击&ldquo;参观购票&rdquo;-&ldquo;熊猫基地购票&rdquo;-&ldquo;我的&rdquo;-&ldquo;兑换门票&rdquo;后预订参观日期</font></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid black; width:220px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid black; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">仅限本人参观当天按照预订的日期入园一次。</font></span></span></span></span></span></span></td>\r\n\t\t\t<td style=\"border-bottom:1px solid black; width:342px; padding:0px 7px 0px 7px; border-top:none; border-right:1px solid black; border-left:none\" valign=\"center\"><span style=\"font-size:10.5pt\"><span style=\"font-family:Calibri\"><span style=\"font-size:10.5000pt\"><span style=\"font-family:宋体\"><span style=\"letter-spacing:0.0000pt\"><span style=\"font-weight:normal\"><font face=\"宋体\">预订成功后<strong>凭本人身份证件</strong>核验后入园。</font></span></span></span></span></span></span></td>\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>\r\n\r\n<p style=\"text-align: left; line-height: 2em;\"><strong>温馨提示:</strong></p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\"><strong>1、请游客朋友们提前网上预约门票,确因特殊原因无法线上支付的,当门票有余量时,请至景区线下窗口购票。</strong></p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\"><strong>2、以上票种仅适合于成都熊猫基地,不包括都江堰熊猫谷。</strong></p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\"><strong>3、禁止未经授权的第三方销售景区门票，否则将追究相应法律责任。</strong></p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\"><strong>4、市场监管投诉举报热线12315!</strong></p>\r\n\r\n<p style=\"text-align: left; line-height: 2em; text-indent: 2em;\"><strong>5、本页内容最终解释权归成都大熊猫繁育研究基地所有。</strong></p>\r\n                        </div>\r\n\r\n                    </div>\r\n                </div>\r\n                <!---->\r\n                <!---->\r\n                <!--//面包屑-->\r\n                <div class=\"crumbs\">\r\n                    <div aria-label=\"Breadcrumb\" role=\"navigation\" class=\"el-breadcrumb\" >\r\n<span class=\"el-breadcrumb__item\"><span role=\"link\" class=\"el-breadcrumb__inner is-link\"><a href=\"/cn\">首页</a></span><i class=\"el-breadcrumb__separator el-icon-arrow-right\"></i></span><span class=\"el-breadcrumb__item\"><span role=\"link\" class=\"el-breadcrumb__inner is-link\"><a href=\"/cn/service\">游客服务</a></span><i class=\"el-breadcrumb__separator el-icon-arrow-right\"></i></span><span class=\"el-breadcrumb__item\"><span role=\"link\" class=\"el-breadcrumb__inner is-link\"><a href=\"/cn/service/ticket\">票务服务</a></span><i class=\"el-breadcrumb__separator el-icon-arrow-right\"></i></span><span class=\"el-breadcrumb__item\"><span role=\"link\" class=\"el-breadcrumb__inner is-link\">详情</span></span>                   \r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        \t\t\t\t\t<div class=\"el-backtop\" style=\"right: 40px; bottom: 40px;display: none;\">\r\n\t\t\t\t\t\t<i class=\"iconfont icon-fanhuidingbu1\" style=\"font-size: 40px;\"></i>\r\n\t\t\t\t\t\t<p>返回顶部</p>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div class=\"footer-wrap\">\r\n\t\t\t\t\t\t<div class=\"jump\">\r\n\t\t\t\t\t\t\t<div class=\"jump-list\" style=\"\"><img src=\"https://file.panda.org.cn/skin/cn/images/weixin.png\"><div class=\"weixinewm\"><img src=\"https://file.panda.org.cn/skin/cn/images/wximg.jpg\"></div><div class=\"sanjiao\"></div></div>\r\n\t\t\t\t\t\t\t<div class=\"jump-list\" style=\"\"><img src=\"https://file.panda.org.cn/skin/cn/images/weibo.png\"><div class=\"weixinewm\"><img src=\"https://file.panda.org.cn/skin/cn/images/wbimg.jpg\"></div><div class=\"sanjiao\"></div></div>\r\n\t\t\t\t\t\t\t<div class=\"jump-list\" style=\"\"><img src=\"https://file.panda.org.cn/skin/cn/images/douyin.png\"><div class=\"weixinewm\"><img src=\"https://file.panda.org.cn/skin/cn/images/dyimg.jpg\"></div><div class=\"sanjiao\"></div></div><div class=\"jump-list\" style=\"\"><img src=\"https://file.panda.org.cn/skin/cn/images/xcx.png\"><div class=\"weixinewm\"><img src=\"https://file.panda.org.cn/skin/cn/images/xcxewm.jpg\"></div><div class=\"sanjiao\"></div></div>\r\n\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t<div class=\"relation\">\r\n\t\t\t\t\t\t\t<div class=\"relation-list\" onclick=\"sethref('/cn/about/')\"><span class=\"name\">关于我们</span><span class=\"line\">|</span></div>\r\n\t\t\t\t\t\t\t<div class=\"relation-list\"  onclick=\"sethref('/cn/service/ontact/')\"><span class=\"name\">联系我们</span><span class=\"line\">|</span></div>\r\n\t\t\t\t\t\t\t<div class=\"relation-list\"  onclick=\"sethref('/cn/service/')\"><span class=\"name\">游客服务</span><span class=\"line\">|</span></div>\r\n\t\t\t\t\t\t\t<div class=\"relation-list\"  onclick=\"sethref('/cn/support/')\"><span class=\"name\">爱心支持</span><span class=\"line\">|</span></div>\r\n\t\t\t\t\t\t\t<div class=\"relation-list\"><span class=\"name\"><a href=\"http://mail.panda.org.cn\" target=\"_blank\">企业邮箱登陆</a></span></div>\r\n\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t<p class=\"text text1\"><span>官方网站：www.panda.org.cn</span><span>旅游热线：028-83510033</span><span>爱心捐赠：028-83505513</span><span>失物招领、投诉电话：028-83507814</span></p>\r\n\t\t\t\t\t\t<p class=\"text text2\"><span>订餐咨询电话：15982212581</span><span>医务室电话：028-83516808</span></p>\r\n\t\t\t\t\t\t<p class=\"text text3\">传真：86-28-83516911&nbsp;&nbsp;&nbsp;地址：中国四川省成都市成华区熊猫大道1375号&nbsp;&nbsp;&nbsp;邮编：610081</p>\r\n\t\t\t\t\t\t<p class=\"text text3\"> Copyright © 2001-2026 panda.org.cn 成都大熊猫繁育研究基地版权所有 <span><a href=\"https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51010802001155\" target=\"_blank\"><img src=\"https://file.panda.org.cn/skin/cn/images/wanbei.png\" style=\"width: 18px;\">川公网安备 51140202000125号</a></span><span><a href=\"https://beian.miit.gov.cn\" target=\"_blank\">备案号：蜀ICP备11021125号</a></span></p>\r\n\t\t\t\t\t\t<div class=\"danwei-wrap\">\r\n\t\t\t\t\t\t\t<div class=\"danWei-btn\">\r\n\t\t\t\t\t\t\t\t<a href=\"https://bszs.conac.cn/sitename?method=show&id=97C3D4D49BF047DEE05310291AAC2F69\" target=\"_blank\"><img src=\"https://file.panda.org.cn/skin/cn/images/danwei.png\"></a>\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t</div>\r\n\t\t\t\t\t</div>\r\n\t\t</div>\r\n\t</div>\r\n\t<script type=\"application/javascript\" src=\"/skin/public/js/layui/layui.js\"></script>\r\n\t<script type=\"application/javascript\" src=\"/skin/cn/js/lang.js\"></script>\r\n\t<script type=\"application/javascript\" src=\"/skin/cn/js/commond.js\"></script>\r\n\t<script type=\"text/javascript\">\r\n\t\t$(function() {\r\n\t\t\tcheckIE();\r\n\t\t\t$(\".el-backtop\").click(function(e) {\r\n\t\t\t\t$('body,html').animate({\r\n\t\t\t\t\tscrollTop: 0\r\n\t\t\t\t}, 1000);\r\n\t\t\t});\r\n\t\t\tgoTop();\r\n\t\t});\r\n\t</script>\r\n\t\r\n        <script src=\"/e/public/onclick/?enews=donews&classid=20&id=235\"></script></body>\r\n</html>",
+      "milliseconds": 317
+    }
+  ],
+  "phases": [],
+  "progress": [
+    {
+      "at_ms": 9,
+      "message": "正在读取官网相关栏目"
+    }
+  ],
+  "official_events": [
+    {
+      "phase": "official_page",
+      "status": "read",
+      "url": "https://www.panda.org.cn/cn/service/ticket/",
+      "method": "html",
+      "milliseconds": 326
+    }
+  ],
+  "limits": "Real local backend modules and network. No browser rendering, hosted routing or Coordinator overhead. No retries.",
+  "result": [
+    {
+      "id": "article-official-1",
+      "label": "成都大熊猫繁育研究基地 · 票务服务",
+      "provider": "场所官方",
+      "url": "https://www.panda.org.cn/cn/service/ticket/",
+      "checked_at": "2026-11-17T16:12:14.803Z",
+      "published_at": null,
+      "passage": "成都大熊猫繁育研究基地\n景区门票价格及相关须知；门票种类：成人票；价格及购买人群：55元/人 /  限18岁(不含)-59岁(含)人群；使用规则：仅限本人参观当天按照预订的上下午时间段入园一次。；入园规则：预订成功后凭本人相关身份证件原件(含身份证、社保卡、护照、台湾居民来往大陆通行证、港澳来往内地相关证件、外国人永久居留身份证)前往“有身份证件原件验票通道”刷证入园;无身份证件原件的出示本人相关身份证件照片前往“无身份证件原件验票通道”核验后入园,下同。\n\n景区门票价格及相关须知；门票种类：学生票；价格及购买人群：27元/人 /  限本科及以下在读学生,不含成人教育；使用规则：仅限本人参观当天按照预订的上下午时间段入园一次。；入园规则：1、预订成功后7周岁(含)-18周岁(含)未成年人凭身份证件或户口簿核验后入园; /  2、18周岁(不含)以上者需同时出示本人有效学生证和身份证件核验后入园; /  3、若不符合学生购票条件或证件不全者请补差价入园。\n\n景区门票价格及相关须知；门票种类：老年人；价格及购买人群：免票(无需预约) /  限60岁(含)以上人群；使用规则：仅限本人参观当天入园一次。；入园规则：老年人凭本人身份证件原件核验后入园。\n\n景区门票价格及相关须知；门票种类：儿童；价格及购买人群：免票(无需预约) /  限6周岁(含)或1.3米以下儿童；使用规则：仅限本人参观当天入园一次。；入园规则：出示相关身份证件核验后入园。\n\n景区门票价格及相关须知；门票种类：优待人群免费票；价格及购买人群：免费不免票 /  限现役军人、退役军人、军人“三属”(即:烈士遗属、因公牺牲军人遗属、病故军人遗属)、残疾军人、退休军人、国家综合性消防救援队伍人员、成都基干民兵、残疾人、带团导游、“首来族”台湾游客、持四川工匠证书、持熊猫护照、持成都特级教师荣誉证书、持“成都市无偿献血优待卡”A、B、C卡、成都在职教师7-9月免费(以上仅限本人);军残证1-4级的陪护1名、老干部离休荣誉证本人及1名陪护、离休干部荣誉证本人及1名陪护、残疾证1-2级的陪护1名、天府英才A卡或新重庆人才卡A、B、C、D卡本人及3名亲友；使用规则：仅限本人参观当天按照预订的上下午时间段入园一次。；入园规则：1、所有符合免票政策的游客预订成功后,本人均须凭中华人民共和国相关部门颁发的相关有效免票证件及身份证件核验后入园。 /  2、带团导游除身份证件外,另需提供导游证及行程计划单。 /  3、“成都在职教师”指成都市市属高校、直属(直管)学校(具体学校名单详见“成都市教育局”官网)和成都市各区(市)县教育行政部门管理的各级各类中小学(幼儿园)在职教师。入园时除需出示身份证件外,另需提供在职教师相关证明。 /  4、“首来族”台湾游客凭签发次数为01的台湾居民来往大陆通行证核验后入园。 /  5、成都人才服务卡电子卡(人才码)A/B/C本人及3名亲友请在“成都市智慧人才服务平台”小程序进行预订,预订成功后刷本人人才码或身份证件入园;亲友凭本人身份证件核验后入园(亲友须和符合条件的人才同时入园,否则亲友无法享受优待)。 /  以上证件不齐或无法提供者,请补差价入园。\n\n景区门票价格及相关须知；门票种类：兑换码；价格及购买人群：直接兑换 /  限已获得电子兑换码的游客,通过“成都大熊猫繁育研究基地”微信公众号,点击“参观购票”-“熊猫基地购票”-“我的”-“兑换门票”后预订参观日期；使用规则：仅限本人参观当天按照预订的日期入园一次。；入园规则：预订成功后凭本人身份证件核验后入园。\n\n关于我们|\n\n联系我们|\n\n游客服务|\n\n爱心支持|\n\n企业邮箱登陆\n\n官方网站:www.panda.org.cn旅游热线:028-83510033爱心捐赠:028-83505513失物招领、投诉电话:028-83507814\n\n订餐咨询电话:15982212581医务室电话:028-83516808\n\n传真:86-28-83516911   地址:中国四川省成都市成华区熊猫大道1375号   邮编:610081\n\n Copyright © 2001-2026 panda.org.cn 成都大熊猫繁育研究基地版权所有 川公网安备 51140202000125号备案号:蜀ICP备11021125号\n\n票务服务 - 成都大熊猫繁育研究基地\n首页\n\n票务服务 - 成都大熊猫繁育研究基地\n虚拟景区\n\n票务服务 - 成都大熊猫繁育研究基地\n基地动态\n\n票务服务 - 成都大熊猫繁育研究基地\n熊猫趣闻\n\n票务服务\n观光车服务\n\n票务服务\n讲解服务\n\n票务服务\n导览地图\n\n票务服务\n餐饮、购物\n\n票务服务\n出行方式\n\n票务服务\n游客须知\n\n票务服务\n医疗服务\n\n票务服务\n失物招领\n\n票务服务\n联系我们\n\n票务服务\n科研保护\n\n票务服务\n学术交流\n\n票务服务\n实验室概况\n\n票务服务\n实验室组织架构\n\n票务服务\n研究队伍\n\n票务服务\n科研项目及成果\n\n票务服务\n研究方向及内容\n\n票务服务\n动物之家\n\n票务服务\n饲养动态\n\n票务服务\n奶爸奶妈\n\n票务服务\n疾病防治\n\n票务服务\n熊猫医院\n\n票务服务\n科普教育\n\n票务服务\n科普教育介绍\n\n票务服务\n科普场馆\n\n购票及预约\n熊猫谷相册\n\n购票及预约\n要闻速递\n\n购票及预约\n地图导览\n\n购票及预约\n爱心支持\n\n购票及预约\n爱心名录\n\n购票及预约\n捐助我们\n\n购票及预约\n关于我们\n\n购票及预约\n基地简介\n\n购票及预约\n组织机构\n\n购票及预约\n简体中文\n\n购票及预约\n繁體中文\n\n购票及预约\nEnglish\n\n购票及预约\n日本語\n\n购票及预约\n易读版\n\n购票及预约\n游客服务\n\n购票及预约\n细心、贴心、暖心,搭建全心全意服务桥梁\n\n3、预订时间:\n可线上提前14日预订门票。当日门票售完即止,预订下午票游客请勿提前到场,以免长时间等候。\n\n4、预订渠道:\n请通过官方微信公众号、微信小程序或官方授权平台:“美团”APP、“携程旅行”APP、“抖音”APP、“同程旅行”APP、“成都景区直通车”微信公众号、“成都旅游观光巴士”微信公众号预订门票。\n\n5、退票规则:\n门票游玩当日有效,过期作废,一经使用,概不退款!如未使用,请于参观当天下午17:00时起30天内自行通过原订票渠道退款;逾期不予退款,系统自动核销。该规则从2026年8月27日起实行,不溯及既往。\n\n6、开具发票:\n门票使用后,如需发票,请通过您购票的渠道申请。官方微信小程序购票的游客,请于参观日期起一年内(请注意开票期限,超期无法开票!)点击“我的”-“发票开取”,填写相关发票信息自行申请开票,电子发票申请后在7个工作日内发送到您填写的电子邮箱里。\n\n7、注意事项:\n请勿通过任何非官方公布的渠道购票,一人一证一票,非本人无法入园;请勿相信任何收费的“快速入园”说法。\n\n7、注意事项:\n1、请游客朋友们提前网上预约门票,确因特殊原因无法线上支付的,当门票有余量时,请至景区线下窗口购票。\n\n7、注意事项:\n3、禁止未经授权的第三方销售景区门票,否则将追究相应法律责任。\n\n首页游客服务票务服务详情\n返回顶部",
+      "entity_name": "成都大熊猫繁育研究基地",
+      "entity_bound": true,
+      "publisher_type": "official",
+      "publisher_verified": true,
+      "source_kind": "official_document",
+      "retrieval_kind": "html",
+      "verification_status": "unverified",
+      "evidence_blocks": [
+        {
+          "text": "景区门票价格及相关须知；门票种类：成人票；价格及购买人群：55元/人 /  限18岁(不含)-59岁(含)人群；使用规则：仅限本人参观当天按照预订的上下午时间段入园一次。；入园规则：预订成功后凭本人相关身份证件原件(含身份证、社保卡、护照、台湾居民来往大陆通行证、港澳来往内地相关证件、外国人永久居留身份证)前往“有身份证件原件验票通道”刷证入园;无身份证件原件的出示本人相关身份证件照片前往“无身份证件原件验票通道”核验后入园,下同。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": [
+            {
+              "amount": 55,
+              "currency": "CNY",
+              "quote": "景区门票价格及相关须知；门票种类：成人票；价格及购买人群：55元/人 /  限18岁(不含)-59岁(含)人群；使用规则：仅限本人参观当天按照预订的上下午时间段入园一次。；入园规则：预订成功后凭本人相关身份证件原件(含身份证、社保卡、护照、台湾居民来往大陆通行证、港澳来往内地相关证件、外国人永久居留身份证)前往“有身份证件原件验票通道”刷证入园;无身份证件原件的出示本人相关身份证件照片前往“无身份证件原件验票通道”核验后入园,下同。",
+              "audience": [
+                "成人"
+              ],
+              "session": "unspecified",
+              "price_kind": "published",
+              "availability": "not_checked"
+            }
+          ]
+        },
+        {
+          "text": "景区门票价格及相关须知；门票种类：学生票；价格及购买人群：27元/人 /  限本科及以下在读学生,不含成人教育；使用规则：仅限本人参观当天按照预订的上下午时间段入园一次。；入园规则：1、预订成功后7周岁(含)-18周岁(含)未成年人凭身份证件或户口簿核验后入园; /  2、18周岁(不含)以上者需同时出示本人有效学生证和身份证件核验后入园; /  3、若不符合学生购票条件或证件不全者请补差价入园。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": [
+            {
+              "amount": 27,
+              "currency": "CNY",
+              "quote": "景区门票价格及相关须知；门票种类：学生票；价格及购买人群：27元/人 /  限本科及以下在读学生,不含成人教育；使用规则：仅限本人参观当天按照预订的上下午时间段入园一次。；入园规则：1、预订成功后7周岁(含)-18周岁(含)未成年人凭身份证件或户口簿核验后入园; /  2、18周岁(不含)以上者需同时出示本人有效学生证和身份证件核验后入园; /  3、若不符合学生购票条件或证件不全者请补差价入园。",
+              "audience": [
+                "学生",
+                "学生",
+                "成人",
+                "学生",
+                "学生"
+              ],
+              "session": "unspecified",
+              "price_kind": "published",
+              "availability": "not_checked"
+            }
+          ]
+        },
+        {
+          "text": "景区门票价格及相关须知；门票种类：老年人；价格及购买人群：免票(无需预约) /  限60岁(含)以上人群；使用规则：仅限本人参观当天入园一次。；入园规则：老年人凭本人身份证件原件核验后入园。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "景区门票价格及相关须知；门票种类：儿童；价格及购买人群：免票(无需预约) /  限6周岁(含)或1.3米以下儿童；使用规则：仅限本人参观当天入园一次。；入园规则：出示相关身份证件核验后入园。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "景区门票价格及相关须知；门票种类：优待人群免费票；价格及购买人群：免费不免票 /  限现役军人、退役军人、军人“三属”(即:烈士遗属、因公牺牲军人遗属、病故军人遗属)、残疾军人、退休军人、国家综合性消防救援队伍人员、成都基干民兵、残疾人、带团导游、“首来族”台湾游客、持四川工匠证书、持熊猫护照、持成都特级教师荣誉证书、持“成都市无偿献血优待卡”A、B、C卡、成都在职教师7-9月免费(以上仅限本人);军残证1-4级的陪护1名、老干部离休荣誉证本人及1名陪护、离休干部荣誉证本人及1名陪护、残疾证1-2级的陪护1名、天府英才A卡或新重庆人才卡A、B、C、D卡本人及3名亲友；使用规则：仅限本人参观当天按照预订的上下午时间段入园一次。；入园规则：1、所有符合免票政策的游客预订成功后,本人均须凭中华人民共和国相关部门颁发的相关有效免票证件及身份证件核验后入园。 /  2、带团导游除身份证件外,另需提供导游证及行程计划单。 /  3、“成都在职教师”指成都市市属高校、直属(直管)学校(具体学校名单详见“成都市教育局”官网)和成都市各区(市)县教育行政部门管理的各级各类中小学(幼儿园)在职教师。入园时除需出示身份证件外,另需提供在职教师相关证明。 /  4、“首来族”台湾游客凭签发次数为01的台湾居民来往大陆通行证核验后入园。 /  5、成都人才服务卡电子卡(人才码)A/B/C本人及3名亲友请在“成都市智慧人才服务平台”小程序进行预订,预订成功后刷本人人才码或身份证件入园;亲友凭本人身份证件核验后入园(亲友须和符合条件的人才同时入园,否则亲友无法享受优待)。 /  以上证件不齐或无法提供者,请补差价入园。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "景区门票价格及相关须知；门票种类：兑换码；价格及购买人群：直接兑换 /  限已获得电子兑换码的游客,通过“成都大熊猫繁育研究基地”微信公众号,点击“参观购票”-“熊猫基地购票”-“我的”-“兑换门票”后预订参观日期；使用规则：仅限本人参观当天按照预订的日期入园一次。；入园规则：预订成功后凭本人身份证件核验后入园。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "关于我们|",
+          "topics": [
+            "ticket"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "联系我们|",
+          "topics": [
+            "ticket"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "游客服务|",
+          "topics": [
+            "ticket"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "爱心支持|\n\n企业邮箱登陆\n\n官方网站:www.panda.org.cn旅游热线:028-83510033爱心捐赠:028-83505513失物招领、投诉电话:028-83507814\n\n订餐咨询电话:15982212581医务室电话:028-83516808\n\n传真:86-28-83516911   地址:中国四川省成都市成华区熊猫大道1375号   邮编:610081\n\n Copyright © 2001-2026 panda.org.cn 成都大熊猫繁育研究基地版权所有 川公网安备 51140202000125号备案号:蜀ICP备11021125号",
+          "topics": [
+            "ticket"
+          ],
+          "format": "table_row",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务 - 成都大熊猫繁育研究基地\n首页",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务 - 成都大熊猫繁育研究基地\n虚拟景区",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务 - 成都大熊猫繁育研究基地\n基地动态",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务 - 成都大熊猫繁育研究基地\n熊猫趣闻",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n观光车服务",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n讲解服务",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n导览地图",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n餐饮、购物",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n出行方式",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n游客须知",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n医疗服务",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n失物招领",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n联系我们",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n科研保护",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n学术交流",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n实验室概况",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n实验室组织架构",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n研究队伍",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n科研项目及成果",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n研究方向及内容",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n动物之家",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n饲养动态",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n奶爸奶妈",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n疾病防治",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n熊猫医院",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n科普教育",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n科普教育介绍",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "票务服务\n科普场馆",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n熊猫谷相册",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n要闻速递",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n地图导览",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n爱心支持",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n爱心名录",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n捐助我们",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n关于我们",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n基地简介",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n组织机构",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n简体中文",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n繁體中文",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\nEnglish",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n日本語",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n易读版",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n游客服务",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "购票及预约\n细心、贴心、暖心,搭建全心全意服务桥梁",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "3、预订时间:\n可线上提前14日预订门票。当日门票售完即止,预订下午票游客请勿提前到场,以免长时间等候。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "4、预订渠道:\n请通过官方微信公众号、微信小程序或官方授权平台:“美团”APP、“携程旅行”APP、“抖音”APP、“同程旅行”APP、“成都景区直通车”微信公众号、“成都旅游观光巴士”微信公众号预订门票。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "5、退票规则:\n门票游玩当日有效,过期作废,一经使用,概不退款!如未使用,请于参观当天下午17:00时起30天内自行通过原订票渠道退款;逾期不予退款,系统自动核销。该规则从2026年8月27日起实行,不溯及既往。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "6、开具发票:\n门票使用后,如需发票,请通过您购票的渠道申请。官方微信小程序购票的游客,请于参观日期起一年内(请注意开票期限,超期无法开票!)点击“我的”-“发票开取”,填写相关发票信息自行申请开票,电子发票申请后在7个工作日内发送到您填写的电子邮箱里。",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "7、注意事项:\n请勿通过任何非官方公布的渠道购票,一人一证一票,非本人无法入园;请勿相信任何收费的“快速入园”说法。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "7、注意事项:\n1、请游客朋友们提前网上预约门票,确因特殊原因无法线上支付的,当门票有余量时,请至景区线下窗口购票。",
+          "topics": [
+            "ticket",
+            "reservation"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "7、注意事项:\n3、禁止未经授权的第三方销售景区门票,否则将追究相应法律责任。",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        },
+        {
+          "text": "首页游客服务票务服务详情\n返回顶部",
+          "topics": [
+            "ticket"
+          ],
+          "format": "paragraph",
+          "date_check": {
+            "status": "unknown",
+            "ranges": []
+          },
+          "ticket_facts": []
+        }
+      ],
+      "read_checks": {
+        "visit_date": "2026-11-18",
+        "excluded_blocks": 1,
+        "price_kind": "published",
+        "availability": "not_checked",
+        "image_attempted": false,
+        "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+      }
+    }
+  ],
+  "status": "ok",
+  "total_ms": 336
+}

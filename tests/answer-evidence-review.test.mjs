@@ -24,6 +24,14 @@ test('invalid source, unsupported claim-source mapping and invented numerical fa
   assert.throws(()=>applyEvidenceReview(original,{edits:[{...base,source_ids:[]}]},evidence),/SUPPORT_INVALID/);
 });
 
+test('review can cite an existing publication year without inventing another year',()=>{
+  const original='需要预约。[record-meituan-a]';
+  const dated={...evidence,sources:[{...evidence.sources[0],published_at:'2025-07-22'}]};
+  const edit={index:0,original,replacement:'2025年的资料提到预约；目前规则尚未确认。[record-meituan-a]',source_ids:['record-meituan-a'],claim_ids:['claim-a'],reason:'标明资料年份'};
+  assert.match(applyEvidenceReview(original,{edits:[edit]},dated).answer,/2025/);
+  assert.throws(()=>applyEvidenceReview(original,{edits:[{...edit,replacement:edit.replacement.replace('2025','2040')}]},dated),/NEW_FACT/);
+});
+
 test('bounded repair receives exact claim-source mismatch and retains source validation',async()=>{
  const original='需要订位。';let calls=0;
  const result=await reviewEvidenceAnswer(original,{},evidence,{evidence_groups:[]},environment,{reviewFetch:async(_url,request)=>{

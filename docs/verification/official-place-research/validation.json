@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-11-17T16:51:00.088Z",
+  "node": {
+    "tests": 298,
+    "passed": 298,
+    "failed": 0
+  },
+  "related_eslint": {
+    "exit_code": 0,
+    "log_bytes": 0
+  },
+  "build": {
+    "exit_code": 0,
+    "framework": "vinext",
+    "completed": true
+  },
+  "openspec": {
+    "exit_code": 0,
+    "strict": true
+  },
+  "worker": {
+    "checked_at": "2026-11-17T16:38:02.344Z",
+    "passed": true,
+    "evidence_mode": "actual_workerd_synthetic_transport",
+    "external_requests": 0,
+    "checks": [
+      "HTML parsing",
+      "JPEG decode",
+      "PNG crop/decompression",
+      "SHA256",
+      "two images in one request",
+      "no credentials on public reads",
+      "price evidence"
+    ],
+    "calls": [
+      {
+        "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "redirect": "manual",
+        "auth": false
+      },
+      {
+        "url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+        "redirect": "manual",
+        "auth": false
+      },
+      {
+        "url": "https://api.deepseek.com/chat/completions",
+        "redirect": "manual",
+        "auth": true,
+        "image_count": 2
+      }
+    ]
+  },
+  "diff_check": {
+    "exit_code": 0
+  },
+  "evidence_secret_scan": {
+    "files": 70,
+    "matches": 0
+  },
+  "boundaries": [
+    "Not deployed",
+    "No browser/Coordinator/end-user first-token measurement",
+    "No new Meituan or Fliggy interface",
+    "Final image-name guard verified by deterministic replay, not a second live-network claim"
+  ],
+  "notion": {
+    "status": "synced_after_explicit_user_approval",
+    "page_ids": [
+      "4179b3ed-3a15-818b-9cc8-e5014acd258b",
+      "4179b3ed-3a15-8148-86b1-d9070805ad13"
+    ],
+    "approved_scope": "Minimal acceptance summary only",
+    "both_update_tools_isError": false
+  }
+}

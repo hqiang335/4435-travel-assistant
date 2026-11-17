@@ -1,0 +1,119 @@
+{
+  "checked_at": "2026-11-17T16:48:58.025Z",
+  "method": "Assistant inspected raw evidence and the original official price image; these are evidence-linked judgments, not an independent human audit.",
+  "question_count": 9,
+  "fields": {
+    "official_price_amount_matches": {
+      "baseline": 0,
+      "optimized": 10,
+      "total": 10
+    },
+    "happy_schedule_entries": {
+      "optimized": 7,
+      "total": 7
+    },
+    "museum_exhibition_names_ranges": {
+      "optimized": 2,
+      "total": 2
+    },
+    "museum_halls": {
+      "optimized": 1,
+      "total": 2
+    },
+    "live_inventory_confirmed": 0
+  },
+  "remaining_image_error": {
+    "raw": "惊蛰潮玩节",
+    "source_image": "惊奇潮玩节",
+    "amounts_correct": 8,
+    "not_counted_as_full_small_print_success": true,
+    "final_handling": "Uncorroborated image-only event proper name qualified; weekday condition retained. See final-output-check.json; deterministic replay, no new network."
+  },
+  "judgments": [
+    {
+      "id": "happy-ticket",
+      "outcome": "partial_verified",
+      "reason": "8/8 official numeric fields, separate ticket types and 16:00; inventory unknown. One image-only festival name misread; final deterministic guard qualifies name instead of guessing it.",
+      "baseline": "baseline/happy-ticket.json",
+      "optimized": "verified/happy-ticket.json"
+    },
+    {
+      "id": "happy-reservation",
+      "outcome": "partial_unknown",
+      "reason": "Official one-use and re-entry rules retained. Current lead days, times and exception policy not confirmed. Unsupported third-party numeric lead days/surcharge omitted from policy context.",
+      "baseline": "baseline/happy-reservation.json",
+      "optimized": "verified/happy-reservation.json"
+    },
+    {
+      "id": "happy-events",
+      "outcome": "supported_schedule",
+      "reason": "Seven date-applicable shows with time and stage; Nov18 exception retained; no other-venue suggestions. Weather/day-of-show changes remain unverified.",
+      "baseline": "baseline/happy-events.json",
+      "optimized": "verified/happy-events.json"
+    },
+    {
+      "id": "panda-ticket",
+      "outcome": "supported_published_price",
+      "reason": "55 adult, 27 student with undergrad-and-below/excludes adult education; age exceptions preserved; no live inventory.",
+      "baseline": "baseline/panda-ticket.json",
+      "optimized": "verified/panda-ticket.json"
+    },
+    {
+      "id": "panda-reservation",
+      "outcome": "supported_published_rules",
+      "reason": "14-day advance, official channels, real identity, winter slots and senior/child exemption; no live slot availability.",
+      "baseline": "baseline/panda-reservation.json",
+      "optimized": "verified/panda-reservation.json"
+    },
+    {
+      "id": "panda-events",
+      "outcome": "honest_unknown",
+      "reason": "No dated activity schedule confirmed; no unrelated Science Fiction Museum substitutions. Current closure/news coverage incomplete.",
+      "baseline": "baseline/panda-events.json",
+      "optimized": "verified/panda-events.json"
+    },
+    {
+      "id": "museum-ticket",
+      "outcome": "honest_unknown",
+      "reason": "Basic-free and special-exhibition price references attributed to third-party, official current price and inventory not confirmed.",
+      "baseline": "baseline/museum-ticket.json",
+      "optimized": "verified/museum-ticket.json"
+    },
+    {
+      "id": "museum-reservation",
+      "outcome": "supported_published_rules_partial",
+      "reason": "Official WeChat/ID/children/onsite exceptions read. Advance days and exact available times unknown; baseline review failure no longer reproduced.",
+      "baseline": "baseline/museum-reservation.json",
+      "optimized": "verified/museum-reservation.json"
+    },
+    {
+      "id": "museum-events",
+      "outcome": "third_party_partial",
+      "reason": "Two correct names and ranges, one known hall; second hall missing. Current official Fetch returned footer only; third-party results not counted official.",
+      "baseline": "baseline/museum-events.json",
+      "optimized": "verified/museum-events.json"
+    }
+  ],
+  "ground_sources": [
+    {
+      "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+      "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d"
+    },
+    {
+      "url": "https://www.panda.org.cn/cn/service/ticket/",
+      "evidence": "verified/panda-ticket.json"
+    },
+    {
+      "url": "https://cd.happyvalley.cn/operation.aspx?t=26&type=1",
+      "evidence": "verified/happy-events.json"
+    },
+    {
+      "url": "https://www.scmuseum.cn/Visit/Guide",
+      "evidence": "verified/museum-reservation.json"
+    },
+    {
+      "url": "https://www.scmuseum.cn/Visit/Exhibition",
+      "evidence": "Official browser snapshot from 2026-11-16; current Fetch did not reproduce content, so current third-party event retrieval remains qualified."
+    }
+  ]
+}

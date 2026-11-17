@@ -1,0 +1,173 @@
+{
+  "id": "panda-ticket",
+  "arm": "new",
+  "mode": "live_retrieval_only",
+  "started_at": "2026-11-17T16:03:12.828Z",
+  "visit_date": "2026-11-18",
+  "question": "2026-11-18普通成人单次票价与优惠票种；区分官网公布价、当日可售价和余票。",
+  "place": {
+    "id": "panda",
+    "provider": "amap",
+    "provider_id": "B001C7WE5S",
+    "name": "成都大熊猫繁育研究基地",
+    "city": "成都"
+  },
+  "configured_suppliers": {
+    "meituan": true,
+    "flyai": false
+  },
+  "calls": [
+    {
+      "kind": "web",
+      "url": "https://api.deepseek.com/v1/tools/fetch",
+      "method": "POST",
+      "started_ms": 11,
+      "request": {
+        "url": "https://www.panda.org.cn/cn/service/ticket/"
+      },
+      "error": {
+        "name": "TimeoutError",
+        "code": 23,
+        "message": "The operation was aborted due to timeout"
+      },
+      "milliseconds": 5004
+    },
+    {
+      "kind": "web",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "method": "POST",
+      "started_ms": 5016,
+      "request": {
+        "query": "成都 成都大熊猫繁育研究基地 官方 2026-11-18普通成人单次票价与优惠票种；区分官网公布价、当日可售价和余票。",
+        "count": 5,
+        "need_content": true
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "response": {
+        "results": [
+          {
+            "title": "票务信息",
+            "site_name": "成都大熊猫繁育研究基地",
+            "site_icon": "https://cdn.deepseek.com/site-icons/panda.org.cn",
+            "authority": 3,
+            "rerank_score": 1.4064805507659912,
+            "date": null,
+            "url": "https://www.panda.org.cn/yd/service/",
+            "summary": "## 票务信息\n...\n每年11月至次年2月——上午票入园时间：8:00-12:00；\n...\n景区门票价格及相关须知 \n\n门票种类 | 价格及购买人群 | 使用规则 | 入园规则 \n成人票 | 55元/人\n限18岁（不含）-59岁（含）人群\n | 仅限本人参观当天按照预订的上下午时间段入园一次。 | 预订成功后凭本人相关身份证件原件（含身份证、社保卡、护照、台湾居民来往大陆通行证、港澳来往内地相关证件、外国人永久居留身份证）前往“有身份证件原件验票通道”刷证入园；无身份证件原件的出示本人相关身份证件照片前往“无身份证件原件验票通道”核验后入园，下同。\n...\n优待人群免费票 | 免费不免票\n限现役军人、退役军人、军人“三属”（即：烈士遗属、因公牺牲军人遗属、病故军人遗属）、残疾军人、退休军人、国家综合性消防救援队伍人员、成都基干民兵、残疾人、带团导游、“首来族”台湾游客、持四川工匠证书、持熊猫护照、持成都特级教师荣誉证书、持“成都市无偿献血优待卡”A、B、C卡、持“蓉城人才绿卡•成都工匠”卡、成都在职教师7-9月免费（以上仅限本人）；\n...\n单人年票 | 168元/年\n限7-59周岁人群\n | 1、仅限本人游览参观使用。\n2、购买成功后，在有效期内每日限入园一次，入园时间：\n\n1月、2月、11月、12月入园时间:8:00-16:30;闭园时间:17:30；\n\n3月至10月入园时间:7:30-17:00;闭园时间:18:00。\n | 预订成功后凭本人身份证件核验后入园。\n...\n限已获得电子兑换码的游客，通过“成都大熊猫繁育研究基地”微信公众号，点击“参观购票”-“熊猫基地购票”-“我的”-“兑换门票”后预订参观日期\n | 仅限本人参观当天按照预订的日期入园一次。\n...\n1、请游客朋友们提前网上预约门票,确因特殊原因无法线上支付的,当门票有余量时,请至景区线下窗口购票。\n\n2、以上票种仅适合于成都熊猫基地,不包括都江堰熊猫谷。",
+            "snippet": "门票种类 | 价格及购买人群 | 使用规则 | 入园规则 成人票 | 55元/人 限18岁（不含）-59岁（含）人群 ... 单人年票 | 168元/年",
+            "content": "## 票务信息\n\n1、全线上实名预约：\n\n景区最大限流人数为8.5万人次/日，所有游客均须线上实名预约，并携带预约时填写的本人有效身份证件核验后入园；60周岁及以上老年人、6周岁或1.3米以下儿童可免预约，凭本人有效身份证件核验后入园。\n\n2、开放时间：\n\n每年11月至次年2月——上午票入园时间：8:00-12:00；下午票入园时间：12:00-16:30；17:30开始清园。\n\n每年3月至10月——上午票入园时间：7:30-12:00；下午票入园时间：12:00-17:00；18:00开始清园。\n\n3、预订时间：\n\n可线上提前14日预订门票。当日门票售完即止，预订下午票游客请勿提前到场，以免长时间等候。\n\n4、预订渠道：\n\n请通过官方微信公众号、微信小程序或官方授权平台：“美团”APP、“携程旅行”APP、“抖音”APP、“同程旅行”APP、“成都景区直通车”微信公众号、“成都旅游观光巴士”微信公众号预订门票。\n\n旅行社/团队请点击“网页版”预订。\n\n5、退票规则：\n\n门票游玩当日有效，过期作废，一经使用，概不退款！如未使用，请于参观当天下午17:00时起30天内自行通过原订票渠道退款；逾期不予退款，系统自动核销。该规则从2026年8月27日起实行，不溯及既往。\n\n6、开具发票：\n\n门票使用后，如需发票，请通过您购票的渠道申请。官方微信小程序购票的游客，请于参观日期起一年内（请注意开票期限，超期无法开票！）点击“我的”-“发票开取”，填写相关发票信息自行申请开票，电子发票申请后在7个工作日内发送到您填写的电子邮箱里。\n\n7、注意事项：\n\n请勿通过任何非官方公布的渠道购票，一人一证一票，非本人无法入园；请勿相信任何收费的“快速入园”说法。\n\n景区门票价格及相关须知 \n\n门票种类 | 价格及购买人群 | 使用规则 | 入园规则 \n成人票 | 55元/人\n限18岁（不含）-59岁（含）人群\n | 仅限本人参观当天按照预订的上下午时间段入园一次。 | 预订成功后凭本人相关身份证件原件（含身份证、社保卡、护照、台湾居民来往大陆通行证、港澳来往内地相关证件、外国人永久居留身份证）前往“有身份证件原件验票通道”刷证入园；无身份证件原件的出示本人相关身份证件照片前往“无身份证件原件验票通道”核验后入园，下同。 \n学生票 | 27元/人\n限本科及以下在读学生，不含成人教育\n | 仅限本人参观当天按照预订的上下午时间段入园一次。 | 1、预订成功后7周岁（含）-18周岁（含）未成年人凭身份证件或户口簿核验后入园；\n2、18周岁（不含）以上者需同时出示本人有效学生证和身份证件核验后入园；\n\n3、若不符合学生购票条件或证件不全者请补差价入园。\n\n老年人 | 免票（无需预约）\n限60岁（含）以上人群\n | 仅限本人参观当天入园一次。 | 老年人凭本人身份证件原件核验后入园。 \n儿童 | 免票（无需预约）\n限6周岁（含）或1.3米以下儿童\n | 仅限本人参观当天入园一次。 | 出示相关身份证件核验后入园。 \n优待人群免费票 | 免费不免票\n限现役军人、退役军人、军人“三属”（即：烈士遗属、因公牺牲军人遗属、病故军人遗属）、残疾军人、退休军人、国家综合性消防救援队伍人员、成都基干民兵、残疾人、带团导游、“首来族”台湾游客、持四川工匠证书、持熊猫护照、持成都特级教师荣誉证书、持“成都市无偿献血优待卡”A、B、C卡、持“蓉城人才绿卡•成都工匠”卡、成都在职教师7-9月免费（以上仅限本人）；军残证1-4级的陪护1名、老干部离休荣誉证本人及1名陪护、离休干部荣誉证本人及1名陪护、残疾证1-2级的陪护1名、天府英才A卡或新重庆人才卡A、B、C、D卡本人及3名亲友\n | 仅限本人参观当天按照预订的上下午时间段入园一次。 | 1、所有符合免票政策的游客预订成功后，本人均须凭中华人民共和国相关部门颁发的相关有效免票证件及身份证件核验后入园。\n2、带团导游除身份证件外，另需提供导游证及行程计划单。\n\n3、“成都在职教师”指成都市市属高校、直属（直管）学校（具体学校名单详见“成都市教育局”官网）和成都市各区（市）县教育行政部门管理的各级各类中小学（幼儿园）在职教师。入园时除需出示身份证件外，另需提供在职教师相关证明。\n\n4、“首来族”台湾游客凭签发次数为01的台湾居民来往大陆通行证核验后入园。\n\n5、成都人才服务卡电子卡（人才码）A/B/C本人及3名亲友请在“成都市智慧人才服务平台”小程序进行预订，预订成功后刷本人人才码或身份证件入园；亲友凭本人身份证件核验后入园（亲友须和符合条件的人才同时入园，否则亲友无法享受优待）。\n\n以上证件不齐或无法提供者，请补差价入园。\n\n单人年票 | 168元/年\n限7-59周岁人群\n | 1、仅限本人游览参观使用。\n2、购买成功后，在有效期内每日限入园一次，入园时间：\n\n1月、2月、11月、12月入园时间:8:00-16:30;闭园时间:17:30；\n\n3月至10月入园时间:7:30-17:00;闭园时间:18:00。\n | 预订成功后凭本人身份证件核验后入园。 \n兑换码 | 直接兑换\n限已获得电子兑换码的游客，通过“成都大熊猫繁育研究基地”微信公众号，点击“参观购票”-“熊猫基地购票”-“我的”-“兑换门票”后预订参观日期\n | 仅限本人参观当天按照预订的日期入园一次。 | 预订成功后凭本人身份证件核验后入园。 \n\n温馨提示:\n\n1、请游客朋友们提前网上预约门票,确因特殊原因无法线上支付的,当门票有余量时,请至景区线下窗口购票。\n\n2、以上票种仅适合于成都熊猫基地,不包括都江堰熊猫谷。\n\n3、禁止未经授权的第三方销售景区门票，否则将追究相应法律责任。\n\n4、市场监管投诉举报热线12315!\n\n5、本页内容最终解释权归成都大熊猫繁育研究基地所有。\n\nX\n\n1 : 00 AM\n\nHour\n\nMinutes"
+          },
+          {
+            "title": "Don't sleep in if you want to see pandas! Chengdu Panda Base is 55, and the first 2 hours in the morning are the best value for your ticket | Trip.com Chengdu",
+            "site_name": "Trip.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/trip.com",
+            "authority": 3,
+            "rerank_score": 1.3582656383514404,
+            "date": "2026-11-16T16:00:00+00:00",
+            "url": "https://qa.trip.com/moments/detail/chengdu-104-157523360?locale=en-QA",
+            "summary": "First, the conclusion👇 Tickets for the Panda Base are only 55, but whether it's worth it depends on what time you go.\n...\n🕘 March to October Morning session: 7:30 AM–12:00 PM entry Afternoon session: 12:00 PM–5:00 PM entry 6:00 PM park closes November to February Opens at 8:00 AM, afternoon session until 4:30 PM 5:30 PM park closes Tickets are divided into morning and afternoon sessions.\n...\nReal-name reservation is required online. Morning sessions in peak season are often sold out. Please refer to the base's daily announcement for details. 💴 Adult ticket: 55 per person Student ticket: 27 per person Children under 6 years old or under 1.3m tall are free Seniors aged 60 and over are free All require online real-name reservation. One person, one ID, one ticket per day.\n...\nPrices fluctuate with the season; please refer to the booking page for real-time prices.\n...\nData source: Official ticket price and opening hours announcement of Chengdu Research Base of Giant Panda Breeding (verified in November 2026)",
+            "snippet": "💴 Adult ticket: 55 per person Student ticket: 27 per person Children under 6 years old or under 1.3m tall are free Seniors aged 60 and over are free All require online real-name reservation. One person ... 2026)",
+            "content": "First, the conclusion👇 Tickets for the Panda Base are only 55, but whether it's worth it depends on what time you go. Pandas are early birds. In the first 2 hours after opening, they're eating, climbing trees, and rolling around. If you sleep until noon, you'll basically see pandas sleeping in all sorts of shapes. The base is located at 1375 Panda Avenue, Chenghua District, Chengdu, about 10 km from the city center. It is the world's largest giant panda breeding and research center. The park is large with many slopes. Explore the different areas for adult pandas, cubs, and red pandas at your own pace. If you're bringing kids, the morning session is highly recommended. 🕘 March to October Morning session: 7:30 AM–12:00 PM entry Afternoon session: 12:00 PM–5:00 PM entry 6:00 PM park closes November to February Opens at 8:00 AM, afternoon session until 4:30 PM 5:30 PM park closes Tickets are divided into morning and afternoon sessions. Enter during the session you purchased. Real-name reservation is required online. Morning sessions in peak season are often sold out. Please refer to the base's daily announcement for details. 💴 Adult ticket: 55 per person Student ticket: 27 per person Children under 6 years old or under 1.3m tall are free Seniors aged 60 and over are free All require online real-name reservation. One person, one ID, one ticket per day. Park sightseeing bus: 30 per person, unlimited rides on the day. The park is large with many slopes, so it's recommended to buy this if you're with seniors or children. Guided tours and audio guides are extra. Prices fluctuate with the season; please refer to the booking page for real-time prices. ⛺ Recommended route👇 1️⃣ Head straight to the Sunshine Nursery and Moonlight Nursery when the park opens. This is where the cubs are most concentrated. You'll have to wait in long lines if you're late. 2️⃣ Adult Giant Panda Activity Area. Watch the pandas eating bamboo. They have the best appetite in the morning. 3️⃣ Red Panda Activity Area. See the red pandas running around on the boardwalk. 4️⃣ Take the sightseeing bus to the Panda Tower. Climb the tower to see the whole base, then visit the Star Nursery on the way. 5️⃣ Walk slowly down the bamboo forest path. Walking downhill on the way back is not tiring. Visit other enclosures along the way. 6️⃣ End at Swan Lake. Black swans and koi. Kids can spend half a day here. Important notes👇 Don't tap on the glass, don't shout, and definitely don't feed them. Watching quietly is the best thing for the pandas. 🚌 The base is in the northern suburbs of Chengdu. Transportation is more convenient than you think. Fly to Shuangliu or Tianfu Airport, then take the subway or a taxi to the city center. Take Subway Line 3 to Panda Avenue Station, exit at Exit A, and transfer to the shuttle bus directly to the South Gate of the base. If going to the West Gate, take Line 3 to General Hospital of the Western Theater Command Station and transfer to the shuttle bus for about 10 minutes. There are direct tourist buses from Chunxi Road and Kuanzhai Alley. For self-driving, search for \"Panda Base South Gate\" in your navigation. Arrive early to park during peak season. 👉 It is recommended to set aside half a day, just for the morning. Enter at 7:30 when the park opens. Finish seeing the nurseries and the feeding scene before 9:30. Take the sightseeing bus to the tower. Walk out slowly around 11:00. This will help you avoid the crowds of tour groups. You can choose the afternoon session, but be prepared to watch them sleeping. Accommodation advice👇 Stay in the Chunxi Road or Taikoo Li area. Direct buses and subways are convenient. You can continue to explore the city the next day. 🧡 ✅ Book in advance on the official mini-program with real-name registration. Choose the morning session. Bring everyone's ID. ✅ Comfortable walking shoes. The park involves a lot of walking and climbing slopes. ✅ Bring water bottles and snacks for kids. The supply points in the park are far apart. ✅ Bring mosquito repellent in summer. There are many mosquitoes in the bamboo forest. ✅ Arrive early, arrive early, arrive early. This is the most important point. Being one hour late will cut your experience in half. Finally, pick a side👇 Which panda-watching group are you in? The 7:30 opening first-wave group? Or the sleep-in-and-watch-them-sleep group? Let's chat in the comments, I'm betting on the first wave. Data source: Official ticket price and opening hours announcement of Chengdu Research Base of Giant Panda Breeding (verified in November 2026)\nView original text"
+          },
+          {
+            "title": "成都大熊猫繁育研究基地的门票多少钱？",
+            "site_name": "手机新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.cn",
+            "authority": 2,
+            "rerank_score": 1.227292776107788,
+            "date": "2026-10-06T16:00:00+00:00",
+            "url": "https://sina.cn/gc/article/niukhkn6192425.html",
+            "summary": "# 成都大熊猫繁育研究基地的门票多少钱？\n\n来源 探店新声 2026-10-07\n\n成都大熊猫繁育研究基地2026年成人票55元/人、学生票27元/人，需提前线上实名预约，另有168元/张的年票可供选择。\n\n一、门票价格与票种明细\n\n成人票：55元/人，适用于18岁（不含）至59岁（含）的普通游客\n\n学生票：27元/人，本科及以下在读学生凭有效学生证购买\n\n免票人群：60周岁及以上老人刷身份证直接入园；6周岁以下或身高1.3米以下儿童在监护人陪同下免费\n\n年票：168元/张，发售期为2026年1月1日至2月15日，仅限7至59周岁人群购买，有效期内每日限入园一次，但仅适用于成都基地，不含都江堰熊猫谷\n\n二、购票方式与入园规则\n\n预约渠道：所有门票须通过官方微信公众号“成都大熊猫繁育研究基地”、同名小程序或美团、携程、抖音等授权平台提前实名预约，现场无售票窗口\n\n预约周期：可预约近14日门票，每日限量8.5万人次，节假日常售罄，建议提前抢票\n\n分时段入园：夏季上午票7:30-12:00入园，下午票12:00-17:00；冬季上午票8:00-12:00，下午票12:00-16:30，需按预约时段入园\n\n入园凭证：须携带本人身份证原件刷证过闸，无身份证者可走人工通道并出示户口簿、护照等有效证件",
+            "snippet": "成都大熊猫繁育研究基地2026年成人票55元/人、学生票27元/人，需提前线上实名预约，另有168元/张的年票可供选择 ... 成人票：55元/人，适用于18岁（不含）至59岁（含）的普通游客",
+            "content": "# 成都大熊猫繁育研究基地的门票多少钱？\n\n来源 探店新声 2026-10-07\n\n成都大熊猫繁育研究基地2026年成人票55元/人、学生票27元/人，需提前线上实名预约，另有168元/张的年票可供选择。\n\n一、门票价格与票种明细\n\n成人票：55元/人，适用于18岁（不含）至59岁（含）的普通游客\n\n学生票：27元/人，本科及以下在读学生凭有效学生证购买\n\n免票人群：60周岁及以上老人刷身份证直接入园；6周岁以下或身高1.3米以下儿童在监护人陪同下免费\n\n年票：168元/张，发售期为2026年1月1日至2月15日，仅限7至59周岁人群购买，有效期内每日限入园一次，但仅适用于成都基地，不含都江堰熊猫谷\n\n二、购票方式与入园规则\n\n预约渠道：所有门票须通过官方微信公众号“成都大熊猫繁育研究基地”、同名小程序或美团、携程、抖音等授权平台提前实名预约，现场无售票窗口\n\n预约周期：可预约近14日门票，每日限量8.5万人次，节假日常售罄，建议提前抢票\n\n分时段入园：夏季上午票7:30-12:00入园，下午票12:00-17:00；冬季上午票8:00-12:00，下午票12:00-16:30，需按预约时段入园\n\n入园凭证：须携带本人身份证原件刷证过闸，无身份证者可走人工通道并出示户口簿、护照等有效证件\n\n三、游览建议与实用贴士\n\n最佳观赏时段：建议选择上午早段（7:30-9:00）入园，此时大熊猫刚结束晨间进食、活跃度最高；午后熊猫普遍进入午睡模式\n\n观光车：30元/人，当日有效不限次数，园区面积大，带老人小孩建议购买\n\n路线规划：想看网红“花花”从南门进直奔幼年大熊猫别墅；想避开人流从西门入园，新区人少体验好\n\n文明参观：禁止投喂、禁止开闪光灯、禁止大声喧哗，违规者将被列入黑名单"
+          },
+          {
+            "title": "成都大熊猫繁育研究基地的门票价格是多少？",
+            "site_name": "手机新浪网",
+            "site_icon": "https://cdn.deepseek.com/site-icons/sina.cn",
+            "authority": 2,
+            "rerank_score": 1.2116761207580566,
+            "date": "2026-10-09T16:00:00+00:00",
+            "url": "https://www.sina.cn/gc/article/niututc2022835.html",
+            "summary": "# 成都大熊猫繁育研究基地的门票价格是多少？\n\n来源 街巷新探 2026-10-10\n\n成都大熊猫繁育研究基地门票价格2026年保持不变：成人票55元、学生票27元，60岁以上老人和1.3米以下儿童免票，所有门票均须通过官方渠道提前线上实名预约，现场无售票窗口。\n\n一、票种明细与适用人群\n\n成人票：55元/人，适用18岁（不含）至59岁（含）普通游客\n\n学生票：27元/人，本科及以下在读学生凭有效学生证购买\n\n免费人群：60周岁及以上老人刷身份证直接入园，6周岁以下或身高1.3米以下儿童在监护人陪同下免票\n\n年票：168元/张，2026年1月1日至2月15日发售，限7至59周岁人群购买，有效期内每日限入园一次，仅限成都基地使用，不含都江堰熊猫谷\n\n二、购票预约与入园须知\n\n预约渠道：须通过官方微信公众号\"成都大熊猫繁育研究基地\"、同名小程序，或美团、携程、抖音等授权平台实名预约\n\n预约周期：可提前7至14天预订，热门日期建议提前抢票，每日限流约8.5万人次\n\n入园凭证：必须携带本人身份证原件刷证过闸，无身份证者可走人工通道出示户口簿、护照等有效证件\n\n退票规则：未使用门票可于参观当日下午17:00起30天内通过原渠道申请退款，逾期作废",
+            "snippet": "成都大熊猫繁育研究基地门票价格2026年保持不变：成人票55元、学生票27元，60岁以上老人和1.3米以下儿童免票，所有门票均须通过官方渠道提前线上实名预约，现场无售票窗口 ... 成人票：55元/人，适用18岁（不含）至59岁（含）普通游客",
+            "content": "# 成都大熊猫繁育研究基地的门票价格是多少？\n\n来源 街巷新探 2026-10-10\n\n成都大熊猫繁育研究基地门票价格2026年保持不变：成人票55元、学生票27元，60岁以上老人和1.3米以下儿童免票，所有门票均须通过官方渠道提前线上实名预约，现场无售票窗口。\n\n一、票种明细与适用人群\n\n成人票：55元/人，适用18岁（不含）至59岁（含）普通游客\n\n学生票：27元/人，本科及以下在读学生凭有效学生证购买\n\n免费人群：60周岁及以上老人刷身份证直接入园，6周岁以下或身高1.3米以下儿童在监护人陪同下免票\n\n年票：168元/张，2026年1月1日至2月15日发售，限7至59周岁人群购买，有效期内每日限入园一次，仅限成都基地使用，不含都江堰熊猫谷\n\n二、购票预约与入园须知\n\n预约渠道：须通过官方微信公众号\"成都大熊猫繁育研究基地\"、同名小程序，或美团、携程、抖音等授权平台实名预约\n\n预约周期：可提前7至14天预订，热门日期建议提前抢票，每日限流约8.5万人次\n\n入园凭证：必须携带本人身份证原件刷证过闸，无身份证者可走人工通道出示户口簿、护照等有效证件\n\n退票规则：未使用门票可于参观当日下午17:00起30天内通过原渠道申请退款，逾期作废\n\n三、游览建议与园内配套\n\n最佳时段：上午7:30-9:00入园，此时大熊猫刚结束晨间进食、户外活动最活跃；午后熊猫普遍进入午睡模式\n\n观光车：30元/人，当日有效不限次数，6周岁或1.3米以下儿童免票（不占座），园区较大建议购买\n\n路线选择：想看网红\"花花\"从南门进直奔幼年大熊猫别墅；只想看熊猫可从西门进，人少不排队\n\n交通方式：地铁3号线至熊猫大道站或军区总医院站，出站换乘2元景区直通车直达"
+          },
+          {
+            "title": "成都大熊貓基地全攻略！看花花&避坑指南｜Trip.com 成都",
+            "site_name": "Trip.com",
+            "site_icon": "https://cdn.deepseek.com/site-icons/trip.com",
+            "authority": 3,
+            "rerank_score": 1.1882511377334597,
+            "date": "2026-09-04T16:00:00+00:00",
+            "url": "https://tw.trip.com/moments/detail/chengdu-104-152011581/",
+            "summary": "成都大熊貓基地全攻略！\n...\n2026.10.20 成都大熊貓繁育研究基地即時旅遊資訊\n...\n✨2026最新版熊貓基地保姆級攻略來啦! 📍基本資訊: 【官方名稱】成都大熊貓繁育研究基地 【詳細地址】成都市成華區熊貓大道1375號(快收藏!) ⏰ 開放時間: 旺季(3.16-10.31): 🌞7:30開園|🛑17:00停止入園|🌙18:00閉園 淡季(11月-次年3.15): 🌞8:00開園|🛑16:30停止入園|🌙17:30閉園 💡黃金時段:7:30-10:30 這個時間段熊貓瘋狂幹飯🐼,11點後基本都在宮裡睡覺啦💤 🎫 門票攻略: 🔹成人票:55元(小程序/攜程提前14天搶票) 🔹學生票:27元(記得帶學生證) 🔹免票:6歲以下/1.3m以下兒童&60歲以上老人(免票也要預約!)\n...\n發佈日期：9 月 5 日",
+            "snippet": "🔹成人票:55元(小程序/攜程提前14天搶票) 🔹學生票:27元(記得帶學生證) 🔹免票:6歲以下/1.3m以下兒童&60歲以上老人(免票也要預約!) 🔸園內觀光車...",
+            "content": "成都大熊貓基地全攻略！看花花&避坑指南\n\nJoakimJohansen分享的 成都大熊貓繁育研究基地 Trip Moment\n\n30 天前發布，幫助了 145 位旅客的旅程\n\n還有另外 3959 篇關於 成都大熊貓繁育研究基地 的 Trip Moment，可為您的旅程提供更多參考\n\n2026.10.20 成都大熊貓繁育研究基地即時旅遊資訊\n\n今日天氣：15~22℃\n\n今日營業狀態：即將開放 | 今天07:30–12:00 營業 (17:00 停售門票；17:00 停止入場);12:00–17:00 營業\n\n點評分：4.6/5 | 113108 評論 | TWD268起 | 25334位旅客感興趣\n\n✨2026最新版熊貓基地保姆級攻略來啦! 📍基本資訊: 【官方名稱】成都大熊貓繁育研究基地 【詳細地址】成都市成華區熊貓大道1375號(快收藏!) ⏰ 開放時間: 旺季(3.16-10.31): 🌞7:30開園|🛑17:00停止入園|🌙18:00閉園 淡季(11月-次年3.15): 🌞8:00開園|🛑16:30停止入園|🌙17:30閉園 💡黃金時段:7:30-10:30 這個時間段熊貓瘋狂幹飯🐼,11點後基本都在宮裡睡覺啦💤 🎫 門票攻略: 🔹成人票:55元(小程序/攜程提前14天搶票) 🔹學生票:27元(記得帶學生證) 🔹免票:6歲以下/1.3m以下兒童&60歲以上老人(免票也要預約!) 🔸園內觀光車:30元/人(全天無限次,帶娃/老人必買🚌) 🔥入口選擇: 【南門】看花花首選! 👉優勢:直奔5號&6號別墅(花花&和葉)、太陽/月亮產房 👉缺點:排隊兩小時看30秒,人多多多! 【西門】新發現的寶藏入口! 👉人少不排隊|新區超好拍|近距離看其他熊貓 👉缺點:完全看不到花花😭 🚶♀️最優路線推薦: 南門衝▶️6號別墅(花花)▶️幼年別墅▶️太陽產房▶️月亮產房(奶熊貓現身!)▶️熊貓塔▶️無限山丘▶️小熊貓園 🚇交通指南: 1️⃣地鐵黨:3號線熊貓大道站A口→接駁車10min到南門 2️⃣懶人直達:春熙路/寬窄巷子景區直通車 3️⃣自駕黨:導航南門停車場(旺季建議8點前到) ⚠️血淚避坑: ✅買上午場門票! ✅穿舒服鞋子(園區巨大) ✅帶足夠水和零食 ✅大熊貓博物館週一閉館 ✅節假日門票提前7-14天搶 📸拍照Tips: 早上光線最美|帶長焦鏡頭|網紅點打卡 ✨2026最新版熊貓基地保姆級攻略來啦! 📍基本資訊: 【官方名稱】成都大熊貓繁育研究基地 【詳細地址】成都市成華區熊貓大道1375號(快收藏!) ⏰ 開放時間: 旺季(3.16-10.31): 🌞7:30開園|🛑17:00停止入園|🌙18:00閉園 淡季(11月-次年3.15): 🌞8:00開園|🛑16:30停止入園|🌙17:30閉園 💡黃金時段:7:30-10:30 這個時間段熊貓瘋狂幹飯🐼,11點後基本都在宮裡睡覺啦💤 🎫 門票攻略: 🔹成人票:55元(小程序/攜程提前14天搶票) 🔹學生票:27元(記得帶學生證) 🔹免票:6歲以下/1.3m以下兒童&60歲以上老人(免票也要預約!) 🔸園內觀光車:30元/人(全天無限次,帶娃/老人必買🚌) 🔥入口選擇: 【南門】看花花首選! 👉優勢:直奔5號&6號別墅(花花&和葉)、太陽/月亮產房 👉缺點:排隊兩小時看30秒,人多多多! 【西門】新發現的寶藏入口! 👉人少不排隊|新區超好拍|近距離看其他熊貓 👉缺點:完全看不到花花😭 🚶♀️最優路線推薦: 南門衝▶️6號別墅(花花)▶️幼年別墅▶️太陽產房▶️月亮產房(奶熊貓現身!)▶️熊貓塔▶️無限山丘▶️小熊貓園 🚇交通指南: 1️⃣地鐵黨:3號線熊貓大道站A口→接駁車10min到南門 2️⃣懶人直達:春熙路/寬窄巷子景區直通車 3️⃣自駕黨:導航南門停車場(旺季建議8點前到) ⚠️血淚避坑: ✅買上午場門票! ✅穿舒服鞋子(園區巨大) ✅帶足夠水和零食 ✅大熊貓博物館週一閉館 ✅節假日門票提前7-14天搶 📸拍照Tips: 早上光線最美|帶長焦鏡頭|網紅點打卡\n\n發佈日期：9 月 5 日\n\n提交\n\n0\n\n於這篇Moment中提及\n\n顯示更多\n\n相關貼文\n\n都江堰（成都）：完美半日遊行程 + 夜藍淚\n\nDiscovering Luodai Ancient Town in Chengdu!\n\n成都大熊貓繁育研究基地\n\n在成都讀完四年大學畢業後，我仍然會光顧的幾家餐廳\n\n成都大熊貓繁育研究基地\n\n我的個人成都夏季旅遊指南✨ 如果你打算去成都，請收藏這份指南！\n\n238元熊貓基地+都江堰一日遊（往返，含門票）\n\n剛從成都回來：一位南方旅行者的真實評價和避免旅遊陷阱的建議。\n\n還沒決定春節要去哪裡嗎？看看這裡吧。\n\n為什麼我去成都之前沒發現這個😅\n\n10月4日國慶日成都熊貓基地參觀指南及避免陷阱的小貼士"
+          }
+        ]
+      },
+      "milliseconds": 343
+    }
+  ],
+  "phases": [],
+  "progress": [
+    {
+      "at_ms": 10,
+      "message": "正在读取官网相关栏目"
+    },
+    {
+      "at_ms": 5016,
+      "message": "正在核对相关规则与门店资料"
+    },
+    {
+      "at_ms": 5364,
+      "message": "已读 2 篇地点原文"
+    }
+  ],
+  "official_events": [
+    {
+      "phase": "official_page",
+      "status": "timeout",
+      "url": "https://www.panda.org.cn/cn/service/ticket/",
+      "method": "fetch",
+      "milliseconds": 5004
+    }
+  ],
+  "limits": "Real local backend modules and network. No browser rendering, hosted routing or Coordinator overhead. No retries.",
+  "result": [
+    {
+      "id": "article-1",
+      "label": "成都大熊猫繁育研究基地的门票多少钱？",
+      "provider": "手机新浪网",
+      "url": "https://sina.cn/gc/article/niukhkn6192425.html",
+      "published_at": "2026-10-06T16:00:00+00:00",
+      "checked_at": "2026-11-17T16:03:18.191Z",
+      "passage": "# 成都大熊猫繁育研究基地的门票多少钱?\n\n来源 探店新声 2026-10-07\n\n成都大熊猫繁育研究基地2026年成人票55元/人、学生票27元/人,需提前线上实名预约,另有168元/张的年票可供选择。\n\n一、门票价格与票种明细\n\n成人票:55元/人,适用于18岁(不含)至59岁(含)的普通游客\n\n学生票:27元/人,本科及以下在读学生凭有效学生证购买\n\n免票人群:60周岁及以上老人刷身份证直接入园;6周岁以下或身高1.3米以下儿童在监护人陪同下免费\n\n年票:168元/张,发售期为2026年1月1日至2月15日,仅限7至59周岁人群购买,有效期内每日限入园一次,但仅适用于成都基地,不含都江堰熊猫谷\n\n二、购票方式与入园规则\n\n预约渠道:所有门票须通过官方微信公众号“成都大熊猫繁育研究基地”、同名小程序或美团、携程、抖音等授权平台提前实名预约,现场无售票窗口\n\n预约周期:可预约近14日门票,每日限量8.5万人次,节假日常售罄,建议提前抢票\n\n分时段入园:夏季上午票7:30-12:00入园,下午票12:00-17:00;冬季上午票8:00-12:00,下午票12:00-16:30,需按预约时段入园\n\n入园凭证:须携带本人身份证原件刷证过闸,无身份证者可走人工通道并出示户口簿、护照等有效证件\n\n三、游览建议与实用贴士\n\n最佳观赏时段:建议选择上午早段(7:30-9:00)入园,此时大熊猫刚结束晨间进食、活跃度最高;午后熊猫普遍进入午睡模式\n\n观光车:30元/人,当日有效不限次数,园区面积大,带老人小孩建议购买\n\n路线规划:想看网红“花花”从南门进直奔幼年大熊猫别墅;想避开人流从西门入园,新区人少体验好\n\n文明参观:禁止投喂、禁止开闪光灯、禁止大声喧哗,违规者将被列",
+      "retrieval_kind": "read_content",
+      "publisher_type": "unverified",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "verification_status": "unverified",
+      "entity_name": "成都大熊猫繁育研究基地"
+    },
+    {
+      "id": "article-2",
+      "label": "成都大熊猫繁育研究基地的门票价格是多少？",
+      "provider": "手机新浪网",
+      "url": "https://www.sina.cn/gc/article/niututc2022835.html",
+      "published_at": "2026-10-09T16:00:00+00:00",
+      "checked_at": "2026-11-17T16:03:18.191Z",
+      "passage": "# 成都大熊猫繁育研究基地的门票价格是多少?\n\n来源 街巷新探 2026-10-10\n\n成都大熊猫繁育研究基地门票价格2026年保持不变:成人票55元、学生票27元,60岁以上老人和1.3米以下儿童免票,所有门票均须通过官方渠道提前线上实名预约,现场无售票窗口。\n\n一、票种明细与适用人群\n\n成人票:55元/人,适用18岁(不含)至59岁(含)普通游客\n\n学生票:27元/人,本科及以下在读学生凭有效学生证购买\n\n免费人群:60周岁及以上老人刷身份证直接入园,6周岁以下或身高1.3米以下儿童在监护人陪同下免票\n\n年票:168元/张,2026年1月1日至2月15日发售,限7至59周岁人群购买,有效期内每日限入园一次,仅限成都基地使用,不含都江堰熊猫谷\n\n二、购票预约与入园须知\n\n预约渠道:须通过官方微信公众号\"成都大熊猫繁育研究基地\"、同名小程序,或美团、携程、抖音等授权平台实名预约\n\n预约周期:可提前7至14天预订,热门日期建议提前抢票,每日限流约8.5万人次\n\n入园凭证:必须携带本人身份证原件刷证过闸,无身份证者可走人工通道出示户口簿、护照等有效证件\n\n退票规则:未使用门票可于参观当日下午17:00起30天内通过原渠道申请退款,逾期作废\n\n三、游览建议与园内配套\n\n最佳时段:上午7:30-9:00入园,此时大熊猫刚结束晨间进食、户外活动最活跃;午后熊猫普遍进入午睡模式\n\n观光车:30元/人,当日有效不限次数,6周岁或1.3米以下儿童免票(不占座),园区较大建议购买\n\n路线选择:想看网红\"花花\"从南门进直奔幼年大熊猫别墅;只想看熊猫可从西门进,人少不排队\n\n交通方式:地铁3号线至熊猫大道站或军区总医院站,出站换乘2元景区直通车直达",
+      "retrieval_kind": "read_content",
+      "publisher_type": "unverified",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "verification_status": "unverified",
+      "entity_name": "成都大熊猫繁育研究基地"
+    }
+  ],
+  "status": "ok",
+  "total_ms": 5364
+}
