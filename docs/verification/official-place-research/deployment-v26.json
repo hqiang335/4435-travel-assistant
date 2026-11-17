@@ -1,0 +1,115 @@
+{
+  "checked_at": "2026-11-17T17:09:08.979Z",
+  "github": {
+    "repository": "https://github.com/hqiang335/4435-travel-assistant",
+    "branch": "codex/official-place-research",
+    "implementation_commit": "3632b6ccc7cce51400a45faa69e2c2e7d5090821",
+    "pull_request": "https://github.com/hqiang335/4435-travel-assistant/pull/47",
+    "merged": false
+  },
+  "package": {
+    "project_id": "appgprj_6ae4419c52ac8191b6c4bab6f8d9ddfa",
+    "checkout_path": "/private/tmp/manxing-response-sites-source",
+    "commit_sha": "1ad33e1b45ea834c2688ce5f0d49fc72aac34d38",
+    "archive": "/private/tmp/manxing-official-place-v26.tar.gz"
+  },
+  "saved": {
+    "id": "appgprj_6ae4419c52ac8191b6c4bab6f8d9ddfa~appgver_d77ed93757988191854359468e594467",
+    "project_id": "appgprj_6ae4419c52ac8191b6c4bab6f8d9ddfa",
+    "version_number": 26,
+    "source": {
+      "commit_sha": "1ad33e1b45ea834c2688ce5f0d49fc72aac34d38"
+    },
+    "archive_storage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_00000000c89081f5bd6545ef41e23849",
+      "content_hash": "sha256:442c469617fb37737779c6b20e06005e809b03dc2420be6f6fef26a41c413d69",
+      "size_bytes": 2693120,
+      "file_count": 129
+    },
+    "screenshot_url": null,
+    "deployment_id": null
+  },
+  "deployment": {
+    "id": "appgdep_6afc895378508191b7bde9d7f75050f9",
+    "project_id": "appgprj_6ae4419c52ac8191b6c4bab6f8d9ddfa",
+    "title": "慢行 · 旅行工作台",
+    "version_id": "appgprj_6ae4419c52ac8191b6c4bab6f8d9ddfa~appgver_d77ed93757988191854359468e594467",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "site---6ae4419c52ac8191b6c4bab6f8d9ddfa",
+    "failure_message": null,
+    "env_set_revision": 5,
+    "updated_at": "2026-11-17T17:05:32.612048+00:00"
+  },
+  "source_equivalence": {
+    "runtime_files": 215,
+    "all_byte_equal": true,
+    "method": "Copied tracked runtime files from GitHub implementation commit into the opened existing Sites source; exact hash check repeated before final delivery.",
+    "dependencies": "Uses same already-installed node_modules as the tested GitHub checkout with identical package.json and package-lock.json.",
+    "checked_at": "2026-11-17T17:12:15.680Z",
+    "mismatches": []
+  },
+  "checks": {
+    "build": "passed",
+    "github_actions": {
+      "run_id": 44132957443,
+      "url": "https://github.com/hqiang335/4435-travel-assistant/actions/runs/44132957443",
+      "conclusion": "startup_failure",
+      "jobs": 0
+    },
+    "deployed_samples": [
+      {
+        "id": "happy-ticket",
+        "http_status": 200,
+        "elapsed_ms": 23136,
+        "source": "official price image",
+        "note": "Published price and real availability kept separate."
+      },
+      {
+        "id": "panda-reservation",
+        "http_status": 200,
+        "elapsed_ms": 11080,
+        "source": "official ticket text",
+        "note": "14-day advance booking and winter entry slots present."
+      },
+      {
+        "id": "museum-events",
+        "http_status": 200,
+        "elapsed_ms": 14230,
+        "source": "third-party exhibition references",
+        "note": "Only one exhibition returned; not complete official coverage."
+      }
+    ],
+    "browser": {
+      "mode": "real_desktop_ui",
+      "url": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site",
+      "flow": "Create trip -> location search -> place detail -> free question -> rendered answer and source links",
+      "route": "coordinator",
+      "http_status": 200,
+      "headers_ms": 438,
+      "total_ms": 14536,
+      "errors": [],
+      "screenshot": "deployed-v26/desktop.png",
+      "source": "deployed-v26/browser-happy-ticket.json",
+      "first_text_ms": null,
+      "real_mobile_device": false
+    }
+  },
+  "boundaries": [
+    "Three one-shot API samples only, no old deployed baseline; not an SLA.",
+    "Existing runtime environment revision 5 retained.",
+    "No new Meituan or Fliggy interface; live inventory still unknown.",
+    "GitHub PR remains unmerged pending independent review."
+  ],
+  "notion": {
+    "pages": [
+      "4179b3ed-3a15-818b-9cc8-e5014acd258b",
+      "4179b3ed-3a15-8148-86b1-d9070805ad13"
+    ],
+    "status": "minimal release summary synced under prior explicit authorization"
+  }
+}
