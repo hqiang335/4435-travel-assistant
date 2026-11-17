@@ -1,6 +1,19 @@
 # Verification
 
-## 当前结论：Sites v28（2026-11-18）
+## 当前结论：五城市留出审计发现CRITICAL问题（2026-11-18）
+
+使用`official-place-research`已有规格重新审计。完整应用入口15次真实调用及3次部署版浏览器API复测完成；**泛化验收不通过，不应按下方历史结论归档为全面验证通过**。本轮只测试和记录，没有产品修复或新部署。[详细调研](../../../docs/research/attraction-generalization-2026-11-18.md) · [证据目录](../../../docs/verification/attraction-generalization-2026-11-18/README.md)
+
+- **Completeness**：历史实施任务10/10是此前范围的完成记录；本次票价、预约、活动信息未达到完整验收。8问存在明确错误，7问部分可用或信息不足。不得将15次成功返回等同15次事实正确。
+- **Correctness / CRITICAL**：苏博把黄牛新闻金额当门票；迪士尼1日／2日／早鸟条件丢失；红山夜间活动混入普通门票；4项活动转为其他场馆的全城推荐。违反Complete scoped evidence、Date and availability boundaries、Constrained ticket presentation及Travel platform first retrieval的适用场景。苏博和迪士尼票价、迪士尼活动均在线上重现。
+- **Correctness / WARNING**：苏博已Fetch到本馆指南、小河已获得同程正文，却因名称字面不符丢弃；携程游记被当票务页；第三方预约条款被称作官方说明。General attraction source discovery与来源边界尚不充分。
+- **Coherence**：15问不加新接口或地点答案，保留全部失败；实现的快路径与供应商分支没有一致执行所选地点／来源条件契约。活动5问网页研究调用均为0，不能将其当成平台优先活动研究的通过记录。
+- **速度**：票价／预约／活动本地中位1.089／10.549／23.175秒；线上三项2.932—40.567秒。最慢活动请求现有FlyAI等待30.692秒。18秒研究预算不是全流程SLA。
+- **本轮未验证**：新的OCR样本、UI布局和真机、日期库存／实付价；没有以此次审计宣称此前309项测试重新运行。两份审计脚本静态检查及证据完整性检查另记录，不能消除上述CRITICAL问题。
+
+历史任务勾选、发布与其他待办原样保留；此处已明确撤回“无CRITICAL”的当前适用性，缺陷修复仍待后续工作。
+
+## 历史结论：Sites v28成都样本（2026-11-18）
 
 按用户最新要求改为旅游平台优先、官网补缺；本次10/10任务完成，8项要求及15个场景均有实现／测试或真实回归证据。下方v26记录保留其历史结论，当前范围以下述新增检查及[最终证据目录](../../../docs/verification/attraction-source-fallback/README.md)为准。
 
