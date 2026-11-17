@@ -56,3 +56,36 @@
 #### Scenario: Comparable regression
 - **WHEN** 完成工作流优化
 - **THEN** 同题比较票价、预约、活动事实和耗时，失败样本保留，正文／图片／日期条件均有检查
+
+### Requirement: General attraction source discovery
+系统 SHALL 在没有已核验官网栏目或栏目资料不足时有界搜索场所网站及旅游平台公开正文；存在搜索content字段不等于读到了票价。来源身份、平台起价和库存必须分开。
+
+#### Scenario: Unlisted zoo with a thin search result
+- **WHEN** 未配置地点的搜索结果只有标题、栏目链接或日期，没有所问价格
+- **THEN** 继续读取相关正文，并可追踪相关栏目；不新增该地点专属票价或URL来通过回归
+
+#### Scenario: Platform page without a venue website
+- **WHEN** 没有官网但旅游平台存在同地点票务正文
+- **THEN** 使用平台展示票价及实际链接，保留起价／票种限制；不把评论、附近景点或一日游套餐当成基础门票
+
+### Requirement: Constrained ticket presentation
+系统 SHALL 对简单票价问题输出有依据的票种列表和合并的注意事项，不按总人数推断成人数，不自动加入未请求的合计。其他问题按类型组织结构，不强制套票价模板。
+
+#### Scenario: Generic price question with a party of two
+- **WHEN** 仅知道同行2人且用户只问票价
+- **THEN** 列出证据中的适用个人票种，不只列成人票、不计算两张成人票、不重复同一余票提醒
+
+#### Scenario: Source bounds survive concise formatting
+- **WHEN** 票种含下午时段、指定日及周五例外、优惠资格或平台起价
+- **THEN** 这些条件随该票种保留并可追溯引用，不能为了精简改成无条件价格
+
+### Requirement: Travel platform first retrieval
+The system SHALL search readable travel-platform attraction and ticket pages before reading official columns. It SHALL supplement from venue sources when prices, eligibility conditions or date-specific events are missing, without adding supplier APIs. Complete pages containing only bundles SHALL NOT be repeatedly fetched as if they were empty summaries.
+
+#### Scenario: Sufficient platform evidence
+- **WHEN** a platform provides bound ordinary ticket information and relevant conditions
+- **THEN** the system returns that evidence without requiring a website or a second search
+
+#### Scenario: Platform sells only bundles
+- **WHEN** the platform page contains only admission-plus-service products
+- **THEN** the bundle prices are excluded from ordinary ticket answers and venue evidence is sought within the shared deadline

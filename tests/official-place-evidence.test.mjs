@@ -33,6 +33,7 @@ test('long multiline price rows keep audience, admission conditions and advance 
   let requests=0;
   const directory=[{...officialProfile(panda),columns:officialProfile(panda).columns.map(c=>({...c,html:false}))}];
   const articles=await researchPlace(panda,'门票票价、优惠票种及预约规则',env,{visit_date,officialDirectory:directory,webFetch:async(url)=>{
+    if(url.endsWith('/search'))return Response.json({results:[]});
     requests++;assert.match(url,/\/tools\/fetch$/);return Response.json({title:'票务服务',content:fixture('panda-ticket.txt')});
   }});
   assert.equal(requests,1);assert.equal(articles.length,1);
@@ -112,6 +113,7 @@ test('another city uses the same table and official column flow without hardcode
   const officialDirectory=[{...place,roots:[url],columns:[{url,label:'参观',topics:[]}]}];
   const calls=[];
   const articles=await researchPlace(place,'门票票价',env,{visit_date,officialDirectory,webFetch:async(u,opts)=>{
+    if(u.endsWith('/search'))return Response.json({results:[]});
     const request=JSON.parse(opts.body);calls.push(request.url);
     assert.match(u,/\/fetch$/);
     return Response.json({title:place.name,content:request.url===url?'[票价信息]('+url+'prices)':'海港艺术馆\n\n门票种类 | 价格 | 条件\n成人票 | 42元 | 含常设展，不含特别展\n学生票 | 21元 | 凭有效学生证'});

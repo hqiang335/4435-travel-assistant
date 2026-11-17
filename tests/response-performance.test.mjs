@@ -86,7 +86,7 @@ test('review retry reuses retained official research and complete draft without 
   answerReviewer:async answer=>{if(++reviews===1)throw Object.assign(Error('temporary review timeout'),{code:'WRITER_REVIEW_FAILED'});return {answer,trace:{model_calls:1}};}};
  const configured={...env,FLYAI_BRIDGE_URL:'https://bridge.example',FLYAI_BRIDGE_TOKEN:'unit'};
  await assert.rejects(answerTravelQuestion(input,configured,options),{code:'WRITER_REVIEW_FAILED'});
- const recovered=await answerTravelQuestion(input,configured,options);assert.equal(models,1);assert.equal(suppliers,0);assert.equal(webCalls,1);assert.equal(reviews,2);assert.equal(recovered.writer_trace.draft_cache_hit,true);
+ const recovered=await answerTravelQuestion(input,configured,options);assert.equal(models,1);assert.equal(suppliers,0);assert.equal(webCalls,2);assert.equal(reviews,2);assert.equal(recovered.writer_trace.draft_cache_hit,true);
 });
 
 test('context pruning removes expired exhibition clutter while retaining user constraints and original evidence',()=>{

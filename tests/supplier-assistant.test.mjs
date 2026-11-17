@@ -85,7 +85,7 @@ test('compound place answer keeps useful supplier material while Search suppleme
   webFetch:async()=>{webCalls++;return Response.json({results:[{url:'https://official.example/guide',title:'测试景区参观指南',content:'测试景区有历史建筑。入场预约规则需要按参观日期查看官方入口。'}]});},
   modelFetch:async(url,{body})=>{models++;if(models===1)return complete({intent:'place',anchor:site.name,answer_kind:'guide',topics:['特色','预约','停留']});writerInput=JSON.parse(JSON.parse(body).messages[1].content);return complete({answer:'**特色**\n可关注历史建筑和散步体验。[supplier-meituan-test]\n\n**预约**\n还需要按访问日期核对具体规则。\n\n**停留**\n可按自己的兴趣安排，不将建议当成官方要求。',selected:[],needs_research:[]});},
  });
- assert.equal(webCalls,1);assert.equal(result.research_status.research_reason,'basis_verification');assert.ok(writerInput.evidence_groups.some(m=>m.source_kind==='web_passage'));assert.equal(writerInput.target.provider_ids.amap,site.id);assert.equal(result.writer_trace.model_calls,1);
+ assert.equal(webCalls,3);assert.equal(result.research_status.research_reason,'basis_verification');assert.ok(writerInput.evidence_groups.some(m=>m.source_kind==='web_passage'));assert.equal(writerInput.target.provider_ids.amap,site.id);assert.equal(result.writer_trace.model_calls,1);
  assert.match(result.answer,/特色/);assert.match(result.answer,/预约/);assert.match(result.answer,/停留/);assert.ok(result.blocks.some(b=>b.type==='supplier_advice'));
 });
 
