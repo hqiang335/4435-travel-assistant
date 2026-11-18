@@ -137,7 +137,7 @@ export function displayedHours(model,data,browse=false) {
 export function weatherButton(model,current) {
   const summary=summarizeWeather(model,current.data);
   const old=current.data&&(current.status!=='success'||Date.parse(current.data.expires_at)<Date.now())?' · 上次数据':'';
-  return `<button type="button" class="weather-launch" data-action="weather-open" aria-label="查看${esc(model.date+' '+model.target.title)}天气" title="${esc(model.target.title+' · 行程时段概览：'+summary.text+old)}"><span aria-hidden="true">${weatherGlyph(summary.hour)}</span></button>`;
+  return `<button type="button" class="weather-launch" data-action="weather-open" aria-label="查看${esc(model.date+' '+model.target.title)}天气" title="${esc(model.target.title+' · 行程时段概览：'+summary.text+old)}"><span aria-hidden="true">${weatherGlyph(summary.hour)}</span><small>天气</small></button>`;
 }
 export function weatherPanel(model,current,browse=false,{canAdjust=true}={}) {
   const d=current.data, hours=displayedHours(model,d,browse), stale=d&&(current.status!=='success'||Date.parse(d.expires_at)<Date.now());

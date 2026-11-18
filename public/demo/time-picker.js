@@ -14,7 +14,8 @@ export function pickerClock(value, now = new Date(), timezone = 'Asia/Shanghai')
 }
 
 export function pickerContext(state, options = {}) {
-  const { formId, name, day, inputDay, activityId, startDate, endDate } = options;
+  const { formId, name, day, inputDay, activityId, startDate, endDate, inputDate } = options;
+  if(validDate(inputDate))return {date:inputDate,label:dateLabel(inputDate)};
   if (formId === 'new-trip-form') {
     const first = validDate(startDate) ? startDate : null, last = validDate(endDate) ? endDate : first;
     const date = name === 'lastDayEnd' ? last : first;
@@ -53,7 +54,7 @@ export function installTimePicker({ document: doc = document, getState, now = ()
     if (input.matches(':disabled') || !input.isConnected || dialog.open) return;
     const form = input.form, state = getState();
     const context = pickerContext(state, { formId:form?.id, name:input.name,
-      day:form?.elements.day?.value, inputDay:input.dataset.day, activityId:form?.dataset.id,
+      day:form?.elements.day?.value, inputDay:input.dataset.day, inputDate:input.dataset.date, activityId:form?.dataset.id,
       startDate:form?.elements.startDate?.value, endDate:form?.elements.endDate?.value });
     if (!context.date) return;
     const [hour, minute] = pickerClock(input.value, now(), state.timezone).split(':');

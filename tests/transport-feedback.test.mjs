@@ -52,7 +52,7 @@ test('manual start and end define an editable plan, survive serialization and st
   assert.ok(validate(next, s).some(x => x.includes('你设置的时间')));
   const frozen = clone(s); frozen.activities[0].locked = true; frozen.activities[0].fixed = 540;
   const change = clone(frozen); change.activities[0].duration = 65;
-  assert.ok(validate(change, frozen).includes('已完成事项和锁定预约不可修改'));
+  assert.deepEqual(validate(change, frozen), []);
 });
 test('long stays are limited by the actual day window and proposals expose a rest option only when one exists', () => {
   const s = trip(); s.activities = s.activities.slice(0, 1); s.activities[0].duration = 300;

@@ -1,3 +1,4 @@
+import {discussionChoices,sameScope} from './assistant-scope.js';
 import {icon} from './mobile-ui.js';
 import {isDesktop, panelMotion, installDraggableLauncher} from './ui-interactions.js';
 import {newId} from './id.js';
@@ -51,12 +52,13 @@ export function installTravelAssistant(hooks) {
   window.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&drawer&&!document.querySelector('#modal[open]')){ev.preventDefault();close();}});
   async function open(scope,question) {
     const fresh=hooks.getContext();if(!fresh)return;
+    if(busy&&(question||scope&&!sameScope(thread?.scope,scope))){hooks.toast('请先停止当前查询，再切换讨论对象或提问。');return;}
     if(busy&&context?.trip.id!==fresh.trip.id)controller?.abort();
     context=fresh;hooks.prepare?.();
     try {
       await migrateOldThreads();threads=await threadsFor(context.trip.id);
-      if(!thread||thread.tripId!==context.trip.id||scope&&(thread.scope.place_id!==scope.place_id||thread.scope.type!==scope.type||thread.scope.day!==scope.day)) {
-        thread=scope?threads.find(t=>t.scope.type===scope.type&&t.scope.place_id===scope.place_id&&t.scope.day===scope.day):threads[0];
+      if(!thread||thread.tripId!==context.trip.id||scope&&!sameScope(thread.scope,scope)) {
+        thread=scope?threads.find(t=>sameScope(t.scope,scope)):threads[0];
         if(!thread) {thread=newThread(context,scope);await updateThread(thread.id,()=>thread);}
         scroll=0;
       }
@@ -71,8 +73,10 @@ export function installTravelAssistant(hooks) {
   function render(toEnd=false) {
     if(!drawer)return;
     const memories=thread.memory.items.filter(m=>m.active),current=hooks.getContext();
+    const choices=discussionChoices(current.trip),picked=choices.find(c=>sameScope(c.scope,thread.scope));
+    const scopeOptions=choices.map(c=>`<option value="${e(c.value)}" ${sameScope(c.scope,thread.scope)?'selected':''}>${c.group?'　↳ ':''}${e(c.label)}</option>`).join('');
     drawer.innerHTML=`<header class="chat-head"><button type="button" class="chat-back" aria-label="收起旅行助手" data-chat-close>‹</button><div><small>慢行 · 旅行助手</small><h2>${e(title())}</h2></div><button class="assistant-history" data-chat-history aria-label="历史对话" aria-expanded="${historyOpen}" aria-controls="assistant-history-list">${historyOpen?'返回对话':'历史'}</button></header>
-      <div class="assistant-context"><label>正在讨论 <select aria-label="讨论范围" data-chat-scope ${busy?'disabled':''}><option value="trip" ${thread.scope.type==='trip'?'selected':''}>整段旅行</option>${current.trip.days.map(d=>`<option value="day-${d.day}" ${thread.scope.type==='day'&&thread.scope.day===d.day?'selected':''}>DAY ${d.day} · ${e(d.date.slice(5))}</option>`).join('')}${thread.scope.place_id?`<option value="place" ${thread.scope.type==='place'?'selected':''}>${e(thread.scope.name)}</option>`:''}</select></label><button data-chat-memory>偏好${memories.length?' · '+memories.length:''}</button></div>
+      <div class="assistant-context"><label>正在讨论 <select aria-label="讨论范围" data-chat-scope ${busy?'disabled':''}>${scopeOptions}${!picked&&thread.scope.place_id?`<option value="external" selected>${e(thread.scope.name)}</option>`:''}<option value="search">搜索其他地点…</option></select></label><button data-chat-memory>偏好${memories.length?' · '+memories.length:''}</button></div>
       <div class="chat-scroll place-chat">${historyOpen?`<section class="assistant-history-list" id="assistant-history-list" aria-label="历史对话列表"><button data-chat-new>＋ 新对话</button>${threads.map(t=>`<div><button data-chat-thread="${e(t.id)}">${e(t.title)}<small>${e(t.scope.name||('DAY '+(t.scope.day||1)))}</small></button><button data-chat-delete="${e(t.id)}" aria-label="删除对话：${e(t.title)}">删除</button></div>`).join('')}<p class="small">删除只移除对话。旅行偏好可在“偏好”中忘记。</p></section>`:''}
       ${!historyOpen&&memoryOpen?`<section class="assistant-memory"><h3>这次旅行的偏好</h3><p class="small">来自你的原话，可直接纠正或忘记。</p>${memories.map(m=>`<div><span>${e(m.text)}</span><button data-chat-forget="${e(m.id)}">忘记</button></div>`).join('')||'<p>暂时没有保存的偏好。</p>'}</section>`:''}
       ${(historyOpen?[]:thread.messages).map(m=>`<article class="place-chat-message ${m.role==='user'?'user':'assistant'}" data-message-id="${e(m.id)}">${m.role==='user'?'<p>'+e(m.content)+'</p>':renderBlocks(m)}</article>`).join('')}
@@ -113,7 +117,7 @@ export function installTravelAssistant(hooks) {
       // The fresh official trip always replaces any old conversation summary.
       const previous=thread.messages.slice(thread.memory.context_reset_index||0).reverse().find(m=>m.role==='assistant'&&m.task);
       const previousPlaces=(thread.messages.slice(thread.memory.context_reset_index||0).findLast(m=>m.blocks?.some(b=>b.type==='places'))?.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
-      const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/x-ndjson'},cache:'no-store',signal:controller.signal,body:JSON.stringify({question:q,trip:fresh.trip,day:thread.scope.type==='day'?thread.scope.day:fresh.day,scope:thread.scope,memory,conversation_id:thread.id,evidence_session:thread.evidence_session,previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra})});
+      const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/x-ndjson'},cache:'no-store',signal:controller.signal,body:JSON.stringify({question:q,trip:fresh.trip,day:thread.scope.day||fresh.day,scope:thread.scope,memory,conversation_id:thread.id,evidence_session:thread.evidence_session,previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra})});
       const result=await readAssistantStream(response,async event=>{
         if(controller.signal.aborted)return;
         if(event.type==='session'){
@@ -160,7 +164,10 @@ export function installTravelAssistant(hooks) {
     drawer.addEventListener('error',ev=>{if(ev.target.matches('.assistant-photos img'))ev.target.hidden=true;},true);
     drawer.addEventListener('input',ev=>{if(ev.target.name==='question'){thread.draft=ev.target.value;stashDraft(thread.id,thread.draft);clearTimeout(draftTimer);const id=thread.id,value=thread.draft;draftTimer=setTimeout(()=>updateThread(id,t=>{t.draft=value;return t;}).catch(err=>hooks.toast(err.message)),180);}});
     drawer.addEventListener('submit',ev=>{ev.preventDefault();clearTimeout(draftTimer);void ask(drawer.querySelector('[name=question]').value);});
-    drawer.addEventListener('change',async ev=>{if(ev.target.matches('[data-chat-scope]')&&!busy){const value=ev.target.value;await save(t=>{t.scope=value==='trip'?{type:'trip'}:value.startsWith('day-')?{type:'day',day:Number(value.slice(4))}:t.scope;});render();}});
+    drawer.addEventListener('change',async ev=>{if(ev.target.matches('[data-chat-scope]')&&!busy){const value=ev.target.value;
+      if(value==='search'){render();hooks.pickTopic?.(async scope=>{await changeScope(scope);});return;}
+      const choice=discussionChoices(hooks.getContext().trip).find(c=>c.value===value);if(choice)await changeScope(choice.scope);
+    }});
     drawer.addEventListener('click',async ev=>{
       const b=ev.target.closest('button');if(!b)return;
       try {
@@ -180,7 +187,7 @@ export function installTravelAssistant(hooks) {
         const id=b.dataset.assistantMap||b.dataset.assistantAdd||b.dataset.assistantRoute;
         if(id) {
           const places=thread.messages.flatMap(m=>(m.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places));const p=places.findLast(p=>p.provider_id===id);
-          if(b.dataset.assistantRoute){void ask('从'+(thread.scope.name||'当前行程的第一站')+'到'+(p?.name||'这个地点')+'怎么去？',false,{selected_destination:id});return;}
+          if(b.dataset.assistantRoute){const scope=structuredClone(thread.scope);close();await hooks.routePlace?.(id,scope,()=>open());return;}
           if(b.dataset.assistantAdd){close();await hooks.addPlace(id,()=>open());return;}
           close();await hooks.showPlace(id,()=>open());return;
         }
@@ -194,6 +201,8 @@ export function installTravelAssistant(hooks) {
       }catch(err){error=err instanceof TypeError?'这一步未完成，请重新打开对话后再试':err.message;render();}
     });
   }
+  async function changeScope(scope){await save(t=>{t.scope=scope;t.evidence_session=undefined;t.memory.context_reset_index=t.messages.length;});error='';render();}
+  async function askAboutPlace(place,question){await open();if(!busy)void ask(place.name+'：'+question,false,{query_place_id:place.place_id});}
   bubble.onclick=()=>void open();refresh();
-  return {open,close,refresh};
+  return {open,close,refresh,askAboutPlace,getScope:()=>thread?.tripId===hooks.getContext()?.trip.id?structuredClone(thread.scope):null};
 }

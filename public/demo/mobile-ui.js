@@ -59,10 +59,10 @@ export function arrangementFields(activity, editing) {
     </div>
     <label class="field" data-buffer-field hidden>返程缓冲（分钟）<input type="number" name="return_buffer" min="1" max="1439" step="1" inputmode="numeric" value="${current?.buffer_minutes ?? 40}"></label>
     <p class="arrangement-preview" data-arrangement-preview role="status" hidden></p>
-    <label class="field">锁定原因<input type="text" name="lock_reason" maxlength="160" required value="${esc(current ? activity.reason : '')}" placeholder="例如：已收到预约确认"></label>
+    <label class="field">安排备注（选填）<input type="text" name="lock_reason" maxlength="160" value="${esc(current ? activity.reason : '')}" placeholder="例如：已收到预约确认"></label>
   </fieldset>
   <label class="field" data-planned-start>预计开始时间（可选）<input name="planned_start" type="time" value="${activity?.planned_start !== undefined ? time(activity.planned_start) : ''}"><span class="small muted">首站若未设每日开始时间，可在这里填写；留空则时间待定。后续地点留空时跟随上一站。</span></label>
-  ${editing ? '<label class="field" data-quick-lock>固定开始时间（可选）<input name="fixed_time" type="time"><span class="small muted">用于把普通地点锁在一个时刻。</span></label>' : ''}`;
+  `;
 }
 
 function arrangementBrief(activity) {
@@ -77,14 +77,14 @@ export function arrangementDetail(activity, row) {
   const type = arrangementTypes[item.kind];
   const deadline = arrangementBrief(activity);
   return `<section class="arrangement-detail" aria-label="安排与时限">
-    <div class="arrangement-title"><strong>${type.label}</strong><span class="tag ${activity.locked ? 'locked' : 'neutral'}">${activity.locked ? '已锁定' : '已解锁'}</span></div>
+    <div class="arrangement-title"><strong>${type.label}</strong><span class="tag neutral">可直接编辑</span></div>
     <dl><div><dt>${type.timeLabel}</dt><dd>${time(item.event_time)}</dd></div>
     ${item.buffer_minutes !== undefined ? `<div><dt>返程缓冲</dt><dd>${item.buffer_minutes} 分钟</dd></div>` : ''}
     ${item.latest_arrival !== undefined ? `<div><dt>录入的${type.deadlineLabel}</dt><dd>${time(item.latest_arrival)}</dd></div>` : ''}
     ${deadline ? `<div><dt>行程到达时限</dt><dd>${deadline}</dd></div>` : ''}</dl>
     ${row?.arrival != null && row.start > item.event_time && ['hotel', 'reservation'].includes(item.kind) ?
       `<p class="small muted">预计 ${time(row.arrival)} 到达，晚于计划时间；停留从实际预计到达时算起，仍需遵守最晚到达时限。</p>` : ''}
-    <p><span>锁定原因</span> ${esc(activity.reason)}</p>
+    ${activity.reason ? `<p><span>安排备注</span> ${esc(activity.reason)}</p>` : ''}
     ${row?.conflict ? `<p class="arrangement-conflict" role="status">预计 ${time(row.arrival)} 到达，晚于行程时限 ${time(row.arrival_limit)}</p>` :
       deadline && row?.uncertain ? '<p class="muted">到达时间待核验</p>' : ''}
   </section>`;
@@ -105,8 +105,8 @@ export function daysHTML(state, day) {
   return `<div class="days" aria-label="选择日期">${state.days.map(d => `<button type="button" data-action="day" data-id="${d.day}" class="${d.day === day ? 'active' : ''}" aria-pressed="${d.day === day}"><span>DAY ${d.day}</span><strong>${esc(d.date.slice(5).replace('-', '.'))}</strong><small>${new Intl.DateTimeFormat('zh-CN', { weekday: 'short', timeZone: state.timezone }).format(new Date(d.date + 'T12:00:00+08:00'))}</small></button>`).join('')}</div>`;
 }
 function timeButton(a, ctx) {
-  const editable = !ctx.readonly && !a.done && !a.locked;
-  return button(editable ? 'edit-time' : 'locked-time', `${editable ? '修改' : '查看'}${ctx.place(a.place)?.name}起止时间`, `${range(a)}${editable ? icon('edit') : a.locked ? icon('lock') : ''}`, 'time-range', a.id);
+  const editable = !ctx.readonly && !a.done;
+  return button(editable ? 'edit-time' : 'locked-time', `${editable ? '修改' : '查看'}${ctx.place(a.place)?.name}起止时间`, `${range(a)}${editable ? icon('edit') : ''}`, 'time-range', a.id);
 }
 function expenseBadge(activity, ctx) {
   const date = ctx.state.days[activity.day - 1].date;
@@ -119,7 +119,7 @@ export function cardHTML(a, i, ctx, compact = false) {
   const p = ctx.place(a.place);
   const active = a.id === (compact ? ctx.selected : ctx.expandedStop);
   const expanded = !compact && active;
-  const editable = !a.done && !a.locked && !ctx.readonly;
+  const editable = !a.done && !ctx.readonly;
   const address = p.address || p.area;
   const name = esc(p.name);
   const type = a.arrangement && arrangementTypes[a.arrangement.kind];
@@ -134,10 +134,10 @@ export function cardHTML(a, i, ctx, compact = false) {
           'stop-pick', a.id, compact ? `aria-pressed="${active}"` : `aria-expanded="${expanded}"`)}
         ${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}
       </div>
-      <div class="stop-time">${timeButton(a, ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : a.locked ? `<span class="tag locked">${type?.label || '固定安排'}</span>` : type ? '<span class="tag neutral">已解锁</span>' : a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}${deadline ? `<span class="stop-deadline">${deadline}</span>` : ''}${compact ? '' : expenseBadge(a, ctx)}</div>
+      <div class="stop-time">${timeButton(a, ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : type ? `<span class="tag neutral">${type.label}</span>` : a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}${deadline ? `<span class="stop-deadline">${deadline}</span>` : ''}${compact ? '' : expenseBadge(a, ctx)}</div>
       ${expanded ? `<div class="stop-actions">
         ${editable ? button('extend', '调整后续安排', icon('plus') + ' 调整后续', 'primary stop-extend', a.id) :
-          button(a.locked && !a.arrangement && !ctx.readonly ? 'unlock' : 'detail', '查看安排', '查看安排', 'secondary stop-extend', a.id)}
+          button('detail', '查看安排', '查看安排', 'secondary stop-extend', a.id)}
         ${button('mobile', '在地图上查看', icon('map') + ' 地图', 'text-btn', 'map')}
         ${editable ? `<span class="stop-edit">${button('edit', `编辑${p.name}`, icon('edit') + ' 编辑', 'text-btn', a.id)}
           ${button('move', `上移${p.name}`, icon('up'), 'icon-btn small-icon', a.id, 'data-direction="up"')}

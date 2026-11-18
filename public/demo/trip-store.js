@@ -1,3 +1,4 @@
+import { withoutLocks } from './activity-policy.js';
 import { clone, isTrip, migrateTrip } from "./trip.js";
 export const LIBRARY_KEY = 'manxing-trips-v2';
 export const LEGACY_KEY = 'manxing-prototype-v1';
@@ -9,6 +10,8 @@ function read(storage) {
   if (data?.schema !== 1 || !dictionary(data.trips) || !dictionary(data.undos) ||
       !Object.entries(data.trips).every(([id, trip]) => id === trip?.id && isTrip(trip)) ||
       (data.active_id !== null && !Object.hasOwn(data.trips, data.active_id))) throw Error('保存资料无法读取，请先导出备份再处理');
+  for (const [id, trip] of Object.entries(data.trips)) data.trips[id] = withoutLocks(trip);
+  for (const undo of Object.values(data.undos)) if (undo?.state && isTrip(undo.state)) undo.state = withoutLocks(undo.state);
   return data;
 }
 export function openLibrary(storage) {
@@ -17,14 +20,14 @@ export function openLibrary(storage) {
     if (library.initialized) return { state: null, undo: null };
     const raw = storage.getItem(LEGACY_KEY);
     if (!raw) return { state: null, undo: null };
-    const state = migrateTrip(JSON.parse(raw));
+    const state = withoutLocks(migrateTrip(JSON.parse(raw)));
     library.trips[state.id] = state;
     library.active_id = state.id;
     library.initialized = true;
     try {
       const old = JSON.parse(storage.getItem(LEGACY_KEY + '-undo'));
       if (old?.expected === state.version) {
-        const previous = migrateTrip(old.state); previous.id = state.id;
+        const previous = withoutLocks(migrateTrip(old.state)); previous.id = state.id;
         library.undos[state.id] = { state: previous, expected: state.version };
       }
     } catch { /* An invalid undo must not prevent access to the current valid plan. */ }

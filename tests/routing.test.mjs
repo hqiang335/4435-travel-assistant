@@ -35,13 +35,13 @@ test('unknown leg propagates until fixed time anchor; protected appointment is n
   assert.equal(rows[1].start, null); assert.equal(rows[2].start, 900); assert.equal(rows[2].uncertain, true); assert.equal(rows[3].start, 980);
   assert.equal(calls.length, 2, 'unknown departure is not guessed; fixed anchor permits next leg');
 });
-test('real transport duration detects lateness and completed/locked fields stay protected', async () => {
+test('real transport detects lateness while an explicit manual edit can change a legacy anchor', async () => {
   const s = trip(); s.activities[2] = { ...s.activities[2], locked: true, fixed: 700, reason: '预约' };
   await ensureRoutes(s, { loadRoute: async q => rememberRoute(q, result(45)) });
   assert.ok(validate(s, s).some(e => e.includes('晚于固定时间')));
   assert.equal(s.activities[2].fixed, 700);
   const n = clone(s); n.activities[2].fixed = 900;
-  assert.ok(validate(n, s).includes('已完成事项和锁定预约不可修改'));
+  assert.deepEqual(validate(n, s), []);
 });
 test('walking geometry can be reused at a new departure, while transit and date changes must query again', async () => {
   const s = trip(); s.activities.forEach(a => a.travel_mode = 'walking');

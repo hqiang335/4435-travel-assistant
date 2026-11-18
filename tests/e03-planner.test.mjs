@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {createTrip} from '../public/demo/trip.js';
 import {planTripChange,acceptTripProposal} from '../lib/trip-planner.mjs';
 import {newThread,rememberUser,memoryContext} from '../public/demo/assistant-memory.js';
+import {makeArrangement} from '../public/demo/arrangements.js';
+import {withoutLocks} from '../public/demo/activity-policy.js';
 const env={AMAP_WEB_SERVICE_KEY:'unit-signing-secret'};
 function example(){
  const trip=createTrip({city:'成都',startDate:'2026-11-14',endDate:'2026-11-14',dayStart:540});
@@ -78,4 +80,34 @@ test('planner and signed acceptance permit evening plans without an end constrai
  input.trip.days[0].end=1080;
  const limited=await planTripChange(input,{day:1,operation:'reorder'},env,runtime([]),dependencies);
  assert.equal(limited.blocks.some(b=>b.type==='proposal'),false);
+});
+
+test('targeted hotel/reservation/arrival stay edits keep their real time and support relative requests',async()=>{
+ for(const [kind,question,expected] of [['hotel','地点B多停留1小时',120],['reservation','地点B少停留15分钟',45],['station_arrival','地点A改成1小时30分钟',90]]) {
+  const input=example(),index=kind==='station_arrival'?0:1,target=input.trip.activities[index];
+  Object.assign(target,makeArrangement(kind,index?660:540,index?720:undefined,undefined,''));
+  input.question=question;input.trip=withoutLocks(input.trip);
+  const result=await planTripChange(input,{day:1,operation:'duration',target:'地点'+target.place,minutes:60},env,runtime([]),dependencies);
+  const p=result.blocks.find(b=>b.type==='proposal')?.proposal;assert.ok(p,result.answer);
+  assert.equal(p.next.activities[index].duration,expected);
+  assert.deepEqual({...p.next.activities[index],duration:target.duration},input.trip.activities[index]);
+  assert.deepEqual(p.next.activities.filter(a=>a.id!==target.id),input.trip.activities.filter(a=>a.id!==target.id));
+  const accepted=await acceptTripProposal({proposal:p,current:input.trip,memory_revision:0},env);assert.equal(accepted.next.activities[index].duration,expected);
+ }
+});
+
+test('manual start is retained during a stay edit; a downstream deadline rejects the candidate',async()=>{
+ const input=example();input.question='地点B多留1小时';input.trip.activities[1].planned_start=660;
+ Object.assign(input.trip.activities[2],makeArrangement('reservation',750,760,undefined,''));
+ const result=await planTripChange(input,{day:1,operation:'duration',target:'地点B',minutes:60},env,runtime([]),dependencies);
+ assert.equal(result.blocks.length,0);assert.match(result.answer,/地点C.*最晚到达/);assert.equal(input.trip.activities[1].duration,60);
+});
+
+test('completed activity and departure buffer cannot become a normal stay edit',async()=>{
+ for(const done of [false,true]){
+  const input=example();input.question='地点C多留一小时';
+  Object.assign(input.trip.activities[2],done?{done:true,start:750}:makeArrangement('station_departure',840,undefined,30,''));
+  const result=await planTripChange(input,{day:1,operation:'duration',target:'地点C',minutes:60},env,runtime([]),dependencies);
+  assert.equal(result.blocks.length,0);assert.match(result.answer,done?/已经完成/:/缓冲/);
+ }
 });

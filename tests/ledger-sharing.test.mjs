@@ -5,6 +5,7 @@ import { createExpense, removeExpense, expenseShares } from '../public/demo/expe
 import { openLibrary, writeSavedTrip, readSavedTrip, listSavedTrips, removeSavedTrip, LEGACY_KEY } from '../public/demo/trip-store.js';
 import { shareSnapshot, restoreSharedTrip, encodeShare, decodeShare, editableCopy } from '../public/demo/sharing.js';
 import { shellHTML } from '../public/demo/mobile-ui.js';
+import { withoutLocks } from '../public/demo/activity-policy.js';
 
 const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k,v) => m.set(k,v) }; };
 test('expense deletion preserves the activity, updates shares, persists, and supports the existing undo snapshot', () => {
@@ -17,7 +18,7 @@ test('expense deletion preserves the activity, updates shares, persists, and sup
   const next = { ...removeExpense(s, record.id), version: s.version + 1 };
   writeSavedTrip(store, next, { state: s, expected: next.version }, s.version);
   const loaded = openLibrary(store);
-  assert.deepEqual(loaded.state.expenses, []); assert.deepEqual(loaded.state.activities, s.activities);
+  assert.deepEqual(loaded.state.expenses, []); assert.deepEqual(loaded.state.activities, withoutLocks(s).activities);
   assert.deepEqual(loaded.undo.state.expenses, [record]); assert.deepEqual(s.expenses, [record]);
   assert.throws(() => removeExpense(next, record.id), /不存在/);
   assert.equal(removeExpense(s, '0', 'legacy').paid.length, s.paid.length - 1);

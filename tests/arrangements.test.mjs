@@ -4,6 +4,7 @@ import { makeArrangement } from '../public/demo/arrangements.js';
 import { clone, initial, isTrip, proposal, schedule, validate } from '../public/demo/core.js';
 import { openLibrary, writeSavedTrip } from '../public/demo/trip-store.js';
 import { venueGuide } from '../public/demo/venue-guides.js';
+import { withoutLocks } from '../public/demo/activity-policy.js';
 
 test('return deadline combines the recorded cutoff with the chosen buffer exactly once', () => {
     const item = makeArrangement('station_departure', 1080, 1030, 40, '已购返程车票');
@@ -11,7 +12,7 @@ test('return deadline combines the recorded cutoff with the chosen buffer exactl
     assert.equal(item.duration, 50);
     assert.equal(makeArrangement('station_departure', 1080, 1060, 40, '已购').fixed, 1040);
     assert.throws(() => makeArrangement('station_departure', 15, undefined, 40, '已购'), /当天/);
-    assert.throws(() => makeArrangement('reservation', 870, undefined, 0, ''), /锁定原因/);
+    assert.equal(makeArrangement('reservation', 870, undefined, 0, '').locked, false);
 });
 
 test('a known late arrival is rejected even if the locked appointment starts later', () => {
@@ -64,7 +65,7 @@ test('browser storage round-trips typed arrangements and only the intended venue
     Object.assign(plan.activities.find(a => a.id === 'a6'), makeArrangement('hotel', 1080, 1065, 0, '已订酒店'));
     const storage = { getItem: key => entries.get(key) ?? null, setItem: (key, value) => entries.set(key, value) };
     writeSavedTrip(storage, plan, null, null);
-    assert.deepEqual(openLibrary(storage).state, plan);
+    assert.deepEqual(openLibrary(storage).state, withoutLocks(plan));
     assert.ok(venueGuide({ providerId: 'B0FFFVDDR5' }, '成都市'));
     assert.equal(venueGuide({ providerId: 'B0FFFTBGPP' }, '成都'), null);
     assert.equal(venueGuide({ providerId: 'B0FFFVDDR5' }, '杭州'), null);

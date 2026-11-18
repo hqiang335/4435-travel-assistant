@@ -71,10 +71,10 @@ export function validate(next, base, protect = true) {
     if (errors.length)
         return ['行程字段无效'];
     if (protect)
-        for (const a of base.activities.filter(a => a.locked || a.done)) {
+        for (const a of base.activities.filter(a => a.done)) {
             const b = next.activities.find(b => b.id === a.id);
             if (!b || JSON.stringify(a) !== JSON.stringify(b))
-                errors.push('已完成事项和锁定预约不可修改');
+                errors.push('已完成事项不可修改');
         }
     for (const d of dayNumbers(next)) {
         let pastRemaining = false;
@@ -133,8 +133,8 @@ export function costs(state) {
     return { paid: money(paid), estimated: money(estimated), transport: money(transport),
         known: money(paid + estimated + transport), unknown: missing.length, missing, transportItems };
 }
-export function proposal(state, id, minutes = 45, strategy = 'shorten') { const target = state.activities.find(a => a.id === id); if (!target || target.done || target.locked)
-    return { error: '请选择尚未完成且未锁定的活动。' }; if (!Number.isInteger(minutes) || minutes < 5 || minutes > 1439)
+export function proposal(state, id, minutes = 45, strategy = 'shorten') { const target = state.activities.find(a => a.id === id); if (!target || target.done || target.arrangement?.kind === 'station_departure')
+    return { error: '请选择尚未完成的普通、酒店或预约活动；返程请编辑缓冲。' }; if (!Number.isInteger(minutes) || minutes < 5 || minutes > 1439)
     return { error: '额外停留请输入 5–1439 分钟，且须在当天可用时间内。' }; const next = clone(state); next.activities.find(a => a.id === id).duration += minutes; const idx = next.activities.findIndex(a => a.id === id); const rest = next.activities.slice(idx + 1).find(a => a.day === target.day && !a.locked && !a.done && place(a.place, state).kind === '休息'); if (rest) {
     if (strategy === 'remove')
         next.activities = next.activities.filter(a => a.id !== rest.id);

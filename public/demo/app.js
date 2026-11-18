@@ -1,3 +1,5 @@
+import {withoutLocks} from './activity-policy.js';
+import {installAssistantNavigation} from './assistant-navigation.js';
 import {isDesktop, panelMotion, cancelMotion, animateSheet} from './ui-interactions.js';
 import {createChengduStarter} from './starter-trip.js';
 import { attachMap, mapControl, retryMap, clearFocusedMapPlace, focusMapPlace, markChatPlaces,showChatRoute,clearChatRoute } from './map.js';
@@ -46,7 +48,7 @@ try {
     if (encoded || legacy) {
         const shared = encoded ? await decodeShare(encoded) : restoreSharedTrip(shareSnapshot(
             migrateTrip(JSON.parse(decodeURIComponent(escape(atob(legacy.replace(/ /g, '+')))))), 'view'));
-        state = shared.state;
+        state = withoutLocks(shared.state);
         shareMode = shared.mode;
         readonly = true;
     }
@@ -57,6 +59,7 @@ try {
         undo = loaded.undo;
         lastSavedVersion = loaded.state?.version ?? null;
     }
+    state = withoutLocks(state);
     if (!isTrip(state) || validate(state, state, false).some(x => x === '行程字段无效'))
         throw Error('行程字段无效');
 }
@@ -325,7 +328,7 @@ async function saveExpense(element, form) {
 }
 function editTime(id) {
     const a = schedule(state, day).find(a => a.id === id);
-    if (!a || a.done || a.locked || readonly) return;
+    if (!a || a.done || readonly) return;
     if (a.arrangement) { edit(id); return; }
     const known = a.start !== null;
     modal('调整时间', `<p class="time-place">${place(a.place).name}</p><form id="time-form" data-id="${id}"><div class="time-fields"><label class="field">开始时间<input type="time" name="start_time" value="${known ? time(a.start) : ''}" required></label><span>—</span><label class="field">结束时间<input type="time" name="end_time" value="${known && a.end < 1440 ? time(a.end) : ''}" required></label></div><input type="hidden" name="start_mode" value="${a.planned_start !== undefined || !known ? 'manual' : 'auto'}"><div class="time-summary"><span id="stay-duration">停留 ${a.duration} 分钟</span><button class="text-btn" type="button" data-action="time-auto" data-id="${id}">跟随上一站</button></div><p class="source-note">保存后，后续安排会随之调整。</p>${a.uncertain ? `<p class="notice">${esc(a.uncertainty_reason)}，到达时间暂未确定。</p>` : ''}</form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" form="time-form" type="submit">保存</button>`);
@@ -513,11 +516,11 @@ async function showPlace(id, activity = null, showExpenses = false, savedDate = 
         const real = record?.provider === 'amap';
         const status = problem ? `<div class="place-detail-error" role="status">${esc(problem)} ${button(activity?'detail':'place-info','重新查询地点详情','重试','text-btn',activity?.id||id)}</div>` : '';
         const photo = real && !record.photos.length ? '' : placePhoto(p,real?record:null,providerId?'加载照片…':'示例地点');
-        const planned = row ? `<p class="guide-plan"><b>行程安排</b> ${time(row.start)}–${time(row.end)} · ${activity.duration} 分钟${activity.locked?' · 已固定':''}</p>` : '';
+        const planned = row ? `<p class="guide-plan"><b>行程安排</b> ${time(row.start)}–${time(row.end)} · ${activity.duration} 分钟${activity.arrangement?' · '+arrangementTypes[activity.arrangement.kind].label:''}</p>` : '';
         const core = real ? placeContentHTML(record,questionDate) : `<p class="detail-address">${esc(ref?.area||p.area||state.city)}</p><small class="guide-location">${providerId?'正在读取地点资料…':'示例地点'}</small>`;
         const backText = returnToChat ? '返回对话' : '返回';
         modal(record?.name || p.name, photo + status + core + planned + arrangementDetail(activity, row) + venueGuideHTML(p, state.city) + expensePanel,
-          `<button class="secondary" data-action="close">${backText}</button>${readonly || activity?.done ? '' : activity ? activity.locked ? button('unlock','主动解锁','主动解锁','secondary',activity.id) : `${activity.arrangement ? button('relock','重新锁定安排','重新锁定','secondary',activity.id) : ''}${button('edit','编辑安排','编辑安排','primary',activity.id)}` : button('add','排入行程','排入行程','primary',id)}`, mapFocus);
+          `<button class="secondary" data-action="close">${backText}</button>${readonly || activity?.done ? '' : activity ? button('edit','编辑安排','编辑安排','primary',activity.id) : button('add','排入行程','排入行程','primary',id)}`, mapFocus);
         $('#modal').classList.add('guide-dialog');
         $('#modal').classList.toggle('map-guide',mapFocus);
         if (real && mapFocus && record.location) {
@@ -529,7 +532,8 @@ async function showPlace(id, activity = null, showExpenses = false, savedDate = 
         if (openPanel) $('#place-expenses').replaceWith(openPanel);
         if (assistantPanel) $('#place-assistant')?.replaceWith(assistantPanel);
         mountPlaceAssistant($('#place-assistant'), {
-            openChat: question => assistantUI?.open({type:'place',place_id:providerId,name:record?.name||p.name},question),
+            openChat: question => question ? assistantUI?.askAboutPlace({place_id:providerId,name:record?.name||p.name},question) : assistantUI?.open({type:'place',day:activity?.day||day,activity_id:activity?.id,place_id:providerId,name:record?.name||p.name}),
+            routePlace:()=>{const resume=returnToChat;const scope=assistantUI?.getScope()||{type:'day',day};close({dismiss:true});void assistantNavigation.route(providerId,scope,resume||(()=>showPlace(id,activity)));},
             city: state.city, tripId: state.id, providerId, name: record?.name || p.name,
             mapSuggestions: (pois, origin) => markChatPlaces(pois, origin),
             prepareMap(poi) {
@@ -587,7 +591,7 @@ function activityBack(placeId, activityId = null) {
 
 function edit(id, fromDetail = false) {
     const a = state.activities.find(a => a.id === id);
-    if (!a || a.done || a.locked || readonly) return;
+    if (!a || a.done || readonly) return;
     openActivityForm(a.place, a, fromDetail ? activityBack(a.place, a.id) : null);
 }
 
@@ -640,12 +644,15 @@ async function refreshIncomingRoutePreview(form) {
     form.querySelector('[data-bike-fare]').hidden = !bikeSelected;
     form.elements.bike_fare.disabled = !bikeSelected;
     if (!previous) return;
-    const previousRow = schedule({ ...next, activities: next.activities.filter(a => a !== target) }, target.day)
-        .find(a => a.id === previous.id);
-    const priorPlace = placeForView(previous.place);
-    box.querySelector('[data-route-from]').textContent = `上一站：${priorPlace?.name || '地点'} · 预计 ${time(previousRow?.end)} 离开`;
     const stamp = String(Date.now()) + Math.random();
     form.dataset.routePreview = stamp;
+    const prefix = {...next,activities:rows.slice(0,rows.indexOf(target))};
+    box.querySelector('[data-route-from]').textContent = '正在核对上一站的离开时间…';
+    await ensureRoutes(prefix);
+    if (!form.isConnected || form.dataset.routePreview !== stamp || form.dataset.trip !== state.id) return;
+    const previousRow = schedule(prefix,target.day).find(a=>a.id===previous.id);
+    const priorPlace = placeForView(previous.place);
+    box.querySelector('[data-route-from]').textContent = `上一站：${priorPlace?.name || '地点'} · 预计 ${time(previousRow?.end)} 离开`;
     for (const slot of box.querySelectorAll('[data-route-option]')) slot.textContent = '正在查询…';
     const originRef = state.place_refs[previous.place], targetRef = state.place_refs[target.place] || placeForView(target.place);
     await Promise.all([originRef, targetRef].filter(ref => ref?.providerId && !livePlace(ref.id)).map(ref =>
@@ -697,9 +704,7 @@ function syncActivityForm(form) {
     fields.return_buffer.required = departure;
     form.querySelector('[data-stay-field]').hidden = departure;
     fields.duration_hours.disabled = fields.duration_minutes.disabled = departure;
-    if (editing) {
-        form.querySelector('[data-quick-lock]').hidden = fields.fixed_time.disabled = !!type;
-    }
+
     const choosePosition = !arrival && !departure && (editing || !!type);
     form.querySelector('[data-position-field]').hidden = fields.position.disabled = !choosePosition;
     const cycling = form.querySelector('input[name="travel_mode"][value="cycling"]')?.checked;
@@ -737,10 +742,10 @@ function applyActivityFields(activity, form) {
     activity.day = Number(form.get('day'));
     activity.duration = Number(form.get('duration_hours')) * 60 + Number(form.get('duration_minutes'));
     if (kind) {
-        const keepUnlocked = activity.locked === false && activity.arrangement;
+
         Object.assign(activity, makeArrangement(kind, inputClock(form.get('event_time')), inputClock(form.get('latest_arrival')),
             Number(form.get('return_buffer')), String(form.get('lock_reason') || '').trim()));
-        if (keepUnlocked) activity.locked = false;
+
         delete activity.planned_start;
         return;
     }
@@ -749,11 +754,8 @@ function applyActivityFields(activity, form) {
         delete activity.fixed;
         delete activity.reason;
     }
-    const fixed = inputClock(form.get('fixed_time'));
-    if (fixed !== undefined) {
-        Object.assign(activity, { locked: true, fixed, reason: '用户确认的固定开始时间' });
-        delete activity.planned_start;
-    } else if (!activity.locked) {
+    activity.locked = false;
+    {
         const planned = inputClock(form.get('planned_start'));
         if (planned !== undefined) activity.planned_start = planned;
         else delete activity.planned_start;
@@ -764,7 +766,7 @@ function applyActivityFields(activity, form) {
 function insertActivities(next, activities, requestedPosition = '') {
     const a = activities[0], indices = next.activities.flatMap((item, i) => item.day === a.day ? [i] : []);
     const last = next.activities[indices.at(-1)];
-    const endsDay = last?.arrangement?.kind === 'station_departure' || last?.locked && !last.arrangement;
+    const endsDay = last?.arrangement?.kind === 'station_departure';
     let position = indices.length - Number(!!endsDay);
     if (requestedPosition !== '') position = Number(requestedPosition);
     if (a.arrangement?.kind === 'station_arrival') position = 0;
@@ -779,7 +781,7 @@ async function saveActivityForm(element, form) {
     }
     const next = clone(state), id = element.dataset.id, editing = element.id === 'edit-form';
     const a = editing ? next.activities.find(a => a.id === id) : { id: newId(), place: id };
-    if (!a || a.done || a.locked || !ensurePlaceReference(a.place, next)) return;
+    if (!a || a.done || !ensurePlaceReference(a.place, next)) return;
     try { applyActivityFields(a, form); }
     catch (error) { toast(error.message); return; }
     if (form.get('travel_mode')) {
@@ -925,8 +927,7 @@ if (action === 'batch-add') {
 }
 if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
     const a = state.activities.find(a => a.id === id);
-    if (a?.locked && a.arrangement) detail(id);
-    else if (a?.locked && !readonly) showLocked(id);
+    if (a) detail(id);
     else toast(a?.done ? '已完成事项的时间保持不变。' : '这是只读快照。');
 } if (action === 'close') { proposalSequence++; close(); } if (action === 'help')
     help(); if (action === 'select') {
@@ -969,7 +970,7 @@ if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
     if(state.activities.some(a=>a.day===day&&a.parent_activity_id)){
         const n=clone(state),groups=activityGroups(n.activities.filter(a=>a.day===day)),index=groups.findIndex(g=>g[0].id===id),to=index+(el.dataset.direction==='up'?-1:1);
         if(!groups[to]){toast('已经是当天的第一组或最后一组');return;}
-        if([...groups[index],...groups[to]].some(a=>a.done||a.locked)){toast('已完成事项与固定安排不能移动');return;}
+        if([...groups[index],...groups[to]].some(a=>a.done)){toast('已完成事项与固定安排不能移动');return;}
         [groups[index],groups[to]]=[groups[to],groups[index]];n.activities=n.days.flatMap(d=>d.day===day?groups.flat():n.activities.filter(a=>a.day===d.day));
         if(await commit(n))toast('已连同景区内安排一起移动');return;
     }
@@ -978,8 +979,8 @@ if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
         toast('已经是当天的第一站或最后一站');
         return;
     }
-    if (a.done || a.locked || n.activities[to].done || n.activities[to].locked) {
-        toast('已完成事项与锁定项不能移动');
+    if (a.done || n.activities[to].done) {
+        toast('已完成事项不能移动');
         return;
     }
     [n.activities[idx], n.activities[to]] = [n.activities[to], n.activities[idx]];
@@ -1036,26 +1037,6 @@ if (action === 'edit')
     if (await commit(next)) {
         close({ dismiss: true });
         toast('已移除；可撤回。');
-    }
-} if (action === 'relock' && !readonly) {
-    const next = clone(state), a = next.activities.find(a => a.id === id);
-    if (!a || a.done || a.locked || !a.arrangement) return;
-    a.locked = true;
-    a.fixed = a.arrangement.kind === 'station_departure' ? stationCutoff(a.arrangement) : a.arrangement.event_time;
-    if (await commit(next)) { close(); toast('已按你的选择重新锁定这项安排。'); }
-} if (action === 'unlock') {
-    showLocked(id, !!el.closest('#modal'));
-} if (action === 'confirm-unlock' && !readonly) {
-    if (el.dataset.version !== String(state.version)) { toast('行程已更新，请重新打开这项安排。'); return; }
-    const next = clone(state), a = next.activities.find(a => a.id === id);
-    if (!a?.locked || a.done) return;
-    const fromDetail = !!placeReturn;
-    a.locked = false;
-    a.planned_start = a.fixed;
-    if (await commit(next, { origin: el, unlock: true })) {
-        close();
-        if (!fromDetail) edit(id);
-        toast('已解除锁定；修改保存后仍保持解锁，可在详情中自行重新锁定。');
     }
 } if (action === 'place-info') {
     showPlace(id);
@@ -1272,12 +1253,21 @@ catch { } });
 installTimePicker({ getState: () => state });
 render();
 hydratePlaces();
+const assistantNavigation=installAssistantNavigation({getContext:()=>({trip:state,day}),toast});
 assistantUI=installTravelAssistant({
     getContext:()=>entryMode?null:{trip:clone(readonly?state:readSavedTrip(localStorage,state.id)||state),day,readonly},
     prepare:()=>{close({dismiss:true});clearChatRoute();},toast,
     recommend(pois,origin){if(!pois.length)return;if(!mapFocus){mapFocus=true;sheet='collapsed';render({refresh:false});}markChatPlaces(pois,origin);},
     async showPlace(id,resume){mapFocus=true;sheet='collapsed';render({refresh:false});await openMapPlace(id,resume);},
-    async addPlace(id,resume){mapFocus=true;sheet='collapsed';render({refresh:false});await openMapPlace(id,resume);},
+    async addPlace(id,resume){
+        if(readonly){toast('只读行程不能添加地点');resume();return;}
+        const tripId=state.id;const {place:record}=await fetchPlace(state.city,id,undefined,{priority:'interactive'});
+        if(state.id!==tripId)return;
+        if(!await prepareGrouping(record))return;
+        close({dismiss:true});returnToChat=resume;openActivityForm('amap-'+id);
+    },
+    routePlace:(id,scope,resume)=>assistantNavigation.route(id,scope,resume),
+    pickTopic:onPick=>assistantNavigation.pickPlace({title:'选择讨论地点',onPick:(p,a)=>onPick({type:'place',day:a?.day||day,activity_id:a?.id,place_id:p.provider_id,name:p.name})}),
     showRoute(block,resume){mapFocus=true;sheet='collapsed';render({refresh:false});returnToChat=resume;modal('路线 · '+block.to.name,`<p>${esc(block.from.name)} → ${esc(block.to.name)}</p><p class="assistant-metrics">约 ${esc(block.route.minutes)} 分钟</p><p class="small">关闭卡片可回到刚才的对话。</p>`,'',true);$('#modal').classList.add('map-guide');showChatRoute(block);},
     accept:acceptAssistantProposal,
 });
@@ -1614,16 +1604,6 @@ async function hydratePlaces() {
 
 function showRainInfo() {
     modal('下雨了，想去室内', `<p>已将这次操作理解为<strong>用户报告下雨，并希望室内活动</strong>，不是自动天气预报。</p><div class="notice">天气接口、室内候选的开放时间与交通未接入，当前资料不足，暂不生成“可行”的替换方案。原计划保持不变。</div><p>你可以在所选城市搜索室内候选；加入后仍需核验交通与开放时间。</p>`, `<button class="secondary" data-action="close">保留原计划</button><button class="primary" data-action="rain-places">查看室内候选</button>`);
-}
-
-function showLocked(id, fromDetail = false) {
-    const a = state.activities.find(a => a.id === id);
-    if (!a?.locked || a.done || readonly) return;
-    modal('这项安排已锁定', `<p><strong>${place(a.place).name}</strong></p>${arrangementDetail(a) || `<p>${esc(a.reason)}</p>`}
-        <p>锁定会保护这项已确认安排的时间、交通与顺序；修改其他站时，仍会核对它的最晚到达时限。解锁后可编辑，原时间会保留；保存后不会自动重新锁定。</p>`,
-        '<button class="secondary" data-action="close">继续保留</button>' +
-        button('confirm-unlock', '我确认解除锁定', '我确认解除锁定', 'primary', id, 'data-version="' + state.version + '"'),
-        fromDetail ? activityBack(a.place, a.id) : null);
 }
 
 window.matchMedia('(min-width:960px)').addEventListener('change',()=>render({refresh:false}));
