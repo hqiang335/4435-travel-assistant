@@ -5,7 +5,7 @@ import {planTripChange,acceptTripProposal} from '../lib/trip-planner.mjs';
 import {newThread,rememberUser,memoryContext} from '../public/demo/assistant-memory.js';
 const env={AMAP_WEB_SERVICE_KEY:'unit-signing-secret'};
 function example(){
- const trip=createTrip({city:'成都',startDate:'2026-11-14',endDate:'2026-11-14'});
+ const trip=createTrip({city:'成都',startDate:'2026-11-14',endDate:'2026-11-14',dayStart:540});
  for(const [i,id] of ['A','B','C'].entries())trip.place_refs[id]={id,name:'地点'+id,provider:'amap',providerId:'B0000'+id,city:'成都',coordinateSystem:'GCJ-02'};
  trip.activities=['A','B','C'].map(id=>({id:id.toLowerCase(),place:id,day:1,duration:60}));
  return {question:'优化第一天顺序，不删点',trip,day:1,memory:{revision:0,items:[]}};

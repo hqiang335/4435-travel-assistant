@@ -132,12 +132,12 @@ export function revealSourceRecord(button) {
 }
 function routeCard(block,id) {
   const r=block.route;
-  const summary=[r.minutes!=null?'约 '+r.minutes+' 分钟':null,r.walking_m!=null?'步行 '+(r.walking_m>=1000?(r.walking_m/1000).toFixed(1)+' 公里':r.walking_m+' 米'):null,r.transfers!=null&&r.mode!=='walking'?'换乘 '+r.transfers+' 次':null,r.fare?'约 ¥'+r.fare.amount+(r.fare.scope==='per_person'?'/人':''):null].filter(Boolean);
+  const summary=[r.minutes!=null?'约 '+r.minutes+' 分钟':null,r.walking_m!=null?'步行 '+(r.walking_m>=1000?(r.walking_m/1000).toFixed(1)+' 公里':r.walking_m+' 米'):null,r.transfers!=null&&['transit','subway'].includes(r.mode)?'换乘 '+r.transfers+' 次':null,r.fare?'约 ¥'+r.fare.amount+(r.fare.scope==='per_person'?'/人':''):null].filter(Boolean);
   const stages=[];let walking=[];
   const flush=next=>{
     if(!walking.length)return;
     const distance=walking.reduce((n,s)=>n+(s.distance_m||0),0),roads=[...new Set(walking.map(s=>s.road).filter(Boolean))].slice(0,3);
-    stages.push(`<strong>${r.mode==='driving'?'驾车':'步行'}${distance?'约 '+(distance>=1000?(distance/1000).toFixed(1)+' 公里':Math.round(distance)+' 米'):''}</strong><p>前往${e(next?next.boarding_stop+'站'+(next.entrance?' '+next.entrance:''):block.to.name)}</p>${roads.length?'<small>途经 '+roads.map(e).join('、')+'</small>':''}<details class="route-walk-detail"><summary>展开沿途指引</summary>${walking.map(s=>'<p>'+e(s.instruction)+'</p>').join('')}</details>`);walking=[];
+    stages.push(`<strong>${r.mode==='cycling'?'骑行':r.mode==='driving'?'驾车':'步行'}${distance?'约 '+(distance>=1000?(distance/1000).toFixed(1)+' 公里':Math.round(distance)+' 米'):''}</strong><p>前往${e(next?next.boarding_stop+'站'+(next.entrance?' '+next.entrance:''):block.to.name)}</p>${roads.length?'<small>途经 '+roads.map(e).join('、')+'</small>':''}<details class="route-walk-detail"><summary>展开沿途指引</summary>${walking.map(s=>'<p>'+e(s.instruction)+'</p>').join('')}</details>`);walking=[];
   };
   for(const s of r.steps.filter(s=>s.mode==='transit'||s.instruction)){
     if(s.mode!=='transit'){walking.push(s);continue;}

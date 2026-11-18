@@ -7,7 +7,7 @@ import { clearRouteCache, rememberRoute, fetchRoute } from '../public/demo/route
 import { ensureRoutes } from '../public/demo/routing.js';
 function trip() {
   clearRouteCache();
-  const s = createTrip({ city: '杭州', startDate: '2026-11-06', endDate: '2026-11-06', dayEnd: 1440 });
+  const s = createTrip({ city: '杭州', startDate: '2026-11-06', endDate: '2026-11-06', dayStart: 540, dayEnd: 1440 });
   for (let i = 1; i <= 4; i++) {
     const p = { provider_id: 'B00000000' + i, name: '站' + i, city: '杭州', city_code: '0571', location: { longitude: 120 + i / 100, latitude: 30.2 } };
     const ref = placeReference(p); s.place_refs[ref.id] = ref; rememberPlace(p);
