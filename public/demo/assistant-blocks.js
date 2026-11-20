@@ -87,7 +87,7 @@ export function safeMarkdown(text,sources=[]) {
   }
   return output.join('');
 }
-function placeCard(p) {
+function placeCard(p,choose=false) {
   const metrics=[p.rating!=null?'★ '+p.rating:null,p.average_spend!=null?'参考人均 ¥'+p.average_spend:null,p.relation?.label].filter(Boolean);
   const photos=(p.photos||[]).filter(x=>safeUrl(x.url)).slice(0,2);
   return `<section class="assistant-place" data-card-poi="${e(p.provider_id)}"><div class="assistant-card-title"><h3>${e(p.name)}</h3><span>${e({restaurant:'正餐',tea:'茶馆',cafe:'咖啡',visit:'逛逛'}[p.kind]||'地点')}</span></div>
@@ -96,7 +96,7 @@ function placeCard(p) {
     ${p.tags?'<p class="assistant-special"><b>'+(['restaurant','food'].includes(p.kind)?'菜品线索':'地点标签')+'</b> '+e(p.tags.split(/[;,，、]/).slice(0,5).join(' · '))+'</p>':''}
     ${p.opening_today?'<p class="assistant-hours">今日 '+e(p.opening_today)+'</p>':p.opening_hours?'<p class="assistant-hours">营业 '+e(p.opening_hours)+'</p>':''}
     ${photos.length?'<div class="assistant-photos">'+photos.map(x=>`<img src="${e(x.url)}" alt="${e(p.name)}照片" referrerpolicy="no-referrer">`).join('')+'</div>':''}
-    <div class="assistant-card-actions"><button data-assistant-map="${e(p.provider_id)}">看地图 ↗</button><button data-assistant-route="${e(p.provider_id)}">查路线</button><button data-assistant-add="${e(p.provider_id)}">排入行程</button></div></section>`;
+    <div class="assistant-card-actions"><button data-assistant-map="${e(p.provider_id)}">看地图 ↗</button><button data-assistant-route="${e(p.provider_id)}">查路线</button><button ${choose?'data-assistant-choose':'data-assistant-add'}="${e(p.provider_id)}">${choose?'选这个地点':'排入行程'}</button></div></section>`;
 }
 function supplierAdvice(block) {
   const label={meituan:'美团',flyai:'飞猪'}[block.provider]||'旅行平台';
@@ -152,8 +152,8 @@ export function renderBlocks(message) {
   const originals=[];
   for(const block of message.blocks||[]) {
     if(block.type==='places') {
-      html+=block.places.slice(0,3).map(placeCard).join('');
-      if(block.places.length>3)html+=`<details class="assistant-more"><summary>再看 ${block.places.length-3} 个选择</summary>${block.places.slice(3).map(placeCard).join('')}</details>`;
+      html+=block.places.slice(0,3).map(p=>placeCard(p,message.task?.status==='awaiting_place')).join('');
+      if(block.places.length>3)html+=`<details class="assistant-more"><summary>再看 ${block.places.length-3} 个选择</summary>${block.places.slice(3).map(p=>placeCard(p,message.task?.status==='awaiting_place')).join('')}</details>`;
     }else if(block.type==='contact'){
       const phone=String(block.phone).split(/[;,，、]/)[0].replace(/[^+\d-]/g,'');
       if(phone.length>=7)html+=`<section class="assistant-contact"><strong>${e(block.name)}</strong><a href="tel:${e(phone)}">拨打门店电话 · ${e(phone)}</a><p class="small">可确认是否需要订位、到店时间和人数。</p></section>`;
@@ -165,7 +165,7 @@ export function renderBlocks(message) {
       html+=`<section class="assistant-proposal"><h3>DAY ${p.day} · 调整预览</h3><p>${e(p.summary)}</p><div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">${rows(p.before)}</ol></div><div><small>建议</small><ol class="proposal-stops">${rows(p.after)}</ol></div></div><p class="assistant-metrics">${e(p.comparison)}</p><p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button></section>`;
     }
   }
-  if(!message.blocks?.length&&message.recommendations?.length) html+=message.recommendations.map(placeCard).join('');
+  if(!message.blocks?.length&&message.recommendations?.length) html+=message.recommendations.map(p=>placeCard(p,message.task?.status==='awaiting_place')).join('');
   if(message.sources?.length||originals.some(Boolean)) html+=`<details class="chat-sources"><summary>查看资料来源</summary>${(message.sources||[]).map((s,index)=>s.record_id?`<button type="button" class="source-record-link" data-source-record="${e(s.record_id)}">[${index+1}] ${e(s.label||'原始资料')}</button>`:safeUrl(s.url)?`<a href="${e(s.url)}" target="_blank" rel="noopener noreferrer">[${index+1}] ${e(s.label)}</a>`:'').join('')}${originals.join('')}</details>`;
   if(message.steps?.length) html+=`<details class="chat-steps"><summary>查看查询过程</summary>${[...new Set(message.steps.map(x=>typeof x==='string'?x:x.label))].map(x=>'<div>'+e(x)+'</div>').join('')}</details>`;
   return html;

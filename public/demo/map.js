@@ -32,7 +32,7 @@ export function markChatPlaces(places, origin) {
         const button = document.createElement('button');
         button.className = 'explore-marker nearby-marker'; button.textContent = p.name;
         button.onclick = e => { e.stopPropagation(); view?.onPoi?.(p.provider_id); };
-        const m = new window.AMap.Marker({position:[p.location.longitude,p.location.latitude],content:button,anchor:'bottom-center',zIndex:220,title:p.name});
+        const m = new window.AMap.Marker({position:[p.location.longitude,p.location.latitude],content:button,anchor:'bottom-center',zIndex:220,title:p.name,extData:{provider_id:p.provider_id}});
         nearbyMarkers.push(m); map.add(m);
     }
     if (nearbyMarkers.length) map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],false,[75,95,70,70],18);
@@ -178,6 +178,10 @@ function sync() {
     if (!map || !view)
         return;
     const { rows, places, selected, day } = view;
+    // Accepted recommendations now use the official itinerary number.
+    const scheduled=new Set(rows.map(a=>places.find(p=>p.id===a.place)?.providerId).filter(Boolean));
+    if(exploreRecord&&scheduled.has(exploreRecord.provider_id))clearFocusedMapPlace();
+    nearbyMarkers=nearbyMarkers.filter(marker=>{if(scheduled.has(marker.getExtData?.()?.provider_id)){map.remove(marker);return false;}return true;});
     for (const marker of markers)
         map.remove(marker);
     markers = [];

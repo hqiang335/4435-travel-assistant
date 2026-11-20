@@ -183,6 +183,7 @@ export function installTravelAssistant(hooks) {
         if(b.hasAttribute('data-chat-new')){thread=newThread(context);await updateThread(thread.id,()=>thread);historyOpen=false;scroll=0;error='';render();return;}
         if(b.dataset.chatPrompt){void ask(b.dataset.chatPrompt);return;}
         if(b.hasAttribute('data-chat-retry')){void ask([...thread.messages].reverse().find(m=>m.role==='user')?.content,true);return;}
+        if(b.dataset.assistantChoose){const m=thread.messages.findLast(m=>m.task?.status==='awaiting_place'),index=m?.task?.candidates?.findIndex(p=>p.provider_id===b.dataset.assistantChoose);if(index>=0)void ask('选择第'+(index+1)+'个');return;}
         if(b.dataset.assistantViewRoute){const block=thread.messages.find(m=>m.id===b.dataset.assistantViewRoute)?.blocks?.find(x=>x.type==='route');if(block){close();hooks.showRoute?.(block,()=>open());}return;}
         const id=b.dataset.assistantMap||b.dataset.assistantAdd||b.dataset.assistantRoute;
         if(id) {
@@ -196,7 +197,7 @@ export function installTravelAssistant(hooks) {
           const m=thread.messages.find(m=>m.blocks?.some(block=>block.type==='proposal'&&block.proposal.id===proposalId)),proposal=m?.blocks.find(block=>block.type==='proposal').proposal;if(!proposal)return;
           b.disabled=true;b.textContent='正在保存…';
           const accepted=await hooks.accept(proposal,thread.id,m.route_evidence);
-          if(accepted){await save(t=>{t.messages.find(x=>x.id===m.id).accepted=true;t.events.push({type:'proposal_accepted',proposal_id:proposal.id,at:Date.now()});});context=hooks.getContext();render();}else{b.disabled=false;b.textContent='接受并更新行程';}
+          if(accepted){await save(t=>{t.messages.find(x=>x.id===m.id).accepted=true;t.messages.find(x=>x.id===m.id).task={...t.messages.find(x=>x.id===m.id).task,status:'accepted'};t.events.push({type:'proposal_accepted',proposal_id:proposal.id,at:Date.now()});});context=hooks.getContext();render();}else{b.disabled=false;b.textContent='接受并更新行程';}
         }
       }catch(err){error=err instanceof TypeError?'这一步未完成，请重新打开对话后再试':err.message;render();}
     });

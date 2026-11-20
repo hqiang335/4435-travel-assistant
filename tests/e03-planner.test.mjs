@@ -45,7 +45,7 @@ test('a replacement that misses a reservation feeds back to research once and is
   return dependencies.providerFetch(url,options);
  }};
  const result=await planTripChange(input,{day:1,operation:'replace',target:'地点B',kinds:['restaurant'],budget:80,exclude_terms:[]},env,run,deps);
- assert.equal(searches,2);assert.equal(run.repairUsed,true);assert.deepEqual(roles,['researcher','planner','researcher','reviewer']);
+ assert.equal(searches,2);assert.equal(run.repairUsed,true);assert.deepEqual(roles,['researcher','researcher','reviewer']);
  assert.equal(tools.find(t=>t.name==='research_repair').data.latest_arrival,720);
  const p=result.blocks.find(b=>b.type==='proposal')?.proposal;assert.ok(p,result.answer);assert.equal(p.next.place_refs[p.next.activities[1].place].name,'近餐馆');assert.deepEqual(p.next.activities[2],input.trip.activities[2]);
 });

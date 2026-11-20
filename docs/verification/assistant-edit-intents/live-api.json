@@ -1,0 +1,346 @@
+{
+  "at": "2026-11-20T08:39:47.825Z",
+  "environment": "local preview, real DeepSeek and AMap; synthetic acceptance trips",
+  "cases": [
+    {
+      "case": "original-add-first-turn",
+      "question": "在成都天府丽都喜来登饭店附近找一家咖啡馆，加在酒店之后、人民公园之前。保留现有三个地点及其停留时长，先给调整预览，不要直接修改行程",
+      "answer": "已经把第 1 天的完整安排一起比较。推荐的 良木缘咖啡西餐(文殊院店) 已放进预览。看看这个调整是否合适。",
+      "operation": "add",
+      "status": "preview",
+      "after": [
+        {
+          "id": "qa-0",
+          "place": "amap-B001C05WLJ",
+          "name": "天府丽都喜来登饭店",
+          "start": 600,
+          "end": 630,
+          "duration": 30,
+          "time": "10:00–10:30"
+        },
+        {
+          "id": "a2e5b54a-8b6f-41bb-ab2c-b1dda7e205f2",
+          "place": "amap-B0FFJV2W8L",
+          "name": "良木缘咖啡西餐(文殊院店)",
+          "start": 638,
+          "end": 668,
+          "duration": 30,
+          "time": "10:38–11:08"
+        },
+        {
+          "id": "qa-1",
+          "place": "amap-B001C7X8QA",
+          "name": "人民公园",
+          "start": 687,
+          "end": 747,
+          "duration": 60,
+          "time": "11:27–12:27"
+        },
+        {
+          "id": "qa-2",
+          "place": "amap-B001C7YCM4",
+          "name": "宽窄巷子景区",
+          "start": 762,
+          "end": 822,
+          "duration": 60,
+          "time": "12:42–13:42"
+        }
+      ],
+      "model_calls": 3
+    },
+    {
+      "case": "add-20分钟",
+      "question": "在这家酒店附近找一家咖啡馆，安排在酒店之后，咖啡馆停留20分钟。酒店本身的停留不要改",
+      "answer": "已经把第 1 天的完整安排一起比较。推荐的 瑞幸咖啡(数字金融大厦店) 已放进预览。看看这个调整是否合适。",
+      "operation": "add",
+      "status": "preview",
+      "after": [
+        {
+          "id": "qa-0",
+          "place": "amap-B001C05WLJ",
+          "name": "天府丽都喜来登饭店",
+          "start": 600,
+          "end": 630,
+          "duration": 30,
+          "time": "10:00–10:30"
+        },
+        {
+          "id": "2bbba12a-50e6-4fee-b27e-7b156c2e87e3",
+          "place": "amap-B0HRJ6K9FW",
+          "name": "瑞幸咖啡(数字金融大厦店)",
+          "start": 638,
+          "end": 658,
+          "duration": 20,
+          "time": "10:38–10:58"
+        },
+        {
+          "id": "qa-1",
+          "place": "amap-B001C7X8QA",
+          "name": "人民公园",
+          "start": 678,
+          "end": 738,
+          "duration": 60,
+          "time": "11:18–12:18"
+        },
+        {
+          "id": "qa-2",
+          "place": "amap-B001C7YCM4",
+          "name": "宽窄巷子景区",
+          "start": 754,
+          "end": 814,
+          "duration": 60,
+          "time": "12:34–13:34"
+        }
+      ],
+      "model_calls": 3
+    },
+    {
+      "case": "add-半小时",
+      "question": "在这家酒店附近找一家咖啡馆，安排在酒店之后，咖啡馆停留半小时。酒店本身的停留不要改",
+      "answer": "已经把第 1 天的完整安排一起比较。推荐的 良木缘咖啡西餐(文殊院店) 已放进预览。看看这个调整是否合适。",
+      "operation": "add",
+      "status": "preview",
+      "after": [
+        {
+          "id": "qa-0",
+          "place": "amap-B001C05WLJ",
+          "name": "天府丽都喜来登饭店",
+          "start": 600,
+          "end": 630,
+          "duration": 30,
+          "time": "10:00–10:30"
+        },
+        {
+          "id": "483cfcab-98b9-474e-9f5e-0e13c6f820b9",
+          "place": "amap-B0FFJV2W8L",
+          "name": "良木缘咖啡西餐(文殊院店)",
+          "start": 638,
+          "end": 668,
+          "duration": 30,
+          "time": "10:38–11:08"
+        },
+        {
+          "id": "qa-1",
+          "place": "amap-B001C7X8QA",
+          "name": "人民公园",
+          "start": 687,
+          "end": 747,
+          "duration": 60,
+          "time": "11:27–12:27"
+        },
+        {
+          "id": "qa-2",
+          "place": "amap-B001C7YCM4",
+          "name": "宽窄巷子景区",
+          "start": 762,
+          "end": 822,
+          "duration": 60,
+          "time": "12:42–13:42"
+        }
+      ],
+      "model_calls": 3
+    },
+    {
+      "case": "explicit-replace",
+      "question": "把第1天的断桥残雪换成西湖文化广场。其他地点、顺序和各站停留时长保留，必要时重算后续交通和时间。先给预览，不要直接保存",
+      "answer": "需要确定这次替换成的具体地点。请选择下面的一项（也可说第一个）；原有位置与停留要求会保留。",
+      "operation": "replace",
+      "status": "awaiting_place",
+      "after": null,
+      "model_calls": 1
+    },
+    {
+      "case": "select-first-plaza",
+      "question": "第一个",
+      "answer": "已经把第 1 天的完整安排一起比较。推荐的 西湖文化广场 已放进预览。看看这个调整是否合适。",
+      "operation": "replace",
+      "status": "preview",
+      "after": [
+        {
+          "id": "qa-0",
+          "place": "amap-B023B02841",
+          "name": "武林广场",
+          "start": 570,
+          "end": 600,
+          "duration": 30,
+          "time": "09:30–10:00"
+        },
+        {
+          "id": "qa-1",
+          "place": "amap-B023B0BIT8",
+          "name": "西湖文化广场",
+          "start": 613,
+          "end": 673,
+          "duration": 60,
+          "time": "10:13–11:13"
+        },
+        {
+          "id": "qa-2",
+          "place": "amap-B023B15DKJ",
+          "name": "浙江自然博物院",
+          "start": 674,
+          "end": 734,
+          "duration": 60,
+          "time": "11:14–12:14"
+        }
+      ],
+      "model_calls": 2
+    },
+    {
+      "case": "negated-replacement",
+      "question": "我不想去断桥残雪了，请在武林广场到浙江自然博物院杭州馆这一带找一个适合短暂停留的地方替换它。其他安排尽量保持，先让我看看候选或调整预览。",
+      "answer": "已经把第 1 天的完整安排一起比较。推荐的 浙江展览馆 已放进预览。看看这个调整是否合适。",
+      "operation": "replace",
+      "status": "preview",
+      "after": [
+        {
+          "id": "qa-0",
+          "place": "amap-B023B02841",
+          "name": "武林广场",
+          "start": 570,
+          "end": 600,
+          "duration": 30,
+          "time": "09:30–10:00"
+        },
+        {
+          "id": "qa-1",
+          "place": "amap-B0FFLLGM12",
+          "name": "浙江展览馆",
+          "start": 607,
+          "end": 667,
+          "duration": 60,
+          "time": "10:07–11:07"
+        },
+        {
+          "id": "qa-2",
+          "place": "amap-B023B15DKJ",
+          "name": "浙江自然博物院",
+          "start": 680,
+          "end": 740,
+          "duration": 60,
+          "time": "11:20–12:20"
+        }
+      ],
+      "model_calls": 3
+    },
+    {
+      "case": "impossible-add",
+      "question": "南京博物院结束后，我还想新增玄武湖公园，并在那里停留2小时。博物院原有停留、返程车票和30分钟返程缓冲都不要改。请检查是否可行；如果不行，说清楚冲突在哪里，先不要修改行程。",
+      "answer": "这次调整无法满足时间或路线要求：南京南站 预计 15:46 到达，最晚到达须 13:00 到达，晚 166 分钟。原行程没有改变。可以取消这次调整，或缩短新地点停留后重新核算；车票、缓冲和原有停留不会自动改变。",
+      "operation": "add",
+      "status": "conflict",
+      "after": null,
+      "model_calls": 1
+    },
+    {
+      "case": "explain-options",
+      "question": "那有哪些条件可以由我选择调整？先列出来，不要替我改。",
+      "answer": "这次调整无法满足时间或路线要求：南京南站 预计 15:46 到达，最晚到达须 13:00 到达，晚 166 分钟。原行程没有改变。可以取消这次调整，或缩短新地点停留后重新核算；车票、缓冲和原有停留不会自动改变。\n\n可以选择：\n1. 取消这次新增或替换，保留原计划。\n2. 缩短新地点的停留，再重新核算路线。\n3. 如果你愿意改变原有安排，请明确告诉我要调整哪一站或哪项时间。\n\n车票、缓冲和原有停留不会自动修改。",
+      "operation": "add",
+      "status": "conflict",
+      "after": null,
+      "model_calls": 0
+    },
+    {
+      "case": "cancel-pending",
+      "question": "保持原返程安排，取消这次新增，原行程不变。",
+      "answer": "已取消这次待处理的调整，原行程没有改变。",
+      "operation": null,
+      "status": "cancelled",
+      "after": null,
+      "model_calls": 0
+    },
+    {
+      "case": "wording-variant",
+      "question": "酒店原来停留30分钟不要改，在酒店后面加一家咖啡馆，咖啡馆待20分钟，其他地点都保留，先预览。",
+      "answer": "已经把第 1 天的完整安排一起比较。推荐的 星巴克(倍特店) 已放进预览。看看这个调整是否合适。",
+      "operation": "add",
+      "status": "preview",
+      "after": [
+        {
+          "id": "qa-0",
+          "place": "amap-B001C05WLJ",
+          "name": "天府丽都喜来登饭店",
+          "start": 600,
+          "end": 630,
+          "duration": 30,
+          "time": "10:00–10:30"
+        },
+        {
+          "id": "55490f78-f27b-4eaa-bc31-4450977c9aa4",
+          "place": "amap-B001C7WDFH",
+          "name": "星巴克(倍特店)",
+          "start": 638,
+          "end": 658,
+          "duration": 20,
+          "time": "10:38–10:58"
+        },
+        {
+          "id": "qa-1",
+          "place": "amap-B001C7X8QA",
+          "name": "人民公园",
+          "start": 680,
+          "end": 740,
+          "duration": 60,
+          "time": "11:20–12:20"
+        },
+        {
+          "id": "qa-2",
+          "place": "amap-B001C7YCM4",
+          "name": "宽窄巷子景区",
+          "start": 754,
+          "end": 814,
+          "duration": 60,
+          "time": "12:34–13:34"
+        }
+      ],
+      "model_calls": 3
+    },
+    {
+      "case": "wording-variant",
+      "question": "找一家酒店附近的咖啡馆，放在人民公园前面，停留半小时，别改酒店的时间。",
+      "answer": "已经把第 1 天的完整安排一起比较。推荐的 星巴克(倍特店) 已放进预览。看看这个调整是否合适。",
+      "operation": "add",
+      "status": "preview",
+      "after": [
+        {
+          "id": "qa-0",
+          "place": "amap-B001C05WLJ",
+          "name": "天府丽都喜来登饭店",
+          "start": 600,
+          "end": 630,
+          "duration": 30,
+          "time": "10:00–10:30"
+        },
+        {
+          "id": "8b2aa1cd-a740-4da2-9560-c0c188ef6b9b",
+          "place": "amap-B001C7WDFH",
+          "name": "星巴克(倍特店)",
+          "start": 638,
+          "end": 668,
+          "duration": 30,
+          "time": "10:38–11:08"
+        },
+        {
+          "id": "qa-1",
+          "place": "amap-B001C7X8QA",
+          "name": "人民公园",
+          "start": 690,
+          "end": 750,
+          "duration": 60,
+          "time": "11:30–12:30"
+        },
+        {
+          "id": "qa-2",
+          "place": "amap-B001C7YCM4",
+          "name": "宽窄巷子景区",
+          "start": 765,
+          "end": 825,
+          "duration": 60,
+          "time": "12:45–13:45"
+        }
+      ],
+      "model_calls": 4
+    }
+  ]
+}
