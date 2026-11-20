@@ -1,0 +1,748 @@
+{
+  "content_type": "application/x-ndjson; charset=utf-8",
+  "first_answer_ms": 10737.19999998808,
+  "first_progress_ms": 862.6999999880791,
+  "http_status": 200,
+  "id": "resort-ticket",
+  "input": {
+    "conversation_id": "browser-audit-resort-ticket-1795165196877",
+    "day": 1,
+    "exclude_ids": [],
+    "memory": {
+      "history": [],
+      "items": [],
+      "revision": 0,
+      "summary": []
+    },
+    "question": "票价信息",
+    "recent_places": [],
+    "scope": {
+      "name": "广州长隆旅游度假区",
+      "place_id": "B0FFFYPEE9",
+      "type": "place"
+    },
+    "trip": {
+      "activities": [],
+      "budget": 600,
+      "budget_scope": "per_person_excluding_intercity",
+      "city": "广州",
+      "currency": "CNY",
+      "date_source": "user_confirmed",
+      "day": 1,
+      "days": [
+        {
+          "date": "2026-11-21",
+          "day": 1,
+          "end": null,
+          "start": 540
+        }
+      ],
+      "expenses": [],
+      "favorites": [],
+      "id": "3b3df10f-d55e-46f1-a9f4-89c6776778cc",
+      "paid": [],
+      "party": 2,
+      "place_refs": {},
+      "route_source": "amap",
+      "schema": 2,
+      "timezone": "Asia/Shanghai",
+      "title": "广州 · 1天行程",
+      "version": 1
+    }
+  },
+  "local_implementation_commit": "9c1d4fc7c205f03cab6487e6230e7f6c47736467",
+  "mode": "live_deployed_browser_fetch",
+  "progress": [
+    {
+      "event": {
+        "label": "已收到你的问题",
+        "type": "progress"
+      },
+      "ms": 862.6999999880791
+    },
+    {
+      "event": {
+        "label": "已收到，正在查看相关资料",
+        "type": "progress"
+      },
+      "ms": 2442.100000023842
+    },
+    {
+      "event": {
+        "label": "正在读取旅游平台的景点与票务页面",
+        "type": "progress"
+      },
+      "ms": 2442.100000023842
+    },
+    {
+      "event": {
+        "label": "平台资料不足，正在补查场馆栏目与相关公告",
+        "type": "progress"
+      },
+      "ms": 3016.100000023842
+    },
+    {
+      "event": {
+        "label": "正在整理与你的问题相关的答案",
+        "type": "progress"
+      },
+      "ms": 5727.100000023842
+    },
+    {
+      "event": {
+        "label": "正在核对价格、规则或关键条件",
+        "type": "progress"
+      },
+      "ms": 7941.800000011921
+    }
+  ],
+  "result": {
+    "answer": "目前没有查到广州长隆旅游度假区在2026年11月21日的有效票价信息，因此**当前票价尚未确认**。高德地点资料只提供了地址（汉溪大道东299号）、评分4.8和电话020-84780333、020-39932888，没有票种、价格或适用条件 [amap-place]。\n\n长隆度假区各园区通常需分别购票，但具体分几个园区、各园区2026年11月21日（周六）在售的票种、价格及适用条件尚未确认；建议通过长隆官方渠道或拨打园区电话020-84780333、020-39932888，按目标园区和具体日期查询。[amap-place]",
+    "articles": [],
+    "blocks": [],
+    "evidence_session": "[session omitted]",
+    "evidence_summary": {
+      "claims": 6,
+      "excluded_count": 0,
+      "gaps": [
+        {
+          "claim_ids": [],
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "topic": "ticket"
+        }
+      ],
+      "version": "research-evidence/1.4.0"
+    },
+    "links": [
+      {
+        "hint": "尝试调起；也可按网页引导继续",
+        "kind": "map_app",
+        "label": "高德App打开",
+        "url": "https://uri.amap.com/poidetail?poiid=B0FFFYPEE9&src=manxing&callnative=1"
+      },
+      {
+        "hint": "网页后备，平台可能要求验证",
+        "kind": "map_web",
+        "label": "高德网页",
+        "url": "https://uri.amap.com/poidetail?poiid=B0FFFYPEE9&src=manxing&callnative=0"
+      }
+    ],
+    "memory_revision": 0,
+    "observability": {
+      "elapsed_ms": 9876,
+      "evidence_cache": {
+        "events": [
+          {
+            "kind": "place",
+            "reason": "not_cached",
+            "status": "miss"
+          },
+          {
+            "kind": "evidence",
+            "reason": "not_cached",
+            "status": "miss"
+          },
+          {
+            "kind": "draft",
+            "reason": "not_cached",
+            "status": "miss"
+          }
+        ],
+        "hits": 0,
+        "misses": 3,
+        "persistence": "ephemeral",
+        "scope": "server_conversation",
+        "session": "new_session"
+      },
+      "first_content_ms": 9876,
+      "first_progress_ms": 1540,
+      "model": "deepseek-flash",
+      "route": "standard:selected_place",
+      "skill_version": "travel-skills/1.6.0",
+      "trace": [
+        {
+          "attempt": 1,
+          "path": "/v5/place/detail",
+          "provider": "amap"
+        },
+        {
+          "input": {
+            "city": "广州",
+            "provider_id": "B0FFFYPEE9"
+          },
+          "milliseconds": 1540,
+          "status": "ok",
+          "tool": "get_place_details"
+        },
+        {
+          "milliseconds": 0,
+          "phase": "base_evidence",
+          "start_ms": 0,
+          "status": "ok"
+        },
+        {
+          "milliseconds": 0,
+          "phase": "evidence_selection",
+          "start_ms": 0,
+          "status": "ok"
+        },
+        {
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "milliseconds": 714,
+          "status": "ok",
+          "tool": "research_web"
+        },
+        {
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "milliseconds": 591,
+          "status": "ok",
+          "tool": "research_web"
+        },
+        {
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "milliseconds": 1337,
+          "status": "unavailable",
+          "tool": "research_web"
+        },
+        {
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "milliseconds": 327,
+          "status": "ok",
+          "tool": "research_web"
+        },
+        {
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "milliseconds": 654,
+          "status": "ok",
+          "tool": "research_web"
+        },
+        {
+          "milliseconds": 3442,
+          "phase": "web_supplement",
+          "reason": "official_facts",
+          "start_ms": 0,
+          "status": "ok",
+          "topics": [
+            "ticket"
+          ]
+        },
+        {
+          "milliseconds": 0,
+          "phase": "evidence_selection",
+          "start_ms": 3442,
+          "status": "ok"
+        },
+        {
+          "finish_reason": "stop",
+          "first_token_ms": 363,
+          "milliseconds": 2316,
+          "model": "deepseek-flash",
+          "role": "researcher",
+          "skill": "travel-skills/1.6.0",
+          "status": "ok",
+          "usage": {
+            "completion_tokens": 222,
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 220,
+            "prompt_tokens": 2396,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "total_tokens": 2618
+          }
+        },
+        {
+          "finish_reason": "stop",
+          "first_token_ms": null,
+          "milliseconds": 2578,
+          "model": "deepseek-flash",
+          "role": "researcher_review",
+          "skill": "travel-skills/1.6.0",
+          "status": "ok",
+          "usage": {
+            "completion_tokens": 272,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 467,
+            "prompt_tokens": 1363,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "total_tokens": 1635
+          }
+        },
+        {
+          "milliseconds": 4894,
+          "phase": "writer",
+          "start_ms": 3442,
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "cache_hit_tokens": 3072,
+        "input_tokens": 3759,
+        "model_calls": 2,
+        "output_tokens": 494,
+        "provider_calls": 1,
+        "supplier_calls": 0,
+        "tool_calls": 6,
+        "web_calls": 5
+      }
+    },
+    "ok": true,
+    "phase_timings": [
+      {
+        "milliseconds": 0,
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "status": "ok"
+      },
+      {
+        "milliseconds": 0,
+        "phase": "evidence_selection",
+        "start_ms": 0,
+        "status": "ok"
+      },
+      {
+        "milliseconds": 3442,
+        "phase": "web_supplement",
+        "reason": "official_facts",
+        "start_ms": 0,
+        "status": "ok",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "milliseconds": 0,
+        "phase": "evidence_selection",
+        "start_ms": 3442,
+        "status": "ok"
+      },
+      {
+        "milliseconds": 4894,
+        "phase": "writer",
+        "start_ms": 3442,
+        "status": "ok"
+      }
+    ],
+    "place": {
+      "address": "汉溪大道东299号",
+      "average_spend": null,
+      "category": "风景名胜;风景名胜;国家级景点",
+      "children": [
+        {
+          "location": "113.329649,23.004795",
+          "name": "长隆旅游度假区P12停车场",
+          "provider_id": "B0FFL2Z9XL",
+          "typecode": "150905"
+        },
+        {
+          "location": "113.323525,22.998525",
+          "name": "长隆旅游度假区5号停车场",
+          "provider_id": "B0M3ZZ806G",
+          "typecode": "150904"
+        }
+      ],
+      "city": "广州市",
+      "city_code": "020",
+      "city_match": true,
+      "content": {
+        "external_links": [
+          {
+            "hint": "尝试调起；也可按网页引导继续",
+            "kind": "map_app",
+            "label": "高德App打开",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFFYPEE9&src=manxing&callnative=1"
+          },
+          {
+            "hint": "网页后备，平台可能要求验证",
+            "kind": "map_web",
+            "label": "高德网页",
+            "url": "https://uri.amap.com/poidetail?poiid=B0FFFYPEE9&src=manxing&callnative=0"
+          }
+        ],
+        "facts": [],
+        "missing": [
+          "此地点尚未建立经核验的官方事实；请查询官方入口或联系场所"
+        ],
+        "questions": [
+          "有什么特色？",
+          "附近有什么值得逛的？",
+          "大概逛多久？",
+          "怎么过去？"
+        ],
+        "rating": {
+          "checked_at": "2026-11-20T08:59:59.042Z",
+          "count": null,
+          "provider": "高德地图",
+          "scale_max": 5,
+          "source_url": "https://uri.amap.com/poidetail?poiid=B0FFFYPEE9&src=manxing&callnative=0",
+          "value": 4.8
+        },
+        "reviews": {
+          "items": [],
+          "message": "真实评论尚未接通；可到平台查看，平台外链不代表本应用已取得评论。",
+          "status": "unsupported"
+        },
+        "sources": [],
+        "status": "not_verified",
+        "summary": null
+      },
+      "distance_m": null,
+      "district": "番禺区",
+      "indoor": {
+        "floor": null,
+        "name": null
+      },
+      "location": {
+        "coordinate_system": "GCJ-02",
+        "latitude": 23.002063,
+        "longitude": 113.322768
+      },
+      "missing_fields": [
+        "average_spend",
+        "ticket_price",
+        "website"
+      ],
+      "name": "广州长隆旅游度假区",
+      "navigation": {
+        "entrance": "113.32352,22.999569",
+        "exit": null
+      },
+      "opening_date": "2026-11-20",
+      "opening_hours": "24小时营业",
+      "opening_today": "24小时营业",
+      "opening_week": "周一至周日 00:00-24:00",
+      "parent_id": null,
+      "phone": "020-84780333;020-39932888",
+      "photos": [
+        {
+          "title": "",
+          "url": "https://img.alicdn.com/imgextra/i1/O1CN01YhAmdM1Wdwqldq7ar_!!6000000002812-2-tps-808-816.png"
+        }
+      ],
+      "provider": "amap",
+      "provider_id": "B0FFFYPEE9",
+      "rating": 4.8,
+      "source": {
+        "api": "POI v5",
+        "attribution": "高德地图",
+        "fetched_at": "2026-11-20T08:59:59.042Z",
+        "provider": "高德地图",
+        "storage_policy": "session_only_refresh_on_reopen",
+        "url": "https://lbs.amap.com/api/webservice/guide/api-advanced/newpoisearch"
+      },
+      "tags": null,
+      "ticket_price": null,
+      "typecode": "110202",
+      "website": null
+    },
+    "research_status": {
+      "articles": [],
+      "errors": [
+        {
+          "code": "no_matching_content",
+          "stage": "web"
+        }
+      ],
+      "research_reason": "basis_verification",
+      "sources": []
+    },
+    "routing": {
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "domain": "attraction",
+      "evidence_mode": "live",
+      "initial_providers": [],
+      "official_facts": true,
+      "required_topics": [
+        "ticket"
+      ],
+      "secondary_provider": null,
+      "strategy": "domain",
+      "supplement": {
+        "provider": null,
+        "reason": "no_complementary_provider",
+        "status": "not_needed",
+        "topics": []
+      },
+      "version": "supplier-routing/2.1.0"
+    },
+    "sources": [
+      {
+        "checked_at": "2026-11-20T08:59:59.042Z",
+        "id": "amap-place",
+        "kind": "platform_fields",
+        "label": "广州长隆旅游度假区 · 高德地图",
+        "provider": "amap",
+        "url": "https://uri.amap.com/poidetail?poiid=B0FFFYPEE9&src=manxing&callnative=0"
+      }
+    ],
+    "supplier_results": [],
+    "task": {
+      "anchor": null,
+      "answer_kind": "policy",
+      "change_choices": false,
+      "day": 1,
+      "exclude_terms": [],
+      "intent": "place",
+      "keyword": "",
+      "kinds": [],
+      "mode": "walking",
+      "operation": "reorder",
+      "scope": "nearby",
+      "topics": [
+        "ticket"
+      ]
+    },
+    "trace": {
+      "calls": [
+        {
+          "composition_calls": 1,
+          "composition_milliseconds": 2316,
+          "draft_cache_hit": false,
+          "material_selection": {
+            "expired": 0,
+            "irrelevant": 0,
+            "selected": 0,
+            "total": 6
+          },
+          "milliseconds": 4894,
+          "model_calls": 2,
+          "official_checks": [],
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "review": {
+            "contact_corrections": 0,
+            "edited_paragraphs": 1,
+            "milliseconds": 2578,
+            "model_calls": 1,
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims",
+              "missing_citations"
+            ],
+            "reviewed_paragraphs": 2,
+            "syntax_repaired": false,
+            "total_paragraphs": 2,
+            "usage": {
+              "completion_tokens": 272,
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 467,
+              "prompt_tokens": 1363,
+              "prompt_tokens_details": {
+                "cached_tokens": 896
+              },
+              "total_tokens": 1635
+            },
+            "validation_failures": [],
+            "version": "answer-evidence-review/2.0.0"
+          },
+          "role": "researcher",
+          "skill_version": "travel-skills/1.6.0",
+          "syntax_repaired": false,
+          "usage": {
+            "completion_tokens": 222,
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 220,
+            "prompt_tokens": 2396,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "total_tokens": 2618
+          }
+        }
+      ],
+      "composition_calls": 1,
+      "composition_milliseconds": 2316,
+      "draft_cache_hit": false,
+      "material_selection": {
+        "expired": 0,
+        "irrelevant": 0,
+        "selected": 0,
+        "total": 6
+      },
+      "milliseconds": 4894,
+      "model_calls": 2,
+      "official_checks": [],
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "review": {
+        "contact_corrections": 0,
+        "edited_paragraphs": 1,
+        "milliseconds": 2578,
+        "model_calls": 1,
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "missing_citations"
+        ],
+        "reviewed_paragraphs": 2,
+        "syntax_repaired": false,
+        "total_paragraphs": 2,
+        "usage": {
+          "completion_tokens": 272,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 467,
+          "prompt_tokens": 1363,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1635
+        },
+        "validation_failures": [],
+        "version": "answer-evidence-review/2.0.0"
+      },
+      "role": "researcher",
+      "skill_version": "travel-skills/1.6.0",
+      "syntax_repaired": false,
+      "usage": {
+        "completion_tokens": 222,
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 220,
+        "prompt_tokens": 2396,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "total_tokens": 2618
+      }
+    },
+    "visit_date": "2026-11-21",
+    "writer_trace": {
+      "calls": [
+        {
+          "composition_calls": 1,
+          "composition_milliseconds": 2316,
+          "draft_cache_hit": false,
+          "material_selection": {
+            "expired": 0,
+            "irrelevant": 0,
+            "selected": 0,
+            "total": 6
+          },
+          "milliseconds": 4894,
+          "model_calls": 2,
+          "official_checks": [],
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "review": {
+            "contact_corrections": 0,
+            "edited_paragraphs": 1,
+            "milliseconds": 2578,
+            "model_calls": 1,
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims",
+              "missing_citations"
+            ],
+            "reviewed_paragraphs": 2,
+            "syntax_repaired": false,
+            "total_paragraphs": 2,
+            "usage": {
+              "completion_tokens": 272,
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 467,
+              "prompt_tokens": 1363,
+              "prompt_tokens_details": {
+                "cached_tokens": 896
+              },
+              "total_tokens": 1635
+            },
+            "validation_failures": [],
+            "version": "answer-evidence-review/2.0.0"
+          },
+          "role": "researcher",
+          "skill_version": "travel-skills/1.6.0",
+          "syntax_repaired": false,
+          "usage": {
+            "completion_tokens": 222,
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 220,
+            "prompt_tokens": 2396,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "total_tokens": 2618
+          }
+        }
+      ],
+      "composition_calls": 1,
+      "composition_milliseconds": 2316,
+      "draft_cache_hit": false,
+      "material_selection": {
+        "expired": 0,
+        "irrelevant": 0,
+        "selected": 0,
+        "total": 6
+      },
+      "milliseconds": 4894,
+      "model_calls": 2,
+      "official_checks": [],
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "review": {
+        "contact_corrections": 0,
+        "edited_paragraphs": 1,
+        "milliseconds": 2578,
+        "model_calls": 1,
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "missing_citations"
+        ],
+        "reviewed_paragraphs": 2,
+        "syntax_repaired": false,
+        "total_paragraphs": 2,
+        "usage": {
+          "completion_tokens": 272,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 467,
+          "prompt_tokens": 1363,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1635
+        },
+        "validation_failures": [],
+        "version": "answer-evidence-review/2.0.0"
+      },
+      "role": "researcher",
+      "skill_version": "travel-skills/1.6.0",
+      "syntax_repaired": false,
+      "usage": {
+        "completion_tokens": 222,
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 220,
+        "prompt_tokens": 2396,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "total_tokens": 2618
+      }
+    }
+  },
+  "started_at": "2026-11-20T08:59:57.055Z",
+  "task": {
+    "city": "广州",
+    "id": "resort-ticket",
+    "name": "广州长隆旅游度假区",
+    "provider_id": "B0FFFYPEE9",
+    "question": "票价信息",
+    "reason": "截图度假区复现",
+    "topic": "ticket"
+  },
+  "total_ms": 10742.30000001192
+}

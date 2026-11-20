@@ -1,5 +1,11 @@
 # Verification
 
+## 最新补充：长隆流程审计仍未通过（2026-11-20）
+
+本地度假区完整查询已执行2次Search＋3次Fetch，但最终0篇网页进入答案；线上Sites v28相同问题／地点／访问日复现5次web调用、10.742秒，只返回高德资料。不是未调用搜索。核心断点是名称窗口匹配、官网线索未保留、官网直读依赖既有绑定，以及缺少按园区／商品／票种／日期的字段级互补。具体野生动物世界对照1.664秒输出14行票价，但串入其他园区商品，仍属CRITICAL错误。人工URL对照与离线别称回放只定位问题，不计为自动检索成功。
+
+[实际流程图与根因](../../../docs/research/chimelong-query-flow-2026-11-20.md) · [证据与耗时](../../../docs/verification/chimelong-query-flow-2026-11-20/README.md)。本轮没有产品代码变更、新接口或部署；旧验收任务不因此变成通过，修复保持待完成。
+
 ## 当前结论：五城市留出审计发现CRITICAL问题（2026-11-18）
 
 使用`official-place-research`已有规格重新审计。完整应用入口15次真实调用及3次部署版浏览器API复测完成；**泛化验收不通过，不应按下方历史结论归档为全面验证通过**。本轮只测试和记录，没有产品修复或新部署。[详细调研](../../../docs/research/attraction-generalization-2026-11-18.md) · [证据目录](../../../docs/verification/attraction-generalization-2026-11-18/README.md)
