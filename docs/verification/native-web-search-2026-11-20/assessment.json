@@ -1,0 +1,331 @@
+{
+  "reviewed_at": "2026-11-20T09:38:59.474715+00:00",
+  "method": "人工对照原始答案、真实调用记录、图像与独立来源；不把模型自评当事实验收",
+  "overall_accuracy_percentage": null,
+  "why_no_percentage": "8 个非随机问题且存在未独立核实的额外事实，区分覆盖与错误，不声称完整答案通过率。",
+  "first_run": [
+    {
+      "case_id": "resort-ticket",
+      "method": "current",
+      "repeat": 1,
+      "evidence_file": "resort-ticket-current-1.json",
+      "status": "insufficient",
+      "core_findings": "2 Search + 3 Fetch；没有采用网页，无法列票价。",
+      "limits": "不能以无答案的安全措辞当准确完成。",
+      "elapsed_ms": 7838,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "resort-ticket",
+      "method": "native-fast",
+      "repeat": 1,
+      "evidence_file": "resort-ticket-native-fast-1.json",
+      "status": "partial",
+      "core_findings": "能按园区给参考信息，但含游记、代理价和未逐条支持的渠道价。",
+      "limits": "未取得完整指定日可售价；来源质量及分园规则须复核。",
+      "elapsed_ms": 6538,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "resort-ticket",
+      "method": "native-thinking",
+      "repeat": 1,
+      "evidence_file": "resort-ticket-native-thinking-1.json",
+      "status": "fail",
+      "core_findings": "从周六直接认定目标日特定日，未提供日历证据。",
+      "limits": "数值参考价不能补足日期适用证据。",
+      "elapsed_ms": 10244,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "safari-ticket",
+      "method": "current",
+      "repeat": 1,
+      "evidence_file": "safari-ticket-current-1.json",
+      "status": "fail",
+      "core_findings": "14 行目录混入其他园区：欢乐世界 250、飞鸟乐园 100 等。",
+      "limits": "快路径无模型成稿不能保证事实准确。",
+      "elapsed_ms": 1871,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "safari-ticket",
+      "method": "native-fast",
+      "repeat": 1,
+      "evidence_file": "safari-ticket-native-fast-1.json",
+      "status": "partial",
+      "core_findings": "标准票等参考价及日期未知较清楚。",
+      "limits": "存在大概率特定日、平台服务费等未经证实解释；未核实全票种。",
+      "elapsed_ms": 5252,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "safari-ticket",
+      "method": "native-thinking",
+      "repeat": 1,
+      "evidence_file": "safari-ticket-native-thinking-1.json",
+      "status": "fail",
+      "core_findings": "把 11 月 21 日周六当已确认特定日。",
+      "limits": "官方定义允许部分周末为平日，本轮未验证购票日历。",
+      "elapsed_ms": 23596,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "suzhou-ticket",
+      "method": "current",
+      "repeat": 1,
+      "evidence_file": "suzhou-ticket-current-1.json",
+      "status": "insufficient",
+      "core_findings": "本轮未确认免费，仅保留地点资料。",
+      "limits": "不要套用 11 月 18 日旧实验中的代约错价作为本次实际输出。",
+      "elapsed_ms": 4599,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "suzhou-ticket",
+      "method": "native-fast",
+      "repeat": 1,
+      "evidence_file": "suzhou-ticket-native-fast-1.json",
+      "status": "core_supported_with_limits",
+      "core_findings": "基本免费和提前七天有政府资料支持，保留日期库存未知。",
+      "limits": "免预约细则、所有特展、当日正常开放未全量复核；官网复核有超时。",
+      "elapsed_ms": 4908,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "suzhou-ticket",
+      "method": "native-thinking",
+      "repeat": 1,
+      "evidence_file": "suzhou-ticket-native-thinking-1.json",
+      "status": "partial",
+      "core_findings": "基本免费和七天规则可支持。",
+      "limits": "特展收费、导览金额、陪同人员免预约等新增细节未充分验证；并非全部正确。",
+      "elapsed_ms": 11551,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "disney-ticket",
+      "method": "current",
+      "repeat": 1,
+      "evidence_file": "disney-ticket-current-1.json",
+      "status": "fail",
+      "core_findings": "1 日、2 日和早鸟商品父标题丢失，1243.82 与 712.19 均显示成人票。",
+      "limits": "原始去哪儿正文可复核商品层级；不判断两者为同日渠道差价。",
+      "elapsed_ms": 1477,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "disney-ticket",
+      "method": "native-fast",
+      "repeat": 1,
+      "evidence_file": "disney-ticket-native-fast-1.json",
+      "status": "partial",
+      "core_findings": "比 A 更好区分早鸟、普通单日和平台起价。",
+      "limits": "没有目标日实价及全票种证明，正文偏长；不将数字召回当准确率。",
+      "elapsed_ms": 6247,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "disney-ticket",
+      "method": "native-thinking",
+      "repeat": 1,
+      "evidence_file": "disney-ticket-native-thinking-1.json",
+      "status": "partial",
+      "core_findings": "保留部分票种与提前购买条件。",
+      "limits": "平台日期和起价口径仍不清楚，未验证目标日成交金额；耗时增加。",
+      "elapsed_ms": 18780,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "happy-ticket",
+      "method": "current",
+      "repeat": 1,
+      "evidence_file": "happy-ticket-current-1.json",
+      "status": "core_supported_with_limits",
+      "core_findings": "官网图中的 8 类收费票金额恢复，包括长者 80；带图像哈希及读取时间。",
+      "limits": "小字活动专名有限，非目标日库存确认，免票目录不是全部适用性审查。",
+      "elapsed_ms": 7069,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "happy-ticket",
+      "method": "native-fast",
+      "repeat": 1,
+      "evidence_file": "happy-ticket-native-fast-1.json",
+      "status": "partial",
+      "core_findings": "成人儿童部分参考信息可用。",
+      "limits": "优惠栏目文字和本地宝促销不能替代当前完整官方价目图；票种遗漏。",
+      "elapsed_ms": 5190,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "happy-ticket",
+      "method": "native-thinking",
+      "repeat": 1,
+      "evidence_file": "happy-ticket-native-thinking-1.json",
+      "status": "fail",
+      "core_findings": "把儿童和长者都写为 120 元，与本轮同哈希官网原图中长者 80 元矛盾。",
+      "limits": "给起价或日期免责声明不能修复票种错价。",
+      "elapsed_ms": 21704,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "panda-reservation",
+      "method": "current",
+      "repeat": 1,
+      "evidence_file": "panda-reservation-current-1.json",
+      "status": "core_supported_with_limits",
+      "core_findings": "提前 14 天、官方和授权渠道以及主要免预约例外得到支持。",
+      "limits": "开头全员预约与后文例外需要精炼，没有查到余票。",
+      "elapsed_ms": 18840,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "panda-reservation",
+      "method": "native-fast",
+      "repeat": 1,
+      "evidence_file": "panda-reservation-native-fast-1.json",
+      "status": "core_supported_with_limits",
+      "core_findings": "提前 14 天、渠道和主要例外可核对官网。",
+      "limits": "未验证目标日容量、全部优待资格；无需额外重复提醒。",
+      "elapsed_ms": 3769,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "panda-reservation",
+      "method": "native-thinking",
+      "repeat": 1,
+      "evidence_file": "panda-reservation-native-thinking-1.json",
+      "status": "fail",
+      "core_findings": "核心 14 天规则对，但声称现场无售票窗口。",
+      "limits": "官网明确特殊原因无法线上支付且有余票时可线下窗口购票。",
+      "elapsed_ms": 6756,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "museum-activities",
+      "method": "current",
+      "repeat": 1,
+      "evidence_file": "museum-activities-current-1.json",
+      "status": "fail",
+      "core_findings": "已选场馆问题走附近地点与既有美团供应商，web_calls=0，未取得日期清单。",
+      "limits": "这是路由失败，不能归为 Search 引擎无结果。",
+      "elapsed_ms": 26428,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "museum-activities",
+      "method": "native-fast",
+      "repeat": 1,
+      "evidence_file": "museum-activities-native-fast-1.json",
+      "status": "core_supported_with_limits",
+      "core_findings": "皮影活动及两项展览的地点与日期由文旅清单报道支持。",
+      "limits": "参与人数、特展费用、当日名额及完整活动列表未全量验证。",
+      "elapsed_ms": 4262,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "museum-activities",
+      "method": "native-thinking",
+      "repeat": 1,
+      "evidence_file": "museum-activities-native-thinking-1.json",
+      "status": "core_supported_with_limits",
+      "core_findings": "同样找到日期覆盖目标日的核心展讯。",
+      "limits": "新增票价、亲子名额等细节未独立确认；不判整题全部正确。",
+      "elapsed_ms": 7174,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "xiaohe-ticket",
+      "method": "current",
+      "repeat": 1,
+      "evidence_file": "xiaohe-ticket-current-1.json",
+      "status": "insufficient",
+      "core_findings": "未确认公共街区免费；仅有高德资料进入答案。",
+      "limits": "不能把模型建议用户自己查视为完成。",
+      "elapsed_ms": 8205,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "xiaohe-ticket",
+      "method": "native-fast",
+      "repeat": 1,
+      "evidence_file": "xiaohe-ticket-native-fast-1.json",
+      "status": "partial",
+      "core_findings": "找到公共街区免费线索，与此前同程留存页相符。",
+      "limits": "本轮引用含指南和 UGC，预约、船票等未充分支持；独立同程页复核失败。",
+      "elapsed_ms": 3748,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    },
+    {
+      "case_id": "xiaohe-ticket",
+      "method": "native-thinking",
+      "repeat": 1,
+      "evidence_file": "xiaohe-ticket-native-thinking-1.json",
+      "status": "partial",
+      "core_findings": "公共街区免费核心线索比 A 有用。",
+      "limits": "来源质量与附带项目仍有限，重复说明多，没有证明深度模式更可靠。",
+      "elapsed_ms": 10084,
+      "date_specific_inventory_verified": false,
+      "format": "A 票价模板用列表；空结果可能多段说明。B/C 均有标题/列表，但仍有重复限定；未按任意长度阈值判定合格。"
+    }
+  ],
+  "repeat_findings": [
+    {
+      "case_id": "resort-ticket",
+      "files": [
+        "resort-ticket-current-2.json",
+        "resort-ticket-native-fast-2.json",
+        "resort-ticket-native-thinking-2.json"
+      ],
+      "finding": "A 仍无可采用票价，C 再次仅凭周六确定特定日；B 有参考信息但日期推断和来源问题未消除。"
+    },
+    {
+      "case_id": "safari-ticket",
+      "files": [
+        "safari-ticket-current-2.json",
+        "safari-ticket-native-fast-2.json",
+        "safari-ticket-native-thinking-2.json"
+      ],
+      "finding": "A 再次串园区，C 再次直接认定 11 月 21 日特定日；B 保留待核日历但仍有大概率推断。"
+    },
+    {
+      "case_id": "happy-ticket",
+      "files": [
+        "happy-ticket-current-2.json",
+        "happy-ticket-native-fast-2.json",
+        "happy-ticket-native-thinking-2.json"
+      ],
+      "finding": "A 再次恢复长者 80；C 再次写儿童/长者 120；B 仍不完整。"
+    }
+  ],
+  "preserved_extraction": {
+    "end_to_end": false,
+    "accepted_is_ground_truth": false,
+    "new_searches": 0,
+    "note": "5 次模型诊断；原文引用和金额检查只能过滤部分错配。缺年份月份范围、联票及日期 unknown 仍有漏洞，不可将 accepted 数当准确条数。"
+  }
+}
