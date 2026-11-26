@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createTrip} from '../public/demo/trip.js';
-import {answerTravelQuestion as productionAnswerTravelQuestion,handleTravelAssistantRequest} from '../lib/travel-assistant.mjs';
+import {answerLegacyTravelQuestion as productionAnswerTravelQuestion,handleTravelAssistantRequest as handleRequest} from '../lib/travel-assistant.mjs';
+// Historical Coordinator/supplier fixtures exercise the isolated compatibility path.
+const handleTravelAssistantRequest=(request,env,options={})=>handleRequest(request,env,{...options,legacyTaskRouter:true});
 import {answerPlaceQuestion as productionAnswerPlaceQuestion} from '../lib/place-assistant.mjs';
 import {collectBaseEvidence,collectSupplierEvidence,supplementEvidence,writeEvidenceAnswer as productionWriteEvidenceAnswer} from '../lib/assistant-research.mjs';
 import {createPlaceDiscovery} from '../lib/place-discovery.mjs';

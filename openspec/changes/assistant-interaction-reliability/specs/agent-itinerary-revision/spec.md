@@ -30,3 +30,12 @@
 #### Scenario: Refresh accepted addition
 - **WHEN** 用户接受新增并查看地图或刷新
 - **THEN** 列表、交通、时间、地图编号和读回数据一致，不被原推荐名称标记遮盖
+
+### Requirement: Model-led tool execution
+系统 SHALL 由模型结合当前请求、正式行程和相关会话选择查询与预览工具，不再通过关键词覆盖模型决定的操作。工具只读或生成预览；正式保存仍由用户接受后完成。
+#### Scenario: Introduce after a saved change
+- **WHEN** 新增已经保存后用户问地点介绍
+- **THEN** 回答介绍，不继承旧新增操作，不再要求重选原起点
+#### Scenario: Optimize modes and fixed appointments
+- **WHEN** 用户优化有手动／车票时限的当天路线
+- **THEN** 保留地点、停留、交通方式及真实时限，复算完整当天并给预览；无更好方案不虚称节省

@@ -24,6 +24,8 @@ export function showChatRoute(block){
 }
 export function markChatPlaces(places, origin) {
     if (!places.length) return;
+    const planned=new Set((view?.rows||[]).map(a=>view.places.find(p=>p.id===a.place)?.providerId));
+    places=places.filter(p=>!planned.has(p.provider_id));
     if (!map || !canvas?.isConnected) {pendingSuggestions={places,origin};return;}
     for (const marker of nearbyMarkers) map.remove(marker);
     nearbyMarkers = []; suggestionOrigin = origin;suggestionIds=new Set(places.map(p=>p.provider_id));

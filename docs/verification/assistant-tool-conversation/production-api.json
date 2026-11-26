@@ -1,0 +1,226 @@
+{
+  "at": "2026-11-26T14:12:55.835Z",
+  "base": "https://manxing-travel-workbench-jchen.rarecherry8.chatgpt.site",
+  "passed": true,
+  "accepted_version": 2,
+  "formal_accepted_marker": true,
+  "original_rows_unchanged": true,
+  "records": [
+    {
+      "label": "production-first-turn-add",
+      "question": "在成都天府丽都喜来登饭店附近找一家咖啡馆，加在酒店之后、人民公园之前，咖啡馆停留20分钟。酒店和其他点不要改，先给预览，不要保存。",
+      "answer": "已为你在酒店和人民公园之间生成一份预览草案（尚未保存）：在酒店之后插入 **良木缘咖啡西餐(文殊院店)**，停留 20 分钟。\n\n**预览后的第 1 天安排**\n- 10:00 到 10:30 天府丽都喜来登饭店（停留不变）\n- 10:33 到 10:53 良木缘咖啡西餐(文殊院店)，停留 20 分钟\n- 11:05 到 12:05 人民公园（停留 60 分钟不变）\n- 12:15 到 13:15 宽窄巷子景区（停留 60 分钟不变）\n\n整段路程的交通时间从约 23 分钟增加到约 25 分钟，只多 2 分钟。酒店、人民公园、宽窄巷子的停留时长和原有顺序都没有改动，只是人民公园和宽窄巷子往后顺延了约 22 分钟。\n\n**候选对比**\n- 良木缘咖啡西餐(文殊院店)：青龙街 27 号，评分 4.5，参考人均 90 元，09:00 到 22:00 营业，既有咖啡也有餐食。\n- 星巴克(倍特店)：青龙街 51 号，参考人均 30 元，06:45 到 21:15 营业，更适合想快进快出。\n- 去野咖啡与茶空间：顺城大街 292 号，参考人均 27 元，10:00 到 20:00 营业，距酒店稍远。\n\n如果想把其中一家换进草案，告诉我店名即可；如果你确认当前这份，点接受后才会正式保存。",
+      "status": "preview",
+      "pending": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "qa-0",
+        "before_activity_id": "qa-1",
+        "anchor_place_id": "B001C05WLJ",
+        "new_place_id": "B0FFJV2W8L",
+        "minutes": 20,
+        "trip_id": "b05c6537-adfe-4d42-b3da-3ccb30590a85",
+        "base_version": 1,
+        "status": "preview",
+        "proposal_id": "91be61a3-c8fa-40e4-a94f-6d949f33de63"
+      },
+      "cards": [
+        {
+          "provider_id": "B0FFJV2W8L",
+          "name": "良木缘咖啡西餐(文殊院店)"
+        },
+        {
+          "provider_id": "B001C7WDFH",
+          "name": "星巴克(倍特店)"
+        },
+        {
+          "provider_id": "B0JGA9B10O",
+          "name": "去野咖啡与茶空间"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "search_nearby",
+          "input": {
+            "anchor_place_id": "B001C05WLJ",
+            "kinds": [
+              "cafe"
+            ],
+            "radius": 1500
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.066434,30.664946",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:30:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T11:43:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.066434,30.664946",
+            "destination": "104.064448,30.670150",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:30:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.064448,30.670150",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:53:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "add",
+            "day": 1,
+            "after_activity_id": "qa-0",
+            "before_activity_id": "qa-1",
+            "anchor_place_id": "B001C05WLJ",
+            "new_place_id": "B0FFJV2W8L",
+            "minutes": 20
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "show_places",
+          "input": {
+            "place_ids": [
+              "B0FFJV2W8L",
+              "B001C7WDFH",
+              "B0JGA9B10O"
+            ],
+            "reasons": [
+              "距酒店约600米，09:00-22:00营业，评分4.5，参考人均90元",
+              "连锁咖啡，06:45-21:15营业，参考人均30元，赶时间方便",
+              "参考人均27元，10:00-20:00营业，距酒店稍远一些"
+            ],
+            "purpose": "choice_for_change"
+          },
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input_tokens": 21824,
+        "output_tokens": 940,
+        "cache_hit_tokens": 15360,
+        "model_calls": 5,
+        "tool_calls": 7,
+        "provider_calls": 12,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "model": "deepseek-flash"
+    },
+    {
+      "label": "production-question-before-accept",
+      "question": "先介绍一下刚才推荐的这家店，我还没决定去不去。",
+      "answer": "刚才推荐的是 **良木缘咖啡西餐(文殊院店)**，不是只卖咖啡的小店，更像“咖啡馆加西餐”，坐 20 分钟喝杯东西也合适。\n\n- 位置：青龙街 27 号铂金城 B 栋 3 楼，在酒店附近，离人民公园也不远，正好在行程中间，无需绕路。\n- 营业时间：09:00 到 22:00，你上午出发的时间去没问题。\n- 消费参考：人均约 90 元，在附近咖啡馆里算偏高；如果只想快速喝一杯，这个预算偏贵。\n- 评分 4.5。菜单上的特色包括：有机咖啡、黑森林咖啡冰沙、特调水果茶、法兰西玫瑰茶；甜点有红丝绒芝士蛋糕、芝士蛋糕、大理石红丝绒布朗尼；咸食有芦笋松籽青酱橄榄油意面、海鲜焗饭、南洋咖喱焗饭、特色果木熏香牛扒、洋葱圈、薯条。适合两人一起坐坐，顺手吃点东西。\n- 它在商场的 3 楼，需要上楼找；如果只待 20 分钟，进门、点单、上饮品的时间要算进去，实际坐的时间可能比较紧。\n- 电话 028-86282868，人多时可以先问有没有位子。\n\n还有别的选择：星巴克（倍特店）在青龙街 51 号，人均参考约 30 元，更适合快进快出；去野咖啡与茶空间人均约 27 元，但距酒店稍远。\n\n如果你决定去良木缘，直接接受现在这份预览就行；如果你更想去星巴克，我也可以换成星巴克。",
+      "status": "query",
+      "pending": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "qa-0",
+        "before_activity_id": "qa-1",
+        "anchor_place_id": "B001C05WLJ",
+        "new_place_id": "B0FFJV2W8L",
+        "minutes": 20,
+        "status": "preview",
+        "proposal_id": "91be61a3-c8fa-40e4-a94f-6d949f33de63",
+        "trip_id": "b05c6537-adfe-4d42-b3da-3ccb30590a85",
+        "base_version": 1
+      },
+      "cards": [
+        {
+          "provider_id": "B0FFJV2W8L",
+          "name": "良木缘咖啡西餐(文殊院店)"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B0FFJV2W8L"
+          },
+          "status": "ok"
+        }
+      ],
+      "usage": {
+        "input_tokens": 9021,
+        "output_tokens": 419,
+        "cache_hit_tokens": 7040,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "provider_calls": 1,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "model": "deepseek-flash"
+    },
+    {
+      "label": "production-question-after-accept",
+      "question": "现在已经接受了，介绍这家店即可，不要再修改行程。",
+      "answer": "**良木缘咖啡西餐(文殊院店)** 现在已经在你第 1 天的行程里了，位置就在酒店和人民公园之间，停留 20 分钟。\n\n这家店的性质是咖啡馆加西餐，不是只有咖啡的小店，两个人坐一坐、喝杯东西，或者顺手吃点东西都合适。\n\n- 地址：青龙街 27 号铂金城 B 栋 3 楼，需要上楼找一下，跟着商场的指示牌走。\n- 营业时间：09:00 到 22:00，你上午到店的时间没问题。\n- 人均消费参考 90 元左右，在附近咖啡店里偏高，如果只想快速喝一杯，会略贵。\n- 评分 4.5。菜单特色包括有机咖啡、黑森林咖啡冰沙、特调水果茶、法兰西玫瑰茶；甜点有红丝绒芝士蛋糕、大理石红丝绒布朗尼等；咸食有松籽青酱意面、海鲜焗饭、果木熏香牛扒、洋葱圈、薯条。\n- 联系电话 028-86282868，人多的话可以先打电话问有没有位子。\n\n还有一点要注意：只留 20 分钟的话，上楼、点单、等饮品都会占去一些时间，实际坐下喝的时间会比较紧。如果更想快进快出，附近青龙街 51 号还有一家星巴克（倍特店），人均消费参考约 30 元，营业到 21:15。",
+      "status": "query",
+      "pending": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "qa-0",
+        "before_activity_id": "qa-1",
+        "anchor_place_id": "B001C05WLJ",
+        "new_place_id": "B0FFJV2W8L",
+        "minutes": 20,
+        "status": "accepted",
+        "proposal_id": "91be61a3-c8fa-40e4-a94f-6d949f33de63",
+        "trip_id": "b05c6537-adfe-4d42-b3da-3ccb30590a85",
+        "base_version": 1
+      },
+      "cards": [],
+      "tools": [],
+      "usage": {
+        "input_tokens": 4971,
+        "output_tokens": 317,
+        "cache_hit_tokens": 3200,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "model": "deepseek-flash"
+    }
+  ]
+}

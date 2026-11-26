@@ -24,7 +24,7 @@ test('invalid planner deletion cannot be blessed by an approving reviewer',async
 test('signed proposal accepts once at its version; tampering, newer trip and changed memory fail',async()=>{
  const input=example(),result=await planTripChange(input,{day:1,operation:'reorder'},env,runtime([]),dependencies);
  const proposal=result.blocks.find(b=>b.type==='proposal')?.proposal;assert.ok(proposal);assert.deepEqual(proposal.next.activities.map(a=>a.id),['a','c','b']);
- const accepted=await acceptTripProposal({proposal,current:input.trip,memory_revision:0},env);assert.equal(accepted.next.version,2);
+ const accepted=await acceptTripProposal({proposal,current:input.trip,memory_revision:0},env);assert.equal(accepted.next.version,2);assert.ok(accepted.next.accepted_proposals.includes(proposal.id));
  await assert.rejects(acceptTripProposal({proposal,current:accepted.next,memory_revision:0},env),/行程已更新/);
  await assert.rejects(acceptTripProposal({proposal,current:input.trip,memory_revision:1},env),/偏好已改变/);
  const changed=structuredClone(proposal);changed.next.activities[0].duration=99;
@@ -110,4 +110,19 @@ test('completed activity and departure buffer cannot become a normal stay edit',
   const result=await planTripChange(input,{day:1,operation:'duration',target:'地点C',minutes:60},env,runtime([]),dependencies);
   assert.equal(result.blocks.length,0);assert.match(result.answer,done?/已经完成/:/缓冲/);
  }
+});
+for(const mode of ['walking','cycling','transit','driving'])test(`reorder uses ${mode} costs and preserves each activity transport and duration`,async()=>{
+ const input=example();input.trip.activities.forEach(a=>a.travel_mode=mode);const queries=[];
+ const deps={...dependencies,providerFetch:async raw=>{const u=new URL(raw);queries.push(u);const from=Number(u.searchParams.get('origin').split(',')[0]),to=Number(u.searchParams.get('destination').split(',')[0]),duration=String(Math.round(Math.abs(to-from)*60000));return Response.json({status:'1',route:{paths:[{distance:'100',cost:{duration},duration,steps:[]}],transits:[{cost:{duration,transit_fee:'2'},duration,distance:'100',segments:[]}]}});}};
+ const result=await planTripChange(input,{day:1,operation:'reorder',structured_task:true},env,runtime([]),deps),p=result.blocks.find(b=>b.type==='proposal')?.proposal;
+ assert.ok(p,result.answer);assert.equal(p.after.length,3);assert.deepEqual(p.next.activities.map(a=>a.id),['a','c','b']);assert.ok(p.next.activities.every(a=>a.travel_mode===mode&&a.duration===60));assert.ok(queries.every(q=>q.pathname.includes(mode==='transit'?'transit':mode==='cycling'?'bicycling':mode)));
+ if(mode==='transit')assert.ok(queries.every(q=>q.searchParams.get('date')==='2026-11-14'&&q.searchParams.get('time')));
+ input.trip.activities=p.next.activities;const stable=await planTripChange(input,{day:1,operation:'reorder',structured_task:true},env,runtime([{order:['a','c','b']}]),deps);assert.equal(stable.blocks.some(b=>b.type==='proposal'),false);assert.match(stable.answer,/顺路|不调整|无需/);
+});
+
+test('review repair cannot publish a slower reorder over a valid original schedule',async()=>{
+ const input=example(),run=runtime([]);let reviews=0;
+ run.model=async role=>role==='reviewer'?{pass:++reviews>1,issues:[{message:'unit repair'}]}:{order:reviews?['c','a','b']:['a','c','b']};
+ const result=await planTripChange(input,{day:1,operation:'reorder',structured_task:true},env,run,dependencies);
+ assert.equal(result.blocks.some(b=>b.type==='proposal'),false);assert.equal(result.task.status,'unchanged');assert.match(result.answer,/保留原行程/);
 });

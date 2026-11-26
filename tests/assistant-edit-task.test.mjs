@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createTrip,placeReference} from '../public/demo/trip.js';
 import {makeArrangement} from '../public/demo/arrangements.js';
 import {bindEditTask,matchingActivities,pendingReply} from '../lib/assistant-edit-task.mjs';
-import {answerTravelQuestion} from '../lib/travel-assistant.mjs';
+import {answerLegacyTravelQuestion as answerTravelQuestion} from '../lib/travel-assistant.mjs';
 import {resolveRequestedPlace,requestedPlaceName} from '../lib/place-identity.mjs';
 import {acceptTripProposal} from '../lib/trip-planner.mjs';
 import {openLibrary,writeSavedTrip} from '../public/demo/trip-store.js';

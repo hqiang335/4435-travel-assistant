@@ -1,0 +1,2245 @@
+{
+  "at": "2026-11-26T14:09:16.061Z",
+  "environment": "local Vinext server; real DeepSeek and real AMap",
+  "flow": [
+    {
+      "label": "three-candidates",
+      "question": "在酒店附近找三家咖啡馆让我比较。选好后加在酒店之后、人民公园之前，停留20分钟。酒店本身不要改，先不要保存。",
+      "answer": "按酒店（天府丽都喜来登饭店）附近找了三家，供你比较：\n\n1. **MOBIUS(厚德家园店)** — 仁厚街18号附4号，评分4.6，人均约47元；周一至周五 09:00–18:00，周末 10:30–18:30。三家里评分最高，是独立小店。\n2. **良木缘咖啡西餐(文殊院店)** — 青龙街27号铂金城B栋3楼，评分4.5，人均约90元，09:00–22:00。咖啡和西餐都有，想吃点东西、坐久一点更合适。\n3. **去野咖啡与茶空间** — 顺城大街292号110室，评分4.4，人均约27元，10:00–20:00。咖啡与茶都有，花费最轻。\n\n你这天是11月28日（周六），MOBIUS当天 10:30 开门，20分钟停留没问题。\n\n位置和时长要求我先记成了一个待确认草案：放在酒店之后、人民公园之前，停留20分钟，酒店和其他安排都不动，正式行程还没有保存。你选定哪家，我就按那家生成预览给你确认。",
+      "status": "awaiting_place",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 28036,
+        "output_tokens": 903,
+        "cache_hit_tokens": 22016,
+        "model_calls": 6,
+        "tool_calls": 4,
+        "provider_calls": 5,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "search_nearby",
+          "input": {
+            "anchor_place_id": "B001C05WLJ",
+            "kinds": [
+              "cafe"
+            ],
+            "radius": 3000
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "show_places",
+          "input": {
+            "place_ids": [
+              "B0GRNZ7TOB",
+              "B0FFJV2W8L",
+              "B0JGA9B10O"
+            ],
+            "reasons": [
+              "评分4.6，人均约47元，离酒店步行范围内，适合安静喝一杯的独立咖啡店",
+              "评分4.5，人均约90元，咖啡西餐兼有，想坐久一点或顺便吃点东西更合适",
+              "评分4.4，人均约27元，价格最轻，咖啡与茶都有"
+            ],
+            "purpose": "choice_for_change"
+          },
+          "status": "unavailable"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "add",
+            "day": 1,
+            "after_activity_id": "qa-0",
+            "before_activity_id": "qa-1",
+            "minutes": 20
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "show_places",
+          "input": {
+            "place_ids": [
+              "B0GRNZ7TOB",
+              "B0FFJV2W8L",
+              "B0JGA9B10O"
+            ],
+            "reasons": [
+              "评分4.6，人均约47元，独立咖啡店，本次三家中评分最高",
+              "评分4.5，人均约90元，咖啡加西餐，想多坐一会儿或吃点东西合适",
+              "评分4.4，人均约27元，咖啡与茶都有，花费最轻"
+            ],
+            "purpose": "choice_for_change"
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B0GRNZ7TOB",
+          "name": "MOBIUS(厚德家园店)",
+          "category": "餐饮服务;咖啡厅;咖啡厅"
+        },
+        {
+          "provider_id": "B0FFJV2W8L",
+          "name": "良木缘咖啡西餐(文殊院店)",
+          "category": "餐饮服务;咖啡厅;咖啡厅"
+        },
+        {
+          "provider_id": "B0JGA9B10O",
+          "name": "去野咖啡与茶空间",
+          "category": "餐饮服务;咖啡厅;咖啡厅"
+        }
+      ],
+      "pending_change": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "qa-0",
+        "before_activity_id": "qa-1",
+        "minutes": 20,
+        "trip_id": "b05c6537-adfe-4d42-b3da-3ccb30590a85",
+        "base_version": 1,
+        "status": "awaiting_place"
+      },
+      "proposal": null
+    },
+    {
+      "label": "choose-third",
+      "question": "第三个，先给预览。",
+      "answer": "预览已生成（**未保存**，正式行程没有变化）：\n\n| 时间 | 安排 |\n|---|---|\n| 10:00–10:30 | 天府丽都喜来登饭店（不变） |\n| 10:34–10:54 | **去野咖啡与茶空间**（20分钟，新增） |\n| 11:10–12:10 | 人民公园 |\n| 12:21–13:21 | 宽窄巷子景区 |\n\n- 新咖啡店接在酒店之后、人民公园之前，全程交通时间约从24分钟增加到31分钟，多出7分钟。\n- 原顺序和停留时长都保留，只是人民公园和宽窄巷子分别顺延到11:10、12:21开始。\n- 去野咖啡10:00开门，10:34到店刚好营业。\n\n如果这个安排合适，你在预览里点接受才会写入行程；想换别家或调整停留时间也可以告诉我。",
+      "status": "preview",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 15794,
+        "output_tokens": 558,
+        "cache_hit_tokens": 11520,
+        "model_calls": 4,
+        "tool_calls": 6,
+        "provider_calls": 9,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.066434,30.664946",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:30:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T11:43:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.066434,30.664946",
+            "destination": "104.071848,30.666714",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:30:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.071848,30.666714",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:54:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "add",
+            "day": 1,
+            "after_activity_id": "qa-0",
+            "before_activity_id": "qa-1",
+            "new_place_id": "B0JGA9B10O",
+            "minutes": 20
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "show_places",
+          "input": {
+            "place_ids": [
+              "B0JGA9B10O"
+            ],
+            "reasons": [
+              "你选的第三家：顺城大街292号110室，咖啡和茶都有，人均约27元，10:00–20:00"
+            ],
+            "purpose": "choice_for_change"
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B0JGA9B10O",
+          "name": "去野咖啡与茶空间",
+          "category": "餐饮服务;咖啡厅;咖啡厅"
+        }
+      ],
+      "pending_change": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "qa-0",
+        "before_activity_id": "qa-1",
+        "new_place_id": "B0JGA9B10O",
+        "minutes": 20,
+        "trip_id": "b05c6537-adfe-4d42-b3da-3ccb30590a85",
+        "base_version": 1,
+        "status": "preview",
+        "proposal_id": "f4993edd-4dcb-43a4-99c4-a4f9242e2605"
+      },
+      "proposal": {
+        "id": "f4993edd-4dcb-43a4-99c4-a4f9242e2605",
+        "before": [
+          {
+            "id": "qa-0",
+            "place": "amap-B001C05WLJ",
+            "name": "天府丽都喜来登饭店",
+            "start": 600,
+            "end": 630,
+            "duration": 30,
+            "time": "10:00–10:30"
+          },
+          {
+            "id": "qa-1",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 643,
+            "end": 703,
+            "duration": 60,
+            "time": "10:43–11:43"
+          },
+          {
+            "id": "qa-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 714,
+            "end": 774,
+            "duration": 60,
+            "time": "11:54–12:54"
+          }
+        ],
+        "after": [
+          {
+            "id": "qa-0",
+            "place": "amap-B001C05WLJ",
+            "name": "天府丽都喜来登饭店",
+            "start": 600,
+            "end": 630,
+            "duration": 30,
+            "time": "10:00–10:30"
+          },
+          {
+            "id": "afc6426a-abf5-47cf-90bc-de6dcdadf2ea",
+            "place": "amap-B0JGA9B10O",
+            "name": "去野咖啡与茶空间",
+            "start": 634,
+            "end": 654,
+            "duration": 20,
+            "time": "10:34–10:54"
+          },
+          {
+            "id": "qa-1",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 670,
+            "end": 730,
+            "duration": 60,
+            "time": "11:10–12:10"
+          },
+          {
+            "id": "qa-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 741,
+            "end": 801,
+            "duration": 60,
+            "time": "12:21–13:21"
+          }
+        ],
+        "comparison": "交通约 24 → 31 分钟，增加 7 分钟",
+        "activities": [
+          {
+            "id": "qa-0",
+            "day": 1,
+            "place": "amap-B001C05WLJ",
+            "duration": 30,
+            "travel_mode": "driving",
+            "arrangement": {
+              "kind": "hotel",
+              "event_time": 600,
+              "latest_arrival": 660
+            },
+            "locked": false,
+            "fixed": 600,
+            "reason": ""
+          },
+          {
+            "id": "afc6426a-abf5-47cf-90bc-de6dcdadf2ea",
+            "place": "amap-B0JGA9B10O",
+            "day": 1,
+            "duration": 20,
+            "travel_mode": "driving"
+          },
+          {
+            "id": "qa-1",
+            "day": 1,
+            "place": "amap-B001C7X8QA",
+            "duration": 60,
+            "travel_mode": "driving"
+          },
+          {
+            "id": "qa-2",
+            "day": 1,
+            "place": "amap-B001C7YCM4",
+            "duration": 60,
+            "travel_mode": "driving"
+          }
+        ]
+      }
+    },
+    {
+      "label": "intro-before-accept",
+      "question": "先介绍一下你刚才推荐的这家店，我还没决定是否去。",
+      "answer": "**去野咖啡与茶空间**（顺城大街292号110室）\n\n- **评分 4.4，人均约 27 元**：三家里花费最轻，适合短暂坐一会儿。\n- **咖啡和茶都有**：不想喝咖啡的话也有别的选择，这点和纯咖啡馆不太一样。\n- **营业 10:00–20:00**：你 11月28日 安排的时间是 10:34 到店，刚好开门后不久；20分钟停留属于快坐快走。\n- 资料里标注有双人餐、单人餐，你们两人去的话也能点餐，不过具体菜单和口味我这边没有更多信息。\n- 电话：13548002418 / 13880267017。\n\n简单说，它是三家里最省钱、咖啡和茶都有的选择，评分比 MOBIUS（4.6）和良木缘（4.5）略低，适合只想歇脚20分钟的情况；要是想待得舒服些或吃点东西，另外两家更合适。\n\n那个待接受的预览我先保留着，你决定去了再点接受就行，不去也可以放着或让我取消。",
+      "status": "query",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 8546,
+        "output_tokens": 289,
+        "cache_hit_tokens": 6912,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "provider_calls": 1,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B0JGA9B10O"
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B0JGA9B10O",
+          "name": "去野咖啡与茶空间",
+          "category": "餐饮服务;咖啡厅;咖啡厅"
+        }
+      ],
+      "pending_change": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "qa-0",
+        "before_activity_id": "qa-1",
+        "new_place_id": "B0JGA9B10O",
+        "minutes": 20,
+        "status": "preview",
+        "proposal_id": "f4993edd-4dcb-43a4-99c4-a4f9242e2605",
+        "trip_id": "b05c6537-adfe-4d42-b3da-3ccb30590a85",
+        "base_version": 1
+      },
+      "proposal": null
+    },
+    {
+      "label": "switch-second-after-question",
+      "question": "改选第二个，仍停留20分钟，给我新预览。",
+      "answer": "换成第二家**良木缘咖啡西餐(文殊院店)**的新预览已生成（**未保存**，正式行程仍是原样）：\n\n| 时间 | 安排 |\n|---|---|\n| 10:00–10:30 | 天府丽都喜来登饭店（不变） |\n| 10:34–10:54 | **良木缘咖啡西餐(文殊院店)**（20分钟，新增） |\n| 11:07–12:07 | 人民公园 |\n| 12:18–13:18 | 宽窄巷子景区 |\n\n- 仍接在酒店之后、人民公园之前，停留20分钟，原顺序和停留时长都不动。\n- 全程交通时间约从24分钟变为28分钟（比去野那版只多4分钟）。\n- 良木缘 09:00 开门，10:34 到店没问题，人均约90元，想顺带吃点东西更方便。\n\n合适就在预览里点接受；想再换回第三家或调时长也告诉我。",
+      "status": "preview",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 12170,
+        "output_tokens": 411,
+        "cache_hit_tokens": 8192,
+        "model_calls": 3,
+        "tool_calls": 5,
+        "provider_calls": 9,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.066434,30.664946",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:30:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T11:43:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.066434,30.664946",
+            "destination": "104.064448,30.670150",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:30:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.064448,30.670150",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:54:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "add",
+            "day": 1,
+            "after_activity_id": "qa-0",
+            "before_activity_id": "qa-1",
+            "new_place_id": "B0FFJV2W8L",
+            "minutes": 20
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B0FFJV2W8L",
+          "name": "良木缘咖啡西餐(文殊院店)",
+          "category": "餐饮服务;咖啡厅;咖啡厅"
+        }
+      ],
+      "pending_change": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "qa-0",
+        "before_activity_id": "qa-1",
+        "new_place_id": "B0FFJV2W8L",
+        "minutes": 20,
+        "trip_id": "b05c6537-adfe-4d42-b3da-3ccb30590a85",
+        "base_version": 1,
+        "status": "preview",
+        "proposal_id": "053f531c-d00a-483e-8cda-386ab4e18b0e"
+      },
+      "proposal": {
+        "id": "053f531c-d00a-483e-8cda-386ab4e18b0e",
+        "before": [
+          {
+            "id": "qa-0",
+            "place": "amap-B001C05WLJ",
+            "name": "天府丽都喜来登饭店",
+            "start": 600,
+            "end": 630,
+            "duration": 30,
+            "time": "10:00–10:30"
+          },
+          {
+            "id": "qa-1",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 643,
+            "end": 703,
+            "duration": 60,
+            "time": "10:43–11:43"
+          },
+          {
+            "id": "qa-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 714,
+            "end": 774,
+            "duration": 60,
+            "time": "11:54–12:54"
+          }
+        ],
+        "after": [
+          {
+            "id": "qa-0",
+            "place": "amap-B001C05WLJ",
+            "name": "天府丽都喜来登饭店",
+            "start": 600,
+            "end": 630,
+            "duration": 30,
+            "time": "10:00–10:30"
+          },
+          {
+            "id": "1f114b7b-3303-4adf-90f9-aeeefb8132a3",
+            "place": "amap-B0FFJV2W8L",
+            "name": "良木缘咖啡西餐(文殊院店)",
+            "start": 634,
+            "end": 654,
+            "duration": 20,
+            "time": "10:34–10:54"
+          },
+          {
+            "id": "qa-1",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 667,
+            "end": 727,
+            "duration": 60,
+            "time": "11:07–12:07"
+          },
+          {
+            "id": "qa-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 738,
+            "end": 798,
+            "duration": 60,
+            "time": "12:18–13:18"
+          }
+        ],
+        "comparison": "交通约 24 → 28 分钟，增加 4 分钟",
+        "activities": [
+          {
+            "id": "qa-0",
+            "day": 1,
+            "place": "amap-B001C05WLJ",
+            "duration": 30,
+            "travel_mode": "driving",
+            "arrangement": {
+              "kind": "hotel",
+              "event_time": 600,
+              "latest_arrival": 660
+            },
+            "locked": false,
+            "fixed": 600,
+            "reason": ""
+          },
+          {
+            "id": "1f114b7b-3303-4adf-90f9-aeeefb8132a3",
+            "place": "amap-B0FFJV2W8L",
+            "day": 1,
+            "duration": 20,
+            "travel_mode": "driving"
+          },
+          {
+            "id": "qa-1",
+            "day": 1,
+            "place": "amap-B001C7X8QA",
+            "duration": 60,
+            "travel_mode": "driving"
+          },
+          {
+            "id": "qa-2",
+            "day": 1,
+            "place": "amap-B001C7YCM4",
+            "duration": 60,
+            "travel_mode": "driving"
+          }
+        ]
+      }
+    },
+    {
+      "label": "focused-intro-before-accept",
+      "question": "就是我选的正在讨论这个点，介绍一下，不改行程。",
+      "answer": "正在讨论的是**良木缘咖啡西餐(文殊院店)**，我不会改动行程，那版预览也仍然能接受。\n\n- **位置**：青龙街27号铂金城B栋3楼，在铂金城商业广场里；离酒店和人民公园都不远，按当前草案就是从酒店直接过去。\n- **营业**：09:00–22:00，11月28日到店不受开门时间限制。\n- **评分与花费**：4.5分，人均约90元；在这一带算中档，比单纯咖啡馆的花费偏高一些。\n- **性质**：咖啡厅兼西餐，不是纯咖啡店。菜单里有咖啡（黑森林咖啡冰沙、特调水果茶、法兰西玫瑰茶）、当日甜点和蛋糕（芝士蛋糕、红丝绒芝士、大理石红丝绒布朗尼），也有正餐类的芦笋松籽青酱橄榄油意面、海鲜焗饭、南洋咖喱焗饭、果木熏香牛扒、薯条和洋葱圈，还有粥煲类。\n- **适合**：想坐下来吃点东西、待得久一点；只喝一杯就走也行，但人均90意味着点单容易超出单纯咖啡的预算。\n- **电话**：028-86282868，需要订位可以先打。\n\n如果你们只是想在20分钟里喝杯咖啡，这家略“重”；想顺带解决一顿或吃点蛋糕，就挺合适。要不要换成花费更轻的那家，或者就按这版预览接受？",
+      "status": "query",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 8769,
+        "output_tokens": 369,
+        "cache_hit_tokens": 7040,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "provider_calls": 1,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B0FFJV2W8L"
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B0FFJV2W8L",
+          "name": "良木缘咖啡西餐(文殊院店)",
+          "category": "餐饮服务;咖啡厅;咖啡厅"
+        }
+      ],
+      "pending_change": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "qa-0",
+        "before_activity_id": "qa-1",
+        "new_place_id": "B0FFJV2W8L",
+        "minutes": 20,
+        "status": "preview",
+        "proposal_id": "053f531c-d00a-483e-8cda-386ab4e18b0e",
+        "trip_id": "b05c6537-adfe-4d42-b3da-3ccb30590a85",
+        "base_version": 1
+      },
+      "proposal": null
+    },
+    {
+      "label": "intro-after-accept",
+      "question": "刚才那家咖啡馆怎么样？",
+      "answer": "这家现在已经在你的正式行程里了：**良木缘咖啡西餐(文殊院店)**，11月28日排在天府丽都喜来登饭店之后、人民公园之前，停留20分钟，交通方式是驾车。\n\n它本身的情况和刚才说的一致：青龙街27号铂金城B栋3楼，09:00–22:00，评分4.5，人均约90元，咖啡兼西餐——想坐下来吃点蛋糕或正餐都行，只喝一杯咖啡的话花费会偏重。\n\n有一点要提醒：行程里这一段用的是驾车，20分钟停留加上停车找位，时间会比较紧；若只是想喝杯咖啡，也可以考虑换成去野咖啡或 MOBIUS 那样更轻的店。要调整的话告诉我，我先出预览给你看，不会直接保存。",
+      "status": "query",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 4497,
+        "output_tokens": 173,
+        "cache_hit_tokens": 2816,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [],
+      "cards": [],
+      "pending_change": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "qa-0",
+        "before_activity_id": "qa-1",
+        "new_place_id": "B0FFJV2W8L",
+        "minutes": 20,
+        "status": "accepted",
+        "proposal_id": "053f531c-d00a-483e-8cda-386ab4e18b0e",
+        "trip_id": "b05c6537-adfe-4d42-b3da-3ccb30590a85",
+        "base_version": 1
+      },
+      "proposal": null
+    },
+    {
+      "label": "cancel-different-branch",
+      "question": "取消这次新增，原行程保持。",
+      "answer": "已取消这次新增咖啡馆的预览，正式行程保持原样：\n\n| 时间 | 安排 |\n|---|---|\n| 10:00–10:30 | 天府丽都喜来登饭店 |\n| 之后 | 人民公园（60分钟） |\n| 之后 | 宽窄巷子景区（60分钟） |\n\n顺序、停留时长和交通方式都没有变。之后想再安排可以去野咖啡或其他店，随时告诉我。",
+      "status": "cancelled",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 8375,
+        "output_tokens": 113,
+        "cache_hit_tokens": 7040,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "provider_calls": 0,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "cancel_change",
+          "input": {},
+          "status": "ok"
+        }
+      ],
+      "cards": [],
+      "pending_change": {
+        "status": "cancelled"
+      },
+      "proposal": null
+    },
+    {
+      "label": "hangzhou-replace-original",
+      "question": "把第1天的断桥残雪换成西湖文化广场。其他地点、顺序和各站停留时长保留，必要时重算后续交通和时间。先给预览，不要直接保存",
+      "answer": "预览已生成（尚未保存，正式行程仍为原样）：\n\n**第1天 2026-11-28**\n\n| 时间 | 地点 | 停留 |\n|---|---|---|\n| 09:30–10:00 | 武林广场 | 30 分钟 |\n| 10:11–11:11 | **西湖文化广场**（替代断桥残雪） | 60 分钟 |\n| 11:12–12:12 | 浙江自然博物院 | 60 分钟 |\n\n变化点：\n- 只把第1天中间那站换成了西湖文化广场（环城北路47号，全天开放），其他地点、顺序、每站停留都没动。\n- 交通随之变短：武林广场→这一站的交通从约32分钟降到约12分钟，后面一段也缩短了，所以浙江自然博物院提前到 11:12 开始，仍停留 60 分钟。\n\n确认没问题的话，点接受就能保存；如果想换别的点或调整停留时长，也可以告诉我。",
+      "status": "preview",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 18936,
+        "output_tokens": 533,
+        "cache_hit_tokens": 14848,
+        "model_calls": 5,
+        "tool_calls": 7,
+        "provider_calls": 11,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "search_places",
+          "input": {
+            "query": "西湖文化广场"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "杭州",
+            "city_code": "0571",
+            "origin": "120.163325,30.271001",
+            "destination": "120.151347,30.258151",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:00:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "杭州",
+            "city_code": "0571",
+            "origin": "120.151347,30.258151",
+            "destination": "120.164581,30.276814",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T11:13:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "杭州",
+            "city_code": "0571",
+            "origin": "120.163325,30.271001",
+            "destination": "120.163755,30.276652",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:00:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "杭州",
+            "city_code": "0571",
+            "origin": "120.163755,30.276652",
+            "destination": "120.164581,30.276814",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T11:11:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "replace",
+            "day": 1,
+            "target_activity_id": "qa-1",
+            "new_place_id": "B023B0BIT8"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "show_places",
+          "input": {
+            "place_ids": [
+              "B023B0BIT8"
+            ],
+            "reasons": [
+              "环城北路47号的城市广场，全天开放，适合替换断桥残雪后的6 0分钟停留"
+            ],
+            "purpose": "information"
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B023B0BIT8",
+          "name": "西湖文化广场",
+          "category": "风景名胜;公园广场;城市广场"
+        }
+      ],
+      "pending_change": {
+        "operation": "replace",
+        "day": 1,
+        "target_activity_id": "qa-1",
+        "new_place_id": "B023B0BIT8",
+        "trip_id": "c86f776d-9440-4d62-8d2a-f20ea7f94667",
+        "base_version": 1,
+        "status": "preview",
+        "proposal_id": "0e56e45a-21f4-4304-b650-9198707b7601"
+      },
+      "proposal": {
+        "id": "0e56e45a-21f4-4304-b650-9198707b7601",
+        "before": [
+          {
+            "id": "qa-0",
+            "place": "amap-B023B02841",
+            "name": "武林广场",
+            "start": 570,
+            "end": 600,
+            "duration": 30,
+            "time": "09:30–10:00"
+          },
+          {
+            "id": "qa-1",
+            "place": "amap-B023B01EE6",
+            "name": "杭州西湖风景名胜区-断桥残雪",
+            "start": 613,
+            "end": 673,
+            "duration": 60,
+            "time": "10:13–11:13"
+          },
+          {
+            "id": "qa-2",
+            "place": "amap-B023B15DKJ",
+            "name": "浙江自然博物院",
+            "start": 692,
+            "end": 752,
+            "duration": 60,
+            "time": "11:32–12:32"
+          }
+        ],
+        "after": [
+          {
+            "id": "qa-0",
+            "place": "amap-B023B02841",
+            "name": "武林广场",
+            "start": 570,
+            "end": 600,
+            "duration": 30,
+            "time": "09:30–10:00"
+          },
+          {
+            "id": "qa-1",
+            "place": "amap-B023B0BIT8",
+            "name": "西湖文化广场",
+            "start": 611,
+            "end": 671,
+            "duration": 60,
+            "time": "10:11–11:11"
+          },
+          {
+            "id": "qa-2",
+            "place": "amap-B023B15DKJ",
+            "name": "浙江自然博物院",
+            "start": 672,
+            "end": 732,
+            "duration": 60,
+            "time": "11:12–12:12"
+          }
+        ],
+        "comparison": "交通约 32 → 12 分钟，少走约 20 分钟",
+        "activities": [
+          {
+            "id": "qa-0",
+            "day": 1,
+            "place": "amap-B023B02841",
+            "duration": 30,
+            "travel_mode": "driving",
+            "planned_start": 570
+          },
+          {
+            "id": "qa-1",
+            "day": 1,
+            "place": "amap-B023B0BIT8",
+            "duration": 60,
+            "travel_mode": "driving"
+          },
+          {
+            "id": "qa-2",
+            "day": 1,
+            "place": "amap-B023B15DKJ",
+            "duration": 60,
+            "travel_mode": "driving"
+          }
+        ]
+      }
+    }
+  ],
+  "auxiliary": [
+    {
+      "label": "saved-preferences-mixed-cards",
+      "question": "请按我保存的偏好，在酒店附近推荐一个特色景点和一家吃饭的地方。两类都给地点卡片比较，不改行程。",
+      "answer": "我按您保存的偏好，在天府丽都喜来登饭店周边3公里内选出了这几个地点。这些地点都在人民公园、宽窄巷子附近，与您已排的动线属于同一片区域。\n\n**特色景点（推荐这家）**\n- **平安桥天主堂**（西华门街25号）：成都老城的百年教堂，建筑和历史文化两方面都契合您的兴趣，也不是网红拍照点；开放时间07:00-17:00，评分4.6。\n\n**吃饭（两家可比较）**\n- **陈麻婆豆腐（总店）**（东华门街51号）：地道川菜、麻婆豆腐招牌，人均约63元，在您80元的餐饮预算内；营业时间为11:00-14:30、17:00-21:00，午市和晚市都能安排。\n- **院8里少城记忆老川菜（宽窄巷子店）**（黄瓦街53号-1号）：毛血旺、夫妻肺片、凉拌鸡这类传统川味，人均约80元，正好与预算相符；11:00-21:30营业，位置更靠宽窄巷子一侧。\n\n两家都不偏网红风：前者是传统川菜老字号，后者主打本地老川菜。如果想吃招牌麻辣豆腐，选陈麻婆；如果想少走一点，把饭安排在宽窄巷子那段行程之后，选院8里更方便。\n\n本次只做推荐对比，行程没有改动。想纳入行程或看从酒店过去的路线，告诉我就行。",
+      "status": "query",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 29541,
+        "output_tokens": 1195,
+        "cache_hit_tokens": 23936,
+        "model_calls": 5,
+        "tool_calls": 6,
+        "provider_calls": 7,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "search_nearby",
+          "input": {
+            "anchor_place_id": "B001C05WLJ",
+            "kinds": [
+              "visit"
+            ],
+            "radius": 3000,
+            "exclude_terms": [
+              "停车场",
+              "出入口",
+              "地铁站",
+              "住宅小区"
+            ]
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "search_nearby",
+          "input": {
+            "anchor_place_id": "B001C05WLJ",
+            "kinds": [
+              "restaurant",
+              "food"
+            ],
+            "radius": 3000,
+            "budget": 80,
+            "exclude_terms": [
+              "停车场",
+              "出入口",
+              "地铁站",
+              "住宅小区"
+            ]
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B001C7YB7L"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B0FFLBBUPJ"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B0FFHYH3DY"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "show_places",
+          "input": {
+            "place_ids": [
+              "B001C7YB7L",
+              "B0FFLBBUPJ",
+              "B0FFHYH3DY"
+            ],
+            "reasons": [
+              "特色景点：成都老城里的百年哥特式教堂，建筑与历史味都合您的兴趣；07:00-17:00开放，离酒店步行范围内",
+              "吃饭首选：麻婆豆腐总店，川菜传统口味、有辣度，人均约63元在您的80元预算内；11:00-14:30、17:00-21:00营业",
+              "备选：老川菜馆，毛血旺、夫妻肺片等本地菜，人均约80元正好卡预算；11:00-21:30营业，靠近宽窄巷子"
+            ],
+            "purpose": "information"
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B001C7YB7L",
+          "name": "平安桥天主堂",
+          "category": "风景名胜;风景名胜;教堂"
+        },
+        {
+          "provider_id": "B0FFLBBUPJ",
+          "name": "陈麻婆豆腐(总店)",
+          "category": "餐饮服务;中餐厅;综合酒楼|餐饮服务;中餐厅;四川菜(川菜)"
+        },
+        {
+          "provider_id": "B0FFHYH3DY",
+          "name": "院8里少城记忆老川菜(宽窄巷子店)",
+          "category": "餐饮服务;中餐厅;四川菜(川菜)"
+        }
+      ],
+      "pending_change": null,
+      "proposal": null
+    },
+    {
+      "label": "nanjing-conflict",
+      "question": "南京博物院结束后新增玄武湖公园，停留2小时。博物院原有停留、返程车票和30分钟缓冲都不要改。先检查是否可行。",
+      "answer": "我核对了，**不可行**，因此没有做任何改动。\n\n时间对不上：\n- 你原本的安排是博物院 11:00–12:00（停留 60 分钟），再从博物院到南京南站，并于 13:00 到达；南京南站留下 30 分钟缓冲时间，14:00 发车。\n- 如果在博物院之后插入玄武湖景区并停留 2 小时，再开车前往南京南站，最早要到 **14:49** 才能到站，比 13:00 晚了 **109 分钟**。这会导致你赶不上 14:00 的车，而且缓冲时间也已经用完。\n\n车票、30 分钟缓冲和博物院原来的 60 分钟停留，我都按你的要求保持不变，所以从时间结果来看，这个安排确实塞不进去。\n\n可选办法：\n1. 缩短玄武湖的停留时间，我重新计算需要压缩到多少分钟才不误车；\n2. 把玄武湖挪到博物院之前，但要重新核算整体时间，起点也不同；\n3. 如果当天不再安排玄武湖，保持现在的行程不变。\n\n你希望我按哪一种方案重算？\n\n（备注：你提到的“玄武湖公园”在地图上另有一个 POI；我采用的是玄武湖区 24 小时开放的国家级景点玄武湖景区。）",
+      "status": "conflict",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 11841,
+        "output_tokens": 471,
+        "cache_hit_tokens": 9984,
+        "model_calls": 3,
+        "tool_calls": 5,
+        "provider_calls": 7,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "search_places",
+          "input": {
+            "query": "玄武湖公园"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "南京",
+            "city_code": "025",
+            "origin": "118.825064,32.040802",
+            "destination": "118.798034,31.968763",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T12:00:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "南京",
+            "city_code": "025",
+            "origin": "118.825064,32.040802",
+            "destination": "118.783951,32.072725",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T12:00:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "南京",
+            "city_code": "025",
+            "origin": "118.783951,32.072725",
+            "destination": "118.798034,31.968763",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T14:20:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "add",
+            "day": 1,
+            "after_activity_id": "n0",
+            "new_place_id": "B0M2DO8A0N",
+            "minutes": 120,
+            "travel_mode": "driving"
+          },
+          "status": "unavailable"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B00190BBCZ",
+          "name": "玄武湖景区",
+          "category": "风景名胜;风景名胜;国家级景点"
+        },
+        {
+          "provider_id": "B0M2DO8A0N",
+          "name": "玄武湖公园",
+          "category": "风景名胜;公园广场;公园"
+        },
+        {
+          "provider_id": "BV10055553",
+          "name": "玄武湖公园(公交站)",
+          "category": "交通设施服务;公交车站;公交车站相关"
+        },
+        {
+          "provider_id": "B0FFIW7DUI",
+          "name": "玄武湖",
+          "category": "地名地址信息;自然地名;湖泊"
+        },
+        {
+          "provider_id": "B00190CYJT",
+          "name": "玄武湖公园-玄圃",
+          "category": "风景名胜;风景名胜相关;旅游景点"
+        },
+        {
+          "provider_id": "B0FFHB821F",
+          "name": "南京城墙台城景区",
+          "category": "风景名胜;风景名胜;风景名胜"
+        }
+      ],
+      "pending_change": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "n0",
+        "new_place_id": "B0M2DO8A0N",
+        "minutes": 120,
+        "travel_mode": "driving",
+        "trip_id": "3ca8982a-c874-4c14-a2e7-2d92cfabd5b3",
+        "base_version": 1,
+        "status": "conflict",
+        "issue": "这次调整无法满足时间或路线要求：南京南站 预计 14:49 到达，最晚到达须 13:00 到达，晚 109 分钟。原行程没有改变。可以取消这次调整，或缩短新地点停留后重新核算；车票、缓冲和原有停留不会自动改变。"
+      },
+      "proposal": null
+    },
+    {
+      "label": "nanjing-options",
+      "question": "有哪些办法可以选？先不替我改。",
+      "answer": "目前可选的有四条路，但都能不碰车票、30分钟缓冲和博物院那60分钟：\n\n**1. 只压缩玄武湖的停留时间**\n在博物院之后插入玄武湖，停留时长缩短到能赶上车为止。这是最直接的办法，但2小时肯定保不住——按14:49到站算，需要砍掉约109分钟，也就是停留大概只剩10分钟左右才勉强可行，实际意义不大。\n\n**2. 把玄武湖挪到博物院之前**\n早上先玩玄武湖，再去博物院，然后照原计划13:00到南京南站。这样博物院60分钟不动，但要看你的到达时间：玄武湖2小时加上两处之间的路程，意味着当天得提早出发才有位置。要不要我按你的实际出发时间核算？\n\n**3. 缩短博物院，保住玄武湖2小时**\n你说了博物院停留不改，所以这条我不推荐，只作为“如果愿意松口”的备选。\n\n**4. 当天不去玄武湖**\n行程维持现状，玄武湖另外找机会或留作下次。\n\n另外提醒一点：玄武湖有多个入口和周边的独立POI（比如玄圃、台城景区方向），如果选方案1或2，具体从哪个口进出会影响路程时间，到时候需要定一个。\n\n你倾向哪条？确定后我再单独核算，不会替你改。",
+      "status": "query",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 3808,
+        "output_tokens": 282,
+        "cache_hit_tokens": 2560,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [],
+      "cards": [],
+      "pending_change": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "n0",
+        "new_place_id": "B0M2DO8A0N",
+        "minutes": 120,
+        "travel_mode": "driving",
+        "status": "conflict",
+        "trip_id": "3ca8982a-c874-4c14-a2e7-2d92cfabd5b3",
+        "base_version": 1,
+        "issue": "这次调整无法满足时间或路线要求：南京南站 预计 14:49 到达，最晚到达须 13:00 到达，晚 109 分钟。原行程没有改变。可以取消这次调整，或缩短新地点停留后重新核算；车票、缓冲和原有停留不会自动改变。"
+      },
+      "proposal": null
+    },
+    {
+      "label": "optimize-walking",
+      "question": "帮我优化第1天的地点顺序，减少折返；保留全部地点、每站停留和各自交通方式，先给预览。",
+      "answer": "这是第 1 天的调整预览，正式行程还没变，等你确认：\n\n**顺序改为：成都太古里 → 人民公园 → 宽窄巷子景区**\n\n| 时间 | 地点 | 停留 |\n|---|---|---|\n| 09:00–09:45 | 成都太古里 | 45 分钟 |\n| 10:25–11:10 | 人民公园 | 45 分钟 |\n| 11:26–12:11 | 宽窄巷子景区 | 45 分钟 |\n\n- 原顺序位于东边的太古里夹在两处少城景点之间，来回折返。现在先到最东的太古里，再一路往西到人民公园、宽窄巷子，后两处相距很近。\n- 全程交通从约 90 分钟降到约 56 分钟，少走约 34 分钟。\n- 三个地点、每站 45 分钟停留和步行方式都保留，没有改动。\n\n如果你认可，就点接受，让这个顺序生效；如果你更想保留原来的起点，也可以不改。",
+      "status": "preview",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 19479,
+        "output_tokens": 938,
+        "cache_hit_tokens": 15232,
+        "model_calls": 6,
+        "tool_calls": 8,
+        "provider_calls": 7,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B001C7X8QA"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B0FFF6X49V"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B001C7YCM4"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "walking",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.083809,30.653358",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "walking",
+            "departure_at": "2026-11-28T11:10:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.083809,30.653358",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "walking",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "walking",
+            "departure_at": "2026-11-28T11:10:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "reorder",
+            "day": 1,
+            "first_activity_id": "sort-1"
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B001C7X8QA",
+          "name": "人民公园",
+          "category": "风景名胜;风景名胜;国家级景点"
+        },
+        {
+          "provider_id": "B0FFF6X49V",
+          "name": "成都太古里",
+          "category": "购物服务;商场;购物中心"
+        },
+        {
+          "provider_id": "B001C7YCM4",
+          "name": "宽窄巷子景区",
+          "category": "购物服务;特色商业街;特色商业街|风景名胜;风景名胜相关;旅游景点"
+        }
+      ],
+      "pending_change": {
+        "operation": "reorder",
+        "day": 1,
+        "first_activity_id": "sort-1",
+        "trip_id": "1ab45a8c-14ab-4188-95f9-c9253243021f",
+        "base_version": 1,
+        "status": "preview",
+        "proposal_id": "d9b710ec-3942-4a37-9e13-8f36ff4c2dd7"
+      },
+      "proposal": {
+        "id": "d9b710ec-3942-4a37-9e13-8f36ff4c2dd7",
+        "before": [
+          {
+            "id": "sort-0",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 540,
+            "end": 585,
+            "duration": 45,
+            "time": "09:00–09:45"
+          },
+          {
+            "id": "sort-1",
+            "place": "amap-B0FFF6X49V",
+            "name": "成都太古里",
+            "start": 625,
+            "end": 670,
+            "duration": 45,
+            "time": "10:25–11:10"
+          },
+          {
+            "id": "sort-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 720,
+            "end": 765,
+            "duration": 45,
+            "time": "12:00–12:45"
+          }
+        ],
+        "after": [
+          {
+            "id": "sort-1",
+            "place": "amap-B0FFF6X49V",
+            "name": "成都太古里",
+            "start": 540,
+            "end": 585,
+            "duration": 45,
+            "time": "09:00–09:45"
+          },
+          {
+            "id": "sort-0",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 625,
+            "end": 670,
+            "duration": 45,
+            "time": "10:25–11:10"
+          },
+          {
+            "id": "sort-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 686,
+            "end": 731,
+            "duration": 45,
+            "time": "11:26–12:11"
+          }
+        ],
+        "comparison": "交通约 90 → 56 分钟，少走约 34 分钟",
+        "activities": [
+          {
+            "id": "sort-1",
+            "day": 1,
+            "place": "amap-B0FFF6X49V",
+            "duration": 45,
+            "travel_mode": "walking"
+          },
+          {
+            "id": "sort-0",
+            "day": 1,
+            "place": "amap-B001C7X8QA",
+            "duration": 45,
+            "travel_mode": "walking"
+          },
+          {
+            "id": "sort-2",
+            "day": 1,
+            "place": "amap-B001C7YCM4",
+            "duration": 45,
+            "travel_mode": "walking"
+          }
+        ]
+      }
+    },
+    {
+      "label": "optimize-cycling",
+      "question": "帮我优化第1天的地点顺序，减少折返；保留全部地点、每站停留和各自交通方式，先给预览。",
+      "answer": "第 1 天的顺序调整预览已经准备好了：\n\n| 时间 | 地点 | 停留 |\n|---|---|---|\n| 09:00–09:45 | 人民公园 | 45 分钟 |\n| 09:56–10:41 | 宽窄巷子景区 | 45 分钟 |\n| 11:10–11:55 | 成都太古里 | 45 分钟 |\n\n调整方式：把宽窄巷子景区挪到人民公园之后，太古里放到最后。这样三个地点都保留，每站停留时间不变，三段骑行也都保持骑行方式。骑行总时长从约 44 分钟减到约 40 分钟，少走约 4 分钟，主要省去了“人民公园→太古里→宽窄巷子”这一段较长的折返。\n\n如果这个顺序合适，你在预览里点接受后才会正式生效，现在正式行程还没有改动。",
+      "status": "preview",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 9151,
+        "output_tokens": 405,
+        "cache_hit_tokens": 6144,
+        "model_calls": 4,
+        "tool_calls": 5,
+        "provider_calls": 7,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "cycling",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.083809,30.653358",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "cycling",
+            "departure_at": "2026-11-28T10:50:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "cycling",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.053307,30.663869",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "cycling",
+            "departure_at": "2026-11-28T10:41:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "reorder",
+            "day": 1,
+            "first_activity_id": "sort-0"
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [],
+      "pending_change": {
+        "operation": "reorder",
+        "day": 1,
+        "first_activity_id": "sort-0",
+        "trip_id": "1ab45a8c-14ab-4188-95f9-c9253243021f",
+        "base_version": 1,
+        "status": "preview",
+        "proposal_id": "544ba52e-4ae0-4fd8-94e2-0431c2cb6d04"
+      },
+      "proposal": {
+        "id": "544ba52e-4ae0-4fd8-94e2-0431c2cb6d04",
+        "before": [
+          {
+            "id": "sort-0",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 540,
+            "end": 585,
+            "duration": 45,
+            "time": "09:00–09:45"
+          },
+          {
+            "id": "sort-1",
+            "place": "amap-B0FFF6X49V",
+            "name": "成都太古里",
+            "start": 605,
+            "end": 650,
+            "duration": 45,
+            "time": "10:05–10:50"
+          },
+          {
+            "id": "sort-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 674,
+            "end": 719,
+            "duration": 45,
+            "time": "11:14–11:59"
+          }
+        ],
+        "after": [
+          {
+            "id": "sort-0",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 540,
+            "end": 585,
+            "duration": 45,
+            "time": "09:00–09:45"
+          },
+          {
+            "id": "sort-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 596,
+            "end": 641,
+            "duration": 45,
+            "time": "09:56–10:41"
+          },
+          {
+            "id": "sort-1",
+            "place": "amap-B0FFF6X49V",
+            "name": "成都太古里",
+            "start": 670,
+            "end": 715,
+            "duration": 45,
+            "time": "11:10–11:55"
+          }
+        ],
+        "comparison": "交通约 44 → 40 分钟，少走约 4 分钟",
+        "activities": [
+          {
+            "id": "sort-0",
+            "day": 1,
+            "place": "amap-B001C7X8QA",
+            "duration": 45,
+            "travel_mode": "cycling"
+          },
+          {
+            "id": "sort-2",
+            "day": 1,
+            "place": "amap-B001C7YCM4",
+            "duration": 45,
+            "travel_mode": "cycling"
+          },
+          {
+            "id": "sort-1",
+            "day": 1,
+            "place": "amap-B0FFF6X49V",
+            "duration": 45,
+            "travel_mode": "cycling"
+          }
+        ]
+      }
+    },
+    {
+      "label": "optimize-transit",
+      "question": "帮我优化第1天的地点顺序，减少折返；保留全部地点、每站停留和各自交通方式，先给预览。",
+      "answer": "第1天的调整预览如下（正式行程还没有改动，等你确认）：\n\n| 时间 | 地点 | 停留 |\n|---|---|---|\n| 09:00–09:45 | 宽窄巷子景区 | 45 分钟 |\n| 10:17–11:02 | 人民公园 | 45 分钟 |\n| 11:27–12:12 | 成都太古里 | 45 分钟 |\n\n顺序改成宽窄巷子 → 人民公园 → 太古里，把宽窄巷子和人民公园这两个离得近的点排在一起，最后到东边的太古里。三个地点的停留时间都没变，交通方式也都是公共交通；全天交通总时长从约 54 分钟变成 57 分钟，多了 3 分钟，主要是从人民公园到太古里这一段较长。\n\n如果你想按这个顺序走，点接受就会生效；不想改的话，原顺序仍然保留。",
+      "status": "preview",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 11305,
+        "output_tokens": 712,
+        "cache_hit_tokens": 6656,
+        "model_calls": 6,
+        "tool_calls": 7,
+        "provider_calls": 9,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.083809,30.653358",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T10:55:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.053307,30.663869",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T11:01:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.053307,30.663869",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T11:02:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "reorder",
+            "day": 1
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [],
+      "pending_change": {
+        "operation": "reorder",
+        "day": 1,
+        "trip_id": "1ab45a8c-14ab-4188-95f9-c9253243021f",
+        "base_version": 1,
+        "status": "preview",
+        "proposal_id": "f3eb874b-84eb-4bd7-86b8-0dd9415acc41"
+      },
+      "proposal": {
+        "id": "f3eb874b-84eb-4bd7-86b8-0dd9415acc41",
+        "before": [
+          {
+            "id": "sort-0",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 540,
+            "end": 585,
+            "duration": 45,
+            "time": "09:00–09:45"
+          },
+          {
+            "id": "sort-1",
+            "place": "amap-B0FFF6X49V",
+            "name": "成都太古里",
+            "start": 610,
+            "end": 655,
+            "duration": 45,
+            "time": "10:10–10:55"
+          },
+          {
+            "id": "sort-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 684,
+            "end": 729,
+            "duration": 45,
+            "time": "11:24–12:09"
+          }
+        ],
+        "after": [
+          {
+            "id": "sort-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 540,
+            "end": 585,
+            "duration": 45,
+            "time": "09:00–09:45"
+          },
+          {
+            "id": "sort-0",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 617,
+            "end": 662,
+            "duration": 45,
+            "time": "10:17–11:02"
+          },
+          {
+            "id": "sort-1",
+            "place": "amap-B0FFF6X49V",
+            "name": "成都太古里",
+            "start": 687,
+            "end": 732,
+            "duration": 45,
+            "time": "11:27–12:12"
+          }
+        ],
+        "comparison": "交通约 54 → 57 分钟，增加 3 分钟",
+        "activities": [
+          {
+            "id": "sort-2",
+            "day": 1,
+            "place": "amap-B001C7YCM4",
+            "duration": 45,
+            "travel_mode": "transit"
+          },
+          {
+            "id": "sort-0",
+            "day": 1,
+            "place": "amap-B001C7X8QA",
+            "duration": 45,
+            "travel_mode": "transit"
+          },
+          {
+            "id": "sort-1",
+            "day": 1,
+            "place": "amap-B0FFF6X49V",
+            "duration": 45,
+            "travel_mode": "transit"
+          }
+        ]
+      }
+    },
+    {
+      "label": "optimize-driving",
+      "question": "帮我优化第1天的地点顺序，减少折返；保留全部地点、每站停留和各自交通方式，先给预览。",
+      "answer": "第 1 天的预览已经生成，正式行程还没有改动：\n\n**原顺序**：人民公园 → 太古里 → 宽窄巷子，9:00 开始，车上约 35 分钟\n**调整后**：宽窄巷子（9:00–9:45）→ 人民公园（9:58–10:43）→ 太古里（11:01–11:46），车上约 31 分钟，少约 4 分钟\n\n思路是：宽窄巷子和人民公园都在少城这一带，彼此步行就能到；太古里在东南侧，把它放在最后，就不用在市区西边和东南边之间来回折返。\n\n三个地点的停留时间仍各为 45 分钟，每段仍按你原来的驾车方式计算，其他内容不变。如果这个顺序合适，你在预览里点接受就会生效；如果不合适，我也可以再按其他优先级排。",
+      "status": "preview",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 18740,
+        "output_tokens": 685,
+        "cache_hit_tokens": 14464,
+        "model_calls": 6,
+        "tool_calls": 7,
+        "provider_calls": 6,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B001C7X8QA"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B0FFF6X49V"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_place",
+          "input": {
+            "place_id": "B001C7YCM4"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.083809,30.653358",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T10:48:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.053307,30.663869",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "reorder",
+            "day": 1,
+            "first_activity_id": "sort-2"
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B001C7X8QA",
+          "name": "人民公园",
+          "category": "风景名胜;风景名胜;国家级景点"
+        },
+        {
+          "provider_id": "B0FFF6X49V",
+          "name": "成都太古里",
+          "category": "购物服务;商场;购物中心"
+        },
+        {
+          "provider_id": "B001C7YCM4",
+          "name": "宽窄巷子景区",
+          "category": "购物服务;特色商业街;特色商业街|风景名胜;风景名胜相关;旅游景点"
+        }
+      ],
+      "pending_change": {
+        "operation": "reorder",
+        "day": 1,
+        "first_activity_id": "sort-2",
+        "trip_id": "1ab45a8c-14ab-4188-95f9-c9253243021f",
+        "base_version": 1,
+        "status": "preview",
+        "proposal_id": "610bf0d6-6fb8-45a3-8478-24645e79da84"
+      },
+      "proposal": {
+        "id": "610bf0d6-6fb8-45a3-8478-24645e79da84",
+        "before": [
+          {
+            "id": "sort-0",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 540,
+            "end": 585,
+            "duration": 45,
+            "time": "09:00–09:45"
+          },
+          {
+            "id": "sort-1",
+            "place": "amap-B0FFF6X49V",
+            "name": "成都太古里",
+            "start": 603,
+            "end": 648,
+            "duration": 45,
+            "time": "10:03–10:48"
+          },
+          {
+            "id": "sort-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 665,
+            "end": 710,
+            "duration": 45,
+            "time": "11:05–11:50"
+          }
+        ],
+        "after": [
+          {
+            "id": "sort-2",
+            "place": "amap-B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "start": 540,
+            "end": 585,
+            "duration": 45,
+            "time": "09:00–09:45"
+          },
+          {
+            "id": "sort-0",
+            "place": "amap-B001C7X8QA",
+            "name": "人民公园",
+            "start": 598,
+            "end": 643,
+            "duration": 45,
+            "time": "09:58–10:43"
+          },
+          {
+            "id": "sort-1",
+            "place": "amap-B0FFF6X49V",
+            "name": "成都太古里",
+            "start": 661,
+            "end": 706,
+            "duration": 45,
+            "time": "11:01–11:46"
+          }
+        ],
+        "comparison": "交通约 35 → 31 分钟，少走约 4 分钟",
+        "activities": [
+          {
+            "id": "sort-2",
+            "day": 1,
+            "place": "amap-B001C7YCM4",
+            "duration": 45,
+            "travel_mode": "driving"
+          },
+          {
+            "id": "sort-0",
+            "day": 1,
+            "place": "amap-B001C7X8QA",
+            "duration": 45,
+            "travel_mode": "driving"
+          },
+          {
+            "id": "sort-1",
+            "day": 1,
+            "place": "amap-B0FFF6X49V",
+            "duration": 45,
+            "travel_mode": "driving"
+          }
+        ]
+      }
+    }
+  ],
+  "followup_rechecks": [
+    {
+      "label": "transit-no-worse-preview",
+      "question": "帮我优化第1天的地点顺序，减少折返；保留全部地点、每站停留和各自交通方式，先给预览。",
+      "answer": "我按第1天全部三站跑了完整路线对比，结果是**原顺序更好，建议保持不动**：\n\n| 顺序 | 地点 | 停留 | 交通 |\n|---|---|---|---|\n| 1 | 人民公园 | 45 分钟 | 公共交通 |\n| 2 | 成都太古里 | 45 分钟 | 公共交通 |\n| 3 | 宽窄巷子景区 | 45 分钟 | 公共交通 |\n\n重排后虽然把人民公园和宽窄巷子放在一起看起来更集中，但太古里在东侧，这样安排反而多绕了一段：原顺序在路上约 54 分钟，重组方案约 57 分钟。所以折返并没有减少，反而略有增加。\n\n三站的地点、停留时长和各自的交通方式都原样保留，正式行程没有发生任何变化。如果你愿意调整比如把太古里换成别的安排，或者接受多一点车程换某两站相邻，我可以再算一版对比。",
+      "status": "unchanged",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 11414,
+        "output_tokens": 655,
+        "cache_hit_tokens": 6272,
+        "model_calls": 6,
+        "tool_calls": 7,
+        "provider_calls": 9,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.083809,30.653358",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T10:55:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.053307,30.663869",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.053307,30.663869",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T11:01:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.053307,30.663869",
+            "destination": "104.057641,30.656990",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T09:45:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.057641,30.656990",
+            "destination": "104.083809,30.653358",
+            "coordinate_system": "GCJ-02",
+            "mode": "transit",
+            "departure_at": "2026-11-28T11:02:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "reorder",
+            "day": 1
+          },
+          "status": "ok"
+        }
+      ],
+      "cards": [],
+      "pending_change": {
+        "operation": "reorder",
+        "day": 1,
+        "trip_id": "1ab45a8c-14ab-4188-95f9-c9253243021f",
+        "base_version": 1,
+        "status": "unchanged",
+        "issue": "这次没有找到比原顺序更省时的安排，保留原行程。原路线约 54 分钟，这次候选约 57 分钟。"
+      },
+      "proposal": null
+    },
+    {
+      "label": "nanjing-clock-labels",
+      "question": "南京博物院结束后新增玄武湖公园，停留2小时。博物院原有停留、返程车票和30分钟缓冲都不要改。先检查是否可行，说清车票和冲突时间。",
+      "answer": "结论：**按“停留2小时、其余都按原样”这个前提，不可行。**\n\n**冲突点**\n- 原安排：南京博物院游览 11:00–12:00，之后前往南京南站；13:30 发车，最晚 13:00 前必须到站，保留 30 分钟缓冲。\n- 新增玄武湖后，路线预估：\n  - 南京博物院 → 玄武湖景区：开车约 14 分钟，约 12:14 到。\n  - 玄武湖停留 2 小时：到 14:14。\n  - 玄武湖 → 南京南站：开车约 24 分钟，约 **14:38** 到站。\n- 对比最早 13:00 必须到站的要求，会**晚约 98 分钟**，赶不上这趟 13:30 的车，30 分钟缓冲和博物院 1 小时停留也都无法保留。\n\n因为差得太多，缩短到十几分钟解决不了，玄武湖至少要压掉一个半小时以上才可能赶上这趟车，那基本上就只够到站看一眼。这个预览已经计算过完整安排，但**原行程没变**，车票、缓冲、博物院停留都还在。\n\n如果还想加玄武湖，比较现实的方向是：\n1. **换更晚的车次去南京南站**，把发车时间往后调，再重算全段；\n2. **放弃玄武湖**，保留现在的 12:00 出发去南站；\n3. 仍然保留这趟车，但要接受玄武湖停留大幅压缩，并且需要重新计算到站时间。\n\n你想选哪种？或者告诉我可以改到几点发车，我来重算。",
+      "status": "conflict",
+      "route": "conversation:tools",
+      "model": "deepseek-flash",
+      "usage": {
+        "input_tokens": 30845,
+        "output_tokens": 1074,
+        "cache_hit_tokens": 27136,
+        "model_calls": 6,
+        "tool_calls": 8,
+        "provider_calls": 10,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "tools": [
+        {
+          "tool": "search_places",
+          "input": {
+            "query": "玄武湖公园"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_route",
+          "input": {
+            "origin_place_id": "B001907TGR",
+            "destination_place_id": "B00190BBCZ",
+            "mode": "driving",
+            "day": 1
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_route",
+          "input": {
+            "origin_place_id": "B00190BBCZ",
+            "destination_place_id": "B00190YPLY",
+            "mode": "driving",
+            "day": 1
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "get_route",
+          "input": {
+            "origin_place_id": "B001907TGR",
+            "destination_place_id": "B00190YPLY",
+            "mode": "driving",
+            "day": 1
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "南京",
+            "city_code": "025",
+            "origin": "118.825064,32.040802",
+            "destination": "118.798034,31.968763",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T12:00:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "南京",
+            "city_code": "025",
+            "origin": "118.825064,32.040802",
+            "destination": "118.812688,32.069455",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T12:00:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "plan_route",
+          "input": {
+            "city": "南京",
+            "city_code": "025",
+            "origin": "118.812688,32.069455",
+            "destination": "118.798034,31.968763",
+            "coordinate_system": "GCJ-02",
+            "mode": "driving",
+            "departure_at": "2026-11-28T14:14:00+08:00"
+          },
+          "status": "ok"
+        },
+        {
+          "tool": "prepare_change",
+          "input": {
+            "operation": "add",
+            "day": 1,
+            "after_activity_id": "n0",
+            "before_activity_id": "n1",
+            "anchor_place_id": "B00190BBCZ",
+            "new_place_id": "B00190BBCZ",
+            "minutes": 120,
+            "travel_mode": "driving"
+          },
+          "status": "unavailable"
+        }
+      ],
+      "cards": [
+        {
+          "provider_id": "B00190BBCZ",
+          "name": "玄武湖景区",
+          "category": "风景名胜;风景名胜;国家级景点"
+        },
+        {
+          "provider_id": "B0M2DO8A0N",
+          "name": "玄武湖公园",
+          "category": "风景名胜;公园广场;公园"
+        },
+        {
+          "provider_id": "BV10055553",
+          "name": "玄武湖公园(公交站)",
+          "category": "交通设施服务;公交车站;公交车站相关"
+        },
+        {
+          "provider_id": "B0FFIW7DUI",
+          "name": "玄武湖",
+          "category": "地名地址信息;自然地名;湖泊"
+        },
+        {
+          "provider_id": "B00190CYJT",
+          "name": "玄武湖公园-玄圃",
+          "category": "风景名胜;风景名胜相关;旅游景点"
+        },
+        {
+          "provider_id": "B0FFHB821F",
+          "name": "南京城墙台城景区",
+          "category": "风景名胜;风景名胜;风景名胜"
+        }
+      ],
+      "pending_change": {
+        "operation": "add",
+        "day": 1,
+        "after_activity_id": "n0",
+        "before_activity_id": "n1",
+        "anchor_place_id": "B00190BBCZ",
+        "new_place_id": "B00190BBCZ",
+        "minutes": 120,
+        "travel_mode": "driving",
+        "trip_id": "120ab38e-d114-48aa-a00d-938ba5a726c9",
+        "base_version": 1,
+        "status": "conflict",
+        "issue": "这次调整无法满足时间或路线要求：南京南站 预计 14:38 到达，最晚到达须 13:00 到达，晚 98 分钟。原行程没有改变。可以取消这次调整，或缩短新地点停留后重新核算；车票、缓冲和原有停留不会自动改变。"
+      },
+      "proposal": null
+    }
+  ],
+  "note": "Auxiliary transit and Nanjing first exposed defects; followup_rechecks are the corrected final outcomes. No claim of exhaustive natural-language coverage."
+}

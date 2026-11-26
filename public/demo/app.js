@@ -1284,7 +1284,7 @@ async function acceptAssistantProposal(proposal,threadId,evidence=[]) {
             const result=await response.json();if(!response.ok||!result.ok)throw Error(result.message||'保存前复核未通过');
             const latest=readSavedTrip(localStorage,current.id),currentMemory=await updateThread(threadId,t=>t);
             if(latest.version!==current.version||currentMemory.memory.revision!==conversation.memory.revision)throw Error('行程或偏好已改变，请重新生成建议');
-            const next={...result.next,accepted_proposals:[...(current.accepted_proposals||[]),proposal.id].slice(-50)};
+            const next={...result.next,accepted_proposals:[...new Set([...(current.accepted_proposals||[]),proposal.id])].slice(-50)};
             const nextUndo={state:clone(current),expected:next.version};
             writeSavedTrip(localStorage,next,nextUndo,current.version);
             const persisted=readSavedTrip(localStorage,current.id);if(JSON.stringify(persisted)!==JSON.stringify(next))throw Error('保存未能确认，请重新打开旅行检查');
