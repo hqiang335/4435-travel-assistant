@@ -1,3 +1,6 @@
+import {rescheduleTrip} from './reschedule.js';
+import {installPhotoViewer} from './photo-viewer.js';
+installPhotoViewer();
 import {withoutLocks} from './activity-policy.js';
 import {installAssistantNavigation} from './assistant-navigation.js';
 import {isDesktop, panelMotion, cancelMotion, animateSheet} from './ui-interactions.js';
@@ -7,7 +10,7 @@ import { clone, place as rawPlace, time, schedule, validate, costs, proposal, ap
 import { openLibrary, readSavedTrip, readSavedUndo, writeSavedTrip, writeSavedTripCoordinated, listSavedTrips, removeSavedTrip, LIBRARY_KEY } from './trip-store.js';
 import { placesAtPoint, searchPlaces, fetchPlace, livePlace } from './places-client.js';
 import { ensureRoutes } from './routing.js';
-import { clearRouteCache, routeQuery, fetchRoute } from './route-cache.js';
+import { clearRouteCache, expireRouteCache, routeQuery, fetchRoute } from './route-cache.js';
 import { shellHTML, icon, button, routeHint, placeExpenseRows, placeIdentity, placePhoto, arrangementFields, arrangementDetail, venueGuideHTML } from './mobile-ui.js';
 import { arrangementTypes, makeArrangement, stationCutoff, arrivalLimit } from './arrangements.js';
 import { newId } from './id.js';
@@ -140,15 +143,17 @@ function progressRoutes(message) {
     if (el) el.textContent = message;
     if (hint) hint.textContent = routeHint(message);
 }
+let routeRefreshRevision = '';
 async function refreshRoutes(force = false) {
     if (entryMode) return;
     if (state.route_source === 'fixture' || !navigator.onLine) return;
     const revision = `${state.id}:${state.version}`;
     // Provider results are short-lived and are not saved with the trip. Recheck
     // when their cache expires even if the itinerary version has not changed.
-    const hasExpiredLeg = state.days.some(d => schedule(state, d.day).some(row => row.leg?.status === 'pending'));
+    if(routeRefreshRevision===revision)return;
+    const hasExpiredLeg = state.days.some(d => schedule(state, d.day).some(row => row.leg?.status === 'pending'||row.leg?.stale&&!row.leg?.refresh_failed));
     if (!force && routeRevision === revision && !hasExpiredLeg) return;
-    routeRevision = revision;
+    routeRevision = revision;routeRefreshRevision=revision;
     routeController?.abort(); routeController = new AbortController();
     const current = state, signal = routeController.signal;
     progressRoutes('正在核对交通…');
@@ -156,30 +161,31 @@ async function refreshRoutes(force = false) {
         await ensureRoutes(current, { signal, onProgress: progressRoutes });
         if (signal.aborted || state !== current) return;
         const errors = validate(state, state, false);
-        routeStatus = errors[0] || (state.days.some(d => schedule(state, d.day).some(a => a.uncertain)) ? '部分交通未确定，原因已写在对应路段；可切换方式或重新查询。' : '交通已更新 · 到达时间为预计值');
-        render();
+        routeStatus = errors[0] || (state.days.some(d=>schedule(state,d.day).some(a=>a.leg?.refresh_failed))?'交通更新失败，保留上次路线估算；可重新查询。':state.days.some(d => schedule(state, d.day).some(a => a.uncertain)) ? '部分交通未确定，原因已写在对应路段；可切换方式或重新查询。' : '交通已更新 · 到达时间为预计值');
+        render({refresh:false});
     } catch (e) { if (!signal.aborted) progressRoutes('交通未能更新，可重试；原计划仍保留。'); }
+    finally{if(routeRefreshRevision===revision)routeRefreshRevision='';}
 }
-async function commit(next, { origin = null, unlock = false } = {}) {
+async function commit(next, { origin = null, unlock = false, reschedule = false } = {}) {
     const groupProblem=hierarchyErrors(next)[0];if(groupProblem){toast(groupProblem);return false;}
     if (readonly || !checkCurrentVersion()) return false;
     if (checkingChange) { toast('正在核对上一项修改，请稍候。'); return false; }
     const base = state;
     checkingChange = true;
     try {
-        if (!unlock) {
+        if (!unlock&&!reschedule) {
             progressRoutes('正在核对修改后的交通…');
             if (navigator.onLine) await ensureRoutes(next, { onProgress: progressRoutes });
         }
         if (origin && !origin.isConnected) return false;
         if (state !== base || !checkCurrentVersion()) { toast('行程已改变，请重新操作。'); return false; }
         // Unlocking keeps the scheduled start and duration, so existing traffic conflicts may remain.
-        const errors = unlock ? (isTrip(next) ? [] : ['行程字段无效']) : validate(next, state);
+        const errors = unlock||reschedule ? (isTrip(next) ? [] : ['行程字段无效']) : validate(next, state);
         if (errors.length) { toast(errors[0]); return false; }
         const nextUndo = { state: clone(state), expected: state.version + 1 }, accepted = { ...next, version: state.version + 1 };
         try { await writeSavedTripCoordinated(localStorage,accepted,nextUndo,lastSavedVersion); }
         catch(error){toast(error.message==='VERSION_CONFLICT'?'行程已在另一处更新，请重新操作。':'修改未保存，原行程保留。');return false;}
-        state=accepted;undo=nextUndo;lastSavedVersion=state.version;storageOK=true;return true;
+        if(reschedule)clearRouteCache();state=accepted;undo=nextUndo;lastSavedVersion=state.version;storageOK=true;return true;
     } finally { checkingChange = false; routeRevision = ''; render(); }
 }
 function modal(title, body, footer = '', mapCard = false, returnTo = null) {
@@ -842,7 +848,7 @@ async function performUndo() { if (!undo) {
     else close();
     render(); if (saved)
     toast('已恢复上一步；这是单次撤回，行程修改号继续增加。'); }
-function help() { modal('先走完一次小旅行', `<p>可以新建不同城市和天数的行程，在“候选地点”按城市搜索高德真实地点，查看详情后手动加入某天。</p><ol class="small"><li>新建会保留旧计划，可从“更多 → 我的本机行程”切换。</li><li>旧版成都计划会迁移，并保留原本的停留、锁定和修改号。</li><li>排入地点时先选从上一站来的交通方式，查看预计到达时间。已锁定事项不能直接改时间、交通和顺序；其他修改仍按其最晚到达时限核对。</li><li>解锁后可编辑，保存不会自动重新锁定；需要时可在地点详情中自行锁定。</li><li>“多停留”仍是规则演示，AI 查询与单日提案已接入这个页面。</li></ol><div class="notice">行程保存在当前浏览器和网址。当前仅支持撤回上一次修改，修改号不是完整历史版本。只读分享仅供查看；副本链接可另存后独立编辑。两种链接都不含账目或个人预算，后续修改不自动同步。</div>`, `<button class="primary" data-action="close">开始体验</button>`); }
+function help() { modal('先走完一次小旅行', `<p>可以新建不同城市和天数的行程，在“候选地点”按城市搜索高德真实地点，查看详情后手动加入某天。</p><ol class="small"><li>新建会保留旧计划，可从“更多 → 我的本机行程”切换。</li><li>旧版成都计划会迁移，并保留原本的停留、锁定和修改号。</li><li>排入地点时先选从上一站来的交通方式，查看预计到达时间。已锁定事项不能直接改时间、交通和顺序；其他修改仍按其最晚到达时限核对。</li><li>解锁后可编辑，保存不会自动重新锁定；需要时可在地点详情中自行锁定。</li><li>旅行助手支持同一天局部多站调整，先预览，再接受；更多中可保持天数整体改期。</li></ol><div class="notice">行程保存在当前浏览器和网址。当前仅支持撤回上一次修改，修改号不是完整历史版本。只读分享仅供查看；副本链接可另存后独立编辑。两种链接都不含账目或个人预算，后续修改不自动同步。</div>`, `<button class="primary" data-action="close">开始体验</button>`); }
 async function share() {
     const current = state;
     const [viewCode, copyCode] = await Promise.all([encodeShare(state, 'view'), encodeShare(state, 'copy')]);
@@ -871,6 +877,7 @@ if (document.querySelector('.travel-chat') && ['tab','day','new','reset'].includ
     toast('这是只读快照，请先复制。');
     return;
 } if (action === 'places-filter') { placesFilter = id; render(); }
+if(action==='reschedule'){if(readonly)return;modal('旅行改期',`<p>当前 ${esc(state.days[0].date)} 至 ${esc(state.days.at(-1).date)}，共 ${state.days.length} 天。新日期保持天数、各站停留和时间安排；消费账目的真实日期和金额保留。</p><form id="reschedule-form" data-trip="${esc(state.id)}" data-version="${state.version}"><label class="field">新的出发日期<input type="date" name="start" value="${esc(state.days[0].date)}" required></label><p class="notice">改期会使旧调整预览失效，并重新查询天气和交通。请自行核对预约、酒店和车票日期；本操作不会更改真实订单。</p><p data-date-range></p></form>`, '<button class="secondary" data-action="close">取消</button><button class="primary" type="submit" form="reschedule-form">确认改期</button>');const f=$('#reschedule-form');f.addEventListener('input',()=>{try{const n=rescheduleTrip(state,f.elements.start.value);f.querySelector('[data-date-range]').textContent=n.days[0].date+' 至 '+n.days.at(-1).date+'，共 '+n.days.length+' 天';}catch{}});return;}
 if (action === 'photo-view') {
     const photo = el.querySelector('img[data-place-photo]');
     if (!photo || photo.hidden || !photo.complete || !photo.naturalWidth) return;
@@ -910,9 +917,9 @@ if (action === 'view-added-place') {
 }
 if (action === 'route-help') {
     const a = schedule(state, day).find(a => a.id === id);
-    modal('这段交通暂未更新', `<p>${esc(a?.leg?.message || '暂时无法取得路线，可以重试或切换交通方式。')}</p>`, `<button class="secondary" data-action="close">返回</button><button class="primary" data-action="retry-route-dialog">重新查询</button>`);
+    modal('这段交通暂未更新', `<p>${esc(a?.leg?.refresh_message || a?.leg?.message || '暂时无法取得路线，可以重试或切换交通方式。')}</p>`, `<button class="secondary" data-action="close">返回</button><button class="primary" data-action="retry-route-dialog">重新查询</button>`);
 }
-if (action === 'retry-route-dialog') { close(); clearRouteCache(); routeRevision = ''; await refreshRoutes(true); }
+if (action === 'retry-route-dialog') { close(); expireRouteCache(); routeRevision = ''; await refreshRoutes(true); }
 if (action === 'time-auto') {
     const a = schedule(state, day).find(a => a.id === id);
     if (a.arrival === null) { toast('前段交通尚未确定，暂时无法跟随。'); return; }
@@ -987,7 +994,7 @@ if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
     if (await commit(n))
         toast('顺序已更新，新增交通可能待核验。');
 } if (action === 'routes-retry') {
-    clearRouteCache(); routeRevision = ''; await refreshRoutes(true);
+    expireRouteCache(); routeRevision = ''; await refreshRoutes(true);
 } if(action==='optimize-day'){
     void assistantUI?.open({type:'day',day},'帮我优化第'+day+'天的景点顺序，保留全部地点、停留、景区内分组和固定安排。');return;
 } if (action === 'travel-mode' || action === 'route-choice') {
@@ -1165,6 +1172,9 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     return; const f = e.target, form = new FormData(f); if (f.id === 'new-trip-form') {
     submitNewTrip(form);
     return;
+} if(f.id==='reschedule-form'){
+    if(f.dataset.trip!==state.id||Number(f.dataset.version)!==state.version){toast('行程已更新，请重新打开改期');return;}
+    try{const next=rescheduleTrip(state,String(form.get('start')));if(await commit(next,{origin:f,reschedule:true})){routeRevision='';pending=null;close({dismiss:true});render();toast('旅行已改期，请核对预约与车票；账目日期保留。');}}catch(error){toast(error.message);}return;
 } if (f.id === 'day-times-form') {
     if (f.dataset.trip !== state.id || Number(f.dataset.version) !== state.version) { toast('行程已改变，请重新打开每日时间'); return; }
     const next = clone(state);
@@ -1302,7 +1312,7 @@ $('#modal').addEventListener('cancel', e => {
 function moreMenuPosition() {
     const d = $('#modal');
     return {
-        toolsOpen: d.querySelector('.more-tools').open,
+        toolsOpen: false,
         scrollTop: d.querySelector('.dialog-body').scrollTop,
         action: d.contains(document.activeElement) ? document.activeElement.dataset.action : undefined,
     };
@@ -1320,17 +1330,13 @@ function showMore(previous = null) {
       ${button('export', '导出行程备份', icon('wallet') + ' 导出备份')}
       ${button('install', '添加到主屏幕', icon('plus') + ' 添加到主屏幕')}
       ${button('budget', '行程预算', icon('wallet') + ' 行程预算', '', '', readonly ? 'disabled' : '')}
+      ${button('reschedule', '旅行改期', '旅行改期', '', '', readonly ? 'disabled' : '')}
       ${button('day-windows', '每日时段', icon('clock') + ' 每日时段', '', '', readonly ? 'disabled' : '')}
       ${button('help', '使用与数据说明', icon('info') + ' 使用说明')}
     </div>
-    <details class="kept more-tools"><summary>演示工具</summary><div class="tools-grid">
-      ${button('adjust', '规则调整', '规则调整', '', '', readonly ? 'disabled' : '')}
-      ${button('rain', '下雨调整演示', '下雨调整演示', '', '', readonly ? 'disabled' : '')}
-      ${button('failure', '模拟接口失败', '模拟接口失败')}
-    </div></details>`);
+    `);
     d.dataset.panel = 'more';
     if (previous) {
-        d.querySelector('.more-tools').open = previous.toolsOpen;
         d.querySelector('.dialog-body').scrollTop = previous.scrollTop;
         const target = previous.action && d.querySelector(`[data-action="${CSS.escape(previous.action)}"]:not([disabled])`);
         (target || d.querySelector('[data-action="close"]')).focus({ preventScroll: true });

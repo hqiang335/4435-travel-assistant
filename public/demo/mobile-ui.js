@@ -159,7 +159,7 @@ export function transportHTML(a, ctx) {
     ` · ${leg.fare.amount === 0 ? '免费' : `${leg.fare.kind === 'user_estimate' ? '预算' : '约'} ¥${formatYuan(leg.fare.amount / (leg.fare.scope === 'group' ? ctx.state.party : 1))}/人`}` : '';
   const nav = !fixture && navigationUrl(ctx.place(leg.from_place), ctx.place(leg.to_place), mode, ctx.mobile);
   const menu = fixture ? `<span class="fixture-leg">${icon(name === '步行' ? 'walk' : 'bus')}${esc(name)} · ${duration}<small>示例</small></span>` : `<details class="transport-menu"><summary aria-label="切换到${esc(ctx.place(a.place).name)}的交通方式">${icon(mode === 'driving' ? 'car' : mode === 'walking' || mode === 'cycling' ? 'walk' : 'bus')}<span>${name} · ${duration}${distance}${fare}</span>${icon('down')}</summary><div class="transport-options">${[['walking', '步行', 'walk'], ['cycling', '骑行', 'walk'], ['transit', '公交／地铁', 'bus'], ['driving', '打车／驾车', 'car']].map(([value, label, glyph]) => button('travel-mode', label, `${icon(glyph)}<span>${label}</span>${mode === value || mode === 'subway' && value === 'transit' ? icon('check') : ''}`, 'mode-option', a.id, `data-mode="${value}" ${ctx.readonly || a.done || mode === value ? 'disabled' : ''}`)).join('')}</div></details>`;
-  return `<div class="leg transport" data-leg="${esc(a.id)}"><div class="transport-line">${menu}${nav ? `<a class="directions" href="${esc(nav)}" target="_blank" rel="noopener noreferrer" aria-label="去高德导航到${esc(ctx.place(a.place).name)}">导航 ${icon('arrow')}</a>` : ''}</div>${!fixture && leg.minutes == null && leg.status !== 'pending' ? button('route-help', '查看交通问题并重试', '查看原因与重试', 'route-help text-btn', a.id) : ''}</div>`;
+  return `<div class="leg transport" data-leg="${esc(a.id)}"><div class="transport-line">${menu}${nav ? `<a class="directions" href="${esc(nav)}" target="_blank" rel="noopener noreferrer" aria-label="去高德导航到${esc(ctx.place(a.place).name)}">导航 ${icon('arrow')}</a>` : ''}</div>${leg.stale?`<small class="route-stale">${leg.refresh_failed?"更新失败，保留":"正在更新，暂用"}${leg.updated_at?new Date(leg.updated_at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}):"上次"}的路线估算</small>`:""}${!fixture && (leg.minutes == null||leg.refresh_failed) && leg.status !== 'pending' ? button('route-help', '查看交通问题并重试', '查看原因与重试', 'route-help text-btn', a.id) : ''}</div>`;
 }
 function timeline(ctx, compact = false) {
   const view={...ctx,labels:activityLabels(ctx.rows)};
@@ -175,7 +175,7 @@ function today(ctx) {
   return `<section class="today-page" data-scroll="main" aria-label="行程工作台"><div class="page-heading"><div><span class="eyebrow">YOUR CITY, YOUR PACE</span><h1>今天，不赶路<span class="title-dot">.</span></h1></div>${button('undo', '撤回上次修改', icon('undo'), 'icon-btn', '', !ctx.undo || ctx.readonly ? 'disabled' : '')}</div><div class="weather-date-row">${daysHTML(ctx.state, ctx.day)}<span data-weather-slot></span></div><div class="section-heading"><h2>当天安排 <span>${stopCount(ctx)}</span></h2><div class="day-actions">${button('day-times', '每日时间', icon('clock'), 'icon-btn small-icon', '', ctx.readonly ? 'disabled' : '')}${optimizeButton(ctx)}${button('mobile', '添加地点', icon('plus') + ' 加地点', 'text-btn', 'places')}</div></div>${ctx.state.route_source !== 'fixture' ? `<div id="route-status" class="route-status" role="status"><span id="route-message" class="sr-only">${esc(ctx.routeStatus)}</span><span id="route-hint">${routeHint(ctx.routeStatus)}</span>${button('routes-retry', '刷新交通', icon('refresh'), 'icon-btn small-icon')}</div>` : ''}${ctx.rows.length ? timeline(ctx) : empty}<p class="source-note">${ctx.state.route_source === 'fixture' ? '旧演示行程 · 插画与交通为示意' : '地点与交通由高德提供 · 到达时间为估算'}</p><div class="plan-bottom"><span>${ctx.rows.length ? range({ start: ctx.rows[0].start, end: ctx.rows.at(-1).end }) : '今天还没有安排'}</span><span>修改 v${ctx.state.version}</span></div></section>`;
 }
 export function routeHint(message) {
-  return /^正在/.test(message) ? '正在更新交通' : /未确定|未能|晚于|超出/.test(message) ? '部分交通需要查看' : '交通时间为估算';
+  return /^正在/.test(message) ? '正在更新交通' : /失败|未确定|未能|晚于|超出/.test(message) ? '部分交通需要查看' : '交通时间为估算';
 }
 export function placeIdentity(p) {
   const category = p.category?.split(/[;；]/).filter(Boolean).at(-1);
@@ -193,7 +193,7 @@ export function placePhoto(p, record, pendingLabel) {
   const photo = record?.photos?.find(item => /^https:\/\//i.test(item?.url));
   if (!photo) return `<div class="place-photo-empty">${icon('map')} <span>${esc(record ? '高德本次未返回照片' : pendingLabel)}</span></div>`;
   return `<figure class="detail-image">
-    <button type="button" class="photo-open" data-action="photo-view" aria-label="放大查看${esc(p.name)}照片"><img class="detail-hero" data-place-photo src="${esc(photo.url)}" alt="${esc(photo.title || p.name + '地点照片')}" decoding="async" referrerpolicy="no-referrer"></button>
+    <button type="button" class="photo-open" data-action="photo-view" data-photo-gallery="${esc(JSON.stringify(record.photos))}" aria-label="放大查看${esc(p.name)}照片"><img class="detail-hero" data-place-photo src="${esc(photo.url)}" alt="${esc(photo.title || p.name + '地点照片')}" decoding="async" referrerpolicy="no-referrer"></button>
     <figcaption>照片 · 高德地图</figcaption>
     <div class="place-photo-empty" data-photo-fallback hidden>${icon('map')} <span>照片暂时加载失败</span></div>
   </figure>`;

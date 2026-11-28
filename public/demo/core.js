@@ -80,6 +80,7 @@ export function validate(next, base, protect = true) {
         let pastRemaining = false;
         const rows = schedule(next, d);
         for (const [index, a] of rows.entries()) {
+            if(protect&&a.leg?.stale&&!a.done)errors.push('交通尚未更新成功，请刷新后再保存；当前显示上次路线估算。');
             if (!a.done)
                 pastRemaining = true;
             else if (pastRemaining)

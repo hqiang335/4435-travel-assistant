@@ -7,6 +7,8 @@ export function conversationState(thread,trip){
  }
  state.entities=[...entities.values()].slice(-20);
  if(state.pending_change?.proposal_id&&trip.accepted_proposals?.includes(state.pending_change.proposal_id))state.pending_change={...state.pending_change,status:'accepted'};
+ else if(state.pending_change?.status==='accepted'){state.pending_change={status:'unavailable',issue:'之前保存的调整已撤回或被后续修改替代，请以当前正式行程为准。'};state.local_draft=null;}
+ if(state.pending_change?.base_version!==undefined&&state.pending_change.base_version!==trip.version&&state.pending_change.status!=='accepted'){state.pending_change={status:'unavailable',issue:'正式行程已更新，旧方案须重新核算。'};state.local_draft=null;}
  return state;
 }
 export function readingPosition(pane){return pane?{top:pane.scrollTop,atBottom:pane.scrollHeight-pane.clientHeight-pane.scrollTop<72}:{top:0,atBottom:true};}

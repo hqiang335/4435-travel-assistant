@@ -76,6 +76,8 @@ export function installTravelAssistant(hooks) {
   function render(toEnd=false) {
     if(!drawer)return;
     const preferences=readPreferences(thread.memory,thread.tripId),memories=hasPreferences(preferences)?[preferences]:[],current=hooks.getContext();
+    thread.conversation_state=conversationState(thread,current.trip);
+    for(const m of thread.messages){const p=m.blocks?.find(b=>b.type==='proposal')?.proposal,pending=thread.conversation_state?.pending_change;if(!p)continue;if(m.accepted&&!current.trip.accepted_proposals?.includes(p.id)){m.accepted=false;m.invalidated='已撤回或被后续修改替代';}if(m.accepted)continue;if(p.base_version!==current.trip.version)m.invalidated='行程已更新，请重新生成';else if(pending?.status==='cancelled')m.invalidated='已取消这份预览';else if(pending?.proposal_id&&pending.proposal_id!==p.id)m.invalidated='已有更新的预览';}
     const choices=discussionChoices(current.trip),picked=choices.find(c=>sameScope(c.scope,thread.scope));
     const scopeOptions=choices.map(c=>`<option value="${e(c.value)}" ${sameScope(c.scope,thread.scope)?'selected':''}>${c.group?'　↳ ':''}${e(c.label)}</option>`).join('');
     drawer.innerHTML=`<header class="chat-head"><button type="button" class="chat-back" aria-label="收起旅行助手" data-chat-close>‹</button><div><small>慢行 · 旅行助手</small><h2>${e(title())}</h2></div><button class="assistant-history" data-chat-history aria-label="历史对话" aria-expanded="${historyOpen}" aria-controls="assistant-history-list">${historyOpen?'返回对话':'历史'}</button></header>
@@ -85,6 +87,7 @@ export function installTravelAssistant(hooks) {
       ${!historyOpen&&!thread.messages.length?`<div class="assistant-welcome"><span>${icon('sparkle')}</span><h3>一起把这趟旅行安排好</h3><p>找一家想坐下来的茶馆，或把今天的路线排得更顺。</p><div><button data-chat-prompt="帮我优化第${context.day}天的景点顺序">优化 DAY ${context.day}</button><button data-chat-prompt="宽窄巷子有哪些正餐和茶馆值得去？">找正餐和茶馆</button></div></div>`:''}
       <div class="place-chat-status" role="status">${e(busy?progress.at(-1)||'正在查询…':error)}${error&&!busy?'<button data-chat-retry>继续上一问</button>':''}</div><span class="chat-announcer" aria-live="polite"></span></div>
       <form class="place-question-form chat-compose"><input name="question" aria-label="追问" maxlength="1000" placeholder="说说你想怎么安排…" value="${e(thread.draft)}" autocomplete="off" required><button type="${busy?'button':'submit'}" class="primary" ${busy?'data-chat-stop':''}>${busy?'停止':'发送'}</button></form>`;
+    if(busy)for(const b of drawer.querySelectorAll('[data-assistant-accept]'))b.disabled=true;
     const sc=drawer.querySelector('.chat-scroll'),last=drawer.querySelector('.place-chat-message:last-of-type');
     sc.scrollTop=historyOpen?0:toEnd?(last&&!busy?last.offsetTop-sc.offsetTop:sc.scrollHeight):scroll;
   }
@@ -94,7 +97,7 @@ export function installTravelAssistant(hooks) {
     let node=[...pane.querySelectorAll('[data-message-id]')].find(item=>item.dataset.messageId===message.id);
     if(!node){node=document.createElement('article');node.className='place-chat-message assistant streaming';node.dataset.messageId=message.id;pane.insertBefore(node,pane.querySelector('.place-chat-status'));}
     const open=[...node.querySelectorAll('details[open]')].map(item=>item.dataset.sourceRecordDetail||item.className);
-    node.setAttribute('aria-busy',message.partial?'true':'false');node.innerHTML=renderBlocks(message);
+    node.setAttribute('aria-busy',message.partial?'true':'false');node.innerHTML=renderBlocks(message);if(busy)for(const b of node.querySelectorAll('[data-assistant-accept]'))b.disabled=true;
     for(const details of node.querySelectorAll('details'))if(open.includes(details.dataset.sourceRecordDetail||details.className))details.open=true;
     if(follow)pane.scrollTop=pane.scrollHeight;else pane.scrollTop=top;
     scroll=pane.scrollTop;
@@ -129,6 +132,13 @@ export function installTravelAssistant(hooks) {
           const label=event.label;if(timing.first_status_ms===null)timing.first_status_ms=performance.now()-timing.started_at;
           if(progress.at(-1)!==label)progress.push(label);if(drawer&&thread.id===threadId)drawer.querySelector('.place-chat-status').textContent=label;
           await updateThread(threadId,t=>{if(t?.run_id===runId)t.events.push({type:'progress',run_id:runId,label,at:Date.now()});return t;});return;
+        }
+        if(event.type==='checkpoint'){
+          const stored=await updateThread(threadId,t=>{if(t.run_id!==runId||t.memory.revision!==sentRevision)return t;
+            if(event.conversation_state)t.conversation_state=event.conversation_state;
+            const message={id:answerId,role:'assistant',content:'已取得以下资料，正在完成回答。',blocks:event.blocks||[],sources:event.sources||[],route_evidence:event.route_evidence||[],partial:true,run_id:runId};
+            const index=t.messages.findIndex(m=>m.id===answerId);if(index<0)t.messages.push(message);else if(t.messages[index].partial)t.messages[index]=message;return t;});
+          streamed=true;if(thread.id===threadId){thread=stored;patchAnswer(thread.messages.find(m=>m.id===answerId));}return;
         }
         if(event.type==='answer'&&event.answer){
           if(timing.first_content_ms===null)timing.first_content_ms=performance.now()-timing.started_at;

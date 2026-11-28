@@ -79,7 +79,8 @@ export function isTrip(s) {
   }
   if(hierarchyErrors(s).length)return false;
   if (s.expenses !== undefined) {
-    const dates = new Set(s.days.map(d => d.date));
+    if(s.expense_dates!==undefined&&(!Array.isArray(s.expense_dates)||s.expense_dates.length>200||!s.expense_dates.every(validDate)))return false;
+    const dates = new Set([...s.days.map(d => d.date),...(s.expense_dates||[])]);
     if (!Array.isArray(s.expenses) || s.expenses.length > 200 || !s.expenses.every(e => isExpense(e, dates)) ||
         new Set(s.expenses.map(e => e.id)).size !== s.expenses.length) return false;
   }
