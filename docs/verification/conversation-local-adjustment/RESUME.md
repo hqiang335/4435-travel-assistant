@@ -1,3 +1,5 @@
+本轮已完成开发与自验，v12已发布；最新结果见acceptance.md、release.md和verification.md。用户正式验收待进行。
+
 已于用户要求后恢复。本文件保留暂停时的历史记录；最新结果以acceptance.md和release.md为准。
 
 # 暂停接续记录（2026-11-28）
