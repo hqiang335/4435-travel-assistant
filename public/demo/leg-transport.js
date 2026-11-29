@@ -1,4 +1,5 @@
-const modeNames = {walking:'步行', transit:'公共交通', subway:'地铁', driving:'打车／驾车', auto:'自动选择', fastest:'比较交通方式'};
+export const routeModes = ['walking', 'cycling', 'transit', 'subway', 'driving'];
+const modeNames = {walking:'步行', cycling:'骑行', transit:'公共交通', subway:'地铁', driving:'打车／驾车', auto:'自动选择', fastest:'比较交通方式'};
 
 export function isRailRide(step) {
   if (/地铁|轨道|轻轨|有轨电车/.test(step.type || '')) return true;

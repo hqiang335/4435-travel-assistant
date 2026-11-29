@@ -55,6 +55,18 @@ function itinerary() {
 }
 const runtime=(roles=[])=>({signal:new AbortController().signal,check(){},report(){},tool:(_n,_q,fn)=>fn(),model:async role=>{roles.push(role);assert.equal(role,'reviewer');return {pass:true,issues:[]};}});
 const task={day:1,operation:'transport',mode:'fastest'};
+test('explicit cycling works with grouped stops and survives signed acceptance; manual modes stay pinned', async () => {
+  const {input,records}=itinerary();
+  const read={detail:async id=>records[id],providerFetch:provider({bicycling:[11],walking:[8],driving:[24]})};
+  const advice=await planTripChange(input,{...task,operation:'transport_advice',mode:'cycling'},env,runtime(),read);
+  assert.deepEqual(advice.blocks,[]);
+  assert.match(advice.answer,/骑行约 11 分钟/);
+  Object.assign(input.trip.activities[2],{travel_mode:'walking',route_choice:0});
+  const plan=await planTripChange(input,{...task,mode:'cycling'},env,runtime(),read);
+  const accepted=await acceptTripProposal({proposal:plan.blocks[0].proposal,current:input.trip,memory_revision:0},env);
+  assert.deepEqual(accepted.next.activities.map(a=>a.travel_mode),[undefined,'cycling','walking']);
+  assert.equal(accepted.next.activities[1].route_from,'s0');
+});
 test('transport-only follow-up preserves order, dwell and groups, returns actual legs, signs the edit and respects pinned modes on repeat',async()=>{
   const {input,records}=itinerary(),roles=[],read={detail:async id=>records[id],providerFetch:provider({walking:[8],transit:[23,15],driving:[20]})};
   const readonly=await planTripChange(input,{...task,operation:'transport_advice'},env,runtime(roles),read);

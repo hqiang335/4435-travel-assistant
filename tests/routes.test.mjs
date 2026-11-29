@@ -87,3 +87,48 @@ test('walking can load geometry without a departure; subway cannot guess a depar
   assert.equal((await handleRouteRequest(request({ mode: 'walking', departure_at: '' }), env, async () => Response.json(walk))).status, 200);
   assert.equal((await handleRouteRequest(request({ mode: 'subway', departure_at: '' }), env, () => { throw Error('not called'); })).status, 400);
 });
+
+test('explicit cycling uses bicycle geometry and time without a departure or a rental quote', async () => {
+  const data = await get_routes({ ...query, mode: 'cycling', departure_at: '' }, env, async url => {
+    const target = new URL(url);
+    assert.equal(target.pathname, '/v5/direction/bicycling');
+    assert.equal(target.searchParams.get('show_fields'), 'cost,polyline');
+    assert.equal(target.searchParams.has('time'), false);
+    return Response.json({status:'1', route:{paths:[{distance:'1580', cost:{duration:'421'},
+      steps:[{road_name:'湖滨路', instruction:'沿湖滨路骑行', step_distance:'1580', polyline:'120.1,30.2;120.2,30.3'}]}]}});
+  });
+  const [leg] = data.alternatives;
+  assert.equal(data.time_support, 'not_time_dependent');
+  assert.deepEqual([leg.mode, leg.minutes, leg.distance_m, leg.walking_m, leg.fare], ['cycling', 8, 1580, null, null]);
+  assert.equal(leg.steps[0].mode, 'cycling');
+  assert.deepEqual(leg.polylines, [{mode:'cycling', points:[[120.1,30.2],[120.2,30.3]]}]);
+});
+
+test('a bicycle version permission error falls back to v4 bicycle data; no route and quota never switch modes', async () => {
+  const inputs = {...query, mode:'cycling', departure_at:''};
+  const urls = [];
+  const data = await get_routes(inputs, env, async url => {
+    const target = new URL(url);
+    urls.push(target.pathname);
+    assert.equal(target.searchParams.get('origin'), query.origin);
+    assert.equal(target.searchParams.get('destination'), query.destination);
+    return urls.length === 1 ? Response.json({status:'0', infocode:'10012'}) :
+      Response.json({errcode:0, data:{paths:[{duration:482, distance:1620, steps:[{road:'湖滨路', polyline:'120.1,30.2;120.2,30.3'}]}]}});
+  });
+  assert.deepEqual(urls, ['/v5/direction/bicycling','/v4/direction/bicycling']);
+  assert.equal(data.source.api, 'v4/direction/bicycling');
+  assert.equal(data.alternatives[0].minutes, 9);
+  assert.equal(data.alternatives[0].steps[0].road, '湖滨路');
+  assert.equal(data.alternatives[0].polylines[0].mode, 'cycling');
+  for (const [body, expected] of [
+    [{status:'1', route:{paths:[]}}, 'no_route'],
+    [{status:'1', route:{paths:[{distance:'700'}]}}, 'incomplete'],
+    [{status:'0', infocode:'10044'}, 'PROVIDER_DAILY_QUOTA'],
+  ]) {
+    let calls = 0;
+    const result = await get_routes(inputs, env, async () => { calls++; return Response.json(body); });
+    assert.equal(result.code || result.status, expected);
+    assert.equal(calls, 1);
+    assert.ok(!result.alternatives?.some(leg => leg.minutes != null));
+  }
+});

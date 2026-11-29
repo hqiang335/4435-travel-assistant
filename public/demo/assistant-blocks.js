@@ -1,5 +1,6 @@
 import {placeShelf,shelfNames} from './day-shortlists.js';
 import {activityLabels} from './trip-groups.js';
+import {mobileNavigation,navigationUrl} from './navigation.js';
 export const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const e=escapeHTML;
 function safeUrl(value) {try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:'&&u.hostname==='dpurl.cn')&&!u.username&&!u.password?u.href:'';}catch{return '';}}
@@ -134,19 +135,22 @@ export function revealSourceRecord(button) {
 }
 function routeCard(block,id) {
   const r=block.route;
-  const summary=[r.minutes!=null?'约 '+r.minutes+' 分钟':null,r.walking_m!=null?'步行 '+(r.walking_m>=1000?(r.walking_m/1000).toFixed(1)+' 公里':r.walking_m+' 米'):null,r.transfers!=null&&r.mode!=='walking'?'换乘 '+r.transfers+' 次':null,r.fare?'约 ¥'+r.fare.amount+(r.fare.scope==='per_person'?'/人':''):null].filter(Boolean);
+  const cycling=r.mode==='cycling';
+  const nav=cycling ? (mobileNavigation() ? navigationUrl(block.from,block.to,'cycling',true) : null) : block.navigation_url;
+  const distance=cycling ? r.distance_m : r.walking_m;
+  const summary=[r.minutes!=null?'约 '+r.minutes+' 分钟':null,distance!=null?(cycling?'骑行 ':'步行 ')+(distance>=1000?(distance/1000).toFixed(1)+' 公里':distance+' 米'):null,r.transfers!=null&&['transit','subway'].includes(r.mode)?'换乘 '+r.transfers+' 次':null,r.fare?'约 ¥'+r.fare.amount+(r.fare.scope==='per_person'?'/人':''):null].filter(Boolean);
   const stages=[];let walking=[];
   const flush=next=>{
     if(!walking.length)return;
     const distance=walking.reduce((n,s)=>n+(s.distance_m||0),0),roads=[...new Set(walking.map(s=>s.road).filter(Boolean))].slice(0,3);
-    stages.push(`<strong>${r.mode==='driving'?'驾车':'步行'}${distance?'约 '+(distance>=1000?(distance/1000).toFixed(1)+' 公里':Math.round(distance)+' 米'):''}</strong><p>前往${e(next?next.boarding_stop+'站'+(next.entrance?' '+next.entrance:''):block.to.name)}</p>${roads.length?'<small>途经 '+roads.map(e).join('、')+'</small>':''}<details class="route-walk-detail"><summary>展开沿途指引</summary>${walking.map(s=>'<p>'+e(s.instruction)+'</p>').join('')}</details>`);walking=[];
+    stages.push(`<strong>${cycling?'骑行':r.mode==='driving'?'驾车':'步行'}${distance?'约 '+(distance>=1000?(distance/1000).toFixed(1)+' 公里':Math.round(distance)+' 米'):''}</strong><p>前往${e(next?next.boarding_stop+'站'+(next.entrance?' '+next.entrance:''):block.to.name)}</p>${roads.length?'<small>途经 '+roads.map(e).join('、')+'</small>':''}<details class="route-walk-detail"><summary>展开沿途指引</summary>${walking.map(s=>'<p>'+e(s.instruction)+'</p>').join('')}</details>`);walking=[];
   };
   for(const s of r.steps.filter(s=>s.mode==='transit'||s.instruction)){
     if(s.mode!=='transit'){walking.push(s);continue;}
     flush(s);stages.push(`<strong>${e(s.line)}</strong><p>${e(s.boarding_stop)}${s.entrance?' · '+e(s.entrance)+'进站':''} → ${e(s.alighting_stop)}${s.exit?' · '+e(s.exit)+'出站':''}</p><small>${[s.direction?e(s.direction)+'方向':null,s.stop_count!=null?'乘坐 '+s.stop_count+' 站':null].filter(Boolean).join(' · ')}</small>`);
   }
   flush(null);
-  return `<section class="assistant-route"><h3>${e(block.from.name)} → ${e(block.to.name)}</h3><p class="assistant-metrics">${summary.map(e).join(' · ')}</p><ol>${stages.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="assistant-card-actions"><button data-assistant-view-route="${e(id)}">在地图上查看</button>${block.navigation_url&&safeUrl(block.navigation_url)?`<a class="assistant-route-link" href="${e(block.navigation_url)}" target="_blank" rel="noopener noreferrer">打开高德导航 ↗</a>`:''}</div></section>`;
+  return `<section class="assistant-route"><h3>${e(block.from.name)} → ${e(block.to.name)}</h3><p class="assistant-metrics">${summary.map(e).join(' · ')}</p><ol>${stages.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="assistant-card-actions"><button data-assistant-view-route="${e(id)}">在地图上查看</button>${nav&&safeUrl(nav)?`<a class="assistant-route-link" href="${e(nav)}" target="_blank" rel="noopener noreferrer">打开高德导航 ↗</a>`:''}</div></section>`;
 }
 export function renderBlocks(message) {
   let html='<div class="assistant-prose">'+safeMarkdown(message.content||'',message.sources||[])+'</div>';

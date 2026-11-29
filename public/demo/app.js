@@ -6,6 +6,7 @@ import { openLibrary, readSavedTrip, readHistoryStatus, moveTripHistory, writeSa
 import { placesAtPoint, searchPlaces, fetchPlace, livePlace } from './places-client.js';
 import { ensureRoutes } from './routing.js';
 import { clearRouteCache } from './route-cache.js';
+import { mobileNavigation } from './navigation.js';
 import { shellHTML, icon, button, routeHint, placeExpenseRows, placeIdentity, placePhoto } from './mobile-ui.js';
 import { newId } from './id.js';
 import { dateRange, rescheduleTrip, tripEndDate } from './trip.js';
@@ -280,11 +281,11 @@ function viewContext() {
         name: added.length === 1 ? placeForView(firstAdded.place)?.name || '地点' : '已选的 ' + added.length + ' 个地点' };
     return { state, rows: schedule(state, day), shelves, day, selected, expandedStop, tab, mapFocus, ...historyStatus, readonly, storageOK, routeStatus,
         searchQuery, searchStatus, searchMessage, searchResults, addedPlace, placesFilter, checked: checkedPlaces, online: navigator.onLine,
-        mobile: /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1,
+        mobile: mobileNavigation(),
         place: placeForView };
 }
 const scrollKey = (trip, view, date, slot) => [trip, view, view === 'map' || view === 'plan' ? date : '', slot].join(':');
-function render({ refresh = true } = {}) {
+function render({ refresh = true, focusLeg } = {}) {
     routeRenderDeferred = false;
     shelfDrag?.clear();
     const sortLayout = itineraryDrag?.beforeRender();
@@ -316,7 +317,7 @@ function render({ refresh = true } = {}) {
     renderedView = nextView; renderedTrip = state.id; renderedDay = day;
     const candidates={stay:dailyCandidates(state,day,'stay'),meal:dailyCandidates(state,day,'meal')};
     if(nextView==='map')void loadCandidateLocations(candidates);
-    void attachMap(document.getElementById('map-host'), { rows, candidates, places: Object.keys(state.place_refs).map(id => rawPlace(id, state)), selected, day,
+    void attachMap(document.getElementById('map-host'), { rows, candidates, places: Object.keys(state.place_refs).map(id => rawPlace(id, state)), selected, day, focusLeg,
         // AMap's avoid order is top, bottom, left, right.
         onCandidate:id=>void showPlace(id), onBlank:()=>{++mapPickSequence;if($('#modal').open&&$('#modal').classList.contains('map-guide'))close({dismiss:true});}, onPoi: (id, name) => void openMapPlace(id, null, { preserveViewport: true, name }), preserveViewport: preserveMapViewport, city: state.city, tripId: state.id, routeSource: state.route_source, padding: isDesktop()?[95,65,75,80]:[80,65,35,35] }, id => {
         selected = id;
@@ -619,7 +620,8 @@ if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
     mapFocus = id === 'map';
     if (!mapFocus)
         tab = id;
-    render();
+    if (el.dataset.focusLeg) clearChatRoute();
+    render({focusLeg:el.dataset.focusLeg});
     window.scrollTo({ top: 0, behavior: 'smooth' });
 } if (action === 'zoom') {
     const feedback = mapControl(id);

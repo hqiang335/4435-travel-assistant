@@ -13,7 +13,7 @@ function query(trip,day,from,to,mode) {
   return routeQuery(trip,{place:from},{place:to,day,travel_mode:mode},trip.days[day-1]?.start);
 }
 const duration=result=>result?.ok?result.alternatives?.find(a=>Number.isFinite(a.minutes))?.minutes??null:null;
-const transportName={walking:'步行',driving:'驾车',transit:'公共交通',subway:'地铁'};
+const transportName={walking:'步行',cycling:'骑行',driving:'驾车',transit:'公共交通',subway:'地铁'};
 export function stationHint(trip,day,id) {
   const station=nextDeparture(trip,day);if(!station)return null;
   const mode=transportName[station.travel_mode]?station.travel_mode:'driving';

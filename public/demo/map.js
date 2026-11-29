@@ -156,7 +156,8 @@ function spreadPinsOnMap() {
 function sync() {
     if (!map || !view)
         return;
-    const { rows, places, selected, day } = view;
+    const { rows, places, selected, day, focusLeg } = view;
+    let focusedLines;
     for (const marker of markers)
         map.remove(marker);
     markers = [];displayedPins=[];
@@ -179,7 +180,7 @@ function sync() {
             strokeColor: '#638b7d', strokeOpacity: 0.86, strokeWeight: 3,
             strokeStyle: 'dashed', strokeDasharray: [5, 7], zIndex: 20,
         } : {
-            strokeColor: mode === 'transit' ? '#3589dc' : '#449dec', strokeWeight: 4,
+            strokeColor: mode === 'cycling' ? '#22735b' : mode === 'transit' ? '#3589dc' : '#449dec', strokeWeight: 4,
             strokeOpacity: 0.97, isOutline: true, outlineColor: '#f8fcff', borderWeight: 1, zIndex: 30,
         };
         const line = new window.AMap.Polyline({ path, ...stroke, lineCap: 'round', lineJoin: 'round' });
@@ -189,6 +190,7 @@ function sync() {
     else for (let i = 1; i < rows.length; i++) {
         const leg = rows[i].leg;
         if (leg?.minutes !== null && leg?.polylines?.length) {
+            const lineStart = lines.length;
             // Draw adjacent steps together only when they share the same endpoint and mode.
             let path = [], mode;
             for (const piece of leg.polylines) {
@@ -202,6 +204,7 @@ function sync() {
                 }
             }
             draw(path, false, mode);
+            if (focusLeg === rows[i].id) focusedLines = lines.slice(lineStart);
         } else {
             const from = locationOf(places.find(p => p.id === rows[i - 1].place)), to = locationOf(places.find(p => p.id === rows[i].place));
             if (from && to) draw([from, to], true);
@@ -209,13 +212,17 @@ function sync() {
     }
     const fitKey = day + ':' + rows.map(a => a.id).join(',') + ':' + visible.join(',') + ':' + JSON.stringify(view.padding);
     const padding = view.padding || [65, 45, 115, 45], fitted = fitKey !== lastFit;
-    if (fitted && markers.length) {
+    if (focusedLines?.length) {
+        map.setFitView(focusedLines, false, padding, 17);
+        view.focusLeg = null;
+        lastFit = fitKey;
+    } else if (fitted && markers.length) {
         if (!view.preserveViewport && !exploreRecord) map.setFitView(markers, false, padding, 16);
         // Remember layout changes even when selection intentionally keeps the
         // camera, so later route hydration cannot refit the same view.
         lastFit = fitKey;
     }
-    if (!fitted && selection !== selected && !view.preserveViewport && !exploreRecord) {
+    if (!focusedLines?.length && !fitted && selection !== selected && !view.preserveViewport && !exploreRecord) {
         const a = rows.find(a => a.id === selected), p = a && places.find(p => p.id === a.place), loc = p && locationOf(p);
         if (loc) {
             const pixel = map.lngLatToContainer(loc), x = pixel.getX(), y = pixel.getY();

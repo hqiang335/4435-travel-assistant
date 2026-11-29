@@ -20,7 +20,7 @@ export function route(a, b, state, departure) {
   return { ...(chosen || {}), minutes: chosen?.minutes ?? null, mode: transportLabel(chosen || {mode}), resolved_mode: mode, preference:pref.manual || b.route_from && b.route_from === a.id ? pref.mode : 'auto', query, from_place: a.place, to_place: b.place,
     alternatives, choice: chosen ? alternatives.indexOf(chosen) : 0, departure,
     status: !query ? 'missing_input' : !result ? 'pending' : !result.ok ? 'error' : result.status,
-    message: !query ? (departure === null && !positionsMissing ? '前段时间未定，暂时无法查询公交；可以手动选择步行或打车。' : placeFailure(a.place) || placeFailure(b.place) || '地点位置还未加载，请重试') : result?.message || (result?.status === 'no_route' ? '高德暂未返回该方式的路线，可以切换方式或去高德查看。' : result?.status === 'incomplete' ? '路线缺少耗时，暂时无法估算到达时间' : null),
+    message: !query ? (departure === null && !positionsMissing ? '前段时间未定，暂时无法查询公交。可以手动选择步行、骑行或打车。' : placeFailure(a.place) || placeFailure(b.place) || '地点位置还未加载，请重试') : result?.message || (result?.status === 'no_route' ? '高德暂未返回该方式的路线，可以切换方式或去高德查看。' : result?.status === 'incomplete' ? '路线缺少耗时，暂时无法估算到达时间' : null),
     selection_reason: result?.selection_reason,
     time_note: result?.time_note, unsupported_time: result?.unsupported_time,
     source: chosen?.source || result?.source || null };

@@ -75,6 +75,14 @@ export function cardHTML(a, i, ctx, compact = false) {
     </div>
   </article>`;
 }
+const transportOptions = [
+  ['auto', '自动选择', 'sparkle'],
+  ['walking', '步行', 'walk'],
+  ['cycling', '骑行', 'bike'],
+  ['transit', '公交／地铁', 'bus'],
+  ['driving', '打车／驾车', 'car'],
+];
+
 export function transportHTML(a, ctx) {
   const leg = a.leg;
   if (!leg) return '';
@@ -85,8 +93,21 @@ export function transportHTML(a, ctx) {
   const distance = leg.distance_m == null ? '' : ` · ${leg.distance_m < 1000 ? `${leg.distance_m} 米` : `${(leg.distance_m / 1000).toFixed(1)} 公里`}`;
   const duration = leg.minutes == null ? (leg.status === 'pending' ? '查询中' : '暂无耗时') : `约 ${leg.minutes} 分钟`;
   const nav = !fixture && mode && mode !== 'auto' && navigationUrl(ctx.place(leg.from_place), ctx.place(leg.to_place), mode, ctx.mobile);
-  const menu = fixture ? `<span class="fixture-leg">${icon(name === '步行' ? 'walk' : 'bus')}${esc(name)} · ${duration}<small>示例</small></span>` : `<details class="transport-menu"><summary aria-label="切换到${esc(ctx.place(a.place).name)}的交通方式">${icon(mode === 'driving' ? 'car' : mode === 'walking' ? 'walk' : 'bus')}<span>${name} · ${duration}${distance}</span>${icon('down')}</summary><div class="transport-options">${[['auto', '自动选择', 'sparkle'], ['walking', '步行', 'walk'], ['transit', '公交／地铁', 'bus'], ['driving', '打车／驾车', 'car']].map(([value, label, glyph]) => button('travel-mode', label, `${icon(glyph)}<span>${label}</span>${leg.preference === value || leg.preference === 'subway' && value === 'transit' ? icon('check') : ''}`, 'mode-option', a.id, `data-mode="${value}" ${ctx.readonly || a.done || leg.preference === value ? 'disabled' : ''}`)).join('')}</div></details>`;
-  return `<div class="leg transport" data-leg="${esc(a.id)}"><div class="transport-line">${menu}${nav ? `<a class="directions" href="${esc(nav)}" target="_blank" rel="noopener noreferrer" aria-label="去高德导航到${esc(ctx.place(a.place).name)}">导航 ${icon('arrow')}</a>` : ''}</div>${!fixture && leg.minutes == null && leg.status !== 'pending' ? button('route-help', '查看交通问题并重试', '查看原因与重试', 'route-help text-btn', a.id) : ''}</div>`;
+  const displayMode = mode === 'subway' ? 'transit' : mode;
+  const glyph = transportOptions.find(([value]) => value === displayMode)?.[2] || 'sparkle';
+  const menu = fixture ? `<span class="fixture-leg">${icon(name === '步行' ? 'walk' : 'bus')}${esc(name)} · ${duration}<small>示例</small></span>` :
+    `<details class="transport-menu"><summary aria-label="切换到${esc(ctx.place(a.place).name)}的交通方式">${icon(glyph)}<span>${esc(name)} · ${duration}${distance}</span>${icon('down')}</summary><div class="transport-options">${transportOptions.map(([value, label, symbol]) => {
+      const checked = leg.preference === value || leg.preference === 'subway' && value === 'transit';
+      return button('travel-mode', label, icon(symbol) + '<span>' + label + '</span>' + (checked ? icon('check') : ''), 'mode-option', a.id,
+        `data-mode="${value}" ${ctx.readonly || a.done || leg.preference === value ? 'disabled' : ''}`);
+    }).join('')}</div></details>`;
+  let directions = '';
+  if (mode === 'cycling' && !ctx.mobile) {
+    if (leg.polylines?.length) directions = button('mobile', '在行程地图查看骑行路线', icon('map') + ' 查看路线', 'directions text-btn', 'map', `data-focus-leg="${esc(a.id)}"`);
+  } else if (nav) {
+    directions = `<a class="directions" href="${esc(nav)}" target="_blank" rel="noopener noreferrer" aria-label="去高德导航到${esc(ctx.place(a.place).name)}">导航 ${icon('arrow')}</a>`;
+  }
+  return `<div class="leg transport" data-leg="${esc(a.id)}"><div class="transport-line">${menu}${directions}</div>${!fixture && leg.minutes == null && leg.status !== 'pending' ? button('route-help', '查看交通问题并重试', '查看原因与重试', 'route-help text-btn', a.id) : ''}</div>`;
 }
 function timeline(ctx, compact = false) {
   const groups = activityGroups(ctx.rows), movable = new Set();
