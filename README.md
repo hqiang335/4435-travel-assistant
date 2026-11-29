@@ -1,12 +1,31 @@
 # 慢行 · 4435 旅游助手
 
-面向自由行的地图与 AI 行程工作台。支持自选城市、日期、人数和每日时段：先了解地点、比较安排，再确认保存到行程。
+面向中国大陆自由行的地图与 AI 行程工作台。选好城市、日期和同行人数后，可以边看地图边问攻略，比较安排，再把想去的地方排进行程。
 
-**更新：2026-11-18。** [在线体验](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [平台优先与票价规范 PR #47](https://github.com/hqiang335/4435-travel-assistant/pull/47) · [本次发布与体验步骤](docs/RELEASE-2026-11-18.md)
+## 2026 年 11 月 29 日整合版
 
-线上为 **Sites v28**：景点信息先读旅游平台，价格／票种／优惠条件缺项再补官网；普通票价以“票种列表＋注意事项”呈现，不把同行人数当成人数、不自动计算合计。继续保留完整正文／表格、按需读图和地点／日期校验，未新增美团／飞猪接口。[四景点真实回归与发布验收](docs/research/platform-first-ticket-feedback.md)。代码推送至 `codex/official-place-research`，PR #47 待独立检查、尚未合入 main；发布保留原地址和环境配置。本地最终309项测试通过；GitHub Actions仍在启动阶段失败、0 jobs，不能算远端CI通过。
+分支 **`integration/release-2026-11-29`** 把景点检索、多轮问答和行程编辑放进同一个可运行版本，供团队先行试用。创建分支时，`main` 的提交为 `1f8bcc3`。可按本页说明在本地体验。[本地运行](#本地运行) · [景点票务检索 #47](https://github.com/hqiang335/4435-travel-assistant/pull/47) · [游客问答 #48](https://github.com/hqiang335/4435-travel-assistant/pull/48) · [行程编辑 #49](https://github.com/hqiang335/4435-travel-assistant/pull/49)
 
-此前 [PR #46](https://github.com/hqiang335/4435-travel-assistant/pull/46) 的整合说明见 [11 月 15 日交付记录](docs/RELEASE-2026-11-15.md)。队友的 [PR #44](https://github.com/hqiang335/4435-travel-assistant/pull/44) 不在本次变更范围内。
+| 想做的事 | 在这个版本里怎么试 |
+| --- | --- |
+| **连续问同一个景区** | 打开广州长隆，在同一段聊天里依次问「有什么玩的」「票价」「有几个园区」。助手沿用地点，按这一问分别给玩法建议、分园票价和主题园清单。[三轮回复与实际工具调用](docs/verification/dialogue-quality-v1/visitor-guide-nov29/景区攻略/V01.md) |
+| **按自己的情况挑玩法** | 试问「带爸爸逛半天，想少走路，只看两处」。协调器把原话、所选地点和最近对话交给检索与写作环节。玩法可取材于场馆导览、实地游记、飞猪或美团，地图用于核对地点和路线。正文挑出看点和取舍，引用可打开网页或供应商原文。[六类景区的实测](docs/verification/dialogue-quality-v1/visitor-guide-nov29/景区攻略/六类景区.md) |
+| **看懂票价适用于哪张票** | 问「普通成人白天入园多少钱」时，助手按园区、票种和适用条件核对价目，必要时读取官网图片。平台参考起价、选定日期的售价和可订状态分别取证。[66 份原网页回放](docs/verification/ticket-context-2026-11-28/README.md) |
+| **更改已有行程的日期** | 在「今日」日期栏或地图日历选择「修改行程日期」。改出发日会整体平移，保留每天的活动、时刻和支出。缩短时若会裁掉有活动或支出的日期，界面会指出具体哪一天。[改期界面](docs/verification/itinerary-manual-edit/desktop-dates.png) |
+| **直接拖动行程块** | 电脑拖卡面，手机长按卡面或拖左侧手柄。相邻卡片会让位，松手完成排序。可以整块移动景区，也可以在同一区域内换序。切到地图或刷新可核对结果，也能撤回。[7 秒拖动录屏](docs/verification/itinerary-manual-edit/reorder-demo.mp4) |
+
+### 验证结果与已知问题
+
+- **整合后复验。** 411 项自动化测试全部通过，生产构建和 4 项相关 OpenSpec 严格校验通过。另在整合版网页重跑 12 项改期与拖动检查，覆盖刷新读回、撤回、固定时刻冲突和跨标签页保存。使用桌面 Chrome 和手机触屏仿真，交通返回由测试控制。[浏览器用例](tests/itinerary-manual-edit-browser.mjs)
+- **对话效果。** 随分支保留的网页实验共 26 题，新旧版各测两轮，包含追问共 108 次提交。新版基础十题两轮均为 10/10。按每题两轮达标次数计，9 题改善、15 题持平、2 题退步。54 次提交中交付正文的次数由 50 增至 54。另测六类景区攻略首问，从 1/6 提升到 6/6。[逐题结果、回复和截图](docs/verification/dialogue-quality-v1/visitor-guide-nov29/README.md)
+- **接下来要修。** 一次省力游园建议缺少坡度依据，一次轮椅咨询把第三方提供的柜台位置说得过于确定。实时余票还需要对应日期和时段的证据。新题盲测仍待前述回归稳定后开展。[预约与咨询入口的实点记录](docs/verification/dialogue-quality-v1/visitor-guide-nov29/入口核对/预约与咨询.md)
+
+<details>
+<summary>查看 11 月 15 日至 18 日的历史版本、截图与性能对照</summary>
+
+11 月 18 日发布的 Sites v28 加入了平台票务正文、缺项补查官网和按需读图，当时的本地回归为 309 项。[当时的发布与体验步骤](docs/RELEASE-2026-11-18.md) · [四景点发布验收](docs/research/platform-first-ticket-feedback.md)
+
+11 月 15 日的工作台、供应商与响应优化见 [PR #46](https://github.com/hqiang335/4435-travel-assistant/pull/46) 和[交付记录](docs/RELEASE-2026-11-15.md)。
 
 ## 相比 11 月 13 日上传版，新增了什么？
 
@@ -63,25 +82,27 @@
 4. 在地点或 DAY 下提问，例如“大概逛多久”“简短一点”“把方所加到第 1 天”。修改类任务检查差异，再接受、刷新、撤回；查询类任务不应改行程。
 5. 试一下“历史”、偏好纠正、地图连续点选，以及“每日时间”设置／清除。遇到问题记录网址、设备、问题原文、所选 DAY／地点和截图，便于复现。
 
-## 当前边界与待完成
+## 11 月 18 日记录的边界与待完成项
 
 - **数据仍在本机。** 行程在 localStorage，会话和偏好在 IndexedDB；同一浏览器、同一网址可恢复。本地与线上、不同设备之间不自动同步，账户／D1 云端保存尚未实现。
 - **来源并非万能。** 尚无可靠的原始游客评论、分店实时菜单、票务库存／下单；平台 AI 原文不是官方确认。品牌与分店归属、忌口／口味推理和语义重复仍有反例，第二层质量任务 `4.3` 保持未完成。
 - **规划范围有限。** 已有行程调整已落地；酒店筛选、真实天气、任意城市完整多日 AI 初始规划及完整营业时间约束仍待后续实现。真实模板不等于通用初始规划已完成。
 - **验证分层。** 最终309项Node回归、生产构建和OpenSpec校验通过，真实网页验收与本地接口回归分别留证。早期流式和地图证据仍标其原版本；受控接口测试不代表真实资料质量，浏览器手机视口不等于真机键盘验收。GitHub Actions仍在启动前失败，远端状态以PR检查记录为准。
 
+</details>
+
 ## 本地运行
 
-建议 Node.js 24 LTS。首次安装：
+建议使用 Node.js 24 LTS。首次获取这个版本可直接克隆整合分支。
 
 ```sh
-git clone https://github.com/hqiang335/4435-travel-assistant.git
+git clone --branch integration/release-2026-11-29 https://github.com/hqiang335/4435-travel-assistant.git
 cd 4435-travel-assistant
 npm run install:ci
 cp .env.example .env.local
 ```
 
-按 [.env.example](.env.example) 填写本机配置；Windows 可直接复制文件。密钥不能写入源码、截图或提交记录。按所需能力配置：
+已有干净工作区可先执行 `git fetch origin`，再执行 `git switch integration/release-2026-11-29`。保留自己的 `.env.local`，按需要补齐对应服务的配置。[配置示例](.env.example)
 
 | 能力 | 配置 |
 | --- | --- |
@@ -103,13 +124,16 @@ node scripts/preview-local.mjs
 ## 验证与资料入口
 
 ```sh
+npm ci --prefix services/flyai-bridge
 npm test
 npm run build
 ```
 
-上述检查不需要真实接口 Key。要执行完整的 282 项检查，先运行 `npm ci --prefix services/flyai-bridge` 安装桥接的固定 CLI 依赖；未安装时其中 2 项完整性检查会明确跳过，其余 280 项仍可执行。
+第一条命令安装飞猪桥接的固定 CLI，供其中两项完整性测试使用。自动化测试与构建可以在没有真实接口密钥的环境中运行。
 
 浏览器脚本需另有 Chrome 和 Playwright；可用 `PLAYWRIGHT_MODULE_PATH` 指向安装的 Playwright 入口文件。`tests/response-stream-browser.mjs` 使用受控流；`tests/response-live-ui.mjs --live`、`scripts/verify-response-live.mjs --live` 会访问真实接口并消耗配额，输出请使用新目录，保留原验收记录。
+
+要复验改期与拖动，先按上文启动预览，然后在另一终端运行 `DEMO_URL=http://127.0.0.1:4173 node tests/itinerary-manual-edit-browser.mjs`。如果 Chrome 安装在自定义位置，可通过 `CHROME_PATH` 指定可执行文件。
 
 | 资料 | 用途 |
 | --- | --- |
