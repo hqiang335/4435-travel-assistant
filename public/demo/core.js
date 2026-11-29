@@ -67,13 +67,19 @@ export function validate(next, base, protect = true) {
             else if (pastRemaining)
                 errors.push('不能将待办活动排到已完成事项之前');
         }
+        const window = next.days.find(w => w.day === d);
+        // A missing journey time is unknown, but the known stops still take time.
+        let earliestEnd = window.start;
         for (const a of schedule(next, d)) {
+            const earliestArrival = earliestEnd + (a.leg?.minutes ?? 0);
+            if (a.arrival === null && a.start !== null && earliestArrival > a.start)
+                errors.push(`${place(a.place, next).name} 前的安排最早也要到 ${time(earliestArrival)}，晚于已设时间 ${time(a.start)}`);
+            earliestEnd = (a.start ?? earliestArrival) + a.duration;
             if (a.conflict)
                 errors.push(`${place(a.place, next).name} 到达 ${time(a.arrival)}，晚于${a.planned_start !== undefined && !a.locked ? '你设置的' : '固定'}时间 ${time(a.start)}`);
-            const window = next.days.find(w => w.day === d);
             if (a.start !== null && a.start < window.start)
                 errors.push('活动早于当日可用时段');
-            if (a.end !== null && a.end > (window.end ?? 1440))
+            if (earliestEnd > (window.end ?? 1440))
                 errors.push(window.end === null ? '活动超出当天，请缩短停留或安排到下一天' : '活动超出当日可用时段');
         }
     }

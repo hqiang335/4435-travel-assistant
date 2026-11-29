@@ -2,10 +2,11 @@
 import { costs, time } from './core.js';
 import { expensePersonLabel, expenseShares, formatYuan, placeExpenses } from './expenses.js';
 import { navigationUrl } from './navigation.js';
-import {activityGroups,activityLabels} from './trip-groups.js';
+import {activityGroups,activityLabels,movableUnit} from './trip-groups.js';
 
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const paths = {
+  calendar: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',
   sparkle: 'M12 3c1 5.5 3.5 8 9 9-5.5 1-8 3.5-9 9-1-5.5-3.5-8-9-9 5.5-1 8-3.5 9-9Z',
   arrow: 'M7 17 17 7M7 7h10v10', chevron: 'm9 5 7 7-7 7', down: 'm6 9 6 6 6-6',
   list: 'M8 5h12M8 12h12M8 19h12M3 5h.01M3 12h.01M3 19h.01',
@@ -43,8 +44,11 @@ const art = (p, size = 58) => {
   return `<span class="place-thumbnail" style="--thumb-size:${size}px">${icon('map')}${photo?`<img data-place-thumbnail src="${esc(photo.url)}" alt="${esc(p.name)}" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`;
 };
 export const range = a => a.start == null ? '时间待定' : `${time(a.start)}–${time(a.end)}`;
-export function daysHTML(state, day) {
-  return `<div class="days" aria-label="选择日期">${state.days.map(d => `<button type="button" data-action="day" data-id="${d.day}" class="${d.day === day ? 'active' : ''}" aria-pressed="${d.day === day}"><span>DAY ${d.day}</span><strong>${esc(d.date.slice(5).replace('-', '.'))}</strong><small>${new Intl.DateTimeFormat('zh-CN', { weekday: 'short', timeZone: state.timezone }).format(new Date(d.date + 'T12:00:00+08:00'))}</small></button>`).join('')}</div>`;
+function dateEditButton(readonly) {
+  return readonly ? '' : button('trip-dates', '修改行程日期', icon('calendar') + '<span>改日期</span>', 'date-edit');
+}
+export function daysHTML(state, day, readonly = false) {
+  return `<div class="trip-dates-bar"><div class="days" aria-label="选择日期">${state.days.map(d => `<button type="button" data-action="day" data-id="${d.day}" class="${d.day === day ? 'active' : ''}" aria-pressed="${d.day === day}"><span>DAY ${d.day}</span><strong>${esc(d.date.slice(5).replace('-', '.'))}</strong><small>${new Intl.DateTimeFormat('zh-CN', { weekday: 'short', timeZone: state.timezone }).format(new Date(d.date + 'T12:00:00+08:00'))}</small></button>`).join('')}</div>${dateEditButton(readonly)}</div>`;
 }
 function timeButton(a, ctx) {
   const editable = !ctx.readonly && !a.done && !a.locked;
@@ -64,8 +68,12 @@ export function cardHTML(a, i, ctx, compact = false) {
   const editable = !a.done && !a.locked && !ctx.readonly;
   const address = p.address || p.area;
   const name = esc(p.name);
-  return `<article class="stop activity ${active ? 'selected' : ''} ${a.done ? 'done' : ''}" data-card="${esc(a.id)}">
-    <div class="time-column"><span class="stop-number">${a.done ? icon('check') : ctx.labels?.get(a.id)||i+1}</span></div>
+  const canReorder = !ctx.readonly && ctx.movable?.has(a.id);
+  const grip = canReorder ? `<button type="button" class="reorder-handle" data-reorder-handle data-id="${esc(a.id)}"
+    aria-label="调整${name}顺序" aria-keyshortcuts="ArrowUp ArrowDown" aria-description="拖动卡片排序，也可以按上下方向键。"
+    title="拖动调整顺序"><span class="grip-dots" aria-hidden="true"></span></button>` : '';
+  return `<article class="stop activity ${active ? 'selected' : ''} ${a.done ? 'done' : ''}" data-card="${esc(a.id)}" data-sort-parent="${esc(a.parent_activity_id || '')}">
+    <div class="time-column"><span class="stop-number">${a.done ? icon('check') : ctx.labels?.get(a.id)||i+1}</span>${grip}</div>
     <div class="stop-body">
       <div class="stop-main">
         ${button('select', compact ? `选中${p.name}` : `${expanded ? '收起' : '展开'}${p.name}安排`,
@@ -79,9 +87,7 @@ export function cardHTML(a, i, ctx, compact = false) {
         ${editable ? button('extend', '调整后续安排', icon('plus') + ' 调整后续', 'primary stop-extend', a.id) :
           button(a.locked && !ctx.readonly ? 'unlock' : 'detail', '查看安排', '查看安排', 'secondary stop-extend', a.id)}
         ${button('mobile', '在地图上查看', icon('map') + ' 地图', 'text-btn', 'map')}
-        ${editable ? `<span class="stop-edit">${button('edit', `编辑${p.name}`, icon('edit') + ' 编辑', 'text-btn', a.id)}
-          ${button('move', `上移${p.name}`, icon('up'), 'icon-btn small-icon', a.id, 'data-direction="up"')}
-          ${button('move', `下移${p.name}`, icon('down'), 'icon-btn small-icon', a.id, 'data-direction="down"')}</span>` : ''}
+        ${editable ? `<span class="stop-edit">${button('edit', `编辑${p.name}`, icon('edit') + ' 编辑', 'text-btn', a.id)}</span>` : ''}
       </div>` : ''}
     </div>
   </article>`;
@@ -100,17 +106,26 @@ export function transportHTML(a, ctx) {
   return `<div class="leg transport" data-leg="${esc(a.id)}"><div class="transport-line">${menu}${nav ? `<a class="directions" href="${esc(nav)}" target="_blank" rel="noopener noreferrer" aria-label="去高德导航到${esc(ctx.place(a.place).name)}">导航 ${icon('arrow')}</a>` : ''}</div>${!fixture && leg.minutes == null && leg.status !== 'pending' ? button('route-help', '查看交通问题并重试', '查看原因与重试', 'route-help text-btn', a.id) : ''}</div>`;
 }
 function timeline(ctx, compact = false) {
-  const view={...ctx,labels:activityLabels(ctx.rows)};
-  return `<div class="timeline" data-scroll="timeline">${activityGroups(ctx.rows).map(group=>{
-    const [parent,...children]=group,root=transportHTML(parent,view)+cardHTML(parent,ctx.rows.indexOf(parent),view,compact);
-    return children.length?`<section class="scenic-group" data-scenic-group="${esc(parent.id)}">${root}<div class="scenic-children" aria-label="${esc(ctx.place(parent.place).name)}内的安排"><p class="scenic-label">区域内安排 · ${children.length} 处</p>${children.map(a=>transportHTML(a,view)+cardHTML(a,ctx.rows.indexOf(a),view,compact)).join('')}</div></section>`:root;
+  const groups = activityGroups(ctx.rows), movable = new Set();
+  for (const group of groups) {
+    if (groups.length > 1 && movableUnit(group)) movable.add(group[0].id);
+    if (group.length > 2) for (const child of group.slice(1)) if (movableUnit([child])) movable.add(child.id);
+  }
+  const view = { ...ctx, labels: activityLabels(ctx.rows), movable };
+  const rowHTML = activity => transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact);
+  return `<div class="timeline" data-scroll="timeline">${groups.map(([parent, ...children]) => {
+    const id = esc(parent.id);
+    if (!children.length) return `<div data-sort-unit="${id}">${rowHTML(parent)}</div>`;
+    return `<section class="scenic-group" data-scenic-group="${id}" data-sort-unit="${id}">${rowHTML(parent)}
+      <div class="scenic-children" aria-label="${esc(ctx.place(parent.place).name)}内的安排"><p class="scenic-label">区域内安排 · ${children.length} 处</p>
+      ${children.map(child => `<div data-sort-unit="${esc(child.id)}">${rowHTML(child)}</div>`).join('')}</div></section>`;
   }).join('')}</div>`;
 }
 function optimizeButton(ctx){return !ctx.readonly&&ctx.state.route_source!=='fixture'&&ctx.rows.length>1?button('optimize-day','一键优化当天顺序',icon('sparkle')+' 一键优化顺序','optimize-day'):'';}
 function stopCount(ctx){const children=ctx.rows.filter(a=>a.parent_activity_id).length;return (ctx.rows.length-children)+' 站'+(children?' · '+children+' 处区域内安排':'');}
 function today(ctx) {
   const empty = `<div class="empty today-empty">${icon('map')}<h2>从一个想去的地方开始</h2><p>收藏地点，排进今天。</p>${button('mobile', '添加第一站', icon('plus') + ' 添加地点', 'primary', 'places')}</div>`;
-  return `<section class="today-page" data-scroll="main" aria-label="行程工作台"><div class="page-heading"><div><span class="eyebrow">YOUR CITY, YOUR PACE</span><h1>今天，不赶路<span class="title-dot">.</span></h1></div>${button('undo', '撤回上次修改', icon('undo'), 'icon-btn', '', !ctx.undo || ctx.readonly ? 'disabled' : '')}</div>${daysHTML(ctx.state, ctx.day)}<div class="section-heading"><h2>当天安排 <span>${stopCount(ctx)}</span></h2><div class="day-actions">${button('day-times', '每日时间', icon('clock'), 'icon-btn small-icon', '', ctx.readonly ? 'disabled' : '')}${optimizeButton(ctx)}${button('mobile', '添加地点', icon('plus') + ' 加地点', 'text-btn', 'places')}</div></div>${ctx.state.route_source !== 'fixture' ? `<div id="route-status" class="route-status" role="status"><span id="route-message" class="sr-only">${esc(ctx.routeStatus)}</span><span id="route-hint">${routeHint(ctx.routeStatus)}</span>${button('routes-retry', '刷新交通', icon('refresh'), 'icon-btn small-icon')}</div>` : ''}${ctx.rows.length ? timeline(ctx) : empty}<p class="source-note">${ctx.state.route_source === 'fixture' ? '旧演示行程 · 插画与交通为示意' : '地点与交通由高德提供 · 到达时间为估算'}</p><div class="plan-bottom"><span>${ctx.rows.length ? range({ start: ctx.rows[0].start, end: ctx.rows.at(-1).end }) : '今天还没有安排'}</span><span>修改 v${ctx.state.version}</span></div></section>`;
+  return `<section class="today-page" data-scroll="main" aria-label="行程工作台"><div class="page-heading"><div><span class="eyebrow">YOUR CITY, YOUR PACE</span><h1>今天，不赶路<span class="title-dot">.</span></h1></div>${button('undo', '撤回上次修改', icon('undo'), 'icon-btn', '', !ctx.undo || ctx.readonly ? 'disabled' : '')}</div>${daysHTML(ctx.state, ctx.day, ctx.readonly)}<div class="section-heading"><h2>当天安排 <span>${stopCount(ctx)}</span></h2><div class="day-actions">${button('day-times', '每日时间', icon('clock'), 'icon-btn small-icon', '', ctx.readonly ? 'disabled' : '')}${optimizeButton(ctx)}${button('mobile', '添加地点', icon('plus') + ' 加地点', 'text-btn', 'places')}</div></div>${ctx.state.route_source !== 'fixture' ? `<div id="route-status" class="route-status" role="status"><span id="route-message" class="sr-only">${esc(ctx.routeStatus)}</span><span id="route-hint">${routeHint(ctx.routeStatus)}</span>${button('routes-retry', '刷新交通', icon('refresh'), 'icon-btn small-icon')}</div>` : ''}${ctx.rows.length ? timeline(ctx) : empty}<p class="source-note">${ctx.state.route_source === 'fixture' ? '旧演示行程 · 插画与交通为示意' : '地点与交通由高德提供 · 到达时间为估算'}</p><div class="plan-bottom"><span>${ctx.rows.length ? range({ start: ctx.rows[0].start, end: ctx.rows.at(-1).end }) : '今天还没有安排'}</span><span>修改 v${ctx.state.version}</span></div></section>`;
 }
 export function routeHint(message) {
   return /^正在/.test(message) ? '正在更新交通' : /未确定|未能|晚于|超出/.test(message) ? '部分交通需要查看' : '交通时间为估算';
@@ -252,7 +267,7 @@ function mapPage(ctx) {
   const dateButtons = ctx.state.days.map(d => button('day', `第${d.day}天`, `DAY ${d.day}<small>${esc(d.date.slice(5).replace('-', '.'))}</small>`, d.day === ctx.day ? 'active' : '', String(d.day), `aria-pressed="${d.day === ctx.day}"`)).join('');
   return `<section class="map-page" data-sheet="${ctx.sheet}" aria-label="行程地图">
     <div class="map-canvas" id="map-host"><div class="map-loading">正在打开地图…</div></div>
-    <div class="map-top"><div class="map-date" role="group" aria-label="地图日期">${dateButtons}</div></div>
+    <div class="map-top"><div class="map-date" role="group" aria-label="地图日期">${dateButtons}</div>${dateEditButton(ctx.readonly)}</div>
     <div class="map-controls" role="group" aria-label="地图工具">
       ${button('zoom', '缩小地图', icon('minus'), 'icon-btn', 'out', 'title="缩小地图"')}
       ${button('zoom', '放大地图', icon('plus'), 'icon-btn', 'in', 'title="放大地图"')}

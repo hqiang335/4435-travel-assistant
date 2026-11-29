@@ -23,3 +23,33 @@ export function insertActivity(trip,activity,record,places={}){
   trip.activities.splice(position,0,activity);return parent;
 }
 export function activityLabels(rows){let root=0,child=0;return new Map(rows.map(a=>[a.id,a.parent_activity_id?root+'.'+(++child):(child=0,String(++root))]));}
+
+/** Each root moves with its descendants. Children move independently among siblings. */
+export function sortUnits(rows, source) {
+  if (!source.parent_activity_id) return activityGroups(rows);
+  return rows.filter(row => row.parent_activity_id === source.parent_activity_id).map(row => [row]);
+}
+export function movableUnit(unit) {
+  return unit.every(row => !row.done && !row.locked);
+}
+export function reorderActivity(trip, sourceId, targetId, edge) {
+  const source = trip.activities.find(row => row.id === sourceId);
+  if (!source || !['before', 'after'].includes(edge)) throw Error('请选择当天的安排。');
+  const rows = trip.activities.filter(row => row.day === source.day);
+  const units = sortUnits(rows, source);
+  const moving = units.find(unit => unit[0].id === sourceId);
+  const target = units.find(unit => unit[0].id === targetId);
+  if (!target) throw Error('请放到同一天、同一区域层级的安排前后。');
+  if (!movableUnit(moving)) throw Error('这组安排含有固定或已完成的项目，不能拖动。');
+  if (moving === target) return trip;
+  const ordered = units.filter(unit => unit !== moving);
+  ordered.splice(ordered.indexOf(target) + Number(edge === 'after'), 0, moving);
+  if (ordered.every((unit, i) => unit === units[i])) return trip;
+  const sorted = ordered.flat();
+  let index = 0;
+  const activities = trip.activities.map(row => {
+    if (row.day !== source.day || (source.parent_activity_id && row.parent_activity_id !== source.parent_activity_id)) return row;
+    return sorted[index++];
+  });
+  return { ...trip, activities };
+}
