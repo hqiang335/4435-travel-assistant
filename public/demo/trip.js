@@ -11,11 +11,15 @@ const minute = value => Number.isInteger(value) && value >= 0 && value <= 1440;
 export function validDate(value) {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value + 'T00:00:00Z')) && new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value;
 }
+export function tripEndDate(start, length) {
+  if (!validDate(start) || !Number.isInteger(length) || length < 1 || length > 14) return '';
+  return new Date(Date.parse(start) + (length - 1) * 86400000).toISOString().slice(0, 10);
+}
 export function dateRange(start, end) {
   if (!validDate(start) || !validDate(end)) throw Error('请选择有效的起止日期');
   const count = Math.round((Date.parse(end) - Date.parse(start)) / 86400000) + 1;
   if (count < 1 || count > 14) throw Error('结束日期须不早于开始日期，本轮支持 1–14 天');
-  return Array.from({ length: count }, (_, i) => new Date(Date.parse(start) + i * 86400000).toISOString().slice(0, 10));
+  return Array.from({ length: count }, (_, i) => tripEndDate(start, i + 1));
 }
 export function createTrip({ city, startDate, endDate, party = 2, title, dayStart = 540, dayEnd = null, firstDayStart = dayStart, lastDayEnd = dayEnd }) {
   const dates = dateRange(startDate, endDate);
@@ -30,6 +34,28 @@ export function createTrip({ city, startDate, endDate, party = 2, title, dayStar
   };
   if (!isTrip(state)) throw Error('城市、人数或每日可用时段无效；人数限 1–20，每天结束时间须晚于开始时间');
   return state;
+}
+export function rescheduleTrip(trip, start, end) {
+  const dates = dateRange(start, end);
+  if (start === trip.days[0].date && end === trip.days.at(-1).date) return trip;
+  const expenses = trip.expenses || [];
+  for (const removed of trip.days.slice(dates.length)) {
+    if (trip.activities.some(a => a.day === removed.day) || expenses.some(e => e.date === removed.date)) {
+      throw Error(`第 ${removed.day} 天（${removed.date}）还有安排或支出，请保留这一天，或先移走相应记录。`);
+    }
+  }
+  const next = clone(trip);
+  next.days = dates.map((date, index) => ({
+    ...(trip.days[index] || { day: index + 1, start: 540, end: null }), date,
+  }));
+  if (next.expenses) {
+    const movedDates = new Map(trip.days.map((day, i) => [day.date, dates[i]]));
+    next.expenses.forEach(expense => { expense.date = movedDates.get(expense.date); });
+  }
+  if (next.day > dates.length) next.day = dates.length;
+  next.date_source = 'user_confirmed';
+  if (trip.title === `${trip.city} · ${trip.days.length}天行程`) next.title = `${trip.city} · ${dates.length}天行程`;
+  return next;
 }
 export function dayNumbers(state) { return state.days.map(d => d.day); }
 export function placeReference(record, city = record.city) {
