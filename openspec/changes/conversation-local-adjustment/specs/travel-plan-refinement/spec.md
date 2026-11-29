@@ -22,3 +22,16 @@
 #### Scenario: Reschedule with expenses
 - **WHEN** 用户改期已有真实支出的旅行
 - **THEN** 活动日期整体平移、天数不变，账目日期金额不变，提醒用户核对预约车票。
+### Requirement: Foreground current location
+系统 SHALL 使用现有地图定位按钮，在用户操作并授权后显示蓝点、精度和更新时间；居中 MUST 保持当前缩放。前台更新，拖动解除跟随，关闭停止更新；拒绝/超时/不可用 MUST 结束加载并允许重试与手动选点。
+#### Scenario: Drag while located
+- **WHEN** 用户定位成功后拖动地图
+- **THEN** 新定位只更新蓝点，不拉回视角；再次点击定位仅重新居中和跟随，不缩放。
+### Requirement: Position based recommendations
+系统 SHALL 由模型按需调用授权位置、真实周边和路线工具，结合偏好，固定本轮位置快照；未定位时提供授权/手动选点入口。精确位置 MUST 临时使用，不默认持久化到聊天、Trip、账目或分享。
+#### Scenario: Different trip city
+- **WHEN** 当前授权位置与正式行程城市不同
+- **THEN** 基于位置所在城市推荐与核算路线，正式行程和待接受草案保持不变，展示检索中心。
+#### Scenario: Remaining production demo
+- **WHEN** 用户打开欢迎页或更多菜单
+- **THEN** 不显示成都两日慢游入口；已有行程不删除。

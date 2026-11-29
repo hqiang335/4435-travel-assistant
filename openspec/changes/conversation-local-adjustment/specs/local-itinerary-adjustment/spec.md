@@ -17,3 +17,11 @@
 #### Scenario: Stale preview
 - **WHEN** 行程已修改或改期后接受旧预览
 - **THEN** 拒绝提交并要求基于最新行程重新核算。
+### Requirement: Immediate preview availability
+系统 MUST 在回答结束、失败或停止后立即根据真实方案状态恢复按钮；新预览替代旧预览、取消关闭草案仍然有效。过期 SHALL 保留草案并提供更新核算，不能隐式接受。
+#### Scenario: Successful streamed preview
+- **WHEN** 新预览的流式回答正常完成
+- **THEN** 当前对话立即可接受该预览，无需切换或刷新，保存后刷新读回并可撤回。
+#### Scenario: Delegated indoor selection
+- **WHEN** 用户委托下雨时挑选两处室内替换并给预览
+- **THEN** 模型选择真实合适组合并联合核算；保护固定安排，不将假设描述为天气事实。

@@ -1,11 +1,12 @@
 import {rescheduleTrip} from './reschedule.js';
+import {openLocationPanel} from './location-panel.js';
 import {installPhotoViewer} from './photo-viewer.js';
 installPhotoViewer();
 import {withoutLocks} from './activity-policy.js';
 import {installAssistantNavigation} from './assistant-navigation.js';
 import {isDesktop, panelMotion, cancelMotion, animateSheet} from './ui-interactions.js';
 import {createChengduStarter} from './starter-trip.js';
-import { attachMap, mapControl, retryMap, clearFocusedMapPlace, focusMapPlace, markChatPlaces,showChatRoute,clearChatRoute } from './map.js';
+import { attachMap, mapControl, retryMap, clearFocusedMapPlace, focusMapPlace, markChatPlaces,showChatRoute,clearChatRoute,pickLocationOnMap } from './map.js';
 import { clone, place as rawPlace, time, schedule, validate, costs, proposal, applyProposal, differences, isTrip, createTrip, migrateTrip, placeReference, dayNumbers, updateDayWindows } from './core.js';
 import { openLibrary, readSavedTrip, readSavedUndo, writeSavedTrip, writeSavedTripCoordinated, listSavedTrips, removeSavedTrip, LIBRARY_KEY } from './trip-store.js';
 import { placesAtPoint, searchPlaces, fetchPlace, livePlace } from './places-client.js';
@@ -436,7 +437,7 @@ async function openMapPlace(providerId, resume = null, { preserveViewport = fals
     } else loading();
     const body = $('#modal .dialog-body');
     try {
-        const { place: record } = await fetchPlace(state.city, providerId, undefined, { priority: 'interactive' });
+        const { place: record } = await fetchPlace(cached?.city||state.city, providerId, undefined, { priority: 'interactive' });
         if (!current() || !$('#modal').open || $('#modal .dialog-body') !== body) return;
         if (record !== cached) {
             const scrollTop = body.scrollTop;
@@ -965,8 +966,7 @@ if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 } if (action === 'zoom') {
-    const feedback = mapControl(id);
-    if (feedback) toast(feedback);
+    try{const feedback = await mapControl(id);if (feedback) toast(feedback);}catch(err){toast(err.message);openLocationPanel({onPickMap:pickManualLocation});}
 } if (action === 'map-retry')
     retryMap(); if (action === 'sheet') {
     sheet = id === 'collapsed' ? 'collapsed' : sheet === 'half' ? 'expanded' : 'half';
@@ -1264,9 +1264,15 @@ installTimePicker({ getState: () => state });
 render();
 hydratePlaces();
 const assistantNavigation=installAssistantNavigation({getContext:()=>({trip:state,day}),toast});
+async function pickManualLocation(){
+    const resume=!!document.querySelector('.travel-chat');assistantUI?.close();mapFocus=true;sheet='collapsed';render({refresh:false});
+    try{return await pickLocationOnMap();}finally{if(resume)await assistantUI?.open();}
+}
+document.addEventListener('manxing-location-options',()=>openLocationPanel({onPickMap:pickManualLocation}));
 assistantUI=installTravelAssistant({
     getContext:()=>entryMode?null:{trip:clone(readonly?state:readSavedTrip(localStorage,state.id)||state),day,readonly},
     prepare:()=>{close({dismiss:true});clearChatRoute();},toast,
+    pickLocation:pickManualLocation,
     recommend(pois,origin){if(!pois.length)return;if(!mapFocus){mapFocus=true;sheet='collapsed';render({refresh:false});}markChatPlaces(pois,origin);},
     async showPlace(id,resume){mapFocus=true;sheet='collapsed';render({refresh:false});await openMapPlace(id,resume);},
     async addPlace(id,resume){
@@ -1324,7 +1330,6 @@ function showMore(previous = null) {
     <div class="tools-grid">
       ${button('trips', '我的本机行程', icon('list') + ' 我的行程', '', '', readonly ? 'disabled' : '')}
       ${button('new', '新建行程', icon('plus') + ' 新建行程', '', '', readonly ? 'disabled' : '')}
-      ${button('reset', '成都两日慢游', '成都两日慢游', '', '', readonly ? 'disabled' : '')}
       ${button('undo', '撤回上次修改', icon('undo') + ' 撤回上次修改', '', '', !undo || readonly ? 'disabled' : '')}
       ${button('share', '分享行程', icon('arrow') + ' 分享行程', '', '', readonly ? 'disabled' : '')}
       ${button('export', '导出行程备份', icon('wallet') + ' 导出备份')}

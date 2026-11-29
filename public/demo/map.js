@@ -1,6 +1,29 @@
 import { changeDiagramCamera, createDiagramCamera, keepDiagramSelectionVisible, renderDiagram } from './diagram-map.js';
 import {activityLabels} from './trip-groups.js';
 import { createCityLocator } from './city-location.js';
+import {currentLocation} from './current-location.js';
+
+let positionMarker=null,accuracyCircle=null,mapLocationPick=null;
+export function pickLocationOnMap(){
+    if(!map||!canvas?.isConnected) return Promise.reject(Error('地图尚未连接，请先打开地图后再选点。'));
+    mapLocationPick?.reject(Error('已取消选点'));
+    return new Promise((resolve,reject)=>{mapLocationPick={resolve,reject};drawPosition();});
+}
+function drawPosition(){
+    const s=currentLocation.get(),page=globalThis.document?.querySelector?.('.map-page');
+    page?.querySelector('[data-id="locate"]')?.setAttribute('aria-pressed',String(s.enabled&&s.phase!=='error'));
+    let bar=page?.querySelector('.current-location-status');
+    if(page&&!bar){bar=document.createElement('div');bar.className='current-location-status';bar.setAttribute('role','status');page.append(bar);bar.addEventListener('click',event=>{if(event.target.closest('[data-position-off]'))currentLocation.stop();if(event.target.closest('[data-position-cancel]')){mapLocationPick?.reject(Error('已取消选点'));mapLocationPick=null;drawPosition();}if(event.target.closest('[data-position-options]'))document.dispatchEvent(new CustomEvent('manxing-location-options'));});}
+    if(bar){bar.hidden=!s.enabled&&!s.position&&!mapLocationPick&&s.phase!=='error';bar.replaceChildren();const text=document.createElement('span');
+      text.textContent=mapLocationPick?'点击地图选择位置':s.phase==='locating'?'正在获取位置…':s.phase==='error'?s.message:s.position?(s.position.source==='manual'?'手动选点':('我的位置 · 精度约 '+Math.round(s.position.accuracy)+'米'))+' · '+Math.max(0,Math.floor((Date.now()-s.position.captured_at)/1000))+'秒前'+(s.phase==='paused'?' · 已暂停':''):s.message;
+      bar.append(text);for(const [key,label]of mapLocationPick?[['cancel','取消']]:[['options','位置选项'],['off','关闭']]){const b=document.createElement('button');b.type='button';b.dataset['position'+key[0].toUpperCase()+key.slice(1)]='';b.textContent=label;bar.append(b);}}
+    if(!map)return;
+    if(!s.position){if(positionMarker)map.remove(positionMarker);if(accuracyCircle)map.remove(accuracyCircle);positionMarker=accuracyCircle=null;return;}
+    const p=[s.position.longitude,s.position.latitude];
+    if(!positionMarker){const dot=document.createElement('span');dot.className='current-location-dot';dot.setAttribute('aria-label','我的位置');positionMarker=new window.AMap.Marker({position:p,content:dot,anchor:'center',zIndex:350,title:'我的位置'});map.add(positionMarker);accuracyCircle=new window.AMap.Circle({center:p,radius:s.position.accuracy,strokeColor:'#2876df',strokeOpacity:.3,fillColor:'#4b96ef',fillOpacity:.12,zIndex:60});map.add(accuracyCircle);}
+    else{positionMarker.setPosition(p);accuracyCircle.setCenter(p);accuracyCircle.setRadius(s.position.accuracy);}
+    if(s.following&&s.phase==='ready'&&canvas?.isConnected)map.setCenter(p,true);
+}
 
 let lastTrip = null, exploreMarker = null, exploreRecord = null;
 let nearbyMarkers = [], suggestionOrigin = null, pendingSuggestions = null, suggestionIds=new Set();
@@ -17,7 +40,7 @@ export function showChatRoute(block){
     for(const [index,p] of [block.from,block.to].entries()){
         if(!p.location)continue;
         const label=document.createElement('button');label.className='explore-marker';label.textContent=(index?'终点 · ':'起点 · ')+p.name;
-        label.onclick=e=>{e.stopPropagation();view?.onPoi?.(p.provider_id);};
+        label.onclick=e=>{e.stopPropagation();if(p.provider_id)view?.onPoi?.(p.provider_id);};
         const marker=new window.AMap.Marker({position:[p.location.longitude,p.location.latitude],content:label,anchor:'bottom-center',zIndex:300});map.add(marker);chatRouteOverlays.push(marker);
     }
     if(chatRouteOverlays.length)map.setFitView(chatRouteOverlays,false,[90,55,200,55],16);
@@ -83,7 +106,7 @@ function updateStatus(next, text) { status = next; message = text; const el = do
     const page = host?.closest('.map-page');
     if (page) {
         page.dataset.mapStatus = next;
-        page.querySelector('[data-id="locate"]')?.setAttribute('aria-pressed', String(next === 'diagram' && camera.showPosition));
+        drawPosition();
     }
 }
 function showDiagram(reason, followSelection = true) {
@@ -260,12 +283,12 @@ function sync() {
     const fitKey = view.tripId + ':' + day + ':' + rows.map(a => a.id).join(',') + ':' + JSON.stringify(view.padding);
     const padding = view.padding || [65, 45, 115, 45], fitted = fitKey !== lastFit;
     if (fitted && markers.length) {
-        if (!view.preserveViewport && !exploreRecord) map.setFitView(markers, false, padding, 16);
+        if (!view.preserveViewport && !exploreRecord && !currentLocation.get().position) map.setFitView(markers, false, padding, 16);
         // Remember layout changes even when selection intentionally keeps the
         // camera, so later route hydration cannot refit the same view.
         lastFit = fitKey;
     }
-    if (!fitted && selection !== selected && !view.preserveViewport && !exploreRecord) {
+    if (!fitted && selection !== selected && !view.preserveViewport && !exploreRecord && !currentLocation.get().position) {
         const a = rows.find(a => a.id === selected), p = a && places.find(p => p.id === a.place), loc = p && locationOf(p);
         if (loc) {
             const pixel = map.lngLatToContainer(loc), x = pixel.getX(), y = pixel.getY();
@@ -338,8 +361,10 @@ export async function attachMap(host, data, pick) {
         const active = view || data;
         lastTrip = active.tripId;
         map = new AMap.Map(canvas, { viewMode: '2D', zoom: 4, center: [104, 35], mapStyle: 'amap://styles/whitesmoke', resizeEnable: true, showIndoorMap: false, isHotspot:true });
+        map.on?.('dragstart',()=>currentLocation.unfollow());
         let blankTimer, lastHotspot = 0;
         const hotspot = e => {
+            if(mapLocationPick)return false;
             const id = e?.id || e?.poi?.id || e?.poiId;
             if (!id) return false;
             clearTimeout(blankTimer); lastHotspot = Date.now();
@@ -348,6 +373,7 @@ export async function attachMap(host, data, pick) {
         };
         map.on?.('hotspotclick', hotspot);
         map.on?.('click', event => {
+            if(mapLocationPick&&event.lnglat){const pending=mapLocationPick;mapLocationPick=null;pending.resolve({longitude:event.lnglat.getLng(),latitude:event.lnglat.getLat()});drawPosition();return;}
             if (Date.now()-lastHotspot < 320 || hotspot(event)) return;
             clearTimeout(blankTimer);
             // A hotspot event may arrive after the generic map click.
@@ -366,19 +392,24 @@ export async function attachMap(host, data, pick) {
         else status = 'idle';
     }
 }
-export function mapControl(type) {
+export async function mapControl(type) {
+    if(type==='locate'){
+        if(currentLocation.snapshot()&&currentLocation.get().enabled){currentLocation.follow();return '';}
+        await currentLocation.start();drawPosition();return '';
+    }
     if (status === 'diagram') {
         camera = changeDiagramCamera(camera, type);
         showDiagram(diagramReason, false);
         return type === 'locate' ? '已回到示例位置，缩放保持不变' : '';
     }
-    if (type === 'locate') return map ? '此版本的定位为示意，真实定位尚未接入' : '地图正在加载，请稍候';
     if (!map) return '地图正在加载，请稍候';
     if (type === 'in') map.zoomIn();
     else if (type === 'out') map.zoomOut();
     else { lastFit = cityViewKey = null; sync(); }
     return '';
 }
+currentLocation.subscribe(drawPosition);
+if(globalThis.document?.addEventListener)setInterval(()=>{if(document.querySelector('.current-location-status'))drawPosition();},15000);
 export async function retryMap() { if (status === 'starting') return; noMapConfig = false;
 if (status === 'city_error' && map) {
     cityLocator?.clear(view?.city);
@@ -389,6 +420,7 @@ if (status === 'city_error' && map) {
 if (status !== 'ready') {
     map?.destroy();
     map = null;
+    positionMarker=accuracyCircle=null;
     sdkPromise = null;
     cityRequest = null;
     cityViewKey = cityFailureKey = null;

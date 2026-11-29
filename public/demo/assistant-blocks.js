@@ -1,4 +1,6 @@
 import {activityLabels} from './trip-groups.js';
+import {locationRoute} from './location-routes.js';
+import {proposalControl} from './proposal-state.js';
 export const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const e=escapeHTML;
 function safeUrl(value) {try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:'&&u.hostname==='dpurl.cn')&&!u.username&&!u.password?u.href:'';}catch{return '';}}
@@ -131,6 +133,7 @@ export function revealSourceRecord(button) {
   return true;
 }
 function routeCard(block,id) {
+  const saved=block;block=locationRoute(block)||block;const expired=!!saved.location_route_ref&&!locationRoute(saved);
   const r=block.route;
   const summary=[r.minutes!=null?'约 '+r.minutes+' 分钟':null,r.walking_m!=null?'步行 '+(r.walking_m>=1000?(r.walking_m/1000).toFixed(1)+' 公里':r.walking_m+' 米'):null,r.transfers!=null&&['transit','subway'].includes(r.mode)?'换乘 '+r.transfers+' 次':null,r.fare?'约 ¥'+r.fare.amount+(r.fare.scope==='per_person'?'/人':''):null].filter(Boolean);
   const stages=[];let walking=[];
@@ -144,13 +147,14 @@ function routeCard(block,id) {
     flush(s);stages.push(`<strong>${e(s.line)}</strong><p>${e(s.boarding_stop)}${s.entrance?' · '+e(s.entrance)+'进站':''} → ${e(s.alighting_stop)}${s.exit?' · '+e(s.exit)+'出站':''}</p><small>${[s.direction?e(s.direction)+'方向':null,s.stop_count!=null?'乘坐 '+s.stop_count+' 站':null].filter(Boolean).join(' · ')}</small>`);
   }
   flush(null);
-  return `<section class="assistant-route"><h3>${e(block.from.name)} → ${e(block.to.name)}</h3><p class="assistant-metrics">${summary.map(e).join(' · ')}</p><ol>${stages.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="assistant-card-actions"><button data-assistant-view-route="${e(id)}">在地图上查看</button>${block.navigation_url&&safeUrl(block.navigation_url)?`<a class="assistant-route-link" href="${e(block.navigation_url)}" target="_blank" rel="noopener noreferrer">打开高德导航 ↗</a>`:''}</div></section>`;
+  return `<section class="assistant-route"><h3>${e(block.from.name)} → ${e(block.to.name)}</h3><p class="assistant-metrics">${summary.map(e).join(' · ')}</p><ol>${stages.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="assistant-card-actions"><button data-assistant-view-route="${e(id)}">${expired?'更新当前位置路线':'在地图上查看'}</button>${block.navigation_url&&safeUrl(block.navigation_url)?`<a class="assistant-route-link" href="${e(block.navigation_url)}" target="_blank" rel="noopener noreferrer">打开高德导航 ↗</a>`:''}</div></section>`;
 }
 export function renderBlocks(message) {
   let html='<div class="assistant-prose">'+safeMarkdown(message.content||'',message.sources||[])+'</div>';
   if(message.partial)html+='<p class="assistant-partial-note">'+e(message.partial_note||'回答尚未完成，以上内容已保留。')+'</p>';
   const originals=[];
   for(const block of message.blocks||[]) {
+    if(block.type==='location_request'){html+='<section class="assistant-location"><strong>需要本次查询的位置</strong><p>获取当前位置或手动地图选点后，继续刚才的问题。正式行程和待接受方案保持。</p><button type="button" class="primary" data-assistant-location>选择位置并继续</button></section>';continue;}
     if(block.type==='places') {
       html+=block.places.slice(0,3).map(p=>placeCard(p,['awaiting_place','preview'].includes(message.task?.status),message.accepted||message.invalidated?null:message.task?.pending_preview)).join('');
       if(block.places.length>3)html+=`<details class="assistant-more"><summary>再看 ${block.places.length-3} 个选择</summary>${block.places.slice(3).map(p=>placeCard(p,['awaiting_place','preview'].includes(message.task?.status),message.accepted||message.invalidated?null:message.task?.pending_preview)).join('')}</details>`;
@@ -158,11 +162,12 @@ export function renderBlocks(message) {
       const phone=String(block.phone).split(/[;,，、]/)[0].replace(/[^+\d-]/g,'');
       if(phone.length>=7)html+=`<section class="assistant-contact"><strong>${e(block.name)}</strong><a href="tel:${e(phone)}">拨打门店电话 · ${e(phone)}</a><p class="small">可确认是否需要订位、到店时间和人数。</p></section>`;
     }else if(block.type==='supplier_advice')originals.push(supplierAdvice(block));
-    else if(block.type==='route')html+=routeCard(block,message.id);
+    else if(block.type==='route')html+=routeCard(block,message.id+'|'+message.blocks.indexOf(block));
     else if(block.type==='proposal') {
       const p=block.proposal;
+      const control=proposalControl(message,p);
       const rows=items=>{const labels=activityLabels(items);return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+e(labels.get(a.id))+'</span>'+e(a.name)+' <small>'+e(a.time)+'</small></li>').join('');};
-      html+=`<section class="assistant-proposal"><h3>DAY ${p.day} · 调整预览</h3><p>${e(p.summary)}</p><div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">${rows(p.before)}</ol></div><div><small>建议</small><ol class="proposal-stops">${rows(p.after)}</ol></div></div><p class="assistant-metrics">${e(p.comparison)}</p>${p.impacts?`<div class="proposal-impacts"><strong>主动修改</strong><ul>${p.impacts.direct.map(x=>`<li>${e(x.name)}：${x.changes.map(e).join("；")}</li>`).join("")||"<li>无</li>"}</ul><strong>后续时刻重算（活动未改）</strong><ul>${p.impacts.derived.map(x=>`<li>${e(x.name)}：${e(x.before)} → ${e(x.after)}；地点、停留与交通方式保留</li>`).join("")||"<li>无</li>"}</ul></div>`:""}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted||message.invalidated?'disabled':''}>${message.accepted?'已保存到行程':message.invalidated?e(message.invalidated):'接受并更新行程'}</button></section>`;
+      html+=`<section class="assistant-proposal"><h3>DAY ${p.day} · 调整预览</h3><p>${e(p.summary)}</p><div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">${rows(p.before)}</ol></div><div><small>建议</small><ol class="proposal-stops">${rows(p.after)}</ol></div></div><p class="assistant-metrics">${e(p.comparison)}</p>${p.impacts?`<div class="proposal-impacts"><strong>主动修改</strong><ul>${p.impacts.direct.map(x=>`<li>${e(x.name)}：${x.changes.map(e).join("；")}</li>`).join("")||"<li>无</li>"}</ul><strong>后续时刻重算（活动未改）</strong><ul>${p.impacts.derived.map(x=>`<li>${e(x.name)}：${e(x.before)} → ${e(x.after)}；地点、停留与交通方式保留</li>`).join("")||"<li>无</li>"}</ul></div>`:""}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')} 核算过期后可更新，草案会保留。</p><button class="primary" data-assistant-accept="${e(p.id)}" ${control.disabled?'disabled':''} ${control.refresh?'data-assistant-refresh="'+e(p.id)+'"':''}>${e(control.label)}</button></section>`;
     }
   }
   if(!message.blocks?.length&&message.recommendations?.length) html+=message.recommendations.map(p=>placeCard(p,['awaiting_place','preview'].includes(message.task?.status),message.accepted||message.invalidated?null:message.task?.pending_preview)).join('');

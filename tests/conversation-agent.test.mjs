@@ -72,3 +72,19 @@ test('official undo clears stale accepted conversation state while retaining the
  const client=conversationState({conversation_state:i.conversation_state,messages:[]},i.trip);assert.equal(client.pending_change.status,'unavailable');assert.equal(client.entities[0].provider_id,'B00003');
  const d=dependencies(i,[action('get_place',{place_id:'B00003'}),'之前的调整已撤回，仍可查看店铺介绍。']);const r=await answerTravelQuestion(i,env,d);assert.equal(r.conversation_state.pending_change.status,'unavailable');assert.equal(r.blocks.some(b=>b.type==='proposal'),false);
 });
+
+test('current location is requested through model tools without substituting a hotel and keeps pending preview',async()=>{
+ const i=fixture();i.conversation_state={entities:[],pending_change:{...pending()}};const d=dependencies(i,[action('get_current_location',{}),'请先选择位置再继续查询。']);const r=await answerTravelQuestion(i,env,d);assert.ok(r.blocks.some(b=>b.type==='location_request'));assert.equal(r.conversation_state.pending_change.proposal_id,'proposal-old');assert.ok(!d.sent.some(body=>JSON.stringify(body).includes('longitude')));
+});
+test('position nearby uses resolved city, retains formal city and rejects cross-city itinerary insertion',async()=>{
+ const i=fixture();const base=structuredClone(i.trip);i.location_context={longitude:120,latitude:30,accuracy:20,captured_at:Date.now(),source:'manual',coordinate_system:'GCJ-02'};
+ for(const p of i.pois.slice(2)){p.cityname='杭州市';p.citycode='0571';p.location='120.001,30';p.typecode='050500';}
+ const profile={tripId:i.trip.id,memory:{revision:0,items:[]}};writePreferences(profile,{dining_budget:30});i.memory.items=profile.memory.items;i.pois[2].business.cost='20';i.pois[3].business.cost='100';i.pois[4].business.cost='25';
+ const d=dependencies(i,[action('get_current_location',{}),action('search_nearby',{center:'current_location',kinds:['cafe']}),action('get_place',{place_id:'B00002'}),action('prepare_change',{operation:'add',day:1,after_activity_id:'s0',new_place_id:'B00002',minutes:20}),'这是杭州的位置附近候选，正式成都行程保留。']);const provider=d.providerFetch;
+ d.providerFetch=async u=>new URL(u).pathname.endsWith('/regeo')?Response.json({status:'1',regeocode:{addressComponent:{city:'杭州市',citycode:'0571'}}}):provider(u);
+ const r=await answerTravelQuestion(i,env,d);assert.ok(r.blocks.find(b=>b.type==='places').places.every(p=>p.city==='杭州市'));assert.ok(r.blocks.find(b=>b.type==='places').places.every(p=>p.average_spend<=30));assert.ok(d.toolOutputs.some(t=>t.message?.includes('不能排入')));assert.deepEqual(i.trip,base);assert.ok(!JSON.stringify(d.sent).includes('120,30'));
+});
+
+test('tool normalizes known application place keys to provider IDs without losing the selected venue',async()=>{
+ const i=fixture(),d=dependencies(i,[action('get_place',{place_id:'amap-B00001'}),'这是公园介绍。']);const r=await answerTravelQuestion(i,env,d);assert.equal(r.blocks[0].places[0].provider_id,'B00001');assert.ok(r.observability.trace.some(t=>t.tool==='get_place'&&t.input.place_id==='B00001'));
+});
