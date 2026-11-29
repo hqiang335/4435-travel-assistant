@@ -1,0 +1,269 @@
+[
+  {
+    "case": "D03",
+    "sent": "2026-11-29T07:01:34.320Z",
+    "settled": "2026-11-29T07:02:05.119Z",
+    "elapsed_ms": 30459,
+    "question": "第一次来，想和外婆坐下来体验成都喝茶。点什么最有代表性？一个人50元够不够？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "鹤鸣茶社",
+    "text": "",
+    "links": [],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在核对门店与景点资料",
+      "正在核对门店与景点资料",
+      "正在核对相关规则与门店资料",
+      "已读 1 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件",
+      "正在完成关键条件核对"
+    ],
+    "diagnostics": {
+      "stage": "answer_review",
+      "reason": "REVIEW_SUPPORT_INVALID",
+      "version": "answer-evidence-review/2.0.0"
+    },
+    "usage": {
+      "input_tokens": 17314,
+      "output_tokens": 2204,
+      "cache_hit_tokens": 9856,
+      "model_calls": 5,
+      "tool_calls": 4,
+      "provider_calls": 0,
+      "web_calls": 2,
+      "supplier_calls": 2
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1436,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2922,
+          "completion_tokens": 220,
+          "total_tokens": 3142,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 490
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "place",
+        "scope": "inside",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": "鹤鸣茶社",
+        "kinds": [
+          "tea"
+        ],
+        "requested_count": null,
+        "single_adult_admission": false
+      },
+      {
+        "stage": "map_read",
+        "state": "detail_receipt",
+        "path": "/v5/place/detail",
+        "params": {
+          "id": "B0FFH4YYGC"
+        }
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "成都",
+          "scope": "place",
+          "topics": [
+            "代表性茶饮与点心",
+            "人均50元预算是否够"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 10618
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "成都",
+          "scope": "place",
+          "topics": [
+            "dishes"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 6118
+      },
+      {
+        "phase": "complementary_supplier",
+        "start_ms": 10625,
+        "milliseconds": 6118,
+        "status": "ok",
+        "provider": "flyai",
+        "reason": "missing_applicable_content"
+      },
+      {
+        "role": "research_editor",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 862,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1472,
+          "completion_tokens": 89,
+          "total_tokens": 1561,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1216
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "coverage_review",
+        "action": "search",
+        "reason": "2026年12月1日当天是否正常营业，以及菜单、代表性茶品和价格（50元是否够）",
+        "query": "营业时间 菜单 盖碗茶 价格 人均消费"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 338
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "成都市 鹤鸣茶社 官方 营业时间 菜单 盖碗茶 价格 人均消费",
+        "status": "ok",
+        "count_returned": 5
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 333
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "鹤鸣茶社 2026年 盖碗茶 茉莉花茶 三大炮 营业时间 菜单 盖碗茶 价格 人均消费",
+        "status": "ok",
+        "count_returned": 5
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 4059,
+        "first_token_ms": 130,
+        "usage": {
+          "prompt_tokens": 4872,
+          "completion_tokens": 532,
+          "total_tokens": 5404,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 2824
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 3731,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3613,
+          "completion_tokens": 692,
+          "total_tokens": 4305,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 2717
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 2868,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 4435,
+          "completion_tokens": 671,
+          "total_tokens": 5106,
+          "prompt_tokens_details": {
+            "cached_tokens": 4224
+          },
+          "prompt_cache_hit_tokens": 4224,
+          "prompt_cache_miss_tokens": 211
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      }
+    ],
+    "error": "WRITER_REVIEW_FAILED",
+    "ui_map": [
+      {
+        "at": "2026-11-29T07:01:33.888Z",
+        "path": "/api/places/search",
+        "params": {
+          "city": "成都",
+          "q": "鹤鸣茶社"
+        },
+        "status": 200,
+        "ids": [
+          "B0FFH4YYGC",
+          "B0L0OCJQ9O",
+          "B0LKKNM1UV",
+          "B0H0JDU72S",
+          "B0MUPHDV44"
+        ]
+      },
+      {
+        "at": "2026-11-29T07:01:34.470Z",
+        "path": "/api/places/detail",
+        "params": {
+          "city": "成都",
+          "id": "B0FFH4YYGC"
+        },
+        "status": 200,
+        "ids": [
+          "B0FFH4YYGC"
+        ]
+      }
+    ],
+    "destinations": [],
+    "links_complete": true,
+    "provider_citations": [],
+    "visible_link_groups": []
+  }
+]

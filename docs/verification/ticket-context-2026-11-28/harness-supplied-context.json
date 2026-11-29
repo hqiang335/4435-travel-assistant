@@ -1,0 +1,44 @@
+{
+  "experiment": "Official DeepSeek Harness CLI, supplied archive only",
+  "version": "0.2.2-rc.5",
+  "recorded_at": "2026-11-28T14:34:57.806000+08:00",
+  "session_id": "session-1f120591-93b1-405b-ace5-783d955ea88a",
+  "source_record": "docs/verification/attraction-generalization-2026-11-18/summer-palace-ticket.json (title line 305, URL line 311)",
+  "body_utf16_units": 1732,
+  "body_sha256_utf8": "7dcad41210f983bd163488d9d43621a3708c7304c6552944649c57eaa0063656",
+  "source_title": "导览_颐和园官网_颐和园官网",
+  "source_url": "https://www.summerpalace.net.cn/visit.html",
+  "prompt_instruction": "请仅根据下附一份网页记录，回答：11月18日去此景区，普通公园门票和联票分别多少钱，当天能否订？请区分网页能够支持的和仍待核实的，并提供来源链接。只使用这些材料，在本轮不要搜索或调用工具。",
+  "profile": "official headless; fresh DSH_HOME; read-only; no web/bash/file tools; network model provider only",
+  "model": "deepseek-flash",
+  "provider": "deepseek-official",
+  "reasoning_effort": "high",
+  "counts": {
+    "model_steps": 1,
+    "tool_calls": 0
+  },
+  "observed_event_types": [
+    "session",
+    "permission/preset",
+    "sandbox/mode",
+    "approval/policy",
+    "agent/inbox/spliced",
+    "turn/start",
+    "step/start",
+    "system/message",
+    "user/message",
+    "request/header",
+    "request/context",
+    "session/title",
+    "session-log-deepseek/delivery-accepted",
+    "assistant/message",
+    "step/end",
+    "turn/end"
+  ],
+  "answer": "根据所附颐和园官网“导览”页：\n\n**网页能够支持的信息**\n- 11月18日属于淡季（11月1日—3月31日）。\n- 普通公园门票：**20元/张**。\n- 联票：**50元/张**。\n- 联票包括门票和园中园门票；门票、联票和园中园均有优惠半价票（网页未列半价具体金额及适用条件）。\n\n**仍待核实的信息**\n- **当天能否订票/预约、购票渠道、是否有余票，网页没有说明，无法据此确认。**\n- 若11月18日恰逢周一，网页注明园中园周一闭园（重点节假日除外）；此时联票是否仍出售、园中园部分如何处理，网页未说明，需另行核实。\n\n来源：[颐和园官网“导览”页](https://www.summerpalace.net.cn/visit.html)",
+  "limits": "One supplied page and one model completion. No web discovery, no independent verification of source identity or inventory. The prompt did not specify a year; the answer adds a Monday caveat.",
+  "package_source_code_pointers": [
+    "app.asar/dsh/node_modules/@deepseek-ai/dsh-tool-web/src/search.ts:299-326 (rank, URL deduplication, result limit)",
+    "app.asar/dsh/node_modules/@deepseek-ai/dsh-tool-web/src/fetch.ts:328-347 (content rendering and output cap)"
+  ]
+}

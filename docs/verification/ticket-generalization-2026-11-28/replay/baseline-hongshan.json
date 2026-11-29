@@ -1,0 +1,998 @@
+{
+  "id": "hongshan",
+  "suite": "baseline",
+  "mode": "history",
+  "as_of": "2026-11-18",
+  "visit_date": "2026-11-18",
+  "input": {
+    "question": "票价信息",
+    "scope": {
+      "type": "place",
+      "place_id": "B001905DFY",
+      "name": "红山森林动物园"
+    },
+    "party_size": 2
+  },
+  "city": "南京",
+  "name": "红山森林动物园",
+  "started_at": "2026-11-28T05:51:24.288Z",
+  "elapsed_ms": 22,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "map",
+      "tool": "detail",
+      "url": "https://restapi.amap.com/v5/place/detail?extensions=all&id=B001905DFY&show_fields=business%2Cchildren%2Cindoor%2Cnavi%2Cphotos",
+      "start_ms": 0,
+      "input": null,
+      "status": 200,
+      "return": [
+        {
+          "id": "B001905DFY",
+          "name": "红山森林动物园",
+          "city": "南京市",
+          "address": "红山南路88号",
+          "has_website": false
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "n": 2,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 2,
+      "input": {
+        "query": "红山森林动物园 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "红山森林动物园 - 红山森林动物园",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dmpshouye_hotdest_sight&id=186897",
+          "characters": 3290,
+          "body_sha256": "c6b508bc421ed88444b99196039c1400f83464a870e78f5ea98f6364b3ed5584",
+          "excerpt": "# 红山森林动物园\n\n169\n\n去app享受更低价\n\n东门暂停开放|司法馆固定日闭馆【东门暂停开放】红山东门封闭维修，开放时间另行通知，请各位游客从北门或南门入园，带来不便敬请谅解！(提示有效期2025/2/19至2026/12/31)【司法馆固定日闭馆】景区内司法馆每周一、周二闭馆。(提示有效期2026/1/20至2026/12/31)\n\n###### 红",
+          "amount_hints": [
+            "¥35",
+            "¥149",
+            "¥59",
+            "¥50",
+            "¥35",
+            "¥100",
+            "¥65",
+            "¥110",
+            "¥229",
+            "¥135"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "红山森林动物园 - 红山森林动物园",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dtl_hot_search&id=186897",
+          "characters": 2536,
+          "body_sha256": "3d87262a77db00ac03f3061a2b616e958a6b71ddbc7e7da972cfd791ead1dd71",
+          "excerpt": "# 红山森林动物园\n\n444\n\n去app享受更低价\n\n非洲之歌场馆通知【非洲之歌场馆通知】温馨提示：非洲之歌场馆最迟入馆时间为17:00，最佳游览时间09:00-16:00。(提示有效期2026/9/7至2026/12/31)\n\n###### 红山森林动物园门票成人票-12:30-16:30场【12:30-16:30场】\n\n- 23:59前可订明日\n\n- 随",
+          "amount_hints": [
+            "¥398",
+            "¥958",
+            "¥698",
+            "¥100",
+            "¥65",
+            "¥110",
+            "¥50",
+            "¥35",
+            "¥35",
+            "¥229"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】",
+          "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676",
+          "characters": 871,
+          "body_sha256": "db5d5f953c28e5869b9d6863a2b01c531cb49fc92d1869e5930b0d07aed3e25a",
+          "excerpt": "# 红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】\n\n红山森林动物园(4A)\n\n390\n\n红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】\n\n¥ 70\n\n23:59前可订明日\n\n自营\n\n无需换票\n\n随时退\n\n7条评论\n\n### 购票须知\n\n预订说明\n\n预订时间：\n\n23:59前可订明日\n\n需要在游",
+          "amount_hints": [
+            "¥ 70",
+            "¥70"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "红山森林动物园 - 红山森林动物园",
+          "url": "https://touch.piao.qunar.com/touch/detail_404704522.html?st=a3clM0QlRTglODclQUElRTclODQlQjYlRTklQTMlOEUlRTUlODUlODklMjZpZCUzRDE4Njg5NyUyNnR5cGUlM0QwJTI2aWR4JTNEOSUyNnF0JTNEdGFnJTI2YXBrJTNEMyUyNnNjJTNEVE9VQ0glMjZhYnRyYWNlJTNEYndkJTQwJUU2JTlDJUFDJUU1JTlDJUIwJTI2dXIlM0QlRTUlQjglQjglRTUlQjclOUUlMjZsciUzRCVFNSVCOCVCOCVFNSVCNyU5RSUyNmZ0JTNEJTdCJTdE",
+          "characters": 3275,
+          "body_sha256": "aeed763ce580b6454ed4b8831b09644e3e8809dabd4b2dfc35cdda9591408a2b",
+          "excerpt": "# 红山森林动物园\n\n198\n\n去app享受更低价\n\n###### 红山森林动物园门票成人票-08:30-16:30场【08:30-16:30场】\n\n- 随买随用\n\n- 随时退无需换票\n\n携程-国内预订须知\n\n###### 红山森林动物园门票儿童票-08:30-16:30场【08:30-16:30场】\n\n- 随买随用\n\n- 随时退无需换票\n\n携程-国内预订须",
+          "amount_hints": [
+            "¥898",
+            "¥378",
+            "¥658",
+            "¥35",
+            "¥149",
+            "¥59",
+            "¥50",
+            "¥35",
+            "¥65",
+            "¥229"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "红山森林动物园 - 红山森林动物园",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dts_sku%26from_index%3D2%26from_value%3D%25E4%25BA%25B2%25E8%25BF%2591%25E5%25A4%25A7%25E8%2587%25AA%25E7%2584%25B6%26dist_city%3D%25E5%258D%2597%25E5%25B9%25B3&id=186897",
+          "characters": 2753,
+          "body_sha256": "9f33e28729822c08365a15181173d8b79e368266fb0ff4395f566292c731df7f",
+          "excerpt": "# 红山森林动物园\n\n41\n\n去app享受更低价\n\n###### 红山森林动物园门票成人票-14:30-16:30场【14:30-16:30场】\n\n- 随买随用\n\n- 随时退无需换票\n\n携程-国内预订须知\n\n###### 红山森林动物园门票儿童票-12:30-14:29场【12:30-14:29场】\n\n- 可订今日\n\n- 随时退无需换票\n\n携程-国内预订须知",
+          "amount_hints": [
+            "¥398",
+            "¥698",
+            "¥958",
+            "¥50",
+            "¥35",
+            "¥35",
+            "¥55",
+            "¥35",
+            "¥199",
+            "¥119"
+          ],
+          "truncated": null
+        }
+      ],
+      "ms": 2
+    },
+    {
+      "n": 3,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 11,
+      "input": {
+        "query": "南京市 红山森林动物园 门票 票价 优惠政策",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "南京红山森林动物园将执行新票价！",
+          "url": "https://www.sohu.com/a/935701804_121455647?_trans_=060008_lym",
+          "characters": 983,
+          "body_sha256": "5218798b2372f1f6ed443b5f6d4c0da1383080d58eb77a0b9024fd9d92b0880f",
+          "excerpt": "# 南京红山森林动物园将执行新票价！\n\n# 南京红山森林动物园将执行新票价！\n\n2025-09-17 09:28\n\n备受关注的\n\n红山森林动物园南门新区\n\n还有一个月左右\n\n就能和市民游客见面啦！\n\n随着新展区开放，10月18日起园区门票将执行70元/人次，年卡120元/人次（依据《市发改委关于重新核定红山森林动物园景区门票价格有关事项的通知》宁发改价费字〔",
+          "amount_hints": [
+            "70元",
+            "120元"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "【携程攻略】携程旅游攻略,自助游,自驾游,出游,自由行攻略指南 - 相册",
+          "url": "http://m.ctrip.com/webapp/you/gspoi/sight/0/18090.html?seo=0",
+          "characters": 2632,
+          "body_sha256": "8fc884c70fd2339be2c7ebdd7b06bafd62d982be78f82689aa3f7d4ed9c52612",
+          "excerpt": "相册\n\n红山森林动物园\n\n4A\n\n8.3\n\n4.7/5\n2.4万条点评\n2026全球100亲子景点\n\n开园中\n\n08:30-16:30开放（16:30停止入园）\n\n需购票\n\n门票¥66起\n\n优待政策\n\n儿童等\n\n南京市玄武区和燕路168号\n\n地图\n\n电话\n预订\n\n点评/笔记\n\n周边\n\n订今日\n\n订明日\n\n订8月22日\n\n更多日期\n\n景点门票\n\n单日门票\n\n累",
+          "amount_hints": [
+            "¥66"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "新展区！新物种！新票价！南京市红山森林动物园10月18日上新",
+          "url": "https://m.ourjiangsu.com/news/2025/9/17/1417780995595051008.html",
+          "characters": 1571,
+          "body_sha256": "faf9b220f18da9540099bcc42a023c66f4dc1fcac03125dae6b41654154c01b8",
+          "excerpt": "# 新展区！新物种！新票价！南京市红山森林动物园10月18日上新\n\n银背大猩猩45度角仰望天空\n\n它身后是5.4公顷的非洲草原世界\n\n图片来源：网友“真叫羊羊”\n\n今天（9月17日）\n\n南京市红山森林动物园\n\n再次迎来重大升级：\n\n门票价格新政实施\n\n南门新区开放迎客\n\n新动物居民入住\n\n9月17日，南京市红山森林动物园官方发布消息：随着小红山唐家河展区、南",
+          "amount_hints": [
+            "70元",
+            "120元"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "南京紅山森林動物園動物園遊記 …\"｜Trip.com 南京",
+          "url": "https://tw.trip.com/moments/detail/nanjing-9-128680476/",
+          "characters": 1378,
+          "body_sha256": "9c189aecd68ba53ebe4e5cf6c4eed627537f88101769cc2a8f3c0e97fa81e174",
+          "excerpt": "GravityGuardian_234\n\n南京紅山森林動物園動物園遊記 …\"\n\nGravityGuardian_234分享的 紅山森林動物園 Trip Moment\n\n30 天前發布，幫助了 38 位旅客的旅程\n\n還有另外 355 篇關於 紅山森林動物園 的 Trip Moment，可為您的旅程提供更多參考\n\n2026.11.2 紅山森林動物園即時旅遊資訊\n",
+          "amount_hints": [
+            "40元"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "红山动物园调价前迎办卡高峰，市民争赶“80元年卡”末班车",
+          "url": "https://www.163.com/dy/article/KC372ONE053469KC.html?referFrom=&spss=adap_pc",
+          "characters": 1298,
+          "body_sha256": "432c8f3a1f8d1e9ddfa70a656edbfab4a1b71ae510bbccd94ee8df4c82512264",
+          "excerpt": "# 红山动物园调价前迎办卡高峰，市民争赶“80元年卡”末班车\n\n2025-10-17 15:56:03 来源: 现代快报 江苏 举报\n\n5\n\n分享至\n\n现代快报讯（记者 裴诗语）10月17日，是南京红山森林动物园执行新票价前的最后一天。当天上午，现代快报记者在动物园门口线下人工窗口看到，不少市民赶在10月18日调价前抢购80元的特惠年卡，只为锁定未来一年的入",
+          "amount_hints": [
+            "80元",
+            "80元",
+            "40元",
+            "70元",
+            "80元",
+            "120元",
+            "80元"
+          ],
+          "truncated": null
+        }
+      ],
+      "ms": 1
+    }
+  ],
+  "events": [
+    {
+      "phase": "search",
+      "milliseconds": 2,
+      "url": null,
+      "query": "红山森林动物园 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com"
+    },
+    {
+      "phase": "search",
+      "milliseconds": 1,
+      "url": null,
+      "query": "南京市 红山森林动物园 门票 票价 优惠政策"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 0,
+      "milliseconds": 11,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 12,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 12,
+      "milliseconds": 1,
+      "status": "ok"
+    }
+  ],
+  "fixture_misses": [],
+  "raw_archive_answer": "**红山森林动物园票价**（旅游平台页面展示，已找到以下票种）：\n\n- **成人票：50元起**。[web-mwl1b4nw-x23e7-web-1]\n- **儿童票：35元起**。[web-mwl1b4nw-x23e7-web-1]\n- **门票成人票-08:30-12:29场【08:30-12:29场】：70元**。[web-mwl1b4nw-x23e7-web-2]\n- **家庭票2大1小(或1大2小)：898元起**。[web-mwl1b4nw-x23e7-web-3]\n- **亲子票1大1小：658元起**。[web-mwl1b4nw-x23e7-web-3]\n\n### 注意事项\n\n- 以上是公布或页面展示价；指定日期售价、可售票种及余票需在购票页选择日期后确认。\n- 可打开去哪儿的对应票务页面选择日期查看。[web-mwl1b4nw-x23e7-web-1]",
+  "answer": "**红山森林动物园票价**（旅游平台页面展示，已找到以下票种）：\n\n- **成人票：50元起**。[web-mwl1b4kp-qinbv-web-1]\n- **儿童票：35元起**。[web-mwl1b4kp-qinbv-web-1]\n- **门票成人票-08:30-12:29场【08:30-12:29场】：70元**。[web-mwl1b4kp-qinbv-web-2]\n- **家庭票2大1小(或1大2小)：898元起**。[web-mwl1b4kp-qinbv-web-3]\n- **亲子票1大1小：658元起**。[web-mwl1b4kp-qinbv-web-3]\n\n### 注意事项\n\n- 以上是公布或页面展示价；指定日期售价、可售票种及余票需在购票页选择日期后确认。\n- 可打开去哪儿的对应票务页面选择日期查看。[web-mwl1b4kp-qinbv-web-1]",
+  "trace": {
+    "trace": [
+      {
+        "provider": "amap",
+        "path": "/v5/place/detail",
+        "attempt": 1
+      },
+      {
+        "tool": "get_place_details",
+        "input": {
+          "city": "南京",
+          "provider_id": "B001905DFY"
+        },
+        "status": "ok",
+        "milliseconds": 2
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 2
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 1
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 0,
+        "milliseconds": 11,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 12,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 12,
+        "milliseconds": 1,
+        "status": "ok"
+      }
+    ],
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_hit_tokens": 0,
+      "model_calls": 0,
+      "tool_calls": 3,
+      "provider_calls": 1,
+      "web_calls": 2,
+      "supplier_calls": 0
+    },
+    "elapsed_ms": 15,
+    "first_progress_ms": 2,
+    "first_content_ms": 15,
+    "route": "standard:selected_place",
+    "skill_version": "travel-skills/1.6.0",
+    "model": "deepseek-flash"
+  },
+  "writer": {
+    "role": "researcher",
+    "presentation": "ticket_catalog",
+    "ticket_rows": 5,
+    "model_calls": 0,
+    "composition_calls": 0,
+    "milliseconds": 0,
+    "composition_milliseconds": 0,
+    "official_checks": [],
+    "skill_version": "travel-skills/1.6.0",
+    "calls": [
+      {
+        "role": "researcher",
+        "presentation": "ticket_catalog",
+        "ticket_rows": 5,
+        "model_calls": 0,
+        "composition_calls": 0,
+        "milliseconds": 0,
+        "composition_milliseconds": 0,
+        "official_checks": [],
+        "skill_version": "travel-skills/1.6.0"
+      }
+    ]
+  },
+  "writer_inputs": [],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [
+        {
+          "id": "claim-1re0dn4",
+          "text": "红山森林动物园"
+        },
+        {
+          "id": "claim-33k6vo",
+          "text": "风景名胜;公园广场;动物园"
+        },
+        {
+          "id": "claim-1t2yrc2",
+          "text": "红山南路88号"
+        },
+        {
+          "id": "claim-perorh",
+          "text": 4.7
+        },
+        {
+          "id": "claim-dsk9ka",
+          "text": "08:30-16:30"
+        },
+        {
+          "id": "claim-55nh9j",
+          "text": "025-85638430"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": [
+        "amap-place"
+      ]
+    },
+    {
+      "phase": "final",
+      "claims": [
+        {
+          "id": "claim-1re0dn4",
+          "text": "红山森林动物园"
+        },
+        {
+          "id": "claim-33k6vo",
+          "text": "风景名胜;公园广场;动物园"
+        },
+        {
+          "id": "claim-1t2yrc2",
+          "text": "红山南路88号"
+        },
+        {
+          "id": "claim-perorh",
+          "text": 4.7
+        },
+        {
+          "id": "claim-dsk9ka",
+          "text": "08:30-16:30"
+        },
+        {
+          "id": "claim-55nh9j",
+          "text": "025-85638430"
+        },
+        {
+          "id": "claim-1gm6yeh",
+          "text": "去app享受更低价\n###### 红山森林动物园门票成人票-12:30-16:30场-仅当日可售【12:30-16:30场】"
+        },
+        {
+          "id": "claim-r336yi",
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票儿童票-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "id": "claim-1kizpl3",
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票家庭票2大1小-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "id": "claim-11rbnfh",
+          "text": "大小同价\n¥35起"
+        },
+        {
+          "id": "claim-2pq8sw",
+          "text": "成人票\n¥50起"
+        },
+        {
+          "id": "claim-oqlsw6",
+          "text": "儿童票\n¥35起"
+        },
+        {
+          "id": "claim-1b46us2",
+          "text": "# 红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】"
+        },
+        {
+          "id": "claim-1xjtww0",
+          "text": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】"
+        },
+        {
+          "id": "claim-1k1yfyu",
+          "text": "费用说明\n【费用包含】\n门票\n产品包含\n·费用包含:红山森林动物园门票\n其他说明\n·补充说明:儿童票、大学生票需凭身份证入园,如无身份证件或未携带身份证件,需在景区人工窗口核实年龄后重新购买纸质票。\n费用包含补充说明\n购买指定日期当天有效,过期无效(仅限所购游玩日期游玩人当天入园一次,出园后无效,再次入园需要重新购票)"
+        },
+        {
+          "id": "claim-1j1xgd3",
+          "text": "### 供应商:携程-国内\n消费者成功预订门票并按产品规则使用,出游当日无法按照原订单入园,联系供应商(或去哪儿网)后10分钟未解决,消费者可在景区购买门市价入园并保留票根,去哪儿网将双倍赔付差价。"
+        },
+        {
+          "id": "claim-1oxpa3b",
+          "text": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】\n¥ 70"
+        },
+        {
+          "id": "claim-1u0ympc",
+          "text": "去app享受更低价\n###### 红山森林动物园门票成人票-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "id": "claim-13kbe9i",
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票儿童票-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "id": "claim-1apdxj7",
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票家庭票2大1小-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "id": "claim-cwmi81",
+          "text": "门票\n儿童票、大学生票需凭身份证入园;优待政策:老人票(60周岁以上),儿童票(1.4米/6周岁以下)"
+        },
+        {
+          "id": "claim-ptzz98",
+          "text": "家庭票2大1小（或1大2小）\n¥898起"
+        },
+        {
+          "id": "claim-rb3txf",
+          "text": "大小同价\n¥378起"
+        },
+        {
+          "id": "claim-1v7oghi",
+          "text": "亲子票1大1小\n¥658起"
+        },
+        {
+          "id": "claim-150yphh",
+          "text": "大小同价\n¥35起"
+        },
+        {
+          "id": "claim-1bkwx74",
+          "text": "成人票\n¥50起"
+        },
+        {
+          "id": "claim-1fdnati",
+          "text": "儿童票\n¥35起"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-1gm6yeh",
+            "claim-r336yi",
+            "claim-13kbe9i",
+            "claim-1kizpl3",
+            "claim-1apdxj7",
+            "claim-11rbnfh",
+            "claim-150yphh",
+            "claim-2pq8sw",
+            "claim-1bkwx74",
+            "claim-oqlsw6",
+            "claim-1fdnati",
+            "claim-1b46us2",
+            "claim-1xjtww0",
+            "claim-1k1yfyu",
+            "claim-1j1xgd3",
+            "claim-1oxpa3b",
+            "claim-1u0ympc",
+            "claim-cwmi81",
+            "claim-ptzz98",
+            "claim-rb3txf",
+            "claim-1v7oghi"
+          ]
+        }
+      ],
+      "source_ids": [
+        "amap-place",
+        "web-mwl1b4kp-qinbv-web-1",
+        "web-mwl1b4kp-qinbv-web-2",
+        "web-mwl1b4kp-qinbv-web-3"
+      ]
+    }
+  ],
+  "catalogs": [],
+  "articles": [
+    {
+      "id": "web-mwl1b4kp-qinbv-web-1",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=186897",
+      "entity": "红山森林动物园",
+      "label": "红山森林动物园 - 红山森林动物园",
+      "blocks": [
+        {
+          "text": "去app享受更低价\n###### 红山森林动物园门票成人票-12:30-16:30场-仅当日可售【12:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票儿童票-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票家庭票2大1小-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "大小同价\n¥35起"
+        },
+        {
+          "text": "成人票\n¥50起"
+        },
+        {
+          "text": "儿童票\n¥35起"
+        }
+      ]
+    },
+    {
+      "id": "web-mwl1b4kp-qinbv-web-2",
+      "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676",
+      "entity": "红山森林动物园",
+      "label": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】",
+      "blocks": [
+        {
+          "text": "# 红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】"
+        },
+        {
+          "text": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】"
+        },
+        {
+          "text": "费用说明\n【费用包含】\n门票\n产品包含\n·费用包含:红山森林动物园门票\n其他说明\n·补充说明:儿童票、大学生票需凭身份证入园,如无身份证件或未携带身份证件,需在景区人工窗口核实年龄后重新购买纸质票。\n费用包含补充说明\n购买指定日期当天有效,过期无效(仅限所购游玩日期游玩人当天入园一次,出园后无效,再次入园需要重新购票)"
+        },
+        {
+          "text": "### 供应商:携程-国内\n消费者成功预订门票并按产品规则使用,出游当日无法按照原订单入园,联系供应商(或去哪儿网)后10分钟未解决,消费者可在景区购买门市价入园并保留票根,去哪儿网将双倍赔付差价。"
+        },
+        {
+          "text": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】\n¥ 70"
+        }
+      ]
+    },
+    {
+      "id": "web-mwl1b4kp-qinbv-web-3",
+      "url": "https://touch.piao.qunar.com/touch/detail_404704522.html",
+      "entity": "红山森林动物园",
+      "label": "红山森林动物园 - 红山森林动物园",
+      "blocks": [
+        {
+          "text": "去app享受更低价\n###### 红山森林动物园门票成人票-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票儿童票-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票家庭票2大1小-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "门票\n儿童票、大学生票需凭身份证入园;优待政策:老人票(60周岁以上),儿童票(1.4米/6周岁以下)"
+        },
+        {
+          "text": "家庭票2大1小（或1大2小）\n¥898起"
+        },
+        {
+          "text": "大小同价\n¥378起"
+        },
+        {
+          "text": "亲子票1大1小\n¥658起"
+        },
+        {
+          "text": "大小同价\n¥35起"
+        },
+        {
+          "text": "成人票\n¥50起"
+        },
+        {
+          "text": "儿童票\n¥35起"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "红山森林动物园 · 高德地图",
+      "provider": "amap",
+      "url": "https://uri.amap.com/poidetail?callnative=0&poiid=B001905DFY&src=manxing",
+      "checked_at": "2026-11-17T18:37:13.320Z",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "web-mwl1b4kp-qinbv-web-1",
+      "label": "红山森林动物园 - 红山森林动物园",
+      "provider": "去哪儿",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=186897",
+      "checked_at": "2026-11-17T18:37:13.329Z",
+      "published_at": null,
+      "entity_name": "红山森林动物园",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-11-18",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mwl1b4kp-qinbv-web-2",
+      "label": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】",
+      "provider": "去哪儿",
+      "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676",
+      "checked_at": "2026-11-17T18:37:13.329Z",
+      "published_at": null,
+      "entity_name": "红山森林动物园",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-11-18",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mwl1b4kp-qinbv-web-3",
+      "label": "红山森林动物园 - 红山森林动物园",
+      "provider": "去哪儿",
+      "url": "https://touch.piao.qunar.com/touch/detail_404704522.html",
+      "checked_at": "2026-11-17T18:37:13.330Z",
+      "published_at": null,
+      "entity_name": "红山森林动物园",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-11-18",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    }
+  ],
+  "diagnostics": [
+    {
+      "call": 2,
+      "title": "红山森林动物园 - 红山森林动物园",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dmpshouye_hotdest_sight&id=186897",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 红山森林动物园门票成人票-12:30-16:30场-仅当日可售【12:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票儿童票-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票家庭票2大1小-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "大小同价\n¥35起"
+        },
+        {
+          "text": "成人票\n¥50起"
+        },
+        {
+          "text": "儿童票\n¥35起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 2,
+      "title": "红山森林动物园 - 红山森林动物园",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dtl_hot_search&id=186897",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 红山森林动物园门票成人票-12:30-16:30场【12:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票家庭票2大1小-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票亲子票1大1小-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "成人票\n¥398起"
+        },
+        {
+          "text": "家庭票2大1小（或1大2小）\n¥958起"
+        },
+        {
+          "text": "亲子票1大1小\n¥698起"
+        },
+        {
+          "text": "儿童票\n¥35起"
+        },
+        {
+          "text": "大小同价\n¥35起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 2,
+      "title": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】",
+      "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676",
+      "parsed_in_isolation": [
+        {
+          "text": "# 红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】"
+        },
+        {
+          "text": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】"
+        },
+        {
+          "text": "费用说明\n【费用包含】\n门票\n产品包含\n·费用包含:红山森林动物园门票\n其他说明\n·补充说明:儿童票、大学生票需凭身份证入园,如无身份证件或未携带身份证件,需在景区人工窗口核实年龄后重新购买纸质票。\n费用包含补充说明\n购买指定日期当天有效,过期无效(仅限所购游玩日期游玩人当天入园一次,出园后无效,再次入园需要重新购票)"
+        },
+        {
+          "text": "### 供应商:携程-国内\n消费者成功预订门票并按产品规则使用,出游当日无法按照原订单入园,联系供应商(或去哪儿网)后10分钟未解决,消费者可在景区购买门市价入园并保留票根,去哪儿网将双倍赔付差价。"
+        },
+        {
+          "text": "红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】\n¥ 70"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 2,
+      "title": "红山森林动物园 - 红山森林动物园",
+      "url": "https://touch.piao.qunar.com/touch/detail_404704522.html?st=a3clM0QlRTglODclQUElRTclODQlQjYlRTklQTMlOEUlRTUlODUlODklMjZpZCUzRDE4Njg5NyUyNnR5cGUlM0QwJTI2aWR4JTNEOSUyNnF0JTNEdGFnJTI2YXBrJTNEMyUyNnNjJTNEVE9VQ0glMjZhYnRyYWNlJTNEYndkJTQwJUU2JTlDJUFDJUU1JTlDJUIwJTI2dXIlM0QlRTUlQjglQjglRTUlQjclOUUlMjZsciUzRCVFNSVCOCVCOCVFNSVCNyU5RSUyNmZ0JTNEJTdCJTdE",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 红山森林动物园门票成人票-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票儿童票-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票家庭票2大1小-08:30-16:30场【08:30-16:30场】"
+        },
+        {
+          "text": "门票\n儿童票、大学生票需凭身份证入园;优待政策:老人票(60周岁以上),儿童票(1.4米/6周岁以下)"
+        },
+        {
+          "text": "家庭票2大1小（或1大2小）\n¥898起"
+        },
+        {
+          "text": "大小同价\n¥378起"
+        },
+        {
+          "text": "亲子票1大1小\n¥658起"
+        },
+        {
+          "text": "大小同价\n¥35起"
+        },
+        {
+          "text": "成人票\n¥50起"
+        },
+        {
+          "text": "儿童票\n¥35起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 2,
+      "title": "红山森林动物园 - 红山森林动物园",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dts_sku%26from_index%3D2%26from_value%3D%25E4%25BA%25B2%25E8%25BF%2591%25E5%25A4%25A7%25E8%2587%25AA%25E7%2584%25B6%26dist_city%3D%25E5%258D%2597%25E5%25B9%25B3&id=186897",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 红山森林动物园门票成人票-14:30-16:30场【14:30-16:30场】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 红山森林动物园门票儿童票-12:30-14:29场【12:30-14:29场】"
+        },
+        {
+          "text": "门票\n儿童票、大学生票需凭身份证入园;优待政策:儿童票(1.4米/6周岁以下),老人票(60周岁以上)"
+        },
+        {
+          "text": "大小同价\n¥398起"
+        },
+        {
+          "text": "亲子票1大1小\n¥698起"
+        },
+        {
+          "text": "家庭票2大1小（或1大2小）\n¥958起"
+        },
+        {
+          "text": "成人票\n¥50起"
+        },
+        {
+          "text": "儿童票\n¥35起"
+        },
+        {
+          "text": "成人票\n¥35起"
+        },
+        {
+          "text": "亲子票1大1小\n¥55起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "南京红山森林动物园将执行新票价！",
+      "url": "https://www.sohu.com/a/935701804_121455647?_trans_=060008_lym",
+      "parsed_in_isolation": [
+        {
+          "text": "# 南京红山森林动物园将执行新票价!\n2025-09-17 09:28"
+        },
+        {
+          "text": "就能和市民游客见面啦!\n随着新展区开放,10月18日起园区门票将执行70元/人次,年卡120元/人次(依据《市发改委关于重新核定红山森林动物园景区门票价格有关事项的通知》宁发改价费字〔2023〕18号)。"
+        },
+        {
+          "text": "南京红山森林动物园将执行新票价！\n随着新展区开放，10月18日起园区门票将执行70元/人次，年卡120元/人次（依据《市发改委关于重新核定红山森林动物园景区门票价格有关事项的通知》宁发改价费字〔2023〕18号）。"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "【携程攻略】携程旅游攻略,自助游,自驾游,出游,自由行攻略指南 - 相册",
+      "url": "http://m.ctrip.com/webapp/you/gspoi/sight/0/18090.html?seo=0",
+      "parsed_in_isolation": [
+        {
+          "text": "无需取票\n门票(08:30-16:30场)(儿童票)"
+        },
+        {
+          "text": "无需取票\n门票(08:30-16:30场)【学生票(大学生)】"
+        },
+        {
+          "text": "无需取票\n查看门票(08:30-1...等其他票"
+        },
+        {
+          "text": "需购票\n门票¥66起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "新展区！新物种！新票价！南京市红山森林动物园10月18日上新",
+      "url": "https://m.ourjiangsu.com/news/2025/9/17/1417780995595051008.html",
+      "parsed_in_isolation": [
+        {
+          "text": "# 新展区!新物种!新票价!南京市红山森林动物园10月18日上新\n银背大猩猩45度角仰望天空"
+        },
+        {
+          "text": "# 新展区!新物种!新票价!南京市红山森林动物园10月18日上新\n它身后是5.4公顷的非洲草原世界"
+        },
+        {
+          "text": "# 新展区!新物种!新票价!南京市红山森林动物园10月18日上新\n图片来源:网友“真叫羊羊”"
+        },
+        {
+          "text": "# 新展区!新物种!新票价!南京市红山森林动物园10月18日上新\n今天(9月17日)"
+        },
+        {
+          "text": "新动物居民入住\n根据《市发改委关于重新核定红山森林动物园景区门票价格有关事项的通知》(宁发改价费字〔2023〕18号),自2025年10月18日起,景区门票价格将调整为70元/人次,年卡价格定为120元/人次。"
+        },
+        {
+          "text": "门票价格新政实施\n根据《市发改委关于重新核定红山森林动物园景区门票价格有关事项的通知》（宁发改价费字〔2023〕18号），自2025年10月18日起，景区门票价格将调整为70元/人次，年卡价格定为120元/人次。"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "南京紅山森林動物園動物園遊記 …\"｜Trip.com 南京",
+      "url": "https://tw.trip.com/moments/detail/nanjing-9-128680476/",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "红山动物园调价前迎办卡高峰，市民争赶“80元年卡”末班车",
+      "url": "https://www.163.com/dy/article/KC372ONE053469KC.html?referFrom=&spss=adap_pc",
+      "parsed_in_isolation": [
+        {
+          "text": "分享至\n现代快报讯(记者 裴诗语)10月17日,是南京红山森林动物园执行新票价前的最后一天。当天上午,现代快报记者在动物园门口线下人工窗口看到,不少市民赶在10月18日调价前抢购80元的特惠年卡,只为锁定未来一年的入园权益。"
+        },
+        {
+          "text": "分享至\n此次票价调整,门票将从现行40元/人次涨至70元/人次,年卡则从80元/张上调至120元/张。按照规则,10月17日购买的80元电子年卡,需在48小时内到线下人工窗口激活,逾期未激活将自动退款,激活后可凭二维码或人脸识别全年免费入园。“听说能代激活,特意帮上班的朋友也激活了,拿她身份证就行。”现场一位市民一边出示手机订单一边说。"
+        },
+        {
+          "text": "分享至\n排队人群中,以亲子家庭和本地常客为主。“孩子每月都要来两三次,现在80块办年卡太划算,涨价后120块其实也值,但能省则省。”市民张女士的计算道出多数人的心声——即便按新门票价算,年卡使用两次即可回本,高频访客的办卡动力尤为强烈。"
+        },
+        {
+          "text": "分享至\n值得注意的是,新票价执行后仍有多重惠民举措:6岁以下儿童、60岁以上老人等群体可免费入园,学生享半价优惠,园区每年还将送出3.5万个免费名额。对于已办卡的市民,园方明确无需补差价,权益可正常延续。"
+        }
+      ],
+      "accepted_article_url": false
+    }
+  ]
+}

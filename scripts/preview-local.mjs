@@ -16,11 +16,32 @@ try {
   if (i > 0) process.env[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^['"]|['"]$/g, '');
  }
 } catch (error) { if (error.code !== 'ENOENT') throw error; }
+// Reuse the pinned, authenticated official CLI bridge on loopback when a
+// standalone preview has supplier credentials but no external bridge URL.
+if(!process.env.FLYAI_BRIDGE_URL&&process.env.FLYAI_API_KEY&&process.env.FLYAI_BRIDGE_TOKEN?.length>=24){
+ const cli=process.env.FLYAI_CLI_PATH||resolve('services/flyai-bridge/node_modules/@fly-ai/flyai-cli/dist/flyai-bundle.cjs');
+ if((await stat(cli).catch(()=>null))?.isFile()){
+  const {createFlyaiBridgeHandler}=await import('../services/flyai-bridge/bridge.mjs');
+  const bridge=http.createServer(createFlyaiBridgeHandler({env:{...process.env,FLYAI_CLI_PATH:cli}}));
+  bridge.requestTimeout=130000;
+  await new Promise((ok,fail)=>bridge.once('error',fail).listen(0,'127.0.0.1',ok));
+  process.env.FLYAI_BRIDGE_URL='http://127.0.0.1:'+bridge.address().port;
+ }
+}
 const args = process.argv.slice(2);
 const option = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
 const port = Number(option('--port', process.env.DEMO_PREVIEW_PORT || 4173));
 const host = option('--host', '127.0.0.1');
 if (!['127.0.0.1', 'localhost', '0.0.0.0'].includes(host) || !Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Use --host 127.0.0.1 or 0.0.0.0, --port 1024–65535.');
+// An optional local browser provides the same date-selection capability as the hosted service binding.
+let calendarBrowser;
+async function readLocalCalendar(task,options){
+  const {chromium}=await import(process.env.PLAYWRIGHT_MODULE_PATH);
+  calendarBrowser??=chromium.launch({channel:'chrome',headless:true}).catch(error=>{calendarBrowser=null;throw error;});
+  const {publicCalendarReader}=await import('../services/ticket-calendar/reader.mjs');
+  return publicCalendarReader(await calendarBrowser)(task,options);
+}
+const assistantOptions=process.env.PLAYWRIGHT_MODULE_PATH?{readTicketCalendar:readLocalCalendar}:{};
 const root = resolve('public');
 const revision = (() => { try { return execFileSync('git', ['rev-parse', '--short', 'HEAD'], {encoding:'utf8'}).trim(); } catch { return 'unversioned'; } })();
 const html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#244b3c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>慢行 · 旅行工作台</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/icon-192.png"><link rel="stylesheet" href="/demo/style.css"></head><body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="modal"></dialog><script type="module" src="/demo/app.js"></script></body></html>';
@@ -33,7 +54,7 @@ http.createServer(async (req, res) => {
   const controller = new AbortController();
   res.once('close', () => { if (!res.writableEnded) controller.abort(); });
   const request = new Request(url, { signal: controller.signal, method: req.method, headers: req.headers, ...(chunks.length ? { body: Buffer.concat(chunks) } : {}) });
-  const apiResponse = await handleTravelAssistantRequest(request, process.env) || await handlePlaceAssistantRequest(request, process.env) || await handleRouteRequest(request, process.env) || await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
+  const apiResponse = await handleTravelAssistantRequest(request, process.env,assistantOptions) || await handlePlaceAssistantRequest(request, process.env) || await handleRouteRequest(request, process.env) || await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
   if (apiResponse) { res.writeHead(apiResponse.status, Object.fromEntries(apiResponse.headers)); if (apiResponse.body) Readable.fromWeb(apiResponse.body).on('error', () => res.destroy()).pipe(res); else res.end(); return; }
   if (url.pathname === '/') { res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' }); res.end(html); return; }
   const path = resolve(root, '.' + decodeURIComponent(url.pathname));

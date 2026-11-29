@@ -1,0 +1,813 @@
+{
+  "case": "R01",
+  "sent": "2026-11-28T14:30:15.512Z",
+  "settled": "2026-11-28T14:30:21.455Z",
+  "elapsed_ms": 5319,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": true,
+    "research_needs": [
+      {
+        "topic": "reservation",
+        "entity": "故宫博物院",
+        "terms": "实名预约 上午时段 成人票 余票 预约入口"
+      }
+    ],
+    "city": "北京",
+    "answer_kind": "policy",
+    "topics": [
+      "12月1日上午余票与预约入口"
+    ],
+    "requested_count": null,
+    "intent": "place",
+    "day": 1,
+    "anchor": "故宫博物院",
+    "kinds": [],
+    "scope": "nearby",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "故宫博物院2026年12月1日上午还能预约两张成人票吗？给一个能选择上午时段的预约入口。"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 8,
+    "gaps": [
+      {
+        "topic": "reservation",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified",
+        "claim_ids": [
+          "claim-1phxdhk",
+          "claim-ffe4va",
+          "claim-lh39gu",
+          "claim-1p3wk1v",
+          "claim-4g1a4j",
+          "claim-cwosle",
+          "claim-1m4u3kg",
+          "claim-1bqno4c"
+        ]
+      }
+    ],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0ibxis-ue4ny-web-1",
+        "label": "产品特色",
+        "provider": "去哪儿",
+        "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499",
+        "checked_at": "2026-11-28T14:30:17.370Z",
+        "published_at": null,
+        "entity_name": "故宫博物院",
+        "entity_bound": true,
+        "publisher_type": "travel_platform",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "platform_display",
+          "availability": "not_checked",
+          "source_class": "travel_platform"
+        }
+      },
+      {
+        "id": "web-mx0ibxis-ue4ny-web-2",
+        "label": "产品特色",
+        "provider": "去哪儿",
+        "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+        "checked_at": "2026-11-28T14:30:17.371Z",
+        "published_at": null,
+        "entity_name": "故宫博物院",
+        "entity_bound": true,
+        "publisher_type": "travel_platform",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "platform_display",
+          "availability": "not_checked",
+          "source_class": "travel_platform"
+        }
+      }
+    ],
+    "research_reason": "official_facts",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 4714,
+      "completion_tokens": 419,
+      "total_tokens": 5133,
+      "prompt_tokens_details": {
+        "cached_tokens": 1920
+      },
+      "prompt_cache_hit_tokens": 1920,
+      "prompt_cache_miss_tokens": 2794
+    },
+    "milliseconds": 3728,
+    "composition_milliseconds": 2786,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 942,
+      "reviewed_paragraphs": 2,
+      "total_paragraphs": 4,
+      "edited_paragraphs": 0,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 3629,
+        "completion_tokens": 73,
+        "total_tokens": 3702,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 2861
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 8,
+      "selected": 8,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 4714,
+          "completion_tokens": 419,
+          "total_tokens": 5133,
+          "prompt_tokens_details": {
+            "cached_tokens": 1920
+          },
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 2794
+        },
+        "milliseconds": 3728,
+        "composition_milliseconds": 2786,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 942,
+          "reviewed_paragraphs": 2,
+          "total_paragraphs": 4,
+          "edited_paragraphs": 0,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 3629,
+            "completion_tokens": 73,
+            "total_tokens": 3702,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2861
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 8,
+          "selected": 8,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 0,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 2,
+      "milliseconds": 424,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "reservation"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 426,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 427,
+      "milliseconds": 3730,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "web-mx0ibxis-ue4ny-web-1",
+      "label": "产品特色",
+      "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ibxis-ue4ny-web-2",
+      "label": "产品特色",
+      "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "12月1日上午还能约两张成人票吗？给个能选到上午时段的入口。",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "故宫博物院",
+  "text": "无法确认12月1日上午还有没有两张成人票，需要以“故宫博物院”官方预约入口显示的实时余票为准。 现有资料只说明门票提前7日开售、上午场检票截止12:00，但没有该日期的库存或余票数据，不能据此判断“还能约到”或“已经约满” [1][2]。\n\n12月1日对应周二，按“提前7日开售”的规则，11月24日已进入可售范围；这只能说明该日期已具备开售条件，不代表上午场仍有票 [1]。\n\n可选的入口与操作\n入口：请从“故宫博物院”官方渠道进入预约购票，选择参观日期 2026-12-01，再查看是否有 上午场 可选，并用两张成人对应的身份证信息下单。\n证件：中国内地观众须使用身份证预约和检票；同一证件每个参观日只能预约一张门票，因此两位成人需分别填写各自证件信息 [1]。\n时段：上午场检票时间为当日 8:30—12:00，预约成功后需在这个时间段内检票入场 [1]。\n\n如果官方入口显示上午场已无可选票，就只能改看其他仍有票的日期或时段；不要同时让多家代抢同一单，资料提到这可能降低抢票成功率 [1]。",
+  "links": [
+    {
+      "title": "查看依据 1：产品特色",
+      "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499"
+    },
+    {
+      "title": "查看依据 2：产品特色",
+      "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822"
+    },
+    {
+      "title": "查看依据 1：产品特色",
+      "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499"
+    },
+    {
+      "title": "查看依据 1：产品特色",
+      "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499"
+    },
+    {
+      "title": "查看依据 1：产品特色",
+      "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499"
+    },
+    {
+      "title": "查看依据 1：产品特色",
+      "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在读取旅游平台的景点与票务页面",
+    "已读 2 篇地点原文",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件"
+  ],
+  "suppliers": [],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "official_facts": true,
+    "required_topics": [
+      "reservation"
+    ],
+    "initial_providers": [],
+    "secondary_provider": null,
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": null,
+      "reason": "no_complementary_provider",
+      "topics": [],
+      "status": "not_needed"
+    }
+  },
+  "gaps": [
+    {
+      "topic": "reservation",
+      "kind": "basis",
+      "reason": "direct_current_evidence_not_verified"
+    }
+  ],
+  "blocks": [],
+  "usage": {
+    "input_tokens": 10415,
+    "output_tokens": 676,
+    "cache_hit_tokens": 4224,
+    "model_calls": 3,
+    "tool_calls": 1,
+    "provider_calls": 0,
+    "web_calls": 1,
+    "supplier_calls": 0
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1161,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2072,
+        "completion_tokens": 184,
+        "total_tokens": 2256,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 536
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "place",
+      "scope": "nearby",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "故宫博物院",
+      "kinds": [],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 416
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "故宫博物院 预约 参观须知 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://you.ctrip.com/travels/1/4159727.html",
+      "action": "discard",
+      "reason": "user_generated"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://you.ctrip.com/travels/beijing1/4159706.html",
+      "action": "discard",
+      "reason": "user_generated"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499",
+      "entity": "故宫博物院",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 5
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+      "entity": "故宫博物院",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 3
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=29567137&spuId=3679541",
+      "entity": "故宫博物院",
+      "action": "discard",
+      "reason": "different_product",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 2786,
+      "first_token_ms": 113,
+      "usage": {
+        "prompt_tokens": 4714,
+        "completion_tokens": 419,
+        "total_tokens": 5133,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 2794
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 942,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 3629,
+        "completion_tokens": 73,
+        "total_tokens": 3702,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 2861
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499",
+      "destination": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499",
+      "title": "产品特色"
+    },
+    {
+      "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+      "destination": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+      "title": "产品特色"
+    }
+  ],
+  "clicked": {
+    "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499",
+    "destination": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499",
+    "title": "产品特色"
+  },
+  "server_evidence": {
+    "question": "12月1日上午还能约两张成人票吗？给个能选到上午时段的入口。",
+    "city": "北京",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:30:15.784Z",
+    "web": [
+      {
+        "trace": [],
+        "errors": [],
+        "sources": [
+          {
+            "id": "web-mx0ibxis-ue4ny-web-1",
+            "label": "产品特色",
+            "provider": "去哪儿",
+            "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499",
+            "checked_at": "2026-11-28T14:30:17.370Z",
+            "published_at": null,
+            "entity_name": "故宫博物院",
+            "entity_bound": true,
+            "publisher_type": "travel_platform",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "read_content",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "platform_display",
+              "availability": "not_checked",
+              "source_class": "travel_platform"
+            }
+          },
+          {
+            "id": "web-mx0ibxis-ue4ny-web-2",
+            "label": "产品特色",
+            "provider": "去哪儿",
+            "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+            "checked_at": "2026-11-28T14:30:17.371Z",
+            "published_at": null,
+            "entity_name": "故宫博物院",
+            "entity_bound": true,
+            "publisher_type": "travel_platform",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "read_content",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "platform_display",
+              "availability": "not_checked",
+              "source_class": "travel_platform"
+            }
+          }
+        ],
+        "articles": [
+          {
+            "id": "web-mx0ibxis-ue4ny-web-1",
+            "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1536456499",
+            "passage": "故宫博物院\n## 【预订前需知】\n## 1.故宫门票提前7日开售,我们会全力为您抢票,如遇景点门票售罄情况,我们将会在抢票当日22:00前或次日10:00前及时与您联系沟通,为您变更出行日期或换改游览景点,若您不同意订单变更则该订单可全额无损退订。介意者请慎重下单,感谢您的理解。\n\n## 【预订前需知】\n## 2.故宫博物院门票场次:预约上午时段的观众检票时间为当日8:30-12:00;预约下午时段的观众检票时间为当日11:00-15:30。建议提前计划好您的行程安排以及出行场次,以避免门票时段过期影响您的游玩体验。\n\n## 【预订前需知】\n## 3.中国内地观众只能使用身份证信息预约订票,凭身份证入院参观,不得使用其他证件购买;非中国内地观众请使用港澳居民来往内地通行证、台湾居民来往大陆通行证、港澳台居民居住证、外国人永久居留身份证或护照订票、检票,同一证件每个参观日仅能预约一张门票。\n\n## 【预订前需知】\n## 4.节假日期间客流量较大,因故宫门票的特殊性,建议您不要与我们同时进行抢票操作,或同日报名多家故宫行程,这样会导致您的抢票成功率下降,介意者请慎重下单哦。\n\n## 【预订前需知】\n故宫大咖行程预览\n08:30/16:00\n故宫肉集合(成人场次)\n(具体时间/地点出行前一天21:30分钟解答师会与你联系)\n前三段游览\n金水桥/太和门/太和殿/中和殿/保和殿\n后宫初探\n探索王/后寝宫乾清门/乾清宫/交京殿/坤宁宫\n漫游东六宫\n景仁宫/延禧宫/网红打卡地东南子夹道\n珍宝馆\n九龙壁皇极殿珍宝馆\n约12:00分午餐AA制\n12:00/16:30\n(可自带/故宫内有故宫餐厅/冰客餐厅)",
+            "evidence_blocks": [
+              {
+                "text": "## 【预订前需知】\n## 1.故宫门票提前7日开售,我们会全力为您抢票,如遇景点门票售罄情况,我们将会在抢票当日22:00前或次日10:00前及时与您联系沟通,为您变更出行日期或换改游览景点,若您不同意订单变更则该订单可全额无损退订。介意者请慎重下单,感谢您的理解。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "## 【预订前需知】\n## 2.故宫博物院门票场次:预约上午时段的观众检票时间为当日8:30-12:00;预约下午时段的观众检票时间为当日11:00-15:30。建议提前计划好您的行程安排以及出行场次,以避免门票时段过期影响您的游玩体验。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "## 【预订前需知】\n## 3.中国内地观众只能使用身份证信息预约订票,凭身份证入院参观,不得使用其他证件购买;非中国内地观众请使用港澳居民来往内地通行证、台湾居民来往大陆通行证、港澳台居民居住证、外国人永久居留身份证或护照订票、检票,同一证件每个参观日仅能预约一张门票。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "## 【预订前需知】\n## 4.节假日期间客流量较大,因故宫门票的特殊性,建议您不要与我们同时进行抢票操作,或同日报名多家故宫行程,这样会导致您的抢票成功率下降,介意者请慎重下单哦。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "## 【预订前需知】\n故宫大咖行程预览\n08:30/16:00\n故宫肉集合(成人场次)\n(具体时间/地点出行前一天21:30分钟解答师会与你联系)\n前三段游览\n金水桥/太和门/太和殿/中和殿/保和殿\n后宫初探\n探索王/后寝宫乾清门/乾清宫/交京殿/坤宁宫\n漫游东六宫\n景仁宫/延禧宫/网红打卡地东南子夹道\n珍宝馆\n九龙壁皇极殿珍宝馆\n约12:00分午餐AA制\n12:00/16:30\n(可自带/故宫内有故宫餐厅/冰客餐厅)",
+                "topics": [
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              }
+            ]
+          },
+          {
+            "id": "web-mx0ibxis-ue4ny-web-2",
+            "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+            "passage": "故宫博物院\n▲ 走进故宫博物院,您沿中轴线前行,从起伏跌宕的建筑乐章中可以感受盛世皇朝的博大胸怀。 【故宫预约证件限制】 大陆游客:中国居民身份证 港澳台地区游客:港澳居民来往内地通行证(回乡证)、台湾居民来往大陆通行证(台胞证) 其他国籍游客:护照、外国人永久居留身份证(中国)\n\n▲ 【故宫门票检票时段】 自2023年11月1日起,故宫执行分时段参观,请您提前安排好时间。 上午场的观众 时间为当日12:00; 下午场的观众最早检票时间为当日11:00; 淡季(11.1-3.31)最晚入馆时间:15:30; 旺季(4.1-10.31)最晚入馆时间:16:00。 【退订退票处理时间说明】 4月-10月及所有节假日期间,18点-23点内申请退款的订单,会在23点后开始处理退款退票并在24小时内处理完成,其余时间为2小时内处理退款退票,介意者慎拍!!\n\n产品特色\n▲ 天安门城楼参观需要存包,大包小包都要寄存,除了手机和身份证,其他任何东西都不能带。 天安门广场至故宫午门为单向通行路段,参观完城楼后记得先取包再前往故宫午门检票,故宫默认下午场 故宫博物院和天安门城楼提前7天开售,故宫博物院和天安门城楼门票均为通过官方渠道实名制预约,我们会第一时间全力给您约票,如遇门票售罄约票不成功,城楼最晚提前2天会联系您,故宫会在预约抢票日及次日及时联系您协调变更出行日期或办理退订。\n\n产品特色\n▲ 天安门城楼位于中华人民共和国首都北京的天安门广场北端,东城区、西城区两个区的分界点,面临长安街。对面是天安门广场以及人民英雄纪念碑、毛主席纪念堂、人民大会堂、中国国家博物馆。 天安门城楼禁止讲解,出票成功后自行前往,天安门广场旅游旺季期间客流量大,安检严格且排队时间非常的长,请您提前规划好时间 本产品默认预约上午时段天安门广场,无法在升旗/降旗时段进入广场,如果需要升旗/降旗时段,请您自行预约。",
+            "evidence_blocks": [
+              {
+                "text": "▲ 走进故宫博物院,您沿中轴线前行,从起伏跌宕的建筑乐章中可以感受盛世皇朝的博大胸怀。 【故宫预约证件限制】 大陆游客:中国居民身份证 港澳台地区游客:港澳居民来往内地通行证(回乡证)、台湾居民来往大陆通行证(台胞证) 其他国籍游客:护照、外国人永久居留身份证(中国)\n\n▲ 【故宫门票检票时段】 自2023年11月1日起,故宫执行分时段参观,请您提前安排好时间。 上午场的观众 时间为当日12:00; 下午场的观众最早检票时间为当日11:00; 淡季(11.1-3.31)最晚入馆时间:15:30; 旺季(4.1-10.31)最晚入馆时间:16:00。 【退订退票处理时间说明】 4月-10月及所有节假日期间,18点-23点内申请退款的订单,会在23点后开始处理退款退票并在24小时内处理完成,其余时间为2小时内处理退款退票,介意者慎拍!!",
+                "topics": [
+                  "activities"
+                ],
+                "format": "event",
+                "date_check": {
+                  "status": "applicable",
+                  "ranges": [
+                    {
+                      "start": "2026-11-01",
+                      "end": "2027-03-31",
+                      "explicit_year": false,
+                      "quote": "11.1-3.31"
+                    },
+                    {
+                      "start": "2026-04-01",
+                      "end": "2026-10-31",
+                      "explicit_year": false,
+                      "quote": "4.1-10.31"
+                    }
+                  ]
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "产品特色\n▲ 天安门城楼参观需要存包,大包小包都要寄存,除了手机和身份证,其他任何东西都不能带。 天安门广场至故宫午门为单向通行路段,参观完城楼后记得先取包再前往故宫午门检票,故宫默认下午场 故宫博物院和天安门城楼提前7天开售,故宫博物院和天安门城楼门票均为通过官方渠道实名制预约,我们会第一时间全力给您约票,如遇门票售罄约票不成功,城楼最晚提前2天会联系您,故宫会在预约抢票日及次日及时联系您协调变更出行日期或办理退订。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "产品特色\n▲ 天安门城楼位于中华人民共和国首都北京的天安门广场北端,东城区、西城区两个区的分界点,面临长安街。对面是天安门广场以及人民英雄纪念碑、毛主席纪念堂、人民大会堂、中国国家博物馆。 天安门城楼禁止讲解,出票成功后自行前往,天安门广场旅游旺季期间客流量大,安检严格且排队时间非常的长,请您提前规划好时间 本产品默认预约上午时段天安门广场,无法在升旗/降旗时段进入广场,如果需要升旗/降旗时段,请您自行预约。",
+                "topics": [
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [],
+    "primary": {
+      "kept": [],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "故宫博物院",
+          "field": "statement",
+          "value": "## 【预订前需知】\n## 1.故宫门票提前7日开售,我们会全力为您抢票,如遇景点门票售罄情况,我们将会在抢票当日22:00前或次日10:00前及时与您联系沟通,为您变更出行日期或换改游览景点,若您不同意订单变更则该订单可全额无损退订。介意者请慎重下单,感谢您的理解。",
+          "source_ids": [
+            "web-mx0ibxis-ue4ny-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "故宫博物院",
+          "field": "statement",
+          "value": "## 【预订前需知】\n## 2.故宫博物院门票场次:预约上午时段的观众检票时间为当日8:30-12:00;预约下午时段的观众检票时间为当日11:00-15:30。建议提前计划好您的行程安排以及出行场次,以避免门票时段过期影响您的游玩体验。",
+          "source_ids": [
+            "web-mx0ibxis-ue4ny-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 1
+          }
+        },
+        {
+          "entity": "故宫博物院",
+          "field": "statement",
+          "value": "## 【预订前需知】\n## 3.中国内地观众只能使用身份证信息预约订票,凭身份证入院参观,不得使用其他证件购买;非中国内地观众请使用港澳居民来往内地通行证、台湾居民来往大陆通行证、港澳台居民居住证、外国人永久居留身份证或护照订票、检票,同一证件每个参观日仅能预约一张门票。",
+          "source_ids": [
+            "web-mx0ibxis-ue4ny-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 2
+          }
+        },
+        {
+          "entity": "故宫博物院",
+          "field": "statement",
+          "value": "## 【预订前需知】\n## 4.节假日期间客流量较大,因故宫门票的特殊性,建议您不要与我们同时进行抢票操作,或同日报名多家故宫行程,这样会导致您的抢票成功率下降,介意者请慎重下单哦。",
+          "source_ids": [
+            "web-mx0ibxis-ue4ny-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 3
+          }
+        },
+        {
+          "entity": "故宫博物院",
+          "field": "statement",
+          "value": "## 【预订前需知】\n故宫大咖行程预览\n08:30/16:00\n故宫肉集合(成人场次)\n(具体时间/地点出行前一天21:30分钟解答师会与你联系)\n前三段游览\n金水桥/太和门/太和殿/中和殿/保和殿\n后宫初探\n探索王/后寝宫乾清门/乾清宫/交京殿/坤宁宫\n漫游东六宫\n景仁宫/延禧宫/网红打卡地东南子夹道\n珍宝馆\n九龙壁皇极殿珍宝馆\n约12:00分午餐AA制\n12:00/16:30\n(可自带/故宫内有故宫餐厅/冰客餐厅)",
+          "source_ids": [
+            "web-mx0ibxis-ue4ny-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 4
+          }
+        },
+        {
+          "entity": "故宫博物院",
+          "field": "statement",
+          "value": "▲ 走进故宫博物院,您沿中轴线前行,从起伏跌宕的建筑乐章中可以感受盛世皇朝的博大胸怀。 【故宫预约证件限制】 大陆游客:中国居民身份证 港澳台地区游客:港澳居民来往内地通行证(回乡证)、台湾居民来往大陆通行证(台胞证) 其他国籍游客:护照、外国人永久居留身份证(中国)\n\n▲ 【故宫门票检票时段】 自2023年11月1日起,故宫执行分时段参观,请您提前安排好时间。 上午场的观众 时间为当日12:00; 下午场的观众最早检票时间为当日11:00; 淡季(11.1-3.31)最晚入馆时间:15:30; 旺季(4.1-10.31)最晚入馆时间:16:00。 【退订退票处理时间说明】 4月-10月及所有节假日期间,18点-23点内申请退款的订单,会在23点后开始处理退款退票并在24小时内处理完成,其余时间为2小时内处理退款退票,介意者慎拍!!",
+          "source_ids": [
+            "web-mx0ibxis-ue4ny-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "故宫博物院",
+          "field": "statement",
+          "value": "产品特色\n▲ 天安门城楼参观需要存包,大包小包都要寄存,除了手机和身份证,其他任何东西都不能带。 天安门广场至故宫午门为单向通行路段,参观完城楼后记得先取包再前往故宫午门检票,故宫默认下午场 故宫博物院和天安门城楼提前7天开售,故宫博物院和天安门城楼门票均为通过官方渠道实名制预约,我们会第一时间全力给您约票,如遇门票售罄约票不成功,城楼最晚提前2天会联系您,故宫会在预约抢票日及次日及时联系您协调变更出行日期或办理退订。",
+          "source_ids": [
+            "web-mx0ibxis-ue4ny-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 1
+          }
+        },
+        {
+          "entity": "故宫博物院",
+          "field": "statement",
+          "value": "产品特色\n▲ 天安门城楼位于中华人民共和国首都北京的天安门广场北端,东城区、西城区两个区的分界点,面临长安街。对面是天安门广场以及人民英雄纪念碑、毛主席纪念堂、人民大会堂、中国国家博物馆。 天安门城楼禁止讲解,出票成功后自行前往,天安门广场旅游旺季期间客流量大,安检严格且排队时间非常的长,请您提前规划好时间 本产品默认预约上午时段天安门广场,无法在升旗/降旗时段进入广场,如果需要升旗/降旗时段,请您自行预约。",
+          "source_ids": [
+            "web-mx0ibxis-ue4ny-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 2
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "catalog": null
+  }
+}

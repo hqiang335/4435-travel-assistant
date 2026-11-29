@@ -1,0 +1,217 @@
+--- a/lib/accommodation-connections.mjs
++++ b/lib/accommodation-connections.mjs
+@@ -1,14 +1,22 @@
+ import {point} from './place-discovery.mjs';
+ import {navigationUrl} from '../public/demo/navigation.js';
+ 
+-function canonical(name) {
+-  return String(name || '').normalize('NFKC').replace(/\((?:地铁站|火车站|高铁站)\)$/, '').replace(/(?:地铁站|站地铁站)$/, '').replace(/\s/g, '');
++function canonical(name, city) {
++  const normalized=String(name || '').normalize('NFKC').replace(/\s/g, '');
++  const local=normalized.startsWith(city) ? normalized.slice(city.length) : normalized;
++  return local.replace(/\((?:地铁站|火车站|高铁站)\)$/, '').replace(/(?:地铁站|站)$/, '');
+ }
+-async function findNamedPlace(name, search) {
++async function findNamedPlace(name, search, city, kind) {
+   if (typeof name !== 'string' || !name.trim() || name.length > 60) return null;
+-  const {candidates = []} = await search(name);
+-  const exact = candidates.filter(p => p.city_match !== false && p.location && canonical(p.name) === canonical(name));
+-  return exact.length === 1 ? exact[0] : null;
++  const {candidates=[]}=await search(name);
++  const term=canonical(name,city);
++  const exact=candidates.filter(p=>{
++    if(p.city_match===false || !p.location)return false;
++    if(kind==='metro' && p.category && !p.category.includes('地铁站'))return false;
++    if(kind==='leisure' && /自然地名|酒店|餐厅|码头|停车场/.test(p.category||''))return false;
++    return [p.name,...p.name.split(/[-·]/).slice(-1)].some(title=>canonical(title,city)===term);
++  });
++  return exact.length===1?exact[0]:null;
+ }
+ 
+ // Suggestions from the model are only search terms. Both legs and all three named places
+@@ -17,18 +25,24 @@
+   const plan = await run.model('lodging_connections', {question, history, city});
+   const quote = plan?.onward_quote;
+   if (typeof quote !== 'string' || !quote.trim() || ![...history, question].some(line => line.includes(quote))) return null;
+-  const district = await findNamedPlace(plan.area_anchor, search);
+-  const leisure = await findNamedPlace(plan.leisure_anchor, search);
+-  const station = await findNamedPlace(plan.onward_station, search);
+-  if (!district || !leisure || !station || new Set([district.provider_id, leisure.provider_id, station.provider_id]).size !== 3) return null;
+-
++  const district = await findNamedPlace(plan.area_anchor, search, city, 'metro');
++  const station = await findNamedPlace(plan.onward_station, search, city, 'onward');
++  if (!district || !station || district.provider_id===station.provider_id) return null;
+   const query = {city, city_code:district.city_code, origin:point(district), coordinate_system:'GCJ-02'};
+-  const walk = await route({...query, mode:'walking', destination:point(leisure)});
++  const terms = Array.isArray(plan.leisure_anchors) ? plan.leisure_anchors : [plan.leisure_anchor];
++  let leisure, path;
++  for (const term of [...new Set(terms)].slice(0,3)) {
++    const candidate = await findNamedPlace(term, search, city, 'leisure');
++    if (!candidate || [district.provider_id,station.provider_id].includes(candidate.provider_id)) continue;
++    const walk = await route({...query,mode:'walking',destination:point(candidate)});
++    path = walk.alternatives?.find(p => p.mode==='walking' && p.minutes>0 && p.minutes<=20 && p.distance_m>0);
++    if (path) { leisure=candidate; break; }
++  }
++  if (!path) return null;
+   const ride = await route({...query, mode:'transit', destination:point(station), departure_at:date+'T09:00:00+08:00'});
+-  const path = walk.alternatives?.find(p => p.mode === 'walking' && p.minutes > 0 && p.minutes <= 20 && p.distance_m > 0);
+   const connection = ride.alternatives?.find(p => Number.isFinite(p.minutes) && p.minutes > 0
+     && p.steps?.some(s => s.mode === 'transit' && s.line) && !p.steps?.some(s => s.mode === 'unsupported'));
+-  if (!path || !connection) return null;
++  if (!connection) return null;
+   const lines = connection.steps.filter(s => s.mode === 'transit').map(s => s.line.replace(/[(（].*$/, ''));
+   if (!lines.length || lines.length > 2) return null;
+   const label = district.name.replace(/\((地铁站|火车站)\)/g,'$1');
+@@ -36,7 +50,7 @@
+     {id:'area-leisure', label:district.name+' → '+leisure.name+' · 高德步行', url:navigationUrl(district,leisure,'walking')},
+     {id:'area-station', label:district.name+' → '+station.name+' · 高德公交地铁', url:navigationUrl(district,station,'transit')}
+   ];
+-  const answer = '建议住**'+label+'附近**。从这里步行到'+leisure.name+'约 '+path.minutes+' 分钟，晚上可以沿这一带散步。[area-leisure]\\n\\n'
++  const answer = '建议住**'+label+'附近**。从这里步行到'+leisure.name+'约 '+path.minutes+' 分钟，晚上可以沿这一带散步。[area-leisure]\n\n'
+     +'如果车票从**'+station.name+'**出发，'+lines.join('换乘')+'可到，地图估算约 '+connection.minutes+' 分钟。[area-station] 赶车时另留进站、安检的时间。';
+   return {answer:answer.replaceAll('\\n','\n'), sources, blocks:[]};
+ }
+--- a/lib/agent-skills.mjs
++++ b/lib/agent-skills.mjs
+@@ -1,10 +1,12 @@
+ // Runtime skills, versioned with the product. OpenSpec skills govern development separately.
+ export const skillVersion='travel-skills/1.9.0';
+ export const skills={
+-  lodging_connections:`只输出JSON {onward_quote:用户说需要赶火车或飞机的逐字原话或null,area_anchor:建议住附近的真实地铁站全名,leisure_anchor:同片区可步行到的具体散步地标名称,onward_station:用户指定或本城常用的一处主要出发站正式名称}。不需要同时考虑散步和接续交通时令onward_quote为null。游览区提示与实际住宿点不同。地图只接受准确的地铁站、公园、广场、步行街、火车站等专名。优选紧邻可散步地标、有直达或少换乘交通的地铁站。在未知旅客实际车站时只列一个待核的条件方案。`,
++  lodging_connections:`只输出JSON {onward_quote:用户说需要赶火车或飞机的逐字原话或null,area_anchor:建议住附近的真实地铁站全名,leisure_anchors:同片区可步行到的2至3个有实际陆上入口的公园、广场或步行街全名数组，不能只写湖泊、商圈或大景区总名,onward_station:用户指定或本城常用的一处主要出发站正式名称}。不需要同时考虑散步和接续交通时令onward_quote为null。游览区提示与实际住宿点不同。地图只接受准确的地铁站、公园、广场、步行街、火车站等专名。优选紧邻可散步地标、有直达或少换乘交通的地铁站。在未知旅客实际车站时只列一个待核的条件方案。`,
+   lodging_paragraph:`只输出 JSON {"index":段号或null,"area":"首句明说的首选区域原名"}。根据游客原话选一个可以完整独立阅读的段落，段落中需明确哪一片最合适以及为什么。有来源时选带引用的段落。不要选依赖上一段才知道主语的段落，例如“不过这一带”或只列次选。必须能在所选段首句中找到所选区域原名，不能改写资料。`,
+   lodging_scope:`只输出 JSON {"scope":"area"|"property"|"both"}。看旅客实际要做的决定。比较住宿街区、相对车站和散步的便利，选area。要酒店、房型或房价时选property；两者明确都要选both。参考对话，不能因为系统里有行程日期就推断对方要订房。`,
++  budget_operands:`只输出 JSON {"total":"n#","deductions":["n#"],"per_day":布尔,"per_person":布尔,"people":"n#或null","days":"n#或null"}。numbers中每一个id定位原话里的一个数。按游客的意思选择哪一项是总预算，哪些已经支付或预留、需要从总额扣除，分别按几个人和几天分摊。数值相同时按上下文选正确的那一个。只填现成的id，例如n2，缺必要数字时填null，不重复扣款。`,
+   admission_party:`只输出 JSON {"kind":"group"|"unit"|"other","value":整数或null,"quote":用户原话中的人数短语或null}。根据原问和用户前文决定普通成人入园票的预算人数。问门票并主动说明几位成人、即使没写“合计”，或口语表示几位成人一起进园，要给单价和这些人的通常总额，选group。只问一张票、单人价，选unit。资格混合、优惠日场对比、余票、退改或其他事项选other。仅有行程默认人数不成立。quote逐字摘自用户发言，不能改写或从助手回答中取数。`,
++  named_supplier_restaurant:`只输出JSON {source_id,name,quote,address,detail}。没有可靠选项则全部null。根据游客原话、地点、范围和条件，从所附供应商原文中选一家明确具名、能按分店名寻找且匹配的餐厅。name和quote逐字摘抄，quote必须包含该名称及其作为店名的语境。字段标题、菜系、形容词或“附近餐厅”都不能当店名。address和detail只能是同一商家的原文短片段，不知道留空。不要补价格、营业状态或编地址。`,
+   dining_choice:`只输出 JSON {"sufficient":布尔,"index":整数或null,"note_index":整数或null,"quote":字符串}。请为原话和对话中的这位游客选一家合适的店。根据地点、菜系、时间、预算和其他明确条件综合判断。若同样合适，优先能打开该店地图或有准确地址的记录。菜品过敏、预订和当天营业等硬条件缺证据时不能保证。材料不足以作推荐可返回 sufficient=false。note_index 是选中门店 notes 中一个有助决定的细节，quote 仅从那一条原文连续摘取一个短语，优先菜系、特色或位置。不要选含其他门店的文字、价格承诺、广告或结构标记。没有值得补充的资料时留空。`,
+   brief_facts:`topic 为住宿片区时，只选首选区域、与游客需求直接相关的交通或位置取舍。只有不同需求才多选一个片区。具体酒店名单、房态及重复总结删去。用户没定入住日时仍可决定片区。只输出 JSON {keep_all:布尔,indices:整数数组}。你是手机旅行助手的短答编辑，snippets 是已核过的原句，从 0 编号。先选能完整回答眼前问题且尽可能带出处的一句，再选确实会改变游客行动的条件或官方办理渠道。数组顺序就是最终显示顺序。保留会改变结论的条件（例如淡旺季、本馆、免预约例外、一般时长只是估计），保留原句必要上下文。不要选标题、重复同义句、长清单、检索说明及无关的票价、路线或闭园时间。不必解释删了什么。普通单问通常用两三句够，用户明确要求全面详细或无法靠选句保住条件时 keep_all=true。`,
+   venue_choice:`只输出 JSON {sufficient:boolean,venue:string,reason:string,evidence_index:整数}。按游客原话在给定馆方原文中作选择。compare=true 时回答想看的展品实际在哪馆，即使到访日休馆也要选展品在的馆，程序会另外指出改期；比较的另一个馆临展期间不展常设，可以用该馆原文支持东馆归属。compare=false 时只选能满足游客条件、目标日按常规可去的一个去处，跳过当天常规闭馆或无法支持的选项。reason 是一句直接给游客的理由，要说明可以看什么；不复述开闭馆时间，不编票价或余位，不增加第二处推荐。只引用最能支持理由的原文索引。不够就 sufficient=false。`,
+--- a/lib/assistant-research.mjs
++++ b/lib/assistant-research.mjs
+@@ -1,5 +1,5 @@
+ import {reservationSourceExcerpt,removeUnsupportedDraftClosures} from './visit-fact-recovery.mjs';
+-import {chooseDiningPlace} from './dining-choice.mjs';
++import {chooseDiningPlace,supplierDiningChoice} from './dining-choice.mjs';
+ import {conciseFacts} from './concise-facts.mjs';
+ import {venueDecisionRows,composeVenueDecision} from './venue-choice.mjs';
+ import {officialSourceDirectory,referencedVenueProfiles} from './official-sources.mjs';
+@@ -216,9 +216,12 @@
+     &&input.kinds?.length&&input.kinds.every(kind=>['restaurant','food','tea','cafe'].includes(kind));
+   if(singleDining&&options.run?.model){
+     let choice;
+-    try{choice=await chooseDiningPlace(input,prepareWriterContext(input,evidence),evidence,options.run);}
++    const diningContext=prepareWriterContext(input,evidence);
++    const noMap=input.scope!=='inside'&&!diningContext.candidates.some(p=>p.provider_id);
++    try{choice=await (noMap?supplierDiningChoice:chooseDiningPlace)(input,diningContext,evidence,options.run);}
+     catch{options.signal?.throwIfAborted();}
+     if(choice){
++      if(choice.extra_sources)sources.push(...choice.extra_sources);
+       options.run.publish({answer:choice.answer,sources,blocks:[],complete:true});
+       return {...choice,sources,tip:'',place_names:[],needs_research:[],trace:{role:'researcher',presentation:'dining_choice',model_calls:1,composition_calls:1}};
+     }
+--- a/lib/dining-choice.mjs
++++ b/lib/dining-choice.mjs
+@@ -35,3 +35,41 @@
+   const address=selected.address?'地址是'+selected.address.replace(/[。；;，\s]+$/,'')+'。['+selected.sourceId+']':'';
+   return {answer:[lead,details,address].filter(Boolean).join('\n\n'),selected:selected.providerId?[{id:selected.providerId}]:[]};
+ }
++
++// A supplier may name a restaurant even when a map lookup has failed. Keep the
++// original record as the citation and label the map action as a name search.
++export async function supplierDiningChoice(input, context, evidence, run) {
++  const known = new Set(evidence.sources.map(source => source.id));
++  const records = (evidence.records || []).flatMap(record => {
++    const supplier = input.supplier_results?.[record.raw_ref?.index];
++    if (!known.has(record.source_id) || !supplier?.ok || typeof supplier.content?.text !== 'string') return [];
++    return [{id:record.source_id, text:supplier.content.text}];
++  });
++  const area = context.target?.name || input.anchor || input.city;
++  if (!area) return null;
++  const searchAction = name => ({
++    id:'dining-map-search', label:'在高德搜索'+name,
++    url:'https://uri.amap.com/search?'+new URLSearchParams({keyword:name, city:input.city || '', src:'manxing', callnative:'0'})
++  });
++  const fallback = () => {
++    const keyword = [area, input.keyword || '餐厅'].join(' ');
++    return {answer:'这次没有核实到一家能按店名找到的餐馆。可以在地图上查看**'+keyword+'**附近的门店。[dining-map-search]', selected:[], extra_sources:[searchAction(keyword)]};
++  };
++  if (!records.length) return fallback();
++  const answer = await run.model('named_supplier_restaurant', {question:input.question, history:context.history, area,
++    preferences:input.preferences, budget:input.budget, exclusions:input.exclude_terms, records});
++  const {name, quote, source_id:source, address, detail} = answer || {};
++  const record = records.find(row => row.id === source);
++  if (!record || typeof name !== 'string' || name.trim().length < 2 || name.length > 70 ||
++      typeof quote !== 'string' || !quote.includes(name) || !record.text.includes(quote)) return fallback();
++  // A field label followed by a colon is insufficient evidence of a business name.
++  const occurrences = quote.split(name).slice(1);
++  if (occurrences.every(tail => /^[\s*]*[:：]/.test(tail))) return fallback();
++  const safe = text => text.replace(/[\[\]*<>\n]/g,'').trim();
++  const note = typeof detail === 'string' && detail.length <= 85 && record.text.includes(detail) ? safe(detail) : '';
++  const location = typeof address === 'string' && address.length <= 100 && record.text.includes(address) ? safe(address) : '';
++  const merchant = safe(name);
++  return {answer:'可以考虑**'+merchant+'**。['+source+']'+(note?' '+note+'。['+source+']':'')+
++    (location?'\n\n地址是'+location+'。['+source+']':'')+'\n\n在高德按店名查位置。[dining-map-search]',
++    selected:[], extra_sources:[searchAction(merchant)]};
++}
+--- a/lib/travel-amounts.mjs
++++ b/lib/travel-amounts.mjs
+@@ -38,3 +38,31 @@
+   const line='可支配金额为 '+formula+' = **'+money(rest)+' 元**。';
+   return factors.length?'**'+unit+'可用 '+limit+' 元**。'+line+' 共按'+[perPerson&&people.value+'人',perDay&&days.value+'天'].filter(Boolean).join('、')+'分摊。':line;
+ }
++
++
++export function budgetNumbers(messages) {
++  const numbers=[];
++  for (const [turn,message] of messages.entries()) {
++    const pattern=/\d+(?:,\d{3})*(?:\.\d+)?|[零一二两三四五六七八九十百千俩仨]+/g;
++    for (const match of message.matchAll(pattern)) {
++      const quote=match[0];
++      const value=/^\d/.test(quote)?Number(quote.replaceAll(',','')):chineseNumber(quote);
++      if (!Number.isFinite(value)) continue;
++      const start=match.index;
++      numbers.push({id:'n'+(numbers.length+1),quote,value,turn,start,
++        context:message.slice(Math.max(0,start-10),start+quote.length+10)});
++    }
++  }
++  return numbers;
++}
++
++export function selectedBudgetNumbers(selection,numbers) {
++  if (!selection || !Array.isArray(selection.deductions) ||
++      typeof selection.per_day !== 'boolean' || typeof selection.per_person !== 'boolean') return null;
++  const byId=new Map(numbers.map(n=>[n.id,{value:n.value,quote:n.quote}]));
++  const costs=[selection.total,...selection.deductions];
++  if (new Set(costs).size!==costs.length || costs.some(id=>!byId.has(id)) ||
++      (selection.per_person&&!byId.has(selection.people)) || (selection.per_day&&!byId.has(selection.days))) return null;
++  return {total:byId.get(selection.total),deductions:selection.deductions.map(id=>byId.get(id)),
++    per_day:selection.per_day,per_person:selection.per_person,people:byId.get(selection.people),days:byId.get(selection.days)};
++}
+--- a/lib/travel-assistant.mjs
++++ b/lib/travel-assistant.mjs
+@@ -1,5 +1,5 @@
+ import {accommodationConnections} from './accommodation-connections.mjs';
+-import {groundedNumber,spendingAnswer} from './travel-amounts.mjs';
++import {budgetNumbers,groundedNumber,selectedBudgetNumbers,spendingAnswer} from './travel-amounts.mjs';
+ import {walkingAdvice} from './walking-advice.mjs';
+ import {chinaDate} from './place-fact-validation.mjs';
+ import {hotelStayPeriod,ticketQueryDate} from './ticket-query-date.mjs';
+@@ -214,7 +214,16 @@
+   }
+   if(plan.intent==='calculate'){
+     run.setRoute('standard:budget');
+-    const answer=spendingAnswer(plan.spending,userWords);
++    let answer=spendingAnswer(plan.spending,userWords);
++    if(!answer){
++      try {
++        const numbers=budgetNumbers(userWords);
++        const roles=await run.model('budget_operands',{question:input.question,prior_user_messages:userWords.slice(-4,-1),numbers});
++        const corrected=selectedBudgetNumbers(roles,numbers);
++        answer=spendingAnswer(corrected,userWords);
++        if(answer)plan.spending=corrected;
++      } catch { run.signal.throwIfAborted(); }
++    }
+     return finish(reply(answer||plan.clarification||'还需要核对预算分摊的数额。请补充总额、已付或预留的费用，以及要按几人几天分摊。'));
+   }
+   if(plan.intent==='clarify')return finish(reply(plan.clarification||'你想从哪里出发？可以输入地点名称。'));

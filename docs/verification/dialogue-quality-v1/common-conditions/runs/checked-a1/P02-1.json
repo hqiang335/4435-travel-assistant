@@ -1,0 +1,1631 @@
+{
+  "case": "P02",
+  "sent": "2026-11-28T14:35:19.477Z",
+  "settled": "2026-11-28T14:35:29.519Z",
+  "elapsed_ms": 9433,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [
+      {
+        "topic": "ticket",
+        "entity": "成都欢乐谷",
+        "terms": "日场成人票 门票价格 两人"
+      }
+    ],
+    "city": "成都",
+    "answer_kind": "policy",
+    "topics": [
+      "成都欢乐谷日场成人门票价格",
+      "两人合计入园门票预算"
+    ],
+    "requested_count": null,
+    "intent": "place",
+    "day": 1,
+    "anchor": "成都欢乐谷",
+    "kinds": [],
+    "scope": "inside",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "我和对象两个二十多岁的成人白天进成都欢乐谷玩一天，两人入园门票加起来大概需要多少钱？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 24,
+    "gaps": [],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0iig49-b1whp-official-1",
+        "label": "成都欢乐谷 · 门票价格",
+        "provider": "场所官方",
+        "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "checked_at": "2026-11-28T14:35:25.585Z",
+        "published_at": null,
+        "entity_name": "成都欢乐谷",
+        "entity_bound": true,
+        "publisher_type": "official",
+        "publisher_verified": true,
+        "source_kind": "official_document",
+        "retrieval_kind": "html",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "excluded_blocks": 0,
+          "price_kind": "published",
+          "availability": "not_checked",
+          "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+          "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+          "vision_read_at": "2026-11-28T14:35:25.584Z",
+          "unreadable": [],
+          "image_attempted": true,
+          "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+        }
+      },
+      {
+        "id": "web-mx0iig49-b1whp-web-1",
+        "label": "成都欢乐谷",
+        "provider": "去哪儿",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+        "checked_at": "2026-11-28T14:35:21.971Z",
+        "published_at": null,
+        "entity_name": "成都欢乐谷",
+        "entity_bound": true,
+        "publisher_type": "travel_platform",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "public_landing_page",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "platform_display",
+          "availability": "not_checked",
+          "source_class": "travel_platform"
+        }
+      },
+      {
+        "id": "web-mx0iig49-b1whp-web-2",
+        "label": "成都欢乐谷",
+        "provider": "去哪儿",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "checked_at": "2026-11-28T14:35:21.981Z",
+        "published_at": null,
+        "entity_name": "成都欢乐谷",
+        "entity_bound": true,
+        "publisher_type": "travel_platform",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "public_landing_page",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "platform_display",
+          "availability": "not_checked",
+          "source_class": "travel_platform"
+        }
+      }
+    ],
+    "research_reason": "official_facts",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 6335,
+      "completion_tokens": 130,
+      "total_tokens": 6465,
+      "prompt_tokens_details": {
+        "cached_tokens": 2304
+      },
+      "prompt_cache_hit_tokens": 2304,
+      "prompt_cache_miss_tokens": 4031
+    },
+    "milliseconds": 3473,
+    "composition_milliseconds": 1204,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims",
+        "missing_citations"
+      ],
+      "model_calls": 1,
+      "milliseconds": 2269,
+      "reviewed_paragraphs": 2,
+      "total_paragraphs": 2,
+      "edited_paragraphs": 2,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 3982,
+        "completion_tokens": 355,
+        "total_tokens": 4337,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 2830
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 21,
+      "selected": 21,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 6335,
+          "completion_tokens": 130,
+          "total_tokens": 6465,
+          "prompt_tokens_details": {
+            "cached_tokens": 2304
+          },
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 4031
+        },
+        "milliseconds": 3473,
+        "composition_milliseconds": 1204,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims",
+            "missing_citations"
+          ],
+          "model_calls": 1,
+          "milliseconds": 2269,
+          "reviewed_paragraphs": 2,
+          "total_paragraphs": 2,
+          "edited_paragraphs": 2,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 3982,
+            "completion_tokens": 355,
+            "total_tokens": 4337,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 2830
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 21,
+          "selected": 21,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 1,
+      "milliseconds": 4728,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 4730,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 4731,
+      "milliseconds": 3474,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "web-mx0iig49-b1whp-official-1",
+      "label": "成都欢乐谷 · 门票价格",
+      "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0iig49-b1whp-web-1",
+      "label": "成都欢乐谷",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0iig49-b1whp-web-2",
+      "label": "成都欢乐谷",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "我跟对象都二十多岁，就想白天进去耍一天。我俩进门这一笔加起来大概得留多少？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "成都欢乐谷",
+  "text": "你们两人进门这一笔可先按460元预留。 官网公布的成人全价票为230元/人（适用身高超过1.5米的游客），你们两人按全价票估算即230 × 2 = 460元。这是公布价，不表示2026年12月1日当天一定有票或按此价售卖，实际以购票日历和现场公示为准。[1]",
+  "links": [
+    {
+      "title": "查看依据 1：成都欢乐谷 · 门票价格",
+      "href": "https://cd.happyvalley.cn/ticket.aspx?t=75"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在读取旅游平台的景点与票务页面",
+    "平台资料不足，正在补查场馆栏目与相关公告",
+    "正在读取官网相关栏目",
+    "正在读取官网图片中的价格或活动条件",
+    "已读 3 篇地点原文",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件"
+  ],
+  "suppliers": [],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "official_facts": true,
+    "required_topics": [
+      "ticket"
+    ],
+    "initial_providers": [],
+    "secondary_provider": null,
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": null,
+      "reason": "no_complementary_provider",
+      "topics": [],
+      "status": "not_needed"
+    }
+  },
+  "gaps": [],
+  "blocks": [],
+  "usage": {
+    "input_tokens": 12388,
+    "output_tokens": 668,
+    "cache_hit_tokens": 4992,
+    "model_calls": 3,
+    "tool_calls": 9,
+    "provider_calls": 0,
+    "web_calls": 9,
+    "supplier_calls": 0
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1224,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2071,
+        "completion_tokens": 183,
+        "total_tokens": 2254,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 535
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "place",
+      "scope": "inside",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "成都欢乐谷",
+      "kinds": [],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 462
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "成都欢乐谷 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "touch.piao.qunar.com"
+      },
+      "status": "ok",
+      "milliseconds": 484
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "landing_page",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+      "entity": "成都欢乐谷",
+      "reason": "verify_product_price_at_citation",
+      "status": "read"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+      "entity": "成都欢乐谷",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 3
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "touch.piao.qunar.com"
+      },
+      "status": "ok",
+      "milliseconds": 504
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "landing_page",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+      "entity": "成都欢乐谷",
+      "reason": "verify_product_price_at_citation",
+      "status": "read"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+      "entity": "成都欢乐谷",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 3
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "landing_page",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+      "entity": "成都欢乐谷",
+      "reason": "verify_product_price_at_citation",
+      "status": "read"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "landing_page",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+      "entity": "成都欢乐谷",
+      "reason": "verify_product_price_at_citation",
+      "status": "read"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "landing_page",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+      "entity": "成都欢乐谷",
+      "reason": "verify_product_price_at_citation",
+      "status": "read"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "cd.happyvalley.cn"
+      },
+      "status": "ok",
+      "milliseconds": 89
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "cd.happyvalley.cn"
+      },
+      "status": "ok",
+      "milliseconds": 36
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 481
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "成都欢乐谷 日场成人票 门票价格 两人 票价公示 官网",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 682
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+      "entity": "成都欢乐谷",
+      "action": "discard",
+      "reason": "duplicate_body"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://m.tuniu.com/menpiao/54012",
+      "entity": "成都欢乐谷",
+      "action": "discard",
+      "reason": "unattributed_publisher",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 113
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+      "status": "ok",
+      "body_chars": 520,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+      "entity": "成都欢乐谷",
+      "action": "discard",
+      "reason": "unattributed_publisher",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 119
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://www.wingontravel.com/discovery/scenic-weixin-21889/list/scenic-luzhou-355/scenic-lu-county-21607/scenic-chengdu-happy-valley-88132",
+      "status": "ok",
+      "body_chars": 3454,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.wingontravel.com/discovery/scenic-weixin-21889/list/scenic-luzhou-355/scenic-lu-county-21607/scenic-chengdu-happy-valley-88132",
+      "entity": "成都欢乐谷",
+      "action": "discard",
+      "reason": "unattributed_publisher",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.kbfinancial.com.cn/ticket.aspx?t=75",
+      "entity": "成都欢乐谷",
+      "action": "discard",
+      "reason": "unattributed_publisher",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "ticket_gap",
+      "reason": "interactive_calendar_unverified"
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1204,
+      "first_token_ms": 134,
+      "usage": {
+        "prompt_tokens": 6335,
+        "completion_tokens": 130,
+        "total_tokens": 6465,
+        "prompt_tokens_details": {
+          "cached_tokens": 2304
+        },
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 4031
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 2268,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 3982,
+        "completion_tokens": 355,
+        "total_tokens": 4337,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 2830
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+      "destination": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+      "title": "\n\t票价信息\n"
+    }
+  ],
+  "clicked": {
+    "href": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+    "destination": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+    "title": "\n\t票价信息\n"
+  },
+  "server_evidence": {
+    "question": "我跟对象都二十多岁，就想白天进去耍一天。我俩进门这一笔加起来大概得留多少？",
+    "city": "成都",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:35:19.756Z",
+    "web": [
+      {
+        "trace": [],
+        "errors": [],
+        "sources": [
+          {
+            "id": "web-mx0iig49-b1whp-official-1",
+            "label": "成都欢乐谷 · 门票价格",
+            "provider": "场所官方",
+            "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+            "checked_at": "2026-11-28T14:35:25.585Z",
+            "published_at": null,
+            "entity_name": "成都欢乐谷",
+            "entity_bound": true,
+            "publisher_type": "official",
+            "publisher_verified": true,
+            "source_kind": "official_document",
+            "retrieval_kind": "html",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "excluded_blocks": 0,
+              "price_kind": "published",
+              "availability": "not_checked",
+              "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+              "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+              "vision_read_at": "2026-11-28T14:35:25.584Z",
+              "unreadable": [],
+              "image_attempted": true,
+              "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+            }
+          },
+          {
+            "id": "web-mx0iig49-b1whp-web-1",
+            "label": "成都欢乐谷",
+            "provider": "去哪儿",
+            "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+            "checked_at": "2026-11-28T14:35:21.971Z",
+            "published_at": null,
+            "entity_name": "成都欢乐谷",
+            "entity_bound": true,
+            "publisher_type": "travel_platform",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "public_landing_page",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "platform_display",
+              "availability": "not_checked",
+              "source_class": "travel_platform"
+            }
+          },
+          {
+            "id": "web-mx0iig49-b1whp-web-2",
+            "label": "成都欢乐谷",
+            "provider": "去哪儿",
+            "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+            "checked_at": "2026-11-28T14:35:21.981Z",
+            "published_at": null,
+            "entity_name": "成都欢乐谷",
+            "entity_bound": true,
+            "publisher_type": "travel_platform",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "public_landing_page",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "platform_display",
+              "availability": "not_checked",
+              "source_class": "travel_platform"
+            }
+          }
+        ],
+        "articles": [
+          {
+            "id": "web-mx0iig49-b1whp-official-1",
+            "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+            "passage": "成都欢乐谷\n单人全价票：230元；身高超过1.5米（不含）的游客。\n\n青少年学生票：190元；身高超过1.5米、年龄低于18周岁（不含）或中国全日制在校中、小学生、职高、中专、大专生、本科生（包含港、澳、台学籍证明，不含海外学籍，不含硕士、博士生）。\n\n儿童票：120元；身高1.2米（不含）至1.5米（含）的儿童。\n\n长者票：80元；年龄超过60周岁（含）的长者。\n\n生日优惠票：115元；生日当天本人使用；凭有效身份证件使用。\n\n残疾（陪护）优待票：115元；社会残疾人三级、四级伤残人士；残疾军人七级至十级伤残人士；其余免票残疾人的陪护人员；凭有效证件配合身份证使用。\n\n下午场单人票：150元；平日使用；不限人群；16:00后入园。\n\n下午场单人票：168元；部分指定日使用；不限人群；16:00后入园。部分指定日：节假日（元且节、春节、清明节、劳动节、端午节、中秋节、国庆节，具体以国家放假安排为准）、每周六、周日（惊蛰潮玩节期间另含每周五）以及其他经官方公布的活动日期。具体以线上购票日历和现场公示为准。\n\n儿童免票：身高低于1.2米（含）的儿童。\n\n残疾人免票：社会残疾人一级、二级伤残人士；残疾军人一级至六级伤残人士。其中盲人、重度肢体、重度智力、重度精神残疾人士可免费携一名具备完全民事行为能力的陪护人员。凭有效证件配合身份证使用。\n\n重阳节：当天60周岁（含）以上老人执行免票政策；凭有效身份证件使用。\n\n门票大类：日场票；门票类型：成人团；价格(元/张)：¥207.00/张；备注：10名成人以上成团(含10人),具体规则至少提前一天与市场部确认,不包含国家法定节假日。\n\n门票大类：日场票；门票类型：中小学生团；价格(元/张)：¥140.00/张；备注：10名学生以上成团(含10人,年龄为18周岁以下的中小学生),具体规则至少提前一天与市场部确认,不包含国家法定节假日。\n\n票价信息\n1为确保安全,景区可能因异常天气、特殊活动、游客饱和、设备检修等原因调整开闭园时间、项目或表演开放时间,请以当天景区现场公告为准;\n\n票价信息\n2所有游乐项目均会定期进行日检、周检和年度检查,相关检修工作可能会造成部分游乐项目运行时间延迟或暂停开放,详情以现场公告为准;\n\n票价信息\n3门票对公园内需另行付费的项目无效;门票一经出售,不予办理退换票手续,使用一次有效。以上事项,最终解释权归成都天府华侨城实业发展有限公司欢乐谷旅游分公司所有。\n\n票价信息\n1无证件旅行社工作人员带团,凭旅行社有效证明,经市场部拓展室确认后,方可随团免费入园。\n\n票价信息\n2团队接待、品牌合作咨询电话:62898999(咨询时间:9:00-18:00)",
+            "evidence_blocks": [
+              {
+                "text": "单人全价票：230元；身高超过1.5米（不含）的游客。",
+                "format": "image_row",
+                "topics": [
+                  "ticket"
+                ],
+                "ticket_facts": [
+                  {
+                    "amount": 230,
+                    "currency": "CNY",
+                    "quote": "单人全价票：230元；身高超过1.5米（不含）的游客。",
+                    "audience": [
+                      "全价"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "青少年学生票：190元；身高超过1.5米、年龄低于18周岁（不含）或中国全日制在校中、小学生、职高、中专、大专生、本科生（包含港、澳、台学籍证明，不含海外学籍，不含硕士、博士生）。",
+                "format": "image_row",
+                "topics": [
+                  "ticket"
+                ],
+                "ticket_facts": [
+                  {
+                    "amount": 190,
+                    "currency": "CNY",
+                    "quote": "青少年学生票：190元；身高超过1.5米、年龄低于18周岁（不含）或中国全日制在校中、小学生、职高、中专、大专生、本科生（包含港、澳、台学籍证明，不含海外学籍，不含硕士、博士生）。",
+                    "audience": [
+                      "青少年",
+                      "学生",
+                      "学生"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "儿童票：120元；身高1.2米（不含）至1.5米（含）的儿童。",
+                "format": "image_row",
+                "topics": [
+                  "ticket"
+                ],
+                "ticket_facts": [
+                  {
+                    "amount": 120,
+                    "currency": "CNY",
+                    "quote": "儿童票：120元；身高1.2米（不含）至1.5米（含）的儿童。",
+                    "audience": [
+                      "儿童",
+                      "儿童"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "长者票：80元；年龄超过60周岁（含）的长者。",
+                "format": "image_row",
+                "topics": [
+                  "ticket"
+                ],
+                "ticket_facts": [
+                  {
+                    "amount": 80,
+                    "currency": "CNY",
+                    "quote": "长者票：80元；年龄超过60周岁（含）的长者。",
+                    "audience": [
+                      "长者",
+                      "长者"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "生日优惠票：115元；生日当天本人使用；凭有效身份证件使用。",
+                "format": "image_row",
+                "topics": [
+                  "ticket"
+                ],
+                "ticket_facts": [
+                  {
+                    "amount": 115,
+                    "currency": "CNY",
+                    "quote": "生日优惠票：115元；生日当天本人使用；凭有效身份证件使用。",
+                    "audience": [
+                      "生日",
+                      "生日"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "残疾（陪护）优待票：115元；社会残疾人三级、四级伤残人士；残疾军人七级至十级伤残人士；其余免票残疾人的陪护人员；凭有效证件配合身份证使用。",
+                "format": "image_row",
+                "topics": [
+                  "ticket"
+                ],
+                "ticket_facts": [
+                  {
+                    "amount": 115,
+                    "currency": "CNY",
+                    "quote": "残疾（陪护）优待票：115元；社会残疾人三级、四级伤残人士；残疾军人七级至十级伤残人士；其余免票残疾人的陪护人员；凭有效证件配合身份证使用。",
+                    "audience": [
+                      "残疾人",
+                      "残疾人"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "下午场单人票：150元；平日使用；不限人群；16:00后入园。",
+                "format": "image_row",
+                "topics": [
+                  "ticket"
+                ],
+                "ticket_facts": [
+                  {
+                    "amount": 150,
+                    "currency": "CNY",
+                    "quote": "下午场单人票：150元；平日使用；不限人群；16:00后入园。",
+                    "audience": [],
+                    "session": "afternoon",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "下午场单人票：168元；部分指定日使用；不限人群；16:00后入园。部分指定日：节假日（元且节、春节、清明节、劳动节、端午节、中秋节、国庆节，具体以国家放假安排为准）、每周六、周日（惊蛰潮玩节期间另含每周五）以及其他经官方公布的活动日期。具体以线上购票日历和现场公示为准。",
+                "format": "image_row",
+                "topics": [
+                  "ticket"
+                ],
+                "ticket_facts": [
+                  {
+                    "amount": 168,
+                    "currency": "CNY",
+                    "quote": "下午场单人票：168元；部分指定日使用；不限人群；16:00后入园。部分指定日：节假日（元且节、春节、清明节、劳动节、端午节、中秋节、国庆节，具体以国家放假安排为准）、每周六、周日（惊蛰潮玩节期间另含每周五）以及其他经官方公布的活动日期。具体以线上购票日历和现场公示为准。",
+                    "audience": [],
+                    "session": "afternoon",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "儿童免票：身高低于1.2米（含）的儿童。",
+                "format": "image_row",
+                "topics": [
+                  "activities",
+                  "ticket"
+                ],
+                "ticket_facts": [],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "残疾人免票：社会残疾人一级、二级伤残人士；残疾军人一级至六级伤残人士。其中盲人、重度肢体、重度智力、重度精神残疾人士可免费携一名具备完全民事行为能力的陪护人员。凭有效证件配合身份证使用。",
+                "format": "image_row",
+                "topics": [
+                  "activities",
+                  "ticket"
+                ],
+                "ticket_facts": [],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "重阳节：当天60周岁（含）以上老人执行免票政策；凭有效身份证件使用。",
+                "format": "image_row",
+                "topics": [
+                  "activities",
+                  "ticket"
+                ],
+                "ticket_facts": [],
+                "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+                "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+                "extraction": "vision_transcription",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                }
+              },
+              {
+                "text": "门票大类：日场票；门票类型：成人团；价格(元/张)：¥207.00/张；备注：10名成人以上成团(含10人),具体规则至少提前一天与市场部确认,不包含国家法定节假日。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 207,
+                    "currency": "CNY",
+                    "quote": "门票大类：日场票；门票类型：成人团；价格(元/张)：¥207.00/张；备注：10名成人以上成团(含10人),具体规则至少提前一天与市场部确认,不包含国家法定节假日。",
+                    "audience": [
+                      "成人",
+                      "成人"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "门票大类：日场票；门票类型：中小学生团；价格(元/张)：¥140.00/张；备注：10名学生以上成团(含10人,年龄为18周岁以下的中小学生),具体规则至少提前一天与市场部确认,不包含国家法定节假日。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 140,
+                    "currency": "CNY",
+                    "quote": "门票大类：日场票；门票类型：中小学生团；价格(元/张)：¥140.00/张；备注：10名学生以上成团(含10人,年龄为18周岁以下的中小学生),具体规则至少提前一天与市场部确认,不包含国家法定节假日。",
+                    "audience": [
+                      "学生",
+                      "学生",
+                      "学生"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "票价信息\n1为确保安全,景区可能因异常天气、特殊活动、游客饱和、设备检修等原因调整开闭园时间、项目或表演开放时间,请以当天景区现场公告为准;",
+                "topics": [
+                  "ticket",
+                  "opening",
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "票价信息\n2所有游乐项目均会定期进行日检、周检和年度检查,相关检修工作可能会造成部分游乐项目运行时间延迟或暂停开放,详情以现场公告为准;",
+                "topics": [
+                  "ticket",
+                  "opening",
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "票价信息\n3门票对公园内需另行付费的项目无效;门票一经出售,不予办理退换票手续,使用一次有效。以上事项,最终解释权归成都天府华侨城实业发展有限公司欢乐谷旅游分公司所有。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "票价信息\n1无证件旅行社工作人员带团,凭旅行社有效证明,经市场部拓展室确认后,方可随团免费入园。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "票价信息\n2团队接待、品牌合作咨询电话:62898999(咨询时间:9:00-18:00)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              }
+            ]
+          },
+          {
+            "id": "web-mx0iig49-b1whp-web-1",
+            "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+            "passage": "成都欢乐谷\n学生票\n¥190起\n\n老人票\n¥80起\n\n优待票（残疾人士/残疾军人）\n¥115起",
+            "evidence_blocks": [
+              {
+                "text": "学生票\n¥190起",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "成都欢乐谷全日门票学生票",
+                "marketplace_section": "门票",
+                "source_quote": "门票 · 成都欢乐谷全日门票学生票 · 学生票 · ¥190起 · 成都欢乐谷全日门票学生票-标准价",
+                "currency": "CNY",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 190,
+                    "currency": "CNY",
+                    "quote": "学生票\n¥190起",
+                    "audience": [
+                      "学生"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "from_price",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "老人票\n¥80起",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "成都欢乐谷全日门票老人票",
+                "marketplace_section": "门票",
+                "source_quote": "门票 · 成都欢乐谷全日门票老人票 · 老人票 · ¥80起 · 成都欢乐谷全日门票老人票-标准价",
+                "currency": "CNY",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 80,
+                    "currency": "CNY",
+                    "quote": "老人票\n¥80起",
+                    "audience": [
+                      "老人"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "from_price",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "优待票（残疾人士/残疾军人）\n¥115起",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "成都欢乐谷全日门票优待票(残疾人士/残疾军人)",
+                "marketplace_section": "门票",
+                "source_quote": "门票 · 成都欢乐谷全日门票优待票(残疾人士/残疾军人) · 优待票（残疾人士/残疾军人） · ¥115起 · 成都欢乐谷全日门票优待票(残疾人士/残疾军人)-标准价",
+                "currency": "CNY",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 115,
+                    "currency": "CNY",
+                    "quote": "优待票（残疾人士/残疾军人）\n¥115起",
+                    "audience": [
+                      "残疾人"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "from_price",
+                    "availability": "not_checked"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "web-mx0iig49-b1whp-web-2",
+            "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+            "passage": "成都欢乐谷\n学生票\n¥190起\n\n老人票\n¥80起\n\n优待票（残疾人士/残疾军人）\n¥115起",
+            "evidence_blocks": [
+              {
+                "text": "学生票\n¥190起",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "成都欢乐谷全日门票学生票",
+                "marketplace_section": "门票",
+                "source_quote": "门票 · 成都欢乐谷全日门票学生票 · 学生票 · ¥190起 · 成都欢乐谷全日门票学生票-标准价",
+                "currency": "CNY",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 190,
+                    "currency": "CNY",
+                    "quote": "学生票\n¥190起",
+                    "audience": [
+                      "学生"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "from_price",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "老人票\n¥80起",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "成都欢乐谷全日门票老人票",
+                "marketplace_section": "门票",
+                "source_quote": "门票 · 成都欢乐谷全日门票老人票 · 老人票 · ¥80起 · 成都欢乐谷全日门票老人票-标准价",
+                "currency": "CNY",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 80,
+                    "currency": "CNY",
+                    "quote": "老人票\n¥80起",
+                    "audience": [
+                      "老人"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "from_price",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "优待票（残疾人士/残疾军人）\n¥115起",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "成都欢乐谷全日门票优待票(残疾人士/残疾军人)",
+                "marketplace_section": "门票",
+                "source_quote": "门票 · 成都欢乐谷全日门票优待票(残疾人士/残疾军人) · 优待票（残疾人士/残疾军人） · ¥115起 · 成都欢乐谷全日门票优待票(残疾人士/残疾军人)-标准价",
+                "currency": "CNY",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 115,
+                    "currency": "CNY",
+                    "quote": "优待票（残疾人士/残疾军人）\n¥115起",
+                    "audience": [
+                      "残疾人"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "from_price",
+                    "availability": "not_checked"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "phase": "vision",
+        "status": "read",
+        "milliseconds": 3509,
+        "rows": 11
+      },
+      {
+        "phase": "official_page",
+        "status": "read",
+        "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "method": "html",
+        "milliseconds": 3603
+      }
+    ],
+    "primary": {
+      "kept": [],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "单人全价票：230元；身高超过1.5米（不含）的游客。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "青少年学生票：190元；身高超过1.5米、年龄低于18周岁（不含）或中国全日制在校中、小学生、职高、中专、大专生、本科生（包含港、澳、台学籍证明，不含海外学籍，不含硕士、博士生）。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 1
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "儿童票：120元；身高1.2米（不含）至1.5米（含）的儿童。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 2
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "长者票：80元；年龄超过60周岁（含）的长者。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 3
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "生日优惠票：115元；生日当天本人使用；凭有效身份证件使用。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 4
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "残疾（陪护）优待票：115元；社会残疾人三级、四级伤残人士；残疾军人七级至十级伤残人士；其余免票残疾人的陪护人员；凭有效证件配合身份证使用。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 5
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "下午场单人票：150元；平日使用；不限人群；16:00后入园。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 6
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "下午场单人票：168元；部分指定日使用；不限人群；16:00后入园。部分指定日：节假日（元且节、春节、清明节、劳动节、端午节、中秋节、国庆节，具体以国家放假安排为准）、每周六、周日（惊蛰潮玩节期间另含每周五）以及其他经官方公布的活动日期。具体以线上购票日历和现场公示为准。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 7
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "儿童免票：身高低于1.2米（含）的儿童。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 8
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "残疾人免票：社会残疾人一级、二级伤残人士；残疾军人一级至六级伤残人士。其中盲人、重度肢体、重度智力、重度精神残疾人士可免费携一名具备完全民事行为能力的陪护人员。凭有效证件配合身份证使用。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 9
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "重阳节：当天60周岁（含）以上老人执行免票政策；凭有效身份证件使用。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 10
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "门票大类：日场票；门票类型：成人团；价格(元/张)：¥207.00/张；备注：10名成人以上成团(含10人),具体规则至少提前一天与市场部确认,不包含国家法定节假日。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 11
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "门票大类：日场票；门票类型：中小学生团；价格(元/张)：¥140.00/张；备注：10名学生以上成团(含10人,年龄为18周岁以下的中小学生),具体规则至少提前一天与市场部确认,不包含国家法定节假日。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 12
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "票价信息\n1为确保安全,景区可能因异常天气、特殊活动、游客饱和、设备检修等原因调整开闭园时间、项目或表演开放时间,请以当天景区现场公告为准;",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 13
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "票价信息\n2所有游乐项目均会定期进行日检、周检和年度检查,相关检修工作可能会造成部分游乐项目运行时间延迟或暂停开放,详情以现场公告为准;",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 14
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "票价信息\n3门票对公园内需另行付费的项目无效;门票一经出售,不予办理退换票手续,使用一次有效。以上事项,最终解释权归成都天府华侨城实业发展有限公司欢乐谷旅游分公司所有。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 15
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "票价信息\n1无证件旅行社工作人员带团,凭旅行社有效证明,经市场部拓展室确认后,方可随团免费入园。",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 16
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "票价信息\n2团队接待、品牌合作咨询电话:62898999(咨询时间:9:00-18:00)",
+          "source_ids": [
+            "web-mx0iig49-b1whp-official-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 17
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "学生票\n¥190起",
+          "source_ids": [
+            "web-mx0iig49-b1whp-web-1",
+            "web-mx0iig49-b1whp-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "老人票\n¥80起",
+          "source_ids": [
+            "web-mx0iig49-b1whp-web-1",
+            "web-mx0iig49-b1whp-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 1
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "优待票（残疾人士/残疾军人）\n¥115起",
+          "source_ids": [
+            "web-mx0iig49-b1whp-web-1",
+            "web-mx0iig49-b1whp-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 2
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "catalog": null
+  }
+}

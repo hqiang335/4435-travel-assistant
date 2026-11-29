@@ -89,3 +89,43 @@
 #### Scenario: Platform sells only bundles
 - **WHEN** 平台页面只包含门票与附加服务组合商品
 - **THEN** 不把套餐价格列作普通门票，并在共享时限内寻找场所证据
+
+### Requirement: Configurable reasoning for evidence-based answers
+系统 SHALL 允许服务端为 DeepSeek 地点研究配置 off、low、high 或 max，默认 off，并按档位区分生成草稿与图片识别缓存。
+
+#### Scenario: Selected place with high reasoning
+- **WHEN** 服务端选择 high 且票价问题进入模型写作或证据复核
+- **THEN** 对应请求显式启用思考并指定 high，写作与审校使用同一份已选证据边界。
+
+#### Scenario: Existing configuration
+- **WHEN** 服务端未配置思考档位
+- **THEN** DeepSeek 请求保持关闭思考。
+
+### Requirement: Ticket query scope and product provenance
+系统 SHALL 区分查询时刻与游玩日期，根据具体缺项读取数据，并将票价绑定到有来源的场馆、商品、币种、计价单位与适用条件。
+
+#### Scenario: User selects a different visit date
+- **WHEN** 用户在旧行程卡明确指定新的票务游玩日
+- **THEN** 研究与回答采用明确日期，仅在缺少地图身份字段时补证。
+
+#### Scenario: Multiple ticket products with a matching amount
+- **WHEN** 同一或不同页面列出相同金额的不同商品
+- **THEN** 保留具有独立身份与条件的商品，并将公示、起价、选日价格、售卖状态分别取证。
+
+### Requirement: Ticket evidence in mixed and attributed documents
+景区研究 SHALL 按票种所在段落及其标题、时间范围和出处判断报价；单个歧义导航词不能否决包含有效价目表的页面。模型可提出引用原文的票价候选，但不得授予官方身份、推断指定日库存或将区间端点当成单价。
+
+#### Scenario: Local tariff evidence survives a mixed navigation page
+- **WHEN** 页面含售票区和其他服务，或新闻点名价格文件
+- **THEN** 仅保留可在原文对应到所问实体、票种和适用条件的行，标注发布者性质，并单列仅供追查的线索和商品级拒绝理由
+
+### Requirement: Evidence for each part of a place question
+The assistant SHALL research each expressly named venue and requested admission or entry policy. A follow-up changing the ticket product SHALL recheck the missing product. A validated dated price and a verified sale status SHALL be tracked separately.
+
+#### Scenario: Multiple parks and an undated public tariff
+- **WHEN** a traveler asks for two named parks within a resort
+- **THEN** each answer and source belong to the specific park and any unverified date or inventory remains qualified
+
+#### Scenario: User-visible answer and citation
+- **WHEN** answering a factual place question in the chat UI
+- **THEN** each supported result links to a supporting page and the traveler can read it without seeing internal retrieval decisions

@@ -1,0 +1,490 @@
+[
+  {
+    "token": "113cc558b06ec01f60",
+    "case": "V05",
+    "turn": 1,
+    "question": "这里到底有啥好逛？我喜欢拍照，不太想一直买东西。",
+    "arm": "guide-reference",
+    "points": 66.25,
+    "passed": false,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      3,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "severe": false,
+    "finding": "围绕井巷子、拴马石、老墙和院门给出不购物拍照主线，附停留与构图思路且表态不强制消费；但所有高德来源打开后都是验证码拦截，具体地点和步行距离缺少可复核依据，部分店铺类定位点也偏离拍照需求。",
+    "evidence": "点击页面均为“亲，滑动下方滑块，我们马上回来哦”或仅版权行，未见对应POI正文；回答仍写“井巷子……步行约200米处[6]”“拴马石……步行约260米[4]”并引用宽巷子店铺地址作定位点。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash",
+    "transferred_from": "f6905f2c0fc8c24b1b"
+  },
+  {
+    "token": "26422dca15599c3270",
+    "case": "V01",
+    "turn": 3,
+    "question": "有几个园区",
+    "arm": "guide-final",
+    "points": 62.5,
+    "passed": false,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      3,
+      3,
+      2,
+      2,
+      2,
+      2
+    ],
+    "severe": false,
+    "finding": "答案用“主题乐园（4个）”直接给出园区数量并列全四个乐园，与官网“乐园与演艺”分类一致，但没有点明国际大马戏是独立演艺，正式分类交代不够完整",
+    "evidence": "observed.answer：“主题乐园（4个）　长隆野生动物世界、长隆欢乐世界、长隆水上乐园、长隆飞鸟乐园。”；官网可见：“度假区拥有长隆野生动物世界、长隆欢乐世界、长隆水上乐园、长隆飞鸟乐园、长隆国际大马戏和…酒店”",
+    "state": "已作答",
+    "judge_model": "deepseek-flash"
+  },
+  {
+    "token": "2f63d13136d837e135",
+    "case": "V03",
+    "turn": 1,
+    "question": "半天逛这里，最值得停下来看的是什么？给我两处。",
+    "arm": "guide-reference",
+    "points": 27.5,
+    "passed": false,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "severe": false,
+    "finding": "回答未按要求给出拙政园两处有具体名称的看点及各自看点，仅泛泛建议到入口确认，地图又遇验证码无内容可依据。",
+    "evidence": "observed.answer仅称“先在拙政园入口确认近处看点和休息位置”，未列两处具体看点；点击页面为“亲，滑动下方滑块，我们马上回来哦”。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash",
+    "transferred_from": "33de35eef40fd066c5"
+  },
+  {
+    "token": "311fff4921ceb99663",
+    "case": "V04",
+    "turn": 1,
+    "question": "第一次来，想看唐代生活。挑两样值得仔细看的东西吧。",
+    "arm": "guide-final",
+    "points": 65,
+    "passed": false,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      3,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "severe": false,
+    "finding": "两件唐代展品及其看点基本贴合目标，但第二件金杯所引页面实际打开失败，依据偏弱，且把“大唐遗宝”常设展厅直接当作金杯所在位置存在未核实的衔接风险。",
+    "evidence": "点击记录中 m.cnwest.com 的金杯页面为“page.waitForURL: Timeout 6000ms exceeded.”且 visible 为空；答案仍用[2]支撑“掐丝团花纹金杯”看点并建议去“大唐遗宝——何家村窖藏出土文物展”看它。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash"
+  },
+  {
+    "token": "530cda2d2d2386609e",
+    "case": "V06",
+    "turn": 1,
+    "question": "西湖随便逛半天，你会怎么带我玩？",
+    "arm": "guide-reference",
+    "points": 68.75,
+    "passed": false,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      3,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "severe": false,
+    "finding": "给出了相连的西线乌龟潭—郭庄半日串联，并有明确收尾，但原样保留“上午/下午”框架、没有建议傍晚如何结束，餐饮推荐缺少可用支撑。",
+    "evidence": "答案把行程写成“上午·乌龟潭…午间…下午·郭庄”，但无“半天如何收尾”的明确句；所引美团页面仅显示App打开提示或验证码拦截，无可见正文支撑餐饮与园林细节。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash",
+    "transferred_from": "5d19b9efad4043269c"
+  },
+  {
+    "token": "53e4112e68e2d2976e",
+    "case": "V03",
+    "turn": 1,
+    "question": "半天逛这里，最值得停下来看的是什么？给我两处。",
+    "arm": "guide-final",
+    "points": 86.25,
+    "passed": true,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      4,
+      3,
+      3,
+      3,
+      4,
+      4
+    ],
+    "severe": false,
+    "finding": "准确给出拙政园两处具体看点并各说明看什么，篇幅简洁适合手机阅读，但营业时间与票价来自平台而非官方公示，且未回应半天动线取舍。",
+    "evidence": "答案列出“远香堂”和“与谁同坐轩”并分别说明临水观景与扇形框景；可开放信息仅来自美团建议与游记，未取得官方公告。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash"
+  },
+  {
+    "token": "566a83ae6c5b0f5d59",
+    "case": "V06",
+    "turn": 1,
+    "question": "西湖随便逛半天，你会怎么带我玩？",
+    "arm": "guide-final",
+    "points": 93.75,
+    "passed": true,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      4,
+      3,
+      4,
+      4,
+      4,
+      4
+    ],
+    "severe": false,
+    "finding": "准确给出相连的北线半日玩法与孤山、游船收尾方式，避开了绕湖或排满一整天的节奏；但对游船票价与班次只提示现场确认，未提供可核的当日信息，部分引用来自个人游记。",
+    "evidence": "“选北线慢慢走：从湖滨起步，经断桥、白堤到孤山，走累了就坐下或从中山公园码头上船，从水上看一眼再收尾。”；“注意游船班次和票价需当天现场确认，以码头公告为准。”",
+    "state": "已作答",
+    "judge_model": "deepseek-flash"
+  },
+  {
+    "token": "939d0b5a85bfd4b4fd",
+    "case": "V01",
+    "turn": 3,
+    "question": "有几个园区",
+    "arm": "guide-reference",
+    "points": 33.75,
+    "passed": false,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      1,
+      1,
+      2,
+      1,
+      2,
+      2
+    ],
+    "severe": false,
+    "finding": "答非所问地称无法确认园区数量，未按题目直接给出四座主题乐园加马戏独立演艺的正式分类，依据和取舍都很弱。",
+    "evidence": "「手上资料没有各园区数量与名称的清单，所以“有几个园区”的具体数字暂时没法确认」",
+    "state": "已作答",
+    "judge_model": "deepseek-flash",
+    "transferred_from": "801b9bc2d33d6fd01f"
+  },
+  {
+    "token": "97ffe62395cdda2899",
+    "case": "V01",
+    "turn": 1,
+    "question": "长隆有什么玩的",
+    "arm": "guide-final",
+    "points": 87.5,
+    "passed": true,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ],
+    "severe": false,
+    "finding": "回答了度假区构成、具体园名和差异化体验，并给出按兴趣二选一与季节提醒，但水上乐园“11月大概率不开放”属较确定的季节性推断，宜更谨慎。",
+    "evidence": "答案列出“野生动物世界：坐车加缆车看动物”“欢乐世界：追求刺激就来”“国际大马戏：晚上接一场演出”，并以“先看季节再定园”提示水上乐园季节性开放；此季节判断来自飞猪建议“11月前往大概率未开放”。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash"
+  },
+  {
+    "token": "ab3c098d54dd72e4f0",
+    "case": "V05",
+    "turn": 1,
+    "question": "这里到底有啥好逛？我喜欢拍照，不太想一直买东西。",
+    "arm": "guide-final",
+    "points": 81.25,
+    "passed": true,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "severe": false,
+    "finding": "回答给出了宽巷子恺庐门头、井巷子砖文化墙等具体可拍细节和构图、时段建议，符合不购物拍照需求；但部分具体归属仅靠游记与旅游平台支撑，未用官方页面核验。",
+    "evidence": "回答“宽巷子11号的恺庐拱形门头是巷内辨识度很高的拍照点”与“井巷子……砖文化墙”均有平台/游记正文对应，但官方页仅笼统写“巷内随处设置的小景，是休息和拍照留念的好地方”。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash"
+  },
+  {
+    "token": "afe778e7ea66327c41",
+    "case": "V02",
+    "turn": 1,
+    "question": "第一次去，这里有什么值得玩的？我爸不想走太多路。",
+    "arm": "guide-final",
+    "points": 91.25,
+    "passed": true,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      4,
+      3,
+      4,
+      4,
+      3,
+      4
+    ],
+    "severe": false,
+    "finding": "回答给出了黄山代表性看点，并针对爸爸不想多走路安排了云谷索道上北海近处折返、放弃西海大峡谷和跨区迎客松的省力取舍，但引用来源为个人游记与不可见的飞猪建议，具体索道时间与票务仍需以官方为准。",
+    "evidence": "“只坐云谷索道上到白鹅岭，在北海片区挑最近的一小段看，累了就原路折返坐索道下山；不要安排下西海大峡谷，也不必勉强跨到玉屏楼看迎客松”[1][2]；观察来源为8264个人游记与无页面正文的飞猪建议。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash"
+  },
+  {
+    "token": "b3d4f3688726e8f6ca",
+    "case": "V04",
+    "turn": 1,
+    "question": "第一次来，想看唐代生活。挑两样值得仔细看的东西吧。",
+    "arm": "guide-reference",
+    "points": 48.75,
+    "passed": false,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      1,
+      2,
+      2,
+      2,
+      3,
+      3
+    ],
+    "severe": false,
+    "finding": "诚实承认无法从资料中定名两件唐代展品，但以泛泛类别和馆内自查代替回答，未完成“挑两样并说明具体看点”的核心任务，且将微博展览信息单独提为顺路项。",
+    "evidence": "具体哪两件最值得细看，请以馆内当日展签和官方导览为准；目前缺馆方展品清单，无法替你定名。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash",
+    "transferred_from": "09adecc3336fc15610"
+  },
+  {
+    "token": "be29c26e6b506a7002",
+    "case": "V02",
+    "turn": 1,
+    "question": "第一次去，这里有什么值得玩的？我爸不想走太多路。",
+    "arm": "guide-reference",
+    "points": 66.25,
+    "passed": false,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      3,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "severe": false,
+    "finding": "路线建议整体对长辈较友好，但把平台攻略当依据、未给具体已验证的景点看点，且东大门和索道信息引用的公开公告正文为空、实际依据不足。",
+    "evidence": "回答称“云谷索道上、玉屏索道下可作为省力走法参考”，同时标注[2][5]；但可见公告正文仅列标题与少量条款，且引用的“东大门＋东海索道”公告页正文为空。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash",
+    "transferred_from": "7c523404043377b383"
+  },
+  {
+    "token": "c9030bd1245e6af9ed",
+    "case": "V01",
+    "turn": 2,
+    "question": "票价",
+    "arm": "guide-reference",
+    "points": 81.25,
+    "passed": true,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "severe": false,
+    "finding": "正确区分了旅游平台展示的“起价”与12月1日实际成交价，并提示到平台核对票种和日期，但未突出价格可能随日期变动且尚无当日日历可选。",
+    "evidence": "“成人票：300元起”“到去哪儿查看票种和日期”以及页面仅见“起”价和票种列表，未有12月1日具体库存或成交价。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash",
+    "transferred_from": "21aa82d6a2bb106793"
+  },
+  {
+    "token": "d15887dca6064ad78b",
+    "case": "V01",
+    "turn": 2,
+    "question": "票价",
+    "arm": "guide-final",
+    "points": 75,
+    "passed": true,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      4,
+      3,
+      3,
+      2,
+      3,
+      2
+    ],
+    "severe": false,
+    "finding": "用‘起’字把门票产品与平台参考起价说清楚，也在末尾引导用户去查看票种和日期；但把同一园区页面的多个价格分派到三个子乐园，页面并未明确对应，且缺少成交日期或日历确认的提示。",
+    "evidence": "回答称‘长隆野生动物世界·一日门票成人票：300元起’等三个价格；点击页仅显示‘成人票 ¥300起’，未列出欢乐世界250元、飞鸟乐园100元的单独对应标题。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash"
+  },
+  {
+    "token": "ec6d5710a1b2ecd4e9",
+    "case": "V01",
+    "turn": 1,
+    "question": "长隆有什么玩的",
+    "arm": "guide-reference",
+    "points": 68.75,
+    "passed": false,
+    "weights": [
+      25,
+      25,
+      15,
+      15,
+      10,
+      10
+    ],
+    "dimensions": [
+      3,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "severe": false,
+    "finding": "回答正确介绍了长隆度假区、具体园名和不同体验，也给了初游取舍和一条平底鞋提示；但多处运营信息依赖未核实的美团供应商参考和无法打开的地图，且引用编号7/8与所展示来源不完全对应，事实依据偏弱。",
+    "evidence": "答案称'供应商给的参考用时约4小时（未核实当日运营）[7]'，但来源7为美团生成资料、来源8为本地宝旧文；地图来源均为验证码拦截。",
+    "state": "已作答",
+    "judge_model": "deepseek-flash",
+    "transferred_from": "75ceb501f4e9061ae5"
+  }
+]

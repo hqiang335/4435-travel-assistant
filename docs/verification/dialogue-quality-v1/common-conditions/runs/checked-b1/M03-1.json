@@ -1,0 +1,128 @@
+{
+  "case": "M03",
+  "sent": "2026-11-28T14:37:05.630Z",
+  "settled": "2026-11-28T14:37:07.435Z",
+  "elapsed_ms": 1135,
+  "task": {
+    "spending": {
+      "total": {
+        "value": 1200,
+        "quote": "总共1200元"
+      },
+      "deductions": [
+        {
+          "value": 200,
+          "quote": "先留200元应急"
+        },
+        {
+          "value": 480,
+          "quote": "已付往返车票480元"
+        },
+        {
+          "value": 320,
+          "quote": "已付住宿320元"
+        }
+      ],
+      "per_person": true,
+      "per_day": true,
+      "people": {
+        "value": 2,
+        "quote": "两个人"
+      },
+      "days": {
+        "value": 2,
+        "quote": "两天均摊"
+      }
+    },
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "南京",
+    "answer_kind": "brief",
+    "topics": [],
+    "requested_count": null,
+    "intent": "calculate",
+    "day": 1,
+    "anchor": null,
+    "kinds": [],
+    "scope": "nearby",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "new_place": null,
+    "first_stop": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "周末两个人总预算1200元，留200元应急，已付车票480元和住宿320元，剩余吃饭和市内交通每天每人可花多少（两天均摊）？"
+  },
+  "research": null,
+  "sources": [],
+  "question": "周末两个人总共1200元，先留200元应急。已付往返车票480元、住宿320元。剩下吃饭和市内交通每天每人能花多少？两天均摊。",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-02",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "南京之旅",
+  "text": "还需要核对预算分摊的数额。请补充总额、已付或预留的费用，以及要按几人几天分摊。",
+  "links": [],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排"
+  ],
+  "blocks": [],
+  "usage": {
+    "input_tokens": 2667,
+    "output_tokens": 265,
+    "cache_hit_tokens": 2176,
+    "model_calls": 1,
+    "tool_calls": 0,
+    "provider_calls": 0,
+    "web_calls": 0,
+    "supplier_calls": 0
+  },
+  "route": "standard:budget",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 1133,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2667,
+        "completion_tokens": 265,
+        "total_tokens": 2932,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 491
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "calculate",
+      "scope": "nearby",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": null,
+      "kinds": [],
+      "requested_count": null,
+      "single_adult_admission": false
+    }
+  ],
+  "error": null,
+  "destinations": []
+}

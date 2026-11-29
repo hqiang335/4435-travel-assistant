@@ -17,3 +17,26 @@
 - [x] 4.1 落实旅游平台优先、官网补缺，修复未知地点与旅游平台公开正文发现、薄摘要补读、同地点与商品类型过滤；保留限次限时和来源口径，通过无官网／异地／套餐／评论测试。
 - [x] 4.2 增加票价证据目录与确定性列表渲染；调整运行时Skill，不推断成人数、不输出未请求合计，保留条件与引用；测试简单和复合问题兼容。
 - [x] 4.3 成都动物园及原三景点真实回归、无官网来源实验、工程检查与手机宽度浏览器验收；记录准确性与耗时，更新PR、原测试链接和获准Notion摘要。v27线上发现的学生票价格缺项已修复并发布v28，保留失败记录。
+
+## 广州长隆推理档位实验
+
+- [x] 在服务端增加 DeepSeek 档位配置，覆盖角色请求、缓存和旧版强制工具步骤兼容性。
+- [x] 以 2026-11-26 游玩日运行旧版、修改后的 off/high 和相同网页证据的四次复跑，记录真实请求参数、推理用量、票价证据与耗时。
+
+## 11 月 28 日跨景区实证
+- [x] 校验选点、游玩日、来源、商品去重与呈现，复跑长隆与五城历史材料。
+- [x] 冻结运行时，在独立核实的未来开售日期做旧版／新版盲测并保存调用与证据去向。
+
+## 11 月 28 日冻结盲测结果
+
+历史六题离线回放，六个未见运营主体、十二个独立确认的未来开售场次完成旧新版 24 次正式运行；山顶缆车另做 4 次扩展运行。有据的指定日价格与可售均为 0/12；新版一次把公示价写成选日价，一次未成稿，暂缓上线。已保留两版运行时及逐步取证记录。[完整结果与下一轮计划](../../../docs/verification/ticket-generalization-2026-11-28/README.md)
+
+## 11 月 28 日网页上下文回放
+- [x] 区分导航页、具体商品及可引用的局部票价；模型建议需原文校验。
+- [x] 固定66份网页，对比改前、规则和模型，分别复核新增、丢失与错误。
+
+## Browser verification of compound place questions
+
+- [x] Carry per-venue research needs through retrieval and evidence selection.
+- [x] Preserve dated price and inventory separately and keep citations with the relevant answer.
+- [x] Add reproducible real-browser questions, follow-ups, screenshots and a failure report.

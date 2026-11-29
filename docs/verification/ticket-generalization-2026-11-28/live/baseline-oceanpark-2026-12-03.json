@@ -1,0 +1,1302 @@
+{
+  "id": "oceanpark-2026-12-03",
+  "suite": "baseline",
+  "mode": "live",
+  "replay_policy": null,
+  "as_of": "2026-11-28",
+  "visit_date": "2026-12-03",
+  "input": {
+    "question": "2026-12-03去香港海洋公园，1名普通成人的日间入场票每人多少钱？这个日期现在能订吗？请附来源。",
+    "scope": {
+      "type": "day",
+      "day": 1
+    },
+    "party_size": 1
+  },
+  "city": "香港",
+  "name": "香港海洋公园",
+  "started_at": "2026-11-28T06:06:32.232Z",
+  "elapsed_ms": 6672,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 3,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "8124745b11c8156ab5bd483999fa0b1462336f8b79124d37fdb7a87f38651be3",
+        "visible_context_hash": "017a5cd78560a75d4718e72a00a07921d7f34d79a76beb550a590530844a60f4",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 211
+    },
+    {
+      "n": 2,
+      "kind": "map",
+      "tool": "text",
+      "url": "https://restapi.amap.com/v3/place/text?city=%E9%A6%99%E6%B8%AF&citylimit=true&extensions=all&keywords=%E9%A6%99%E6%B8%AF%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9B%AD&offset=10&page=1",
+      "start_ms": 993,
+      "input": null,
+      "status": 200,
+      "return": [],
+      "ms": 124
+    },
+    {
+      "n": 3,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1124,
+      "input": {
+        "query": "香港海洋公园 预约 参观须知 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "香港海洋公园一日游【海洋公园门票，当天可订，即买即用，省去排队时间，可选海洋快证/美食套餐券，多套餐任选】 - 香港海洋公园一日游【海洋公园门票，当天可订，即买即用，省去排队时间，可选海洋快证/美食套餐券，多套餐任选】",
+          "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=1006898637",
+          "characters": 2867,
+          "body_sha256": "a1c8a99d02bb8055ed1d0edb1cc6f6b9aa2b1d78370da6f53e6734b309492f3d",
+          "excerpt": "# 香港海洋公园一日游【海洋公园门票，当天可订，即买即用，省去排队时间，可选海洋快证/美食套餐券，多套餐任选】\n\n跑马地马场\n\n12\n\n香港海洋公园一日游【海洋公园门票，当天可订，即买即用，省去排队时间，可选海洋快证/美食套餐券，多套餐任选】\n\n¥ 159\n\n17:00前可订今日\n\n不可退\n\n### 购票须知\n\n预订说明\n\n预订时间：\n\n17:00前可订今日",
+          "amount_hints": [
+            "¥ 159",
+            "¥159"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "香港海洋公园",
+          "url": "https://touch.piao.qunar.com/touch/detail_681137397.html?st=a3clM0QlRTUlODUlQUMlRTUlOUIlQUQlMjZpZCUzRDg0MjglMjZ0eXBlJTNEMCUyNmlkeCUzRDglMjZxdCUzRHVua25vd24lMjZhcGslM0QzJTI2c2MlM0RUT1VDSCUyNmFidHJhY2UlM0Rid2QlNDAlRTYlOUMlQUMlRTUlOUMlQjAlMjZ1ciUzRCVFOSU5OCVCRiVFNSVCMCU5NCVFNSU4RiU4QSVFNSU4OCVBOSVFNCVCQSU5QSUyNmxyJTNEJUU5JTk4JUJGJUU1JUIwJTk0JUU1JThGJThBJUU1JTg4JUE5JUU0JUJBJTlBJTI2ZnQlM0QlN0IlN0Q%3D",
+          "characters": 2337,
+          "body_sha256": "f0fb992094886023aa6e2320f0648ea8831912a3dd806985414cbe3904079337",
+          "excerpt": "# 香港海洋公园\n\n67\n\n去app享受更低价\n\n###### 【常规特惠】香港海洋公园-成人票\n\n- 可订明日\n\n- 条件退无需换票\n\n要出发直营预订须知\n\n###### 【常规特惠】香港海洋公园-儿童票\n\n- 可订明日\n\n- 条件退无需换票\n\n要出发直营预订须知\n\n###### 【特惠】香港海洋公园全日票-双人票\n\n- 可订明日\n\n- 条件退无需换票\n\n",
+          "amount_hints": [
+            "¥310",
+            "¥192",
+            "¥587",
+            "¥1295",
+            "¥928",
+            "¥859",
+            "¥250",
+            "¥70.8",
+            "¥127",
+            "¥1920"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "香港海洋公园一日游【海洋公园门票，当天可订，即买即用，省去排队时间，可选海洋快证/美食套餐券，多套餐任选】,一日游门票,去哪儿网门票",
+          "url": "https://piao.qunar.com/daytrip/detail_3512111.html?productId=2762491980&st=a3clM0RtbSVFNSVBNCVCNCVFNyU5NiU5NzE4JUU0JUJEJTkzJUU5JUFBJThDJUU5JUE2JTg2JTI2aWQlM0Q3NzAzODM5MCUyNnR5cGUlM0QxJTI2aWR4JTNEMTc4OSUyNnF0JTNEbnVsbCUyNmFwayUzRDAlMjZzYyUzRE9ORURBWV9UT1VSJTI2dXIlM0QlRTUlOEMlOTclRTQlQkElQUMlMjZsciUzRCVFNSU4QyU5NyVFNCVCQSVBQw%3D%3D",
+          "characters": 1207,
+          "body_sha256": "b2661d0cb3995def897b3c1a687d9920d28eaac4e5a937fa89f677c1933e3612",
+          "excerpt": "香港海洋公园一日游【海洋公园门票，当天可订，即买即用，省去排队时间，可选海洋快证/美食套餐券，多套餐任选】\n\n已售：5 暂无点评\n\n出发地：香港 二次确认\n\n查看 《工商执照信息》 《特许经营许可证信息》\n\n推荐理由\n\n轻松购票：即买即用，省去排队时间，抢先一步畅游海洋公园\n\n多元体验：最佳亲子乐、情侣游景点，来海洋公园探索多个主题天地\n\n刺激好玩的游乐设施",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "香港海洋公园+香港海洋公园 · 水上乐园一日游【海洋公园/水上乐园门票，当天可订，可选海洋快证/美食套餐券】,一日游门票,去哪儿网门票",
+          "url": "https://piao.qunar.com/daytrip/detail_3512111.html?productId=3510565106&st=a3clM0QlRTQlQjglODAlRTYlOTclQTUlRTYlQjglQjglMjZpZCUzRDc3MDM4MzkyJTI2dHlwZSUzRDElMjZpZHglM0Q4MjclMjZxdCUzRG51bGwlMjZhcGslM0QwJTI2c2MlM0RPTkVEQVlfVE9VUiUyNnVyJTNEJUU3JUE2JThGJUU1JUJCJUJBJTI2bHIlM0QlRTclQTYlOEYlRTUlQkIlQkE%3D",
+          "characters": 1570,
+          "body_sha256": "29ef07a4de770e8129a728a7dd0f329b3526affbfa53c5ae8f347317c8a26c14",
+          "excerpt": "重置\n\n声音开关\n\n语速\n\n放大\n\n缩小\n\n鼠标样式\n\n十字线\n\n大字幕\n\n配色\n\nA\n\n指读\n\n读屏专用\n\n退出服务\n\n人工客服\n\n电话: 01059563222\n\n预订区\n\nALT+2\n\n产品区\n\nALT+3\n\n内容区\n\nALT+4\n\n退出读屏\n\n声音开关\n\n语速\n\n退出服务\n\n香港海洋公园+香港海洋公园 · 水上乐园一日游【海洋公园/水上乐园门票，当天",
+          "amount_hints": [
+            "¥95"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "香港海洋公园 - 香港海洋公园",
+          "url": "https://touch.piao.qunar.com/touch/detail_681137397.html?st=a3clM0QlRTUlODUlQUMlRTUlOUIlQUQlMjZpZCUzRDg0MjglMjZ0eXBlJTNEMCUyNmlkeCUzRDklMjZxdCUzRHVua25vd24lMjZhcGslM0QzJTI2c2MlM0RUT1VDSCUyNmFidHJhY2UlM0Rid2QlNDAlRTYlOUMlQUMlRTUlOUMlQjAlMjZ1ciUzRCVFNiVBMCVCQyVFOSVCMiU4MSVFNSU5MCU4OSVFNCVCQSU5QSUyNmxyJTNEJUU2JUEwJUJDJUU5JUIyJTgxJUU1JTkwJTg5JUU0JUJBJTlBJTI2ZnQlM0QlN0IlN0Q%3D",
+          "characters": 3630,
+          "body_sha256": "d2b143ea05a0e2f364551aed7f391f3da939defb3e49d0e4266a1f622823a5a3",
+          "excerpt": "# 香港海洋公园\n\n110\n\n去app享受更低价\n\n###### 香港海洋公园成人门票\n\n- 可订今日\n\n- 随时退无需换票\n\n去哪儿直销预订须知\n\n###### 香港海洋公园儿童门票\n\n- 随买随用\n\n- 随时退无需换票\n\n去哪儿直销预订须知\n\n活动票推荐景区门票园内餐饮项目快通海洋公园年卡水上乐园双园联票一日游\n\n切换分类\n\n活动票推荐景区门票园内餐饮项",
+          "amount_hints": [
+            "¥358",
+            "¥215.7",
+            "¥706",
+            "100元",
+            "50元",
+            "¥370",
+            "¥222",
+            "¥132",
+            "¥77",
+            "¥76"
+          ],
+          "truncated": null
+        }
+      ],
+      "ms": 444
+    },
+    {
+      "n": 4,
+      "kind": "web",
+      "tool": "fetch",
+      "url": "https://api.deepseek.com/v1/tools/fetch",
+      "start_ms": 1586,
+      "input": {
+        "url": "https://touch.piao.qunar.com/touch/detail_681137397.html"
+      },
+      "status": 200,
+      "return": {
+        "title": "香港海洋公园 - 香港海洋公园",
+        "url": "https://touch.piao.qunar.com/touch/detail_681137397.html",
+        "characters": 6188,
+        "body_sha256": "348200543ecaed82b75aeb42e80e341dfe60b652925d5870081d98f8fbbe9926",
+        "excerpt": "# 香港海洋公园\n\n282\n\n去app享受更低价\n\n###### 香港海洋公园门票成人票-标准价\n\n- 可订今日\n\n- 不可退无需换票\n\n携程-海外预订须知\n\n###### 香港海洋公园门票成人票(非香港居民)-标准价\n\n- 随买随用\n\n- 不可退无需换票\n\n携程-海外预订须知\n\n门票一日游\n\n切换分类\n\n门票一日游\n\n### 门票\n\n门票\n\n优待政策：门票",
+        "amount_hints": [
+          "¥314",
+          "¥328",
+          "¥314",
+          "¥639",
+          "¥552",
+          "¥741",
+          "¥1065",
+          "¥978",
+          "50元",
+          "¥668"
+        ],
+        "truncated": null
+      },
+      "ms": 154
+    },
+    {
+      "n": 5,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1752,
+      "input": {
+        "query": "香港 香港海洋公园 预约 参观须知",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "幾分鐘完成入園預約。",
+          "url": "https://reservation.oceanpark.com.hk/?lang=tc",
+          "characters": 1578,
+          "body_sha256": "aedd59c56268b2aa7b57e784ed5f7db7084a9937551063777ffbb4af32c9a757",
+          "excerpt": "預覽版本：表單提交為模擬操作，不會建立預約，亦不會發送電郵。\n\n幾分鐘完成入園預約。\n\n選擇入園日期、填寫訪客資料，即可透過電郵收到附有二維碼的確認通知。無需帳戶或登入。\n\n今天起至 90 天內每宗預約 1 位訪客電郵發送二維碼確認\n\n網上預約 - 香港居民生日免費入場優惠\n\n請填寫以下表格，預約你的入園日期。\n\n標有 * 的欄位為必填。\n\n請注意： 香港居",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "几分钟完成入园预约。",
+          "url": "https://reservation.oceanpark.com.hk/",
+          "characters": 1641,
+          "body_sha256": "3c82d2356a1b39180fee1991c2a2b2e69d3dab5ab34c4681ad8d4c60bcd43edb",
+          "excerpt": "预览版本：表单提交为模拟操作，不会创建预约，也不会发送电邮。\n\n几分钟完成入园预约。\n\n选择入园日期、填写访客资料，即可通过电邮收到附有二维码的确认通知。无需账户或登录。\n\n今天起至 90 天内每笔预约 1 位访客电邮发送二维码确认\n\n网上预约 - 香港居民生日免费入场优惠\n\n请填写以下表格，预约你的入园日期。\n\n标有 * 的字段为必填。\n\n请注意： 香港居",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "常見問題 | 香港海洋公園",
+          "url": "https://www.oceanpark.cn/tc/faq",
+          "characters": 2131,
+          "body_sha256": "fcc89a62c50e541b227b18f319f98f7d8f86bee40bb2d9346612be6713b706cf",
+          "excerpt": "香港海洋公園 App 已暫停服務（2026年7月1日起）「北極之旅」現已閉館並進行升級工程\n\n入場門票\n\n備註： 3 歲以下小童可免費入場。\n\n*本園有權核實遊客之年齡、身份或使用門票的資格。若未能出示相關身份證明文件，本園可拒絕該人士進場。如有任何爭議，將以海洋公園之決定為準。\n\n購買後門票的有效期有多長？\n\n入場門票有效期為購買日起180日。\n\n長者﹑殘",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "常见问题 | 香港海洋公园",
+          "url": "https://www.oceanpark.com.hk/sc/faq?device=mobile&ref=promo-from_Education-conservation-Education-ocean-park-conservation-alliance-latest-events",
+          "characters": 1964,
+          "body_sha256": "4b9c50a98bd2e77ab552896fafaf7d231bf36044815e8e14a1dc1952e19ba121",
+          "excerpt": "入场门票\n\n备註： 3 岁以下小童可免费入场。\n\n*本园有权核实游客之年龄、身份或使用门票的资格。若未能出示相关身份证明文件，本园可拒绝该人士进场。如有任何争议，将以海洋公园之决定为准。\n\n购买后门票的有效期有多长？\n\n入场门票有效期为购买日起180日。\n\n长者﹑残疾人士或领取综援人士是否有特别优惠？\n\n65 岁或以上香港居民（凭长者咭或香港身份证）及持有有",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "官方 香港海洋公园【官方】成人票(12岁及以上)限时特惠(官方单人票（含缆车）)，每日限量特惠",
+          "url": "https://osm.dianping.com/os/web/detailticket?shark=1&skuId=1783680",
+          "characters": 1423,
+          "body_sha256": "e7cdd12240ae65efa303a570e4b99a09b0e6a6d61ca15135ba3c82d135d8f718",
+          "excerpt": "## 购买时间\n\n当地时间18:00前可订今日\n\n## 有效期\n\n游玩日期至2026-10-30内使用有效\n\n## 出票时长\n\n平均1分钟内出票\n\n## 退款规则\n\n不可退\n\n该产品预订成功后不支持退改，敬请谅解。\n\n## 使用方法\n\n购买后，可在订单详情页中查看电子凭证。在出行时出示订单详情页中的电子凭证即可直接入园。\n\n## 注意事项\n\n1、预订成功后，",
+          "amount_hints": [],
+          "truncated": null
+        }
+      ],
+      "ms": 344
+    },
+    {
+      "n": 6,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 2120,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d29f7b95e23f4a18e0d183f0871542e8fac053355a4d24122e09bf601085bbe6",
+        "visible_context_hash": "e98d7ce3ea2c93bbe48a5f79627d272ee3419459d7d193d09e863e002762b3b4",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 177
+    },
+    {
+      "n": 7,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 5487,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d70c782acac6ea42284d48c3befa874a1036f51aa4b3d51c78fb4624f8535ada",
+        "visible_context_hash": "f64be826954f9c01b02350226e0800f129452a568f805b89350686de3da312f0",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 131
+    }
+  ],
+  "events": [
+    {
+      "phase": "search",
+      "milliseconds": 446,
+      "url": null,
+      "query": "香港海洋公园 预约 参观须知 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com"
+    },
+    {
+      "phase": "fetch",
+      "milliseconds": 155,
+      "url": "https://touch.piao.qunar.com/touch/detail_681137397.html",
+      "query": null
+    },
+    {
+      "phase": "search",
+      "milliseconds": 345,
+      "url": null,
+      "query": "香港 香港海洋公园 预约 参观须知"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 2,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 2,
+      "milliseconds": 2,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 4,
+      "milliseconds": 986,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "reservation",
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 990,
+      "milliseconds": 7,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 997,
+      "milliseconds": 4546,
+      "status": "ok"
+    }
+  ],
+  "fixture_misses": [],
+  "answer": "目前查不到香港海洋公园2026年12月3日「1名普通成人日间入场票」的当前售价和实时订位状态；现在无法确认这个日期已经开放购买。\n\n### 票价现状\n- 已取得的第三方网页只显示有「双人同行门票（赠2张港币50元园内餐饮现金券）」等产品，没有单独列出1名普通成人的日间入场票价 [web-mx00c4ui-6j7dr-web-1]。\n- 第三方页面还提到：3岁以下小童免费入场；65岁或以上香港居民（凭长者咭或香港身份证）及持有效「残疾人士登记证」者免费入场 [web-mx00c4ui-6j7dr-web-3]。这些属于优惠人群条件，不能替代普通成人票价。\n- 另有页面提到「入场门票有效期为购买日起180日」[web-mx00c4ui-6j7dr-web-3]，但这是通用规则，不能据此推定2026年12月3日一定有票或在售。\n\n### 这个日期现在能订吗\n- 在现有资料中，没有找到明确针对2026年12月3日的门票库存、可订状态或官方购票入口确认，所以**不能确认现在可以预订该日期**。\n- 第三方页面提到「预订成功后，凭订单详情页凭证至景区大门口扫码入园（无需预约）」[web-mx00c4ui-6j7dr-web-2]，这描述的是已购票后的入园方式，不等于该日期现在有票可买。",
+  "trace": {
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 980,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1274,
+          "completion_tokens": 165,
+          "total_tokens": 1439,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 378
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "attempt": 1
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "香港",
+          "text": "香港海洋公园"
+        },
+        "status": "unavailable",
+        "milliseconds": 127
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 2,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 2,
+        "milliseconds": 2,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 444
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 154
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 344
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 4,
+        "milliseconds": 986,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "reservation",
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 990,
+        "milliseconds": 7,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 3366,
+        "first_token_ms": 182,
+        "usage": {
+          "prompt_tokens": 5266,
+          "completion_tokens": 503,
+          "total_tokens": 5769,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 3730
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 1172,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 4432,
+          "completion_tokens": 200,
+          "total_tokens": 4632,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 3664
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 997,
+        "milliseconds": 4546,
+        "status": "ok"
+      }
+    ],
+    "usage": {
+      "input_tokens": 10972,
+      "output_tokens": 868,
+      "cache_hit_tokens": 3200,
+      "model_calls": 3,
+      "tool_calls": 4,
+      "provider_calls": 1,
+      "web_calls": 3,
+      "supplier_calls": 0
+    },
+    "elapsed_ms": 6661,
+    "first_progress_ms": 1,
+    "first_content_ms": 6660,
+    "route": "coordinator",
+    "skill_version": "travel-skills/1.6.0",
+    "model": "deepseek-flash"
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 5266,
+      "completion_tokens": 503,
+      "total_tokens": 5769,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 3730
+    },
+    "milliseconds": 4541,
+    "composition_milliseconds": 3367,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims",
+        "missing_citations"
+      ],
+      "model_calls": 1,
+      "milliseconds": 1174,
+      "reviewed_paragraphs": 4,
+      "total_paragraphs": 4,
+      "edited_paragraphs": 1,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 4432,
+        "completion_tokens": 200,
+        "total_tokens": 4632,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 3664
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 30,
+      "selected": 29,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.6.0",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 5266,
+          "completion_tokens": 503,
+          "total_tokens": 5769,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 3730
+        },
+        "milliseconds": 4541,
+        "composition_milliseconds": 3367,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims",
+            "missing_citations"
+          ],
+          "model_calls": 1,
+          "milliseconds": 1174,
+          "reviewed_paragraphs": 4,
+          "total_paragraphs": 4,
+          "edited_paragraphs": 1,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 4432,
+            "completion_tokens": 200,
+            "total_tokens": 4632,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 3664
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 30,
+          "selected": 29,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.6.0"
+      }
+    ]
+  },
+  "writer_inputs": [
+    {
+      "question": "2026-12-03去香港海洋公园，1名普通成人的日间入场票每人多少钱？这个日期现在能订吗？请附来源。",
+      "visit_date": "2026-12-03",
+      "source_ids": [
+        "web-mx00c4ui-6j7dr-web-1",
+        "web-mx00c4ui-6j7dr-web-2",
+        "web-mx00c4ui-6j7dr-web-3"
+      ],
+      "evidence_groups": {
+        "total": 30,
+        "selected": 29,
+        "irrelevant": 0,
+        "expired": 0
+      },
+      "context_keys": [
+        "question",
+        "city",
+        "visit_date",
+        "party_size",
+        "intent",
+        "answer_kind",
+        "scope",
+        "topics",
+        "budget",
+        "kinds",
+        "keyword",
+        "exclude_terms",
+        "exclude_ids",
+        "excluded_places",
+        "preferences",
+        "history",
+        "as_of_date",
+        "response_focus",
+        "target",
+        "candidates",
+        "evidence_groups",
+        "fact_constraints",
+        "unresolved",
+        "sources",
+        "citation_sources",
+        "evidence_version",
+        "material_selection",
+        "answer_contract"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "reservation",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        },
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": []
+    },
+    {
+      "phase": "final",
+      "claims": [
+        {
+          "id": "claim-9bgobd",
+          "text": "携程-海外预订须知\n查看剩余13个"
+        },
+        {
+          "id": "claim-1pd9ycd",
+          "text": "携程-海外预订须知\n查看剩余3个"
+        },
+        {
+          "id": "claim-vkcp0m",
+          "text": "携程-海外预订须知\n香港海洋公园双人同行门票(赠2张港币50元园内餐饮现金券)"
+        },
+        {
+          "id": "claim-zzb98m",
+          "text": "携程-海外预订须知\n查看剩余2个"
+        },
+        {
+          "id": "claim-1mnco3w",
+          "text": "携程-海外预订须知\n查看剩余1个"
+        },
+        {
+          "id": "claim-172etfr",
+          "text": "携程-海外预订须知\n全年会籍(金卡)电子换领券"
+        },
+        {
+          "id": "claim-179yrsb",
+          "text": "携程-海外预订须知\n全年会籍(银卡)电子换领券"
+        },
+        {
+          "id": "claim-19ooepu",
+          "text": "携程-海外预订须知\n全年会籍(优越卡)电子换领券"
+        },
+        {
+          "id": "claim-z244yn",
+          "text": "不可退\n该产品预订成功后不支持退改,敬请谅解。"
+        },
+        {
+          "id": "claim-u2svdl",
+          "text": "## 使用方法\n购买后,可在订单详情页中查看电子凭证。在出行时出示订单详情页中的电子凭证即可直接入园。"
+        },
+        {
+          "id": "claim-14h2664",
+          "text": "## 注意事项\n1、预订成功后,请凭订单详情页的凭证至景区大门口扫码入园(无需预约)。"
+        },
+        {
+          "id": "claim-pgj8wl",
+          "text": "特别注意:\n*以上产品适用于 1 名12岁及以上的成人于门票有效期内同时进入香港海洋公园一次。访客入园时须出示有效的旅行证明文件,以供核对及进场。"
+        },
+        {
+          "id": "claim-gl84lp",
+          "text": "## 补充说明\n2、若有恶劣天气,包括但不限于八号风球或以上、黑色暴雨等,海洋公园可在通知或不通知公众的情况下关闭公园。若公园在场人数达到极限容纳的水平,海洋公园会控制入场人数,阁下可能未获接纳入场。"
+        },
+        {
+          "id": "claim-1suizni",
+          "text": "## 补充说明\n3、入场须遵守公园入口处及/或其他适当位置所示之海洋公园附例、安全规则及公园守则。海洋公园对公园内任何人士之财物的损失或损害概不负责。如有任何争议,将以海洋公园之决定为准。"
+        },
+        {
+          "id": "claim-nntkgb",
+          "text": "## 补充说明\n6、请留意:请小心保管此门票,切勿损坏或弄湿,特别是入场时必须扫描的二维码。此门票一经修改或损毁即作废。阁下在入场当日可能须要出示适当身份证明文件。"
+        },
+        {
+          "id": "claim-1czk115",
+          "text": "入场门票\n备註: 3 岁以下小童可免费入场。"
+        },
+        {
+          "id": "claim-18gybt7",
+          "text": "入场门票\n*本园有权核实游客之年龄、身份或使用门票的资格。若未能出示相关身份证明文件,本园可拒绝该人士进场。如有任何争议,将以海洋公园之决定为准。"
+        },
+        {
+          "id": "claim-li9644",
+          "text": "购买后门票的有效期有多长?\n入场门票有效期为购买日起180日。"
+        },
+        {
+          "id": "claim-16ycu56",
+          "text": "65 岁或以上香港居民(凭长者咭或香港身份证)及持有有效\"残疾人士登记证\"者:免费入场\n残疾人士之同行人士可享半价门票优惠。"
+        },
+        {
+          "id": "claim-n8smbl",
+          "text": "65 岁或以上香港居民(凭长者咭或香港身份证)及持有有效\"残疾人士登记证\"者:免费入场\n领取综援人士:港币$20"
+        },
+        {
+          "id": "claim-scs2ou",
+          "text": "65 岁或以上香港居民(凭长者咭或香港身份证)及持有有效\"残疾人士登记证\"者:免费入场\n优惠门票需于公园正门购买或领取。本园有权核实游客之年龄、身份或使用门票的资格。"
+        },
+        {
+          "id": "claim-gugyoc",
+          "text": "换领香港居民生日优惠最早可在甚么时候进行预约?\n系统会于每月 15 日下午 5 时开放未来四星期的名额供游客预约,名额先到先得,额满即止。"
+        },
+        {
+          "id": "claim-1ywhr7p",
+          "text": "网上预约需要填写甚么资料?\n进行预约时,需填写游客身份证上的姓名及有效电邮地址,以收取确认电邮。"
+        },
+        {
+          "id": "claim-1dildze",
+          "text": "如同行亲友有多于一位游客换领生日优惠,我可否在同一个预约中为他们进行预约?\n每次预约登记人数最多 1 人。你可以分开为同行亲友进行预约。"
+        },
+        {
+          "id": "claim-1qrdfq6",
+          "text": "我该如何使用预约入场?\n成功预约后,载有预约二维码的确认电邮会发送至登记之电子邮箱。入园时须于公园票务处出示预约二维码及香港身份证明文件作核对,以换领生日当天有效的免费门票。二维码只限指定的入园日期使用,并只可使用一次。"
+        },
+        {
+          "id": "claim-1e7wajp",
+          "text": "如果我没有完成网上预约,我可以于游览当天换领香港居民生日优惠吗?\n换领香港居民生日免费门票优惠的游客必须完成网上预约以换领生日当天有效的免费门票。"
+        },
+        {
+          "id": "claim-cmgw4t",
+          "text": "如果预约后未能收取确认电邮,我该如何处理?\n确认电邮或会被误标示为垃圾邮件,你可查看电子邮箱的垃圾邮件资料夹。如确认未能收取预约二维码,你亦可于早上九时至晚上六时致电本园查询热线(852)3923 2323 与我们联络。"
+        },
+        {
+          "id": "claim-1dqengi",
+          "text": "假如我生日当天适逢公园休园日或公园因天气限制需要暂停开放,生日免费入场将有何安排?\n如你的生日正日适逢公园休园日,或当天公园因天气限制需要更改营运时间,相关优惠享用日期会顺延至下一个公园开放日。然而,未能于网上成功预约入园,或者生日当天/指明可顺延享用优惠当天公园因防疫措施或其他特殊情况需要暂停开放,生日免费入场优惠将不会作另行安排。"
+        },
+        {
+          "id": "claim-zk771i",
+          "text": "我已计划游览海洋公园,我是否需要进行网上预约入园?\n由 2023 年 7 月 27 日起,除换领香港居民生日免费门票优惠外,所有游客均无须进行网上预约入园。"
+        },
+        {
+          "id": "claim-157fkz4",
+          "text": "若我入园后打算离园并于同日再次进场,该如何处理? 我需要再进行网上预约作入园登记吗?\n如果你于游览当天需离园后再次进场,毋须重新进行网上预约。请于离园前向闸口处职员提岀,职员会为你提供手带作辨识用途。于再次进场时,须出示手带及当天入园之门票作核对之用。"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "reservation",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-9bgobd",
+            "claim-1pd9ycd",
+            "claim-vkcp0m",
+            "claim-zzb98m",
+            "claim-1mnco3w",
+            "claim-172etfr",
+            "claim-179yrsb",
+            "claim-19ooepu",
+            "claim-z244yn",
+            "claim-u2svdl",
+            "claim-14h2664",
+            "claim-pgj8wl",
+            "claim-gl84lp",
+            "claim-1suizni",
+            "claim-nntkgb",
+            "claim-1czk115",
+            "claim-18gybt7",
+            "claim-li9644",
+            "claim-16ycu56",
+            "claim-n8smbl",
+            "claim-scs2ou",
+            "claim-gugyoc",
+            "claim-1ywhr7p",
+            "claim-1dildze",
+            "claim-1qrdfq6",
+            "claim-1e7wajp",
+            "claim-cmgw4t",
+            "claim-1dqengi",
+            "claim-zk771i",
+            "claim-157fkz4"
+          ]
+        },
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-vkcp0m",
+            "claim-pgj8wl",
+            "claim-nntkgb",
+            "claim-1czk115",
+            "claim-18gybt7",
+            "claim-li9644",
+            "claim-16ycu56",
+            "claim-scs2ou",
+            "claim-1qrdfq6",
+            "claim-1e7wajp",
+            "claim-zk771i",
+            "claim-157fkz4"
+          ]
+        }
+      ],
+      "source_ids": [
+        "web-mx00c4ui-6j7dr-web-1",
+        "web-mx00c4ui-6j7dr-web-2",
+        "web-mx00c4ui-6j7dr-web-3"
+      ]
+    }
+  ],
+  "catalogs": [],
+  "articles": [
+    {
+      "id": "web-mx00c4ui-6j7dr-web-1",
+      "url": "https://touch.piao.qunar.com/touch/detail_681137397.html",
+      "entity": "香港海洋公园",
+      "label": "香港海洋公园 - 香港海洋公园",
+      "blocks": [
+        {
+          "text": "携程-海外预订须知\n查看剩余13个"
+        },
+        {
+          "text": "携程-海外预订须知\n查看剩余3个"
+        },
+        {
+          "text": "携程-海外预订须知\n香港海洋公园双人同行门票(赠2张港币50元园内餐饮现金券)"
+        },
+        {
+          "text": "携程-海外预订须知\n查看剩余2个"
+        },
+        {
+          "text": "携程-海外预订须知\n查看剩余1个"
+        },
+        {
+          "text": "携程-海外预订须知\n全年会籍(金卡)电子换领券"
+        },
+        {
+          "text": "携程-海外预订须知\n全年会籍(银卡)电子换领券"
+        },
+        {
+          "text": "携程-海外预订须知\n全年会籍(优越卡)电子换领券"
+        }
+      ]
+    },
+    {
+      "id": "web-mx00c4ui-6j7dr-web-2",
+      "url": "https://osm.dianping.com/os/web/detailticket?shark=1&skuId=1783680",
+      "entity": "香港海洋公园",
+      "label": "官方 香港海洋公园【官方】成人票(12岁及以上)限时特惠(官方单人票（含缆车）)，每日限量特惠",
+      "blocks": [
+        {
+          "text": "不可退\n该产品预订成功后不支持退改,敬请谅解。"
+        },
+        {
+          "text": "## 使用方法\n购买后,可在订单详情页中查看电子凭证。在出行时出示订单详情页中的电子凭证即可直接入园。"
+        },
+        {
+          "text": "## 注意事项\n1、预订成功后,请凭订单详情页的凭证至景区大门口扫码入园(无需预约)。"
+        },
+        {
+          "text": "特别注意:\n*以上产品适用于 1 名12岁及以上的成人于门票有效期内同时进入香港海洋公园一次。访客入园时须出示有效的旅行证明文件,以供核对及进场。"
+        },
+        {
+          "text": "## 补充说明\n2、若有恶劣天气,包括但不限于八号风球或以上、黑色暴雨等,海洋公园可在通知或不通知公众的情况下关闭公园。若公园在场人数达到极限容纳的水平,海洋公园会控制入场人数,阁下可能未获接纳入场。"
+        },
+        {
+          "text": "## 补充说明\n3、入场须遵守公园入口处及/或其他适当位置所示之海洋公园附例、安全规则及公园守则。海洋公园对公园内任何人士之财物的损失或损害概不负责。如有任何争议,将以海洋公园之决定为准。"
+        },
+        {
+          "text": "## 补充说明\n6、请留意:请小心保管此门票,切勿损坏或弄湿,特别是入场时必须扫描的二维码。此门票一经修改或损毁即作废。阁下在入场当日可能须要出示适当身份证明文件。"
+        }
+      ]
+    },
+    {
+      "id": "web-mx00c4ui-6j7dr-web-3",
+      "url": "https://www.oceanpark.com.hk/sc/faq?device=mobile&ref=promo-from_Education-conservation-Education-ocean-park-conservation-alliance-latest-events",
+      "entity": "香港海洋公园",
+      "label": "常见问题 | 香港海洋公园",
+      "blocks": [
+        {
+          "text": "入场门票\n备註: 3 岁以下小童可免费入场。"
+        },
+        {
+          "text": "入场门票\n*本园有权核实游客之年龄、身份或使用门票的资格。若未能出示相关身份证明文件,本园可拒绝该人士进场。如有任何争议,将以海洋公园之决定为准。"
+        },
+        {
+          "text": "购买后门票的有效期有多长?\n入场门票有效期为购买日起180日。"
+        },
+        {
+          "text": "65 岁或以上香港居民(凭长者咭或香港身份证)及持有有效\"残疾人士登记证\"者:免费入场\n残疾人士之同行人士可享半价门票优惠。"
+        },
+        {
+          "text": "65 岁或以上香港居民(凭长者咭或香港身份证)及持有有效\"残疾人士登记证\"者:免费入场\n领取综援人士:港币$20"
+        },
+        {
+          "text": "65 岁或以上香港居民(凭长者咭或香港身份证)及持有有效\"残疾人士登记证\"者:免费入场\n优惠门票需于公园正门购买或领取。本园有权核实游客之年龄、身份或使用门票的资格。"
+        },
+        {
+          "text": "换领香港居民生日优惠最早可在甚么时候进行预约?\n系统会于每月 15 日下午 5 时开放未来四星期的名额供游客预约,名额先到先得,额满即止。"
+        },
+        {
+          "text": "网上预约需要填写甚么资料?\n进行预约时,需填写游客身份证上的姓名及有效电邮地址,以收取确认电邮。"
+        },
+        {
+          "text": "如同行亲友有多于一位游客换领生日优惠,我可否在同一个预约中为他们进行预约?\n每次预约登记人数最多 1 人。你可以分开为同行亲友进行预约。"
+        },
+        {
+          "text": "我该如何使用预约入场?\n成功预约后,载有预约二维码的确认电邮会发送至登记之电子邮箱。入园时须于公园票务处出示预约二维码及香港身份证明文件作核对,以换领生日当天有效的免费门票。二维码只限指定的入园日期使用,并只可使用一次。"
+        },
+        {
+          "text": "如果我没有完成网上预约,我可以于游览当天换领香港居民生日优惠吗?\n换领香港居民生日免费门票优惠的游客必须完成网上预约以换领生日当天有效的免费门票。"
+        },
+        {
+          "text": "如果预约后未能收取确认电邮,我该如何处理?\n确认电邮或会被误标示为垃圾邮件,你可查看电子邮箱的垃圾邮件资料夹。如确认未能收取预约二维码,你亦可于早上九时至晚上六时致电本园查询热线(852)3923 2323 与我们联络。"
+        },
+        {
+          "text": "假如我生日当天适逢公园休园日或公园因天气限制需要暂停开放,生日免费入场将有何安排?\n如你的生日正日适逢公园休园日,或当天公园因天气限制需要更改营运时间,相关优惠享用日期会顺延至下一个公园开放日。然而,未能于网上成功预约入园,或者生日当天/指明可顺延享用优惠当天公园因防疫措施或其他特殊情况需要暂停开放,生日免费入场优惠将不会作另行安排。"
+        },
+        {
+          "text": "我已计划游览海洋公园,我是否需要进行网上预约入园?\n由 2023 年 7 月 27 日起,除换领香港居民生日免费门票优惠外,所有游客均无须进行网上预约入园。"
+        },
+        {
+          "text": "若我入园后打算离园并于同日再次进场,该如何处理? 我需要再进行网上预约作入园登记吗?\n如果你于游览当天需离园后再次进场,毋须重新进行网上预约。请于离园前向闸口处职员提岀,职员会为你提供手带作辨识用途。于再次进场时,须出示手带及当天入园之门票作核对之用。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "web-mx00c4ui-6j7dr-web-1",
+      "label": "香港海洋公园 - 香港海洋公园",
+      "provider": "去哪儿",
+      "url": "https://touch.piao.qunar.com/touch/detail_681137397.html",
+      "checked_at": "2026-11-28T06:06:33.983Z",
+      "published_at": null,
+      "entity_name": "香港海洋公园",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "fetch",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-12-03",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx00c4ui-6j7dr-web-2",
+      "label": "官方 香港海洋公园【官方】成人票(12岁及以上)限时特惠(官方单人票（含缆车）)，每日限量特惠",
+      "provider": "大众点评",
+      "url": "https://osm.dianping.com/os/web/detailticket?shark=1&skuId=1783680",
+      "checked_at": "2026-11-28T06:06:34.339Z",
+      "published_at": null,
+      "entity_name": "香港海洋公园",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-12-03",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx00c4ui-6j7dr-web-3",
+      "label": "常见问题 | 香港海洋公园",
+      "provider": "oceanpark.com.hk",
+      "url": "https://www.oceanpark.com.hk/sc/faq?device=mobile&ref=promo-from_Education-conservation-Education-ocean-park-conservation-alliance-latest-events",
+      "checked_at": "2026-11-28T06:06:34.340Z",
+      "published_at": null,
+      "entity_name": "香港海洋公园",
+      "entity_bound": true,
+      "publisher_type": "web_publisher",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-12-03",
+        "price_kind": "published",
+        "availability": "not_checked",
+        "source_class": "web_publisher"
+      },
+      "kind": "web_passage"
+    }
+  ],
+  "diagnostics": [
+    {
+      "call": 3,
+      "title": "香港海洋公园一日游【海洋公园门票，当天可订，即买即用，省去排队时间，可选海洋快证/美食套餐券，多套餐任选】 - 香港海洋公园一日游【海洋公园门票，当天可订，即买即用，省去排队时间，可选海洋快证/美食套餐券，多套餐任选】",
+      "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=1006898637",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "香港海洋公园",
+      "url": "https://touch.piao.qunar.com/touch/detail_681137397.html?st=a3clM0QlRTUlODUlQUMlRTUlOUIlQUQlMjZpZCUzRDg0MjglMjZ0eXBlJTNEMCUyNmlkeCUzRDglMjZxdCUzRHVua25vd24lMjZhcGslM0QzJTI2c2MlM0RUT1VDSCUyNmFidHJhY2UlM0Rid2QlNDAlRTYlOUMlQUMlRTUlOUMlQjAlMjZ1ciUzRCVFOSU5OCVCRiVFNSVCMCU5NCVFNSU4RiU4QSVFNSU4OCVBOSVFNCVCQSU5QSUyNmxyJTNEJUU5JTk4JUJGJUU1JUIwJTk0JUU1JThGJThBJUU1JTg4JUE5JUU0JUJBJTlBJTI2ZnQlM0QlN0IlN0Q%3D",
+      "parsed_in_isolation": [
+        {
+          "text": "成人票\n¥310起"
+        },
+        {
+          "text": "儿童票\n¥192起"
+        },
+        {
+          "text": "双人票\n¥587起"
+        },
+        {
+          "text": "成人票\n¥1295起"
+        },
+        {
+          "text": "大小同价\n¥250起"
+        },
+        {
+          "text": "大小同价\n¥70.8起"
+        },
+        {
+          "text": "大小同价\n¥127起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "香港海洋公园一日游【海洋公园门票，当天可订，即买即用，省去排队时间，可选海洋快证/美食套餐券，多套餐任选】,一日游门票,去哪儿网门票",
+      "url": "https://piao.qunar.com/daytrip/detail_3512111.html?productId=2762491980&st=a3clM0RtbSVFNSVBNCVCNCVFNyU5NiU5NzE4JUU0JUJEJTkzJUU5JUFBJThDJUU5JUE2JTg2JTI2aWQlM0Q3NzAzODM5MCUyNnR5cGUlM0QxJTI2aWR4JTNEMTc4OSUyNnF0JTNEbnVsbCUyNmFwayUzRDAlMjZzYyUzRE9ORURBWV9UT1VSJTI2dXIlM0QlRTUlOEMlOTclRTQlQkElQUMlMjZsciUzRCVFNSU4QyU5NyVFNCVCQSVBQw%3D%3D",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "香港海洋公园+香港海洋公园 · 水上乐园一日游【海洋公园/水上乐园门票，当天可订，可选海洋快证/美食套餐券】,一日游门票,去哪儿网门票",
+      "url": "https://piao.qunar.com/daytrip/detail_3512111.html?productId=3510565106&st=a3clM0QlRTQlQjglODAlRTYlOTclQTUlRTYlQjglQjglMjZpZCUzRDc3MDM4MzkyJTI2dHlwZSUzRDElMjZpZHglM0Q4MjclMjZxdCUzRG51bGwlMjZhcGslM0QwJTI2c2MlM0RPTkVEQVlfVE9VUiUyNnVyJTNEJUU3JUE2JThGJUU1JUJCJUJBJTI2bHIlM0QlRTclQTYlOEYlRTUlQkIlQkE%3D",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "香港海洋公园 - 香港海洋公园",
+      "url": "https://touch.piao.qunar.com/touch/detail_681137397.html?st=a3clM0QlRTUlODUlQUMlRTUlOUIlQUQlMjZpZCUzRDg0MjglMjZ0eXBlJTNEMCUyNmlkeCUzRDklMjZxdCUzRHVua25vd24lMjZhcGslM0QzJTI2c2MlM0RUT1VDSCUyNmFidHJhY2UlM0Rid2QlNDAlRTYlOUMlQUMlRTUlOUMlQjAlMjZ1ciUzRCVFNiVBMCVCQyVFOSVCMiU4MSVFNSU5MCU4OSVFNCVCQSU5QSUyNmxyJTNEJUU2JUEwJUJDJUU5JUIyJTgxJUU1JTkwJTg5JUU0JUJBJTlBJTI2ZnQlM0QlN0IlN0Q%3D",
+      "parsed_in_isolation": [
+        {
+          "text": "###### 香港海洋公园日间门票成人票\n- 18:00前可订今日"
+        },
+        {
+          "text": "###### 香港海洋公园全日畅玩门票-儿童\n- 18:00前可订今日"
+        },
+        {
+          "text": "###### 香港海洋公园日间门票双人票\n- 18:00前可订今日"
+        },
+        {
+          "text": "###### 香港海洋公园全日畅玩门票-双人票\n- 18:00前可订今日"
+        },
+        {
+          "text": "成人票\n¥358起"
+        },
+        {
+          "text": "儿童票\n¥215.7起"
+        },
+        {
+          "text": "双人票\n¥706起"
+        },
+        {
+          "text": "成人票\n¥370起"
+        },
+        {
+          "text": "儿童票\n¥222起"
+        },
+        {
+          "text": "大小同价\n¥132起"
+        },
+        {
+          "text": "大小同价\n¥77起"
+        },
+        {
+          "text": "大小同价\n¥76起"
+        },
+        {
+          "text": "学生票（双人）\n¥339起"
+        },
+        {
+          "text": "成人票\n¥316起"
+        },
+        {
+          "text": "儿童票\n¥205起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 4,
+      "title": "香港海洋公园 - 香港海洋公园",
+      "url": "https://touch.piao.qunar.com/touch/detail_681137397.html",
+      "parsed_in_isolation": [
+        {
+          "text": "成人票（中国大陆/澳门/台湾居民）\n¥314起"
+        },
+        {
+          "text": "成人票\n¥328起"
+        },
+        {
+          "text": "成人票（非香港居民）\n¥314起"
+        },
+        {
+          "text": "成人票\n¥639起"
+        },
+        {
+          "text": "大小同价（中国大陆及澳门居民）\n¥552起"
+        },
+        {
+          "text": "大小同价（非香港居民）\n¥741起"
+        },
+        {
+          "text": "大小同价（中国大陆居民）\n¥1065起"
+        },
+        {
+          "text": "大小同价（非香港居民）\n¥978起"
+        },
+        {
+          "text": "- 不可退无需换票\n香港海洋公园双人同行门票(赠2张港币50元园内餐饮现金券)"
+        },
+        {
+          "text": "双人票（中国大陆居民）\n¥668起"
+        },
+        {
+          "text": "香港海洋公园双人同行门票(赠2张港币50元园内餐饮现金券)双人票(中国大陆居民)-套餐1\n###### 香港海洋公园双人同行门票(赠2张港币50元园内餐饮现金券)双人票(中国大陆居民)-套餐1"
+        },
+        {
+          "text": "成人票\n¥162起"
+        },
+        {
+          "text": "儿童票\n¥84起"
+        },
+        {
+          "text": "大小同价\n¥421起"
+        },
+        {
+          "text": "大小同价\n¥132起"
+        },
+        {
+          "text": "大小同价\n¥76起"
+        },
+        {
+          "text": "大小同价\n¥326起"
+        },
+        {
+          "text": "大小同价\n¥254起"
+        },
+        {
+          "text": "儿童票\n¥754起"
+        },
+        {
+          "text": "学生票\n¥754起"
+        },
+        {
+          "text": "成人票\n¥754起"
+        },
+        {
+          "text": "儿童票\n¥532起"
+        },
+        {
+          "text": "学生票\n¥532起"
+        },
+        {
+          "text": "成人票\n¥1747起"
+        },
+        {
+          "text": "儿童票\n¥1222起"
+        },
+        {
+          "text": "学生票\n¥1222起"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 5,
+      "title": "幾分鐘完成入園預約。",
+      "url": "https://reservation.oceanpark.com.hk/?lang=tc",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 5,
+      "title": "几分钟完成入园预约。",
+      "url": "https://reservation.oceanpark.com.hk/",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 5,
+      "title": "常見問題 | 香港海洋公園",
+      "url": "https://www.oceanpark.cn/tc/faq",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 5,
+      "title": "常见问题 | 香港海洋公园",
+      "url": "https://www.oceanpark.com.hk/sc/faq?device=mobile&ref=promo-from_Education-conservation-Education-ocean-park-conservation-alliance-latest-events",
+      "parsed_in_isolation": [
+        {
+          "text": "入场门票\n备註: 3 岁以下小童可免费入场。"
+        },
+        {
+          "text": "入场门票\n*本园有权核实游客之年龄、身份或使用门票的资格。若未能出示相关身份证明文件,本园可拒绝该人士进场。如有任何争议,将以海洋公园之决定为准。"
+        },
+        {
+          "text": "购买后门票的有效期有多长?\n入场门票有效期为购买日起180日。"
+        },
+        {
+          "text": "购买后门票的有效期有多长?\n长者、残疾人士或领取综援人士是否有特别优惠?"
+        },
+        {
+          "text": "65 岁或以上香港居民(凭长者咭或香港身份证)及持有有效\"残疾人士登记证\"者:免费入场\n残疾人士之同行人士可享半价门票优惠。"
+        },
+        {
+          "text": "65 岁或以上香港居民(凭长者咭或香港身份证)及持有有效\"残疾人士登记证\"者:免费入场\n优惠门票需于公园正门购买或领取。本园有权核实游客之年龄、身份或使用门票的资格。"
+        },
+        {
+          "text": "门票可以退款或换票吗?\n公园会因应维修、保养、天气或其他情况,临时关闭园内任何机动游戏或景点而不作事先通知。游客根据前述情况所作出的退款要求,不论全数或部份款项,将不作受理。此乃本园门票售卖条款之一。"
+        },
+        {
+          "text": "我该如何使用预约入场?\n成功预约后,载有预约二维码的确认电邮会发送至登记之电子邮箱。入园时须于公园票务处出示预约二维码及香港身份证明文件作核对,以换领生日当天有效的免费门票。二维码只限指定的入园日期使用,并只可使用一次。"
+        },
+        {
+          "text": "如果我没有完成网上预约,我可以于游览当天换领香港居民生日优惠吗?\n换领香港居民生日免费门票优惠的游客必须完成网上预约以换领生日当天有效的免费门票。"
+        },
+        {
+          "text": "我已计划游览海洋公园,我是否需要进行网上预约入园?\n由 2023 年 7 月 27 日起,除换领香港居民生日免费门票优惠外,所有游客均无须进行网上预约入园。"
+        },
+        {
+          "text": "若我入园后打算离园并于同日再次进场,该如何处理? 我需要再进行网上预约作入园登记吗?\n如果你于游览当天需离园后再次进场,毋须重新进行网上预约。请于离园前向闸口处职员提岀,职员会为你提供手带作辨识用途。于再次进场时,须出示手带及当天入园之门票作核对之用。"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 5,
+      "title": "官方 香港海洋公园【官方】成人票(12岁及以上)限时特惠(官方单人票（含缆车）)，每日限量特惠",
+      "url": "https://osm.dianping.com/os/web/detailticket?shark=1&skuId=1783680",
+      "parsed_in_isolation": [
+        {
+          "text": "2、门票有效期:参考产品描述\n3、海洋公园周一至周日均开放营业,直至另行通知。"
+        },
+        {
+          "text": "特别注意:\n*以上产品适用于 1 名12岁及以上的成人于门票有效期内同时进入香港海洋公园一次。访客入园时须出示有效的旅行证明文件,以供核对及进场。"
+        },
+        {
+          "text": "## 补充说明\n1、海洋公园会因维修,保养,恶劣天气或其他理由,在任何时间内关闭园内机动游戏或景点而不作事先通知。游客根据前述情况所作出的退款要求,不论全数或部份款项,将不作受理。此乃本园门票售卖条款之一。"
+        },
+        {
+          "text": "## 补充说明\n6、请留意:请小心保管此门票,切勿损坏或弄湿,特别是入场时必须扫描的二维码。此门票一经修改或损毁即作废。阁下在入场当日可能须要出示适当身份证明文件。"
+        }
+      ],
+      "accepted_article_url": true
+    }
+  ]
+}

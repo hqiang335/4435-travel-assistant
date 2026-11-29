@@ -1,0 +1,2389 @@
+{
+  "case": "G01",
+  "sent": "2026-11-28T14:35:31.060Z",
+  "settled": "2026-11-28T14:35:50.834Z",
+  "elapsed_ms": 19033,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "北京",
+    "answer_kind": "guide",
+    "topics": [
+      "颐和园半天省力游览路线",
+      "颐和园最值得看的两处景点",
+      "步行半小时可休息的节奏安排"
+    ],
+    "requested_count": 2,
+    "intent": "place",
+    "day": 1,
+    "anchor": "颐和园",
+    "kinds": [
+      "visit"
+    ],
+    "scope": "inside",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "new_place": null,
+    "first_stop": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "带爸爸半天游颐和园，他走半小时就想歇会儿，只想看最值得的两处，怎么走省力？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 79,
+    "gaps": [],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0iiv1i-lh53b-web-1",
+        "label": "最新公告_颐和园官网_颐和园官网",
+        "provider": "summerpalace.net.cn",
+        "url": "https://summerpalace.net.cn/noticelist.html",
+        "checked_at": "2026-11-28T14:35:40.853Z",
+        "published_at": null,
+        "entity_name": "颐和园",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "fetch",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        },
+        "research_subject": "颐和园"
+      },
+      {
+        "id": "web-mx0iiv1i-lh53b-web-2",
+        "label": "颐和园官网",
+        "provider": "summerpalace.net.cn",
+        "url": "https://summerpalace.net.cn/home.html",
+        "checked_at": "2026-11-28T14:35:40.890Z",
+        "published_at": null,
+        "entity_name": "颐和园",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        },
+        "research_subject": "颐和园"
+      },
+      {
+        "id": "web-mx0iiv1i-lh53b-web-3",
+        "label": "颐和园",
+        "provider": "summerpalace.net.cn",
+        "url": "https://summerpalace.net.cn/noticelist/p/1.html",
+        "checked_at": "2026-11-28T14:35:40.891Z",
+        "published_at": null,
+        "entity_name": "颐和园",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        },
+        "research_subject": "颐和园"
+      }
+    ],
+    "research_reason": "venue_verification",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 8010,
+      "completion_tokens": 770,
+      "total_tokens": 8780,
+      "prompt_tokens_details": {
+        "cached_tokens": 2048
+      },
+      "prompt_cache_hit_tokens": 2048,
+      "prompt_cache_miss_tokens": 5962
+    },
+    "milliseconds": 9566,
+    "composition_milliseconds": 5104,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "service_availability",
+        "decision_sensitive_claims",
+        "missing_citations"
+      ],
+      "model_calls": 1,
+      "milliseconds": 4461,
+      "reviewed_paragraphs": 5,
+      "total_paragraphs": 8,
+      "edited_paragraphs": 4,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 6898,
+        "completion_tokens": 1002,
+        "total_tokens": 7900,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 5746
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 65,
+      "selected": 57,
+      "irrelevant": 2,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 8010,
+          "completion_tokens": 770,
+          "total_tokens": 8780,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 5962
+        },
+        "milliseconds": 9566,
+        "composition_milliseconds": 5104,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "service_availability",
+            "decision_sensitive_claims",
+            "missing_citations"
+          ],
+          "model_calls": 1,
+          "milliseconds": 4461,
+          "reviewed_paragraphs": 5,
+          "total_paragraphs": 8,
+          "edited_paragraphs": 4,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 6898,
+            "completion_tokens": 1002,
+            "total_tokens": 7900,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 5746
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 65,
+          "selected": 57,
+          "irrelevant": 2,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 0,
+      "milliseconds": 1,
+      "status": "ok",
+      "providers": [
+        "flyai"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 2,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "complementary_supplier",
+      "start_ms": 2,
+      "milliseconds": 5759,
+      "status": "ok",
+      "provider": "meituan",
+      "reason": "missing_applicable_content"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 5761,
+      "milliseconds": 3,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 6706,
+      "milliseconds": 568,
+      "status": "ok",
+      "reason": "venue_verification",
+      "topics": [
+        "activities",
+        "opening"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 7276,
+      "milliseconds": 4,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 7281,
+      "milliseconds": 9567,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "颐和园 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "record-meituan-t93bcq",
+      "label": "美团生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "web-mx0iiv1i-lh53b-web-1",
+      "label": "最新公告_颐和园官网_颐和园官网",
+      "url": "https://summerpalace.net.cn/noticelist.html",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0iiv1i-lh53b-web-2",
+      "label": "颐和园官网",
+      "url": "https://summerpalace.net.cn/home.html",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0iiv1i-lh53b-web-3",
+      "label": "颐和园",
+      "url": "https://summerpalace.net.cn/noticelist/p/1.html",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "带爸爸逛半天，他走半小时就想歇会儿。只想看最值得的两处，怎么走省力？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "颐和园",
+  "text": "只选长廊和石舫，从新建宫门进出，沿湖步行折返，不依赖游船。12月1日游船已冬季停航，坐船横渡昆明湖的部分当天用不上；长廊沿途座椅密集，可边走边歇，比较贴合走半小时就想休息的节奏。具体开放与票务以园方当天公布为准。[3][2]\n\n两处看点怎么排\n长廊（先走）：700多米彩绘长廊，沿途有靠背木凳可随时坐下歇脚，比较适合需要频繁休息的走法。[2]\n石舫（后到）：沿湖步行前往石舫方向，在石舫一带可远观万寿山和佛香阁，湖景开阔；具体步行距离和体力消耗以现场为准。\n具体走法\n从新建宫门入园，这一侧起步地势平坦，适合长辈。[2]\n沿长廊慢走到码头，每走二三十分钟坐一次，把休息点当作行程的一部分，不赶时间。\n坐船到石舫，看完湖景原路坐船或就近出园，不安排登万寿山、不绕后山，省掉最费腿的一段。\n半天足够两处加休息，全程以大路和码头为主，不走台阶密集的山道。\n关键限制\n\n12月1日游船已停航，坐船省力的部分当天用不上。园方冬季停航提示写明游船项目于11月2日冬季停航，待来年春暖再恢复。[3]\n\n所以当天要把方案改成纯陆路：\n\n长廊慢走、多坐，作为第一处；\n石舫看湖景、看佛香阁远景，作为第二处，走不动就提前折返，不要强求两点都到；\n园内可考虑租轮椅或乘电瓶车代步，但运营情况需入园时现场问清。[2]\n\n当天是周二，不涉及园中园周一闭园的情况；不过佛香阁等园中园另有时段限制，这条短线不必进去。[4]\n\n12月北京湖面风大、气温低，给爸爸备好厚外套、帽子和手套，把休息点选在背风处。[2]\n\n票价和60岁以上入园政策请以园方售票口或官方购票渠道当天公布为准。[1]",
+  "links": [
+    {
+      "title": "查看依据 3：最新公告_颐和园官网_颐和园官网",
+      "href": "https://summerpalace.net.cn/noticelist.html"
+    },
+    {
+      "title": "查看依据 3：最新公告_颐和园官网_颐和园官网",
+      "href": "https://summerpalace.net.cn/noticelist.html"
+    },
+    {
+      "title": "查看依据 4：颐和园官网",
+      "href": "https://summerpalace.net.cn/home.html"
+    },
+    {
+      "title": "查看依据 1：颐和园 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在核对门店与景点资料",
+    "正在核对门店与景点资料",
+    "正在核对具体场馆的开放与展览",
+    "已读 3 篇地点原文",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件"
+  ],
+  "suppliers": [
+    {
+      "provider": "flyai",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "error",
+      "code": "rate_limited",
+      "requests": 1
+    },
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "required_topics": [
+      "features",
+      "itinerary"
+    ],
+    "initial_providers": [
+      "flyai"
+    ],
+    "secondary_provider": "meituan",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": "meituan",
+      "reason": "missing_applicable_content",
+      "topics": [
+        "features",
+        "itinerary"
+      ],
+      "status": "queried",
+      "added_claims": 29
+    }
+  },
+  "gaps": [],
+  "blocks": [
+    {
+      "type": "supplier_advice",
+      "provider": "meituan"
+    }
+  ],
+  "usage": {
+    "input_tokens": 18551,
+    "output_tokens": 2023,
+    "cache_hit_tokens": 4992,
+    "model_calls": 4,
+    "tool_calls": 6,
+    "provider_calls": 1,
+    "web_calls": 3,
+    "supplier_calls": 2
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1124,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2077,
+        "completion_tokens": 171,
+        "total_tokens": 2248,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 541
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "place",
+      "scope": "inside",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "颐和园",
+      "kinds": [
+        "visit"
+      ],
+      "requested_count": 2,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "get_place_details",
+      "input": {
+        "city": "北京",
+        "provider_id": "B000A7O1CU"
+      },
+      "status": "ok",
+      "milliseconds": 1059
+    },
+    {
+      "tool": "supplier_flyai",
+      "input": {
+        "city": "北京",
+        "scope": "place",
+        "topics": [
+          "颐和园半天省力游览路线",
+          "颐和园最值得看的两处景点",
+          "步行半小时可休息的节奏安排"
+        ]
+      },
+      "status": "unavailable",
+      "milliseconds": 1
+    },
+    {
+      "tool": "supplier_meituan",
+      "input": {
+        "city": "北京",
+        "scope": "place",
+        "topics": [
+          "features",
+          "itinerary"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 5759
+    },
+    {
+      "role": "research_editor",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 942,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 1566,
+        "completion_tokens": 80,
+        "total_tokens": 1646,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1310
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "coverage_review",
+      "action": "search",
+      "reason": "12月1日游船是否运营、园内电瓶车与轮椅租借是否可用，以支撑省力路线",
+      "query": "游船 停运 冬季 电瓶车 轮椅 租借"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 372
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "北京 颐和园 游船 停运 冬季 电瓶车 轮椅 租借 官网",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": null,
+      "action": "discard",
+      "reason": "invalid_url"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 147
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://summerpalace.net.cn/noticelist.html",
+      "status": "ok",
+      "body_chars": 1121,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://summerpalace.net.cn/noticelist.html",
+      "entity": "颐和园",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 14
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 184
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://m.ly.com/scenery/booknotice_3023.html?spm0=10004.2003.10758821.2.4.1.1.3023",
+      "status": "ok",
+      "body_chars": 1500,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://m.ly.com/scenery/booknotice_3023.html?spm0=10004.2003.10758821.2.4.1.1.3023",
+      "entity": "颐和园",
+      "action": "discard",
+      "reason": "entity_unbound",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://summerpalace.net.cn/home.html",
+      "entity": "颐和园",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 16
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://summerpalace.net.cn/noticelist/p/1.html",
+      "entity": "颐和园",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 14
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 5101,
+      "first_token_ms": 136,
+      "usage": {
+        "prompt_tokens": 8010,
+        "completion_tokens": 770,
+        "total_tokens": 8780,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 5962
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 4460,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 6898,
+        "completion_tokens": 1002,
+        "total_tokens": 7900,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 5746
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://summerpalace.net.cn/noticelist.html",
+      "destination": "https://summerpalace.net.cn/noticelist.html",
+      "title": "最新公告_颐和园官网_颐和园官网"
+    },
+    {
+      "href": "https://summerpalace.net.cn/home.html",
+      "destination": "https://summerpalace.net.cn/home.html",
+      "title": "颐和园官网"
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B000A7O1CU/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    }
+  ],
+  "clicked": {
+    "href": "https://summerpalace.net.cn/noticelist.html",
+    "destination": "https://summerpalace.net.cn/noticelist.html",
+    "title": "最新公告_颐和园官网_颐和园官网"
+  },
+  "server_evidence": {
+    "question": "带爸爸逛半天，他走半小时就想歇会儿。只想看最值得的两处，怎么走省力？",
+    "city": "北京",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:35:31.436Z",
+    "web": [
+      {
+        "trace": [],
+        "errors": [],
+        "sources": [
+          {
+            "id": "web-mx0iiv1i-lh53b-web-1",
+            "label": "最新公告_颐和园官网_颐和园官网",
+            "provider": "summerpalace.net.cn",
+            "url": "https://summerpalace.net.cn/noticelist.html",
+            "checked_at": "2026-11-28T14:35:40.853Z",
+            "published_at": null,
+            "entity_name": "颐和园",
+            "entity_bound": true,
+            "publisher_type": "web_publisher",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "fetch",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "published",
+              "availability": "not_checked",
+              "source_class": "web_publisher"
+            },
+            "research_subject": "颐和园"
+          },
+          {
+            "id": "web-mx0iiv1i-lh53b-web-2",
+            "label": "颐和园官网",
+            "provider": "summerpalace.net.cn",
+            "url": "https://summerpalace.net.cn/home.html",
+            "checked_at": "2026-11-28T14:35:40.890Z",
+            "published_at": null,
+            "entity_name": "颐和园",
+            "entity_bound": true,
+            "publisher_type": "web_publisher",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "read_content",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "published",
+              "availability": "not_checked",
+              "source_class": "web_publisher"
+            },
+            "research_subject": "颐和园"
+          },
+          {
+            "id": "web-mx0iiv1i-lh53b-web-3",
+            "label": "颐和园",
+            "provider": "summerpalace.net.cn",
+            "url": "https://summerpalace.net.cn/noticelist/p/1.html",
+            "checked_at": "2026-11-28T14:35:40.891Z",
+            "published_at": null,
+            "entity_name": "颐和园",
+            "entity_bound": true,
+            "publisher_type": "web_publisher",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "read_content",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "published",
+              "availability": "not_checked",
+              "source_class": "web_publisher"
+            },
+            "research_subject": "颐和园"
+          }
+        ],
+        "articles": [
+          {
+            "id": "web-mx0iiv1i-lh53b-web-1",
+            "url": "https://summerpalace.net.cn/noticelist.html",
+            "passage": "颐和园\n颐和秋韵・桂香满园|2025北京桂花文化节盛大启幕,十园联动共邀金秋之约\n\n2025-09-23\n\n2025服贸会收官,颐和园邀您继续东方美学之旅!\n\n2025-09-18\n\n2025年服贸会|“公园礼物 乐享空间”惊艳亮相,文创+智能体验一站式打卡!\n\n2025-09-10\n\n1 2\n\n颐和园冬季游船停航提示\n尊敬的市民、游客朋友们: 2026年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月2日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您光临颐和园,泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。...\n\n颐和园冬季游船停航提示\n本届荷花文化节以“花开颐和 惠风‘荷’畅”为主题。以“一池荷风掩御苑,不止芙蕖有古香”为活动主线,活动时间自7月8日启幕持续至8月31日,地点为延赏斋湖、藻鉴堂湖、高钓湖,推出颐和...\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n活动以昆明湖、万寿山为天然舞台倾情表演,与古建湖景相映成趣,引得往来游客纷纷驻足欣赏、摄影留念。现场演员倾情演绎京剧经典剧目《白蛇传》中《游湖》经典选段。优美婉转的唱腔、灵动传神的身段,搭配湖畔水光柳色,戏境与实景浑然一体,极具感染力。表演之余,演员们与现场游...\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-06-19\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-04-29\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n今起开航!颐和园泛舟攻略来啦\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-03-14\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n颐和园第十五届“傲骨幽香”梅花蜡梅迎春文化展开幕\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-02-12\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025年冬季停航提示\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n尊敬的市民、游客朋友们: 2025年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月3日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您来到颐和园泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。 ...\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025-10-27",
+            "evidence_blocks": [
+              {
+                "text": "颐和秋韵・桂香满园|2025北京桂花文化节盛大启幕,十园联动共邀金秋之约\n\n2025-09-23\n\n2025服贸会收官,颐和园邀您继续东方美学之旅!\n\n2025-09-18",
+                "topics": [
+                  "activities",
+                  "opening"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "2025年服贸会|“公园礼物 乐享空间”惊艳亮相,文创+智能体验一站式打卡!\n\n2025-09-10\n\n1 2",
+                "topics": [
+                  "activities",
+                  "opening"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园冬季游船停航提示\n尊敬的市民、游客朋友们: 2026年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月2日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您光临颐和园,泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。...",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园冬季游船停航提示\n本届荷花文化节以“花开颐和 惠风‘荷’畅”为主题。以“一池荷风掩御苑,不止芙蕖有古香”为活动主线,活动时间自7月8日启幕持续至8月31日,地点为延赏斋湖、藻鉴堂湖、高钓湖,推出颐和...",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n活动以昆明湖、万寿山为天然舞台倾情表演,与古建湖景相映成趣,引得往来游客纷纷驻足欣赏、摄影留念。现场演员倾情演绎京剧经典剧目《白蛇传》中《游湖》经典选段。优美婉转的唱腔、灵动传神的身段,搭配湖畔水光柳色,戏境与实景浑然一体,极具感染力。表演之余,演员们与现场游...",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-06-19",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-04-29",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n今起开航!颐和园泛舟攻略来啦",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-03-14",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n颐和园第十五届“傲骨幽香”梅花蜡梅迎春文化展开幕",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-02-12",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025年冬季停航提示",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n尊敬的市民、游客朋友们: 2025年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月3日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您来到颐和园泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。 ...",
+                "topics": [
+                  "opening",
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025-10-27",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              }
+            ]
+          },
+          {
+            "id": "web-mx0iiv1i-lh53b-web-2",
+            "url": "https://summerpalace.net.cn/home.html",
+            "passage": "颐和园\n开放时间\n公园(19:00停止入园)\n\n开放时间\n06:00 — 20:00\n\n开放时间\n园中园(佛香阁、德和园、颐和园博物馆、苏州街)(周一闭园,重点节假日除外)(17:30停止进入)\n\n开放时间\n08:00 — 18:00\n\n养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n08:00 — 18:00\n\n养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n淡季:11月1日-3月31日\n\n养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n公园(18:00停止入园)\n\n养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n06:30 — 19:00\n\n养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n园中园(佛香阁、德和园、颐和园博物馆、苏州街)(周一闭园,重点节假日除外)(16:30停止进入)\n\n养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n08:30 — 17:00\n\n自驾电瓶船\n营业时间:08:30开始售票、16:30停止售票、17:30停止运营。\n\n自驾电瓶船\n航线游览船(大船摆渡航线11条,营业时间:8:30-17:30,随行1.2米以下儿童免票。)\n\n包船服务\n营业时间:8:30-17:30。\n\n包船服务\n船型价格: 小型游览船(开放式画舫,20、30客位),3000元/小时。小型豪华游览船(封闭式画舫,10、12客位),4000元/小时。大型游览船(开放式画舫,75、80、98客位),8000元/小时。\n\n温馨提示\n根据相关规定,遇四级以上大风、大雨等气象预警或突发恶劣天气时,游船将停止运营,请关注颐和园官方微博或门区、码头公告信息。\n\n温馨提示\n请根据游船营业时间,合理安排游览行程;周末、节假日等候时间可能较长,请选择错峰游玩。",
+            "evidence_blocks": [
+              {
+                "text": "开放时间\n公园(19:00停止入园)",
+                "topics": [
+                  "reservation",
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "开放时间\n06:00 — 20:00",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "开放时间\n园中园(佛香阁、德和园、颐和园博物馆、苏州街)(周一闭园,重点节假日除外)(17:30停止进入)",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "开放时间\n08:00 — 18:00",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n08:00 — 18:00",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n淡季:11月1日-3月31日",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "applicable",
+                  "ranges": [
+                    {
+                      "start": "2026-11-01",
+                      "end": "2027-03-31",
+                      "explicit_year": false,
+                      "quote": "11月1日-3月31日"
+                    }
+                  ]
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n公园(18:00停止入园)",
+                "topics": [
+                  "reservation",
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n06:30 — 19:00",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n园中园(佛香阁、德和园、颐和园博物馆、苏州街)(周一闭园,重点节假日除外)(16:30停止进入)",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n08:30 — 17:00",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "自驾电瓶船\n营业时间:08:30开始售票、16:30停止售票、17:30停止运营。",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "自驾电瓶船\n航线游览船(大船摆渡航线11条,营业时间:8:30-17:30,随行1.2米以下儿童免票。)",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "包船服务\n营业时间:8:30-17:30。",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "包船服务\n船型价格: 小型游览船(开放式画舫,20、30客位),3000元/小时。小型豪华游览船(封闭式画舫,10、12客位),4000元/小时。大型游览船(开放式画舫,75、80、98客位),8000元/小时。",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 3000,
+                    "currency": "CNY",
+                    "quote": "包船服务\n船型价格: 小型游览船(开放式画舫,20、30客位),3000元/小时。小型豪华游览船(封闭式画舫,10、12客位),4000元/小时。大型游览船(开放式画舫,75、80、98客位),8000元/小时。",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  },
+                  {
+                    "amount": 4000,
+                    "currency": "CNY",
+                    "quote": "包船服务\n船型价格: 小型游览船(开放式画舫,20、30客位),3000元/小时。小型豪华游览船(封闭式画舫,10、12客位),4000元/小时。大型游览船(开放式画舫,75、80、98客位),8000元/小时。",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  },
+                  {
+                    "amount": 8000,
+                    "currency": "CNY",
+                    "quote": "包船服务\n船型价格: 小型游览船(开放式画舫,20、30客位),3000元/小时。小型豪华游览船(封闭式画舫,10、12客位),4000元/小时。大型游览船(开放式画舫,75、80、98客位),8000元/小时。",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "温馨提示\n根据相关规定,遇四级以上大风、大雨等气象预警或突发恶劣天气时,游船将停止运营,请关注颐和园官方微博或门区、码头公告信息。",
+                "topics": [
+                  "opening",
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "温馨提示\n请根据游船营业时间,合理安排游览行程;周末、节假日等候时间可能较长,请选择错峰游玩。",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              }
+            ]
+          },
+          {
+            "id": "web-mx0iiv1i-lh53b-web-3",
+            "url": "https://summerpalace.net.cn/noticelist/p/1.html",
+            "passage": "颐和园\n颐和秋韵・桂香满园|2025北京桂花文化节盛大启幕,十园联动共邀金秋之约\n\n2025-09-23\n\n2025服贸会收官,颐和园邀您继续东方美学之旅!\n\n2025-09-18\n\n2025年服贸会|“公园礼物 乐享空间”惊艳亮相,文创+智能体验一站式打卡!\n\n2025-09-10\n\n1 2\n\n颐和园冬季游船停航提示\n尊敬的市民、游客朋友们: 2026年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月2日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您光临颐和园,泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。...\n\n颐和园冬季游船停航提示\n本届荷花文化节以“花开颐和 惠风‘荷’畅”为主题。以“一池荷风掩御苑,不止芙蕖有古香”为活动主线,活动时间自7月8日启幕持续至8月31日,地点为延赏斋湖、藻鉴堂湖、高钓湖,推出颐和...\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n活动以昆明湖、万寿山为天然舞台倾情表演,与古建湖景相映成趣,引得往来游客纷纷驻足欣赏、摄影留念。现场演员倾情演绎京剧经典剧目《白蛇传》中《游湖》经典选段。优美婉转的唱腔、灵动传神的身段,搭配湖畔水光柳色,戏境与实景浑然一体,极具感染力。表演之余,演员们与现场游...\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-06-19\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-04-29\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n今起开航!颐和园泛舟攻略来啦\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-03-14\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n颐和园第十五届“傲骨幽香”梅花蜡梅迎春文化展开幕\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-02-12\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025年冬季停航提示\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n尊敬的市民、游客朋友们: 2025年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月3日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您来到颐和园泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。 ...\n\n颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025-10-27",
+            "evidence_blocks": [
+              {
+                "text": "颐和秋韵・桂香满园|2025北京桂花文化节盛大启幕,十园联动共邀金秋之约\n\n2025-09-23\n\n2025服贸会收官,颐和园邀您继续东方美学之旅!\n\n2025-09-18",
+                "topics": [
+                  "activities",
+                  "opening"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "2025年服贸会|“公园礼物 乐享空间”惊艳亮相,文创+智能体验一站式打卡!\n\n2025-09-10\n\n1 2",
+                "topics": [
+                  "activities",
+                  "opening"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园冬季游船停航提示\n尊敬的市民、游客朋友们: 2026年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月2日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您光临颐和园,泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。...",
+                "topics": [
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园冬季游船停航提示\n本届荷花文化节以“花开颐和 惠风‘荷’畅”为主题。以“一池荷风掩御苑,不止芙蕖有古香”为活动主线,活动时间自7月8日启幕持续至8月31日,地点为延赏斋湖、藻鉴堂湖、高钓湖,推出颐和...",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n活动以昆明湖、万寿山为天然舞台倾情表演,与古建湖景相映成趣,引得往来游客纷纷驻足欣赏、摄影留念。现场演员倾情演绎京剧经典剧目《白蛇传》中《游湖》经典选段。优美婉转的唱腔、灵动传神的身段,搭配湖畔水光柳色,戏境与实景浑然一体,极具感染力。表演之余,演员们与现场游...",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-06-19",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-04-29",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n今起开航!颐和园泛舟攻略来啦",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-03-14",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n颐和园第十五届“傲骨幽香”梅花蜡梅迎春文化展开幕",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-02-12",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025年冬季停航提示",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n尊敬的市民、游客朋友们: 2025年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月3日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您来到颐和园泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。 ...",
+                "topics": [
+                  "opening",
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025-10-27",
+                "topics": [
+                  "activities"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [],
+    "primary": {
+      "kept": [
+        {
+          "entity": "颐和园",
+          "field": "name",
+          "value": "颐和园",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "category",
+          "value": "风景名胜;风景名胜;世界遗产",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "address",
+          "value": "新建宫门路19号",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "opening_hours",
+          "value": "1月至3月,11月至12月 周一至周日 06:30-19:00 最晚进入18:00；4月至10月 周一至周日 06:00-20:00 最晚进入19:00",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "phone",
+          "value": "010-62881144",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "颐和园",
+          "field": "name",
+          "value": "颐和园",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "category",
+          "value": "风景名胜;风景名胜;世界遗产",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "address",
+          "value": "新建宫门路19号",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "opening_hours",
+          "value": "1月至3月,11月至12月 周一至周日 06:30-19:00 最晚进入18:00；4月至10月 周一至周日 06:00-20:00 最晚进入19:00",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "phone",
+          "value": "010-62881144",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "考虑到带长辈出行，且天气较冷（0-11度），小团为您安排了一条“少走路、多观景”的省力路线。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 22,
+            "end": 68
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "精选了长廊和石舫两处精华，既能欣赏皇家园林的古典美，又能随时休息，节奏非常舒缓。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 68,
+            "end": 108
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "下面就跟我来一起看看吧！",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 108,
+            "end": 120
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "1、颐和园 4.6分 - 中国现存最大的皇家园林，湖山大气，历史底蕴深厚。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 175,
+            "end": 216
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "2、长廊 - 700米彩绘长廊，沿途座椅密集，可边走边歇，是颐和园最经典的打卡地。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 217,
+            "end": 262
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "3、石舫 - 皇家园林气派十足，乘船直达，省力观湖景，远看佛香阁绝佳。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 263,
+            "end": 302
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "📝 DAY1：皇家园林，湖光山色",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 320,
+            "end": 337
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "上午",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 338,
+            "end": 344
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 346,
+            "end": 377
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "建议从新建宫门入园，这里地势平坦，方便长辈起步。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 378,
+            "end": 402
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "长廊",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 404,
+            "end": 406
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "长廊是颐和园的精华之一，全长700多米，彩绘精美。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 407,
+            "end": 432
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "沿途有密集的靠背木凳，走累了随时可以坐下歇息，挡风遮阳，非常省力。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 432,
+            "end": 465
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "中午",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 466,
+            "end": 472
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "老北京炸酱面",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 474,
+            "end": 508
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "面条劲道爽滑，酱香浓厚，搭配清爽的配菜，咸香适口，是地道的京味主食。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 509,
+            "end": 543
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "下午",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 544,
+            "end": 550
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "石舫",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 552,
+            "end": 582
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "下午可以乘坐游船前往石舫（清晏舫），坐船横渡昆明湖不仅体验感好，还能省下大量环湖步行的体力。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 583,
+            "end": 629
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "石舫由整块巨石打造，皇家气派十足，在此吹着湖风，远观万寿山和佛香阁，景色如同一幅山水画卷。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 629,
+            "end": 674
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "晚餐",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 675,
+            "end": 681
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "北京烤鸭",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 683,
+            "end": 715
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "外酥里嫩，肥而不腻，是来北京必尝的经典美食，为半日游画上圆满句号。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 716,
+            "end": 749
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "1、保暖防风：12月北京气温较低（0-11度），且湖面风大，请务必给长辈准备厚外套、帽子和手套，注意保暖。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 925,
+            "end": 978
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "2、门票购买：颐和园门票及船票可现场购买，60岁以上老年人凭身份证可直接入园，建议提前准备好证件。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 979,
+            "end": 1028
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "3、交通接驳：颐和园面积较大，若长辈体力有限，园内可考虑租用轮椅或乘坐电瓶车代步。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1029,
+            "end": 1070
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "4、游船排队：下午乘船前往石舫时，建议留意游船排队情况，分团队和散客通道，合理安排时间。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1071,
+            "end": 1115
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "🎁 专属优惠已为您准备好！",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1117,
+            "end": 1140
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "👉 省钱券包为您找到 北京 的专属优惠券包，涵盖门票、度假、民宿等品类。",
+          "source_ids": [
+            "record-meituan-t93bcq"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1140,
+            "end": 1205
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和秋韵・桂香满园|2025北京桂花文化节盛大启幕,十园联动共邀金秋之约\n\n2025-09-23\n\n2025服贸会收官,颐和园邀您继续东方美学之旅!\n\n2025-09-18",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "2025年服贸会|“公园礼物 乐享空间”惊艳亮相,文创+智能体验一站式打卡!\n\n2025-09-10\n\n1 2",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 1
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园冬季游船停航提示\n尊敬的市民、游客朋友们: 2026年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月2日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您光临颐和园,泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。...",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 2
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园冬季游船停航提示\n本届荷花文化节以“花开颐和 惠风‘荷’畅”为主题。以“一池荷风掩御苑,不止芙蕖有古香”为活动主线,活动时间自7月8日启幕持续至8月31日,地点为延赏斋湖、藻鉴堂湖、高钓湖,推出颐和...",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 3
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n活动以昆明湖、万寿山为天然舞台倾情表演,与古建湖景相映成趣,引得往来游客纷纷驻足欣赏、摄影留念。现场演员倾情演绎京剧经典剧目《白蛇传》中《游湖》经典选段。优美婉转的唱腔、灵动传神的身段,搭配湖畔水光柳色,戏境与实景浑然一体,极具感染力。表演之余,演员们与现场游...",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 4
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-06-19",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 5
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-04-29",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 6
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n今起开航!颐和园泛舟攻略来啦",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 7
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-03-14",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 8
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n颐和园第十五届“傲骨幽香”梅花蜡梅迎春文化展开幕",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 9
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2026-02-12",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 10
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025年冬季停航提示",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 11
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n尊敬的市民、游客朋友们: 2025年,颐和园游船项目小船(六座仿古电瓶船)、大船(航线摆渡船)将于11月3日冬季停航,感谢大家对游船运营工作的关心、理解和支持。待到来年春暖花开之时,我们将再次真诚邀请您来到颐和园泛舟昆明湖,欣赏湖光山色之美!祝您游览愉快。 ...",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 12
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园开展“颐和有戏・溯源端阳”端午特色文化活动\n2025-10-27",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-1",
+            "web-mx0iiv1i-lh53b-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 13
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "开放时间\n公园(19:00停止入园)",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "开放时间\n06:00 — 20:00",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 1
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "开放时间\n园中园(佛香阁、德和园、颐和园博物馆、苏州街)(周一闭园,重点节假日除外)(17:30停止进入)",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 2
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "开放时间\n08:00 — 18:00",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 3
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n08:00 — 18:00",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 4
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n淡季:11月1日-3月31日",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 5
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n公园(18:00停止入园)",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 6
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n06:30 — 19:00",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 7
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n园中园(佛香阁、德和园、颐和园博物馆、苏州街)(周一闭园,重点节假日除外)(16:30停止进入)",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 8
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落(周一闭馆,重点节假日除外)\n08:30 — 17:00",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 9
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "自驾电瓶船\n营业时间:08:30开始售票、16:30停止售票、17:30停止运营。",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 10
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "自驾电瓶船\n航线游览船(大船摆渡航线11条,营业时间:8:30-17:30,随行1.2米以下儿童免票。)",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 11
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "包船服务\n营业时间:8:30-17:30。",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 12
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "包船服务\n船型价格: 小型游览船(开放式画舫,20、30客位),3000元/小时。小型豪华游览船(封闭式画舫,10、12客位),4000元/小时。大型游览船(开放式画舫,75、80、98客位),8000元/小时。",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 13
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "温馨提示\n根据相关规定,遇四级以上大风、大雨等气象预警或突发恶劣天气时,游船将停止运营,请关注颐和园官方微博或门区、码头公告信息。",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 14
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "温馨提示\n请根据游船营业时间,合理安排游览行程;周末、节假日等候时间可能较长,请选择错峰游玩。",
+          "source_ids": [
+            "web-mx0iiv1i-lh53b-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 15
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "catalog": null
+  }
+}

@@ -1,0 +1,181 @@
+[
+  {
+    "case": "Y03",
+    "sent": "2026-11-29T06:56:55.297Z",
+    "settled": "2026-11-29T06:57:20.891Z",
+    "elapsed_ms": 25253,
+    "question": "我妈想睡到自然醒，我想看日出。她不希望我叫醒她，我们还要一起吃早饭。给一个真的能兼顾两人的办法。",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "深圳之旅",
+    "text": "",
+    "links": [],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在查找合适餐厅",
+      "已找到 25 个同城候选",
+      "正在整理与你的问题相关的答案"
+    ],
+    "usage": {
+      "input_tokens": 9542,
+      "output_tokens": 1740,
+      "cache_hit_tokens": 4992,
+      "model_calls": 4,
+      "tool_calls": 1,
+      "provider_calls": 1,
+      "web_calls": 0,
+      "supplier_calls": 1
+    },
+    "route": "research:itinerary_draft",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1702,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2905,
+          "completion_tokens": 183,
+          "total_tokens": 3088,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 473
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "draft",
+        "scope": "city",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": null,
+        "kinds": [],
+        "requested_count": null,
+        "single_adult_admission": false
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/place/text",
+        "params": {
+          "city_limit": "true",
+          "keywords": "景点",
+          "page_num": "1",
+          "page_size": "25",
+          "region": "深圳",
+          "show_fields": "business,children,indoor,navi,photos",
+          "types": "110000|140000"
+        },
+        "attempt": 1
+      },
+      {
+        "stage": "map_read",
+        "state": "upstream_result",
+        "path": "/v5/place/text",
+        "params": {
+          "city_limit": "true",
+          "keywords": "景点",
+          "page_num": "1",
+          "page_size": "25",
+          "region": "深圳",
+          "show_fields": "business,children,indoor,navi,photos",
+          "types": "110000|140000"
+        },
+        "attempt": 1,
+        "infocode": "10000"
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "深圳",
+          "scope": "city",
+          "topics": [
+            "看日出与自然醒并行安排",
+            "早餐会合",
+            "itinerary"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 13005
+      },
+      {
+        "role": "research_editor",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 670,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1160,
+          "completion_tokens": 5,
+          "total_tokens": 1165,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 776
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 5903,
+        "first_token_ms": 421,
+        "usage": {
+          "prompt_tokens": 4520,
+          "completion_tokens": 765,
+          "total_tokens": 5285,
+          "prompt_tokens_details": {
+            "cached_tokens": 2176
+          },
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 2344
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "structured_output_retry",
+        "role": "researcher",
+        "reason": "invalid_json"
+      },
+      {
+        "role": "json_format",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 3946,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 957,
+          "completion_tokens": 787,
+          "total_tokens": 1744,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 957
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      }
+    ],
+    "error": "WRITER_OUTPUT_JSON",
+    "ui_map": [],
+    "destinations": [],
+    "links_complete": true,
+    "provider_citations": [],
+    "visible_link_groups": []
+  }
+]

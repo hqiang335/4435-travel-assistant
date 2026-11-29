@@ -1,0 +1,300 @@
+{
+  "id": "xiaohe",
+  "suite": "candidate",
+  "mode": "history",
+  "as_of": "2026-11-18",
+  "visit_date": "2026-11-18",
+  "input": {
+    "question": "票价信息",
+    "scope": {
+      "type": "place",
+      "place_id": "B0FFFWQ8DS",
+      "name": "小河历史文化街区"
+    },
+    "party_size": 2
+  },
+  "city": "杭州",
+  "name": "小河历史文化街区",
+  "started_at": "2026-11-28T05:56:11.803Z",
+  "elapsed_ms": 2,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1,
+      "input": {
+        "query": "小河历史文化街区 2026-11-18 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "count": 5,
+        "need_content": true
+      },
+      "fixture_miss": true,
+      "error": "FROZEN_FIXTURE_MISS",
+      "ms": 0
+    },
+    {
+      "n": 2,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 2,
+      "input": {
+        "query": "小河历史文化街区 杭州 门票 票价 优惠政策 2026-11-18",
+        "count": 5,
+        "need_content": true
+      },
+      "fixture_miss": true,
+      "error": "FROZEN_FIXTURE_MISS",
+      "ms": 0
+    },
+    {
+      "n": 3,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 2,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d29f7b95e23f4a18e0d183f0871542e8fac053355a4d24122e09bf601085bbe6",
+        "visible_context_hash": "112f31a534a8f8a0b85e8a3f81c731f8fc720e08a326bb161cf46a3392be4666",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "fixture_miss": true,
+      "error": "FROZEN_FIXTURE_MISS",
+      "ms": 0
+    }
+  ],
+  "events": [
+    {
+      "phase": "search",
+      "query": "小河历史文化街区 2026-11-18 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "count": 5,
+      "need_content": true,
+      "status": "failed",
+      "error": "FROZEN_FIXTURE_MISS",
+      "milliseconds": 0
+    },
+    {
+      "phase": "search",
+      "query": "小河历史文化街区 杭州 门票 票价 优惠政策 2026-11-18",
+      "count": 5,
+      "need_content": true,
+      "status": "failed",
+      "error": "FROZEN_FIXTURE_MISS",
+      "milliseconds": 0
+    }
+  ],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 0,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 1,
+      "milliseconds": 1,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 2,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 2,
+      "milliseconds": 0,
+      "status": "WRITER_TRANSPORT"
+    }
+  ],
+  "fixture_misses": [
+    {
+      "kind": "web",
+      "tool": "search",
+      "query": "小河历史文化街区 2026-11-18 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "url": "https://api.deepseek.com/v1/tools/search"
+    },
+    {
+      "kind": "web",
+      "tool": "search",
+      "query": "小河历史文化街区 杭州 门票 票价 优惠政策 2026-11-18",
+      "url": "https://api.deepseek.com/v1/tools/search"
+    },
+    {
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions"
+    }
+  ],
+  "raw_archive_answer": "目前没有查到小河历史文化街区在2026年11月18日（周三）的适用票价或是否需要购票的官方信息；现有资料只提供了该地为4.7分景点，没有门票和入场项目字段。[amap-place]\n\n### 注意事项\n- 门票与入场项目尚未确认，不宜先假定为免费或开放式：建议当天到现场入口或游客服务点确认是否免费、是否有单独收费的展馆或体验项目。\n- 由于未找到可引用的票价来源，不列具体价格，也不按2人计算总价；如现场分收费与免费区域，以入口公示为准。",
+  "error": {
+    "message": "旅行助手暂时无法完成回答，已取得的资料保留。",
+    "code": "WRITER_TRANSPORT",
+    "trace": [
+      {
+        "stage": "ticket_scope",
+        "entity": "小河历史文化街区",
+        "visit_date": "2026-11-18",
+        "date_source": "itinerary",
+        "as_of_date": "2026-11-18",
+        "map": "deferred"
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 0,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 0
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 0
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 1,
+        "milliseconds": 1,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 2,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "milliseconds": 0,
+        "first_token_ms": null,
+        "status": "failed",
+        "code": "Error"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 2,
+        "milliseconds": 0,
+        "status": "WRITER_TRANSPORT"
+      }
+    ]
+  },
+  "writer_inputs": [
+    {
+      "question": "票价信息",
+      "visit_date": "2026-11-18",
+      "source_ids": [],
+      "evidence_groups": {
+        "total": 0,
+        "selected": 0,
+        "irrelevant": 0,
+        "expired": 0
+      },
+      "context_keys": [
+        "question",
+        "city",
+        "visit_date",
+        "party_size",
+        "intent",
+        "answer_kind",
+        "scope",
+        "topics",
+        "budget",
+        "kinds",
+        "keyword",
+        "exclude_terms",
+        "exclude_ids",
+        "excluded_places",
+        "preferences",
+        "history",
+        "as_of_date",
+        "response_focus",
+        "target",
+        "candidates",
+        "evidence_groups",
+        "fact_constraints",
+        "unresolved",
+        "sources",
+        "citation_sources",
+        "evidence_version",
+        "material_selection",
+        "answer_contract"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": []
+    },
+    {
+      "phase": "final",
+      "claims": [],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": []
+    }
+  ],
+  "catalogs": [
+    {
+      "place": "小河历史文化街区",
+      "entries": [],
+      "visit_date": "2026-11-18",
+      "audit": []
+    }
+  ],
+  "articles": [],
+  "diagnostics": []
+}

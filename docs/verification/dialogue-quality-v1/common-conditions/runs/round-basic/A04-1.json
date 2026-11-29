@@ -1,0 +1,174 @@
+{
+  "case": "A04",
+  "sent": "2026-11-28T14:40:17.371Z",
+  "settled": "2026-11-28T14:40:20.179Z",
+  "elapsed_ms": 2187,
+  "task": {
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "成都",
+    "topics": [
+      "地铁乘车路线"
+    ],
+    "intent": "navigate",
+    "day": 1,
+    "kinds": [
+      "visit"
+    ],
+    "scope": "nearby",
+    "keyword": "",
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": "成都东站",
+    "destination": "春熙路",
+    "mode": "subway",
+    "operation": "reorder",
+    "resolved_question": "从成都东站到春熙路，坐地铁怎么走？"
+  },
+  "research": null,
+  "sources": [
+    {
+      "id": "route",
+      "label": "高德路线 · 2026-12-01",
+      "url": "https://uri.amap.com/navigation?from=104.140357%2C30.629330%2C%E6%88%90%E9%83%BD%E4%B8%9C%E5%AE%A2%E7%AB%99%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to=104.080019%2C30.653389%2C%E6%98%A5%E7%86%99%E8%B7%AF%28%E5%9C%B0%E9%93%81%E7%AB%99%29&mode=bus&src=manxing&coordinate=gaode&callnative=0"
+    }
+  ],
+  "question": "从成都东站到春熙路，坐地铁怎么走？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "成都之旅",
+  "text": "从成都东客站(地铁站)到春熙路(地铁站)约 16 分钟。\n在成都东客站上车，地铁2号线(龙泉驿--犀浦)，往犀浦方向，到春熙路下车\n乘车段无需换乘。",
+  "links": [],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "已核对起终点与路线"
+  ],
+  "blocks": [
+    {
+      "type": "route"
+    }
+  ],
+  "usage": {
+    "input_tokens": 4510,
+    "output_tokens": 75,
+    "cache_hit_tokens": 2816,
+    "model_calls": 3,
+    "tool_calls": 3,
+    "provider_calls": 3,
+    "web_calls": 0,
+    "supplier_calls": 0
+  },
+  "route": "standard:navigation",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 515,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2588,
+        "completion_tokens": 57,
+        "total_tokens": 2645,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 540
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "navigate",
+      "scope": "nearby",
+      "origin": "成都东站",
+      "destination": "春熙路",
+      "mode": "subway",
+      "kinds": [
+        "visit"
+      ],
+      "single_adult_admission": false
+    },
+    {
+      "tool": "resolve_places",
+      "input": {
+        "city": "成都",
+        "text": "成都东站"
+      },
+      "status": "ok",
+      "milliseconds": 200
+    },
+    {
+      "role": "place_resolver",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 682,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 808,
+        "completion_tokens": 9,
+        "total_tokens": 817,
+        "prompt_tokens_details": {
+          "cached_tokens": 640
+        },
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 168
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "tool": "resolve_places",
+      "input": {
+        "city": "成都",
+        "text": "春熙路"
+      },
+      "status": "ok",
+      "milliseconds": 203
+    },
+    {
+      "role": "place_resolver",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 403,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 1114,
+        "completion_tokens": 9,
+        "total_tokens": 1123,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 986
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "tool": "get_routes",
+      "input": {
+        "city": "成都",
+        "city_code": "028",
+        "origin": "104.140357,30.629330",
+        "destination": "104.080019,30.653389",
+        "coordinate_system": "GCJ-02",
+        "mode": "subway",
+        "departure_at": "2026-12-01T09:00:00+08:00"
+      },
+      "status": "ok",
+      "milliseconds": 178
+    }
+  ],
+  "error": null,
+  "destinations": []
+}

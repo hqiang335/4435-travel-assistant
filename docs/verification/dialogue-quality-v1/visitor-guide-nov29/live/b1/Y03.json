@@ -1,0 +1,653 @@
+[
+  {
+    "case": "Y03",
+    "sent": "2026-11-29T07:39:16.981Z",
+    "settled": "2026-11-29T07:40:14.078Z",
+    "elapsed_ms": 56453,
+    "task": {
+      "visitor": {
+        "kind": "coordinate",
+        "search": [
+          "深圳 日出观景点 早起路线",
+          "深圳 海边 日出 早茶 攻略"
+        ],
+        "requirements": [
+          "妈妈想睡到自然醒",
+          "我想看日出",
+          "不希望我叫醒她",
+          "还要一起吃早饭"
+        ],
+        "place": null,
+        "local_details": true
+      },
+      "response_focus": "other",
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "深圳",
+      "topics": [
+        "日出观看安排",
+        "妈妈自然醒的住宿安排",
+        "早餐会合时间与地点"
+      ],
+      "intent": "place",
+      "day": 1,
+      "kinds": [
+        "visit"
+      ],
+      "scope": "nearby",
+      "keyword": "",
+      "exclude_terms": [],
+      "change_choices": false,
+      "mode": "walking",
+      "operation": "reorder",
+      "clarification": null,
+      "resolved_question": "如何兼顾我想看日出和妈妈想睡到自然醒、不被叫醒，之后还能一起吃早饭？"
+    },
+    "evidence": {
+      "claims": 5,
+      "excluded_count": 4
+    },
+    "research": null,
+    "writer": {
+      "presentation": "coordinate"
+    },
+    "sources": [
+      {
+        "id": "record-flyai-glrv4e",
+        "label": "飞猪旅行建议",
+        "url": null,
+        "kind": "supplier_record"
+      }
+    ],
+    "question": "我妈想睡到自然醒，我想看日出。她不希望我叫醒她，我们还要一起吃早饭。给一个真的能兼顾两人的办法。",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "深圳之旅",
+    "text": "你们可以住在大梅沙海边酒店，把看日出和睡到自然醒分成不互相打扰的两件事：你独自从房间走到沙滩或栈道看日出，看完回到酒店附近；妈妈睡到自然醒后联系你，两个人再一起去酒店餐厅吃早饭。关键在于选离海边步行很近、含早餐的酒店，最好入住时就问清早餐几点开始、清晨去海边从哪里走。[1]\n\n早上分开行动，早饭再会合\n你去看日出　建议选大梅沙海滨沙滩或海滨栈道，离海近、看完能很快回酒店。公园正常开放时间是7:00，若日出更早，入住时向酒店确认清晨通往沙滩或栈道的通道；不建议摸黑走有坡度、灯光不明的栈道。[1]\n妈妈自然醒　她不用定闹钟，也不用你叫醒。你出门前把手机调成响铃并确认她能联系到你，等她醒后给你发消息或打电话，再约在酒店餐厅碰面。[1]\n早饭会合　优先订含早餐的酒店，入住时问清早餐开始时间。你看完日出先回酒店洗漱，等妈妈自然醒后一起去餐厅；如果她起得晚，你可以在房间或大堂等，不必催她。[1]\n\n订房时问清两件事　确认酒店步行到海边要多久、早餐几点开；清晨如果公园还没开，向酒店问清最近的可行通道，不要临时绕远路。[1]",
+    "links": [],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在查找场馆的参观服务和办理入口",
+      "正在核对门店与景点资料",
+      "正在核对门店与景点资料",
+      "正在整理给你的建议"
+    ],
+    "suppliers": [
+      {
+        "provider": "meituan",
+        "tool": "consult",
+        "status": "error",
+        "code": "timeout",
+        "requests": 1
+      },
+      {
+        "provider": "flyai",
+        "tool": "consult",
+        "status": "ok",
+        "requests": 1
+      }
+    ],
+    "routing": {
+      "domain": "coordinate",
+      "required_topics": [
+        "妈妈想睡到自然醒",
+        "我想看日出",
+        "不希望我叫醒她",
+        "还要一起吃早饭"
+      ]
+    },
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "provider": "flyai"
+      }
+    ],
+    "usage": {
+      "input_tokens": 15422,
+      "output_tokens": 988,
+      "cache_hit_tokens": 4096,
+      "model_calls": 3,
+      "tool_calls": 8,
+      "provider_calls": 0,
+      "web_calls": 6,
+      "supplier_calls": 2
+    },
+    "route": "visitor:coordinate",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 1032,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3397,
+          "completion_tokens": 139,
+          "total_tokens": 3536,
+          "prompt_tokens_details": {
+            "cached_tokens": 2816
+          },
+          "prompt_cache_hit_tokens": 2816,
+          "prompt_cache_miss_tokens": 581
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "place",
+        "scope": "nearby",
+        "mode": "walking",
+        "kinds": [
+          "visit"
+        ],
+        "single_adult_admission": false
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 387
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 400
+      },
+      {
+        "stage": "visitor_search",
+        "query": "深圳 深圳 日出观景点 早起路线 街区 步行 可中途离开 本地生活",
+        "results": [
+          {
+            "id": "web-1",
+            "title": "五一暴走深圳攻略！从海上日出到赛博夜景，这条山海廊道美到窒息 - 今日头条",
+            "url": "https://www.toutiao.com/article/7500213147597423142/?wid=1792511026547",
+            "chars": 1057
+          },
+          {
+            "id": "web-2",
+            "title": "总要去深圳湾看一场日出吧",
+            "url": "https://mp.weixin.qq.com/s?__biz=MzU0OTg1MTk2NQ==&mid=2247484736&idx=1&sn=6398b483bd408fafdf74b6ec43909b19",
+            "chars": 1246
+          },
+          {
+            "id": "web-3",
+            "title": "美丽新蛇口",
+            "url": "https://www.douban.com/note/876313062/?_i=3582143aHwuICz",
+            "chars": 940
+          },
+          {
+            "id": "web-4",
+            "title": "追着光逛深圳 把海风、日出和晚霞排进秋日行程",
+            "url": "https://meihuamag.com/%e8%bf%bd%e7%9d%80%e5%85%89%e9%80%9b%e6%b7%b1%e5%9c%b3-%e6%8a%8a%e6%b5%b7%e9%a3%8e%e3%80%81%e6%97%a5%e5%87%ba%e5%92%8c%e6%99%9a%e9%9c%9e%e6%8e%92%e8%bf%9b%e7%a7%8b%e6%97%a5%e8%a1%8c%e7%a8%8b/",
+            "chars": 4881
+          },
+          {
+            "id": "web-5",
+            "title": "不用做攻略！深圳5条神仙Citywalk路线｜老街/海景/文艺/山林一站式打卡",
+            "url": "https://mp.weixin.qq.com/s?__biz=Mzg5NjkxNDQyNw==&mid=2247483786&idx=1&sn=0d012911ccc8467a73c033ece5767a0b",
+            "chars": 1117
+          },
+          {
+            "id": "web-6",
+            "title": "深圳城市漫游超全攻略，从现代都市到山海浪漫 - 今日头条",
+            "url": "https://www.toutiao.com/article/7660786218606641710/?wid=1791477036139",
+            "chars": 7111
+          }
+        ]
+      },
+      {
+        "stage": "visitor_search",
+        "query": "深圳 深圳 海边 日出 早茶 攻略 散步 游记 路线 公共交通",
+        "results": [
+          {
+            "id": "web-7",
+            "title": "深圳灣公園｜日落騎行+粵式早茶，人均120治癒半日｜Trip.com 深圳",
+            "url": "https://tw.trip.com/moments/detail/shenzhen-26-142570919/",
+            "chars": 1607
+          },
+          {
+            "id": "web-8",
+            "title": "终于终于来日出剧场看... - 阿群的生活的「此刻」",
+            "url": "https://live.16fan.com/info/636859.html",
+            "chars": 417
+          },
+          {
+            "id": "web-9",
+            "title": "夸克",
+            "url": "https://page.sm.cn/blm/node-page-new-995/index?id=28_9a1d461b348e2797b5177149409e0014&q=%E6%B7%B1%E5%9C%B3%E6%97%85%E6%B8%B8%E6%99%AF%E7%82%B9%E9%81%BF%E9%9B%B7%E6%94%BB%E7%95%A5&title=%E6%B7%B1%E5%9C%B3%E6%97%85%E6%B8%B8%E9%81%BF%E9%9B%B7%E7%AF%87%E6%9A%91%E5%81%87%E5%87%BA%E6%B8%B8%E4%B8%8D%E8%B8%A9%E5%9D%91%E6%94%BB%E7%95%A5&uc_biz_str=qk_enable_gesture%253Atrue%257COPT%253ABACK_BTN_STYLE%25400%257COPT%253AKEEP_SCREEN_ON%25401%257COPT%253AW_PAGE_REFRESH%25400%257COPT%253ASAREA%25400%257COPT%253AIMMERSIVE%25401%257COPT%253ANIGHT_MODE%25400%257COPT%253Aqk_long_clk%25400%257COPT%253APASTE_MENU_DISABLE%25400%257COPT%253AFORCE_USER_SELECT%25400%257COPT%253ATOOLBAR_STYLE%25400%257COPT%253AS_BAR_MODE%25400%257COPT%253AS_KB_DISABLE_ADJUST_SCROLL%25401%257COPT%253AS_KB_ADJUST_FRAME%25401",
+            "chars": 740
+          },
+          {
+            "id": "web-10",
+            "title": "深圳 3 天 2 夜：一场难忘的城市与自然之旅 - 今日头条",
+            "url": "https://www.toutiao.com/article/7456698241854243337/?wid=1792513161015",
+            "chars": 1018
+          },
+          {
+            "id": "web-11",
+            "title": "Shenzhen in 2 days, between the towers and the sea — day by day | Chinaroutemap",
+            "url": "https://chinaroutemap.com/zh/trips/shenzhen-2-days/",
+            "chars": 1349
+          },
+          {
+            "id": "web-12",
+            "title": "深圳旅游攻略，两日懒人逛吃路线，看海打卡市区这样安排不跑空",
+            "url": "https://m.sohu.com/a/1100085796_99962032/?pvid=000115_3w_a&scm=10001.7746_13-119000.0.0-0-0-0-0.0&spm=smpc.channel_354.block3_32_P7Ovbu_1_fd.37.17943755890788hBS9Jk_7746",
+            "chars": 1211
+          }
+        ]
+      },
+      {
+        "role": "visitor_sources",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 2811,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 4384,
+          "completion_tokens": 414,
+          "total_tokens": 4798,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 4256
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "visitor_selection",
+        "selected": [
+          {
+            "id": "web-2",
+            "title": "总要去深圳湾看一场日出吧",
+            "reason": "个人实地看深圳湾日出的记录，含日出剧场草坪、交通与观感，适合判断体验和错峰方式"
+          },
+          {
+            "id": "web-8",
+            "title": "终于终于来日出剧场看... - 阿群的生活的「此刻」",
+            "reason": "个人实测日出剧场到达、停车、厕所、观景平台与看完后附近早茶安排，直接回应不叫醒同伴后一起吃早饭的取舍"
+          },
+          {
+            "id": "web-7",
+            "title": "深圳灣公園｜日落騎行+粵式早茶，人均120治癒半日｜Trip.com 深圳",
+            "reason": "把深圳湾公园海滨绿道与粤式早茶组合成半日行程，含地铁直达和预算，便于衔接看日出后共同早餐"
+          },
+          {
+            "id": "web-4",
+            "title": "追着光逛深圳 把海风、日出和晚霞排进秋日行程",
+            "reason": "有个人观点的路线建议，强调提前半小时到海边、不必固定机位，并明确有适合睡到自然醒者的路线，互补兼顾两人节奏"
+          }
+        ],
+        "discarded": [
+          {
+            "id": "web-1",
+            "title": "五一暴走深圳攻略！从海上日出到赛博夜景，这条山海廊道美到窒息 - 今日头条",
+            "reason": "节庆快讯式暴走攻略，信息混杂且含不适合本问题的特种兵节奏"
+          },
+          {
+            "id": "web-3",
+            "title": "美丽新蛇口",
+            "reason": "主要是蛇口骑行与日落路线，与深圳湾日出后一起吃早饭的核心衔接较弱"
+          },
+          {
+            "id": "web-5",
+            "title": "不用做攻略！深圳5条神仙Citywalk路线｜老街/海景/文艺/山林一站式打卡",
+            "reason": "多路线合集偏互抄式清单，日出仅作为路线端点，缺少对两人节奏的具体取舍"
+          },
+          {
+            "id": "web-6",
+            "title": "深圳城市漫游超全攻略，从现代都市到山海浪漫 - 今日头条",
+            "reason": "三日大攻略，日出仅一笔带过，不能有效解决兼顾两人作息的安排"
+          },
+          {
+            "id": "web-9",
+            "title": "夸克",
+            "reason": "避坑合集内容泛化且来源不明，无针对本问题的可靠细节"
+          },
+          {
+            "id": "web-10",
+            "title": "深圳 3 天 2 夜：一场难忘的城市与自然之旅 - 今日头条",
+            "reason": "三日游攻略把日出日落混写，信息不精确且与本问题核心不匹配"
+          },
+          {
+            "id": "web-11",
+            "title": "Shenzhen in 2 days, between the towers and the sea — day by day | Chinaroutemap",
+            "reason": "两日路线主要写傍晚深圳湾日落，未回应日出与早餐衔接"
+          },
+          {
+            "id": "web-12",
+            "title": "深圳旅游攻略，两日懒人逛吃路线，看海打卡市区这样安排不跑空",
+            "reason": "两日懒人路线偏景点串联，深圳湾只写傍晚看日落，与本问题不符"
+          }
+        ]
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 109
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-2",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzU0OTg1MTk2NQ==&mid=2247484736&idx=1&sn=6398b483bd408fafdf74b6ec43909b19",
+        "title": "总要去深圳湾看一场日出吧",
+        "source": "page",
+        "original_chars": 65,
+        "selected_chars": 65,
+        "index_chars": 1246,
+        "compressed": false,
+        "decision": "保留相关段落",
+        "excerpt": "环境异常\n当前环境异常，完成验证后即可继续访问。\n去验证\n：\n，\n。\n视频\n小程序\n赞\n，轻点两下取消赞\n在看\n，轻点两下取消在看\n检索索引另载：# 总要去深圳湾看一场日出吧\n深圳湾的海，不算漂亮。\n这条海岸线满足N种需求：看海看日出看日落看夜景，在绿油油大草坪上露营聊天睡觉，散步跑步骑行遛娃，以及观鸟。\n去年夏天来深圳，先跟朋友A去了蛇口海上世界，后跟朋友B去了深圳湾公园。\n那时不会想到，一年后我搬来深圳生活，像逛南京的玄武湖一样逛深圳湾。\n那么，就先从日出开始分享吧。\n01.总要去深圳湾看次日出\n七月初，我从罗湖区搬到南山区，离深圳湾不远，一个想法也就悄然冒出——去深圳湾看场日出。\n日出本身不吸引我，海上日出也看过好几次，但小红书老是刷到深圳湾的朝霞，红通通的朝霞，每一帧都美到不可思议的朝霞。\n深圳湾还有个地方叫日出剧场，可以坐在绿油油大草坪上看日出。\n心动。\n八月初某天，夜半醒来睡不着，那就这天去看日出吧。\n打车到日出剧场，十多块钱。\n遇到一个四十岁左右姐姐，从外地来深圳出差，前一晚刚忙完工作，新的一天早上八点就要坐车走，在缝隙里挤出时间，从遥远的龙岗区打车一百多过来深圳湾。\n沿着日出剧场继续走，走到了人才公园。\n这里是后海金融中心，展示着深圳极为现代化的一面。\n我既感受到深圳的多元包容，也感受住房空间的残忍。\n九月上旬某晚，再次睡不着，再次出发看日出。\n告别白胸翡翠，深圳湾的日出，就先看到这里了。"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 134
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-4",
+        "url": "https://meihuamag.com/%e8%bf%bd%e7%9d%80%e5%85%89%e9%80%9b%e6%b7%b1%e5%9c%b3-%e6%8a%8a%e6%b5%b7%e9%a3%8e%e3%80%81%e6%97%a5%e5%87%ba%e5%92%8c%e6%99%9a%e9%9c%9e%e6%8e%92%e8%bf%9b%e7%a7%8b%e6%97%a5%e8%a1%8c%e7%a8%8b/",
+        "title": "追着光逛深圳 把海风、日出和晚霞排进秋日行程",
+        "source": "page",
+        "original_chars": 4881,
+        "selected_chars": 2097,
+        "index_chars": 4881,
+        "compressed": true,
+        "decision": "保留相关段落",
+        "excerpt": "###### 文化专题, 文章\n# 追着光逛深圳 把海风、日出和晚霞排进秋日行程\n撰稿 图片｜Aiden\n十一月来深圳，行李箱里大概还用不上厚外套。\n树是绿的，午后的阳光仍有些晒，海边却已经适合久坐。\n提起深圳，很多人先想到高楼、科技公司和匆忙的上班族。\n对喜欢摄影的我来说，这座城市很适合跟着光线逛：早晨拍海与天际线，白天找建筑里的明暗，傍晚再把时间交给水边。\n这次挑出四条不同方向的路线，有第一次来深圳值得看的城市名片，也有适合多停留一会儿的地方。\n可以选两条排进周末，剩下的留给下一次。\n深圳比地图上看起来更大，少跑几个点，反而容易记住沿途的样子。\n南山-深圳湾人才公园日出金光\n# 在深圳湾 从第一缕光逛到夜色\n路线：深圳湾公园或人才公园—深圳湾文化广场—深圳湾万象城；\n如果愿意为深圳早起一次，我会把这一次留给海边。\n日出前的天空还带着蓝，水面先亮起来，随后云的边缘慢慢染上粉色和橙色。\n深圳湾公园的海岸线很长，不必为了一个机位来回折腾，提前选一段视野开阔、方便抵达的步道，就能安安心心等天亮。\n日出与人才公园的晨光，可以选一个作为起点。\n我的建议是，别等天气软件显示“日出”才出门，至少提前半小时到海边。\n拍完找地方吃早餐，再开始白天的行程，节奏会舒服许多。\n南山-北湾鹭港晚霞\n# 走进文化广场 再等一场深圳湾晚霞\n人才公园附近的深圳湾文化广场，适合把看海的行程继续往里延伸。\n我的照片里，暖色的光从椭圆形开口透出，人的侧影经过其间，原本很大的空间一下有了尺度。\n在这里拍照，我更愿意花时间找一个局部。\n等一个人自然走过，往往比刻意摆姿势耐看。\n室内外区域的开放安排并不完全相同，想看展就先查展讯，只看建筑也可以留出一段从容散步的时间。\n入夜后，附近的深圳湾万象城适合吃饭，也适合顺路再拍几张。\n透光的墙面、来往行人的影子，与远处的高楼放在一起，城市的夜晚便有了层次。\n如果这一天只想看海，可以把傍晚留给北湾鹭港。\n这里是深圳湾公园的一处节点，水面与天际线很适合一起入镜。\n晚霞出现时，粉紫、橙红铺开，倒影把颜色又延续了一遍。\n热闹之外，我更喜欢看建筑和灯光把人影切出来的瞬间：一面发亮的墙，一个经过的身影，就能成一张照片。\n北湾鹭港、欢乐海岸都不必硬接在后海行程末尾，挑一个喜欢的傍晚专门去，才有时间慢慢等光。\n漫游小贴士：深圳湾公园很长，先在地图上选定具体节点，再查交通。\n想拍日出或晚霞，优先考虑云量和能见度；\n海边停留久了，薄外套比想象中有用。\n路线：泰华梧桐村—钟书阁欢乐港湾店—欢乐港湾。\n前海石公园可作为看日落的另一选择。\n宝安这一线，我想先从泰华梧桐村说起。\n名字里有“村”，眼前却是另一种景象：整齐的建筑立面上，植物顺着阳台与廊道垂下来，水面把楼和绿意一起接住。\n建筑的格子规整，植物却各长各的，倒影又把两种秩序轻轻揉在一起。\n遇到光线偏硬的午后，树荫和廊下也比毫无遮挡的海边更适合停留。\n书店也适合当作行程中间的一次休息。\n钟书阁和摩天轮在同一片区，下午到访很合适，可以把阅读、吃饭和海边散步放在一起。\n# 前海的傍晚 留一点时间给海风\n若想换一个更开阔的落日画面，可以考虑前海石公园。\n人物可以很小，成为画面里的一个停顿。\n这条路线适合睡到自然醒的人。\n路线：岗厦北地铁站—布吉基督教堂。\n岗厦北是我很愿意推荐给初来深圳朋友的一站。\n常被称为“深圳之眼”的空间，把来往人群、扶梯和光都收进同一个视野。\n有人经过并不是坏事，行人的大小反而能说明这里有多开阔。\n旅行的第一张深圳建筑照，不一定要专门买票去某个观景台，换乘途中抬一下头，也能拍到很有城市辨识度的画面。\n与其忙着寻找一个“像欧洲”的角度，我更在意它本身的线条，以及深灰立面在天光下细微的颜色。\n漫游小贴士：这条路线是两个建筑点位的串联，跨区路段乘地铁或打车，不是步行线。\n有人的城市，往往比完全清空的建筑更耐看。\n路线：龙华印象汇愈欣书店—大浪时尚小镇玛丝菲尔大厦。\n如果想在旅行中留一个安静的下午，我会选愈欣书店。\n查路线时记得核对“龙华印象汇”这家店，同名门店不一定有相同的空间设计。\n至于晚霞，可以期待，但不必把它当成唯一目的；\n路线：深圳科学技术馆。\n可独立安排，也可根据住宿位置与龙华行程择一衔接。\n喜欢现代建筑，深圳科学技术馆值得单独留时间。\n想进馆看展，半天很容易就过去，不宜再接满一串远处的景点。\n若只想看建筑外观，同样先了解当天周边区域的开放情况，再按自己的兴趣安排停留。\n漫游小贴士：龙华书店、大浪园区和光明科技馆之间都有距离，建议选“书店加园区”或“科技馆半日”作为主行程。\n# 给深圳留一点闲逛的时间\n海边的一道金光、书架上转过去的弧线，或者亮墙前恰好走过的人，都足够让一段行程停下来。\n深圳好看的地方很多，真正让照片有区别的，常常是愿意多等的那几分钟。\n白天仍要防晒，走海边带上水；\n若只有两天，第一次来可以先选深圳湾和欢乐港湾两条，喜欢建筑、书店的人则把其中一天换成龙华或光明。\n这个时候的深圳，很适合把手机暂时收起来，吹吹风，再决定晚饭去哪里吃。\n）\n南山-北湾鹭港晚霞\n检索索引另载：# 追着光逛深圳 把海风、日出和晚霞排进秋日行程\n十一月来深圳，行李箱里大概还用不上厚外套。\n树是绿的，午后的阳光仍有些晒，海边却已经适合久坐。\n这次挑出四条不同方向的路线，有第一次来深圳值得看的城市名片，也有适合多停留一会儿的地方。\n南山-深圳湾人才公园日出金光\n路线：深圳湾公园或人才公园—深圳湾文化广场—深圳湾万象城；\n如果愿意为深圳早起一次，我会把这一次留给海边。\n深圳湾公园的海岸线很长，不必为了一个机位来回折腾，提前选一段视野开阔、方便抵达的步道，就能安安心心等天亮。\n日出与人才公园的晨光，可以选一个作为起点。\n我的建议是，别等天气软件显示“日出”才出门，至少提前半小时到海边。\n等一个人自然走过，往往比刻意摆姿势耐看。\n透光的墙面、来往行人的影子，与远处的高楼放在一起，城市的夜晚便有了层次。\n这里是深圳湾公园的一处节点，水面与天际线很适合一起入镜。\n钟书阁和摩天轮在同一片区，下午到访很合适，可以把阅读、吃饭和海边散步放在一起。\n这条路线适合睡到自然醒的人。\n常被称为“深圳之眼”的空间，把来往人群、扶梯和光都收进同一个视野。\n旅行的第一张深圳建筑照，不一定要专门买票去某个观景台，换乘途中抬一下头，也能拍到很有城市辨识度的画面。\n路线：深圳科学技术馆。\n）"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 459
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-7",
+        "url": "https://tw.trip.com/moments/detail/shenzhen-26-142570919/",
+        "title": "深圳灣公園｜日落騎行+粵式早茶，人均120治癒半日｜Trip.com 深圳",
+        "source": "page",
+        "original_chars": 1607,
+        "selected_chars": 1607,
+        "index_chars": 1607,
+        "compressed": false,
+        "decision": "保留相关段落",
+        "excerpt": "深圳灣公園｜日落騎行+粵式早茶，人均120治癒半日\n\nRYLEIGH MALDONADO分享的 深圳灣公園 Trip Moment\n\n30 天前發布，幫助了 153 位旅客的旅程\n\n8 位旅客與此 Trip Moment 互動，提供更多真實反饋\n\n還有另外 755 篇關於 深圳灣公園 的 Trip Moment，可為您的旅程提供更多參考\n\n2026.9.20 深圳灣公園即時旅遊資訊\n\n今日天氣：26~33℃\n\n今日營業狀態：今天已休園 | 明日06:00–23:00 營業 (於 23:00 停止入場)\n\n點評分：4.6/5 | 535 評論 | 免費入場 | 2864位旅客感興趣\n\n在深圳,不用花錢、不用遠行,就能擁有滿分治癒感的地方,我首推深圳灣公園!地鐵直達、全程免費、騎行散步兩相宜,再搭配一頓地道粵式早茶,人均只要120,打工人半日放鬆直接拉滿,不管是週末放空還是下班散心都超合適! 交通真的巨方便,直接坐地鐵9號線到深圳灣公園站或紅樹林站,出站就是濱海綠道入口,完全不用繞路、不用打車,對公共交通出行黨超級友好。 一進公園就被開闊的海景治癒,整條15公里超長濱海綠道平緩無坡,騎共享單車完全不費力,共享單車前半小時還免費,只要控制好時間,騎行等於零花費! 推薦路線:紅樹林濕地→深圳灣跨海大橋→春筍大廈→運動公園,一路吹著鹹鹹的海風,左邊是茂密的紅樹林濕地,右邊是一望無際的深圳灣,視野超開闊。 秋冬季節來還能偶遇成群的黑臉琵鷺、白鷺,它們在灘塗休憩覓食,是城市裡難得一見的自然野趣,帶個望遠鏡能看得更清楚。 最不能錯過的就是傍晚日落,最佳時間17:00-18:00,夕陽把整片海面染成溫柔的橘子海,橘紅、金黃、淡粉層層漸變,深圳灣跨海大橋、後海春筍大廈在落日餘暉裡格外好看,隨手一拍都是壁紙級大片,不用濾鏡就超美。 逛累了餓了,直接去公園附近的蘩樓吃地道粵式早茶,老牌茶樓味道超正宗,人均60就能吃到撐! 必點菜單給你們列好: ✅ 蝦餃皇:皮薄到透光,每隻都包著整顆大蝦仁,Q彈爆汁 ✅ 豉汁鳳爪:蒸得軟糯脫骨,醬汁濃郁,一抿就化 ✅ 脆皮紅米腸:外層爽滑、中層酥脆、內裡鮮蝦,三重口感超絕 ✅ 紫金醬蒸排骨:鮮嫩脫骨,搭配芋頭吸滿湯汁,香到舔盤 一頓茶點下肚,疲憊直接消散,幸福感直接拉滿。 💰 人均消費明細(實測) · 騎行:共享單車半小時內免費 · 粵式早茶:60元/人 · 地鐵往返:20元/人 合計:120元/人 ✨ 實用遊玩Tips 1. 騎行建議輕裝上陣,穿舒適的鞋子,海邊風大可以帶件薄外套 2. 日落機位首選深圳灣大橋旁的觀景台,拍海景+城市建築同框超出片 3. 觀鳥請保持安靜,不要投喂、不要驚擾候鳥,文明觀景 4. 早茶避開飯點高峰,不用排隊,入座即吃更省心 5. 公園全程免費開放,無門票,草坪可以野餐(記得帶走垃圾)\n\n發佈日期：3 月 4 日\n\n2 人按讚\n\n4 留言\n\n查看原文\n\n5 月 7 日\n\n0\n\n顯示更多\n\n提交\n\n2\n\n於這篇Moment中提及\n\n顯示更多\n\n相關貼文\n\n深圳前海華僑城瑞吉飯店\n\n雲端瞰海·瑞吉酒店必住\n\n深圳很好，但不會二刷，9月出行真實攻略\n\nthalassia_7689\n\n深圳灣公園-日齣劇場\n\n深圳灣日出劇場｜0元看海上日出｜精簡攻略\n\n深圳山海城三日漫遊攻略\n\n深圳旅遊攻略｜山海城一站式漫遊\n\n仙湖植物園\n\n秘密深圳： 7個不是所有遊客都知道的地方\n\n深圳南山太子灣美高梅飯店\n\n深圳奢華酒店必住\n\n海上世界\n\n深圳8天深度遊攻略！人均4800元玩轉特區\n\n弘法寺\n\n帶老人孩子遊深圳｜10個必去景點慢遊不趕路\n\n刚从深圳回来,连夜做\n\n香港會議展覽中心\n\n香港國慶維多利亞港煙火秀 | 深圳完整指南\n\n海上世界\n\n深圳6日遊攻略看完直接抄作業\n\nWard_~Violet\n\n更多推薦\n\n熱門 Trip Moments\n检索索引另载：深圳灣公園｜日落騎行+粵式早茶，人均120治癒半日\n2026.9.20 深圳灣公園即時旅遊資訊\n在深圳,不用花錢、不用遠行,就能擁有滿分治癒感的地方,我首推深圳灣公園!地鐵直達、全程免費、騎行散步兩相宜,再搭配一頓地道粵式早茶,人均只要120,打工人半日放鬆直接拉滿,不管是週末放空還是下班散心都超合適! 交通真的巨方便,直接坐地鐵9號線到深圳灣公園站或紅樹林站,出站就是濱海綠道入口,完全不用繞路、不用打車,對公共交通出行黨超級友好。\n💰 人均消費明細(實測) · 騎行:共享單車半小時內免費 · 粵式早茶:60元/人 · 地鐵往返:20元/人 合計:120元/人 ✨ 實用遊玩Tips 1. 騎行建議輕裝上陣,穿舒適的鞋子,海邊風大可以帶件薄外套 2. 日落機位首選深圳灣大橋旁的觀景台,拍海景+城市建築同框超出片 3. 觀鳥請保持安靜,不要投喂、不要驚擾候鳥,文明觀景 4. 早茶避開飯點高峰,不用排隊,入座即吃更省心 5. 公園全程免費開放,無門票,草坪可以野餐(記得帶走垃圾)\n深圳很好，但不會二刷，9月出行真實攻略\n深圳灣日出劇場｜0元看海上日出｜精簡攻略\n深圳山海城三日漫遊攻略\n深圳旅遊攻略｜山海城一站式漫遊\n深圳8天深度遊攻略！\n深圳6日遊攻略看完直接抄作業"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "unavailable",
+        "milliseconds": 652
+      },
+      {
+        "stage": "visitor_web",
+        "operation": "fetch",
+        "url": "https://live.16fan.com/info/636859.html",
+        "status": "unavailable",
+        "code": "HTTP_404"
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-8",
+        "url": "https://live.16fan.com/info/636859.html",
+        "title": "终于终于来日出剧场看... - 阿群的生活的「此刻」",
+        "source": "search",
+        "original_chars": 417,
+        "selected_chars": 417,
+        "index_chars": 417,
+        "compressed": false,
+        "decision": "保留相关段落",
+        "excerpt": "- 阿群的生活 2025-11-24 12:19 凌晨4点，关于我起床去深圳湾日出剧场看日出终于终于来日出剧场看一场日出了～\n早晨4点起床的在看到日出的这一刻值了！！太美太宁静了，大家真的可以冲一次～\n📍深圳湾日出剧场5号停车场（这里下车步行1分钟就有公共厕所，继续上楼梯步行2分钟左右就到了观景平台，很方便\n🅿️自驾导航5号停车场记得提前在“i深圳”预约，早上6:00-8:30免费\n✅每天日出时间有一点小区别大家提前看好，尽量提前1h到，观景平台有出租露营椅、野餐垫的，大家可以自己带，旁边也有淀粉肠卖7/根，不好吃别买～\n（欣赏日出结束，很推荐大家在旁边扫个单车骑行海滨栈道，风景一绝，骑行结束可以去附近吃个早茶，我们是在深圳湾宝能太古城的蘩楼吃的，9:30到的没有排队）\n🦋祝大家游玩快乐~\n\n提交反馈\n\n联系方式（选填）:\n\n用微信扫描此二维码即可联系16番\n\n在微信中搜索“baume002”也可找到我们\n\n微信反馈"
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "深圳",
+          "scope": "place",
+          "topics": [
+            "coordinate"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 13131
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "深圳",
+          "scope": "place",
+          "topics": [
+            "coordinate"
+          ]
+        },
+        "status": "unavailable",
+        "milliseconds": 52011
+      },
+      {
+        "role": "visitor_answer",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 3399,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 7641,
+          "completion_tokens": 435,
+          "total_tokens": 8076,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 6489
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "visitor_answer",
+        "kind": "coordinate",
+        "decisions": [
+          {
+            "id": "web-2",
+            "source": "page",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "web-8",
+            "source": "search",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "web-7",
+            "source": "page",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "web-4",
+            "source": "page",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "record-flyai-glrv4e",
+            "source": "supplier",
+            "decision": "用于正文"
+          }
+        ]
+      }
+    ],
+    "error": null,
+    "ui_map": [],
+    "destinations": [
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1oNL5A",
+        "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D1f573cbdd0aa12718111508a2e662848___null___ea89ee883f271795f0d3b84e649bdf35___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D70697020%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_70697020&uuid=1f573cbdd0aa12718111508a2e662848",
+        "title": "登录",
+        "captured_at": "2026-11-29T07:40:15.578Z",
+        "visible_head": "网站无障碍\n \"登录页面\"改进建议",
+        "visible_tail": "",
+        "visible_length": 18,
+        "omitted_chars": 0,
+        "viewport_image": "Y03-1-link-1.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2jGY0H",
+        "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3Dd7ef7371003aafaa11667b5e7eadeb62___null___a1a8027a5e6ee3b812bbd9aeaf802fac___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D10054299%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_10054299&uuid=d7ef7371003aafaa11667b5e7eadeb62",
+        "title": "登录",
+        "captured_at": "2026-11-29T07:40:16.038Z",
+        "visible_head": "网站无障碍\n \"登录页面\"改进建议\n密码登录短信登录\n阿里企业购登录 >\n忘记密码\n登录\n忘记账号\n免费注册\n*\n已阅读并同意以下协议淘宝平台服务协议、隐私权政策、法律声明、支付宝及客户端服务协议\n手机扫码登录\n\n打开\n淘宝APP—点击左上角扫一扫\n\n怎么扫码登录?",
+        "visible_tail": "",
+        "visible_length": 134,
+        "omitted_chars": 0,
+        "viewport_image": "Y03-1-link-2.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0LnDfG",
+        "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D2b72dcc9342af3ee9078ce2f02aad17b___null___f72d4cf40837778513ec3a4c70bd4bdb___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D10051567%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_10051567&uuid=2b72dcc9342af3ee9078ce2f02aad17b",
+        "title": "登录",
+        "captured_at": "2026-11-29T07:40:16.638Z",
+        "visible_head": "网站无障碍\n \"登录页面\"改进建议",
+        "visible_tail": "",
+        "visible_length": 18,
+        "omitted_chars": 0,
+        "viewport_image": "Y03-1-link-3.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1gZwTA",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=8676&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_8676&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T07:40:17.238Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y03-1-link-4.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3OUkiM",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=193308293&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_193308293&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T07:40:17.671Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y03-1-link-5.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [
+      {
+        "id": "record-flyai-glrv4e",
+        "opened": true,
+        "provider": "查看飞猪提供的建议",
+        "text": "先说结论：这个方案能真正兼顾你们两人核心思路：把「看日出」和「睡到自然醒」拆成两件互不打扰的事，再用「一起吃早饭」把你们重新聚到一起。具体做法是：住在大梅沙海边、紧挨沙滩的酒店，这样：你想看日出：自己一个人起床，从房间走到沙滩，步行 2–5 分钟就能到，不用叫醒妈妈，也不用离开她太远；妈妈睡到自然醒：她一个人在房间里睡，没人打扰，也不用担心你出门在外；一起吃早饭：你看完日出回到酒店，正好赶上酒店早餐时段，等妈妈自然醒后一起去餐厅。关键在于，日出点就在酒店门口，而不是需要早起赶车去的远处景点。这是整个方案能成立的前提。精选推荐（基于飞猪搜索结果）深圳大梅沙希尔顿欢朋酒店亮点：距大梅沙海滨公园仅 0.2 公里，酒店就在地铁 8 号线大梅沙站 D 出口，2022 年装修，有海景房；含中西餐厅，提供热早餐推荐理由：这是最贴合你们需求的一家：出酒店走几步就到沙滩，你看完日出回房，妈妈也基本自然醒了，再一起去酒店餐厅吃早饭；全程不用打车，也不用赶时间权衡：高档档位，不是豪华度假村，设施相对基础（无泳池），海景房需在预订时明确选择深圳大梅沙京基洲际度假酒店亮点：迈出酒店即到两公里金色沙滩，432 间客房，4 间餐厅及酒吧，6 个室内外泳池，洲际行政俱乐部推荐理由：如果预算宽松、想让妈妈住得更舒适，这家是首选：沙滩就在门口，早餐选择多、品质高，看完日出回来吃早饭的体验最好权衡：豪华档，价格偏高；度假村体量大，餐厅人多，建议提前确认早餐时段深圳大梅沙京基海湾大酒店亮点：距大梅沙海滨公园 0.7 公里，有专享海滩、室内恒温泳池、园景泳池，中、西、日式餐厅齐全推荐理由：性价比与舒适度的折中选项，早餐品类丰富，适合妈妈慢慢吃、不赶时间权衡：2016 年装修，房间略旧；到沙滩需步行约 10 分钟，比前两家稍远配套地点（用于安排行程）大梅沙海滨公园亮点：7:00–22:00 开放，沙滩宽阔，有太阳广场、阳光走廊，配套餐饮与冲凉寄存推荐理由：这是你看日出的最佳地点：从上述酒店步行 2–10 分钟即到，看完直接回房，完全不打扰妈妈权衡：公园 7:00 才正式开放，日出更早时需从酒店沙滩侧或海滨栈道进入，建议入住时向酒店确认清晨通道大梅沙海滨栈道亮点：全长约 1 公里，依山傍海，有悬桥与观景平台，全天免费开放推荐理由：全天开放，不受公园开放时间限制；如果日出早于 7:00，这里是最稳妥的观日出路线权衡：栈道有一定坡度，清晨光线暗，注意脚下安全一个可直接照做的早晨时间线时间你妈妈日出前 30 分钟轻手轻脚起床，独自去沙滩或栈道继续睡，不被打扰日出时在沙滩看日出、拍照自然醒日出后走回酒店，洗漱洗漱、慢慢收拾早餐时段两人在酒店餐厅会合，一起吃早饭同左需要你确认或权衡的点具体日期未定：深圳冬季日出约 6:50–7:05，夏季约 5:40–5:55。如果是夏季，日出很早，建议选离沙滩最近的酒店（希尔顿欢朋或京基洲际），把步行时间压到最短。早餐时段：各酒店早餐开始时间不同，建议入住时确认，以免你看完日出回来还要等餐厅开门。房型：想看海景、方便判断日出时间，建议选海景房；但海景房通常价格更高。天气：阴天或雨天看不到日出，出发前请查当日天气。以上信息均基于飞猪搜索结果，仅供行程规划参考；价格、房态与早餐时段请以实际预订页面为准。本回复不涉及任何预订、下单或付款操作。"
+      }
+    ],
+    "visible_link_groups": [
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1oNL5A",
+        "title": "深圳大梅沙希尔顿欢朋酒店",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2jGY0H",
+        "title": "深圳大梅沙京基洲际度假酒店",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0LnDfG",
+        "title": "深圳大梅沙京基海湾大酒店",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1gZwTA",
+        "title": "大梅沙海滨公园",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3OUkiM",
+        "title": "大梅沙海滨栈道",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1oNL5A",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2jGY0H",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0LnDfG",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1gZwTA",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3OUkiM",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "supplier",
+      "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1oNL5A",
+      "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D1f573cbdd0aa12718111508a2e662848___null___ea89ee883f271795f0d3b84e649bdf35___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D70697020%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_70697020&uuid=1f573cbdd0aa12718111508a2e662848",
+      "title": "登录",
+      "captured_at": "2026-11-29T07:40:15.578Z",
+      "visible_head": "网站无障碍\n \"登录页面\"改进建议",
+      "visible_tail": "",
+      "visible_length": 18,
+      "omitted_chars": 0,
+      "viewport_image": "Y03-1-link-1.jpg"
+    }
+  }
+]

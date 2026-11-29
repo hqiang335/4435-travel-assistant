@@ -1,0 +1,2324 @@
+{
+  "case": "Y01",
+  "sent": "2026-11-28T14:29:03.702Z",
+  "settled": "2026-11-28T14:29:41.885Z",
+  "elapsed_ms": 37604,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "杭州",
+    "answer_kind": "guide",
+    "topics": [
+      "杭州两天松弛行程",
+      "安静发呆去处",
+      "热闹街区选择",
+      "半天分开活动安排"
+    ],
+    "requested_count": null,
+    "intent": "draft",
+    "day": 1,
+    "anchor": null,
+    "kinds": [],
+    "scope": "city",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "为两人设计杭州两天不排满的行程，其中半天分开：一人安静发呆，一人逛热闹街区，两侧都有值得去的安排。"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 60,
+    "gaps": [],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0iarfy-r3doj-web-1",
+        "label": "云栖竹径, 遍地的竹林和古树却健在",
+        "provider": "guides.zuzuche.com",
+        "url": "https://guides.zuzuche.com/c/p/10000003/t/0/i/1002399",
+        "checked_at": "2026-11-28T14:29:28.839Z",
+        "published_at": null,
+        "entity_name": "云栖竹径",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        },
+        "research_subject": "云栖竹径"
+      }
+    ],
+    "research_reason": "venue_verification",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 5788,
+      "completion_tokens": 1170,
+      "total_tokens": 6958,
+      "prompt_tokens_details": {
+        "cached_tokens": 2048
+      },
+      "prompt_cache_hit_tokens": 2048,
+      "prompt_cache_miss_tokens": 3740
+    },
+    "milliseconds": 12734,
+    "composition_milliseconds": 6493,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "venue_attribution",
+        "decision_sensitive_claims",
+        "service_availability",
+        "missing_citations"
+      ],
+      "model_calls": 1,
+      "milliseconds": 6240,
+      "reviewed_paragraphs": 10,
+      "total_paragraphs": 14,
+      "edited_paragraphs": 6,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 4835,
+        "completion_tokens": 1896,
+        "total_tokens": 6731,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 4067
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 60,
+      "selected": 24,
+      "irrelevant": 2,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 5788,
+          "completion_tokens": 1170,
+          "total_tokens": 6958,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 3740
+        },
+        "milliseconds": 12734,
+        "composition_milliseconds": 6493,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "venue_attribution",
+            "decision_sensitive_claims",
+            "service_availability",
+            "missing_citations"
+          ],
+          "model_calls": 1,
+          "milliseconds": 6240,
+          "reviewed_paragraphs": 10,
+          "total_paragraphs": 14,
+          "edited_paragraphs": 6,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 4835,
+            "completion_tokens": 1896,
+            "total_tokens": 6731,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 4067
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 60,
+          "selected": 24,
+          "irrelevant": 2,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 771,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 0,
+      "milliseconds": 16319,
+      "status": "ok",
+      "providers": [
+        "flyai"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 16320,
+      "milliseconds": 2,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 17225,
+      "milliseconds": 6426,
+      "status": "ok",
+      "reason": "venue_verification",
+      "topics": [
+        "activities",
+        "opening"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 23653,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "candidate_binding",
+      "start_ms": 23654,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 23654,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 23656,
+      "milliseconds": 12735,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "poi-B023B13L9M",
+      "label": "杭州西湖风景名胜区 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B023B0247C",
+      "label": "杭州西湖风景名胜区-柳浪闻莺 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B023B0247C&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0FFHJTKKP",
+      "label": "钱江世纪公园 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0FFHJTKKP&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B023B07SJZ",
+      "label": "清河坊历史文化特色街区 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B023B015D8",
+      "label": "鼓楼 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B023B015D8&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B023B065OH",
+      "label": "杭州基督教会崇一堂 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B023B065OH&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "record-flyai-z4s62r",
+      "label": "飞猪生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "web-mx0iarfy-r3doj-web-1",
+      "label": "云栖竹径, 遍地的竹林和古树却健在",
+      "url": "https://guides.zuzuche.com/c/p/10000003/t/0/i/1002399",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "我想安静发呆，朋友只想逛热闹街区。杭州两天，有半天可以分开。别排满，帮我们商量一个两边都值得的方案。",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-02",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "杭州之旅",
+  "text": "按“一个主活动+随时可撤”的节奏来安排，杭州两天最适合你们的做法是：一起沿西湖慢走、在清河坊—南宋御街逛吃，另留半天分开——你去安静水边坐着，朋友留在热闹街区，晚上再碰头。12月初杭州早晚偏凉、湿冷，发呆更适合放在有阳光的午后[7]；两天各只安排1个主活动加1个可选活动，剩下留给吃饭、喝茶和随便走走[7]。\n\nDay 1（12月1日，周二）：一起走，先安静后热闹\n上午：苏堤一带慢走1–2小时，走累了可考虑坐环湖游览车代步，不必把整条苏堤走完[7]。西湖风景名胜区24小时开放[1]，早出发人少，适合你进入状态。\n午后：湖边找茶馆或咖啡馆坐约2小时，你发呆，朋友拍照、刷手机，互不打扰[7]。这是当天“安静”的主要落点，不需要再赶第二个景点[7]。\n傍晚到晚上：清河坊历史文化特色街区连逛南宋御街，约3小时，吃小吃、看夜景[7]。这条街区24小时开放[4]，热闹派会逛得比较尽兴；附近的鼓楼开放到21:00，白天一楼09:00–16:30，二楼演出只在周六日、以景区为准[5]，路过看看外观即可，不必专程赶场。\n\n这天节奏松，累了随时回酒店，不补第二个景点[7]。\n\nDay 2：上午同游水岸，下午分开半天\n\n上午：茅家埠或浴鹄湾2小时，选一个即可，安静水岸两个人都能接受，顺便吃顿农家菜[7]。也可以换成柳浪闻莺一带，这里24小时开放[2]，走累了坐下看湖面即可。\n\n下午分开：\n\n安静派（你）：云栖竹径坐1–2小时，或干脆回浴鹄湾、乌龟潭不动[7]。云栖竹径一类景点开放时间尚未确认，下午出发建议留足往返时间[7]；公交103/121/1314路可达只作方向参考[7]。不想折腾的话，留在水边是最省力的选择。\n热闹派（朋友）：继续深逛南宋御街—清河坊，或去武林广场商圈（地铁1/3号线武林广场站）[7]。两处都适合边走边吃，街区本身24小时开放[4]，不必担心关门。\n\n下午两边活动距离不算远，晚上容易碰头[7]。\n\n晚上：武林夜市（16:00后）汇合吃夜宵收尾[7]。有线索称武林夜市16:00–23:00营业，可作碰头点参考，但当天是否出摊尚未确认，建议出发前再核实[7]。\n\n取舍与提醒\n真正“分开”的只有第二天下午半天，其余时间一起走，符合你们“别排满”的要求[7]。\n安静派的关键是“坐着不动”而不是多打卡；如果云栖竹径往返耗时让你紧张，可考虑用浴鹄湾/乌龟潭替代[7]。\n\n如果方便，告诉我你们订的酒店大概在哪一区，我可以把两天的碰头点和交通再收紧一点。",
+  "links": [
+    {
+      "title": "查看依据 1：杭州西湖风景名胜区 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 4：清河坊历史文化特色街区 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 5：鼓楼 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B023B015D8&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 2：杭州西湖风景名胜区-柳浪闻莺 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B023B0247C&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 4：清河坊历史文化特色街区 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在查找合适地点",
+    "已找到 25 个同城候选",
+    "正在核对具体场馆的开放与展览",
+    "已读 1 篇地点原文",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件"
+  ],
+  "suppliers": [
+    {
+      "provider": "flyai",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "required_topics": [
+      "activities",
+      "itinerary"
+    ],
+    "initial_providers": [
+      "flyai"
+    ],
+    "secondary_provider": "meituan",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": null,
+      "reason": "no_complementary_content_gap",
+      "topics": [],
+      "status": "not_needed"
+    }
+  },
+  "gaps": [],
+  "blocks": [
+    {
+      "type": "places",
+      "places": [
+        "杭州西湖风景名胜区",
+        "杭州西湖风景名胜区-柳浪闻莺",
+        "清河坊历史文化特色街区",
+        "鼓楼"
+      ]
+    },
+    {
+      "type": "supplier_advice",
+      "provider": "flyai"
+    }
+  ],
+  "usage": {
+    "input_tokens": 14512,
+    "output_tokens": 3307,
+    "cache_hit_tokens": 4608,
+    "model_calls": 4,
+    "tool_calls": 4,
+    "provider_calls": 1,
+    "web_calls": 3,
+    "supplier_calls": 1
+  },
+  "route": "research:itinerary_draft",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1208,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2080,
+        "completion_tokens": 149,
+        "total_tokens": 2229,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 544
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "draft",
+      "scope": "city",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": null,
+      "kinds": [],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "supplier_flyai",
+      "input": {
+        "city": "杭州",
+        "scope": "city",
+        "topics": [
+          "杭州两天松弛行程",
+          "安静发呆去处",
+          "热闹街区选择",
+          "半天分开活动安排",
+          "itinerary"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 16319
+    },
+    {
+      "role": "research_editor",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 902,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 1809,
+        "completion_tokens": 92,
+        "total_tokens": 1901,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1553
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "coverage_review",
+      "action": "search",
+      "reason": "确认2026-12-01（周一）云栖竹径下午是否正常开放及最晚入园时间，以及清河坊街区当天商铺与夜间营业是否正常",
+      "query": "开放时间 周一 最晚入园 街区 夜间营业"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 337
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "杭州 云栖竹径 开放时间 周一 最晚入园 街区 夜间营业 官网",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://tw.trip.com/moments/detail/hangzhou-14-153476520/",
+      "action": "discard",
+      "reason": "user_generated"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://wapbaike.baidu.com/item/%E4%BA%91%E6%A0%96%E7%AB%B9%E5%BE%84/8758471?structureClickId=8758471&structureId=985c7caaf4867de9471e3ed8&structureItemId=2abb8e96ab8edff70d4f1882&lemmaFrom=starMapTop&fromModule=lemma_starMap-top",
+      "action": "discard",
+      "reason": "reference_or_social"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://baike.baidu.com/item/%E4%BA%91%E6%A0%96%E7%AB%B9%E5%BE%84/8758471?bst=1794328123.00c9fa78f17793ec",
+      "action": "discard",
+      "reason": "reference_or_social"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 189
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://www.hangzhou.gov.cn/col/col1229063429/art/2026/art_07da041e962341a1b8cc75903ea05a9c.html",
+      "status": "ok",
+      "body_chars": 2012,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.hangzhou.gov.cn/col/col1229063429/art/2026/art_07da041e962341a1b8cc75903ea05a9c.html",
+      "entity": "云栖竹径",
+      "action": "discard",
+      "reason": "no_applicable_evidence",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "failed",
+      "milliseconds": 6006
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://guides.zuzuche.com/c/p/10000003/t/0/i/1002399",
+      "status": "failed"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch_fallback",
+      "url": "https://guides.zuzuche.com/c/p/10000003/t/0/i/1002399",
+      "entity": "云栖竹径",
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://guides.zuzuche.com/c/p/10000003/t/0/i/1002399",
+      "entity": "云栖竹径",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 1
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 6492,
+      "first_token_ms": 230,
+      "usage": {
+        "prompt_tokens": 5788,
+        "completion_tokens": 1170,
+        "total_tokens": 6958,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 3740
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 6236,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 4835,
+        "completion_tokens": 1896,
+        "total_tokens": 6731,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 4067
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0",
+      "error": "locator.textContent: Timeout 4000ms exceeded."
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B023B07SJZ/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B023B015D8&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B023B015D8/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B023B0247C&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B023B0247C/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    }
+  ],
+  "clicked": {
+    "href": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0",
+    "error": "locator.textContent: Timeout 4000ms exceeded."
+  },
+  "server_evidence": {
+    "question": "我想安静发呆，朋友只想逛热闹街区。杭州两天，有半天可以分开。别排满，帮我们商量一个两边都值得的方案。",
+    "city": "杭州",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:29:03.978Z",
+    "web": [
+      {
+        "trace": [],
+        "errors": [],
+        "sources": [
+          {
+            "id": "web-mx0iarfy-r3doj-web-1",
+            "label": "云栖竹径, 遍地的竹林和古树却健在",
+            "provider": "guides.zuzuche.com",
+            "url": "https://guides.zuzuche.com/c/p/10000003/t/0/i/1002399",
+            "checked_at": "2026-11-28T14:29:28.839Z",
+            "published_at": null,
+            "entity_name": "云栖竹径",
+            "entity_bound": true,
+            "publisher_type": "web_publisher",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "read_content",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "published",
+              "availability": "not_checked",
+              "source_class": "web_publisher"
+            },
+            "research_subject": "云栖竹径"
+          }
+        ],
+        "articles": [
+          {
+            "id": "web-mx0iarfy-r3doj-web-1",
+            "url": "https://guides.zuzuche.com/c/p/10000003/t/0/i/1002399",
+            "passage": "云栖竹径\n开放时间\n\n07:00-17:00;停止入场时间:16:45 (1月1日-12月31日 周一-周日)",
+            "evidence_blocks": [
+              {
+                "text": "开放时间\n\n07:00-17:00;停止入场时间:16:45 (1月1日-12月31日 周一-周日)",
+                "topics": [
+                  "activities"
+                ],
+                "format": "event",
+                "date_check": {
+                  "status": "applicable",
+                  "ranges": [
+                    {
+                      "start": "2026-01-01",
+                      "end": "2026-12-31",
+                      "explicit_year": false,
+                      "quote": "1月1日-12月31日"
+                    }
+                  ]
+                },
+                "ticket_facts": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [],
+    "primary": {
+      "kept": [
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "name",
+          "value": "杭州西湖风景名胜区",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "category",
+          "value": "风景名胜;风景名胜;国家级景点",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "address",
+          "value": "西湖街道龙井路1号",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "phone",
+          "value": "0571-87179617",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "name",
+          "value": "杭州西湖风景名胜区-柳浪闻莺",
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "category",
+          "value": "风景名胜;风景名胜;风景名胜",
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "address",
+          "value": "清波街道南山路87号",
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "name",
+          "value": "钱江世纪公园",
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "category",
+          "value": "风景名胜;公园广场;公园",
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "address",
+          "value": "秋韵路a7-2号",
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "name",
+          "value": "清河坊历史文化特色街区",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "category",
+          "value": "风景名胜;风景名胜;国家级景点",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "address",
+          "value": "河坊街180号",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "phone",
+          "value": "0571-87822494;12301",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "name",
+          "value": "鼓楼",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "category",
+          "value": "风景名胜;风景名胜;风景名胜",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "address",
+          "value": "中山南路501号(近十五奎巷)",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "opening_hours",
+          "value": "周一至周日 09:00-21:00；一楼:09:00-16:30、二楼演出周六周日，演出时间以景区为准!",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "phone",
+          "value": "0571-87968665",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "name",
+          "value": "杭州基督教会崇一堂",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "category",
+          "value": "风景名胜;风景名胜;教堂",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "address",
+          "value": "新塘路26号(近庆春广场)",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "phone",
+          "value": "0571-86961163",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "以下方案基于飞猪搜索结果整理，仅供行程参考，不涉及预订或下单。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 0,
+            "end": 31
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "12 月 1 日杭州：冬季早晚偏凉，西湖景区以阴冷、湿冷为主，建议把“发呆”放在有阳光的午后，把“逛热闹”放在傍晚到夜里。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 41,
+            "end": 108
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "不排满：两天各只安排 1 个主活动加 1 个可选活动，剩下时间留给吃饭、喝茶、随便走走。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 109,
+            "end": 159
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "半天分开：安排在第二天下午，两边活动距离不远，晚上还能碰头吃饭。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 160,
+            "end": 198
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "权衡：可逛内容偏少，更适合坐着而非走景点。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 986,
+            "end": 1013
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "推荐理由：热闹派“一站式”首选，逛吃买齐活，且紧邻南宋御街可连成一条线。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 1442,
+            "end": 1484
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "推荐理由：与清河坊街串联成半天“逛街主线”，节奏自由、随时能停。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 1697,
+            "end": 1735
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "推荐理由：作为两天行程的“公共背景板”，不用专门打卡，路过即可。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2410,
+            "end": 2448
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "Day 1（12/1）— 一起走，节奏松",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2499,
+            "end": 2523
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "上午：苏堤一带慢走（1–2 小时），坐环湖游览车代步，避免走累。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2524,
+            "end": 2558
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "午后：找湖边茶馆或咖啡馆坐 2 小时，安静派发呆，热闹派刷手机/拍照，互不打扰。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2559,
+            "end": 2601
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "傍晚—晚上：清河坊街 + 南宋御街连逛（3 小时左右），吃小吃、看夜景；地铁定安路站进出方便。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2602,
+            "end": 2651
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "备注：这天不安排第二个景点，累了随时回酒店。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2652,
+            "end": 2676
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "Day 2 — 上午一起，下午分开半天",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2678,
+            "end": 2701
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "上午：茅家埠或浴鹄湾（2 小时），两人都能接受的安静水岸，顺便吃农家菜。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2702,
+            "end": 2740
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "下午（分开）：",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2741,
+            "end": 2750
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "安静派：云栖竹径（1–2 小时，公交 103/121/1314 路），或就在浴鹄湾/乌龟潭坐着不动。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2751,
+            "end": 2805
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "热闹派：南宋御街—清河坊街继续深逛，或去武林广场商圈（地铁 1/3 号线武林广场站）。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2806,
+            "end": 2853
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "晚上：武林夜市（16:00 后）汇合吃夜宵，收尾。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2854,
+            "end": 2881
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "12 月 1 日是周一，武林夜市照常营业（周一至周日 16:00–23:00），但部分博物馆类场馆周一可能闭馆，本方案未安排博物馆，影响不大。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2897,
+            "end": 2974
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "云栖竹径、虎跑等景点有明确开放时间（多为 07:00–17:00 左右），下午出发请留足往返时间。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2975,
+            "end": 3026
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "以上均为景点与街区资料，不含酒店、餐厅预订建议；如需住宿位置建议可再告诉我预算与偏好。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 3076,
+            "end": 3121
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "总结：安静派靠“云栖竹径 + 乌龟潭/浴鹄湾”满足发呆需求，热闹派靠“清河坊街 + 南宋御街 + 武林夜市”满足逛街需求，第一天共同走苏堤和清河坊，第二天下午分开半天、晚上夜市汇合——两边都有值得的落点，且全程只排 1–2 个活动，留足空白。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 3123,
+            "end": 3248
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "name",
+          "value": "杭州西湖风景名胜区",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "category",
+          "value": "风景名胜;风景名胜;国家级景点",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "address",
+          "value": "西湖街道龙井路1号",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "phone",
+          "value": "0571-87179617",
+          "source_ids": [
+            "poi-B023B13L9M"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "name",
+          "value": "杭州西湖风景名胜区-柳浪闻莺",
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "category",
+          "value": "风景名胜;风景名胜;风景名胜",
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "address",
+          "value": "清波街道南山路87号",
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区-柳浪闻莺",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B023B0247C"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "name",
+          "value": "钱江世纪公园",
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "category",
+          "value": "风景名胜;公园广场;公园",
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "address",
+          "value": "秋韵路a7-2号",
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "钱江世纪公园",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B0FFHJTKKP"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "name",
+          "value": "清河坊历史文化特色街区",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "category",
+          "value": "风景名胜;风景名胜;国家级景点",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "address",
+          "value": "河坊街180号",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "清河坊历史文化特色街区",
+          "field": "phone",
+          "value": "0571-87822494;12301",
+          "source_ids": [
+            "poi-B023B07SJZ"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "name",
+          "value": "鼓楼",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "category",
+          "value": "风景名胜;风景名胜;风景名胜",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "address",
+          "value": "中山南路501号(近十五奎巷)",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "opening_hours",
+          "value": "周一至周日 09:00-21:00；一楼:09:00-16:30、二楼演出周六周日，演出时间以景区为准!",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "鼓楼",
+          "field": "phone",
+          "value": "0571-87968665",
+          "source_ids": [
+            "poi-B023B015D8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "name",
+          "value": "杭州基督教会崇一堂",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "category",
+          "value": "风景名胜;风景名胜;教堂",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "address",
+          "value": "新塘路26号(近庆春广场)",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "杭州基督教会崇一堂",
+          "field": "phone",
+          "value": "0571-86961163",
+          "source_ids": [
+            "poi-B023B065OH"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "以下方案基于飞猪搜索结果整理，仅供行程参考，不涉及预订或下单。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 0,
+            "end": 31
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "12 月 1 日杭州：冬季早晚偏凉，西湖景区以阴冷、湿冷为主，建议把“发呆”放在有阳光的午后，把“逛热闹”放在傍晚到夜里。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 41,
+            "end": 108
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "不排满：两天各只安排 1 个主活动加 1 个可选活动，剩下时间留给吃饭、喝茶、随便走走。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 109,
+            "end": 159
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "半天分开：安排在第二天下午，两边活动距离不远，晚上还能碰头吃饭。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 160,
+            "end": 198
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "权衡：可逛内容偏少，更适合坐着而非走景点。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 986,
+            "end": 1013
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "推荐理由：热闹派“一站式”首选，逛吃买齐活，且紧邻南宋御街可连成一条线。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 1442,
+            "end": 1484
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "推荐理由：与清河坊街串联成半天“逛街主线”，节奏自由、随时能停。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 1697,
+            "end": 1735
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "推荐理由：作为两天行程的“公共背景板”，不用专门打卡，路过即可。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2410,
+            "end": 2448
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "Day 1（12/1）— 一起走，节奏松",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2499,
+            "end": 2523
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "上午：苏堤一带慢走（1–2 小时），坐环湖游览车代步，避免走累。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2524,
+            "end": 2558
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "午后：找湖边茶馆或咖啡馆坐 2 小时，安静派发呆，热闹派刷手机/拍照，互不打扰。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2559,
+            "end": 2601
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "傍晚—晚上：清河坊街 + 南宋御街连逛（3 小时左右），吃小吃、看夜景；地铁定安路站进出方便。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2602,
+            "end": 2651
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "备注：这天不安排第二个景点，累了随时回酒店。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2652,
+            "end": 2676
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "Day 2 — 上午一起，下午分开半天",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2678,
+            "end": 2701
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "上午：茅家埠或浴鹄湾（2 小时），两人都能接受的安静水岸，顺便吃农家菜。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2702,
+            "end": 2740
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "下午（分开）：",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2741,
+            "end": 2750
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "安静派：云栖竹径（1–2 小时，公交 103/121/1314 路），或就在浴鹄湾/乌龟潭坐着不动。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2751,
+            "end": 2805
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "热闹派：南宋御街—清河坊街继续深逛，或去武林广场商圈（地铁 1/3 号线武林广场站）。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2806,
+            "end": 2853
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "晚上：武林夜市（16:00 后）汇合吃夜宵，收尾。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2854,
+            "end": 2881
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "12 月 1 日是周一，武林夜市照常营业（周一至周日 16:00–23:00），但部分博物馆类场馆周一可能闭馆，本方案未安排博物馆，影响不大。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2897,
+            "end": 2974
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "云栖竹径、虎跑等景点有明确开放时间（多为 07:00–17:00 左右），下午出发请留足往返时间。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 2975,
+            "end": 3026
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "以上均为景点与街区资料，不含酒店、餐厅预订建议；如需住宿位置建议可再告诉我预算与偏好。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 3076,
+            "end": 3121
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "总结：安静派靠“云栖竹径 + 乌龟潭/浴鹄湾”满足发呆需求，热闹派靠“清河坊街 + 南宋御街 + 武林夜市”满足逛街需求，第一天共同走苏堤和清河坊，第二天下午分开半天、晚上夜市汇合——两边都有值得的落点，且全程只排 1–2 个活动，留足空白。",
+          "source_ids": [
+            "record-flyai-z4s62r"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 3123,
+            "end": 3248
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "云栖竹径",
+          "source_ids": [
+            "web-mx0iarfy-r3doj-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 0,
+            "end": 4
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "开放时间",
+          "source_ids": [
+            "web-mx0iarfy-r3doj-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 5,
+            "end": 9
+          }
+        },
+        {
+          "entity": "",
+          "field": "statement",
+          "value": "07:00-17:00;停止入场时间:16:45 (1月1日-12月31日 周一-周日)",
+          "source_ids": [
+            "web-mx0iarfy-r3doj-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 11,
+            "end": 55
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "catalog": null
+  }
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "case": "suzhou",
+    "question": "12月1日去本馆看基本陈列要买门票吗？当天直接去可以吗？",
+    "date": "2026-12-01",
+    "scope": "苏州博物馆(本馆)",
+    "text": "已获取的资料只说明本馆实行实名制分时段预约参观，未给出基本陈列是否需要购票的信息，票价尚未确认。[2]\n\n本馆须实名预约入馆，不能仅凭当天直接到场视为可入馆；未提前预约的，只有参观当日仍有余票时才能当日预约，当日预约截止为停止入馆时间前20分钟（16:00停止入馆，15:40停止预约）。[2]",
+    "links": [
+      {
+        "title": "查看依据 2：苏州博物馆开放服务指南（本馆） - 苏州博物馆开放服务指南（本馆）",
+        "href": "https://www.szmuseum.com/Wap/News/Details/14172db5-6049-469f-83ff-3d0ea80ab9c3"
+      },
+      {
+        "title": "查看依据 2：苏州博物馆开放服务指南（本馆） - 苏州博物馆开放服务指南（本馆）",
+        "href": "https://www.szmuseum.com/Wap/News/Details/14172db5-6049-469f-83ff-3d0ea80ab9c3"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 2 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "usage": {
+      "input_tokens": 8796,
+      "output_tokens": 867,
+      "cache_hit_tokens": 3840,
+      "model_calls": 3,
+      "tool_calls": 4,
+      "provider_calls": 2,
+      "web_calls": 3,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "苏州博物馆(本馆) 成人门票 预订 site:www.klook.cn/zh-CN/activity/",
+        "status": "ok",
+        "count_returned": 4,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "苏州博物馆(本馆) 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/daytrip/detail_3599547.html?productId=1316223311",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/daytrip/detail_4254729.html?productId=3125500005",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=4081169474&spuId=3926343",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/daytrip/detail_4330761.html?productId=4069224921",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://you.ctrip.com/sight/0/43956-dianpingCategory5.html",
+        "entity": "苏州博物馆(本馆)",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 4
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "苏州博物馆 本馆  基本陈列 门票 收费 实名分时预约 当日入馆 参观须知 2026年12月1日 实名预约 参观须知 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://jp.trip.com/moments/detail/suzhou-11-152042479/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://baike.baidu.com/item/%E8%8B%8F%E5%B7%9E%E5%8D%9A%E7%89%A9%E9%A6%86/1629584?bst=1794848480.66dd59d32a614a05",
+        "action": "discard",
+        "reason": "reference_or_social"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.szmuseum.com/Wap/News/Details/14172db5-6049-469f-83ff-3d0ea80ab9c3",
+        "entity": "苏州博物馆(本馆)",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 8
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.szmuseum.com/Wap/News/Details/14172db5-6049-469f-83ff-3d0ea80ab9c3",
+        "entity": "苏州博物馆(本馆)",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 8
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.szmuseum.com/Exhibition/DigitiList/?page=23",
+        "entity": "苏州博物馆(本馆)",
+        "action": "discard",
+        "reason": "entity_address_mismatch",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.klook.cn/zh-CN/activity/156993-suzhou-one-day-tour-classical-gardens-watertown-suzhou-museum/?aid=1762&utm_term=",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.klook.cn/zh-CN/activity/156993-suzhou-one-day-tour-classical-gardens-watertown-suzhou-museum/",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.klook.cn/zh-CN/activity/139866-suzhou-museum-private-group-half-day-tour/",
+        "entity": "苏州博物馆(本馆)",
+        "action": "discard",
+        "reason": "entity_address_mismatch",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.klook.cn/zh-CN/activity/134433-2-day-tour-of-suzhou-humble-administrator-s-garden-ancient-town/?is_from_site_redirect=2",
+        "entity": "苏州博物馆(本馆)",
+        "action": "discard",
+        "reason": "different_product",
+        "body_clipped": false,
+        "output_blocks": 0
+      }
+    ],
+    "error": null,
+    "destinations": [
+      {
+        "href": "https://www.szmuseum.com/Wap/News/Details/14172db5-6049-469f-83ff-3d0ea80ab9c3",
+        "destination": "https://www.szmuseum.com/Wap/News/Details/14172db5-6049-469f-83ff-3d0ea80ab9c3",
+        "title": "苏州博物馆"
+      }
+    ],
+    "clicked": {
+      "href": "https://www.szmuseum.com/Wap/News/Details/14172db5-6049-469f-83ff-3d0ea80ab9c3",
+      "destination": "https://www.szmuseum.com/Wap/News/Details/14172db5-6049-469f-83ff-3d0ea80ab9c3",
+      "title": "苏州博物馆"
+    }
+  }
+]

@@ -84,3 +84,20 @@
 4. **上线验收有限**：Sites v26 发布及三项 API／一次浏览器抽查完成，尚无真实移动端或第四地点回归；线上本次仍没有调用供应商生成接口，不能据此证明 FlyAI 全链路正常。
 
 无需额外更改模型或供应商才能使用本次改进；上述缺口只能继续以来源与明确未知呈现。
+
+## 2026-11-25 广州长隆实验
+
+游玩日统一为 2026-11-26。旧版实时 6.632 秒，新版 off 7.279 秒，high 37.653 秒。三次均取得 1 份地图回复、2 份 Search 回复和 3 份 Fetch 回复。一个 Fetch 返回 404。三次写手仅收到地图来源，无票价证据。冻结同一组 6 份响应，每档复跑两次，四次均未输出金额；两次 high 的写作与复核合计使用 3,935 和 1,499 个推理 token。311 项已跟踪单测通过。验收范围为本地产品后端与真实服务端 API。
+
+## 11 月 28 日冻结盲测结果
+
+历史六题离线回放，六个未见运营主体、十二个独立确认的未来开售场次完成旧新版 24 次正式运行；山顶缆车另做 4 次扩展运行。有据的指定日价格与可售均为 0/12；新版一次把公示价写成选日价，一次未成稿，暂缓上线。已保留两版运行时及逐步取证记录。[完整结果与下一轮计划](../../../docs/verification/ticket-generalization-2026-11-28/README.md)
+
+
+## 66 份网页的局部票价判读
+
+五城与长隆归档逐份核对正文哈希和全部旧目录。三组分别得 36、37、40 行，新增四行对应三项独立参考价，未观察到新增错价或指定日可订断言。单元及集成 338 项通过、2 项跳过。变更文件 ESLint、OpenSpec 严格校验和生产构建通过。[逐页回放与独立评分](../../../docs/verification/ticket-context-2026-11-28/README.md)
+
+## 2026-11-28 real chat UI acceptance
+
+Nine places, ten questions, two held-out groups. Eight first attempts produced answers on the final local runtime. Both interrupted turns produced answers when rerun. Seasonal price, product applicability, clickable evidence and live inventory remain open quality issues. The 66-document offline corpus retained 40 rows in both versions. See the [browser evidence, counterexamples and next experiments](../../../docs/verification/travel-chat-ui-2026-11-28/README.md).

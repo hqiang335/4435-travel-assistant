@@ -75,3 +75,24 @@
 - **WHEN** 用户明确只要景区内部餐厅
 - **THEN** 每个推荐实体须有适用地图范围依据或逐店明确的场内位置说明；分店名和供应商全篇场内标题不足为证，未知范围不能混入主推荐
 
+
+## ADDED Requirements
+
+### Requirement: User-facing product and advisory scope
+
+The assistant SHALL keep current listing prices attached to a purchasable product and preserve the distinction between a date-independent listing and selected-date inventory. The assistant SHALL use applicable supplier guidance for discovery, distinguish inside from nearby, and prioritize the options that fit the traveler's request.
+
+#### Scenario: Search and landing page disagree
+
+- **WHEN** a search representation and the current supported marketplace landing page disagree on a group minimum
+- **THEN** the assistant uses a matching product on the cited landing page or continues to other evidence, and distinguishes the visit date from the listed amount
+
+#### Scenario: Lodging after a dining question
+
+- **WHEN** a traveler asks for nearby accommodation after discussing food inside a park
+- **THEN** the assistant changes to lodging discovery, uses room offers when a stay is specified, and returns sourced location alternatives when a supplier is unavailable
+
+#### Scenario: Choosing a meal inside a venue
+
+- **WHEN** the map lists outlets and a travel supplier describes themed areas or food choices
+- **THEN** the writer can use attributed qualitative guidance, seeks more evidence where location matters, and keeps unconfirmed outlets separate from map actions

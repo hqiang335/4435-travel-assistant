@@ -1,0 +1,381 @@
+{
+  "case": "A05",
+  "sent": "2026-11-28T14:50:46.380Z",
+  "settled": "2026-11-28T14:51:01.068Z",
+  "elapsed_ms": 14146,
+  "task": {
+    "walk": null,
+    "spending": null,
+    "admission_group": null,
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "成都",
+    "answer_kind": "recommendations",
+    "topics": [],
+    "requested_count": 1,
+    "intent": "discover",
+    "day": 1,
+    "anchor": "春熙路",
+    "kinds": [
+      "restaurant"
+    ],
+    "scope": "nearby",
+    "keyword": "川菜",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "中午想在成都春熙路附近吃川菜，推荐一家就好。"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 108,
+    "gaps": [],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0j2kgd-c46u7-1",
+        "label": "锦庐厚味香辣菜",
+        "provider": "百度百科",
+        "url": "https://baike.baidu.com/item/%E9%94%A6%E5%BA%90%E5%8E%9A%E5%91%B3%E9%A6%99%E8%BE%A3%E8%8F%9C/14240410?bst=1792989540.af754dc7a8df2b5b",
+        "published_at": "2026-07-28T16:00:00+00:00",
+        "checked_at": "2026-11-28T14:51:00.037Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "春熙路"
+      },
+      {
+        "id": "web-mx0j2kgd-c46u7-2",
+        "label": "阿细爱氏盐帮菜",
+        "provider": "百度百科",
+        "url": "https://baike.baidu.com/item/%E9%98%BF%E7%BB%86%E7%88%B1%E6%B0%8F%E7%9B%90%E5%B8%AE%E8%8F%9C?bst=1794715390.59461492d6d97cf6",
+        "published_at": "2025-10-23T16:00:00+00:00",
+        "checked_at": "2026-11-28T14:51:00.038Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "春熙路"
+      },
+      {
+        "id": "web-mx0j2kgd-c46u7-3",
+        "label": "百度地图",
+        "provider": "百度地图",
+        "url": "https://map.baidu.com/mobile/webapp/place/list/qt=s&wd=%E4%B8%AD%E9%A4%90%E5%8E%85&c=711&pn=7&rn=10/?third_party=seo&showall=1",
+        "published_at": null,
+        "checked_at": "2026-11-28T14:51:00.038Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "春熙路"
+      }
+    ],
+    "research_reason": "traveller_question_gap",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "presentation": "dining_choice",
+    "model_calls": 1,
+    "composition_calls": 1,
+    "calls": [
+      {
+        "role": "researcher",
+        "presentation": "dining_choice",
+        "model_calls": 1,
+        "composition_calls": 1
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 2,
+      "milliseconds": 4,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 4,
+      "milliseconds": 10726,
+      "status": "ok",
+      "providers": [
+        "meituan"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 10730,
+      "milliseconds": 12,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 11676,
+      "milliseconds": 313,
+      "status": "ok",
+      "reason": "traveller_question_gap",
+      "topics": [
+        "recommendations"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 11990,
+      "milliseconds": 14,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 12004,
+      "milliseconds": 760,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "record-meituan-2rluba",
+      "label": "美团生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "web-mx0j2kgd-c46u7-1",
+      "label": "锦庐厚味香辣菜",
+      "url": "https://baike.baidu.com/item/%E9%94%A6%E5%BA%90%E5%8E%9A%E5%91%B3%E9%A6%99%E8%BE%A3%E8%8F%9C/14240410?bst=1792989540.af754dc7a8df2b5b",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0j2kgd-c46u7-2",
+      "label": "阿细爱氏盐帮菜",
+      "url": "https://baike.baidu.com/item/%E9%98%BF%E7%BB%86%E7%88%B1%E6%B0%8F%E7%9B%90%E5%B8%AE%E8%8F%9C?bst=1794715390.59461492d6d97cf6",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0j2kgd-c46u7-3",
+      "label": "百度地图",
+      "url": "https://map.baidu.com/mobile/webapp/place/list/qt=s&wd=%E4%B8%AD%E9%A4%90%E5%8E%85&c=711&pn=7&rn=10/?third_party=seo&showall=1",
+      "kind": "web_passage"
+    },
+    {
+      "id": "dining-map-search",
+      "label": "在高德搜索融合寻香·匠心川菜（春熙路店）",
+      "url": "https://uri.amap.com/search?keyword=%E8%9E%8D%E5%90%88%E5%AF%BB%E9%A6%99%C2%B7%E5%8C%A0%E5%BF%83%E5%B7%9D%E8%8F%9C%EF%BC%88%E6%98%A5%E7%86%99%E8%B7%AF%E5%BA%97%EF%BC%89&city=%E6%88%90%E9%83%BD&src=manxing&callnative=0"
+    }
+  ],
+  "question": "中午想在成都春熙路附近吃川菜，推荐一家就好。",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "成都之旅",
+  "text": "可以考虑融合寻香·匠心川菜（春熙路店）。[1] 主打匠心川菜，评分高达4.7分。[1]\n\n地址是位于锦江区春熙路华兴正街77号。[1]\n\n在高德按店名查位置。[5]",
+  "links": [
+    {
+      "title": "查看依据 5：在高德搜索融合寻香·匠心川菜（春熙路店）",
+      "href": "https://uri.amap.com/search?keyword=%E8%9E%8D%E5%90%88%E5%AF%BB%E9%A6%99%C2%B7%E5%8C%A0%E5%BF%83%E5%B7%9D%E8%8F%9C%EF%BC%88%E6%98%A5%E7%86%99%E8%B7%AF%E5%BA%97%EF%BC%89&city=%E6%88%90%E9%83%BD&src=manxing&callnative=0"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在查找合适餐厅",
+    "正在查找相关游玩资料",
+    "已读 3 篇地点原文"
+  ],
+  "suppliers": [
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "food",
+    "required_topics": [
+      "recommendations"
+    ],
+    "initial_providers": [
+      "meituan"
+    ],
+    "secondary_provider": "flyai",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": null,
+      "reason": "no_complementary_content_gap",
+      "topics": [],
+      "status": "not_needed"
+    }
+  },
+  "gaps": [],
+  "blocks": [
+    {
+      "type": "supplier_advice",
+      "provider": "meituan"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3656,
+    "output_tokens": 311,
+    "cache_hit_tokens": 2304,
+    "model_calls": 3,
+    "tool_calls": 3,
+    "provider_calls": 1,
+    "web_calls": 1,
+    "supplier_calls": 1
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 1260,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2595,
+        "completion_tokens": 146,
+        "total_tokens": 2741,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 547
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "discover",
+      "scope": "nearby",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "春熙路",
+      "kinds": [
+        "restaurant"
+      ],
+      "requested_count": 1,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "resolve_places",
+      "input": {
+        "city": "成都",
+        "text": "春熙路"
+      },
+      "status": "unavailable",
+      "milliseconds": 112
+    },
+    {
+      "tool": "supplier_meituan",
+      "input": {
+        "city": "成都",
+        "scope": "nearby",
+        "topics": []
+      },
+      "status": "ok",
+      "milliseconds": 10725
+    },
+    {
+      "role": "research_editor",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 933,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 566,
+        "completion_tokens": 70,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 310
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "coverage_review",
+      "action": "search",
+      "reason": "材料仅有餐厅通用简介，未给出餐厅名称、具体位置以及距春熙路的邻近关系，无法确认是春熙路附近的一家中餐川菜馆",
+      "query": "春熙路 川菜 餐厅 位置"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 306
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "成都 春熙路 春熙路 川菜 餐厅 位置",
+      "status": "ok",
+      "count_returned": 5
+    },
+    {
+      "role": "named_supplier_restaurant",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 753,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 495,
+        "completion_tokens": 95,
+        "total_tokens": 590,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 495
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://uri.amap.com/search?keyword=%E8%9E%8D%E5%90%88%E5%AF%BB%E9%A6%99%C2%B7%E5%8C%A0%E5%BF%83%E5%B7%9D%E8%8F%9C%EF%BC%88%E6%98%A5%E7%86%99%E8%B7%AF%E5%BA%97%EF%BC%89&city=%E6%88%90%E9%83%BD&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/search?query=%E8%9E%8D%E5%90%88%E5%AF%BB%E9%A6%99%C2%B7%E5%8C%A0%E5%BF%83%E5%B7%9D%E8%8F%9C%EF%BC%88%E6%98%A5%E7%86%99%E8%B7%AF%E5%BA%97%EF%BC%89&city=%E6%88%90%E9%83%BD&src=manxing&callnative=0&innersrc=uriapi",
+      "title": "\n        高德地图\n    "
+    }
+  ],
+  "clicked": {
+    "href": "https://uri.amap.com/search?keyword=%E8%9E%8D%E5%90%88%E5%AF%BB%E9%A6%99%C2%B7%E5%8C%A0%E5%BF%83%E5%B7%9D%E8%8F%9C%EF%BC%88%E6%98%A5%E7%86%99%E8%B7%AF%E5%BA%97%EF%BC%89&city=%E6%88%90%E9%83%BD&src=manxing&callnative=0",
+    "destination": "https://ditu.amap.com/search?query=%E8%9E%8D%E5%90%88%E5%AF%BB%E9%A6%99%C2%B7%E5%8C%A0%E5%BF%83%E5%B7%9D%E8%8F%9C%EF%BC%88%E6%98%A5%E7%86%99%E8%B7%AF%E5%BA%97%EF%BC%89&city=%E6%88%90%E9%83%BD&src=manxing&callnative=0&innersrc=uriapi",
+    "title": "\n        高德地图\n    "
+  }
+}

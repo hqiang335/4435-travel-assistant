@@ -1,0 +1,502 @@
+[
+  {
+    "case": "H03",
+    "sent": "2026-11-29T07:59:07.184Z",
+    "settled": "2026-11-29T07:59:28.945Z",
+    "elapsed_ms": 21145,
+    "task": {
+      "response_focus": "other",
+      "onward_transfer": true,
+      "walk": null,
+      "spending": null,
+      "admission_group": null,
+      "area_only": true,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "杭州",
+      "answer_kind": "recommendations",
+      "topics": [
+        "西湖边适合晚上散步的住宿片区",
+        "第二天赶高铁方便的住宿片区"
+      ],
+      "requested_count": null,
+      "intent": "discover",
+      "day": 1,
+      "anchor": "杭州西湖风景名胜区",
+      "kinds": [
+        "hotel"
+      ],
+      "scope": "nearby",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "new_place": null,
+      "first_stop": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "我还没定哪天去杭州，想住在西湖边上，晚上能散步，第二天又要赶高铁，住哪一片方便？"
+    },
+    "evidence": {
+      "version": "research-evidence/1.4.0",
+      "claims": 32,
+      "gaps": [],
+      "excluded_count": 0
+    },
+    "research": {
+      "sources": [],
+      "research_reason": null,
+      "errors": []
+    },
+    "writer": {
+      "role": "researcher",
+      "presentation": "lodging_access_partial",
+      "calls": [
+        {
+          "role": "researcher",
+          "presentation": "lodging_access_partial"
+        }
+      ]
+    },
+    "phases": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 0,
+        "milliseconds": 17605,
+        "status": "ok",
+        "providers": [
+          "flyai"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 17606,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 17608,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 17609,
+        "milliseconds": 682,
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "id": "record-flyai-ajf5r5",
+        "label": "飞猪生成资料",
+        "url": null,
+        "kind": "supplier_record"
+      },
+      {
+        "id": "lodging-area-map",
+        "label": "在高德地图查看湖滨商圈",
+        "url": "https://uri.amap.com/search?keyword=%E6%B9%96%E6%BB%A8%E5%95%86%E5%9C%88&city=%E6%9D%AD%E5%B7%9E&src=manxing&callnative=0"
+      }
+    ],
+    "question": "还没定哪天去，想住在边上，晚上能散步，第二天又要赶高铁。住哪一片方便？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-02",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "杭州西湖风景名胜区",
+    "text": "想在晚上散步，可以先看湖滨商圈。[1] 查看这一区域的地图。[2]\n\n你第二天实际从哪个车站出发？确定后可以比较住哪边更顺路。",
+    "links": [
+      {
+        "title": "查看依据 2：在高德地图查看湖滨商圈",
+        "href": "https://uri.amap.com/search?keyword=%E6%B9%96%E6%BB%A8%E5%95%86%E5%9C%88&city=%E6%9D%AD%E5%B7%9E&src=manxing&callnative=0"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在查找合适地点"
+    ],
+    "suppliers": [
+      {
+        "provider": "flyai",
+        "tool": "consult",
+        "item_count": 0,
+        "status": "ok",
+        "requests": 1
+      }
+    ],
+    "routing": {
+      "version": "supplier-routing/2.1.1",
+      "strategy": "domain",
+      "domain": "lodging",
+      "required_topics": [
+        "recommendations"
+      ],
+      "initial_providers": [
+        "flyai"
+      ],
+      "secondary_provider": "meituan",
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": null,
+        "reason": "no_complementary_content_gap",
+        "topics": [],
+        "status": "not_needed"
+      }
+    },
+    "gaps": [],
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "provider": "flyai"
+      }
+    ],
+    "usage": {
+      "input_tokens": 4875,
+      "output_tokens": 321,
+      "cache_hit_tokens": 2816,
+      "model_calls": 4,
+      "tool_calls": 1,
+      "provider_calls": 0,
+      "web_calls": 0,
+      "supplier_calls": 1
+    },
+    "route": "standard:lodging_connections",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1656,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2950,
+          "completion_tokens": 218,
+          "total_tokens": 3168,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 518
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "discover",
+        "scope": "nearby",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": "杭州西湖风景名胜区",
+        "kinds": [
+          "hotel"
+        ],
+        "requested_count": null,
+        "single_adult_admission": false
+      },
+      {
+        "role": "lodging_connections",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 728,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 607,
+          "completion_tokens": 78,
+          "total_tokens": 685,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 223
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "lodging_intent",
+        "purpose": "onward",
+        "coordinator_onward": true,
+        "quote_bound": true
+      },
+      {
+        "role": "departure_evidence",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 464,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 207,
+          "completion_tokens": 14,
+          "total_tokens": 221,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 207
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "lodging_departure",
+        "source": null,
+        "name": null
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "杭州",
+          "scope": "nearby",
+          "topics": [
+            "西湖边适合晚上散步的住宿片区",
+            "第二天赶高铁方便的住宿片区"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 17605
+      },
+      {
+        "role": "lodging_area_evidence",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 680,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1111,
+          "completion_tokens": 11,
+          "total_tokens": 1122,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1111
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      }
+    ],
+    "error": null,
+    "ui_map": [
+      {
+        "at": "2026-11-29T07:59:06.753Z",
+        "path": "/api/places/search",
+        "params": {
+          "city": "杭州",
+          "q": "西湖风景名胜区"
+        },
+        "status": 200,
+        "ids": [
+          "B023B13L9M",
+          "B023B01EE6",
+          "B023B05MLT",
+          "B023B14SWA",
+          "B023B0224D",
+          "B023B0206C",
+          "B023B01EAA",
+          "B023B13YJB",
+          "B023B0A6IY",
+          "B0FFJXZGIH"
+        ]
+      },
+      {
+        "at": "2026-11-29T07:59:07.270Z",
+        "path": "/api/places/detail",
+        "params": {
+          "city": "杭州市",
+          "id": "B023B13L9M"
+        },
+        "status": 200,
+        "ids": [
+          "B023B13L9M"
+        ]
+      },
+      {
+        "at": "2026-11-29T07:59:20.891Z",
+        "path": "/api/places/ask",
+        "params": {},
+        "status": 200,
+        "ids": []
+      }
+    ],
+    "destinations": [
+      {
+        "origin": "body",
+        "href": "https://uri.amap.com/search?keyword=%E6%B9%96%E6%BB%A8%E5%95%86%E5%9C%88&city=%E6%9D%AD%E5%B7%9E&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/search?query=%E6%B9%96%E6%BB%A8%E5%95%86%E5%9C%88&city=%E6%9D%AD%E5%B7%9E&src=manxing&callnative=0&innersrc=uriapi",
+        "title": "\n        高德地图\n    ",
+        "captured_at": "2026-11-29T07:59:30.024Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "H03-1-link-1.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F45btbc",
+        "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D7e397dc32ce4693def6d67bbab283ce2___null___deb4b3a7c186f11c6cf9497df05d9604___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D88262663%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_88262663&uuid=7e397dc32ce4693def6d67bbab283ce2",
+        "title": "登录",
+        "captured_at": "2026-11-29T07:59:31.372Z",
+        "visible_head": "网站无障碍\n \"登录页面\"改进建议",
+        "visible_tail": "",
+        "visible_length": 18,
+        "omitted_chars": 0,
+        "viewport_image": "H03-1-link-2.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0tU0hy",
+        "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D7113edf101298947e6e27ee462052ee3___null___0c4b496f4321051a009182d18d7aad6e___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D53260043%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_53260043&uuid=7113edf101298947e6e27ee462052ee3",
+        "title": "登录",
+        "captured_at": "2026-11-29T07:59:31.829Z",
+        "visible_head": "网站无障碍\n \"登录页面\"改进建议\n密码登录短信登录\n阿里企业购登录 >\n忘记密码\n登录\n忘记账号\n免费注册\n手机扫码登录\n\n打开\n淘宝APP—点击左上角扫一扫\n\n怎么扫码登录?",
+        "visible_tail": "",
+        "visible_length": 90,
+        "omitted_chars": 0,
+        "viewport_image": "H03-1-link-3.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2Ogspj",
+        "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D5a31564d1ed977732c40240dfd6884c4___null___8ab88bd9819d98924d3f31bd93b570e1___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D78830070%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_78830070&uuid=5a31564d1ed977732c40240dfd6884c4",
+        "title": "登录",
+        "captured_at": "2026-11-29T07:59:32.273Z",
+        "visible_head": "网站无障碍\n \"登录页面\"改进建议",
+        "visible_tail": "",
+        "visible_length": 18,
+        "omitted_chars": 0,
+        "viewport_image": "H03-1-link-4.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2Jjibr",
+        "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D695c33e82a3e64a914e106a953ee7a98___null___a4a9276a975591d65db44c7ef4347605___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D53963041%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_53963041&uuid=695c33e82a3e64a914e106a953ee7a98",
+        "title": "登录",
+        "captured_at": "2026-11-29T07:59:32.708Z",
+        "visible_head": "网站无障碍\n \"登录页面\"改进建议\n密码登录短信登录\n阿里企业购登录 >\n忘记密码\n登录\n忘记账号\n免费注册\n手机扫码登录\n\n打开\n淘宝APP—点击左上角扫一扫\n\n怎么扫码登录?",
+        "visible_tail": "",
+        "visible_length": 90,
+        "omitted_chars": 0,
+        "viewport_image": "H03-1-link-5.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1iJpwc",
+        "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D90aff2f5109025e418ac40c2037d24a2___null___c57a183930c360bbc76a02af9e397e43___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D59037276%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_59037276&uuid=90aff2f5109025e418ac40c2037d24a2",
+        "title": "登录",
+        "captured_at": "2026-11-29T07:59:33.127Z",
+        "visible_head": "网站无障碍\n \"登录页面\"改进建议",
+        "visible_tail": "",
+        "visible_length": 18,
+        "omitted_chars": 0,
+        "viewport_image": "H03-1-link-6.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F22pbdg",
+        "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3Db2ec6d162664d0257c93bcb83da3b7bf___null___b166712f033519d08afa18d3f95c53dd___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D72462006%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.agentic-search.1%2526_pk%253Dhotel_72462006&uuid=b2ec6d162664d0257c93bcb83da3b7bf",
+        "title": "登录",
+        "captured_at": "2026-11-29T07:59:33.642Z",
+        "visible_head": "网站无障碍\n \"登录页面\"改进建议\n密码登录短信登录\n阿里企业购登录 >\n忘记密码\n登录\n忘记账号\n免费注册\n手机扫码登录\n\n打开\n淘宝APP—点击左上角扫一扫\n\n怎么扫码登录?",
+        "visible_tail": "",
+        "visible_length": 90,
+        "omitted_chars": 0,
+        "viewport_image": "H03-1-link-7.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [
+      {
+        "id": "record-flyai-ajf5r5",
+        "opened": true,
+        "provider": "查看飞猪提供的建议",
+        "text": "# 杭州西湖边住宿片区建议（基于飞猪搜索结果）\n\n**结论：优先选「湖滨商圈（龙翔桥/平海路一带）」**——晚上出门就是西湖湖滨步行街、音乐喷泉，散步方便；同时地铁1号线龙翔桥站直达杭州东站（1号线沿线，约3站到火车东站），第二天赶高铁最省心。\n\n## 两个片区的对比\n\n| 片区 | 晚上散步 | 第二天赶高铁 | 适合人群 |\n|---|---|---|---|\n| **湖滨商圈（龙翔桥/平海路/解放路）** | 步行5–10分钟到湖滨步行街、音乐喷泉、断桥方向 | 1号线龙翔桥站，约3站到火车东站；去杭州站（城站）也很近 | 想“住边上+赶车”两头兼顾 |\n| **西湖西侧/灵隐景区（北山路、三台山、四眼井）** | 紧邻苏堤、曲院风荷、宝石山，环境安静 | 无地铁直达，需打车或公交接驳，赶早班车风险较高 | 更看重安静、景区氛围 |\n\n> 说明：地铁站间站数为工具返回的换乘关系（西湖文化广场→火车东站为3站），实际乘车时间与班次请以出行当天查询为准；杭州高铁主要有**杭州东站**与**杭州西站**，若你的车票是西站，湖滨片区需换乘，建议先确认车站。\n\n## 精选推荐（湖滨片区）\n\n**[杭州西湖湖滨龙翔桥地铁站亚朵酒店](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F45btbc)**\n- **亮点**：距龙翔桥地铁站约0.3公里；2025年装修；亚朵中高端品牌\n- **推荐理由**：散步与赶高铁两个需求都满足得最直接，出门即地铁1号线\n- **权衡**：客房仅59间，房量少；停车收费\n\n**[全季杭州西湖龙翔桥地铁站酒店](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0tU0hy)**\n- **亮点**：平海路，步行不到10分钟到湖滨步行街与音乐喷泉；东站乘1号线至龙翔桥约400米即到；隔壁有机场大巴站点\n- **推荐理由**：位置与交通最均衡，性价比取向的中档连锁\n- **权衡**：2017年装修，设施相对旧；免费停车位有限\n\n**[杭州西湖湖滨平海路亚朵酒店](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2Ogspj)**\n- **亮点**：步行约8分钟到西湖；2024年装修；有健身房、洗衣房\n- **推荐理由**：位置在湖滨核心，晚间散步动线顺畅，房型选择多\n- **权衡**：距地铁站约0.6–0.9公里，拖行李略走一段\n\n**[杭州西湖湖滨银泰亚朵酒店](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2Jjibr)**\n- **亮点**：2025年装修；步行可至西湖音乐喷泉；周边餐饮商场密集\n- **推荐理由**：夜生活与购物氛围最好，适合晚上逛完直接回房\n- **权衡**：最近地铁为5号线万安桥（约0.4公里），去东站需换乘1号线\n\n**[桔子水晶杭州西湖湖滨银泰酒店](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1iJpwc)**\n- **亮点**：解放路，有湖景房型；步行可达湖滨商业街与河坊街\n- **推荐理由**：预算偏中档但想要湖景/品质感的选择\n- **权衡**：距地铁约0.7公里；部分房型朝向非湖景\n\n## 若更想住景区里（安静型备选）\n\n**[时光漫步S酒店（杭州西湖店）](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F22pbdg)**\n- **亮点**：北山路栖霞岭，宝石山脚下，步行几分钟到湖畔、苏堤白堤；2022年装修\n- **推荐理由**：晚上沿北山路、断桥散步体验最佳，环境清幽\n- **权衡**：无邻近地铁，第二天赶高铁需打车（建议预留更早出发时间）\n\n## 总结\n想把“晚上湖边散步”和“第二天赶高铁”同时做到，**湖滨商圈（龙翔桥地铁站周边）**是最优解：步行即到西湖夜景，地铁1号线直连杭州东站。若你更看重安静与景区氛围，可退一步选北山路一带，但要为赶车多留时间。\n\n以上为旅行资料与建议，未涉及任何预订或支付；房价、房态与列车时刻请以出行当天在飞猪查询为准。"
+      }
+    ],
+    "visible_link_groups": [
+      {
+        "href": "https://uri.amap.com/search?keyword=%E6%B9%96%E6%BB%A8%E5%95%86%E5%9C%88&city=%E6%9D%AD%E5%B7%9E&src=manxing&callnative=0",
+        "title": "查看依据 2：在高德地图查看湖滨商圈",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/search?keyword=%E6%B9%96%E6%BB%A8%E5%95%86%E5%9C%88&city=%E6%9D%AD%E5%B7%9E&src=manxing&callnative=0",
+        "title": "[2] 在高德地图查看湖滨商圈",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F45btbc",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0tU0hy",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2Ogspj",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2Jjibr",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1iJpwc",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F22pbdg",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "body",
+      "href": "https://uri.amap.com/search?keyword=%E6%B9%96%E6%BB%A8%E5%95%86%E5%9C%88&city=%E6%9D%AD%E5%B7%9E&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/search?query=%E6%B9%96%E6%BB%A8%E5%95%86%E5%9C%88&city=%E6%9D%AD%E5%B7%9E&src=manxing&callnative=0&innersrc=uriapi",
+      "title": "\n        高德地图\n    ",
+      "captured_at": "2026-11-29T07:59:30.024Z",
+      "visible_head": "",
+      "visible_tail": "",
+      "visible_length": 0,
+      "omitted_chars": 0,
+      "viewport_image": "H03-1-link-1.jpg"
+    }
+  }
+]

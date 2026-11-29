@@ -40,8 +40,8 @@ test('evidence condition changes and realtime availability force fresh retrieval
 });
 
 test('only simple bound-place questions bypass coordination; compound constraints keep original planner',()=>{
- for(const question of ['门票多少钱','大概逛多久？','有讲解或导览吗？','电话是多少','介绍一下'])assert.ok(selectedQuestionPlan(inputFor(question)),question);
- for(const question of ['门票多少钱，帮我删掉下午的行程','两个人不吃辣怎么安排','南京博物馆几点开门','有讲解和接送还要酒店吗'])assert.equal(selectedQuestionPlan(inputFor(question)),null,question);
+ for(const question of ['门票多少钱','大概逛多久？','有讲解或导览吗？','电话是多少'])assert.ok(selectedQuestionPlan(inputFor(question)),question);
+ for(const question of ['介绍一下','长隆有什么玩的','有几个园区','门票多少钱，帮我删掉下午的行程','两个人不吃辣怎么安排','南京博物馆几点开门','有讲解和接送还要酒店吗'])assert.equal(selectedQuestionPlan(inputFor(question)),null,question);
  assert.equal(selectedQuestionPlan({...inputFor('门票多少钱'),scope:{type:'trip'}}),null);
  assert.equal(contextualReply({...inputFor('刚才说的第二家店叫什么？'),recent_places:[{name:'甲'},{name:'乙'}]}).answer,'刚才第二家是 **乙**。');
  assert.equal(presentationRequest('把上面的回答整理成表格'),'format');assert.equal(presentationRequest('把上面的回答整理成表格，再查明天的票价'),null);

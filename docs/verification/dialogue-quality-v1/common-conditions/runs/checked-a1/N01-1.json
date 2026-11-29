@@ -1,0 +1,2085 @@
+{
+  "case": "N01",
+  "sent": "2026-11-28T14:35:59.346Z",
+  "settled": "2026-11-28T14:36:23.064Z",
+  "elapsed_ms": 23091,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [
+      {
+        "topic": "opening",
+        "entity": "颐和园",
+        "terms": "各门开放时间 入园门区"
+      },
+      {
+        "topic": "activities",
+        "entity": "颐和园",
+        "terms": "带老人少走路 游览路线 无障碍"
+      }
+    ],
+    "city": "北京",
+    "answer_kind": "guide",
+    "topics": [
+      "从西苑地铁站到颐和园距离最近的入口是哪个门",
+      "带老人少走路的简单抵达路线"
+    ],
+    "requested_count": null,
+    "intent": "place",
+    "day": 1,
+    "anchor": "颐和园",
+    "kinds": [
+      "visit"
+    ],
+    "scope": "inside",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": "西苑地铁站",
+    "destination": "颐和园",
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "从西苑地铁站出发去颐和园，带老人不想多走，走到哪个门最近，最简单的抵达路线是什么"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 91,
+    "gaps": [
+      {
+        "topic": "opening",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified",
+        "claim_ids": [
+          "claim-psroog",
+          "claim-fl9e9l",
+          "claim-1pmttge"
+        ]
+      }
+    ],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0ijkef-6e0d2-1",
+        "label": "步行入园一路畅通",
+        "provider": "手机新浪网",
+        "url": "https://k.sina.cn/article_7517400647_1c0126e4705908h6is.html?from=travel",
+        "published_at": "2026-05-02T16:00:00+00:00",
+        "checked_at": "2026-11-28T14:36:13.883Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "颐和园"
+      },
+      {
+        "id": "web-mx0ijkef-6e0d2-2",
+        "label": "步行入园一路畅通",
+        "provider": "新浪财经",
+        "url": "https://finance.sina.com.cn/jjxw/2026-05-03/doc-inhwqvrm1646913.shtml",
+        "published_at": "2026-05-02T16:00:00+00:00",
+        "checked_at": "2026-11-28T14:36:13.883Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "颐和园"
+      },
+      {
+        "id": "web-mx0ijkef-6e0d2-3",
+        "label": "颐和园实现“未进园、先服务”，出地铁一边走一边就把票买了 - 经济新闻滚动 > 正文",
+        "provider": "新浪财经",
+        "url": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1",
+        "published_at": "2026-05-01T16:00:00+00:00",
+        "checked_at": "2026-11-28T14:36:13.884Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "颐和园"
+      }
+    ],
+    "research_reason": "traveller_question_gap",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 3,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 5439,
+      "completion_tokens": 375,
+      "total_tokens": 5814,
+      "prompt_tokens_details": {
+        "cached_tokens": 1920
+      },
+      "prompt_cache_hit_tokens": 1920,
+      "prompt_cache_miss_tokens": 3519
+    },
+    "milliseconds": 8826,
+    "composition_milliseconds": 2592,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "venue_attribution",
+        "missing_citations",
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 2,
+      "milliseconds": 6233,
+      "reviewed_paragraphs": 5,
+      "total_paragraphs": 6,
+      "edited_paragraphs": 4,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [
+        "REVIEW_SUPPORT_INVALID"
+      ],
+      "usage": {
+        "prompt_tokens": 4334,
+        "completion_tokens": 889,
+        "total_tokens": 5223,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        },
+        "prompt_cache_hit_tokens": 4096,
+        "prompt_cache_miss_tokens": 238
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 74,
+      "selected": 17,
+      "irrelevant": 51,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 3,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 5439,
+          "completion_tokens": 375,
+          "total_tokens": 5814,
+          "prompt_tokens_details": {
+            "cached_tokens": 1920
+          },
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 3519
+        },
+        "milliseconds": 8826,
+        "composition_milliseconds": 2592,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "venue_attribution",
+            "missing_citations",
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 2,
+          "milliseconds": 6233,
+          "reviewed_paragraphs": 5,
+          "total_paragraphs": 6,
+          "edited_paragraphs": 4,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [
+            "REVIEW_SUPPORT_INVALID"
+          ],
+          "usage": {
+            "prompt_tokens": 4334,
+            "completion_tokens": 889,
+            "total_tokens": 5223,
+            "prompt_tokens_details": {
+              "cached_tokens": 4096
+            },
+            "prompt_cache_hit_tokens": 4096,
+            "prompt_cache_miss_tokens": 238
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 74,
+          "selected": 17,
+          "irrelevant": 51,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 0,
+      "milliseconds": 8081,
+      "status": "ok",
+      "providers": [
+        "flyai"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 8081,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "complementary_supplier",
+      "start_ms": 8083,
+      "milliseconds": 3247,
+      "status": "ok",
+      "provider": "meituan",
+      "reason": "missing_applicable_content"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 11331,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 12199,
+      "milliseconds": 693,
+      "status": "ok",
+      "reason": "traveller_question_gap",
+      "topics": [
+        "opening",
+        "activities",
+        "itinerary"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 12893,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 12895,
+      "milliseconds": 8826,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "颐和园 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "record-flyai-reglsp",
+      "label": "飞猪生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "record-meituan-1bla2vn",
+      "label": "美团生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "web-mx0ijkef-6e0d2-1",
+      "label": "步行入园一路畅通",
+      "url": "https://k.sina.cn/article_7517400647_1c0126e4705908h6is.html?from=travel",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ijkef-6e0d2-2",
+      "label": "步行入园一路畅通",
+      "url": "https://finance.sina.com.cn/jjxw/2026-05-03/doc-inhwqvrm1646913.shtml",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ijkef-6e0d2-3",
+      "label": "颐和园实现“未进园、先服务”，出地铁一边走一边就把票买了 - 经济新闻滚动 > 正文",
+      "url": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "从西苑地铁站出发去颐和园，带老人不想多走，走到哪个门？给我一条最简单的路线。",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "颐和园",
+  "text": "从西苑地铁站出发，带老人少走路，最合适的入口是东宫门。\n\n可参考的最简单走法：\n\n从西苑地铁站出站后，可按站内“颐和园”方向指示牌走。[2]\n沿颐和园路、同庆街方向往东宫门走，约800米—1公里，步行大致10分钟；此为游客分享，具体路线建议现场再确认。[6]\n可从东宫门入园，进去就是仁寿殿、长廊一带，地势相对平坦，适合老人慢慢走。[2]\n\n有游客分享沿途看到扫码购票提示牌，可参考用“颐和园”官方购票小程序提前购票，但当前是否仍可扫码购票及入园方式请以现场为准。[6]\n\n进园后建议只走长廊—昆明湖东岸的平坦短线，不要爬万寿山；累了可以从原路或就近门折返。[2]\n\n公布的冬季开放时段为06:30—19:00、18:00停止入园，12月1日当天是否适用及具体门区开放情况尚未确认，出发前建议以景区官方公告为准。[1][2]",
+  "links": [
+    {
+      "title": "查看依据 6：颐和园实现“未进园、先服务”，出地铁一边走一边就把票买了 - 经济新闻滚动 > 正文",
+      "href": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1"
+    },
+    {
+      "title": "查看依据 6：颐和园实现“未进园、先服务”，出地铁一边走一边就把票买了 - 经济新闻滚动 > 正文",
+      "href": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1"
+    },
+    {
+      "title": "查看依据 1：颐和园 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在核对门店与景点资料",
+    "正在核对门店与景点资料",
+    "正在核对相关规则与门店资料",
+    "已读 3 篇地点原文",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件",
+    "正在完成关键条件核对"
+  ],
+  "suppliers": [
+    {
+      "provider": "flyai",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    },
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "required_topics": [
+      "opening",
+      "activities",
+      "itinerary"
+    ],
+    "initial_providers": [
+      "flyai"
+    ],
+    "secondary_provider": "meituan",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": "meituan",
+      "reason": "missing_applicable_content",
+      "topics": [
+        "activities"
+      ],
+      "status": "queried",
+      "added_claims": 1
+    }
+  },
+  "gaps": [
+    {
+      "topic": "opening",
+      "kind": "basis",
+      "reason": "direct_current_evidence_not_verified"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "supplier_advice",
+      "provider": "flyai"
+    },
+    {
+      "type": "supplier_advice",
+      "provider": "meituan"
+    }
+  ],
+  "usage": {
+    "input_tokens": 16545,
+    "output_tokens": 2441,
+    "cache_hit_tokens": 8576,
+    "model_calls": 5,
+    "tool_calls": 5,
+    "provider_calls": 1,
+    "web_calls": 2,
+    "supplier_calls": 2
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1277,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2081,
+        "completion_tokens": 213,
+        "total_tokens": 2294,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 545
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "place",
+      "scope": "inside",
+      "origin": "西苑地铁站",
+      "destination": "颐和园",
+      "mode": "walking",
+      "anchor": "颐和园",
+      "kinds": [
+        "visit"
+      ],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "get_place_details",
+      "input": {
+        "city": "北京",
+        "provider_id": "B000A7O1CU"
+      },
+      "status": "ok",
+      "milliseconds": 92
+    },
+    {
+      "tool": "supplier_flyai",
+      "input": {
+        "city": "北京",
+        "scope": "place",
+        "topics": [
+          "从西苑地铁站到颐和园距离最近的入口是哪个门",
+          "带老人少走路的简单抵达路线"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 8081
+    },
+    {
+      "tool": "supplier_meituan",
+      "input": {
+        "city": "北京",
+        "scope": "place",
+        "topics": [
+          "activities"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 3247
+    },
+    {
+      "role": "research_editor",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 866,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 1388,
+        "completion_tokens": 96,
+        "total_tokens": 1484,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1132
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "coverage_review",
+      "action": "search",
+      "reason": "从西苑地铁站到颐和园东宫门的路线、具体入口开放情况，以及带老人少走路时东宫门与北宫门哪个更可行",
+      "query": "东宫门 西苑地铁站 步行路线 入口开放"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 303
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "北京市 颐和园 官方 东宫门 西苑地铁站 步行路线 入口开放",
+      "status": "ok",
+      "count_returned": 5
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 314
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "颐和园 2026年 无障碍通道 轮椅 电瓶车 东宫门 西苑地铁站 步行路线 入口开放",
+      "status": "ok",
+      "count_returned": 5
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 2589,
+      "first_token_ms": 254,
+      "usage": {
+        "prompt_tokens": 5439,
+        "completion_tokens": 375,
+        "total_tokens": 5814,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 3519
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 3498,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 3303,
+        "completion_tokens": 868,
+        "total_tokens": 4171,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 2535
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 2731,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 4334,
+        "completion_tokens": 889,
+        "total_tokens": 5223,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        },
+        "prompt_cache_hit_tokens": 4096,
+        "prompt_cache_miss_tokens": 238
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1",
+      "destination": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1",
+      "title": "颐和园实现“未进园、先服务”，出地铁一边走一边就把票买了|地铁站_新浪财经_新浪网"
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B000A7O1CU/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    }
+  ],
+  "clicked": {
+    "href": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1",
+    "destination": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1",
+    "title": "颐和园实现“未进园、先服务”，出地铁一边走一边就把票买了|地铁站_新浪财经_新浪网"
+  },
+  "server_evidence": {
+    "question": "从西苑地铁站出发去颐和园，带老人不想多走，走到哪个门？给我一条最简单的路线。",
+    "city": "北京",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:35:59.622Z",
+    "web": [
+      {
+        "trace": [],
+        "errors": [],
+        "sources": [
+          {
+            "id": "web-mx0ijkef-6e0d2-1",
+            "label": "步行入园一路畅通",
+            "provider": "手机新浪网",
+            "url": "https://k.sina.cn/article_7517400647_1c0126e4705908h6is.html?from=travel",
+            "published_at": "2026-05-02T16:00:00+00:00",
+            "checked_at": "2026-11-28T14:36:13.883Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "颐和园"
+          },
+          {
+            "id": "web-mx0ijkef-6e0d2-2",
+            "label": "步行入园一路畅通",
+            "provider": "新浪财经",
+            "url": "https://finance.sina.com.cn/jjxw/2026-05-03/doc-inhwqvrm1646913.shtml",
+            "published_at": "2026-05-02T16:00:00+00:00",
+            "checked_at": "2026-11-28T14:36:13.883Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "颐和园"
+          },
+          {
+            "id": "web-mx0ijkef-6e0d2-3",
+            "label": "颐和园实现“未进园、先服务”，出地铁一边走一边就把票买了 - 经济新闻滚动 > 正文",
+            "provider": "新浪财经",
+            "url": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1",
+            "published_at": "2026-05-01T16:00:00+00:00",
+            "checked_at": "2026-11-28T14:36:13.884Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "颐和园"
+          }
+        ],
+        "articles": [
+          {
+            "id": "web-mx0ijkef-6e0d2-1",
+            "url": "https://k.sina.cn/article_7517400647_1c0126e4705908h6is.html?from=travel",
+            "passage": "## 新浪网\n\n# 步行入园一路畅通\n\n本文转自:北京晚报\n\n颐和园\n\n步行入园一路畅通\n\n本报讯(记者代丽丽 吴镝)“出地铁站就有提示牌,说步行到东宫门大约10分钟,沿途还有扫码购票的牌子,我们一边走一边就把票买了。”昨天上午,从西苑地铁站步行前往颐和园的河北游客赵先生,对这一贴心安排赞不绝口。\n\n“五一”假期,为有效缓解东宫门区域客流压力,颐和园将服务关口前移,在西苑地铁站出站口醒目位置设置了温馨提示牌,引导游客沿途扫描二维码提前购票。从地铁站到东宫门,每隔一段距离便有一块提示牌,游客边走边点开“颐和园”官方小程序购票。\n\n发布于:北京\n\n- 意见反馈\n- 关闭\n\n意见/建议 反馈入口\n\n- TOKEN\n- 标题/昵称\n- 反馈内容\n\n已反馈成功~\n\n- 意见反馈\n- 关闭\n\n意见/建议 反馈入口\n\n- TOKEN\n- 标题/昵称\n- 反馈内容\n\n已反馈成功~"
+          },
+          {
+            "id": "web-mx0ijkef-6e0d2-2",
+            "url": "https://finance.sina.com.cn/jjxw/2026-05-03/doc-inhwqvrm1646913.shtml",
+            "passage": "外汇\n\n新三板\n\n# 步行入园一路畅通\n\n本报讯(记者代丽丽 吴镝)“出地铁站就有提示牌,说步行到东宫门大约10分钟,沿途还有扫码购票的牌子,我们一边走一边就把票买了。”昨天上午,从西苑地铁站步行前往颐和园的河北游客赵先生,对这一贴心安排赞不绝口。\n\n“五一”假期,为有效缓解东宫门区域客流压力,颐和园将服务关口前移,在西苑地铁站出站口醒目位置设置了温馨提示牌,引导游客沿途扫描二维码提前购票。从地铁站到东宫门,每隔一段距离便有一块提示牌,游客边走边点开“颐和园”官方小程序购票。\n\n海量资讯、精准解读,尽在新浪财经APP\n\n新浪财经声明:此消息系转载自合作媒体,新浪财经登载此文出于传递更多信息之目的,文章内容仅供参考,不构成投资建议。\n\n0条评论|0人参与网友评论\n\n分享到微博\n发布\n郑重声明:1.根据《证券法》规定,禁止编造、传播虚假信息或者误导性信息,扰乱证券市场;2.用户在本社区发表的所有资料、言论等仅代表个人观点,与本网站立场无关,不对您构成任何投资建议。用户应基于自己的独立判断,自行决定证券投资并承担相应风险。\n\n## APP专享直播\n\n1/10\n\n## 热门推荐\n收起 \n新浪财经公众号\n\n24小时滚动播报最新的财经资讯和视频,更多粉丝福利扫描二维码关注(sinafinance)\n\n## 股市直播\n\n更多>\n\n产品入口: 新浪财经APP-股票-投资研报\n\n#### 发现新版本\n V10.0.0 \n1.美股夜盘行情,行情全天不间断,白天也能看美股;2.新浪财经芝麻AI升级,自选行情实时追踪;\n\n扫码立即体验\n 关闭"
+          },
+          {
+            "id": "web-mx0ijkef-6e0d2-3",
+            "url": "https://finance.sina.com.cn/jjxw/2026-05-02/doc-inhwnssh9805436.shtml#1",
+            "passage": "经济新闻滚动 > 正文\n\n行情\n\n行情\n\n股吧\n\n新闻\n\n外汇\n\n新三板\n\n# 颐和园实现“未进园、先服务”,出地铁一边走一边就把票买了\n\n“出地铁站就有提示牌,说步行到东宫门大约10分钟,沿途还有扫码购票的牌子,我们一边走一边就把票买了,到了门口直接刷码入园,一点没耽误。”5月2日上午,从西苑地铁站步行前往颐和园的河北游客赵先生,对这一贴心安排赞不绝口。\n\n“五一”假期第二天,颐和园迎来客流高峰。为有效缓解东宫门区域客流压力,颐和园将服务关口前移,在西苑地铁站出站口醒目位置设置了温馨提示牌,清晰告知游客步行距离与时间,并引导游客沿途扫描购票二维码提前购票。从地铁站到东宫门约800米的同庆街步行道上,每隔一段距离便有一块扫码牌示,游客边走边点开“颐和园”官方购票小程序,不仅能提前完成购票,还能实时查看游园活动等信息。这一举措让东宫门检票口的排队压力明显减轻,游客入园效率大幅提升。\n\n“节日期间客流量集中,我们提前研判东宫门可能出现的排队情况,将服务‘向前一步’。”颐和园管理科负责人韩笑介绍,通过在西苑地铁站铺设前置引导和扫码购票提示,游客在步行途中即可完成购票操作,抵达门口后直接安检刷码入园,既节省了游客时间,也减少了现场聚集,实现了“未进园、先服务”。\n\n走进园内,精细化服务的细节同样随处可见。节日期间,颐和园严格落实“管理制度化、经营规范化、服务人性化、工作精细化”的标准,各门区、园中园等重点区域结合客流情况适时做好延时服务准备;游客服务中心、智能客服保持信息畅通,热情解答游客咨询。据园方介绍,五一前全园已开展迎“五一”卫生突击周活动,对门区、古建院落、商业店铺、卫生间等重点部位进行深度清洁,做到窗明几净、四壁无尘。节日期间,保洁人员全天不断线,加强山石、道路、绿地等特殊地段的清扫力度,果皮箱垃圾及时清运,确保环境整洁优美。\n\n“"
+          }
+        ]
+      }
+    ],
+    "events": [],
+    "primary": {
+      "kept": [
+        {
+          "entity": "颐和园",
+          "field": "name",
+          "value": "颐和园",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "category",
+          "value": "风景名胜;风景名胜;世界遗产",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "address",
+          "value": "新建宫门路19号",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "opening_hours",
+          "value": "1月至3月,11月至12月 周一至周日 06:30-19:00 最晚进入18:00；4月至10月 周一至周日 06:00-20:00 最晚进入19:00",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "phone",
+          "value": "010-62881144",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "根据飞猪搜索结果，颐和园位于北京市海淀区新建宫门路19号，其详情中列出的最近地铁站是北宫门站（4号线大兴线，直线约0.4公里），其次是西苑站（4号线大兴线，直线约0.9公里）。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 0,
+            "end": 96
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "1. 出站：从西苑地铁站（4号线大兴线）出站，按站内“颐和园”方向指示牌走。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 406,
+            "end": 448
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "2. 步行：沿颐和园路向东，步行约0.9公里到新建宫门路19号的园区入口（东宫门一带）。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 449,
+            "end": 501
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "3. 入园：从东宫门进入后，就是仁寿殿、长廊一线，地势平坦，适合老人缓步游览。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 502,
+            "end": 545
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "关于“哪个门”的说明：",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 547,
+            "end": 562
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园详情中没有单独提供“新建宫门”“东宫门”“北宫门”等具体门点的独立条目，我无法用飞猪数据逐一核实各门的精确步行距离，因此不能编造门与门之间的具体米数。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 563,
+            "end": 647
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "可确认的是：颐和园地址为新建宫门路19号，且官方交通方式写明“地铁4号线北宫门站、西苑站均可到达”。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 648,
+            "end": 704
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "从西苑站出发，沿新建宫门路方向前往东宫门一线是距离最短、最省力的走法。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 704,
+            "end": 739
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "如果老人腿脚不便，可优先考虑改走北宫门站：飞猪数据显示北宫门站距颐和园约0.4公里，比西苑站近一半，出站步行更省力（但需注意北宫门一侧入园后是万寿山后山，有一定坡度，可按老人情况权衡）。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 754,
+            "end": 853
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "园内建议只走长廊—昆明湖东岸的平坦环线，避免爬万寿山。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 854,
+            "end": 883
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "12月1日为冬季开放时段（06:30–19:00，18:00停止入园），建议上午入园，日照好、路面不易结冰。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 884,
+            "end": 940
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "温馨提示：以上仅为旅行资料与路线建议，不涉及预订或购票；门票、开放时间及具体门点开放情况请以景区现场公告为准。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 942,
+            "end": 1001
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "颐和园",
+          "field": "name",
+          "value": "颐和园",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "category",
+          "value": "风景名胜;风景名胜;世界遗产",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "address",
+          "value": "新建宫门路19号",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "opening_hours",
+          "value": "1月至3月,11月至12月 周一至周日 06:30-19:00 最晚进入18:00；4月至10月 周一至周日 06:00-20:00 最晚进入19:00",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "phone",
+          "value": "010-62881144",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "根据飞猪搜索结果，颐和园位于北京市海淀区新建宫门路19号，其详情中列出的最近地铁站是北宫门站（4号线大兴线，直线约0.4公里），其次是西苑站（4号线大兴线，直线约0.9公里）。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 0,
+            "end": 96
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "1. 出站：从西苑地铁站（4号线大兴线）出站，按站内“颐和园”方向指示牌走。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 406,
+            "end": 448
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "2. 步行：沿颐和园路向东，步行约0.9公里到新建宫门路19号的园区入口（东宫门一带）。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 449,
+            "end": 501
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "3. 入园：从东宫门进入后，就是仁寿殿、长廊一线，地势平坦，适合老人缓步游览。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 502,
+            "end": 545
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "关于“哪个门”的说明：",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 547,
+            "end": 562
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园详情中没有单独提供“新建宫门”“东宫门”“北宫门”等具体门点的独立条目，我无法用飞猪数据逐一核实各门的精确步行距离，因此不能编造门与门之间的具体米数。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 563,
+            "end": 647
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "可确认的是：颐和园地址为新建宫门路19号，且官方交通方式写明“地铁4号线北宫门站、西苑站均可到达”。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 648,
+            "end": 704
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "从西苑站出发，沿新建宫门路方向前往东宫门一线是距离最短、最省力的走法。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 704,
+            "end": 739
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "如果老人腿脚不便，可优先考虑改走北宫门站：飞猪数据显示北宫门站距颐和园约0.4公里，比西苑站近一半，出站步行更省力（但需注意北宫门一侧入园后是万寿山后山，有一定坡度，可按老人情况权衡）。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 754,
+            "end": 853
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "园内建议只走长廊—昆明湖东岸的平坦环线，避免爬万寿山。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 854,
+            "end": 883
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "12月1日为冬季开放时段（06:30–19:00，18:00停止入园），建议上午入园，日照好、路面不易结冰。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 884,
+            "end": 940
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "温馨提示：以上仅为旅行资料与路线建议，不涉及预订或购票；门票、开放时间及具体门点开放情况请以景区现场公告为准。",
+          "source_ids": [
+            "record-flyai-reglsp"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 942,
+            "end": 1001
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "不好意思，小团现在有点忙不过来了😣你可以先告诉我你的需求，我这边优先把你加入 “快速处理名单”，一有空马上第一时间回复你！",
+          "source_ids": [
+            "record-meituan-1bla2vn"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 0,
+            "end": 62
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "新浪网",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 0,
+            "end": 6
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "步行入园一路畅通",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1",
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 8,
+            "end": 18
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "本文转自:北京晚报",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 20,
+            "end": 29
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 31,
+            "end": 34
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "本报讯(记者代丽丽 吴镝)“出地铁站就有提示牌,说步行到东宫门大约10分钟,沿途还有扫码购票的牌子,我们一边走一边就把票买了。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1",
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 46,
+            "end": 109
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "”昨天上午,从西苑地铁站步行前往颐和园的河北游客赵先生,对这一贴心安排赞不绝口。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1",
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 109,
+            "end": 149
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "“五一”假期,为有效缓解东宫门区域客流压力,颐和园将服务关口前移,在西苑地铁站出站口醒目位置设置了温馨提示牌,引导游客沿途扫描二维码提前购票。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1",
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 151,
+            "end": 222
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "从地铁站到东宫门,每隔一段距离便有一块提示牌,游客边走边点开“颐和园”官方小程序购票。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1",
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 222,
+            "end": 265
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "发布于:北京",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 267,
+            "end": 273
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "意见反馈",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 275,
+            "end": 281
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "关闭",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1",
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 282,
+            "end": 286
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "意见/建议 反馈入口",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 288,
+            "end": 298
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "TOKEN",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 300,
+            "end": 307
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "标题/昵称",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 308,
+            "end": 315
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "反馈内容",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 316,
+            "end": 322
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "已反馈成功~",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 324,
+            "end": 330
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "外汇",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2",
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 0,
+            "end": 2
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "新三板",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2",
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 4,
+            "end": 7
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "海量资讯、精准解读,尽在新浪财经APP",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 242,
+            "end": 261
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "新浪财经声明:此消息系转载自合作媒体,新浪财经登载此文出于传递更多信息之目的,文章内容仅供参考,不构成投资建议。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 263,
+            "end": 319
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "0条评论|0人参与网友评论",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 321,
+            "end": 334
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "分享到微博",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 336,
+            "end": 341
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "发布",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 342,
+            "end": 344
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "郑重声明:1.根据《证券法》规定,禁止编造、传播虚假信息或者误导性信息,扰乱证券市场;2.用户在本社区发表的所有资料、言论等仅代表个人观点,与本网站立场无关,不对您构成任何投资建议。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 345,
+            "end": 436
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "用户应基于自己的独立判断,自行决定证券投资并承担相应风险。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 436,
+            "end": 465
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "APP专享直播",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 467,
+            "end": 477
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "1/10",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 479,
+            "end": 483
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "热门推荐",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 485,
+            "end": 492
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "收起",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 493,
+            "end": 496
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "新浪财经公众号",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 497,
+            "end": 504
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "24小时滚动播报最新的财经资讯和视频,更多粉丝福利扫描二维码关注(sinafinance)",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 506,
+            "end": 551
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "股市直播",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 553,
+            "end": 560
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "更多>",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 562,
+            "end": 565
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "产品入口: 新浪财经APP-股票-投资研报",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 567,
+            "end": 588
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "发现新版本",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 590,
+            "end": 600
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "V10.0.0",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 601,
+            "end": 610
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "1.美股夜盘行情,行情全天不间断,白天也能看美股;2.新浪财经芝麻AI升级,自选行情实时追踪;",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 611,
+            "end": 658
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "扫码立即体验",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 660,
+            "end": 666
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "经济新闻滚动 > 正文",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 0,
+            "end": 11
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "行情",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 13,
+            "end": 15
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "股吧",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 21,
+            "end": 23
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "新闻",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 25,
+            "end": 27
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "颐和园实现“未进园、先服务”,出地铁一边走一边就把票买了",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 38,
+            "end": 68
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "“出地铁站就有提示牌,说步行到东宫门大约10分钟,沿途还有扫码购票的牌子,我们一边走一边就把票买了,到了门口直接刷码入园,一点没耽误。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 70,
+            "end": 137
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "”5月2日上午,从西苑地铁站步行前往颐和园的河北游客赵先生,对这一贴心安排赞不绝口。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 137,
+            "end": 179
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "“五一”假期第二天,颐和园迎来客流高峰。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 181,
+            "end": 201
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "为有效缓解东宫门区域客流压力,颐和园将服务关口前移,在西苑地铁站出站口醒目位置设置了温馨提示牌,清晰告知游客步行距离与时间,并引导游客沿途扫描购票二维码提前购票。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 201,
+            "end": 282
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "从地铁站到东宫门约800米的同庆街步行道上,每隔一段距离便有一块扫码牌示,游客边走边点开“颐和园”官方购票小程序,不仅能提前完成购票,还能实时查看游园活动等信息。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 282,
+            "end": 363
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "这一举措让东宫门检票口的排队压力明显减轻,游客入园效率大幅提升。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 363,
+            "end": 395
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "“节日期间客流量集中,我们提前研判东宫门可能出现的排队情况,将服务‘向前一步’。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 397,
+            "end": 437
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "”颐和园管理科负责人韩笑介绍,通过在西苑地铁站铺设前置引导和扫码购票提示,游客在步行途中即可完成购票操作,抵达门口后直接安检刷码入园,既节省了游客时间,也减少了现场聚集,实现了“未进园、先服务”。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 437,
+            "end": 535
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "走进园内,精细化服务的细节同样随处可见。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 537,
+            "end": 557
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "节日期间,颐和园严格落实“管理制度化、经营规范化、服务人性化、工作精细化”的标准,各门区、园中园等重点区域结合客流情况适时做好延时服务准备;游客服务中心、智能客服保持信息畅通,热情解答游客咨询。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 557,
+            "end": 654
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "据园方介绍,五一前全园已开展迎“五一”卫生突击周活动,对门区、古建院落、商业店铺、卫生间等重点部位进行深度清洁,做到窗明几净、四壁无尘。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 654,
+            "end": 722
+          }
+        },
+        {
+          "entity": "颐和园",
+          "field": "statement",
+          "value": "节日期间,保洁人员全天不断线,加强山石、道路、绿地等特殊地段的清扫力度,果皮箱垃圾及时清运,确保环境整洁优美。",
+          "source_ids": [
+            "web-mx0ijkef-6e0d2-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 722,
+            "end": 777
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "catalog": null
+  }
+}

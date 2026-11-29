@@ -1,0 +1,1776 @@
+{
+  "case": "H03",
+  "sent": "2026-11-28T14:38:01.579Z",
+  "settled": "2026-11-28T14:38:25.148Z",
+  "elapsed_ms": 23066,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "杭州",
+    "answer_kind": "recommendations",
+    "topics": [
+      "西湖附近适合晚上散步的住宿片区",
+      "第二天赶高铁方便的住宿片区"
+    ],
+    "requested_count": null,
+    "intent": "discover",
+    "day": 1,
+    "anchor": "杭州西湖风景名胜区",
+    "kinds": [
+      "hotel"
+    ],
+    "scope": "nearby",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "还没定哪天去，想住在西湖边上、晚上能散步，第二天又要赶高铁，住哪一片方便？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 62,
+    "gaps": [],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [],
+    "research_reason": null,
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 1,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 6226,
+      "completion_tokens": 729,
+      "total_tokens": 6955,
+      "prompt_tokens_details": {
+        "cached_tokens": 2304
+      },
+      "prompt_cache_hit_tokens": 2304,
+      "prompt_cache_miss_tokens": 3922
+    },
+    "milliseconds": 4339,
+    "composition_milliseconds": 4339,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": false,
+      "model_calls": 0,
+      "milliseconds": 0,
+      "reviewed_paragraphs": 0
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 62,
+      "selected": 26,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 1,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 6226,
+          "completion_tokens": 729,
+          "total_tokens": 6955,
+          "prompt_tokens_details": {
+            "cached_tokens": 2304
+          },
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 3922
+        },
+        "milliseconds": 4339,
+        "composition_milliseconds": 4339,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": false,
+          "model_calls": 0,
+          "milliseconds": 0,
+          "reviewed_paragraphs": 0
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 62,
+          "selected": 26,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 0,
+      "milliseconds": 4,
+      "status": "ok",
+      "providers": [
+        "flyai"
+      ]
+    },
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 233,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 234,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "complementary_supplier",
+      "start_ms": 234,
+      "milliseconds": 16575,
+      "status": "ok",
+      "provider": "meituan",
+      "reason": "primary_supplier_unavailable"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 16809,
+      "milliseconds": 3,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 16814,
+      "milliseconds": 2,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 16817,
+      "milliseconds": 4340,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "杭州西湖风景名胜区 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0FFHWBUR5",
+      "label": "杭州西湖陇上山居璞玉客栈 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0FFHWBUR5&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0FFGCBFMN",
+      "label": "杭州良栖山院民宿(西湖店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0FFGCBFMN&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B023B175VL",
+      "label": "若隐民宿(满觉陇路3号分店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B023B175VL&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0K2V59RB8",
+      "label": "西湖边.云隐里酒店 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0K2V59RB8&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0GR541SKL",
+      "label": "从来·龙井院子(西湖满觉陇店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0GR541SKL&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0H0DH8OPU",
+      "label": "杭州觅萩野民宿(西湖风景区店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0H0DH8OPU&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "record-meituan-d27fcd",
+      "label": "美团生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    }
+  ],
+  "question": "还没定哪天去，想住在边上，晚上能散步，第二天又要赶高铁。住哪一片方便？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-02",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "杭州西湖风景名胜区",
+  "text": "如果还没定日期，又想把“晚上散步”和“次日赶高铁”都兼顾，优先住湖滨商圈最稳妥：晚上可以从湖滨一公园走到三公园、南山路一带沿湖散步，白天逛西湖也方便；次日走地铁1号线到杭州东站，赶车动线简单。[8]\n\n湖滨商圈（首选） 适合想每天晚饭后就能到湖边走走、又不想为赶高铁折腾的人。龙翔桥、定安路一带公交地铁都密集，去东站不用换乘；缺点是商圈热闹，房间可能不如山间民宿安静。[8]\n\n黄龙／保俶路一带（备选） 适合更喜欢清静、想背靠宝石山散步的人。晚上可往保俶塔路、杨公堤方向走，环境比湖滨安静；去东站可地铁或打车，时间要预留得比湖滨稍宽裕。[8]\n\n杭州东站周边（只求赶车最省心） 如果第二天高铁特别早，住东站附近步行或短途打车就能进站，最不用焦虑；但晚上没有西湖边那种散步氛围，更适合把这一晚当“纯赶车夜”。[8]\n\n西湖景区里的满觉陇一带民宿（如杭州良栖山院民宿、若隐民宿满觉陇路分店、从来·龙井院子等）适合想住得清幽、白天进景区方便的人，但晚上散步多以山间道路为主，次日去东站的路程也比湖滨长，不太符合“晚上湖边散步＋第二天赶高铁”的双重需求。[3][4][6]",
+  "links": [
+    {
+      "title": "查看依据 3：杭州良栖山院民宿(西湖店) · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B0FFGCBFMN&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 4：若隐民宿(满觉陇路3号分店) · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B023B175VL&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 6：从来·龙井院子(西湖满觉陇店) · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B0GR541SKL&src=manxing&callnative=0"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在查找合适地点",
+    "找到 25 个符合条件的地点",
+    "正在查找合适地点",
+    "正在整理与你的问题相关的答案"
+  ],
+  "suppliers": [
+    {
+      "provider": "flyai",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "error",
+      "code": "rate_limited",
+      "requests": 1
+    },
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "lodging",
+    "required_topics": [
+      "recommendations"
+    ],
+    "initial_providers": [
+      "flyai"
+    ],
+    "secondary_provider": "meituan",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": "meituan",
+      "reason": "primary_supplier_unavailable",
+      "topics": [
+        "recommendations"
+      ],
+      "status": "queried",
+      "added_claims": 26
+    }
+  },
+  "gaps": [],
+  "blocks": [
+    {
+      "type": "places",
+      "places": [
+        "西湖边.云隐里酒店",
+        "杭州良栖山院民宿(西湖店)"
+      ]
+    },
+    {
+      "type": "supplier_advice",
+      "provider": "meituan"
+    }
+  ],
+  "usage": {
+    "input_tokens": 8330,
+    "output_tokens": 881,
+    "cache_hit_tokens": 3840,
+    "model_calls": 2,
+    "tool_calls": 3,
+    "provider_calls": 2,
+    "web_calls": 0,
+    "supplier_calls": 2
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1720,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2104,
+        "completion_tokens": 152,
+        "total_tokens": 2256,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 568
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "discover",
+      "scope": "nearby",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "杭州西湖风景名胜区",
+      "kinds": [
+        "hotel"
+      ],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "get_place_details",
+      "input": {
+        "city": "杭州",
+        "provider_id": "B023B13L9M"
+      },
+      "status": "ok",
+      "milliseconds": 187
+    },
+    {
+      "tool": "supplier_flyai",
+      "input": {
+        "city": "杭州",
+        "scope": "nearby",
+        "topics": [
+          "西湖附近适合晚上散步的住宿片区",
+          "第二天赶高铁方便的住宿片区"
+        ]
+      },
+      "status": "unavailable",
+      "milliseconds": 4
+    },
+    {
+      "tool": "supplier_meituan",
+      "input": {
+        "city": "杭州",
+        "scope": "nearby",
+        "topics": [
+          "recommendations"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 16575
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 4337,
+      "first_token_ms": 135,
+      "usage": {
+        "prompt_tokens": 6226,
+        "completion_tokens": 729,
+        "total_tokens": 6955,
+        "prompt_tokens_details": {
+          "cached_tokens": 2304
+        },
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 3922
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B0FFGCBFMN&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B0FFGCBFMN/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B023B175VL&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B023B175VL/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B0GR541SKL&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B0GR541SKL/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    }
+  ],
+  "clicked": {
+    "href": "https://uri.amap.com/poidetail?poiid=B0FFGCBFMN&src=manxing&callnative=0",
+    "destination": "https://ditu.amap.com/detail/B0FFGCBFMN/?src=manxing&callnative=0&innersrc=uriapi",
+    "title": "验证码拦截"
+  },
+  "server_evidence": {
+    "question": "还没定哪天去，想住在边上，晚上能散步，第二天又要赶高铁。住哪一片方便？",
+    "city": "杭州",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:38:01.954Z",
+    "web": [],
+    "events": [],
+    "primary": {
+      "kept": [
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "name",
+          "value": "杭州西湖风景名胜区",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "category",
+          "value": "风景名胜;风景名胜;国家级景点",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "address",
+          "value": "西湖街道龙井路1号",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "phone",
+          "value": "0571-87179617",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "name",
+          "value": "杭州西湖陇上山居璞玉客栈",
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "category",
+          "value": "住宿服务;旅馆招待所;旅馆招待所",
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "address",
+          "value": "满觉陇杨家山22号",
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "rating",
+          "value": 4.9,
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "phone",
+          "value": "13388602921",
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "name",
+          "value": "杭州良栖山院民宿(西湖店)",
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "address",
+          "value": "上满觉陇杨家山23号",
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "phone",
+          "value": "15381150270;19106770270",
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "name",
+          "value": "若隐民宿(满觉陇路3号分店)",
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "address",
+          "value": "下满觉陇105号",
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "phone",
+          "value": "0571-87799481",
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "name",
+          "value": "西湖边.云隐里酒店",
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "address",
+          "value": "满觉陇路136号",
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "phone",
+          "value": "15168232438",
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "name",
+          "value": "从来·龙井院子(西湖满觉陇店)",
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "category",
+          "value": "住宿服务;住宿服务相关;住宿服务相关",
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "address",
+          "value": "上满觉陇路56号",
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "phone",
+          "value": "15258850988;+861056320612,4033135",
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "name",
+          "value": "杭州觅萩野民宿(西湖风景区店)",
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "category",
+          "value": "住宿服务;旅馆招待所;旅馆招待所",
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "address",
+          "value": "杨家山21号",
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "phone",
+          "value": "0571-88221111;15306571355",
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "phone"
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "name",
+          "value": "杭州西湖风景名胜区",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "category",
+          "value": "风景名胜;风景名胜;国家级景点",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "address",
+          "value": "西湖街道龙井路1号",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "opening_hours",
+          "value": "24小时营业",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "phone",
+          "value": "0571-87179617",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "name",
+          "value": "杭州西湖陇上山居璞玉客栈",
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "category",
+          "value": "住宿服务;旅馆招待所;旅馆招待所",
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "address",
+          "value": "满觉陇杨家山22号",
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "rating",
+          "value": 4.9,
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州西湖陇上山居璞玉客栈",
+          "field": "phone",
+          "value": "13388602921",
+          "source_ids": [
+            "poi-B0FFHWBUR5"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "name",
+          "value": "杭州良栖山院民宿(西湖店)",
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "address",
+          "value": "上满觉陇杨家山23号",
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州良栖山院民宿(西湖店)",
+          "field": "phone",
+          "value": "15381150270;19106770270",
+          "source_ids": [
+            "poi-B0FFGCBFMN"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "name",
+          "value": "若隐民宿(满觉陇路3号分店)",
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "address",
+          "value": "下满觉陇105号",
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "若隐民宿(满觉陇路3号分店)",
+          "field": "phone",
+          "value": "0571-87799481",
+          "source_ids": [
+            "poi-B023B175VL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "name",
+          "value": "西湖边.云隐里酒店",
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "address",
+          "value": "满觉陇路136号",
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "西湖边.云隐里酒店",
+          "field": "phone",
+          "value": "15168232438",
+          "source_ids": [
+            "poi-B0K2V59RB8"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "name",
+          "value": "从来·龙井院子(西湖满觉陇店)",
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "category",
+          "value": "住宿服务;住宿服务相关;住宿服务相关",
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "address",
+          "value": "上满觉陇路56号",
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "从来·龙井院子(西湖满觉陇店)",
+          "field": "phone",
+          "value": "15258850988;+861056320612,4033135",
+          "source_ids": [
+            "poi-B0GR541SKL"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "name",
+          "value": "杭州觅萩野民宿(西湖风景区店)",
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "category",
+          "value": "住宿服务;旅馆招待所;旅馆招待所",
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "address",
+          "value": "杨家山21号",
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "杭州觅萩野民宿(西湖风景区店)",
+          "field": "phone",
+          "value": "0571-88221111;15306571355",
+          "source_ids": [
+            "poi-B0H0DH8OPU"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "statement",
+          "value": "想在杭州游玩且兼顾晚上散步与次日赶高铁，小团为你梳理了三个最合适的住宿片区：西湖湖滨商圈（近地铁1号线直通东站）、杭州东站周边（赶车零压力）以及黄龙/保俶路片区（环境清幽、兼顾西湖与交通）。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 0,
+            "end": 119
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "statement",
+          "value": "你可以根据出行节奏随心挑选～😊",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 119,
+            "end": 135
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "statement",
+          "value": "区域特征：紧邻西湖东岸与湖滨银泰商圈，夜晚可漫步至湖滨步行街、音乐喷泉或沿湖散步，生活配套与餐饮极为丰富。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 160,
+            "end": 217
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "statement",
+          "value": "通勤优势：步行可达地铁1号线定安路站或龙翔桥站，乘坐1号线可直达杭州东站，无需换乘，赶车时间充裕。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 218,
+            "end": 275
+          }
+        },
+        {
+          "entity": "杭州西湖风景名胜区",
+          "field": "statement",
+          "value": "适合人群：想深度感受西湖夜景、喜欢热闹商圈且希望兼顾次日赶高铁的旅客。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 276,
+            "end": 315
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "name",
+          "value": "酒店位于湖滨商圈解放路，步行约500米即达定安路地铁站，晚上散步去西湖边非常近便。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 530,
+            "end": 575
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "周边餐饮购物选择丰富，地铁1号线可直达杭州东站，赶高铁省心不慌忙，住客好评率高且服务热情周到。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 575,
+            "end": 626
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "坐落于开元路，距离定安路地铁站仅约160米，步行几分钟就能到西湖音乐喷泉与湖滨银泰。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 840,
+            "end": 886
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "酒店配备智能客控与自助入住，晚上逛完西湖回房休息舒适便捷，次日搭乘地铁1号线直通东站十分顺畅。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 886,
+            "end": 937
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "区域特征：紧邻杭州东站枢纽，周边商业综合体林立，餐饮与便利店配套完善。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 963,
+            "end": 1002
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "通勤优势：步行或短途打车即可进站候车，彻底免去早高峰赶高铁的拥堵焦虑，且地铁1/4/19号线交汇，白天去西湖景区打车或乘车都很方便。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1003,
+            "end": 1077
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "适合人群：次日高铁车次较早、追求极致赶车效率与高睡眠保障的旅客。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1078,
+            "end": 1114
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "name",
+          "value": "酒店位于秋涛北路，距离杭州东站车程仅约10分钟，评分高达4.9分。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1321,
+            "end": 1362
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "酒店配备健身房、自助洗衣房与智能客控，隔音与床品品质出色，能让你在赶车前夜享受安稳好眠，次日从容进站。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1362,
+            "end": 1417
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "位于东广场恒祺商务中心，距离杭州东站步行仅约1公里，紧邻地铁火车东站站。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1627,
+            "end": 1667
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "周边生活配套齐全，赶车动线极短，性价比表现亮眼，非常适合注重赶车效率的出行者。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1667,
+            "end": 1710
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "区域特征：位于西湖北线与黄龙商圈交界处，背靠宝石山与西湖群山，环境清幽雅致，远离核心景区的喧嚣。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1737,
+            "end": 1789
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "通勤优势：邻近黄龙洞地铁站与武林门站，步行可至保俶塔路或杨公堤散步，搭乘地铁1号线或打车前往杭州东站均十分便捷。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1790,
+            "end": 1854
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "适合人群：喜欢安静散步、偏爱自然山水氛围，同时希望兼顾西湖游览与高铁出行的旅客。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 1855,
+            "end": 1899
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "name",
+          "value": "酒店位于玉古路，距离黄龙体育中心地铁站步行约700多米，评分高达4.9分。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 2115,
+            "end": 2160
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "周边绿树成荫，晚上去宝石山或杨公堤散步非常惬意，房间配备智能客控与舒睡床垫，次日搭乘地铁或打车前往杭州东站都很顺畅。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 2160,
+            "end": 2226
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "坐落于保俶路，邻近黄龙洞地铁站，步行即可漫步至西湖断桥与保俶塔路。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 2436,
+            "end": 2473
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "周边充满老杭州的市井烟火气，环境安静不嘈杂，次日前往杭州东站交通顺畅，是兼顾休闲与赶车的实惠之选。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 2473,
+            "end": 2526
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "🔍 小贴士：",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 2528,
+            "end": 2539
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "1. 赶高铁时间建议：杭州东站客流量较大，建议至少提前 40-50分钟 到达车站安检进站；若住在湖滨商圈，地铁1号线车程约需 35-40分钟。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 2540,
+            "end": 2623
+          }
+        },
+        {
+          "entity": "酒店",
+          "field": "statement",
+          "value": "2. 散步路线推荐：湖滨商圈推荐走湖滨一公园至三公园或南山路；黄龙片区推荐走保俶塔路或杨公堤，夜晚微风拂面，风景极佳。",
+          "source_ids": [
+            "record-meituan-d27fcd"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 2624,
+            "end": 2703
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "catalog": null
+  }
+}

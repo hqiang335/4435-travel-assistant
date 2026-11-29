@@ -1,0 +1,1314 @@
+{
+  "id": "universal-2026-12-03",
+  "suite": "baseline",
+  "mode": "live",
+  "replay_policy": null,
+  "as_of": "2026-11-28",
+  "visit_date": "2026-12-03",
+  "input": {
+    "question": "2026-12-03去北京环球影城，1名普通成人的指定单日标准门票每人多少钱？这个日期现在能订吗？请附来源。",
+    "scope": {
+      "type": "day",
+      "day": 1
+    },
+    "party_size": 1
+  },
+  "city": "北京",
+  "name": "北京环球影城",
+  "started_at": "2026-11-28T06:05:12.969Z",
+  "elapsed_ms": 5633,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 2,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "8124745b11c8156ab5bd483999fa0b1462336f8b79124d37fdb7a87f38651be3",
+        "visible_context_hash": "1d39a505af0c390b6e811e3d938bcc38bbf872563615520395dabf4c940e79c2",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 217
+    },
+    {
+      "n": 2,
+      "kind": "map",
+      "tool": "text",
+      "url": "https://restapi.amap.com/v3/place/text?city=%E5%8C%97%E4%BA%AC&citylimit=true&extensions=all&keywords=%E5%8C%97%E4%BA%AC%E7%8E%AF%E7%90%83%E5%BD%B1%E5%9F%8E&offset=10&page=1",
+      "start_ms": 1113,
+      "input": null,
+      "status": 200,
+      "return": [
+        {
+          "id": "B0FFHMS3CA",
+          "name": "北京环球度假区",
+          "city": "北京市",
+          "address": "梨园镇环球大道",
+          "has_website": true
+        },
+        {
+          "id": "B0HG1HRPH8",
+          "name": "北京环球影城vip体验",
+          "city": "北京市",
+          "address": "北京环球度假区",
+          "has_website": true
+        },
+        {
+          "id": "BV09123312",
+          "name": "北京环球影城(公交站)",
+          "city": "北京市",
+          "address": "环球影城直通车",
+          "has_website": true
+        },
+        {
+          "id": "B0FFKW0P29",
+          "name": "环球影城大酒店",
+          "city": "北京市",
+          "address": "日出巷2号院",
+          "has_website": true
+        },
+        {
+          "id": "B0FFK1Y9HJ",
+          "name": "奥兰环球影城(望京方恒购物中心二店)",
+          "city": "北京市",
+          "address": "阜通东大街6号院4号楼4层12-19厅",
+          "has_website": true
+        },
+        {
+          "id": "B0L6V4LV98",
+          "name": "环球影城(梨园南街店)",
+          "city": "北京市",
+          "address": "九棵树东路辅路与梨园南街辅路交叉口东140米",
+          "has_website": true
+        },
+        {
+          "id": "B0MUA729C3",
+          "name": "北京通州环球影城度假区店",
+          "city": "北京市",
+          "address": "西下营南路与西下营路交叉口东280米",
+          "has_website": true
+        },
+        {
+          "id": "BV09545693",
+          "name": "环球影城(公交站)",
+          "city": "北京市",
+          "address": "大兴机场至环球影城直达线",
+          "has_website": true
+        },
+        {
+          "id": "B0G0TAEIJV",
+          "name": "环球城市大道电影院",
+          "city": "北京市",
+          "address": "北京环球度假区",
+          "has_website": true
+        },
+        {
+          "id": "B0G2ZCHDAH",
+          "name": "环球影城商店",
+          "city": "北京市",
+          "address": "北京环球度假区",
+          "has_website": true
+        }
+      ],
+      "ms": 202
+    },
+    {
+      "n": 3,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1335,
+      "input": {
+        "query": "北京环球影城 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "北京环球度假区 - 北京环球度假区",
+          "url": "https://touch.piao.qunar.com/touch/detail_1497883331.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDUwNzczOCUyNnR5cGUlM0QwJTI2aWR4JTNEMSUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2dXIlM0QlRTklOTQlQTYlRTUlQjclOUUlMjZsciUzRCVFOSU5NCVBNiVFNSVCNyU5RSUyNmZ0JTNEJTdCJTdE",
+          "characters": 2656,
+          "body_sha256": "c9b84b9c5a18867cc86649ece47d50f2d6c67747dcaf456b79844b879e9a7c14",
+          "excerpt": "# 北京环球度假区\n\n116\n\n去app享受更低价\n\n未来水世界恢复随着春季的到来，未来水世界特技表演将于2026年2月13日周五恢复演出。请注意，未来水世界特技表演实际演出时间，可能会根据每日天气状况进行调整，甚至取消。\n\n###### 北京环球影城指定单日门票-儿童票\n\n- 可订今日\n\n- 条件退无需换票\n\n去哪儿直销预订须知\n\n###### 北京环球影",
+          "amount_hints": [
+            "¥626",
+            "¥474",
+            "¥531",
+            "¥860",
+            "¥656",
+            "¥656",
+            "¥986",
+            "¥746",
+            "¥743",
+            "¥1688"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "北京环球度假区环球影城门票优速通套餐【可选提前入园/3项/5项/14项/私家团/快速通关】,一日游门票,去哪儿网门票 - 重置",
+          "url": "https://piao.qunar.com/daytrip/detail_3300676.html?productId=965391402&st=a3clM0RtbSVFNSVBNCVCNCVFNyU5NiU5NzE4JUU0JUJEJTkzJUU5JUFBJThDJUU5JUE2JTg2JTI2aWQlM0Q4NjAxMTc2MCUyNnR5cGUlM0QxJTI2aWR4JTNEMTIlMjZxdCUzRG51bGwlMjZhcGslM0QwJTI2c2MlM0RPTkVEQVlfVE9VUiUyNnVyJTNEJUU1JThDJTk3JUU0JUJBJUFDJTI2bHIlM0QlRTUlOEMlOTclRTQlQkElQUM%3D",
+          "characters": 4262,
+          "body_sha256": "95929ab14507d87ecb8888dfb18ad437613c9dee818dcb118bc3b26d3bfff021",
+          "excerpt": "重置\n\n声音开关\n\n语速\n\n放大\n\n缩小\n\n鼠标样式\n\n十字线\n\n大字幕\n\n配色\n\nA\n\n指读\n\n读屏专用\n\n退出服务\n\n人工客服\n\n电话: 01059563222\n\n预订区\n\nALT+2\n\n产品区\n\nALT+3\n\n内容区\n\nALT+4\n\n退出读屏\n\n声音开关\n\n语速\n\n退出服务\n\n北京环球度假区环球影城门票优速通套餐【可选提前入园/3项/5项/14项/私家",
+          "amount_hints": [
+            "¥99",
+            "¥1507"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "北京环球度假区指定单日门票成人票(飞机/火车票用户专享)-非淡季-非当日可售",
+          "url": "https://touch.piao.qunar.com/touch/productdetail.htm?cat=list_index1%3D1%26list_index2%3D0&productId=3430255774",
+          "characters": 1482,
+          "body_sha256": "a34d9388a381b82982edb70476826a1aab39edc1c3aa89c69f482fb7d268cba7",
+          "excerpt": "# 北京环球度假区指定单日门票成人票(飞机/火车票用户专享)-非淡季-非当日可售\n\n北京环球度假区\n\n21\n\n北京环球度假区指定单日门票成人票(飞机/火车票用户专享)-非淡季-非当日可售\n\n¥ 438\n\n23:59前可订明日\n\n自营\n\n无需换票\n\n条件退\n\n2条评论\n\n### 购票须知\n\n预订说明\n\n预订时间：\n\n23:59前可订明日\n\n需要在游玩前1天的2",
+          "amount_hints": [
+            "¥ 438",
+            "80.0元",
+            "¥438"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "北京环球度假区 - 北京环球度假区",
+          "url": "http://touch.piao.qunar.com/touch/detail_1497883331.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDUwNzczOCUyNnR5cGUlM0QwJTI2aWR4JTNEMyUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2dXIlM0QlRTYlQUYlOTUlRTglOEElODIlMjZsciUzRCVFNiVBRiU5NSVFOCU4QSU4MiUyNmZ0JTNEJTdCJTdE",
+          "characters": 2491,
+          "body_sha256": "d7d57b06e98e416392f03d7ab928ce97abe32705d9ed99e42808ed612679ddce",
+          "excerpt": "# 北京环球度假区\n\n157\n\n去app享受更低价\n\n###### 北京环球影城指定单日门票-标准票\n\n- 可订今日\n\n- 条件退无需换票\n\n去哪儿直销预订须知\n\n###### 北京环球影城指定单日门票-儿童票\n\n- 可订今日\n\n- 条件退无需换票\n\n去哪儿直销预订须知\n\n###### 北京环球影城指定单日门票-老人票\n\n- 可订今日\n\n- 条件退无需换票\n",
+          "amount_hints": [
+            "¥493",
+            "¥369",
+            "¥441",
+            "¥655",
+            "¥544",
+            "¥544",
+            "¥811",
+            "¥611",
+            "¥598",
+            "¥1199"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "【四钻品牌】无补差丨北京环球度假区源拓酒店+环球1日/1.5日门票+早餐+接驳车丨离地铁200米，环球3公里,一日游门票,去哪儿网门票",
+          "url": "https://piao.qunar.com/daytrip/detail_3536787.html?productId=2641539875&st=a3clM0QrNCUyNmlkJTNENzkwNDU1NDYlMjZ0eXBlJTNEMSUyNmlkeCUzRDYyJTI2cXQlM0RudWxsJTI2YXBrJTNEMCUyNnNjJTNET05FREFZX1RPVVIlMjZ1ciUzRCVFNSU4QyU5NyVFNCVCQSVBQyUyNmxyJTNEJUU1JThDJTk3JUU0JUJBJUFD",
+          "characters": 2421,
+          "body_sha256": "abd10555145f2f97663a08d8494fc01c4393ad1fd19f61b25dd2aef37f49d377",
+          "excerpt": "重置\n\n声音开关\n\n语速\n\n放大\n\n缩小\n\n鼠标样式\n\n十字线\n\n大字幕\n\n配色\n\nA\n\n指读\n\n读屏专用\n\n退出服务\n\n人工客服\n\n电话: 01059563222\n\n预订区\n\nALT+2\n\n产品区\n\nALT+3\n\n内容区\n\nALT+4\n\n退出读屏\n\n声音开关\n\n语速\n\n退出服务\n\n【四钻品牌】无补差丨北京环球度假区源拓酒店+环球1日/1.5日门票+早餐+接",
+          "amount_hints": [
+            "¥948",
+            "¥1798",
+            "80元",
+            "128元"
+          ],
+          "truncated": null
+        }
+      ],
+      "ms": 466
+    },
+    {
+      "n": 4,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1807,
+      "input": {
+        "query": "北京 北京环球影城 门票 票价 优惠政策",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "Ticket Prices",
+          "url": "https://universalstudiobeijing.cn/en/prices.html",
+          "characters": 5258,
+          "body_sha256": "f73928680fb501214ac960c2b866eece53f1e44e95d91fd850cbfb105cd61313",
+          "excerpt": "# Ticket Prices\n\nDetailed pricing information to help you choose the best ticket\n\n## Ticket Price Overview\n\nUniversal Studios Beijing offers various ticket types to meet different ",
+          "amount_hints": [
+            "¥418",
+            "¥528",
+            "¥315",
+            "¥395",
+            "¥315",
+            "¥395",
+            "¥598",
+            "¥758",
+            "¥448",
+            "¥568"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "票务信息",
+          "url": "https://www.universalbeijingresort.com/zh_CN/tickets-offers?eqid=a3ffb4cd0001838600000004647f4a5b",
+          "characters": 788,
+          "body_sha256": "2b0915c8f5b4129fa30ee8df0b10e9edde404c3e46b993f731ff517e0224fb6b",
+          "excerpt": "## 票务信息\n\n- 主题公园门票\n- 北京环球影城指定单日门票\n- 北京环球影城指定1.5日门票\n- 北京环球影城2日联票\n\n限定日期门票\n\n» 仅限所选日期使用\n» 仅限在北京环球影城使用 ￥350起 价格日历 \n\n- 北京环球影城年卡\n- 北京环球影城年卡-臻享\n- 北京环球影城年卡-悠享\n- 北京环球影城年卡-轻享\n- 北京环球影城年卡-大学生\n\n»",
+          "amount_hints": [
+            "￥350",
+            "￥988",
+            "￥528",
+            "￥885",
+            "￥1484",
+            "￥190",
+            "￥2800"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "2026霸天虎過山車 | 北京指南與旅客實拍 | Trip Moments - 北京環球影城遊玩攻略及價格概覽 北京環球影城作為亞洲第三座、全球第五座環球主題公園,以其豐富的主題區域、刺激的遊樂設施和精彩的演出,吸引了無數遊客前來打卡",
+          "url": "https://tw.trip.com/moments/poi-decepticoaster-130574640/",
+          "characters": 4631,
+          "body_sha256": "b566abf75b237c24a873daeb648be4db308580f8340aa4dd611b31069746ccfe",
+          "excerpt": "北京環球影城遊玩攻略及價格概覽 北京環球影城作為亞洲第三座、全球第五座環球主題公園,以其豐富的主題區域、刺激的遊樂設施和精彩的演出,吸引了無數遊客前來打卡。以下是一份詳細的遊玩攻略及價格概覽,助你輕鬆規劃行程。 一. 門票價格 北京環球影城的門票價格根據季節和日期有所不同,具體分為淡季、平季、旺季和特定日(節假日)四種票價: 淡季日門票:約418元起,涵蓋部",
+          "amount_hints": [
+            "418元",
+            "528元",
+            "638元",
+            "748元",
+            "1065元",
+            "1308元",
+            "1500元",
+            "20元",
+            "10元",
+            "10元"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "北京环球度假区 - 北京环球度假区",
+          "url": "http://touch.piao.qunar.com/touch/detail_1497883331.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDUwNzczOCUyNnR5cGUlM0QwJTI2aWR4JTNEMyUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2dXIlM0QlRTYlQUYlOTUlRTglOEElODIlMjZsciUzRCVFNiVBRiU5NSVFOCU4QSU4MiUyNmZ0JTNEJTdCJTdE",
+          "characters": 2491,
+          "body_sha256": "d7d57b06e98e416392f03d7ab928ce97abe32705d9ed99e42808ed612679ddce",
+          "excerpt": "# 北京环球度假区\n\n157\n\n去app享受更低价\n\n###### 北京环球影城指定单日门票-标准票\n\n- 可订今日\n\n- 条件退无需换票\n\n去哪儿直销预订须知\n\n###### 北京环球影城指定单日门票-儿童票\n\n- 可订今日\n\n- 条件退无需换票\n\n去哪儿直销预订须知\n\n###### 北京环球影城指定单日门票-老人票\n\n- 可订今日\n\n- 条件退无需换票\n",
+          "amount_hints": [
+            "¥493",
+            "¥369",
+            "¥441",
+            "¥655",
+            "¥544",
+            "¥544",
+            "¥811",
+            "¥611",
+            "¥598",
+            "¥1199"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "北京环球度假区 - 北京环球度假区",
+          "url": "https://touch.piao.qunar.com/touch/detail_1497883331.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDUwNzczOCUyNnR5cGUlM0QwJTI2aWR4JTNEMSUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2ZnQlM0QlN0IlN0Q%3D",
+          "characters": 4107,
+          "body_sha256": "3a8127750bd72c09678f3cb3fc26d903a78722ad5b78e81b88e7f1ac03ada4e5",
+          "excerpt": "# 北京环球度假区\n\n116\n\n去app享受更低价\n\n【港澳台游客证件提示】中国香港、中国澳门居民：港澳居民往来内地通行证/回乡证(针对北京环球影城入园请填写9位证件号码，请勿填写换证次数)中国台湾居民：台湾居民往来大陆通行证/台胞证(针对北京环球影城请填写8位证件号码，请勿填写换证次数)\n\n###### 北京环球影城指定单日门票-标准票\n\n- 可订明日\n\n",
+          "amount_hints": [
+            "¥451",
+            "¥342",
+            "¥383",
+            "¥625",
+            "¥472",
+            "¥472",
+            "¥707",
+            "¥535",
+            "¥532",
+            "50 元"
+          ],
+          "truncated": null
+        }
+      ],
+      "ms": 402
+    },
+    {
+      "n": 5,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 2229,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d29f7b95e23f4a18e0d183f0871542e8fac053355a4d24122e09bf601085bbe6",
+        "visible_context_hash": "da5a260609a8e3bd7e020c18d6353c0bd591894629c786ad94642161d63c4464",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 119
+    },
+    {
+      "n": 6,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 4662,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d70c782acac6ea42284d48c3befa874a1036f51aa4b3d51c78fb4624f8535ada",
+        "visible_context_hash": "d0a2ae20450f56814f50a190b98097a67687b5db9867933f830a4dc21dd5ed8b",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 137
+    }
+  ],
+  "events": [
+    {
+      "phase": "search",
+      "milliseconds": 467,
+      "url": null,
+      "query": "北京环球影城 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com"
+    },
+    {
+      "phase": "search",
+      "milliseconds": 403,
+      "url": null,
+      "query": "北京 北京环球影城 门票 票价 优惠政策"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 1,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 1,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 2,
+      "milliseconds": 884,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 886,
+      "milliseconds": 6,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 892,
+      "milliseconds": 3401,
+      "status": "ok"
+    }
+  ],
+  "fixture_misses": [],
+  "answer": "**2026-12-03 北京环球影城“指定单日标准门票”的普通成人票价，现有资料未能确认；该日期能否预订也没有直接依据，无法给出确定答复。**\n\n现有第三方页面只列出票种，并显示“限定日期门票 ¥350起”和“指定单日门票兑换权益 ¥528起”等起步价；这些价格并非针对 2026-12-03 的标准票报价，也没有说明该日期库存情况[web-mx00afun-q5tva-web-2]。页面中对应成人票的 ¥626起、¥860起、¥986起等价格，无法确认属于“指定单日标准门票”还是“1.5日门票”，因此不能用于估算该日价格[web-mx00afun-q5tva-web-1]。\n\n### 如何确认\n- 在官方购票页选择 **2026-12-03**、普通成人、指定单日标准门票，页面显示的实付价和是否可下单，才是该日期的准确价格与可订状态。\n- 如果官方日历显示该日期暂无票，或尚未开放销售，就只能以当时的页面结果为准；当前资料不能推出“已售罄”或“保证有票”。\n\n来源：[web-mx00afun-q5tva-web-2]、[web-mx00afun-q5tva-web-1]（均为第三方票务页面片段，并非该日期的实时报价）。",
+  "trace": {
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 1105,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1276,
+          "completion_tokens": 170,
+          "total_tokens": 1446,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 380
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "attempt": 1
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "北京",
+          "text": "北京环球影城"
+        },
+        "status": "ok",
+        "milliseconds": 220
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 1,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 1,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 466
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 402
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 2,
+        "milliseconds": 884,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 886,
+        "milliseconds": 6,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 2430,
+        "first_token_ms": 139,
+        "usage": {
+          "prompt_tokens": 4895,
+          "completion_tokens": 386,
+          "total_tokens": 5281,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 3359
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 961,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3852,
+          "completion_tokens": 67,
+          "total_tokens": 3919,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 3340
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 892,
+        "milliseconds": 3401,
+        "status": "ok"
+      }
+    ],
+    "usage": {
+      "input_tokens": 10023,
+      "output_tokens": 623,
+      "cache_hit_tokens": 2944,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "provider_calls": 1,
+      "web_calls": 2,
+      "supplier_calls": 0
+    },
+    "elapsed_ms": 5624,
+    "first_progress_ms": 1,
+    "first_content_ms": 5624,
+    "route": "coordinator",
+    "skill_version": "travel-skills/1.6.0",
+    "model": "deepseek-flash"
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 4895,
+      "completion_tokens": 386,
+      "total_tokens": 5281,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 3359
+    },
+    "milliseconds": 3396,
+    "composition_milliseconds": 2431,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims",
+        "missing_citations"
+      ],
+      "model_calls": 1,
+      "milliseconds": 964,
+      "reviewed_paragraphs": 2,
+      "total_paragraphs": 4,
+      "edited_paragraphs": 0,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 3852,
+        "completion_tokens": 67,
+        "total_tokens": 3919,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 3340
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 24,
+      "selected": 24,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.6.0",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 4895,
+          "completion_tokens": 386,
+          "total_tokens": 5281,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 3359
+        },
+        "milliseconds": 3396,
+        "composition_milliseconds": 2431,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims",
+            "missing_citations"
+          ],
+          "model_calls": 1,
+          "milliseconds": 964,
+          "reviewed_paragraphs": 2,
+          "total_paragraphs": 4,
+          "edited_paragraphs": 0,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 3852,
+            "completion_tokens": 67,
+            "total_tokens": 3919,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 3340
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 24,
+          "selected": 24,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.6.0"
+      }
+    ]
+  },
+  "writer_inputs": [
+    {
+      "question": "2026-12-03去北京环球影城，1名普通成人的指定单日标准门票每人多少钱？这个日期现在能订吗？请附来源。",
+      "visit_date": "2026-12-03",
+      "source_ids": [
+        "web-mx00afun-q5tva-web-1",
+        "web-mx00afun-q5tva-web-2"
+      ],
+      "evidence_groups": {
+        "total": 24,
+        "selected": 24,
+        "irrelevant": 0,
+        "expired": 0
+      },
+      "context_keys": [
+        "question",
+        "city",
+        "visit_date",
+        "party_size",
+        "intent",
+        "answer_kind",
+        "scope",
+        "topics",
+        "budget",
+        "kinds",
+        "keyword",
+        "exclude_terms",
+        "exclude_ids",
+        "excluded_places",
+        "preferences",
+        "history",
+        "as_of_date",
+        "response_focus",
+        "target",
+        "candidates",
+        "evidence_groups",
+        "fact_constraints",
+        "unresolved",
+        "sources",
+        "citation_sources",
+        "evidence_version",
+        "material_selection",
+        "answer_contract"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": []
+    },
+    {
+      "phase": "final",
+      "claims": [
+        {
+          "id": "claim-1llahck",
+          "text": "去哪儿直销预订须知\n1.5日门票"
+        },
+        {
+          "id": "claim-1gi0c2n",
+          "text": "##### 成人票\n###### 北京环球影城指定1.5日门票-标准票"
+        },
+        {
+          "id": "claim-9etdrl",
+          "text": "去哪儿直销预订须知\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)成人票-非当日可售"
+        },
+        {
+          "id": "claim-19af6u8",
+          "text": "##### 儿童票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)儿童票-标准价"
+        },
+        {
+          "id": "claim-ablnlm",
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-儿童票"
+        },
+        {
+          "id": "claim-11bf5ji",
+          "text": "##### 老人票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)老人票-标准价"
+        },
+        {
+          "id": "claim-knp6k9",
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-老人票"
+        },
+        {
+          "id": "claim-3nwjys",
+          "text": "成人票\n¥626起"
+        },
+        {
+          "id": "claim-fekf7a",
+          "text": "儿童票\n¥474起"
+        },
+        {
+          "id": "claim-jne5yj",
+          "text": "学生票（大学生）\n¥531起"
+        },
+        {
+          "id": "claim-177ehn0",
+          "text": "成人票\n¥860起"
+        },
+        {
+          "id": "claim-18y5ife",
+          "text": "儿童票\n¥656起"
+        },
+        {
+          "id": "claim-agtwf2",
+          "text": "老人票\n¥656起"
+        },
+        {
+          "id": "claim-10en29i",
+          "text": "成人票\n¥986起"
+        },
+        {
+          "id": "claim-1in7df5",
+          "text": "儿童票\n¥746起"
+        },
+        {
+          "id": "claim-1boclma",
+          "text": "老人票\n¥743起"
+        },
+        {
+          "id": "claim-13xsygw",
+          "text": "## 票务信息\n- 主题公园门票\n- 北京环球影城指定单日门票\n- 北京环球影城指定1.5日门票\n- 北京环球影城2日联票"
+        },
+        {
+          "id": "claim-n6pyub",
+          "text": "限定日期门票\n» 仅限所选日期使用\n» 仅限在北京环球影城使用 ¥350起 价格日历"
+        },
+        {
+          "id": "claim-8q98nq",
+          "text": "限定日期门票\n- 北京环球影城年卡\n- 北京环球影城年卡-臻享\n- 北京环球影城年卡-悠享\n- 北京环球影城年卡-轻享\n- 北京环球影城年卡-大学生"
+        },
+        {
+          "id": "claim-17vt0yv",
+          "text": "限定日期门票\n» 使用灵活,365天随买随用"
+        },
+        {
+          "id": "claim-16ay3mf",
+          "text": "» 指定单日门票兑换权益 4个券种可选\n» 年卡兑换权益 4个档次可选\n» 各年龄通兑\n¥528起"
+        },
+        {
+          "id": "claim-1o4cr4n",
+          "text": "限定日期门票\n» 仅限所选日期使用\n» 仅限在北京环球影城使用 ￥350起 价格日历"
+        },
+        {
+          "id": "claim-1xsq5x6",
+          "text": "限定日期门票\n» 丰富季节性活动，打卡四季精彩\n» 年卡专属权益，尽享缤纷福利 ￥988起"
+        },
+        {
+          "id": "claim-194jx2w",
+          "text": "» 指定单日门票兑换权益 4个券种可选\n» 年卡兑换权益 4个档次可选\n» 各年龄通兑\n￥528起"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-1llahck",
+            "claim-1gi0c2n",
+            "claim-9etdrl",
+            "claim-19af6u8",
+            "claim-ablnlm",
+            "claim-11bf5ji",
+            "claim-knp6k9",
+            "claim-3nwjys",
+            "claim-fekf7a",
+            "claim-jne5yj",
+            "claim-177ehn0",
+            "claim-18y5ife",
+            "claim-agtwf2",
+            "claim-10en29i",
+            "claim-1in7df5",
+            "claim-1boclma",
+            "claim-13xsygw",
+            "claim-n6pyub",
+            "claim-8q98nq",
+            "claim-17vt0yv",
+            "claim-16ay3mf",
+            "claim-1o4cr4n",
+            "claim-1xsq5x6",
+            "claim-194jx2w"
+          ]
+        }
+      ],
+      "source_ids": [
+        "web-mx00afun-q5tva-web-1",
+        "web-mx00afun-q5tva-web-2"
+      ]
+    }
+  ],
+  "catalogs": [],
+  "articles": [
+    {
+      "id": "web-mx00afun-q5tva-web-1",
+      "url": "https://touch.piao.qunar.com/touch/detail_1497883331.html",
+      "entity": "北京环球影城",
+      "label": "北京环球度假区 - 北京环球度假区",
+      "blocks": [
+        {
+          "text": "去哪儿直销预订须知\n1.5日门票"
+        },
+        {
+          "text": "##### 成人票\n###### 北京环球影城指定1.5日门票-标准票"
+        },
+        {
+          "text": "去哪儿直销预订须知\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)成人票-非当日可售"
+        },
+        {
+          "text": "##### 儿童票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)儿童票-标准价"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-儿童票"
+        },
+        {
+          "text": "##### 老人票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)老人票-标准价"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-老人票"
+        },
+        {
+          "text": "成人票\n¥626起"
+        },
+        {
+          "text": "儿童票\n¥474起"
+        },
+        {
+          "text": "学生票（大学生）\n¥531起"
+        },
+        {
+          "text": "成人票\n¥860起"
+        },
+        {
+          "text": "儿童票\n¥656起"
+        },
+        {
+          "text": "老人票\n¥656起"
+        },
+        {
+          "text": "成人票\n¥986起"
+        },
+        {
+          "text": "儿童票\n¥746起"
+        },
+        {
+          "text": "老人票\n¥743起"
+        }
+      ]
+    },
+    {
+      "id": "web-mx00afun-q5tva-web-2",
+      "url": "https://www.universalbeijingresort.com/zh_CN/tickets-offers?eqid=a3ffb4cd0001838600000004647f4a5b",
+      "entity": "北京环球影城",
+      "label": "票务信息",
+      "blocks": [
+        {
+          "text": "## 票务信息\n- 主题公园门票\n- 北京环球影城指定单日门票\n- 北京环球影城指定1.5日门票\n- 北京环球影城2日联票"
+        },
+        {
+          "text": "限定日期门票\n» 仅限所选日期使用\n» 仅限在北京环球影城使用 ¥350起 价格日历"
+        },
+        {
+          "text": "限定日期门票\n- 北京环球影城年卡\n- 北京环球影城年卡-臻享\n- 北京环球影城年卡-悠享\n- 北京环球影城年卡-轻享\n- 北京环球影城年卡-大学生"
+        },
+        {
+          "text": "限定日期门票\n» 使用灵活,365天随买随用"
+        },
+        {
+          "text": "» 指定单日门票兑换权益 4个券种可选\n» 年卡兑换权益 4个档次可选\n» 各年龄通兑\n¥528起"
+        },
+        {
+          "text": "限定日期门票\n» 仅限所选日期使用\n» 仅限在北京环球影城使用 ￥350起 价格日历"
+        },
+        {
+          "text": "限定日期门票\n» 丰富季节性活动，打卡四季精彩\n» 年卡专属权益，尽享缤纷福利 ￥988起"
+        },
+        {
+          "text": "» 指定单日门票兑换权益 4个券种可选\n» 年卡兑换权益 4个档次可选\n» 各年龄通兑\n￥528起"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "web-mx00afun-q5tva-web-1",
+      "label": "北京环球度假区 - 北京环球度假区",
+      "provider": "去哪儿",
+      "url": "https://touch.piao.qunar.com/touch/detail_1497883331.html",
+      "checked_at": "2026-11-28T06:05:14.776Z",
+      "published_at": null,
+      "entity_name": "北京环球影城",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-12-03",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx00afun-q5tva-web-2",
+      "label": "票务信息",
+      "provider": "universalbeijingresort.com",
+      "url": "https://www.universalbeijingresort.com/zh_CN/tickets-offers?eqid=a3ffb4cd0001838600000004647f4a5b",
+      "checked_at": "2026-11-28T06:05:15.186Z",
+      "published_at": null,
+      "entity_name": "北京环球影城",
+      "entity_bound": true,
+      "publisher_type": "web_publisher",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-12-03",
+        "price_kind": "published",
+        "availability": "not_checked",
+        "source_class": "web_publisher"
+      },
+      "kind": "web_passage"
+    }
+  ],
+  "diagnostics": [
+    {
+      "call": 3,
+      "title": "北京环球度假区 - 北京环球度假区",
+      "url": "https://touch.piao.qunar.com/touch/detail_1497883331.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDUwNzczOCUyNnR5cGUlM0QwJTI2aWR4JTNEMSUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2dXIlM0QlRTklOTQlQTYlRTUlQjclOUUlMjZsciUzRCVFOSU5NCVBNiVFNSVCNyU5RSUyNmZ0JTNEJTdCJTdE",
+      "parsed_in_isolation": [
+        {
+          "text": "去哪儿直销预订须知\n1.5日门票"
+        },
+        {
+          "text": "##### 成人票\n###### 北京环球影城指定1.5日门票-标准票"
+        },
+        {
+          "text": "去哪儿直销预订须知\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)成人票-非当日可售"
+        },
+        {
+          "text": "##### 儿童票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)儿童票-标准价"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-儿童票"
+        },
+        {
+          "text": "##### 老人票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)老人票-标准价"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-老人票"
+        },
+        {
+          "text": "成人票\n¥626起"
+        },
+        {
+          "text": "儿童票\n¥474起"
+        },
+        {
+          "text": "学生票（大学生）\n¥531起"
+        },
+        {
+          "text": "成人票\n¥860起"
+        },
+        {
+          "text": "儿童票\n¥656起"
+        },
+        {
+          "text": "老人票\n¥656起"
+        },
+        {
+          "text": "成人票\n¥986起"
+        },
+        {
+          "text": "儿童票\n¥746起"
+        },
+        {
+          "text": "老人票\n¥743起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "北京环球度假区环球影城门票优速通套餐【可选提前入园/3项/5项/14项/私家团/快速通关】,一日游门票,去哪儿网门票 - 重置",
+      "url": "https://piao.qunar.com/daytrip/detail_3300676.html?productId=965391402&st=a3clM0RtbSVFNSVBNCVCNCVFNyU5NiU5NzE4JUU0JUJEJTkzJUU5JUFBJThDJUU5JUE2JTg2JTI2aWQlM0Q4NjAxMTc2MCUyNnR5cGUlM0QxJTI2aWR4JTNEMTIlMjZxdCUzRG51bGwlMjZhcGslM0QwJTI2c2MlM0RPTkVEQVlfVE9VUiUyNnVyJTNEJUU1JThDJTk3JUU0JUJBJUFDJTI2bHIlM0QlRTUlOEMlOTclRTQlQkElQUM%3D",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "北京环球度假区指定单日门票成人票(飞机/火车票用户专享)-非淡季-非当日可售",
+      "url": "https://touch.piao.qunar.com/touch/productdetail.htm?cat=list_index1%3D1%26list_index2%3D0&productId=3430255774",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "北京环球度假区 - 北京环球度假区",
+      "url": "http://touch.piao.qunar.com/touch/detail_1497883331.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDUwNzczOCUyNnR5cGUlM0QwJTI2aWR4JTNEMyUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2dXIlM0QlRTYlQUYlOTUlRTglOEElODIlMjZsciUzRCVFNiVBRiU5NSVFOCU4QSU4MiUyNmZ0JTNEJTdCJTdE",
+      "parsed_in_isolation": [
+        {
+          "text": "###### 北京环球度假区北京环球影城指定单日门票成人票-提前1天\n- 23:59前可订明日"
+        },
+        {
+          "text": "###### 北京环球度假区北京环球影城指定单日门票儿童票-提前1天\n- 23:59前可订明日"
+        },
+        {
+          "text": "去哪儿直销预订须知\n1.5日门票"
+        },
+        {
+          "text": "##### 成人票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)成人票-当天"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)成人票-提前1天"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-标准票"
+        },
+        {
+          "text": "##### 儿童票\n###### 北京环球影城指定1.5日门票-儿童票"
+        },
+        {
+          "text": "##### 老人票\n###### 北京环球影城指定1.5日门票-老人票"
+        },
+        {
+          "text": "成人票\n¥493起"
+        },
+        {
+          "text": "儿童票\n¥369起"
+        },
+        {
+          "text": "学生票（大学生）\n¥441起"
+        },
+        {
+          "text": "成人票\n¥655起"
+        },
+        {
+          "text": "儿童票\n¥544起"
+        },
+        {
+          "text": "老人票\n¥544起"
+        },
+        {
+          "text": "成人票\n¥811起"
+        },
+        {
+          "text": "儿童票\n¥611起"
+        },
+        {
+          "text": "老人票\n¥598起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "【四钻品牌】无补差丨北京环球度假区源拓酒店+环球1日/1.5日门票+早餐+接驳车丨离地铁200米，环球3公里,一日游门票,去哪儿网门票",
+      "url": "https://piao.qunar.com/daytrip/detail_3536787.html?productId=2641539875&st=a3clM0QrNCUyNmlkJTNENzkwNDU1NDYlMjZ0eXBlJTNEMSUyNmlkeCUzRDYyJTI2cXQlM0RudWxsJTI2YXBrJTNEMCUyNnNjJTNET05FREFZX1RPVVIlMjZ1ciUzRCVFNSU4QyU5NyVFNCVCQSVBQyUyNmxyJTNEJUU1JThDJTk3JUU0JUJBJUFD",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 4,
+      "title": "Ticket Prices",
+      "url": "https://universalstudiobeijing.cn/en/prices.html",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 4,
+      "title": "票务信息",
+      "url": "https://www.universalbeijingresort.com/zh_CN/tickets-offers?eqid=a3ffb4cd0001838600000004647f4a5b",
+      "parsed_in_isolation": [
+        {
+          "text": "## 票务信息\n- 主题公园门票\n- 北京环球影城指定单日门票\n- 北京环球影城指定1.5日门票\n- 北京环球影城2日联票"
+        },
+        {
+          "text": "限定日期门票\n» 仅限所选日期使用\n» 仅限在北京环球影城使用 ¥350起 价格日历"
+        },
+        {
+          "text": "限定日期门票\n- 北京环球影城年卡\n- 北京环球影城年卡-臻享\n- 北京环球影城年卡-悠享\n- 北京环球影城年卡-轻享\n- 北京环球影城年卡-大学生"
+        },
+        {
+          "text": "限定日期门票\n» 使用灵活,365天随买随用"
+        },
+        {
+          "text": "» 指定单日门票兑换权益 4个券种可选\n» 年卡兑换权益 4个档次可选\n» 各年龄通兑\n¥528起"
+        },
+        {
+          "text": "限定日期门票\n» 仅限所选日期使用\n» 仅限在北京环球影城使用 ￥350起 价格日历"
+        },
+        {
+          "text": "限定日期门票\n» 丰富季节性活动，打卡四季精彩\n» 年卡专属权益，尽享缤纷福利 ￥988起"
+        },
+        {
+          "text": "» 指定单日门票兑换权益 4个券种可选\n» 年卡兑换权益 4个档次可选\n» 各年龄通兑\n￥528起"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 4,
+      "title": "2026霸天虎過山車 | 北京指南與旅客實拍 | Trip Moments - 北京環球影城遊玩攻略及價格概覽 北京環球影城作為亞洲第三座、全球第五座環球主題公園,以其豐富的主題區域、刺激的遊樂設施和精彩的演出,吸引了無數遊客前來打卡",
+      "url": "https://tw.trip.com/moments/poi-decepticoaster-130574640/",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 4,
+      "title": "北京环球度假区 - 北京环球度假区",
+      "url": "http://touch.piao.qunar.com/touch/detail_1497883331.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDUwNzczOCUyNnR5cGUlM0QwJTI2aWR4JTNEMyUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2dXIlM0QlRTYlQUYlOTUlRTglOEElODIlMjZsciUzRCVFNiVBRiU5NSVFOCU4QSU4MiUyNmZ0JTNEJTdCJTdE",
+      "parsed_in_isolation": [
+        {
+          "text": "###### 北京环球度假区北京环球影城指定单日门票成人票-提前1天\n- 23:59前可订明日"
+        },
+        {
+          "text": "###### 北京环球度假区北京环球影城指定单日门票儿童票-提前1天\n- 23:59前可订明日"
+        },
+        {
+          "text": "去哪儿直销预订须知\n1.5日门票"
+        },
+        {
+          "text": "##### 成人票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)成人票-当天"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)成人票-提前1天"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-标准票"
+        },
+        {
+          "text": "##### 儿童票\n###### 北京环球影城指定1.5日门票-儿童票"
+        },
+        {
+          "text": "##### 老人票\n###### 北京环球影城指定1.5日门票-老人票"
+        },
+        {
+          "text": "成人票\n¥493起"
+        },
+        {
+          "text": "儿童票\n¥369起"
+        },
+        {
+          "text": "学生票（大学生）\n¥441起"
+        },
+        {
+          "text": "成人票\n¥655起"
+        },
+        {
+          "text": "儿童票\n¥544起"
+        },
+        {
+          "text": "老人票\n¥544起"
+        },
+        {
+          "text": "成人票\n¥811起"
+        },
+        {
+          "text": "儿童票\n¥611起"
+        },
+        {
+          "text": "老人票\n¥598起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 4,
+      "title": "北京环球度假区 - 北京环球度假区",
+      "url": "https://touch.piao.qunar.com/touch/detail_1497883331.html?st=a3clM0QlRTUlOEMlOTclRTQlQkElQUMlMjZpZCUzRDUwNzczOCUyNnR5cGUlM0QwJTI2aWR4JTNEMSUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2ZnQlM0QlN0IlN0Q%3D",
+      "parsed_in_isolation": [
+        {
+          "text": "去哪儿直销预订须知\n1.5日门票"
+        },
+        {
+          "text": "##### 成人票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)成人票-非当日可售"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-标准票"
+        },
+        {
+          "text": "##### 儿童票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)儿童票-标准价"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-儿童票"
+        },
+        {
+          "text": "##### 老人票\n###### 北京环球度假区北京环球影城1.5日门票(首日14:00后入园,次日畅玩)老人票-标准价"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 北京环球影城指定1.5日门票-老人票"
+        },
+        {
+          "text": "北京环球度假区限时双次票-欢庆加享版-入园日组合 A门票\n下单时所选日期为首次入园日期,第二次入园可在首次入园日当日起第 8 日至第 180 日内的任一适用日期进行使用(无需提前预约),受不适用日期限制(不适用日期可能因承载限额和特殊活动而发生变更)。"
+        },
+        {
+          "text": "北京环球度假区限时双次票-欢庆加享版-入园日组合B门票\n下单时所选日期为首次入园日期,第二次入园可在首次入园日当日起第 8 日至第 180 日内的任一适用日期进行使用(无需提前预约),受不适用日期限制(不适用日期可能因承载限额和特殊活动而发生变更)。"
+        },
+        {
+          "text": "北京环球度假区限时双次票-欢庆加享版-入园日组合C门票\n下单时所选日期为首次入园日期,第二次入园可在首次入园日当日起第 8 日至第 180 日内的任一适用日期进行使用(无需提前预约),受不适用日期限制(不适用日期可能因承载限额和特殊活动而发生变更)。"
+        },
+        {
+          "text": "成人票\n¥451起"
+        },
+        {
+          "text": "儿童票\n¥342起"
+        },
+        {
+          "text": "学生票（大学生）\n¥383起"
+        },
+        {
+          "text": "成人票\n¥625起"
+        },
+        {
+          "text": "儿童票\n¥472起"
+        },
+        {
+          "text": "老人票\n¥472起"
+        },
+        {
+          "text": "成人票\n¥707起"
+        },
+        {
+          "text": "儿童票\n¥535起"
+        },
+        {
+          "text": "老人票\n¥532起"
+        }
+      ],
+      "accepted_article_url": false
+    }
+  ]
+}

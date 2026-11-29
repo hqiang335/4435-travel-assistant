@@ -1,0 +1,1110 @@
+{
+  "case": "D03",
+  "sent": "2026-11-28T14:31:41.044Z",
+  "settled": "2026-11-28T14:32:08.860Z",
+  "elapsed_ms": 27183,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [
+      {
+        "topic": "activities",
+        "entity": "鹤鸣茶社",
+        "terms": "盖碗茶 代表性茶品 茶点 人均消费"
+      }
+    ],
+    "city": "成都",
+    "answer_kind": "dishes",
+    "topics": [
+      "代表性茶饮与点心推荐",
+      "单人50元预算是否够用"
+    ],
+    "requested_count": null,
+    "intent": "place",
+    "day": 1,
+    "anchor": "鹤鸣茶社",
+    "kinds": [
+      "tea"
+    ],
+    "scope": "inside",
+    "keyword": "",
+    "budget": 50,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "第一次来成都，想和外婆在鹤鸣茶社坐下来体验喝茶，点什么最有代表性？一个人50元够不够？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 24,
+    "gaps": [
+      {
+        "topic": "dishes",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified",
+        "claim_ids": [
+          "claim-q5xwl8",
+          "claim-ekuffo",
+          "claim-177t1ql",
+          "claim-jr2kdr",
+          "claim-1f7uw1f",
+          "claim-tn2mup",
+          "claim-1x9kxbh",
+          "claim-x6ldm4"
+        ]
+      }
+    ],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [],
+    "research_reason": "traveller_question_gap",
+    "errors": [
+      {
+        "stage": "web",
+        "code": "no_matching_content"
+      }
+    ]
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 4134,
+      "completion_tokens": 565,
+      "total_tokens": 4699,
+      "prompt_tokens_details": {
+        "cached_tokens": 1920
+      },
+      "prompt_cache_hit_tokens": 1920,
+      "prompt_cache_miss_tokens": 2214
+    },
+    "milliseconds": 8360,
+    "composition_milliseconds": 3861,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "service_availability",
+        "decision_sensitive_claims",
+        "constraint_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 4498,
+      "reviewed_paragraphs": 4,
+      "total_paragraphs": 6,
+      "edited_paragraphs": 4,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 3072,
+        "completion_tokens": 1173,
+        "total_tokens": 4245,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 2304
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 23,
+      "selected": 11,
+      "irrelevant": 4,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 4134,
+          "completion_tokens": 565,
+          "total_tokens": 4699,
+          "prompt_tokens_details": {
+            "cached_tokens": 1920
+          },
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 2214
+        },
+        "milliseconds": 8360,
+        "composition_milliseconds": 3861,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "service_availability",
+            "decision_sensitive_claims",
+            "constraint_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 4498,
+          "reviewed_paragraphs": 4,
+          "total_paragraphs": 6,
+          "edited_paragraphs": 4,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 3072,
+            "completion_tokens": 1173,
+            "total_tokens": 4245,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2304
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 23,
+          "selected": 11,
+          "irrelevant": 4,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 0,
+      "milliseconds": 10831,
+      "status": "ok",
+      "providers": [
+        "meituan"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 10832,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "complementary_supplier",
+      "start_ms": 10834,
+      "milliseconds": 5047,
+      "status": "ok",
+      "provider": "flyai",
+      "reason": "missing_applicable_content"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 15881,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 16809,
+      "milliseconds": 645,
+      "status": "ok",
+      "reason": "traveller_question_gap",
+      "topics": [
+        "activities",
+        "dishes"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 17455,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 17457,
+      "milliseconds": 8361,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "鹤鸣茶社 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0FFH4YYGC&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "teahouse-report",
+      "label": "游青春成都，巴适！",
+      "url": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+      "kind": "curated_source"
+    },
+    {
+      "id": "teahouse-archive",
+      "label": "成都老茶馆档案里的鹤鸣茶社",
+      "url": "https://www.saac.gov.cn/daj/c100254/202507/0ee9aaebb1bd43b689356beb31f1a56a.shtml",
+      "kind": "curated_source"
+    },
+    {
+      "id": "record-meituan-14vmuhi",
+      "label": "美团生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "record-flyai-aoo9qk",
+      "label": "飞猪生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    }
+  ],
+  "question": "第一次来，想和外婆坐下来体验成都喝茶。点什么最有代表性？一个人50元够不够？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "鹤鸣茶社",
+  "text": "在鹤鸣茶社和外婆坐下来喝茶，可参考的经典点法是盖碗茶：每人一碗，坐在竹椅矮桌旁慢慢喝、聊天，感受老成都的茶馆气氛[2][4]。目前没有这家店的当前茶品清单和价目，所以具体茶名和一人50元是否够都尚未确认；高德地点人均约39元可作大概参考，但不是实际收费保证[1][5]。\n\n怎么点\n可参考给外婆和自己各点一碗传统盖碗茶，先看现场茶单或问店员当日有哪些茶，再按口味选。竹椅、白瓷盖碗和露天茶座的体验见历史采访记录[2]。\n想再“成都”一点，可以问店员有没有花生、瓜子这类配茶小食；这只是可以现场询问的方向，不能确定本店一定有或在售[5]。\n“一杯茶一座”只是成都老茶馆常见的消费方式，这家店的具体收费、能否续水、有没有最低消费都尚未确认，需到店看茶单或提前电话问清[5]。\n50元预算\n\n一人50元目前尚未确认是否够：平台人均约39元可作参考，但并不保证能覆盖一碗茶的实付价格，需以现场茶单和收费规则为准[1][5]。如果茶价接近或超过50元，或者还要加小食，预算就会紧张，建议到店先问价再点。\n\n带着外婆，节奏可以放慢一些；如需避开人多时段，可优先找室内或有遮阴的座位，是否存在这类座位可现场确认[5]。",
+  "links": [
+    {
+      "title": "查看依据 2：游青春成都，巴适！",
+      "href": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm"
+    },
+    {
+      "title": "查看依据 1：鹤鸣茶社 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B0FFH4YYGC&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 2：游青春成都，巴适！",
+      "href": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm"
+    },
+    {
+      "title": "查看依据 1：鹤鸣茶社 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B0FFH4YYGC&src=manxing&callnative=0"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在核对门店与景点资料",
+    "正在核对门店与景点资料",
+    "正在核对相关规则与门店资料",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件"
+  ],
+  "suppliers": [
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    },
+    {
+      "provider": "flyai",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "food",
+    "required_topics": [
+      "activities",
+      "dishes"
+    ],
+    "initial_providers": [
+      "meituan"
+    ],
+    "secondary_provider": "flyai",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": "flyai",
+      "reason": "missing_applicable_content",
+      "topics": [
+        "dishes"
+      ],
+      "status": "queried",
+      "added_claims": 10
+    }
+  },
+  "gaps": [
+    {
+      "topic": "dishes",
+      "kind": "basis",
+      "reason": "direct_current_evidence_not_verified"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "supplier_advice",
+      "provider": "meituan"
+    },
+    {
+      "type": "supplier_advice",
+      "provider": "flyai"
+    }
+  ],
+  "usage": {
+    "input_tokens": 10651,
+    "output_tokens": 2018,
+    "cache_hit_tokens": 4480,
+    "model_calls": 4,
+    "tool_calls": 5,
+    "provider_calls": 1,
+    "web_calls": 2,
+    "supplier_calls": 2
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1229,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2072,
+        "completion_tokens": 194,
+        "total_tokens": 2266,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 536
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "place",
+      "scope": "inside",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "鹤鸣茶社",
+      "kinds": [
+        "tea"
+      ],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "get_place_details",
+      "input": {
+        "city": "成都",
+        "provider_id": "B0FFH4YYGC"
+      },
+      "status": "ok",
+      "milliseconds": 135
+    },
+    {
+      "tool": "supplier_meituan",
+      "input": {
+        "city": "成都",
+        "scope": "place",
+        "topics": [
+          "代表性茶饮与点心推荐",
+          "单人50元预算是否够用"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 10831
+    },
+    {
+      "tool": "supplier_flyai",
+      "input": {
+        "city": "成都",
+        "scope": "place",
+        "topics": [
+          "dishes"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 5047
+    },
+    {
+      "role": "research_editor",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 926,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 1373,
+        "completion_tokens": 86,
+        "total_tokens": 1459,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1117
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "coverage_review",
+      "action": "search",
+      "reason": "2026-12-01当天是否营业、是否有室内或适合长辈的座位、代表茶品及价格能否覆盖一人50元",
+      "query": "鹤鸣茶社 开放时间 茶单 价格 室内座位"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 300
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "成都市 鹤鸣茶社 官方 鹤鸣茶社 开放时间 茶单 价格 室内座位",
+      "status": "ok",
+      "count_returned": 5
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 311
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "鹤鸣茶社 2026年 茶单 盖碗茶 室内座位 鹤鸣茶社 开放时间 茶单 价格 室内座位",
+      "status": "ok",
+      "count_returned": 5
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 3859,
+      "first_token_ms": 171,
+      "usage": {
+        "prompt_tokens": 4134,
+        "completion_tokens": 565,
+        "total_tokens": 4699,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 2214
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 4497,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 3072,
+        "completion_tokens": 1173,
+        "total_tokens": 4245,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 2304
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+      "destination": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+      "title": "游青春成都，巴适！"
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B0FFH4YYGC&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B0FFH4YYGC/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    }
+  ],
+  "clicked": {
+    "href": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+    "destination": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+    "title": "游青春成都，巴适！"
+  },
+  "server_evidence": {
+    "question": "第一次来，想和外婆坐下来体验成都喝茶。点什么最有代表性？一个人50元够不够？",
+    "city": "成都",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:31:41.318Z",
+    "web": [
+      {
+        "trace": [],
+        "errors": [
+          {
+            "stage": "web",
+            "code": "no_matching_content"
+          }
+        ],
+        "sources": [],
+        "articles": []
+      }
+    ],
+    "events": [],
+    "primary": {
+      "kept": [
+        {
+          "entity": "鹤鸣茶社",
+          "field": "name",
+          "value": "鹤鸣茶社",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "category",
+          "value": "餐饮服务;茶艺馆;茶艺馆",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "address",
+          "value": "祠堂街9号人民公园内(人民公园地铁站B口步行330米)",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "average_spend",
+          "value": 39,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "average_spend"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "opening_hours",
+          "value": "09:00-21:00",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "phone",
+          "value": "13880691206",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "summary",
+          "value": "人民公园里的老茶馆。点一碗盖碗茶，坐竹椅听人摆龙门阵，适合把公园散步的最后一站留给这里。",
+          "source_ids": [
+            "teahouse-report"
+          ],
+          "raw_ref": {
+            "collection": "place.content",
+            "index": 0
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "茶座",
+          "value": "现场采访记录了竹椅、白瓷盖碗和茶客闲聊的露天茶座体验。",
+          "source_ids": [
+            "teahouse-report"
+          ],
+          "raw_ref": {
+            "collection": "place.content",
+            "index": 1
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "老成都的茶馆",
+          "value": "成都老茶馆档案保留着鹤鸣茶社 1941 年的商业登记呈请书。",
+          "source_ids": [
+            "teahouse-archive"
+          ],
+          "raw_ref": {
+            "collection": "place.content",
+            "index": 2
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "带外婆去成都人民公园的鹤鸣茶社体验老成都的慢生活非常惬意！",
+          "source_ids": [
+            "record-meituan-14vmuhi"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 0,
+            "end": 33
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "鹤鸣茶社",
+          "source_ids": [
+            "record-meituan-14vmuhi"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 90,
+            "end": 126
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "代表性茶饮：首推茉莉花茶盖碗茶，花香浓郁、口感清爽，是老成都最地道的市井味道；如果想喝点清淡的，也可以选择碧螺春或竹叶青。",
+          "source_ids": [
+            "record-meituan-14vmuhi"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 127,
+            "end": 204
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "特色体验：坐在竹椅矮桌旁，看茶馆里氤氲的茶气与穿梭添水的茶博士，感受地道的“摆龙门阵”氛围。",
+          "source_ids": [
+            "record-meituan-14vmuhi"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 291,
+            "end": 345
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "鹤鸣茶社",
+          "field": "name",
+          "value": "鹤鸣茶社",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "category",
+          "value": "餐饮服务;茶艺馆;茶艺馆",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "address",
+          "value": "祠堂街9号人民公园内(人民公园地铁站B口步行330米)",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "average_spend",
+          "value": 39,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "average_spend"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "opening_hours",
+          "value": "09:00-21:00",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "phone",
+          "value": "13880691206",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "summary",
+          "value": "人民公园里的老茶馆。点一碗盖碗茶，坐竹椅听人摆龙门阵，适合把公园散步的最后一站留给这里。",
+          "source_ids": [
+            "teahouse-report"
+          ],
+          "raw_ref": {
+            "collection": "place.content",
+            "index": 0
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "茶座",
+          "value": "现场采访记录了竹椅、白瓷盖碗和茶客闲聊的露天茶座体验。",
+          "source_ids": [
+            "teahouse-report"
+          ],
+          "raw_ref": {
+            "collection": "place.content",
+            "index": 1
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "老成都的茶馆",
+          "value": "成都老茶馆档案保留着鹤鸣茶社 1941 年的商业登记呈请书。",
+          "source_ids": [
+            "teahouse-archive"
+          ],
+          "raw_ref": {
+            "collection": "place.content",
+            "index": 2
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "带外婆去成都人民公园的鹤鸣茶社体验老成都的慢生活非常惬意！",
+          "source_ids": [
+            "record-meituan-14vmuhi"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 0,
+            "end": 33
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "鹤鸣茶社",
+          "source_ids": [
+            "record-meituan-14vmuhi",
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 90,
+            "end": 126
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "代表性茶饮：首推茉莉花茶盖碗茶，花香浓郁、口感清爽，是老成都最地道的市井味道；如果想喝点清淡的，也可以选择碧螺春或竹叶青。",
+          "source_ids": [
+            "record-meituan-14vmuhi"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 127,
+            "end": 204
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "特色体验：坐在竹椅矮桌旁，看茶馆里氤氲的茶气与穿梭添水的茶博士，感受地道的“摆龙门阵”氛围。",
+          "source_ids": [
+            "record-meituan-14vmuhi"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "field": "content.text",
+            "start": 291,
+            "end": 345
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "推荐理由：与您“和外婆坐下来体验成都喝茶”的需求高度契合：老茶馆氛围轻松、节奏慢，适合长辈；地点在人民公园内，喝茶后还能顺便逛公园",
+          "source_ids": [
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 196,
+            "end": 267
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "权衡：飞猪数据中该茶馆的营业信息、收费信息、菜单/茶品清单均为“暂无”，无法据此确认具体茶品价格",
+          "source_ids": [
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 268,
+            "end": 322
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "关于“点什么最有代表性”：",
+          "source_ids": [
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 324,
+            "end": 341
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "飞猪平台数据中没有鹤鸣茶社的菜品或茶品清单，因此我无法给出有依据的具体茶名和价格，也无法核实“一人50元够不够”。",
+          "source_ids": [
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 342,
+            "end": 399
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "建议到店后看现场茶单，或提前电话确认；成都老茶馆通常按“一杯茶一座”消费，可现场询问是否有最低消费或续水规则。",
+          "source_ids": [
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 399,
+            "end": 454
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "其他说明：",
+          "source_ids": [
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 456,
+            "end": 465
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "本次仅提供查询到的旅行资料，不含预订、下单或付款",
+          "source_ids": [
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 466,
+            "end": 492
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "以上信息基于飞猪搜索结果，营业时间与价格以现场为准",
+          "source_ids": [
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 493,
+            "end": 520
+          }
+        },
+        {
+          "entity": "鹤鸣茶社",
+          "field": "statement",
+          "value": "带外婆同行建议避开高峰时段，选室内或有遮阴的座位",
+          "source_ids": [
+            "record-flyai-aoo9qk"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 521,
+            "end": 547
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "catalog": null
+  }
+}

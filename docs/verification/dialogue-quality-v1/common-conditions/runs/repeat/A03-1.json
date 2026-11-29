@@ -1,0 +1,566 @@
+{
+  "case": "A03",
+  "sent": "2026-11-28T14:03:07.240Z",
+  "settled": "2026-11-28T14:03:17.798Z",
+  "elapsed_ms": 9827,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [
+      {
+        "topic": "reservation",
+        "entity": "苏州博物馆(本馆)",
+        "terms": "实名分时预约 当日入馆 参观须知"
+      }
+    ],
+    "city": "苏州",
+    "answer_kind": "policy",
+    "topics": [
+      "预约政策",
+      "入馆须知"
+    ],
+    "requested_count": null,
+    "intent": "place",
+    "day": 1,
+    "anchor": "苏州博物馆(本馆)",
+    "kinds": [],
+    "scope": "nearby",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "苏州博物馆本馆要预约吗？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 19,
+    "gaps": [],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0hd2m1-kzho9-official-2",
+        "label": "苏州博物馆本馆 · 苏州市文广旅局本馆参观信息",
+        "provider": "苏州市文化广电和旅游局",
+        "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml",
+        "checked_at": "2026-11-28T14:03:11.560Z",
+        "published_at": null,
+        "entity_name": "苏州博物馆(本馆)",
+        "entity_bound": true,
+        "publisher_type": "official",
+        "publisher_verified": true,
+        "source_kind": "official_document",
+        "retrieval_kind": "html",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "excluded_blocks": 1,
+          "price_kind": "published",
+          "availability": "not_checked",
+          "image_attempted": false,
+          "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+        }
+      },
+      {
+        "id": "web-mx0hd2m1-kzho9-official-1",
+        "label": "苏州博物馆本馆 · 本馆预约",
+        "provider": "场所官方",
+        "url": "https://www.szmuseum.com/Other/ReservationTip",
+        "checked_at": "2026-11-28T14:03:12.053Z",
+        "published_at": null,
+        "entity_name": "苏州博物馆(本馆)",
+        "entity_bound": true,
+        "publisher_type": "official",
+        "publisher_verified": true,
+        "source_kind": "official_document",
+        "retrieval_kind": "html",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "excluded_blocks": 0,
+          "price_kind": "published",
+          "availability": "not_checked",
+          "image_attempted": false,
+          "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+        }
+      }
+    ],
+    "research_reason": "official_facts",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 4612,
+      "completion_tokens": 543,
+      "total_tokens": 5155,
+      "prompt_tokens_details": {
+        "cached_tokens": 2048
+      },
+      "prompt_cache_hit_tokens": 2048,
+      "prompt_cache_miss_tokens": 2564
+    },
+    "milliseconds": 5389,
+    "composition_milliseconds": 2313,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 2586,
+      "reviewed_paragraphs": 5,
+      "total_paragraphs": 5,
+      "edited_paragraphs": 2,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 3699,
+        "completion_tokens": 798,
+        "total_tokens": 4497,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 2547
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 19,
+      "selected": 13,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 4612,
+          "completion_tokens": 543,
+          "total_tokens": 5155,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 2564
+        },
+        "milliseconds": 5389,
+        "composition_milliseconds": 2313,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 2586,
+          "reviewed_paragraphs": 5,
+          "total_paragraphs": 5,
+          "edited_paragraphs": 2,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 3699,
+            "completion_tokens": 798,
+            "total_tokens": 4497,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 2547
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 19,
+          "selected": 13,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 1,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 1,
+      "milliseconds": 1468,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "reservation"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 1470,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 1471,
+      "milliseconds": 5389,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "苏州博物馆(本馆) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B020001285&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "web-mx0hd2m1-kzho9-official-2",
+      "label": "苏州博物馆本馆 · 苏州市文广旅局本馆参观信息",
+      "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0hd2m1-kzho9-official-1",
+      "label": "苏州博物馆本馆 · 本馆预约",
+      "url": "https://www.szmuseum.com/Other/ReservationTip",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "苏州博物馆本馆要预约吗？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "苏州博物馆(本馆)",
+  "text": "需要预约。\n\n苏州博物馆本馆实行实名制全预约制度，可提前七天通过线上渠道预约，系统服务时间为每日8:00–23:00；若未提前预约，只在参观当日仍有余票时才能当天预约。[3]\n\n如果临时去不了，要在预约时段结束前取消；连续两次或90天内累计四次爽约，会触发限制预约机制。[3]\n\n预约入口为苏州博物馆官方网站、官方微信公众号或“苏州博物馆全预约”微信小程序；请勿轻信非官方渠道。[2][3]",
+  "links": [
+    {
+      "title": "查看依据 3：苏州博物馆本馆 · 本馆预约",
+      "href": "https://www.szmuseum.com/Other/ReservationTip"
+    },
+    {
+      "title": "查看依据 3：苏州博物馆本馆 · 本馆预约",
+      "href": "https://www.szmuseum.com/Other/ReservationTip"
+    },
+    {
+      "title": "查看依据 2：苏州博物馆本馆 · 苏州市文广旅局本馆参观信息",
+      "href": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml"
+    },
+    {
+      "title": "查看依据 3：苏州博物馆本馆 · 本馆预约",
+      "href": "https://www.szmuseum.com/Other/ReservationTip"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在读取旅游平台的景点与票务页面",
+    "平台资料不足，正在补查场馆栏目与相关公告",
+    "正在读取官网相关栏目",
+    "已读 2 篇地点原文",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件"
+  ],
+  "suppliers": [],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "official_facts": true,
+    "required_topics": [
+      "reservation"
+    ],
+    "initial_providers": [],
+    "secondary_provider": null,
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": null,
+      "reason": "no_complementary_provider",
+      "topics": [],
+      "status": "not_needed"
+    }
+  },
+  "gaps": [],
+  "blocks": [],
+  "usage": {
+    "input_tokens": 11085,
+    "output_tokens": 1526,
+    "cache_hit_tokens": 4736,
+    "model_calls": 4,
+    "tool_calls": 6,
+    "provider_calls": 1,
+    "web_calls": 5,
+    "supplier_calls": 0
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1853,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2045,
+        "completion_tokens": 168,
+        "total_tokens": 2213,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 509
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "place",
+      "scope": "nearby",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "苏州博物馆(本馆)",
+      "kinds": [],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "get_place_details",
+      "input": {
+        "city": "苏州",
+        "provider_id": "B020001285"
+      },
+      "status": "ok",
+      "milliseconds": 1111
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 537
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "苏州博物馆(本馆) 预约 参观须知 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://you.ctrip.com/asks/suzhou11/13119492.html",
+      "action": "discard",
+      "reason": "user_generated"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=4081169474&spuId=3926343",
+      "entity": "苏州博物馆(本馆)",
+      "action": "discard",
+      "reason": "different_product",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 116
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=936355406",
+      "status": "ok",
+      "body_chars": 371,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=936355406",
+      "entity": "苏州博物馆(本馆)",
+      "action": "discard",
+      "reason": "entity_unbound",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://piao.qunar.com/daytrip/detail_3599547.html?productId=2350736260",
+      "entity": "苏州博物馆(本馆)",
+      "action": "discard",
+      "reason": "different_product",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://piao.qunar.com/daytrip/detail_3926343.html?productId=4081169474",
+      "entity": "苏州博物馆(本馆)",
+      "action": "discard",
+      "reason": "different_product",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "wglj.suzhou.gov.cn"
+      },
+      "status": "ok",
+      "milliseconds": 297
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 322
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "苏州博物馆(本馆) 预约 参观须知",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "www.szmuseum.com"
+      },
+      "status": "ok",
+      "milliseconds": 802
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 2313,
+      "first_token_ms": 157,
+      "usage": {
+        "prompt_tokens": 4612,
+        "completion_tokens": 543,
+        "total_tokens": 5155,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 2564
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 2585,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 3699,
+        "completion_tokens": 798,
+        "total_tokens": 4497,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 2547
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "brief_facts",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 487,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 729,
+        "completion_tokens": 17,
+        "total_tokens": 746,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 729
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://www.szmuseum.com/Other/ReservationTip",
+      "destination": "https://www.szmuseum.com/Other/ReservationTip",
+      "title": "预约 - 苏州博物馆"
+    },
+    {
+      "href": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml",
+      "destination": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml",
+      "title": "\n\t\t\t苏州博物馆本馆\n\t\t"
+    }
+  ],
+  "clicked": {
+    "href": "https://www.szmuseum.com/Other/ReservationTip",
+    "destination": "https://www.szmuseum.com/Other/ReservationTip",
+    "title": "预约 - 苏州博物馆"
+  }
+}

@@ -1,0 +1,632 @@
+[
+  {
+    "case": "P02",
+    "sent": "2026-11-29T06:54:51.964Z",
+    "settled": "2026-11-29T06:54:56.020Z",
+    "elapsed_ms": 3482,
+    "task": {
+      "response_focus": "other",
+      "walk": null,
+      "spending": null,
+      "admission_group": {
+        "value": 2,
+        "quote": "我俩"
+      },
+      "area_only": false,
+      "single_adult_admission": true,
+      "check_inventory": false,
+      "research_needs": [
+        {
+          "topic": "ticket",
+          "entity": "成都欢乐谷",
+          "terms": "普通成人日场票 门票价格"
+        }
+      ],
+      "city": "成都",
+      "topics": [
+        "ticket"
+      ],
+      "requested_count": null,
+      "intent": "place",
+      "day": 1,
+      "anchor": "成都欢乐谷",
+      "kinds": [],
+      "scope": "nearby",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "我和对象两人都买成都欢乐谷普通成人日场票，白天入园，两人进门门票加起来大概需要预留多少钱？"
+    },
+    "evidence": {
+      "version": "research-evidence/1.4.0",
+      "claims": 24,
+      "gaps": [],
+      "excluded_count": 0
+    },
+    "research": {
+      "sources": [
+        {
+          "id": "web-mx1hi5sb-3xvqm-official-1",
+          "label": "成都欢乐谷 · 门票价格",
+          "provider": "场所官方",
+          "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+          "checked_at": "2026-11-29T06:54:55.460Z",
+          "published_at": null,
+          "entity_name": "成都欢乐谷",
+          "entity_bound": true,
+          "publisher_type": "official",
+          "publisher_verified": true,
+          "source_kind": "official_document",
+          "retrieval_kind": "html",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "excluded_blocks": 0,
+            "price_kind": "published",
+            "availability": "not_checked",
+            "image_url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+            "image_sha256": "d8342e4dd447849b2060554e530bf9b5a8d34cbe97fda0074fccd9c62c39357d",
+            "vision_read_at": "2026-11-29T06:50:17.392Z",
+            "unreadable": [],
+            "image_attempted": true,
+            "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+          }
+        },
+        {
+          "id": "web-mx1hi5sb-3xvqm-web-1",
+          "label": "成都欢乐谷",
+          "provider": "去哪儿",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+          "checked_at": "2026-11-29T06:54:55.151Z",
+          "published_at": null,
+          "entity_name": "成都欢乐谷",
+          "entity_bound": true,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "public_landing_page",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "platform_display",
+            "availability": "not_checked",
+            "source_class": "travel_platform"
+          }
+        },
+        {
+          "id": "web-mx1hi5sb-3xvqm-web-2",
+          "label": "成都欢乐谷",
+          "provider": "去哪儿",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "checked_at": "2026-11-29T06:54:55.276Z",
+          "published_at": null,
+          "entity_name": "成都欢乐谷",
+          "entity_bound": true,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "public_landing_page",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "platform_display",
+            "availability": "not_checked",
+            "source_class": "travel_platform"
+          }
+        }
+      ],
+      "research_reason": "official_facts",
+      "errors": []
+    },
+    "writer": {
+      "role": "researcher",
+      "presentation": "ticket_catalog",
+      "ticket_rows": 1,
+      "model_calls": 0,
+      "composition_calls": 0,
+      "milliseconds": 0,
+      "composition_milliseconds": 0,
+      "official_checks": [],
+      "skill_version": "travel-skills/1.12.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "presentation": "ticket_catalog",
+          "ticket_rows": 1,
+          "model_calls": 0,
+          "composition_calls": 0,
+          "milliseconds": 0,
+          "composition_milliseconds": 0,
+          "official_checks": [],
+          "skill_version": "travel-skills/1.12.0"
+        }
+      ]
+    },
+    "phases": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 1,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 1,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 2,
+        "milliseconds": 1558,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 1561,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 1561,
+        "milliseconds": 1,
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "id": "web-mx1hi5sb-3xvqm-official-1",
+        "label": "成都欢乐谷 · 门票价格",
+        "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mx1hi5sb-3xvqm-web-1",
+        "label": "成都欢乐谷",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mx1hi5sb-3xvqm-web-2",
+        "label": "成都欢乐谷",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "kind": "web_passage"
+      }
+    ],
+    "question": "我跟对象都二十多岁，就想白天进去耍一天。我俩进门这一笔加起来大概得留多少？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "成都欢乐谷",
+    "text": "成都欢乐谷普通成人日场，官网公示 230 元/人。[1]\n\n按 2 张全价票预算，合计 460 元。",
+    "links": [
+      {
+        "title": "查看依据 1：成都欢乐谷 · 门票价格",
+        "href": "https://cd.happyvalley.cn/ticket.aspx?t=75"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "正在读取官网相关栏目",
+      "正在读取官网图片中的价格或活动条件",
+      "已读 3 篇地点原文"
+    ],
+    "suppliers": [],
+    "routing": {
+      "version": "supplier-routing/2.1.1",
+      "strategy": "domain",
+      "domain": "attraction",
+      "official_facts": true,
+      "required_topics": [
+        "ticket"
+      ],
+      "initial_providers": [],
+      "secondary_provider": null,
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": null,
+        "reason": "no_complementary_provider",
+        "topics": [],
+        "status": "not_needed"
+      }
+    },
+    "gaps": [],
+    "blocks": [],
+    "usage": {
+      "input_tokens": 3191,
+      "output_tokens": 276,
+      "cache_hit_tokens": 2560,
+      "model_calls": 2,
+      "tool_calls": 7,
+      "provider_calls": 0,
+      "web_calls": 7,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1411,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2912,
+          "completion_tokens": 258,
+          "total_tokens": 3170,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 480
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "calculate",
+        "scope": "nearby",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": null,
+        "kinds": [],
+        "requested_count": null,
+        "single_adult_admission": true
+      },
+      {
+        "role": "spending_purpose",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 506,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 279,
+          "completion_tokens": 18,
+          "total_tokens": 297,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 151
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "spending_scope",
+        "operation": "price_product",
+        "grounded_group": 2
+      },
+      {
+        "stage": "ticket_scope",
+        "entity": "成都欢乐谷",
+        "visit_date": "2026-12-01",
+        "date_source": "itinerary",
+        "as_of_date": "2026-11-29",
+        "map": "deferred"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 501
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "成都欢乐谷 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "touch.piao.qunar.com"
+        },
+        "status": "ok",
+        "milliseconds": 457
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "landing_page",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+        "entity": "成都欢乐谷",
+        "reason": "verify_product_price_at_citation",
+        "status": "read"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+        "entity": "成都欢乐谷",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "touch.piao.qunar.com"
+        },
+        "status": "ok",
+        "milliseconds": 582
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "landing_page",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "entity": "成都欢乐谷",
+        "reason": "verify_product_price_at_citation",
+        "status": "read"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "entity": "成都欢乐谷",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "landing_page",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "entity": "成都欢乐谷",
+        "reason": "verify_product_price_at_citation",
+        "status": "read"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "landing_page",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "entity": "成都欢乐谷",
+        "reason": "verify_product_price_at_citation",
+        "status": "read"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "landing_page",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "entity": "成都欢乐谷",
+        "reason": "verify_product_price_at_citation",
+        "status": "read"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "cd.happyvalley.cn"
+        },
+        "status": "ok",
+        "milliseconds": 73
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "cd.happyvalley.cn"
+        },
+        "status": "ok",
+        "milliseconds": 29
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 312
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "成都欢乐谷 普通成人日场票 门票价格 票价公示 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://baike.baidu.com/item/%E6%88%90%E9%83%BD%E6%AC%A2%E4%B9%90%E8%B0%B7/8873739?bst=1794807275.15084ad5bbc96801",
+        "action": "discard",
+        "reason": "reference_or_social"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "entity": "成都欢乐谷",
+        "action": "discard",
+        "reason": "duplicate_body"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "landing_page",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "entity": "成都欢乐谷",
+        "reason": "verify_product_price_at_citation",
+        "status": "read"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.kbfinancial.com.cn/ticket.aspx?t=75",
+        "entity": "成都欢乐谷",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 112
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "status": "ok",
+        "body_chars": 520,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "entity": "成都欢乐谷",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      }
+    ],
+    "error": null,
+    "ui_map": [
+      {
+        "at": "2026-11-29T06:54:51.499Z",
+        "path": "/api/places/search",
+        "params": {
+          "city": "成都",
+          "q": "成都欢乐谷"
+        },
+        "status": 200,
+        "ids": [
+          "B001C80821",
+          "B0FFFS4QI4",
+          "B0FFFGYISD",
+          "B0FFFGYITS",
+          "B0FFGCVV6Q",
+          "B0M1BXYPC7",
+          "B0JU5H5K7W",
+          "B001C8SBH3",
+          "B0MATLWXSE",
+          "B001C8UBPI"
+        ]
+      },
+      {
+        "at": "2026-11-29T06:54:52.026Z",
+        "path": "/api/places/detail",
+        "params": {
+          "city": "成都市",
+          "id": "B001C80821"
+        },
+        "status": 200,
+        "ids": [
+          "B001C80821"
+        ]
+      }
+    ],
+    "destinations": [
+      {
+        "origin": "body",
+        "href": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "destination": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "title": "\n\t票价信息\n",
+        "captured_at": "2026-11-29T06:54:56.637Z",
+        "visible_head": "导航\n主题活动\n优惠信息\n阳光港\n欢乐时光\n星光小镇\n加勒比旋风\n魔幻城堡\n巴蜀迷情\n魔幻森林\n丝路传奇\n抓壮丁\n欢乐大巡游\n其他演艺／时间\n运营时间\n交通指南\n游园导览\n园区服务\n票价信息\n年卡政策\n游园须知\n留言反馈\n达人攻略\n欢乐谷概况\n人才招聘\n联系我们\n游客服务\n票价信息\n\n1\n为确保安全，景区可能因异常天气、特殊活动、游客饱和、设备检修等原因调整开闭园时间、项目或表演开放时间，请以当天景区现场公告为准；\n\n2\n所有游乐项目均会定期进行日检、周检和年度检查，相关检修工作可能会造成部分游乐项目运行时间延迟或暂停开放，详情以现场公告为准；\n\n3\n门票对公园内需另行付费的项目无效；门票一经出售，不予办理退换票手续，使用一次有效。以上事项，最终解释权归成都天府华侨城实业发展有限公司欢乐谷旅游分公司所有。\n\n门票大类\n\n\t\n\n门票类型\n\n\t\n\n价格（元/张）\n\n\t\n\n备注\n\n\n\n\n日场票\n\n\t\n\n成人团\n\n\t\n\n¥207.00/张\n\n\t10名成人以上成团（含10人），具体规则至少提前一天与市场部确认，不包含国家法定节假日。\n\n\n中小学生团\n\n\t\n\n¥140.00/张\n\n\t10名学生以上成团（含10人，年龄为18周岁以下的中小学生），具体规则至少提前一天与市场部确认，不包含国家法定节假日。\n\n\n1\n无证件旅行社工作人员带团，凭旅行社有效证明，经市场部拓展室确认后，方可随团免费入园。\n\n2\n团队接待、品牌合作咨询电话：62898999（咨询时间：9:00-18:00）\n\n\n\n\n2026年成都欢乐谷票卡价格体系\n\n\n\n\n官方微信订阅号\n官方微信服务号\n官方抖音号\n官方微博号\n欢乐谷主题乐园小程序\n联系我们\nADD:\n成都市金牛区西华大道16号 在线地图 >\nTEL:\n+028 - 61898118\n友情链接\n\n备案号：粤ICP备08102613号-3 网站设计：赛门仕博\n\n在线票务\n热门活动\n咨询热线\n园区地图",
+        "visible_tail": "",
+        "visible_length": 816,
+        "omitted_chars": 0,
+        "viewport_image": "P02-1-link-1.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+        "destination": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+        "title": "成都欢乐谷门票-去哪儿网门票预订",
+        "captured_at": "2026-11-29T06:54:57.616Z",
+        "visible_head": "119\n成都欢乐谷(AAAA景区)\n4.8\n分\n很棒\n6187条评论\n1条攻略\n\n查看景点简介及开放时间\n简介\n\n四川省成都市金牛区西华大道16号\n\n地图\n成都欢乐谷全日门票成人票-标准价\n随买随用\n随时退无需换票\n¥230\n预订\n成都欢乐谷全日门票儿童票-标准价\n随买随用\n随时退无需换票\n¥120\n预订\n成都欢乐谷全日门票学生票-标准价\n随买随用\n随时退无需换票\n¥190\n预订\n门票\n\n全日门票\n\n优待政策：全日门票【儿童票(1.2米(含)以下)】\n\n\n成人票\n¥230起\n查看\n儿童票\n¥120起\n查看\n学生票\n¥190起\n\n查看剩余4个\n门票\n\n电子年卡(需激活使用)\n\n电子年卡(需激活使用)\n\n\n成人票\n¥399起\n\n双人票\n¥699起\n\n学生票\n¥365起\n\n查看剩余4个\n服务\n\n喜爱拍-欢乐谷过山车6大项目智能拍照(2个小视频+4张电子照片)\n\n大小同价\n¥49起\n\n多景点\n\n全日门票+蜀风雅韵剧场川剧变脸演出票\n\n成人票\n¥378起\n查看\n\n成都欢乐谷趣味攀登\n\n大小同价\n¥33起\n\n\n成都欢乐谷蹦极\n\n成人票\n¥260起\n\n\n成都欢乐谷脚踏船\n\n大小同价\n¥18起\n\n\n成都欢乐谷卡丁车\n\n成人票\n¥45起\n\n一日游\n【成都出发】成都欢乐谷1日游\n¥596起\n\n【成都出发】都江堰景区+成都欢乐谷+成都动物园+都江堰青城道温泉+国色天乡陆地乐园+都江堰中华大熊猫苑(原熊猫乐园)+青城前山+熊猫谷+成都热雪奇迹+成都融创乐园+成都融创文旅城+梦回青城•演艺小镇1日游\n¥579起\n\n【成都出发】宽窄巷子+都江堰景区+青城山+成都欢乐谷+成都动物园+都江堰青城道温泉+国色天乡陆地乐园+都江堰中华大熊猫苑(原熊猫乐园)+青城前山+熊猫谷+成都热雪奇迹+成都融创水世界+成都融创乐园+成都融创文旅城+梦回青城•演艺小镇1日游\n¥586起\n\n查看剩余1个\n用户评论\n\n\ne*4  2026-05-06\n\n设施老旧，部分场馆正在升级改造，体验感不如10年前。带八九岁孩子推荐去玩雪域飞龙、儿童过山车，孩子非常喜欢。\n\n\n\n去哪儿用户  2026-10-22\n\n夜场灯光效果绝了，夜幕下整个园区氛围感直接升级，幻影秀视觉震撼，氛围感狠狠拿捏。\n\n共9张\n查看全部点评\n看了该景点的人还看了\n成都大熊猫繁育研究基地(4A)\n¥55起\n\n\n33820条评论\n成都·成华区\n青城山(5A)\n¥80起\n\n\n20180条评论\n成都·都江堰市\n武侯祠(4A)\n¥50起\n\n\n5215条评论\n成都·武侯区\n成都杜甫草堂博物馆(4A)\n¥50起\n\n\n5789条评论\n成都·青羊区\n成都动物园\n¥20起\n\n\n1930条评论\n成都·成华区\n海合安成都极地海洋公园(4A)\n¥248起\n\n\n6597条评论\n成都·双流区",
+        "visible_tail": "",
+        "visible_length": 1259,
+        "omitted_chars": 0,
+        "viewport_image": "P02-1-link-2.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "destination": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "title": "成都欢乐谷门票-去哪儿网门票预订",
+        "captured_at": "2026-11-29T06:54:57.983Z",
+        "visible_head": "119\n成都欢乐谷(AAAA景区)\n4.8\n分\n很棒\n6187条评论\n1条攻略\n\n查看景点简介及开放时间\n简介\n\n四川省成都市金牛区西华大道16号\n\n地图\n成都欢乐谷全日门票成人票-标准价\n随买随用\n随时退无需换票\n¥230\n预订\n成都欢乐谷全日门票儿童票-标准价\n随买随用\n随时退无需换票\n¥120\n预订\n成都欢乐谷全日门票学生票-标准价\n随买随用\n随时退无需换票\n¥190\n预订\n门票\n\n全日门票\n\n优待政策：全日门票【儿童票(1.2米(含)以下)】\n\n\n成人票\n¥230起\n查看\n儿童票\n¥120起\n查看\n学生票\n¥190起\n\n查看剩余4个\n门票\n\n电子年卡(需激活使用)\n\n电子年卡(需激活使用)\n\n\n成人票\n¥399起\n\n双人票\n¥699起\n\n学生票\n¥365起\n\n查看剩余4个\n服务\n\n喜爱拍-欢乐谷过山车6大项目智能拍照(2个小视频+4张电子照片)\n\n大小同价\n¥49起\n\n多景点\n\n全日门票+蜀风雅韵剧场川剧变脸演出票\n\n成人票\n¥378起\n查看\n\n成都欢乐谷趣味攀登\n\n大小同价\n¥33起\n\n\n成都欢乐谷蹦极\n\n成人票\n¥260起\n\n\n成都欢乐谷脚踏船\n\n大小同价\n¥18起\n\n\n成都欢乐谷卡丁车\n\n成人票\n¥45起\n\n一日游\n【成都出发】成都欢乐谷1日游\n¥596起\n\n【成都出发】都江堰景区+成都欢乐谷+成都动物园+都江堰青城道温泉+国色天乡陆地乐园+都江堰中华大熊猫苑(原熊猫乐园)+青城前山+熊猫谷+成都热雪奇迹+成都融创乐园+成都融创文旅城+梦回青城•演艺小镇1日游\n¥579起\n\n【成都出发】宽窄巷子+都江堰景区+青城山+成都欢乐谷+成都动物园+都江堰青城道温泉+国色天乡陆地乐园+都江堰中华大熊猫苑(原熊猫乐园)+青城前山+熊猫谷+成都热雪奇迹+成都融创水世界+成都融创乐园+成都融创文旅城+梦回青城•演艺小镇1日游\n¥586起\n\n查看剩余1个\n用户评论\n\n\ne*4  2026-05-06\n\n设施老旧，部分场馆正在升级改造，体验感不如10年前。带八九岁孩子推荐去玩雪域飞龙、儿童过山车，孩子非常喜欢。\n\n\n\n去哪儿用户  2026-10-22\n\n夜场灯光效果绝了，夜幕下整个园区氛围感直接升级，幻影秀视觉震撼，氛围感狠狠拿捏。\n\n共9张\n查看全部点评\n看了该景点的人还看了\n成都大熊猫繁育研究基地(4A)\n¥55起\n\n\n33820条评论\n成都·成华区\n青城山(5A)\n¥80起\n\n\n20180条评论\n成都·都江堰市\n武侯祠(4A)\n¥50起\n\n\n5215条评论\n成都·武侯区\n成都杜甫草堂博物馆(4A)\n¥50起\n\n\n5789条评论\n成都·青羊区\n成都动物园\n¥20起\n\n\n1930条评论\n成都·成华区\n海合安成都极地海洋公园(4A)\n¥248起\n\n\n6597条评论\n成都·双流区",
+        "visible_tail": "",
+        "visible_length": 1259,
+        "omitted_chars": 0,
+        "viewport_image": "P02-1-link-3.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [],
+    "visible_link_groups": [
+      {
+        "href": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "title": "查看依据 1：成都欢乐谷 · 门票价格",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "title": "[1] 成都欢乐谷 · 门票价格",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+        "title": "[2] 成都欢乐谷",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+        "title": "[3] 成都欢乐谷",
+        "origin": "sources",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "body",
+      "href": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+      "destination": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+      "title": "\n\t票价信息\n",
+      "captured_at": "2026-11-29T06:54:56.637Z",
+      "visible_head": "导航\n主题活动\n优惠信息\n阳光港\n欢乐时光\n星光小镇\n加勒比旋风\n魔幻城堡\n巴蜀迷情\n魔幻森林\n丝路传奇\n抓壮丁\n欢乐大巡游\n其他演艺／时间\n运营时间\n交通指南\n游园导览\n园区服务\n票价信息\n年卡政策\n游园须知\n留言反馈\n达人攻略\n欢乐谷概况\n人才招聘\n联系我们\n游客服务\n票价信息\n\n1\n为确保安全，景区可能因异常天气、特殊活动、游客饱和、设备检修等原因调整开闭园时间、项目或表演开放时间，请以当天景区现场公告为准；\n\n2\n所有游乐项目均会定期进行日检、周检和年度检查，相关检修工作可能会造成部分游乐项目运行时间延迟或暂停开放，详情以现场公告为准；\n\n3\n门票对公园内需另行付费的项目无效；门票一经出售，不予办理退换票手续，使用一次有效。以上事项，最终解释权归成都天府华侨城实业发展有限公司欢乐谷旅游分公司所有。\n\n门票大类\n\n\t\n\n门票类型\n\n\t\n\n价格（元/张）\n\n\t\n\n备注\n\n\n\n\n日场票\n\n\t\n\n成人团\n\n\t\n\n¥207.00/张\n\n\t10名成人以上成团（含10人），具体规则至少提前一天与市场部确认，不包含国家法定节假日。\n\n\n中小学生团\n\n\t\n\n¥140.00/张\n\n\t10名学生以上成团（含10人，年龄为18周岁以下的中小学生），具体规则至少提前一天与市场部确认，不包含国家法定节假日。\n\n\n1\n无证件旅行社工作人员带团，凭旅行社有效证明，经市场部拓展室确认后，方可随团免费入园。\n\n2\n团队接待、品牌合作咨询电话：62898999（咨询时间：9:00-18:00）\n\n\n\n\n2026年成都欢乐谷票卡价格体系\n\n\n\n\n官方微信订阅号\n官方微信服务号\n官方抖音号\n官方微博号\n欢乐谷主题乐园小程序\n联系我们\nADD:\n成都市金牛区西华大道16号 在线地图 >\nTEL:\n+028 - 61898118\n友情链接\n\n备案号：粤ICP备08102613号-3 网站设计：赛门仕博\n\n在线票务\n热门活动\n咨询热线\n园区地图",
+      "visible_tail": "",
+      "visible_length": 816,
+      "omitted_chars": 0,
+      "viewport_image": "P02-1-link-1.jpg"
+    }
+  }
+]

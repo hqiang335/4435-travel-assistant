@@ -1,0 +1,173 @@
+[
+  {
+    "case": "blind_chengdu",
+    "question": "一个人自己逛，不跟团也不用讲解，买普通全票要花多少？",
+    "date": "2026-12-03",
+    "scope": "成都杜甫草堂博物馆",
+    "text": "普通成人全票公布价为50元/人；需注意这是供应商生成的线索，并非博物馆官方票价，且12-03当天的实际售价与余票尚未确认。[1]\n\n第三方网页片段也标注全票50元/人、半票25元/人，但未说明适用日期，属第三方转述，不能替代官网确认。[3]",
+    "links": [
+      {
+        "title": "查看依据 3：成都杜甫草堂博物馆票务信息",
+        "href": "https://mp.weixin.qq.com/s/dR-3rOyIXyqbBS_rxysheQ"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在核对门店与景点资料",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 2 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "usage": {
+      "input_tokens": 10020,
+      "output_tokens": 895,
+      "cache_hit_tokens": 5504,
+      "model_calls": 4,
+      "tool_calls": 4,
+      "provider_calls": 0,
+      "web_calls": 3,
+      "supplier_calls": 1
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "成都杜甫草堂博物馆 2026-12-03 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_956898870.html",
+        "entity": "成都杜甫草堂博物馆",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=9825",
+        "status": "ok",
+        "body_chars": 353,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=9825",
+        "entity": "成都杜甫草堂博物馆",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_8516.html",
+        "entity": "成都杜甫草堂博物馆",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "成都杜甫草堂博物馆 普通全票 成人门票 价格 票价公示 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://mp.weixin.qq.com/s/dR-3rOyIXyqbBS_rxysheQ",
+        "entity": "成都杜甫草堂博物馆",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 4
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.cddfct.cn/go-c20.htm",
+        "entity": "成都杜甫草堂博物馆",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.cddfct.cn/go-a2322.htm",
+        "entity": "成都杜甫草堂博物馆",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.chengdu.gov.cn/cdsrmzf/c182025/2026-05/20/content_c08f400220b9400a821a90442b1cc579.shtml",
+        "entity": "成都杜甫草堂博物馆",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_context",
+        "url": "https://www.cddfct.cn/go-c20.htm",
+        "reason": "attributed_price_notice",
+        "status": "ok"
+      }
+    ],
+    "error": null,
+    "destinations": [
+      {
+        "href": "https://mp.weixin.qq.com/s/dR-3rOyIXyqbBS_rxysheQ",
+        "destination": "https://mp.weixin.qq.com/s/dR-3rOyIXyqbBS_rxysheQ",
+        "title": ""
+      }
+    ],
+    "clicked": {
+      "href": "https://mp.weixin.qq.com/s/dR-3rOyIXyqbBS_rxysheQ",
+      "destination": "https://mp.weixin.qq.com/s/dR-3rOyIXyqbBS_rxysheQ",
+      "title": ""
+    }
+  }
+]

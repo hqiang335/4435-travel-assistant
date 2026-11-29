@@ -152,6 +152,10 @@ test('actual image bytes are passed once, cache keys include content, and failed
   const broken=async(u,o)=>u===image.url?webFetch(u,o):(failures++,new Response('',{status:503}));
   await assert.rejects(readOfficialImage(image,profile,env,{webFetch:broken}));
   await assert.rejects(readOfficialImage(image,profile,env,{webFetch:broken}));assert.equal(failures,2);
+  suffix=2;
+  await readOfficialImage(image,profile,{...env,DEEPSEEK_REASONING_EFFORT:'high'},{webFetch});
+  assert.equal(calls,3);assert.equal(lastPayload.reasoning_effort,'high');assert.equal(lastPayload.thinking.type,'enabled');
+  await readOfficialImage(image,profile,{...env,DEEPSEEK_REASONING_EFFORT:'high'},{webFetch});assert.equal(calls,3);
 });
 
 test('image failure retains actual group rates without pretending they are adult retail; cancel propagates',async()=>{

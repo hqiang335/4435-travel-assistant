@@ -1,0 +1,300 @@
+{
+  "id": "suzhou-museum",
+  "suite": "candidate",
+  "mode": "history",
+  "as_of": "2026-11-18",
+  "visit_date": "2026-11-18",
+  "input": {
+    "question": "票价信息",
+    "scope": {
+      "type": "place",
+      "place_id": "B020001285",
+      "name": "苏州博物馆(本馆)"
+    },
+    "party_size": 2
+  },
+  "city": "苏州",
+  "name": "苏州博物馆(本馆)",
+  "started_at": "2026-11-28T05:56:11.801Z",
+  "elapsed_ms": 1,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 0,
+      "input": {
+        "query": "苏州博物馆(本馆) 2026-11-18 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "count": 5,
+        "need_content": true
+      },
+      "fixture_miss": true,
+      "error": "FROZEN_FIXTURE_MISS",
+      "ms": 0
+    },
+    {
+      "n": 2,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 0,
+      "input": {
+        "query": "苏州博物馆(本馆) 门票 票价 优惠政策 2026-11-18",
+        "count": 5,
+        "need_content": true
+      },
+      "fixture_miss": true,
+      "error": "FROZEN_FIXTURE_MISS",
+      "ms": 0
+    },
+    {
+      "n": 3,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 0,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d29f7b95e23f4a18e0d183f0871542e8fac053355a4d24122e09bf601085bbe6",
+        "visible_context_hash": "63ea27bae114bf5d319381c5e5797f7b951a1e86e5116d57b0c4faddad9f09b0",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "fixture_miss": true,
+      "error": "FROZEN_FIXTURE_MISS",
+      "ms": 1
+    }
+  ],
+  "events": [
+    {
+      "phase": "search",
+      "query": "苏州博物馆(本馆) 2026-11-18 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "count": 5,
+      "need_content": true,
+      "status": "failed",
+      "error": "FROZEN_FIXTURE_MISS",
+      "milliseconds": 0
+    },
+    {
+      "phase": "search",
+      "query": "苏州博物馆(本馆) 门票 票价 优惠政策 2026-11-18",
+      "count": 5,
+      "need_content": true,
+      "status": "failed",
+      "error": "FROZEN_FIXTURE_MISS",
+      "milliseconds": 0
+    }
+  ],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 0,
+      "milliseconds": 1,
+      "status": "WRITER_TRANSPORT"
+    }
+  ],
+  "fixture_misses": [
+    {
+      "kind": "web",
+      "tool": "search",
+      "query": "苏州博物馆(本馆) 2026-11-18 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "url": "https://api.deepseek.com/v1/tools/search"
+    },
+    {
+      "kind": "web",
+      "tool": "search",
+      "query": "苏州博物馆(本馆) 门票 票价 优惠政策 2026-11-18",
+      "url": "https://api.deepseek.com/v1/tools/search"
+    },
+    {
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions"
+    }
+  ],
+  "raw_archive_answer": "**苏州博物馆(本馆)票价**（参考网页列出，已找到以下票种）：\n\n- **旅行平台上正在售卖此类“门票”,“黄牛”商家表示,官网没票后只能安排带入,标价：168元**；旅行平台上正在售卖此类“门票”,“黄牛”商家表示,官网没票后只能安排带入,标价一位。[web-mwl1bkzp-qftdn-web-1]\n- **关于视频情况,发布者暂未详细介绍,只说这是在,若请老人带进馆内,费用是每人：100元**；关于视频情况,发布者暂未详细介绍,只说这是在苏州博物馆(本馆),若请老人带进馆内,费用是每人。[web-mwl1bkzp-qftdn-web-1]\n- **线下有人领头对接老人与游客,据说有老人实得：50元**；线下有人领头对接老人与游客,据说有老人实得。[web-mwl1bkzp-qftdn-web-1]\n\n### 注意事项\n\n- 以上是公布或页面展示价；指定日期售价、可售票种及余票需在购票页选择日期后确认。",
+  "error": {
+    "message": "旅行助手暂时无法完成回答，已取得的资料保留。",
+    "code": "WRITER_TRANSPORT",
+    "trace": [
+      {
+        "stage": "ticket_scope",
+        "entity": "苏州博物馆(本馆)",
+        "visit_date": "2026-11-18",
+        "date_source": "itinerary",
+        "as_of_date": "2026-11-18",
+        "map": "deferred"
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 0
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 0
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "milliseconds": 1,
+        "first_token_ms": null,
+        "status": "failed",
+        "code": "Error"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 0,
+        "milliseconds": 1,
+        "status": "WRITER_TRANSPORT"
+      }
+    ]
+  },
+  "writer_inputs": [
+    {
+      "question": "票价信息",
+      "visit_date": "2026-11-18",
+      "source_ids": [],
+      "evidence_groups": {
+        "total": 0,
+        "selected": 0,
+        "irrelevant": 0,
+        "expired": 0
+      },
+      "context_keys": [
+        "question",
+        "city",
+        "visit_date",
+        "party_size",
+        "intent",
+        "answer_kind",
+        "scope",
+        "topics",
+        "budget",
+        "kinds",
+        "keyword",
+        "exclude_terms",
+        "exclude_ids",
+        "excluded_places",
+        "preferences",
+        "history",
+        "as_of_date",
+        "response_focus",
+        "target",
+        "candidates",
+        "evidence_groups",
+        "fact_constraints",
+        "unresolved",
+        "sources",
+        "citation_sources",
+        "evidence_version",
+        "material_selection",
+        "answer_contract"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": []
+    },
+    {
+      "phase": "final",
+      "claims": [],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": []
+    }
+  ],
+  "catalogs": [
+    {
+      "place": "苏州博物馆(本馆)",
+      "entries": [],
+      "visit_date": "2026-11-18",
+      "audit": []
+    }
+  ],
+  "articles": [],
+  "diagnostics": []
+}
