@@ -1,0 +1,1006 @@
+[
+  {
+    "case": "A10",
+    "sent": "2026-11-29T06:53:51.860Z",
+    "settled": "2026-11-29T06:54:19.751Z",
+    "elapsed_ms": 27368,
+    "task": {
+      "response_focus": "other",
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "上海",
+      "answer_kind": "recommendations",
+      "topics": [
+        "雨天室内去处"
+      ],
+      "requested_count": 1,
+      "intent": "discover",
+      "day": 1,
+      "anchor": null,
+      "kinds": [
+        "visit"
+      ],
+      "scope": "city",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "new_place": null,
+      "first_stop": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "如果去上海那天（2026-12-01）下雨，推荐一个室内去处。"
+    },
+    "evidence": {
+      "version": "research-evidence/1.4.0",
+      "claims": 195,
+      "gaps": [],
+      "excluded_count": 0
+    },
+    "research": {
+      "sources": [
+        {
+          "id": "web-mx1hh2ql-3456i-official-1",
+          "label": "上海自然博物馆 · 参观咨询",
+          "provider": "场所官方",
+          "url": "https://www.snhm.org.cn/cgfw/cgzx.htm",
+          "checked_at": "2026-11-29T06:54:03.842Z",
+          "published_at": null,
+          "entity_name": "上海自然博物馆",
+          "entity_bound": true,
+          "publisher_type": "official",
+          "publisher_verified": true,
+          "source_kind": "official_document",
+          "retrieval_kind": "html",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "excluded_blocks": 0,
+            "price_kind": "published",
+            "availability": "not_checked",
+            "image_attempted": false,
+            "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+          },
+          "research_subject": "上海自然博物馆"
+        },
+        {
+          "id": "web-mx1hh2ql-3456i-web-1",
+          "label": "上海自然博物馆",
+          "provider": "snhm.org.cn",
+          "url": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+          "checked_at": "2026-11-29T06:54:14.857Z",
+          "published_at": null,
+          "entity_name": "上海自然博物馆",
+          "entity_bound": true,
+          "publisher_type": "web_publisher",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "read_content",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "published",
+            "availability": "not_checked",
+            "source_class": "web_publisher"
+          },
+          "research_subject": "上海自然博物馆"
+        },
+        {
+          "id": "web-mx1hh2ql-3456i-web-2",
+          "label": "上海自然博物馆闭馆时间调整及延时开放公告",
+          "provider": "export.shobserver.com",
+          "url": "https://export.shobserver.com/sgh/detail?id=1704597",
+          "checked_at": "2026-11-29T06:54:14.857Z",
+          "published_at": "2026-02-03T16:00:00+00:00",
+          "entity_name": "上海自然博物馆",
+          "entity_bound": true,
+          "publisher_type": "web_publisher",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "read_content",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "published",
+            "availability": "not_checked",
+            "source_class": "web_publisher"
+          },
+          "research_subject": "上海自然博物馆"
+        }
+      ],
+      "research_reason": "venue_verification",
+      "errors": []
+    },
+    "writer": {
+      "role": "researcher",
+      "presentation": "venue_choice",
+      "model_calls": 1,
+      "composition_calls": 1,
+      "calls": [
+        {
+          "role": "researcher",
+          "presentation": "venue_choice",
+          "model_calls": 1,
+          "composition_calls": 1
+        }
+      ]
+    },
+    "phases": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 319,
+        "status": "ok"
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 1,
+        "milliseconds": 9227,
+        "status": "ok",
+        "providers": [
+          "flyai"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 9229,
+        "milliseconds": 2,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 9985,
+        "milliseconds": 11311,
+        "status": "ok",
+        "reason": "venue_verification",
+        "topics": [
+          "activities",
+          "opening"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 24501,
+        "milliseconds": 9,
+        "status": "ok"
+      },
+      {
+        "phase": "candidate_binding",
+        "start_ms": 24510,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 24510,
+        "milliseconds": 6,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 24517,
+        "milliseconds": 1419,
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "id": "poi-B00155FXB3",
+        "label": "外滩 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00155FXB3&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B00155MF55",
+        "label": "上海豫园 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00155MF55&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B00150F6D6",
+        "label": "东方明珠广播电视塔 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00150F6D6&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B00156NVZG",
+        "label": "上海自然博物馆 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00156NVZG&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B0GKOS77AU",
+        "label": "上海四行仓库抗战纪念馆 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B0GKOS77AU&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B00155FHOA",
+        "label": "上海城隍庙 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00155FHOA&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "record-flyai-tkkqa9",
+        "label": "飞猪生成资料",
+        "url": null,
+        "kind": "supplier_record"
+      },
+      {
+        "id": "web-mx1hh2ql-3456i-official-1",
+        "label": "上海自然博物馆 · 参观咨询",
+        "url": "https://www.snhm.org.cn/cgfw/cgzx.htm",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mx1hh2ql-3456i-web-1",
+        "label": "上海自然博物馆",
+        "url": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mx1hh2ql-3456i-web-2",
+        "label": "上海自然博物馆闭馆时间调整及延时开放公告",
+        "url": "https://export.shobserver.com/sgh/detail?id=1704597",
+        "kind": "web_passage"
+      },
+      {
+        "id": "guide-E4B88AE6B5B7E58D9AE789A9E9A686E4B89CE9A686-mx1hhbgt-official-1",
+        "label": "上海博物馆东馆 · 东馆参观服务",
+        "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+        "kind": "web_passage"
+      },
+      {
+        "id": "guide-E4B88AE6B5B7E58D9AE789A9E9A686E4B89CE9A686-mx1hhbgt-official-2",
+        "label": "上海博物馆东馆 · 东馆陈列介绍",
+        "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004625",
+        "kind": "web_passage"
+      },
+      {
+        "id": "guide-E4B88AE6B5B7E58D9AE789A9E9A686E4BABAE6B091E5B9BFE59CBAE9A686-mx1hhbgv-official-1",
+        "label": "上海博物馆人民广场馆 · 人民广场馆参观服务",
+        "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+      }
+    ],
+    "question": "如果去上海那天下雨，推荐一个室内去处。",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "上海之旅",
+    "text": "推荐上海博物馆人民广场馆。这里正在举办“世界树之巅：美洲古代文明大展”，是下雨天可以逛的室内展览。[13]\n\n9:00-17:00,15:00后停止入场。除国定节假日外,周一闭馆。[13]",
+    "links": [
+      {
+        "title": "查看依据 13：上海博物馆人民广场馆 · 人民广场馆参观服务",
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+      },
+      {
+        "title": "查看依据 13：上海博物馆人民广场馆 · 人民广场馆参观服务",
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在查找合适地点",
+      "已找到 25 个同城候选",
+      "正在核对具体场馆的开放与展览",
+      "正在读取官网相关栏目",
+      "已读 3 篇地点原文",
+      "正在读取官网相关栏目",
+      "正在读取官网相关栏目"
+    ],
+    "suppliers": [
+      {
+        "provider": "flyai",
+        "tool": "consult",
+        "item_count": 0,
+        "status": "ok",
+        "requests": 1
+      }
+    ],
+    "routing": {
+      "version": "supplier-routing/2.1.1",
+      "strategy": "domain",
+      "domain": "attraction",
+      "required_topics": [
+        "recommendations"
+      ],
+      "initial_providers": [
+        "flyai"
+      ],
+      "secondary_provider": "meituan",
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": null,
+        "reason": "no_complementary_content_gap",
+        "topics": [],
+        "status": "not_needed"
+      }
+    },
+    "gaps": [],
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "provider": "flyai"
+      }
+    ],
+    "usage": {
+      "input_tokens": 6144,
+      "output_tokens": 260,
+      "cache_hit_tokens": 3072,
+      "model_calls": 3,
+      "tool_calls": 11,
+      "provider_calls": 1,
+      "web_calls": 10,
+      "supplier_calls": 1
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1426,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2866,
+          "completion_tokens": 147,
+          "total_tokens": 3013,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 434
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "discover",
+        "scope": "city",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": null,
+        "kinds": [
+          "visit"
+        ],
+        "requested_count": 1,
+        "single_adult_admission": false
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/place/text",
+        "params": {
+          "city_limit": "true",
+          "keywords": "景点",
+          "page_num": "1",
+          "page_size": "25",
+          "region": "上海",
+          "show_fields": "business,children,indoor,navi,photos",
+          "types": "110000|140000"
+        },
+        "attempt": 1
+      },
+      {
+        "stage": "map_read",
+        "state": "upstream_result",
+        "path": "/v5/place/text",
+        "params": {
+          "city_limit": "true",
+          "keywords": "景点",
+          "page_num": "1",
+          "page_size": "25",
+          "region": "上海",
+          "show_fields": "business,children,indoor,navi,photos",
+          "types": "110000|140000"
+        },
+        "attempt": 1,
+        "infocode": "10000"
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "上海",
+          "scope": "city",
+          "topics": [
+            "雨天室内去处"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 9225
+      },
+      {
+        "role": "research_editor",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 753,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1893,
+          "completion_tokens": 67,
+          "total_tokens": 1960,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 1381
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "coverage_review",
+        "action": "search",
+        "reason": "访问日期2026-12-01为周二，现有材料提示周二不开放；需核实当天是否正常开放及预约要求",
+        "query": "开放时间 周二 预约 闭馆"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "www.snhm.org.cn"
+        },
+        "status": "ok",
+        "milliseconds": 203
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 355
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "上海市 上海自然博物馆 开放时间 周二 预约 闭馆 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 5002
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 5004
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://tw.trip.com/moments/detail/shanghai-2-150177197/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://tw.trip.com/moments/detail/shanghai-2-150059778/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 6001
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+        "status": "failed"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch_fallback",
+        "url": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+        "entity": "上海自然博物馆",
+        "reason": "The operation was aborted due to timeout"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+        "entity": "上海自然博物馆",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 14
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 6001
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://export.shobserver.com/sgh/detail?id=1704597",
+        "status": "failed"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch_fallback",
+        "url": "https://export.shobserver.com/sgh/detail?id=1704597",
+        "entity": "上海自然博物馆",
+        "reason": "The operation was aborted due to timeout"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://export.shobserver.com/sgh/detail?id=1704597",
+        "entity": "上海自然博物馆",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 6
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.snhm.org.cn/cgfw/cgzx.htm",
+        "entity": "上海自然博物馆",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 14
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "www.shanghaimuseum.net"
+        },
+        "status": "ok",
+        "milliseconds": 387
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "www.shanghaimuseum.net"
+        },
+        "status": "ok",
+        "milliseconds": 386
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "official_page",
+        "status": "read",
+        "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "entity": "上海博物馆人民广场馆"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "official_page",
+        "status": "read",
+        "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+        "entity": "上海博物馆东馆"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "www.shanghaimuseum.net"
+        },
+        "status": "ok",
+        "milliseconds": 488
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "official_page",
+        "status": "read",
+        "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004625",
+        "entity": "上海博物馆东馆"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "unavailable",
+        "milliseconds": 2640
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "official_page",
+        "status": "unavailable",
+        "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/frontend/pg/display/index",
+        "entity": "上海博物馆东馆"
+      },
+      {
+        "role": "venue_choice",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1416,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1385,
+          "completion_tokens": 46,
+          "total_tokens": 1431,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 1257
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      }
+    ],
+    "error": null,
+    "ui_map": [],
+    "destinations": [
+      {
+        "origin": "body",
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "title": "上海博物馆",
+        "captured_at": "2026-11-29T06:54:21.473Z",
+        "visible_head": "到访\n参观与活动\n信息\n云游上博\n无障碍\n关怀版\n预约\n讲解报备\n中文 \n到访  人民广场馆\n前往东馆\n首页  到访  人民广场馆\n开放信息\n周边信息\n服务设施\n服务项目\n开放信息\n开放时间：\n9:00-17:00，15:00后停止入场。除国定节假日外，周一闭馆\n场馆入口：\n上海市人民大道201号（从武胜路南门入馆）\n参观须知：\n“世界树之巅：美洲古代文明大展”期间（2026.7.9-2027.11.14）上海博物馆人民广场馆将不再展出其他展览，常设展及其他特展可前往上海博物馆东馆参观（地址：上海市浦东新区世纪大道1952号）。\n为了您有更好的观展体验，请在参观之前仔细阅读本须知：\n开放时间（除国定假日外）\n日场：9:00-17:00（15:00停止入场）；每周一闭馆（除国定假日外）\n日场连夜场：9:00-21:00（19:00停止入场）；每周一闭馆（除国定假日外）\n★夜场、专场安排及相关开放时间调整信息，敬请关注上海博物馆官方公众号发布的相关内容。\n散客参观可提前通过上海博物馆官方微信小程序、境外观众可通过trip.com（携程国际版）进行预约购票后，持有效证件原件，从南门散客通道核验后入馆。\n凡20人及以上（含20人）团队前来参观，须提前7天（不含当天）进行电话预约。本馆团队参观实行每日限额管理，预约名额有限，约满即止，不接受无预约临时团队入馆参观。人民广场馆预约电话：021-63724550（请在开放时间内拨打）。所有成功预约的团队，须按本馆要求备齐入馆材料。当日入馆必备材料包括：当日有效参观预约编号、全体参观人员携带有效身份证件原件（以备查验）、团队人员信息名单原件（加盖单位公章）、团队参观介绍信原件（加盖单位公章），材料不全、彩色复印、实到人数未满20人或不符合要求者不予入馆。进馆入口：人民广场馆统一由南门西侧预约团队通道入馆并办理购票手续，学生团体参观现场需签署《学生团队参观安全责任书》。\n65周岁（含）以上老人、现役军人、退休（役）军人、革命烈士遗属、综合性消防救援人员以及公安民警出示本人有效证件及当日购票凭证可从南门绿色通道过安检后入馆，该权益仅限进入场馆，不含展厅及其他项目；残障人士凭本人有效证件可免票入馆。\n馆内1F、2F、4F均设餐饮区域，有餐饮需要观众可按需前往。请勿在展厅、走廊、大堂、商店等区域饮食。\n为保证人员安全和参观体验，当馆内参观人数超过最大日承载量或瞬时承载量时，我馆将启动限流措施，敬请谅解。如遇入场观众较多，请排队耐心等候。\n任何机构或个人在展厅内组织讲解活动需报本馆审批。\n如有疑问请拨打咨询电话021-60226699。\n讲解报备\n阅读\n周边信息\n人民广场馆：\n上海市黄浦区人民大道201号\n地铁：\n乘坐地铁一号线、二号线、八号线至人民广场站，由1号口出站。\n乘坐地铁十四号线至大世界站，由4号口出站。\n公交：\n乘坐123路/112路/112区间/46路公交车至人民广场站。\n乘坐51路/451路/隧道六线至人民广场（武胜路）站。\n乘坐454路至延安东路西藏中路站。\n乘坐108/108区间/167路/930路/980路/隧道三线至人民广场广东路站。\n乘坐71路/71区间至黄陂北路站。\n周边：\n毗邻南京路、淮海路，与上海大剧院、上海城市规划馆、上海音乐厅等相邻。距离虹桥机场约15公里，浦东机场约40公里，上海火车站约3公里，虹桥火车站约17公里，上海南站约12公里\n停车：\n人民广场地下停车场：10元/小时\n武胜路地面停车场：10元/小时\n以上仅限小型车辆\n服务设施\n一楼\n二楼\n三楼\n四楼\n 男卫生间\n 女卫生间\n 无障碍措施\n 自动扶梯\n 楼梯\n 服务台\n 导览服务\n 影视中心\n 寄物处\n 商店\n 餐厅\n服务项目\n寄物：\n衣帽及大件行李可予寄放（贵重物品除电脑外请随身携带）\n观众寄存物品前请先接受安全检查，凭安检寄存票至寄物处办理寄存手续\n轮椅、婴儿童车免费租借服务。如需借用，请在南门寄存处缴纳300元押金或有效证件办理租借手续，仅限馆内使用\n提供针线、医药箱等服务\n失物招领（仅限南门寄物处）\n寄存物品逾期不取，本单位将依法自行处置\n餐饮：\n上博餐厅\n位于上海博物馆南门内侧，提供中西式简餐服务\n服务时间：11:00-14:00\n茶室\n位于二楼幼韵轩，供应中国名茶、咖啡、果汁、瓶装饮料和点心\n服务时间：9:00-16:30\n导览：\n免费微信导览\n提供免费的常设展览重点展品语音导览。\n观众可关注上海博物馆微信公众号，通过菜单栏“GO上博-人广馆导览”获取。\n语音导览\n提供中、英、法、日、德、韩、西班牙、意大利等语种。\n中文数码机\n成人版：20元/套，亲子版：20元/套，儿童版：10元/套，无需押金，需提供手机号和身份证。\n外文数码机\n租金40元/套，押金400元或50美元，或护照。\n另外特别展览数码机单独出借。\n智慧导览\n提供中文智能讲解导览服务，通过语音讲解、视频介绍、手绘故事、动画解析、探索解谜、游戏互动等帮助观众立体了解文物背景、趣味解读历史瑰宝\n每套配备平板电脑、手持带和耳机。\n租借费30元/套，无需押金，需提供手机号和身份证，可线上和线下办理租借。\n也可通过我馆“上海博物馆”APP手机导览或微信小程序获取有关文物的更多信息。\n预约\n参观预约\n团队预约\n活动预约\n人工讲解\n到访\n开放信息东馆\n人民广场馆\n周边信息东馆\n人民广场馆\n服务设施东馆\n人民广场馆\n服务项目东馆\n人民广场馆\n参观与活动\n常设展览\n互动体验\n特别展览\n教育活动\n信息\n新闻与公告\n信息公开\n隐私条款\n版权声明\n云游上博\n数字文物库\n典藏精选\n三维藏品\nAR藏品\n网展\n视频\n全景展厅\n经典回眸\n海报\n桌面\n手册\n馆刊\n上海文博\n图录\n文物保护与考古科学\n        \n  Copyright © 2015 ",
+        "visible_tail": "ShanghaiMuseum.net  上海博物馆  版权所有\n 沪公网安备31010102006901号  沪ICP备10003390号-4",
+        "visible_length": 2471,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-1.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00155FXB3&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00155FXB3/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:54:22.264Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-2.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00155MF55&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00155MF55/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:54:22.731Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-3.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00150F6D6&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00150F6D6/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:54:23.314Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-4.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00156NVZG&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00156NVZG/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:54:24.026Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-5.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B0GKOS77AU&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B0GKOS77AU/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:54:24.765Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-6.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00155FHOA&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00155FHOA/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:54:25.381Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-7.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://www.snhm.org.cn/cgfw/cgzx.htm",
+        "destination": "https://www.snhm.org.cn/cgfw/cgzx.htm",
+        "title": "参观咨询",
+        "captured_at": "2026-11-29T06:54:29.516Z",
+        "visible_head": "●馆内瞬时承载量达5700人时启动临时限流预案●APP和微信请在来馆前通过官方网站下载\n上海自然博物馆\n \n首 页 常设展览 临展电影 教育活动 藏品精粹 参观服务 博物馆之友\n\n参观服务\n\n参观服务参观咨询\n地图\n开放时间\n\n9:00-17:00（16:00停止入馆）（周二休馆，国定假日除外）。\n\n如有调整或其他安排，我馆将另行公告\n\n交通信息\n\n地址\n\n上海市静安区北京西路510号（静安雕塑公园内）\n\n公交线路\n\n36路、19路、64路、136路、955路、41路、109路、301路、927路、324路、104路等\n\n轨道交通\n\n轨道交通1号线新闸路站（1号口）、轨道交通2号线南京西路站（2号口）、地铁13号线自然博物馆站\n\n馆内无公众停车场，请尽量搭乘公共交通。\n\n参观票价目表\n\n个人票\n\n票 种\t票价\t适用范围\n成人参观票\t30元\t18周岁以上成人\n老年参观票\t25元\t60至69周岁老年人\n（凭本人有效证件入场）\n学生参观票\t12元\t1.3米以上儿童以及全日制大学本科及以下学历学生\n（凭本人学生证购票入场）\n现役军人家属票\t25元\t现役军人家属(含现役军人的配偶、不能独立生活的成年子女、父母（扶养人））入场检票时，需出示相关身份证明\n\n免费人群\n\n类 型\t免费人群（凭有效证件入场）\n\n公示免票人群\n\t离休干部、70周岁及以上的老年人\n现役军人\n残疾人\n烈士家属\n1.3米（含）以下儿童或6周岁（含）以下儿童\n国家综合性消防救援人员\n因公牺牲军人遗属、病故军人遗属\n在职、退休、残疾消防救援人员（含政府专职消防员）和消防救援院校学员\n军队文职人员、在职公安民警\n四维影院票价:30元/人\n时间\t片名\t时长\t价格\t类型\n10:00-10:17\t非洲大草原\t17分钟\t30元\t4D\n11:00-11:17\t熊猫滚滚\t17分钟\t30元\t4D\n13:00-13:17\t蛟龙入海\t17分钟\t30元\t4D\n14:00-14:19\t荧火\t19分钟\t30元\t4D\n15:00-15:17\t熊猫滚滚\t17分钟\t30元\t4D\n16:00-16:19\t荧火\t19分钟\t30元\t4D\n\n1、四维影院一人一票,儿童全票；\n\n2、有严重心脏病、高血压、腰椎病、颈椎病的患者及老人、孕妇不宜观看；婴幼儿谢绝观看；\n\n3、请勿将食品、饮料带入影院内享用；\n\n4、当天实际放映场次、片名以影院排片为准。谢谢您的配合。\n\n参观须知\n\n1、上海自然博物馆（上海科技馆分馆）全面实行“线上实名制购票和现场身份证检票”，观众请携带二代身份证原件，并配合接受安检及验票。\n\n2、入馆时请勿携带易燃易爆物品、有毒有害物品、管制刀具及宠物等。\n\n3、拍照留念时请注意自身、他人及展品、标本安全，勿在馆内使用自拍杆、摄像三脚架拍照。\n\n4、身高1米3以下儿童、高龄老人及行动不便者请在亲友的陪同下入馆参观。\n\n5、有意观看宇宙大爆炸剧场、逃出白垩纪剧场和参加探索中心活动的观众，请通过官方网站或在现场提前预约。\n\n6、本馆为禁烟场所，请关爱自身与他人的健康。\n\n7、请自觉保持馆内清洁卫生，勿将开启的饮料和食品带入展区和影院。\n\n8、参观时请尽量保持安静，不在馆内奔跑、嬉戏或大声喧哗。\n\n9、请爱护公共设施，避免与标本、模型的亲密接触，操作展品时请按照提示或咨询工作人员。\n\n10、如遇各类突发事件，请服从现场工作人员的引导，按指定线路撤离。感谢您的理解与支持。\n\n团队预订\n\n点击进入：https://ticket.sstm.org.cn/teamadmin/index.html#/login\n\n团队咨询电话：（021）62620280\n\n团体咨询传真：（021）62620160\n\n探索中心\n\n探索中心的各类主题教育活动，您可以通过上海自然博物馆馆方网站和微信公众号进行预约，体验形式多样的教育活动。其中化石挖掘的参与方式为现场预约。\n\n主题教育活动预约\n\n分为团队预约和个人预约两种，分别有不同的预约方式和时间安排，具体如下：\n\n团队预约：\n\n面向学校团体，每周二至周五可提供预约。预约电话：021-62620261、021-68622000转5038\n\n个人预约：\n\n面向社会个人,可通过上海自然博物馆官方网站和微信公众号进行预约，每周六开放预约下周课程，额满为止。预约成功后请于活动开始前15分钟到现场确认，否则视为违约。\n\n化石挖掘区预约:\n\n化石挖掘区周二到周五每日开放3场，国定节假日及双休日每日开放4场，每场30分钟。可通过上海自然博物馆官方网站和微信公众号进行预约，每天8:35开放当天所有预约场次，约完为止。仅限身高1.0-1.3米儿童参加，参加活动前需本人到场测量身高。请于活动开始前15分钟至现场确认候场，过时视为自动放弃。\n\n友情提醒：\n\n不能如约参加活动时，请务必提前1小时通过网站、微信取消。\n\n活动安排或有调整，请以当日现场公告为准，请您谅解。\n\n教育活动免费，但须购买上海自然博物馆门票进馆。\n\n游客服务中心\n\n上海自然博物馆一楼大厅设有游客服务中心，总面积30平方米，采用一站式服务。当您遇到困难时，当您需要帮助时，请不要忘记我们的游客服务中心就在您身边。观众的满意是我们永远的承诺，游客服务中心将为您奉献一片真诚。\n\n服务项目\n\n1、为观众提供咨询服务、投诉服务。\n\n2、为观众免费提供轮椅车、婴儿车、拐杖和针线服务。\n\n3、为观众提供寻人广播、失物招领、救援帮助服务。\n\n4、为观众免费提供导览图等相关信息资料服务。\n\n5、提供大件行李寄存。\n\n联系电话\n\n上海自然博物馆游客服务中心服务台有专人提供咨询服务，设专用咨询和投诉电话：62620116。\n\n咨询时间：周一、周三至周日及国定假日9:00-17:00\n\n参观咨询\n场馆日历\n网上售票\n关于我们\n历史溯源\n博物馆简介\n展览",
+        "visible_tail": "活动\n虚拟漫游\n楼层导览\n临时展览\n四维影院\n相关链接\n问卷调查\n投诉建议\n获取更多最新消息\n  \n\n访问人数\n\n12345",
+        "visible_length": 2462,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-8.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+        "destination": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+        "title": "展区预约",
+        "captured_at": "2026-11-29T06:54:30.068Z",
+        "visible_head": "●馆内瞬时承载量达5700人时启动临时限流预案●APP和微信请在来馆前通过官方网站下载\n上海自然博物馆\n登录注册ENGLISH日本語\n首 页 常设展览 临展电影 教育活动 藏品精粹 参观服务 博物馆之友\n\n参观服务\n\n参观服务展区预约\n展区预约\n\n欢迎拨打票务咨询电话 (8621-11111111)。 我馆开放时间为9:00—17:15。周一休馆（国定假日期间除外），敬请留意。\n\n购票前请详读《购票须知》\n\nhttp://www.sstm.org.cn/kjg_Web/HTML/defaultsite/fwzx_TicketDirectory/List/index.htm - Tickets\n\n本馆无游客停车场，请尽量搭乘公共交通前来我馆，欢迎前来参观。\n\n“宇宙大爆炸”剧场“逃出白垩纪”剧场蝴蝶房互动体验海水触摸池\n\n宇宙大爆炸剧场位于自然博物馆二楼的起源之谜展区内，它是一个带有动感座椅的球幕剧场，每次可以同时容纳50名观众体验。所播放的影片将一百多亿年宇宙史中的风云变幻浓缩在短短的12分钟内，在介绍宇宙起源与演化的过程的同时，穿插介绍人类对宇宙空间的探索历程，使观众了解科学家如何研究宇宙的过去、现在和未来。\n\n场次安排（每场50人，时长12分钟）\n\n现场取票场：10:30、12:30、14:30、16:30\n\n现场观摩券每日开馆后开始发放，发完即止，发放点为地下2楼人地之缘入口区域（1人限领2张，1.3米以下儿童限领1张）\n\n网上预约场：10:00、11:30、13:30、15:30\n\n每周六13:00开放下一周的全部网络场次\n\n网络预约及取消步骤\n\n1、微信搜索并关注“上海自然博物馆”公众号\n\n2、点击“参观服务”→“我要预约”，进入后续弹出“我要预约”页面，选择日期之后进行相应剧场的预约即可。（若为首次预约则需要根据提示注册账号，用户名不能使用中文）\n\n3、若要取消已预约的剧场，请至少提前半小时点击“参观服务”→“我的信息”，点击进入后续弹出的“我的信息”页面，之后进入“我的预约”进行取消。\n\n温馨提示\n\n1、请根据当t天场次时间公告,提前10分钟到剧场门口检票进场，过时不能入场；\n\n2、孕妇、怀抱婴儿者谢绝入内；\n\n3、10岁以下儿童，患有慢性心血管疾病、眩晕症者不宜观看；\n\n4、剧场实行一人一座；\n\n5、网络预约每个账号可以一次预约3张；现场取票每位观众限领2张（1.3米以下儿童限领1张）。\n\n参观咨询\n场馆日历\n网上售票\n关于我们\n历史溯源\n博物馆简介\n展览活动\n虚拟漫游\n楼层导览\n临时展览\n四维影院\n相关链接\n问卷调查\n投诉建议\n获取更多最新消息\n  \n\n访问人数\n\n12345\n沪公网安备31011502403657号 沪ICP备05019056号\n© 2014 上海自然博物馆 Shanghai Natural History Museum 版权所有",
+        "visible_tail": "",
+        "visible_length": 1204,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-9.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://export.shobserver.com/sgh/detail?id=1704597",
+        "destination": "https://export.shobserver.com/sgh/detail?id=1704597",
+        "title": "上海自然博物馆闭馆时间调整及延时开放公告_上观新闻",
+        "captured_at": "2026-11-29T06:54:31.653Z",
+        "visible_head": "2026-11-29星期日 \n查看新版>> 登录 注册\n首页\n视频\n国际\n政情\n经济\n文化\n副刊\n民生\n区情\n评论\n思想\n深度\n科创\n教卫\n体育\n社会\n长三角\n要闻\n国内\n天下\n视觉\n文学报\n品牌\n新民汇\n世赛\n党建\n专题\n直播\n上观号\n电子报\n我的位置： 上观号 > > 文章详情\n上海自然博物馆闭馆时间调整及延时开放公告\n转自： 2026-02-04 11:49:39\n\n关于上海自然博物馆闭馆时间调整及延时开放的公告\n\n为进一步优化参观服务体验，为不同时间段有参观需求的观众提供更灵活的选择，经研究决定调整上海自然博物馆闭馆时间并增设延时开放服务，现将有关事项公告如下：\n\n1、闭馆时间调整：\n\n自2026年3月1日起，除法定节假日外，每周闭馆日调整为周二。首个闭馆日为3月3日（周二）。\n\n2、延时开放服务：\n\n自2026年2月7日（周六）起，每周六晚延时开放至20:00（19:00停止入场）。\n\n为提供更多观众参观机会，场馆实施票务限购措施：同一账号每月限购3单参观票、3单电影票；同一证件号每月限购3张参观票、3张电影票，具体以官方购票页面提示为准。中国内地居民购票请使用身份证号，参观当天请携带身份证原件快速检票。\n\n相关信息请关注官方网站、微信公众号或拨打咨询电话：021-62620116、62620280（服务时间：开馆日的9:00—17:00）。\n\n上海自然博物馆\n\n2026年2月3日\n\n综合自：上海自然博物馆\n\n编辑：宁平英\n\n转载请注明来自上海徐汇官方账号",
+        "visible_tail": "",
+        "visible_length": 643,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-10.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+        "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+        "title": "上海博物馆",
+        "captured_at": "2026-11-29T06:54:32.047Z",
+        "visible_head": "到访\n参观与活动\n信息\n云游上博\n无障碍\n关怀版\n预约\n讲解报备\n中文 \n到访  东馆\n前往人民广场馆\n首页  到访  东馆\n开放信息\n周边信息\n服务设施\n服务项目\n开放信息\n开放时间：\n10:00-18:00，17:00后停止入场。散客免预约，互动体验空间预约入场；除国定节假日外，周二闭馆。\n场馆入口：\n上海市浦东新区世纪大道1952号\n散客免预约，数字馆、探索宫等互动体验空间预约入场。散客可持有效身份证件原件，从B1层东门（近丁香路）通过安检后刷证入馆；已预约团队请从1楼北门（近世纪大道）团队通道通过安检后入馆。\n参观须知：\n严正声明：上海博物馆未授权任何第三方平台进行参观预约并提供现场讲解服务。近日我馆发现有团队恶意组织抢票、私自倒卖给其他个人观众并从中牟利的现象，此举严重扰乱我馆正常预约参观秩序，损害了其他观众公平享受公共文化服务的权益。为确保您的权益，避免上当受骗或泄露个人信息，请务必通过官方渠道进行专项预约。\n为了您有更好的观展体验，请在参观之前仔细阅读本须知：\n开放时间10:00-18:00（17:00停止入场），周二闭馆（国定节假日除外）。\n免预约期间，观众可持有效身份证件，从东馆B1层东门通过安检后刷证入馆。\n为了避免展厅拥挤，提供良好的互动体验，古代文明探索宫、数字馆仍需提前预约；请在东馆预约界面，选择“专项预约”进行预约。\n如举办收费特展，我馆将会在服务台信息栏及官方网站、官方微信公众号展览介绍页面注明，观众可通过线上购票或者线下服务台购票。\n如有个别展厅参观人数超过瞬时最大承载量，我馆将对该展厅启动临时限流措施，待客流量恢复到安全范围后，即解除限流。\n凡20人及以上（含20人）团队前来参观，须提前7天（不含当天）进行电话预约。本馆团队参观实行每日限额管理，预约名额有限，约满即止，不接受无预约临时团队入馆参观。东馆预约电话：021-20729998（请在开放时间内拨打）。所有成功预约的团队，须按本馆要求备齐入馆材料。当日入馆必备材料包括：当日有效参观预约编号、全体参观人员携带有效身份证件原件（以备查验）、团队人员信息名单原件（加盖单位公章）、团队参观介绍信原件（加盖单位公章），材料不全、彩色复印、实到人数未满20人或不符合要求者不予入馆。进馆入口：东馆统一由北门预约团队通道办理入馆手续。学生团体参观现场需签署《学生团队参观安全责任书》。\n65周岁（含）以上老人以及残障人士、现役军人、退休（役）军人、革命烈士遗属、综合性消防救援人员、公安民警、医务人员出示本人有效证件可优先从1楼北门绿色通道通过安检后入馆（优先权益仅限进入场馆，不含收费特展、古代文明探索宫及数字馆等）。\n开放期间，观众如有餐饮需要，请至1F文创区，2F文博广场。请勿在展厅、走廊、大堂、商店等区域饮食。\n讲解报备\n阅读\n周边信息\n东馆：\n上海市浦东新区世纪大道1952号\n地铁：\n乘坐地铁二号线至上海科技馆站，由8号口出站。\n乘坐地铁四号线至向城路站，由2号口出站。\n乘坐地铁六号线至浦电路站，由1号口出站。\n公交：\n乘坐638路/975路公交车至杨高南路世纪大道站。\n乘坐987路/浦东36路公交车至世纪大道丁香路站。\n乘坐浦东106路公交车至浦电路竹林路站。\n乘坐陆家嘴金融城4路公交车至杨高南路峨山路站。\n乘坐736路公交车至浦电路松林路站。\n乘坐1019路公交车至浦电路福山路站。\n乘坐浦东78路公交车至锦带路迎春路站。\n服务设施\nB1楼\n一楼\n二楼\n三楼\n四楼\n 总服务台\n 寄存处\n 母婴室\n 医药箱\n 自助导览\n 上博文创\n 上博咖啡\n 卫生间\n 无障碍卫生间\n 第三卫生间\n 饮水点\n 直梯\n 自动扶梯\n 楼梯\n服务项目\n寄物：\n寄存服务（位于1层、B1层，B1为自助寄物柜，仅支持小件行李存放）\n1层提供自助寄存及人工寄存服务，衣帽及大件行李可予寄放（贵重物品除电脑外请随身携带）。\n观众寄存物品前请先接受安全检查，通过检查的物品可至寄存处办理寄存手续。\n寄存物品逾期一定期限，本馆将作无主处理。\n针线、医药箱、饮水机、母婴室、无障碍电梯等便民服务\n失物招领服务\n轮椅、婴儿童车免费租借服务\n如需借用，请在寄存处缴纳300元押金或有效证件办理租借手续，仅限馆内使用。\n公众咨询台（位于一楼大厅东侧）\n解答咨询、免费册页（导览资料及活动信息）。\n受理投诉建议\n餐饮：\n馆内设有快闪店，可提供咖啡、点心等餐饮服务。\n导览：\n免费微信导览\n提供免费的常设展览重点展品语音导览、教育资源等内容。\n观众可扫描下方二维码，或关注上海博物馆微信公众号，通过菜单栏“GO上博-东馆导览”获取。\n\n智能语音导览\n提供中、英、（法、日、德、韩、西班牙、意大利等语种陆续推出）。\n支持接近展品自动播放功能。\n每套设备包含：一台智能多媒体导览机、一副耳机、一条挂绳。\n租借费：常设展 中文20元/套，外文40元/套，特展另行收费。\n提供自助和人工服务，免押金。\n智慧导览\n以移动式终端为载体，通过语音讲解、视频介绍、漫画故事、动画解析、探索游戏、趣味互动等多种形式，提供文物的深度讲解和扩展知识介绍。\n支持自动识别定位和展厅文物地图。\n每套设备包含：一个讲解器、一副耳机。\n租借费：常设展30元起/套，特展另行收费，支持支付宝、微信支付租借费用。\n租借方式：通过智慧导览租借柜凭身份证自助租借，无需押金。\nAR眼镜智能导览\n基于AR识别与语音交互智能技术，通过故事视频、动画解析等方式，形成虚实交互体验，深度解读文物背后的故事。\n每套设备包含：一幅AR眼镜、一个主机、以及相关使用配件。\n租借费：常设展60元/套，特展另行收费。\n提供自助和人工服务，使用微信、支付宝或提供手机号码、身份证免押金。\n人工讲解导览\n提供收费的中、英文人工讲解导览服务。\n服务费：150元/观众/次起。",
+        "visible_tail": "\n观众可扫描下方二维码了解产品详情并进行预约。\n\n东馆人工讲解服务台位置\n\n预约\n参观预约\n团队预约\n活动预约\n人工讲解\n到访\n开放信息东馆\n人民广场馆\n周边信息东馆\n人民广场馆\n服务设施东馆\n人民广场馆\n服务项目东馆\n人民广场馆\n参观与活动\n常设展览\n互动体验\n特别展览\n教育活动\n信息\n新闻与公告\n信息公开\n隐私条款\n版权声明\n云游上博\n数字文物库\n典藏精选\n三维藏品\nAR藏品\n网展\n视频\n全景展厅\n经典回眸\n海报\n桌面\n手册\n馆刊\n上海文博\n图录\n文物保护与考古科学\n        \n  Copyright © 2015 ShanghaiMuseum.net  上海博物馆  版权所有\n 沪公网安备31010102006901号  沪ICP备10003390号-4",
+        "visible_length": 2737,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-11.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004625",
+        "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004625",
+        "title": "上海博物馆",
+        "captured_at": "2026-11-29T06:54:32.447Z",
+        "visible_head": "到访\n参观与活动\n信息\n云游上博\n无障碍\n关怀版\n预约\n讲解报备\n中文 \n新闻与公告\n首页  信息  新闻与公告\n上海博物馆东馆中国古代青铜馆率先进入试开放\n发布日期： 2024-02-02\n\n2月2日起，上博东馆中国古代青铜馆将率先进入试开放，为观众呈现海内外体系最完整的中国古代青铜器陈列。\n\n上海博物馆作为享誉世界的顶级中国古代艺术博物馆，也是全球中国古代艺术门类最齐全的博物馆，目前文物门类超过33大类，藏品总数超过102万件（套），珍贵文物近14.5万件（套），拥有海内外体系最完整的中国古代艺术通史陈列，是展示中华文化的重要窗口。\n\n基于此，上博东馆立足艺术史高度，拓展展览内涵，将原有艺术专题展做通、做全、做精，以全世界独一无二的全景式大格局，打造中国古代艺术通史陈列，更好讲述深厚的中华文脉。上博东馆珍贵文物的展出比例将从人民广场馆的4%左右提高到10.5%。\n\n其中，青铜馆、书法馆、绘画馆、印章馆是海内外唯一的常设通史陈列，陶瓷馆、货币馆也是海内外体系最完整的通史陈列之一，与雕塑馆、玉器馆等八个常设展厅堪称八部“中国古代艺术史教科书”。\n\n上博的中国古代青铜馆最早展出于1973年，为国内外第一个专题陈列中国古代青铜器的艺术馆。本次开放的东馆青铜馆为50年以来的第六次陈列改建。本次改陈在陈列结构、展品选择、阐释说明、视觉环境等多个方面，都在继承前人的基础上更新迭代，展现出上博在收藏与研究方面“守正创新”“强基固本”的专业精神。其中，青铜器制作技术版块增加了多种技术手段内容，辅以多媒体视频、互动游戏、专题展示等，向观众直观阐释更多相关知识点。\n\n守正创新的陈列结构\n\n最新陈列共有八个板块：萌生期、育成期、鼎盛期、转变期、更新期、融合期、复古期、青铜器制作技术。整个陈列精选500余件展品，反映了公元前18世纪夏晚期至公元19世纪中叶清中期的3600年间，中国古代青铜器发生、发展、演变的历程，是目前海内外唯一的体系最完备的中国青铜器通史陈列。\n\n青铜器萌生期、育成期、鼎盛期、转变期、更新期的“五期说”，是马承源先生对夏商周青铜艺术发展和分期的概括和总结，自1973年上海博物馆青铜器最早的陈列就开始运用，本次陈列沿用这一马先生的重要学术思想。\n\n萌生期为夏代，此时的青铜器已经具有礼制内涵，标志着中国业已步入文明社会。育成期为商代早、中期，这一时期的青铜器在黄河、长江流域多有发现，奠定了中国古代青铜艺术鼎盛繁荣的基础；鼎盛期为商代晚期至西周早期，此时的青铜艺术辉煌灿烂，中国古代青铜艺术的高峰；转变期为西周中晚期至春秋早期，青铜艺术发展由繁缛转向质朴简率，耳熟能详的列鼎、编钟就出现于这一时期；更新期为春秋中期至战国，此时青铜艺术再次出现高潮，青铜器区域特征明显。\n\n东馆青铜馆在原有的体系上增加了两个部分：第一是融合期，秦至五代，展示了中华文明多元一体的历史进程对青铜器发展的影响；第二是复古期，北宋至清中期，展示了自宋代以来仿造夏商周三代的复古礼器，反映了统治者倡导以儒学为核心的价值观以及对后世和东亚的影响。\n\n板块内部也进行了调整：更新期青铜器原来是将所有器物按照器类陈列，随着学术研究的推进，现细化为中原文化、楚文化、吴越文化、巴蜀文化、草原文化单元；青铜器制作技术板块分为铜矿石的开采和冶炼、青铜器铸造技术、青铜器的合金成分及复合金属技术、青铜器表面装饰及处理技术四个单元，时代也配合青铜展陈延伸至明清时代。\n\n新增近百件展品\n\n原陈列中的绝大部分展品将继续展出，如镇馆之宝大克鼎、牺尊、子仲姜盘等。同时新增近百件展品，包括夏晚期的绿松石牌饰和单翼铃、铸有早期青铜器铭文的甲壶（商中期）、战国的商鞅方升、新莽的同律度量衡诏衡杆和诏版、北宋的大晟编钟、明代的喷水鱼洗等（详细介绍附后）。\n\n阐释说明简明易懂\n\n此次改陈，单元说明和器类说明的所有文字均更新为中英双语，生僻字皆标有汉语拼音。同时，青铜器制作技术部分增添多种技术手段，直观地阐释各种难懂的知识点，具体表现为以下三点：\n\n1、依据生产场景对铜矿石的开采和冶炼单元中矿井坑木、采矿工具铜斧与石锤、炼铜炉炉壁进行展陈，配以青铜矿冶画卷（长条屏），以二级菜单形式将15个知识点置于其中，极大地拓展了知识点，使观众能够更好地了解相关知识。\n\n2、对商周时期主要的陶范铸造技术，以五个独立展柜形成相对独立的展区展示“执简驭繁——商周青铜器的制作技术”，配以五个多媒体视频，通过CT检测分析技术揭示出重要的铸造技术手段。\n\n3、青铜器的合金成分展示中，配以《铸器之谜配比之道》的互动游戏，在互动中了解合金配比与器物性能的关系。\n\n视觉环境幽远宁静\n\n展厅基本色调为深绿色，作为1986年在河南南路16号馆舍第四次改建时定下的经典色调沿用至今。改陈后的灯光照明将着重突出青铜器的庄严肃穆，使文物造型轮廓更优美、纹饰更清晰、观赏舒适度更高，同时渲染整个展厅幽远宁静的氛围。此外，展柜全部采用低反射玻璃，极大地降低了反光带来的干扰。\n\n收藏与研究成果充分转化\n\n青铜展厅的陈列是上海博物馆多年来重视学术研究和文物征集等基础工作的成果转化。展品的选择和说明阐释等方面皆能体现出上博人在收藏与研究方面“强基固本”的持续努力。“欲筑室者，先治其基”，博物馆的“基本”正是文物及其相关学术研究。在学术研究方面，上海博物馆致力于建设更具学术高度、创新活力、社会影响的“大科创”模式，鼓励新视野、新技术的学术创新。近三十年来，包括上海博物馆在内的学人对秦汉及其之后的青铜器进行深入研究，对这一时期的青铜器有了较为全面的认识，奠定了展陈的新增板块的学术基础。CT检测分析技术文保科技也被运用到展陈中，直观展示了商周青铜器的制作技术。\n\n七十余年来，上海博物馆面向全社会征集的文物数量及质量十分可观，加之近十年间对藏品基础工作建设的",
+        "visible_tail": "9行，每行9字。铭文章法整齐，字大而凝秀端庄，字长约2厘米，多数宽1.2-1.4厘米。同律度量衡诏衡杆和诏版对我们理解新莽时期的政治和文化有十分重要的意义。\n\n大晟蕤（ruí）宾中声钟\n\n北宋政和（1111―1117年）\n\n北宋徽宗时期由掌管宫廷音乐的官署——大晟府所制作的大晟编钟中的一件。据记载，编钟的形制、纹饰是仿制当时出土的春秋晚期宋公戌钟，共铸12套。正背刻有“大晟”“蕤宾中声”铭文，其应是中声第七件。\n\n喷水鱼洗\n\n明(1368—1644年）\n\n洗，古代盥洗用具，盆底饰有四条浮雕鲤鱼，又称鱼洗。当盆中注入清水，双手反复摩擦洗口的耳沿时,鱼洗不仅会发出“嗡嗡”声，而且位于鱼嘴处的水面上会激起水花，产生喷水奇观。这是由于双手摩擦洗耳时为青铜洗的振动提供了振源，青铜洗的振动可分为垂直洗壁的横向振动和沿着洗壁的纵向振动。当横向振动从青铜洗的双耳激发并相向传播时，其剥离出的横波会产生干涉并形成驻波现象，即产生波腹和波节，波腹为振幅最大处，波节为振幅最小处。在波腹位置，洗壁大幅度的振荡并拍击水面，进而激起剧烈的水花形成喷柱，而浮雕鲤鱼正好被安置于波腹处，因此看上去就好似游鱼击水的效果。\n\n预约\n参观预约\n团队预约\n活动预约\n人工讲解\n到访\n开放信息东馆\n人民广场馆\n周边信息东馆\n人民广场馆\n服务设施东馆\n人民广场馆\n服务项目东馆\n人民广场馆\n参观与活动\n常设展览\n互动体验\n特别展览\n教育活动\n信息\n新闻与公告\n信息公开\n隐私条款\n版权声明\n云游上博\n数字文物库\n典藏精选\n三维藏品\nAR藏品\n网展\n视频\n全景展厅\n经典回眸\n海报\n桌面\n手册\n馆刊\n上海文博\n图录\n文物保护与考古科学\n        \n  Copyright © 2015 ShanghaiMuseum.net  上海博物馆  版权所有\n 沪公网安备31010102006901号  沪ICP备10003390号-4",
+        "visible_length": 4465,
+        "omitted_chars": 1265,
+        "viewport_image": "A10-1-link-12.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F04BNce",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=31125298&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_31125298&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:54:34.498Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-13.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0UAS9u",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=15967&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_15967&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:54:36.399Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-14.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F17kA5p",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=181727011&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_181727011&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:54:36.983Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-15.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0C3uP7",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=194082483&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_194082483&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:54:37.598Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-16.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4LAYsM",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=14300683&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_14300683&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:54:38.042Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "A10-1-link-17.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [
+      {
+        "id": "record-flyai-tkkqa9",
+        "opened": true,
+        "provider": "查看飞猪提供的建议",
+        "text": "以下推荐基于飞猪搜索结果。注意：2026-12-01 是**周二**，多数博物馆当天正常开放（周一闭馆），但具体展览与开馆时间建议出行前再确认。\n\n**精选推荐**\n\n**[上海自然博物馆](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F04BNce)**\n- **亮点**：位于静安雕塑公园内，建筑为“绿螺”造型；29 万余件藏品，含马门溪恐龙等古生物标本；常设 10 个展区，还有 4D 影院与探索中心，室内空间大、全程不受天气影响\n- **推荐理由**：雨天最稳妥的全室内去处，内容量足，建议游玩约 3 小时；地铁 13 号线“自然博物馆”站步行约 0.6 公里，2 号线人民广场站约 0.5 公里\n- **权衡**：周二至周日 09:00–17:00（16:00 停止入场），周一闭馆；亲子客流较多，热门剧场需提前预约\n\n**[上海博物馆](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0UAS9u)**\n- **亮点**：中国古代艺术品馆藏丰富，青铜、书画、陶瓷等体系完整；位于人民广场，交通极便利\n- **推荐理由**：位置最核心，地铁 8/14 号线“大世界”站约 0.1 公里，雨天从地铁到馆内几乎不淋雨；建议游玩约 3 小时\n- **权衡**：09:00–17:00（16:00 停止入场），周一闭馆；热门时段需排队，部分特展需另行预约\n\n**[浦东美术馆](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F17kA5p)**\n- **亮点**：陆家嘴滨江一线，正对外滩历史建筑群；开放至 21:00，是少见的“晚间也能逛”的室内场馆\n- **推荐理由**：雨天行程弹性大，可下午晚些再出门，看完夜景再离开；地铁 2/14 号线陆家嘴站约 0.2–0.3 公里\n- **权衡**：10:00–21:00（20:00 最晚入园）；以当代艺术临展为主，展期需现场确认\n\n**[上海博物馆(东馆)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0C3uP7)**\n- **亮点**：定位“世界顶级中国古代艺术博物馆”，20 个展厅，8 个常设展厅构成完整中国古代艺术通史陈列\n- **推荐理由**：场馆新、空间大，雨天容纳量好；地铁 2 号线上海科技馆站约 0.3 公里\n- **权衡**：搜索结果中营业信息暂缺，出行前务必确认开放日与预约要求\n\n**[上海当代艺术博物馆](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4LAYsM)**\n- **亮点**：中国大陆第一家公立当代艺术博物馆，上海双年展主场馆，工业厂房改造空间感强\n- **推荐理由**：适合偏爱当代艺术、想避开常规博物馆人流的选择\n- **权衡**：周二至周日 11:00–19:00（18:00 停止入场），周一闭馆；位置在黄浦滨江，地铁需步行接驳，雨天最后一段路需备伞\n\n**总结**：若想一次逛得充实、全室内且交通最省心，首推上海自然博物馆与上海博物馆；若希望雨天行程更灵活、可安排到晚上，浦东美术馆的夜间开放是很好的备选。以上仅为信息参考，不含预订、下单或付款服务；开馆时间、闭馆日与展览安排请以官方渠道当日公告为准。"
+      }
+    ],
+    "visible_link_groups": [
+      {
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "title": "查看依据 13：上海博物馆人民广场馆 · 人民广场馆参观服务",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "title": "查看依据 13：上海博物馆人民广场馆 · 人民广场馆参观服务",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00155FXB3&src=manxing&callnative=0",
+        "title": "[1] 外滩 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00155MF55&src=manxing&callnative=0",
+        "title": "[2] 上海豫园 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00150F6D6&src=manxing&callnative=0",
+        "title": "[3] 东方明珠广播电视塔 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00156NVZG&src=manxing&callnative=0",
+        "title": "[4] 上海自然博物馆 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B0GKOS77AU&src=manxing&callnative=0",
+        "title": "[5] 上海四行仓库抗战纪念馆 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00155FHOA&src=manxing&callnative=0",
+        "title": "[6] 上海城隍庙 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://www.snhm.org.cn/cgfw/cgzx.htm",
+        "title": "[8] 上海自然博物馆 · 参观咨询",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+        "title": "[9] 上海自然博物馆",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://export.shobserver.com/sgh/detail?id=1704597",
+        "title": "[10] 上海自然博物馆闭馆时间调整及延时开放公告",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+        "title": "[11] 上海博物馆东馆 · 东馆参观服务",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004625",
+        "title": "[12] 上海博物馆东馆 · 东馆陈列介绍",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "title": "[13] 上海博物馆人民广场馆 · 人民广场馆参观服务",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F04BNce",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0UAS9u",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F17kA5p",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0C3uP7",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4LAYsM",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "body",
+      "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+      "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+      "title": "上海博物馆",
+      "captured_at": "2026-11-29T06:54:21.473Z",
+      "visible_head": "到访\n参观与活动\n信息\n云游上博\n无障碍\n关怀版\n预约\n讲解报备\n中文 \n到访  人民广场馆\n前往东馆\n首页  到访  人民广场馆\n开放信息\n周边信息\n服务设施\n服务项目\n开放信息\n开放时间：\n9:00-17:00，15:00后停止入场。除国定节假日外，周一闭馆\n场馆入口：\n上海市人民大道201号（从武胜路南门入馆）\n参观须知：\n“世界树之巅：美洲古代文明大展”期间（2026.7.9-2027.11.14）上海博物馆人民广场馆将不再展出其他展览，常设展及其他特展可前往上海博物馆东馆参观（地址：上海市浦东新区世纪大道1952号）。\n为了您有更好的观展体验，请在参观之前仔细阅读本须知：\n开放时间（除国定假日外）\n日场：9:00-17:00（15:00停止入场）；每周一闭馆（除国定假日外）\n日场连夜场：9:00-21:00（19:00停止入场）；每周一闭馆（除国定假日外）\n★夜场、专场安排及相关开放时间调整信息，敬请关注上海博物馆官方公众号发布的相关内容。\n散客参观可提前通过上海博物馆官方微信小程序、境外观众可通过trip.com（携程国际版）进行预约购票后，持有效证件原件，从南门散客通道核验后入馆。\n凡20人及以上（含20人）团队前来参观，须提前7天（不含当天）进行电话预约。本馆团队参观实行每日限额管理，预约名额有限，约满即止，不接受无预约临时团队入馆参观。人民广场馆预约电话：021-63724550（请在开放时间内拨打）。所有成功预约的团队，须按本馆要求备齐入馆材料。当日入馆必备材料包括：当日有效参观预约编号、全体参观人员携带有效身份证件原件（以备查验）、团队人员信息名单原件（加盖单位公章）、团队参观介绍信原件（加盖单位公章），材料不全、彩色复印、实到人数未满20人或不符合要求者不予入馆。进馆入口：人民广场馆统一由南门西侧预约团队通道入馆并办理购票手续，学生团体参观现场需签署《学生团队参观安全责任书》。\n65周岁（含）以上老人、现役军人、退休（役）军人、革命烈士遗属、综合性消防救援人员以及公安民警出示本人有效证件及当日购票凭证可从南门绿色通道过安检后入馆，该权益仅限进入场馆，不含展厅及其他项目；残障人士凭本人有效证件可免票入馆。\n馆内1F、2F、4F均设餐饮区域，有餐饮需要观众可按需前往。请勿在展厅、走廊、大堂、商店等区域饮食。\n为保证人员安全和参观体验，当馆内参观人数超过最大日承载量或瞬时承载量时，我馆将启动限流措施，敬请谅解。如遇入场观众较多，请排队耐心等候。\n任何机构或个人在展厅内组织讲解活动需报本馆审批。\n如有疑问请拨打咨询电话021-60226699。\n讲解报备\n阅读\n周边信息\n人民广场馆：\n上海市黄浦区人民大道201号\n地铁：\n乘坐地铁一号线、二号线、八号线至人民广场站，由1号口出站。\n乘坐地铁十四号线至大世界站，由4号口出站。\n公交：\n乘坐123路/112路/112区间/46路公交车至人民广场站。\n乘坐51路/451路/隧道六线至人民广场（武胜路）站。\n乘坐454路至延安东路西藏中路站。\n乘坐108/108区间/167路/930路/980路/隧道三线至人民广场广东路站。\n乘坐71路/71区间至黄陂北路站。\n周边：\n毗邻南京路、淮海路，与上海大剧院、上海城市规划馆、上海音乐厅等相邻。距离虹桥机场约15公里，浦东机场约40公里，上海火车站约3公里，虹桥火车站约17公里，上海南站约12公里\n停车：\n人民广场地下停车场：10元/小时\n武胜路地面停车场：10元/小时\n以上仅限小型车辆\n服务设施\n一楼\n二楼\n三楼\n四楼\n 男卫生间\n 女卫生间\n 无障碍措施\n 自动扶梯\n 楼梯\n 服务台\n 导览服务\n 影视中心\n 寄物处\n 商店\n 餐厅\n服务项目\n寄物：\n衣帽及大件行李可予寄放（贵重物品除电脑外请随身携带）\n观众寄存物品前请先接受安全检查，凭安检寄存票至寄物处办理寄存手续\n轮椅、婴儿童车免费租借服务。如需借用，请在南门寄存处缴纳300元押金或有效证件办理租借手续，仅限馆内使用\n提供针线、医药箱等服务\n失物招领（仅限南门寄物处）\n寄存物品逾期不取，本单位将依法自行处置\n餐饮：\n上博餐厅\n位于上海博物馆南门内侧，提供中西式简餐服务\n服务时间：11:00-14:00\n茶室\n位于二楼幼韵轩，供应中国名茶、咖啡、果汁、瓶装饮料和点心\n服务时间：9:00-16:30\n导览：\n免费微信导览\n提供免费的常设展览重点展品语音导览。\n观众可关注上海博物馆微信公众号，通过菜单栏“GO上博-人广馆导览”获取。\n语音导览\n提供中、英、法、日、德、韩、西班牙、意大利等语种。\n中文数码机\n成人版：20元/套，亲子版：20元/套，儿童版：10元/套，无需押金，需提供手机号和身份证。\n外文数码机\n租金40元/套，押金400元或50美元，或护照。\n另外特别展览数码机单独出借。\n智慧导览\n提供中文智能讲解导览服务，通过语音讲解、视频介绍、手绘故事、动画解析、探索解谜、游戏互动等帮助观众立体了解文物背景、趣味解读历史瑰宝\n每套配备平板电脑、手持带和耳机。\n租借费30元/套，无需押金，需提供手机号和身份证，可线上和线下办理租借。\n也可通过我馆“上海博物馆”APP手机导览或微信小程序获取有关文物的更多信息。\n预约\n参观预约\n团队预约\n活动预约\n人工讲解\n到访\n开放信息东馆\n人民广场馆\n周边信息东馆\n人民广场馆\n服务设施东馆\n人民广场馆\n服务项目东馆\n人民广场馆\n参观与活动\n常设展览\n互动体验\n特别展览\n教育活动\n信息\n新闻与公告\n信息公开\n隐私条款\n版权声明\n云游上博\n数字文物库\n典藏精选\n三维藏品\nAR藏品\n网展\n视频\n全景展厅\n经典回眸\n海报\n桌面\n手册\n馆刊\n上海文博\n图录\n文物保护与考古科学\n        \n  Copyright © 2015 ",
+      "visible_tail": "ShanghaiMuseum.net  上海博物馆  版权所有\n 沪公网安备31010102006901号  沪ICP备10003390号-4",
+      "visible_length": 2471,
+      "omitted_chars": 0,
+      "viewport_image": "A10-1-link-1.jpg"
+    }
+  }
+]

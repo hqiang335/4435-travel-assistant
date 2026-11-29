@@ -1,0 +1,1629 @@
+{
+  "id": "xianwall-2026-11-30",
+  "suite": "baseline",
+  "mode": "live",
+  "replay_policy": null,
+  "as_of": "2026-11-28",
+  "visit_date": "2026-11-30",
+  "input": {
+    "question": "2026-11-30去西安城墙，1名普通成人的日场城墙门票，不含演出或导览每人多少钱？这个日期现在能订吗？请附来源。",
+    "scope": {
+      "type": "day",
+      "day": 1
+    },
+    "party_size": 1
+  },
+  "city": "西安",
+  "name": "西安城墙",
+  "started_at": "2026-11-28T06:07:51.070Z",
+  "elapsed_ms": 21473,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 2,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "8124745b11c8156ab5bd483999fa0b1462336f8b79124d37fdb7a87f38651be3",
+        "visible_context_hash": "784c1d424fc4f2921e46be667211d4c0dd3d926fd9e17737f4c282deaec93538",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 173
+    },
+    {
+      "n": 2,
+      "kind": "map",
+      "tool": "text",
+      "url": "https://restapi.amap.com/v3/place/text?city=%E8%A5%BF%E5%AE%89&citylimit=true&extensions=all&keywords=%E8%A5%BF%E5%AE%89%E5%9F%8E%E5%A2%99&offset=10&page=1",
+      "start_ms": 1122,
+      "input": null,
+      "status": 200,
+      "return": [
+        {
+          "id": "B001D0WP6V",
+          "name": "西安城墙",
+          "city": "西安市",
+          "address": "顺城巷27号",
+          "has_website": true
+        },
+        {
+          "id": "B0KROZSZG0",
+          "name": "西安城墙·碑林历史文化景区",
+          "city": "西安市",
+          "address": "东大街335号",
+          "has_website": true
+        },
+        {
+          "id": "B0GD3H1EO6",
+          "name": "西安城墙安远门",
+          "city": "西安市",
+          "address": "北关街道南大街2号西安城墙内(西侧)",
+          "has_website": true
+        },
+        {
+          "id": "B0FFG8SL60",
+          "name": "西安城墙-25号敌楼",
+          "city": "西安市",
+          "address": "顺城巷27号西安城墙(西南角)",
+          "has_website": true
+        },
+        {
+          "id": "B0L0O5IV2I",
+          "name": "西安城墙环城公园",
+          "city": "西安市",
+          "address": "顺城南路西段16号",
+          "has_website": true
+        },
+        {
+          "id": "B001D07CMK",
+          "name": "西安城墙朱雀门",
+          "city": "西安市",
+          "address": "南大街2号西安城墙内(南侧)",
+          "has_website": true
+        },
+        {
+          "id": "B0FFKHWMIB",
+          "name": "西安城墙-西南城角",
+          "city": "西安市",
+          "address": "北院门街道环城南路西段西安环城公园安定园1区",
+          "has_website": true
+        },
+        {
+          "id": "B0FFKHX3HO",
+          "name": "西安城墙-东南城角",
+          "city": "西安市",
+          "address": "顺城巷27号西安城墙(东南角)",
+          "has_website": true
+        },
+        {
+          "id": "B0FFFFKAMU",
+          "name": "西安城墙-安定门南洞",
+          "city": "西安市",
+          "address": "西大街与西举院巷交叉口附近西安城墙内(西侧)",
+          "has_website": true
+        },
+        {
+          "id": "B0FFKG0HLU",
+          "name": "西安城墙永宁门城楼",
+          "city": "西安市",
+          "address": "南大街2号西安城墙内(南侧)",
+          "has_website": true
+        }
+      ],
+      "ms": 240
+    },
+    {
+      "n": 3,
+      "kind": "map",
+      "tool": "detail",
+      "url": "https://restapi.amap.com/v5/place/detail?extensions=all&id=B001D0WP6V&show_fields=business%2Cchildren%2Cindoor%2Cnavi%2Cphotos",
+      "start_ms": 1391,
+      "input": null,
+      "status": 200,
+      "return": [
+        {
+          "id": "B001D0WP6V",
+          "name": "西安城墙",
+          "city": "西安市",
+          "address": "顺城巷27号",
+          "has_website": false
+        }
+      ],
+      "ms": 119
+    },
+    {
+      "n": 4,
+      "kind": "supplier",
+      "tool": "query",
+      "url": "https://mcp-open-cater.meituan.com/v1/api/voyage/openapi/query",
+      "start_ms": 1514,
+      "input": {
+        "city": "西安",
+        "query": "只查询旅行资料和建议，不预订、不下单、不付款。无法提供的信息请明确说明；不要编写游客原始评论。\n2026-11-30去西安城墙，1名普通成人的日场城墙门票，不含演出或导览每人多少钱？这个日期现在能订吗？请附来源。\n已确认的查询条件：{\"city\":\"西安\",\"visit_date\":\"2026-11-30\",\"scope\":\"place\",\"entity\":{\"name\":\"西安城墙\",\"address\":\"顺城巷27号\",\"city\":\"西安市\"},\"topics\":[\"日场城墙门票价格（普通成人，不含演出或导览）\",\"2026-11-30是否能预订\",\"信息来源\"],\"preferences\":{\"budget\":null,\"kinds\":[\"visit\"],\"keyword\":\"\",\"exclude_terms\":[\"演出\",\"导览\"],\"exclude_ids\":[],\"excluded_places\":[],\"memory\":[],\"user_history\":[]}}",
+        "originQuery": "只查询旅行资料和建议，不预订、不下单、不付款。无法提供的信息请明确说明；不要编写游客原始评论。\n2026-11-30去西安城墙，1名普通成人的日场城墙门票，不含演出或导览每人多少钱？这个日期现在能订吗？请附来源。\n已确认的查询条件：{\"city\":\"西安\",\"visit_date\":\"2026-11-30\",\"scope\":\"place\",\"entity\":{\"name\":\"西安城墙\",\"address\":\"顺城巷27号\",\"city\":\"西安市\"},\"topics\":[\"日场城墙门票价格（普通成人，不含演出或导览）\",\"2026-11-30是否能预订\",\"信息来源\"],\"preferences\":{\"budget\":null,\"kinds\":[\"visit\"],\"keyword\":\"\",\"exclude_terms\":[\"演出\",\"导览\"],\"exclude_ids\":[],\"excluded_places\":[],\"memory\":[],\"user_history\":[]}}",
+        "channel": "default"
+      },
+      "status": 200,
+      "ms": 12351
+    },
+    {
+      "n": 5,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 13879,
+      "input": {
+        "query": "西安城墙 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "西安城墙半日游【含城墙门票/可选印章打卡】【[深度体验]文史大咖精心讲解，感受古城墙的魅力】,一日游门票,去哪儿网门票 - 重置",
+          "url": "https://piao.qunar.com/daytrip/detail_3627407.html?productId=1407940227&st=a3clM0RtbSVFNSVBNCVCNCVFNyU5NiU5NzE4JUU0JUJEJTkzJUU5JUFBJThDJUU5JUE2JTg2JTI2aWQlM0Q4MDUyNDM5MyUyNnR5cGUlM0QxJTI2aWR4JTNEMTc4MiUyNnF0JTNEbnVsbCUyNmFwayUzRDAlMjZzYyUzRE9ORURBWV9UT1VSJTI2dXIlM0QlRTUlOEMlOTclRTQlQkElQUMlMjZsciUzRCVFNSU4QyU5NyVFNCVCQSVBQw%3D%3D",
+          "characters": 2783,
+          "body_sha256": "914f7cb0b1991d75e31b2ff7f81d230ff607ec10e05509e484d7c52b2c7871d1",
+          "excerpt": "重置\n\n声音开关\n\n语速\n\n放大\n\n缩小\n\n鼠标样式\n\n十字线\n\n大字幕\n\n配色\n\nA\n\n指读\n\n读屏专用\n\n退出服务\n\n人工客服\n\n电话: 01059563222\n\n预订区\n\nALT+2\n\n产品区\n\nALT+3\n\n内容区\n\nALT+4\n\n退出读屏\n\n声音开关\n\n语速\n\n退出服务\n\n西安城墙半日游【含城墙门票/可选印章打卡】【[深度体验]文史大咖精心讲解，感",
+          "amount_hints": [
+            "¥85",
+            "¥85"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "西安城墙 - 西安城墙",
+          "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html?st=a3clM0QlRTUlQkYlODUlRTYlQjglQjglRTYlOTklQUYlRTclODIlQjklMjZpZCUzRDIzNjEzJTI2dHlwZSUzRDAlMjZpZHglM0QxMCUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2dXIlM0QlRTglQkYlOTAlRTUlOUYlOEUlMjZsciUzRCVFOCVCRiU5MCVFNSU5RiU4RSUyNmZ0JTNEJTdCJTdE",
+          "characters": 4287,
+          "body_sha256": "f29019bc7523e510571a593c85659b0c00422dc4782d444c3e261aca89e5e055",
+          "excerpt": "# 西安城墙\n\n151\n\n去app享受更低价\n\n长安灯会游玩指南【长安灯会游玩指南】灯会门票：全城游览+多次入园2026长安灯会·西安城墙新春系列文化活动（核心灯会区）登城口：勿幕门（小南门）、永宁门（南门）、含光门、文昌门、和平门、建国门普通门票：进入灯会区需补票2026长安灯会·西安城墙新春系列文化活动（普通区域）登城口：安远门（北门）、尚德门、尚武门、",
+          "amount_hints": [
+            "54元",
+            "27元",
+            "46元",
+            "23元",
+            "¥99",
+            "¥66",
+            "¥49",
+            "¥98",
+            "¥30",
+            "¥128"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "西安城墙 - 西安城墙",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dmpshouye_hotdest_sight&id=23613",
+          "characters": 3699,
+          "body_sha256": "bc49e72459effa472c8ff936b243d6a3fd352338ed65d0d2a2c0ede575ea489e",
+          "excerpt": "# 西安城墙\n\n270\n\n去app享受更低价\n\n###### 西安城墙景区官方中文私享人工讲解服务(不含门票)不限人群-永宁门上，永宁门至文昌门，任意门下-1-6人使用【永宁门上，永宁门至文昌门，任意门下 1-6人使用】\n\n- 22:00前可订明日\n\n- 条件退需换票\n\n携程-国内预订须知\n\n###### 西安城墙门票+拼团人工讲解服务+印章打卡不限人群-1",
+          "amount_hints": [
+            "¥78",
+            "¥58",
+            "¥49",
+            "¥98",
+            "¥30",
+            "¥118",
+            "¥298",
+            "¥199",
+            "¥179",
+            "¥174"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "西安城墙 - 西安城墙",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_other%3Dt_3223&id=23613",
+          "characters": 3915,
+          "body_sha256": "8cdbdcee88806f65ac25405b0f029d1c8b7babdb22b60cd31c055b2eeb44b411",
+          "excerpt": "# 西安城墙\n\n161\n\n去app享受更低价\n\n###### 西安城墙门票+拼团中文人工讲解服务成人票-15:00场-永宁门上，讲解路线:永宁门至文昌门，任意门下-拼团30人内【15:00场 永宁门上，讲解路线:永宁门至文昌门，任意门下 拼团30人内】\n\n- 可订今日\n\n- 条件退需换票\n\n携程-国内预订须知\n\n###### 西安城墙门票+拼团中文人工讲解服",
+          "amount_hints": [
+            "¥78",
+            "¥58",
+            "¥49",
+            "¥98",
+            "¥30",
+            "¥128",
+            "¥218",
+            "¥188",
+            "¥199",
+            "¥179"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "西安城墙 - 西安城墙",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_value%3DPOI-23613%26from_area%3Dts_topic%26dist_city%3D%E5%AE%9D%E9%B8%A1%26from_index%3D10&id=23613",
+          "characters": 3981,
+          "body_sha256": "8a4d65235c3ba8af2316e4f2d46b52ad1ab9cfb90795804edb69d593c001243a",
+          "excerpt": "# 西安城墙\n\n164\n\n去app享受更低价\n\n###### 西安城墙门票+拼团中文人工讲解服务成人票-14:00场-永宁门上，讲解路线:永宁门至文昌门，任意门下-拼团30人内【14:00场 永宁门上，讲解路线:永宁门至文昌门，任意门下 拼团30人内】\n\n- 可订今日\n\n- 条件退需换票\n\n携程-国内预订须知\n\n导览+门票游船项目+门票服务+项目导览+门票门",
+          "amount_hints": [
+            "¥78",
+            "¥58",
+            "¥128",
+            "¥49",
+            "¥98",
+            "¥30",
+            "¥218",
+            "¥188",
+            "¥199",
+            "¥179"
+          ],
+          "truncated": null
+        }
+      ],
+      "ms": 506
+    },
+    {
+      "n": 6,
+      "kind": "web",
+      "tool": "fetch",
+      "url": "https://api.deepseek.com/v1/tools/fetch",
+      "start_ms": 14409,
+      "input": {
+        "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html"
+      },
+      "status": 200,
+      "return": {
+        "title": "西安城墙",
+        "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html",
+        "characters": 3284,
+        "body_sha256": "cfda56b5b7471bbc1768613b0cf7e8ecd3b9a1ce97677655d45c93aa9b59c0a3",
+        "excerpt": "# 西安城墙\n\n651\n\n去app享受更低价\n\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】\n\n- 可订今日\n\n- 随时退需换票\n\n携程-国内预订须知\n\n###### 西安城墙门票优待票(儿童/学生)-入口: 和平门-08:00-22:00入园【08:00-22:0",
+        "amount_hints": [
+          "¥2",
+          "¥168",
+          "¥199",
+          "¥179",
+          "¥198",
+          "¥79",
+          "¥59",
+          "¥93",
+          "¥118",
+          "¥98"
+        ],
+        "truncated": null
+      },
+      "ms": 188
+    },
+    {
+      "n": 7,
+      "kind": "web",
+      "tool": "fetch",
+      "url": "https://api.deepseek.com/v1/tools/fetch",
+      "start_ms": 14411,
+      "input": {
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=23613"
+      },
+      "status": 200,
+      "return": {
+        "title": "西安城墙",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=23613",
+        "characters": 3284,
+        "body_sha256": "cfda56b5b7471bbc1768613b0cf7e8ecd3b9a1ce97677655d45c93aa9b59c0a3",
+        "excerpt": "# 西安城墙\n\n651\n\n去app享受更低价\n\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】\n\n- 可订今日\n\n- 随时退需换票\n\n携程-国内预订须知\n\n###### 西安城墙门票优待票(儿童/学生)-入口: 和平门-08:00-22:00入园【08:00-22:0",
+        "amount_hints": [
+          "¥2",
+          "¥168",
+          "¥199",
+          "¥179",
+          "¥198",
+          "¥79",
+          "¥59",
+          "¥93",
+          "¥118",
+          "¥98"
+        ],
+        "truncated": null
+      },
+      "ms": 842
+    },
+    {
+      "n": 8,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 15258,
+      "input": {
+        "query": "西安市 西安城墙 门票 票价 优惠政策 2026年11月 在展 活动 展览 演出",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "西安城墙 - 西安城墙",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_index%3D6%26dist_city%3D%25E6%25B1%2589%25E4%25B8%25AD%26from_value%3DPOI-37200%26from_area%3Dts_topic&id=23613",
+          "characters": 4619,
+          "body_sha256": "f9d8b2edeb02ddbe10514346660ff3e562b68c6602d30696527000767ebf37be",
+          "excerpt": "# 西安城墙\n\n315\n\n去app享受更低价\n\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】\n\n- 可订今日\n\n- 随时退需换票\n\n携程-国内预订须知\n\n###### 西安城墙门票优待票(儿童/学生)-入口: 永宁门(南口)-08:00-22:00入园【08:00-",
+          "amount_hints": [
+            "¥198",
+            "¥108",
+            "¥89",
+            "¥3",
+            "¥84",
+            "¥58",
+            "¥131",
+            "¥168",
+            "¥118",
+            "¥98"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "【西安城牆參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊 - 5 / -2",
+          "url": "https://www.wingontravel.com/discovery/scenic-yunxi-20880/list/scenic-neixiang-21812/scenic-xi-an-10/scenic-xi-an-10/scenic-xi-an-city-wall-75686",
+          "characters": 3582,
+          "body_sha256": "765899765e534e37cc1b21aad576347623be2e1b78aa1b8c5fa322956a3d17db",
+          "excerpt": "5 / -2\n\n# 西安城牆\n\n查看全部照片\n\n營業時間： 營業中 詳情\n\n建議逗留時間： 建議游玩2-4小時\n\n地址：\n\n## 陝西省西安市碑林區南大街2號\n\n門票 HKD 62+\n\n## 景點門票\n\n### 門票\n\n#### 西安城牆門票(成人票)\n\n此乃非即時確認產品\n\n免費取消\n\n證件\n\nHKD 62+\n\n選擇\n\n#### 西安城牆門票(優惠票)(小",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "西安城墙",
+          "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html?st=a3clM0QlRTklOTklOTUlRTglQTUlQkYrbWlkZG90KyVFOCVBNSVCRiVFNSVBRSU4OSttaWRkb3QrJUU2JTlCJUIyJUU2JUIxJTlGJUU2JTk3JTg1JUU2JUI4JUI4JUU1JUJBJUE2JUU1JTgxJTg3JUU1JThDJUJBJTI2aWQlM0QyMzYxMyUyNnR5cGUlM0QwJTI2aWR4JTNENyUyNnF0JTNEdW5rbm93biUyNmFwayUzRDIlMjZzYyUzRFdXVyUyNnVyJTNEJUU1JTlDJUEzJUU1JTlDJUIwJUU0JUJBJTlBJUU1JTkzJUE1JTI2bHIlM0QlRTUlOUMlQTMlRTUlOUMlQjAlRTQlQkElOUElRTUlOTMlQTUlMjZmdCUzRCU3QiU3RA%3D%3D",
+          "characters": 3786,
+          "body_sha256": "bb3e6d94faf5b963d87e4fcf40ac3923facd3df7c62594b08c3ca222f3034f2d",
+          "excerpt": "# 西安城墙\n\n217\n\n去app享受更低价\n\n###### 西安城墙门票成人票-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】\n\n- 可订今日\n\n- 随时退需换票\n\n携程-国内预订须知\n\n###### 西安城墙门票优待票(儿童/学生)-入口: 尚武门(小北门)-08:00-22:00入园【08:00-22:00入园",
+          "amount_hints": [
+            "¥198",
+            "¥108",
+            "¥89",
+            "¥3",
+            "¥84",
+            "¥58",
+            "¥131",
+            "¥168",
+            "¥49",
+            "¥39"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "西安城墙 - 西安城墙",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dts_sku%26from_index%3D2%26from_value%3D%25E5%25B8%25B8%25E5%25B7%259E%25E5%25BF%2585%25E6%25B8%25B8%26dist_city%3D%25E5%25B8%25B8%25E5%25B7%259E&id=23613",
+          "characters": 5995,
+          "body_sha256": "fd9bf118acc235d2e67765bfaec1f28fe046b20b0c830828f0b10d103c8e360e",
+          "excerpt": "# 西安城墙\n\n176\n\n去app享受更低价\n\n###### 西安城墙门票成人票-入口: 西北城角登城口-08:00-22:00入园【08:00-22:00入园 入口: 西北城角登城口】\n\n- 可订今日\n\n- 随时退需换票\n\n携程-国内预订须知\n\n###### 西安城墙门票优待票(儿童/学生)-入口: 永宁门(南口)-08:00-22:00入园【08:00-",
+          "amount_hints": [
+            "¥108",
+            "¥89",
+            "¥198",
+            "¥268",
+            "¥402",
+            "¥411",
+            "¥307",
+            "¥84",
+            "¥58",
+            "¥131"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "【西安城牆參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊 - 5 / -2",
+          "url": "https://www.wingontravel.com/discovery/scenic-shangluo-7551/scenic-shanyang-21730/scenic-shanyang-21730/scenic-xi-an-city-wall-75686",
+          "characters": 3417,
+          "body_sha256": "00ebfffd9748ff38d68c361eb1214d1c87169505a954c604c9340809ac988dc3",
+          "excerpt": "5 / -2\n\n# 西安城牆\n\n查看全部照片\n\n營業時間： 營業中 詳情\n\n建議逗留時間： 建議游玩2-4小時\n\n地址：\n\n## 陝西省西安市碑林區南大街2號\n\n## 景點門票\n\n### 門票\n\n#### 西安城牆門票(成人票)\n\n此乃非即時確認產品\n\n免費取消\n\n證件\n\nHKD 62+\n\n選擇\n\n#### 西安城牆門票(優惠票)(小童/學生)\n\n此乃非即時",
+          "amount_hints": [],
+          "truncated": null
+        }
+      ],
+      "ms": 338
+    },
+    {
+      "n": 9,
+      "kind": "web",
+      "tool": "fetch",
+      "url": "https://api.deepseek.com/v1/tools/fetch",
+      "start_ms": 15612,
+      "input": {
+        "url": "https://www.wingontravel.com/discovery/scenic-yunxi-20880/list/scenic-neixiang-21812/scenic-xi-an-10/scenic-xi-an-10/scenic-xi-an-city-wall-75686"
+      },
+      "status": 200,
+      "return": {
+        "title": "【西安城牆參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊 - 5 / -2",
+        "url": "https://www.wingontravel.com/discovery/scenic-yunxi-20880/list/scenic-neixiang-21812/scenic-xi-an-10/scenic-xi-an-10/scenic-xi-an-city-wall-75686",
+        "characters": 3582,
+        "body_sha256": "765899765e534e37cc1b21aad576347623be2e1b78aa1b8c5fa322956a3d17db",
+        "excerpt": "5 / -2\n\n# 西安城牆\n\n查看全部照片\n\n營業時間： 營業中 詳情\n\n建議逗留時間： 建議游玩2-4小時\n\n地址：\n\n## 陝西省西安市碑林區南大街2號\n\n門票 HKD 62+\n\n## 景點門票\n\n### 門票\n\n#### 西安城牆門票(成人票)\n\n此乃非即時確認產品\n\n免費取消\n\n證件\n\nHKD 62+\n\n選擇\n\n#### 西安城牆門票(優惠票)(小",
+        "amount_hints": [],
+        "truncated": null
+      },
+      "ms": 140
+    },
+    {
+      "n": 10,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 15760,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d29f7b95e23f4a18e0d183f0871542e8fac053355a4d24122e09bf601085bbe6",
+        "visible_context_hash": "e0761af533707036c50add812f66191457c2287dd5d95ae782b27fc282dac55a",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 126
+    },
+    {
+      "n": 11,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 18345,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d70c782acac6ea42284d48c3befa874a1036f51aa4b3d51c78fb4624f8535ada",
+        "visible_context_hash": "5d0a1690c9dc06863dcdbae5fd37eb62ca892e3febf1de17bcd0db97112e1515",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 111
+    }
+  ],
+  "events": [
+    {
+      "phase": "search",
+      "milliseconds": 509,
+      "url": null,
+      "query": "西安城墙 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com"
+    },
+    {
+      "phase": "fetch",
+      "milliseconds": 188,
+      "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html",
+      "query": null
+    },
+    {
+      "phase": "fetch",
+      "milliseconds": 842,
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=23613",
+      "query": null
+    },
+    {
+      "phase": "search",
+      "milliseconds": 340,
+      "url": null,
+      "query": "西安市 西安城墙 门票 票价 优惠政策 2026年11月 在展 活动 展览 演出"
+    },
+    {
+      "phase": "fetch",
+      "milliseconds": 141,
+      "url": "https://www.wingontravel.com/discovery/scenic-yunxi-20880/list/scenic-neixiang-21812/scenic-xi-an-10/scenic-xi-an-10/scenic-xi-an-city-wall-75686",
+      "query": null
+    }
+  ],
+  "suppliers": [
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "status": "ok",
+      "topics": [
+        "日场城墙门票价格（普通成人，不含演出或导览）",
+        "2026-11-30是否能预订",
+        "信息来源"
+      ],
+      "request_count": 1,
+      "elapsed_ms": 12354,
+      "text": "小团为你查询了**西安城墙**的门票与预订信息：1名普通成人的日场基础门票价格为**54元/人**（不含演出及导览）；**2026年11月30日**的门票目前**可以正常预订**，支持提前预约并凭身份证直接刷证入园。\n\n- [【成人票】永宁门南门北口票 ¥54](http://dpurl.cn/tQWwgssz)\n合计**¥54**\n\n**门票价格**：普通成人日场基础门票为**54元/人**（适用于19周岁至64周岁成人，不含人工讲解、电子导览及骑行等二次消费项目）。\n**预订规则**：景区实行实名制线上预约购票，目前**2026年11月30日**的门票库存充足，支持提前预订，最晚可在游玩当天22:00前预订当日门票。\n**入园方式**：预订成功后无需换取纸质票，游玩当天凭本人**二代身份证原件**在对应登城口（如永宁门南门北口/南口、安定门、长乐门等）直接刷证登城。\n**退改政策**：未消费随时可申请退款，过期未消费系统将自动发起退款，下单后不支持改期。\n\n🔍 **小贴士**：点击查看[其他符合要求的商品](http://dpurl.cn/NoyOSrwz)西安城墙各城门开放时间略有不同，永宁门（南门）开放至22:00，其他城门多在20:00左右关闭，建议提前规划好登城时间；城墙上风大且路面平整，适合步行或租自行车游览。如果你还想了解**城墙骑行路线**、**周边美食**或**交通指南**，随时告诉小团哦～\n\n</answer>",
+      "sources": [
+        {
+          "url": "http://dpurl.cn/tQWwgssz"
+        },
+        {
+          "url": "http://dpurl.cn/NoyOSrwz"
+        }
+      ],
+      "missing_fields": []
+    }
+  ],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 2,
+      "milliseconds": 2,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 2,
+      "milliseconds": 12355,
+      "status": "ok",
+      "providers": [
+        "meituan"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 12357,
+      "milliseconds": 9,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 12366,
+      "milliseconds": 1876,
+      "status": "ok",
+      "reason": "basis_verification",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 14242,
+      "milliseconds": 3,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 14245,
+      "milliseconds": 5707,
+      "status": "ok"
+    }
+  ],
+  "fixture_misses": [],
+  "answer": "**普通成人日场城墙基础门票的成人单票价格尚未在景区官方页面核实**；可参考平台供应商信息给出的54元/人（称适用于19—64周岁成人，不含人工讲解、电子导览和骑行等二次消费），但该价格来自供应商陈述，不能作为官方确认的2026年11月30日结算价。[record-meituan-1um9smm] 已读网页片段只出现儿童票、双人票及“大小同价”等起价，没有可独立核对的成人单票标价。[web-mx00e3ir-xleo9-web-1][web-mx00e3ir-xleo9-web-2] 下一步可在景区官方购票页选择2026年11月30日、1名普通成人查看成人票在售价，再据实结算。\n\n**2026年11月30日当天能否订到成人票尚未确认**：平台供应商信息称当天有票、支持实名制线上预约、最晚可在游玩当天22:00前预订当日票，但这属于供应商陈述，尚未用景区官方页面独立核实。[record-meituan-1um9smm] 下一步可在景区官方购票页选择2026年11月30日、1名普通成人，能看到当天成人票可选并生成订单后再视为可订。\n\n入园时，供应商信息称可凭本人二代身份证原件，在永宁门等对应登城口直接刷证登城，无需换纸质票。[record-meituan-1um9smm] 预订时按要求填写实际入园人的实名信息。",
+  "trace": {
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 1109,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1283,
+          "completion_tokens": 181,
+          "total_tokens": 1464,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 387
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "attempt": 1
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "西安",
+          "text": "西安城墙"
+        },
+        "status": "ok",
+        "milliseconds": 271
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/place/detail",
+        "attempt": 1
+      },
+      {
+        "tool": "get_place_details",
+        "input": {
+          "city": "西安",
+          "provider_id": "B001D0WP6V"
+        },
+        "status": "ok",
+        "milliseconds": 121
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 2,
+        "milliseconds": 2,
+        "status": "ok"
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "西安",
+          "scope": "place",
+          "topics": [
+            "日场城墙门票价格（普通成人，不含演出或导览）",
+            "2026-11-30是否能预订",
+            "信息来源"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 12355
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 2,
+        "milliseconds": 12355,
+        "status": "ok",
+        "providers": [
+          "meituan"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 12357,
+        "milliseconds": 9,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 506
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 188
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 842
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 338
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 140
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 12366,
+        "milliseconds": 1876,
+        "status": "ok",
+        "reason": "basis_verification",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 14242,
+        "milliseconds": 3,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 2581,
+        "first_token_ms": 128,
+        "usage": {
+          "prompt_tokens": 4353,
+          "completion_tokens": 391,
+          "total_tokens": 4744,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "prompt_cache_hit_tokens": 1664,
+          "prompt_cache_miss_tokens": 2689
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 3117,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3172,
+          "completion_tokens": 709,
+          "total_tokens": 3881,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 2660
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 14245,
+        "milliseconds": 5707,
+        "status": "ok"
+      }
+    ],
+    "usage": {
+      "input_tokens": 8808,
+      "output_tokens": 1281,
+      "cache_hit_tokens": 3072,
+      "model_calls": 3,
+      "tool_calls": 8,
+      "provider_calls": 2,
+      "web_calls": 5,
+      "supplier_calls": 1
+    },
+    "elapsed_ms": 21462,
+    "first_progress_ms": 1,
+    "first_content_ms": 21462,
+    "route": "coordinator",
+    "skill_version": "travel-skills/1.6.0",
+    "model": "deepseek-flash"
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": true,
+    "usage": {
+      "prompt_tokens": 4353,
+      "completion_tokens": 391,
+      "total_tokens": 4744,
+      "prompt_tokens_details": {
+        "cached_tokens": 1664
+      },
+      "prompt_cache_hit_tokens": 1664,
+      "prompt_cache_miss_tokens": 2689
+    },
+    "milliseconds": 5703,
+    "composition_milliseconds": 2583,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 3118,
+      "reviewed_paragraphs": 2,
+      "total_paragraphs": 3,
+      "edited_paragraphs": 2,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 3172,
+        "completion_tokens": 709,
+        "total_tokens": 3881,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 2660
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 22,
+      "selected": 14,
+      "irrelevant": 2,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.6.0",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": true,
+        "usage": {
+          "prompt_tokens": 4353,
+          "completion_tokens": 391,
+          "total_tokens": 4744,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664
+          },
+          "prompt_cache_hit_tokens": 1664,
+          "prompt_cache_miss_tokens": 2689
+        },
+        "milliseconds": 5703,
+        "composition_milliseconds": 2583,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 3118,
+          "reviewed_paragraphs": 2,
+          "total_paragraphs": 3,
+          "edited_paragraphs": 2,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 3172,
+            "completion_tokens": 709,
+            "total_tokens": 3881,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 2660
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 22,
+          "selected": 14,
+          "irrelevant": 2,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.6.0"
+      }
+    ]
+  },
+  "writer_inputs": [
+    {
+      "question": "2026-11-30去西安城墙，1名普通成人的日场城墙门票，不含演出或导览每人多少钱？这个日期现在能订吗？请附来源。",
+      "visit_date": "2026-11-30",
+      "source_ids": [
+        "amap-place",
+        "record-meituan-1um9smm",
+        "web-mx00e3ir-xleo9-web-1",
+        "web-mx00e3ir-xleo9-web-2"
+      ],
+      "evidence_groups": {
+        "total": 22,
+        "selected": 14,
+        "irrelevant": 2,
+        "expired": 0
+      },
+      "context_keys": [
+        "question",
+        "city",
+        "visit_date",
+        "party_size",
+        "intent",
+        "answer_kind",
+        "scope",
+        "topics",
+        "budget",
+        "kinds",
+        "keyword",
+        "exclude_terms",
+        "exclude_ids",
+        "excluded_places",
+        "preferences",
+        "history",
+        "as_of_date",
+        "response_focus",
+        "target",
+        "candidates",
+        "place",
+        "evidence_groups",
+        "fact_constraints",
+        "unresolved",
+        "sources",
+        "citation_sources",
+        "evidence_version",
+        "material_selection",
+        "answer_contract"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [
+        {
+          "id": "claim-15vs38j",
+          "text": "西安城墙"
+        },
+        {
+          "id": "claim-o49z3u",
+          "text": "风景名胜;风景名胜;国家级景点"
+        },
+        {
+          "id": "claim-pgnbcn",
+          "text": "顺城巷27号"
+        },
+        {
+          "id": "claim-1sb0i9u",
+          "text": 4.8
+        },
+        {
+          "id": "claim-soz0or",
+          "text": "2.15日-2.23日:8:00-23:00，23点停售；2.24日-3.4日:8:00-22:00，22点停售"
+        },
+        {
+          "id": "claim-pf7q6f",
+          "text": "4008313555;029-87272792"
+        },
+        {
+          "id": "claim-1cgsi9p",
+          "text": "【成人票】永宁门南门北口票 ¥54"
+        },
+        {
+          "id": "claim-bvdnxe",
+          "text": "合计¥54"
+        },
+        {
+          "id": "claim-hzif25",
+          "text": "门票价格：普通成人日场基础门票为54元/人（适用于19周岁至64周岁成人，不含人工讲解、电子导览及骑行等二次消费项目）。"
+        },
+        {
+          "id": "claim-1gj6mrh",
+          "text": "预订规则：景区实行实名制线上预约购票，目前2026年11月30日的门票库存充足，支持提前预订，最晚可在游玩当天22:00前预订当日门票。"
+        },
+        {
+          "id": "claim-t0o6a8",
+          "text": "入园方式：预订成功后无需换取纸质票，游玩当天凭本人二代身份证原件在对应登城口（如永宁门南门北口/南口、安定门、长乐门等）直接刷证登城。"
+        },
+        {
+          "id": "claim-1adu88d",
+          "text": "退改政策：未消费随时可申请退款，过期未消费系统将自动发起退款，下单后不支持改期。"
+        },
+        {
+          "id": "claim-16exjh",
+          "text": "🔍 小贴士：点击查看其他符合要求的商品西安城墙各城门开放时间略有不同，永宁门（南门）开放至22:00，其他城门多在20:00左右关闭，建议提前规划好登城时间；城墙上风大且路面平整，适合步行或租自行车游览。"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-hzif25",
+            "claim-1gj6mrh"
+          ]
+        }
+      ],
+      "source_ids": [
+        "amap-place",
+        "record-meituan-1um9smm"
+      ]
+    },
+    {
+      "phase": "final",
+      "claims": [
+        {
+          "id": "claim-15vs38j",
+          "text": "西安城墙"
+        },
+        {
+          "id": "claim-o49z3u",
+          "text": "风景名胜;风景名胜;国家级景点"
+        },
+        {
+          "id": "claim-pgnbcn",
+          "text": "顺城巷27号"
+        },
+        {
+          "id": "claim-1sb0i9u",
+          "text": 4.8
+        },
+        {
+          "id": "claim-soz0or",
+          "text": "2.15日-2.23日:8:00-23:00，23点停售；2.24日-3.4日:8:00-22:00，22点停售"
+        },
+        {
+          "id": "claim-pf7q6f",
+          "text": "4008313555;029-87272792"
+        },
+        {
+          "id": "claim-1cgsi9p",
+          "text": "【成人票】永宁门南门北口票 ¥54"
+        },
+        {
+          "id": "claim-bvdnxe",
+          "text": "合计¥54"
+        },
+        {
+          "id": "claim-hzif25",
+          "text": "门票价格：普通成人日场基础门票为54元/人（适用于19周岁至64周岁成人，不含人工讲解、电子导览及骑行等二次消费项目）。"
+        },
+        {
+          "id": "claim-1gj6mrh",
+          "text": "预订规则：景区实行实名制线上预约购票，目前2026年11月30日的门票库存充足，支持提前预订，最晚可在游玩当天22:00前预订当日门票。"
+        },
+        {
+          "id": "claim-t0o6a8",
+          "text": "入园方式：预订成功后无需换取纸质票，游玩当天凭本人二代身份证原件在对应登城口（如永宁门南门北口/南口、安定门、长乐门等）直接刷证登城。"
+        },
+        {
+          "id": "claim-1adu88d",
+          "text": "退改政策：未消费随时可申请退款，过期未消费系统将自动发起退款，下单后不支持改期。"
+        },
+        {
+          "id": "claim-16exjh",
+          "text": "🔍 小贴士：点击查看其他符合要求的商品西安城墙各城门开放时间略有不同，永宁门（南门）开放至22:00，其他城门多在20:00左右关闭，建议提前规划好登城时间；城墙上风大且路面平整，适合步行或租自行车游览。"
+        },
+        {
+          "id": "claim-ygtauh",
+          "text": "去app享受更低价\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】"
+        },
+        {
+          "id": "claim-1ub6we7",
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(儿童/学生)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "id": "claim-1n4jkpo",
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(退役军人)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "id": "claim-14drfnz",
+          "text": "景区官方中文私享人工讲解服务(不含门票)\n多语种私享包团人工讲解服务"
+        },
+        {
+          "id": "claim-8jm7i0",
+          "text": "儿童票\n¥24起"
+        },
+        {
+          "id": "claim-2hb8se",
+          "text": "双人票\n¥78起"
+        },
+        {
+          "id": "claim-19lb9hq",
+          "text": "大小同价\n¥58起"
+        },
+        {
+          "id": "claim-yltrov",
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "id": "claim-ch7v79",
+          "text": "双人票\n¥100起"
+        },
+        {
+          "id": "claim-8z35nv",
+          "text": "去app享受更低价\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】"
+        },
+        {
+          "id": "claim-e2tkid",
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(儿童/学生)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "id": "claim-bjin6y",
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(退役军人)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "id": "claim-tsacw9",
+          "text": "景区官方中文私享人工讲解服务(不含门票)\n多语种私享包团人工讲解服务"
+        },
+        {
+          "id": "claim-1ty565m",
+          "text": "儿童票\n¥24起"
+        },
+        {
+          "id": "claim-1yysjqg",
+          "text": "双人票\n¥78起"
+        },
+        {
+          "id": "claim-3umbz0",
+          "text": "大小同价\n¥58起"
+        },
+        {
+          "id": "claim-ranao1",
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "id": "claim-alnc4n",
+          "text": "双人票\n¥100起"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-hzif25",
+            "claim-1gj6mrh",
+            "claim-ygtauh",
+            "claim-8z35nv",
+            "claim-1ub6we7",
+            "claim-e2tkid",
+            "claim-1n4jkpo",
+            "claim-bjin6y",
+            "claim-14drfnz",
+            "claim-tsacw9",
+            "claim-8jm7i0",
+            "claim-1ty565m",
+            "claim-2hb8se",
+            "claim-1yysjqg",
+            "claim-19lb9hq",
+            "claim-3umbz0",
+            "claim-yltrov",
+            "claim-ranao1",
+            "claim-ch7v79",
+            "claim-alnc4n"
+          ]
+        }
+      ],
+      "source_ids": [
+        "amap-place",
+        "record-meituan-1um9smm",
+        "web-mx00e3ir-xleo9-web-1",
+        "web-mx00e3ir-xleo9-web-2"
+      ]
+    }
+  ],
+  "catalogs": [],
+  "articles": [
+    {
+      "id": "web-mx00e3ir-xleo9-web-1",
+      "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html",
+      "entity": "西安城墙",
+      "label": "西安城墙",
+      "blocks": [
+        {
+          "text": "去app享受更低价\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(儿童/学生)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(退役军人)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "text": "景区官方中文私享人工讲解服务(不含门票)\n多语种私享包团人工讲解服务"
+        },
+        {
+          "text": "儿童票\n¥24起"
+        },
+        {
+          "text": "双人票\n¥78起"
+        },
+        {
+          "text": "大小同价\n¥58起"
+        },
+        {
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "text": "双人票\n¥100起"
+        }
+      ]
+    },
+    {
+      "id": "web-mx00e3ir-xleo9-web-2",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=23613",
+      "entity": "西安城墙",
+      "label": "西安城墙",
+      "blocks": [
+        {
+          "text": "去app享受更低价\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(儿童/学生)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(退役军人)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "text": "景区官方中文私享人工讲解服务(不含门票)\n多语种私享包团人工讲解服务"
+        },
+        {
+          "text": "儿童票\n¥24起"
+        },
+        {
+          "text": "双人票\n¥78起"
+        },
+        {
+          "text": "大小同价\n¥58起"
+        },
+        {
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "text": "双人票\n¥100起"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "西安城墙 · 高德地图",
+      "provider": "amap",
+      "url": "https://uri.amap.com/poidetail?callnative=0&poiid=B001D0WP6V&src=manxing",
+      "checked_at": "2026-11-28T06:07:52.580Z",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "record-meituan-1um9smm",
+      "record_id": "record-meituan-1um9smm",
+      "kind": "supplier_record",
+      "provider": "meituan",
+      "label": "美团生成资料",
+      "url": null,
+      "checked_at": "2026-11-28T06:07:52.584Z",
+      "verified": false
+    },
+    {
+      "id": "web-mx00e3ir-xleo9-web-1",
+      "label": "西安城墙",
+      "provider": "去哪儿",
+      "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html",
+      "checked_at": "2026-11-28T06:08:05.669Z",
+      "published_at": null,
+      "entity_name": "西安城墙",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "fetch",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-11-30",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx00e3ir-xleo9-web-2",
+      "label": "西安城墙",
+      "provider": "去哪儿",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=23613",
+      "checked_at": "2026-11-28T06:08:06.327Z",
+      "published_at": null,
+      "entity_name": "西安城墙",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "fetch",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-11-30",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    }
+  ],
+  "diagnostics": [
+    {
+      "call": 5,
+      "title": "西安城墙半日游【含城墙门票/可选印章打卡】【[深度体验]文史大咖精心讲解，感受古城墙的魅力】,一日游门票,去哪儿网门票 - 重置",
+      "url": "https://piao.qunar.com/daytrip/detail_3627407.html?productId=1407940227&st=a3clM0RtbSVFNSVBNCVCNCVFNyU5NiU5NzE4JUU0JUJEJTkzJUU5JUFBJThDJUU5JUE2JTg2JTI2aWQlM0Q4MDUyNDM5MyUyNnR5cGUlM0QxJTI2aWR4JTNEMTc4MiUyNnF0JTNEbnVsbCUyNmFwayUzRDAlMjZzYyUzRE9ORURBWV9UT1VSJTI2dXIlM0QlRTUlOEMlOTclRTQlQkElQUMlMjZsciUzRCVFNSU4QyU5NyVFNCVCQSVBQw%3D%3D",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 5,
+      "title": "西安城墙 - 西安城墙",
+      "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html?st=a3clM0QlRTUlQkYlODUlRTYlQjglQjglRTYlOTklQUYlRTclODIlQjklMjZpZCUzRDIzNjEzJTI2dHlwZSUzRDAlMjZpZHglM0QxMCUyNnF0JTNEbnVsbCUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2dXIlM0QlRTglQkYlOTAlRTUlOUYlOEUlMjZsciUzRCVFOCVCRiU5MCVFNSU5RiU4RSUyNmZ0JTNEJTdCJTdE",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 西安城墙长安灯会•西安城墙新春系列文化活动非核心区(含景区门票)成人票-安远门 (北门)-08:00-22:00入园【08:00-22:00入园 安远门 (北门)】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙长安灯会•西安城墙新春系列文化活动非核心区(含景区门票)优待票(儿童/学生)-西南城角登城口-08:00-22:00入园【08:00-22:00入园 西南城角登城口】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙长安灯会•西安城墙新春系列文化活动非核心区(含景区门票)军人票(退役军人专享)-西北城角登城口-08:00-22:00入园【08:00-22:00入园 西北城角登城口】"
+        },
+        {
+          "text": "长安灯会•西安城墙新春系列文化活动非核心区(含景区门票&仅游览部分区域)\n优待政策:老人票(65周岁(含)以上),儿童票(6周岁(含)以下或1.2米(不含)以下)"
+        },
+        {
+          "text": "成人票\n¥49起"
+        },
+        {
+          "text": "双人票\n¥98起"
+        },
+        {
+          "text": "儿童票\n¥30起"
+        },
+        {
+          "text": "双人票\n¥128起"
+        },
+        {
+          "text": "大小同价\n¥28起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 5,
+      "title": "西安城墙 - 西安城墙",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dmpshouye_hotdest_sight&id=23613",
+      "parsed_in_isolation": [
+        {
+          "text": "成人票\n¥49起"
+        },
+        {
+          "text": "双人票\n¥98起"
+        },
+        {
+          "text": "儿童票\n¥30起"
+        },
+        {
+          "text": "双人票\n¥118起"
+        },
+        {
+          "text": "大小同价\n¥28起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 5,
+      "title": "西安城墙 - 西安城墙",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_other%3Dt_3223&id=23613",
+      "parsed_in_isolation": [
+        {
+          "text": "门票\n优待政策:门票【老人票(65周岁(含)以上)】,门票【儿童票(6周岁(含)以下或1.2米(不含)以下)】"
+        },
+        {
+          "text": "成人票\n¥49起"
+        },
+        {
+          "text": "双人票\n¥98起"
+        },
+        {
+          "text": "儿童票\n¥30起"
+        },
+        {
+          "text": "双人票\n¥128起"
+        },
+        {
+          "text": "大小同价\n¥48起"
+        },
+        {
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "text": "亲子票1大1小\n¥88起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 5,
+      "title": "西安城墙 - 西安城墙",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_value%3DPOI-23613%26from_area%3Dts_topic%26dist_city%3D%E5%AE%9D%E9%B8%A1%26from_index%3D10&id=23613",
+      "parsed_in_isolation": [
+        {
+          "text": "门票\n优待政策:门票【老人票(65周岁(含)以上)】,门票【儿童票(6周岁(含)以下或1.2米(不含)以下)】"
+        },
+        {
+          "text": "双人票\n¥128起"
+        },
+        {
+          "text": "成人票\n¥49起"
+        },
+        {
+          "text": "双人票\n¥98起"
+        },
+        {
+          "text": "儿童票\n¥30起"
+        },
+        {
+          "text": "大小同价\n¥48起"
+        },
+        {
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "text": "亲子票1大1小\n¥88起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 6,
+      "title": "西安城墙",
+      "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(儿童/学生)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(退役军人)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "text": "儿童票\n¥24起"
+        },
+        {
+          "text": "双人票\n¥78起"
+        },
+        {
+          "text": "大小同价\n¥58起"
+        },
+        {
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "text": "双人票\n¥100起"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 7,
+      "title": "西安城墙",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=23613",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(儿童/学生)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(退役军人)-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "text": "儿童票\n¥24起"
+        },
+        {
+          "text": "双人票\n¥78起"
+        },
+        {
+          "text": "大小同价\n¥58起"
+        },
+        {
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "text": "双人票\n¥100起"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 8,
+      "title": "西安城墙 - 西安城墙",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_index%3D6%26dist_city%3D%25E6%25B1%2589%25E4%25B8%25AD%26from_value%3DPOI-37200%26from_area%3Dts_topic&id=23613",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 西安城墙门票成人票-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(儿童/学生)-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(退役军人)-入口: 文昌门-08:00-22:00入园【08:00-22:00入园 入口: 文昌门】"
+        },
+        {
+          "text": "儿童票\n¥30起"
+        },
+        {
+          "text": "学生票\n¥39起"
+        },
+        {
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "text": "双人票\n¥104起"
+        },
+        {
+          "text": "大小同价\n¥28起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 8,
+      "title": "【西安城牆參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊 - 5 / -2",
+      "url": "https://www.wingontravel.com/discovery/scenic-yunxi-20880/list/scenic-neixiang-21812/scenic-xi-an-10/scenic-xi-an-10/scenic-xi-an-city-wall-75686",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 8,
+      "title": "西安城墙",
+      "url": "https://touch.piao.qunar.com/touch/detail_2070637965.html?st=a3clM0QlRTklOTklOTUlRTglQTUlQkYrbWlkZG90KyVFOCVBNSVCRiVFNSVBRSU4OSttaWRkb3QrJUU2JTlCJUIyJUU2JUIxJTlGJUU2JTk3JTg1JUU2JUI4JUI4JUU1JUJBJUE2JUU1JTgxJTg3JUU1JThDJUJBJTI2aWQlM0QyMzYxMyUyNnR5cGUlM0QwJTI2aWR4JTNENyUyNnF0JTNEdW5rbm93biUyNmFwayUzRDIlMjZzYyUzRFdXVyUyNnVyJTNEJUU1JTlDJUEzJUU1JTlDJUIwJUU0JUJBJTlBJUU1JTkzJUE1JTI2bHIlM0QlRTUlOUMlQTMlRTUlOUMlQjAlRTQlQkElOUElRTUlOTMlQTUlMjZmdCUzRCU3QiU3RA%3D%3D",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 西安城墙门票成人票-入口: 和平门-08:00-22:00入园【08:00-22:00入园 入口: 和平门】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(儿童/学生)-入口: 尚武门(小北门)-08:00-22:00入园【08:00-22:00入园 入口: 尚武门(小北门)】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(退役军人)-入口: 文昌门-08:00-22:00入园【08:00-22:00入园 入口: 文昌门】"
+        },
+        {
+          "text": "学生票\n¥39起"
+        },
+        {
+          "text": "双人票\n¥98起"
+        },
+        {
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "text": "双人票\n¥104起"
+        },
+        {
+          "text": "大小同价\n¥28起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 8,
+      "title": "西安城墙 - 西安城墙",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_area%3Dts_sku%26from_index%3D2%26from_value%3D%25E5%25B8%25B8%25E5%25B7%259E%25E5%25BF%2585%25E6%25B8%25B8%26dist_city%3D%25E5%25B8%25B8%25E5%25B7%259E&id=23613",
+      "parsed_in_isolation": [
+        {
+          "text": "去app享受更低价\n###### 西安城墙门票成人票-入口: 西北城角登城口-08:00-22:00入园【08:00-22:00入园 入口: 西北城角登城口】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(儿童/学生)-入口: 永宁门(南口)-08:00-22:00入园【08:00-22:00入园 入口: 永宁门(南口)】"
+        },
+        {
+          "text": "携程-国内预订须知\n###### 西安城墙门票优待票(退役军人)-入口: 西北城角登城口-08:00-22:00入园【08:00-22:00入园 入口: 西北城角登城口】"
+        },
+        {
+          "text": "儿童票\n¥30起"
+        },
+        {
+          "text": "学生票\n¥39起"
+        },
+        {
+          "text": "儿童票\n¥48起"
+        },
+        {
+          "text": "双人票\n¥104起"
+        },
+        {
+          "text": "大小同价\n¥28起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 8,
+      "title": "【西安城牆參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊 - 5 / -2",
+      "url": "https://www.wingontravel.com/discovery/scenic-shangluo-7551/scenic-shanyang-21730/scenic-shanyang-21730/scenic-xi-an-city-wall-75686",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 9,
+      "title": "【西安城牆參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊 - 5 / -2",
+      "url": "https://www.wingontravel.com/discovery/scenic-yunxi-20880/list/scenic-neixiang-21812/scenic-xi-an-10/scenic-xi-an-10/scenic-xi-an-city-wall-75686",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    }
+  ]
+}

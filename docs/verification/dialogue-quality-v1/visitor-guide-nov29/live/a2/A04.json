@@ -1,0 +1,318 @@
+[
+  {
+    "case": "A04",
+    "sent": "2026-11-29T07:55:06.185Z",
+    "settled": "2026-11-29T07:55:10.543Z",
+    "elapsed_ms": 3742,
+    "task": {
+      "response_focus": "other",
+      "walk": null,
+      "spending": null,
+      "admission_group": null,
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "成都",
+      "topics": [],
+      "requested_count": null,
+      "intent": "navigate",
+      "day": 1,
+      "anchor": null,
+      "kinds": [],
+      "scope": "nearby",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": "成都东站",
+      "destination": "春熙路",
+      "mode": "subway",
+      "operation": "reorder",
+      "target": null,
+      "new_place": null,
+      "first_stop": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "从成都东站到春熙路，坐地铁怎么走？"
+    },
+    "research": null,
+    "sources": [
+      {
+        "id": "route",
+        "label": "高德路线 · 2026-12-01",
+        "url": "https://uri.amap.com/navigation?from=104.140357%2C30.629330%2C%E6%88%90%E9%83%BD%E4%B8%9C%E5%AE%A2%E7%AB%99%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to=104.080019%2C30.653389%2C%E6%98%A5%E7%86%99%E8%B7%AF%28%E5%9C%B0%E9%93%81%E7%AB%99%29&mode=bus&src=manxing&coordinate=gaode&callnative=0"
+      }
+    ],
+    "question": "从成都东站到春熙路，坐地铁怎么走？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "成都之旅",
+    "text": "从成都东客站(地铁站)到春熙路(地铁站)约 16 分钟。\n在成都东客站上车，地铁2号线(龙泉驿--犀浦)，往犀浦方向，到春熙路下车\n乘车段无需换乘。",
+    "links": [],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "已核对起终点与路线"
+    ],
+    "blocks": [
+      {
+        "type": "route"
+      }
+    ],
+    "usage": {
+      "input_tokens": 4738,
+      "output_tokens": 196,
+      "cache_hit_tokens": 3968,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "provider_calls": 3,
+      "web_calls": 0,
+      "supplier_calls": 0
+    },
+    "route": "standard:navigation",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1023,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2871,
+          "completion_tokens": 178,
+          "total_tokens": 3049,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 439
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "navigate",
+        "scope": "nearby",
+        "origin": "成都东站",
+        "destination": "春熙路",
+        "mode": "subway",
+        "anchor": null,
+        "kinds": [],
+        "requested_count": null,
+        "single_adult_admission": false
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "params": {
+          "city": "成都",
+          "citylimit": "true",
+          "extensions": "all",
+          "keywords": "成都东站",
+          "offset": "10",
+          "page": "1"
+        },
+        "attempt": 1
+      },
+      {
+        "stage": "map_read",
+        "state": "upstream_result",
+        "path": "/v3/place/text",
+        "params": {
+          "city": "成都",
+          "citylimit": "true",
+          "extensions": "all",
+          "keywords": "成都东站",
+          "offset": "10",
+          "page": "1"
+        },
+        "attempt": 1,
+        "infocode": "10000"
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "成都",
+          "text": "成都东站"
+        },
+        "status": "ok",
+        "milliseconds": 219
+      },
+      {
+        "role": "place_resolver",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1127,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 808,
+          "completion_tokens": 9,
+          "total_tokens": 817,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 168
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "params": {
+          "city": "成都",
+          "citylimit": "true",
+          "extensions": "all",
+          "keywords": "春熙路",
+          "offset": "10",
+          "page": "1"
+        },
+        "attempt": 1
+      },
+      {
+        "stage": "map_read",
+        "state": "upstream_result",
+        "path": "/v3/place/text",
+        "params": {
+          "city": "成都",
+          "citylimit": "true",
+          "extensions": "all",
+          "keywords": "春熙路",
+          "offset": "10",
+          "page": "1"
+        },
+        "attempt": 1,
+        "infocode": "10000"
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "成都",
+          "text": "春熙路"
+        },
+        "status": "ok",
+        "milliseconds": 281
+      },
+      {
+        "role": "place_resolver",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 879,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1059,
+          "completion_tokens": 9,
+          "total_tokens": 1068,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 163
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/direction/transit/integrated",
+        "params": {
+          "AlternativeRoute": "3",
+          "city1": "028",
+          "city2": "028",
+          "date": "2026-12-01",
+          "destination": "104.080019,30.653389",
+          "origin": "104.140357,30.629330",
+          "output": "json",
+          "show_fields": "cost,polyline",
+          "strategy": "7",
+          "time": "09-00"
+        },
+        "attempt": 1
+      },
+      {
+        "stage": "map_read",
+        "state": "upstream_result",
+        "path": "/v5/direction/transit/integrated",
+        "params": {
+          "AlternativeRoute": "3",
+          "city1": "028",
+          "city2": "028",
+          "date": "2026-12-01",
+          "destination": "104.080019,30.653389",
+          "origin": "104.140357,30.629330",
+          "output": "json",
+          "show_fields": "cost,polyline",
+          "strategy": "7",
+          "time": "09-00"
+        },
+        "attempt": 1,
+        "infocode": "10000"
+      },
+      {
+        "tool": "get_routes",
+        "input": {
+          "city": "成都",
+          "city_code": "028",
+          "origin": "104.140357,30.629330",
+          "destination": "104.080019,30.653389",
+          "coordinate_system": "GCJ-02",
+          "mode": "subway",
+          "departure_at": "2026-12-01T09:00:00+08:00"
+        },
+        "status": "ok",
+        "milliseconds": 202
+      }
+    ],
+    "error": null,
+    "ui_map": [],
+    "destinations": [
+      {
+        "origin": "card",
+        "href": "https://uri.amap.com/navigation?from=104.140357%2C30.629330%2C%E6%88%90%E9%83%BD%E4%B8%9C%E5%AE%A2%E7%AB%99%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to=104.080019%2C30.653389%2C%E6%98%A5%E7%86%99%E8%B7%AF%28%E5%9C%B0%E9%93%81%E7%AB%99%29&mode=bus&src=manxing&coordinate=gaode&callnative=0",
+        "destination": "https://ditu.amap.com/dir?type=bus&from%5Blnglat%5D=104.140357%2C30.629330&from%5Bname%5D=%E6%88%90%E9%83%BD%E4%B8%9C%E5%AE%A2%E7%AB%99(%E5%9C%B0%E9%93%81%E7%AB%99)&to%5Blnglat%5D=104.080019%2C30.653389&to%5Bname%5D=%E6%98%A5%E7%86%99%E8%B7%AF(%E5%9C%B0%E9%93%81%E7%AB%99)&src=manxing&callnative=0&innersrc=uriapi&dateTime=now&policy=0",
+        "title": "\n        高德地图\n    ",
+        "captured_at": "2026-11-29T07:55:12.223Z",
+        "visible_head": "© 2026 AutoNavi - GS(2025)5996号\n卫星\n路况\n测距\n地铁\n全屏\n更多\n下载APP\n移动端\n\n扫码下载 高德地图\n\n高德地图 哪儿都熟\n\n北京 \n晴\n-1/10℃",
+        "visible_tail": "",
+        "visible_length": 95,
+        "omitted_chars": 0,
+        "viewport_image": "A04-1-link-1.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [],
+    "visible_link_groups": [
+      {
+        "href": "https://uri.amap.com/navigation?from=104.140357%2C30.629330%2C%E6%88%90%E9%83%BD%E4%B8%9C%E5%AE%A2%E7%AB%99%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to=104.080019%2C30.653389%2C%E6%98%A5%E7%86%99%E8%B7%AF%28%E5%9C%B0%E9%93%81%E7%AB%99%29&mode=bus&src=manxing&coordinate=gaode&callnative=0",
+        "title": "打开高德导航 ↗",
+        "origin": "card",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/navigation?from=104.140357%2C30.629330%2C%E6%88%90%E9%83%BD%E4%B8%9C%E5%AE%A2%E7%AB%99%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to=104.080019%2C30.653389%2C%E6%98%A5%E7%86%99%E8%B7%AF%28%E5%9C%B0%E9%93%81%E7%AB%99%29&mode=bus&src=manxing&coordinate=gaode&callnative=0",
+        "title": "[1] 高德路线 · 2026-12-01",
+        "origin": "sources",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "card",
+      "href": "https://uri.amap.com/navigation?from=104.140357%2C30.629330%2C%E6%88%90%E9%83%BD%E4%B8%9C%E5%AE%A2%E7%AB%99%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to=104.080019%2C30.653389%2C%E6%98%A5%E7%86%99%E8%B7%AF%28%E5%9C%B0%E9%93%81%E7%AB%99%29&mode=bus&src=manxing&coordinate=gaode&callnative=0",
+      "destination": "https://ditu.amap.com/dir?type=bus&from%5Blnglat%5D=104.140357%2C30.629330&from%5Bname%5D=%E6%88%90%E9%83%BD%E4%B8%9C%E5%AE%A2%E7%AB%99(%E5%9C%B0%E9%93%81%E7%AB%99)&to%5Blnglat%5D=104.080019%2C30.653389&to%5Bname%5D=%E6%98%A5%E7%86%99%E8%B7%AF(%E5%9C%B0%E9%93%81%E7%AB%99)&src=manxing&callnative=0&innersrc=uriapi&dateTime=now&policy=0",
+      "title": "\n        高德地图\n    ",
+      "captured_at": "2026-11-29T07:55:12.223Z",
+      "visible_head": "© 2026 AutoNavi - GS(2025)5996号\n卫星\n路况\n测距\n地铁\n全屏\n更多\n下载APP\n移动端\n\n扫码下载 高德地图\n\n高德地图 哪儿都熟\n\n北京 \n晴\n-1/10℃",
+      "visible_tail": "",
+      "visible_length": 95,
+      "omitted_chars": 0,
+      "viewport_image": "A04-1-link-1.jpg"
+    }
+  }
+]

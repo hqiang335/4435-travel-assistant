@@ -1,0 +1,705 @@
+[
+  {
+    "case": "G05",
+    "sent": "2026-11-29T07:50:45.686Z",
+    "settled": "2026-11-29T07:51:07.224Z",
+    "elapsed_ms": 20913,
+    "task": {
+      "visitor": {
+        "kind": "flexible_walk",
+        "search": [
+          "本地人日常散步街区",
+          "免费城市漫步路线"
+        ],
+        "requirements": [
+          "普通街区",
+          "看当地人日常",
+          "不消费",
+          "随时可结束的散步"
+        ],
+        "place": null,
+        "local_details": true
+      },
+      "response_focus": "other",
+      "walk": null,
+      "spending": null,
+      "admission_group": null,
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "无锡",
+      "answer_kind": "recommendations",
+      "topics": [
+        "普通街区散步",
+        "免费不消费",
+        "随时结束的路线"
+      ],
+      "requested_count": 1,
+      "intent": "discover",
+      "day": 1,
+      "anchor": null,
+      "kinds": [
+        "visit"
+      ],
+      "scope": "city",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "在无锡找普通的街区，能看当地人日常、不消费、可随时结束的散步办法"
+    },
+    "evidence": {
+      "claims": 6,
+      "excluded_count": 5
+    },
+    "research": null,
+    "writer": {
+      "presentation": "flexible_walk"
+    },
+    "sources": [
+      {
+        "id": "record-flyai-ha1z26",
+        "label": "飞猪旅行建议",
+        "url": null,
+        "kind": "supplier_record"
+      }
+    ],
+    "question": "还有空的半天，我只想找个普通街区看看当地人的日常，不想消费。能不能给我一个可以随时结束的散步办法？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "无锡之旅",
+    "text": "我建议把首选缩成城中公园绕一小圈：这是免费的市民公园，能看见本地人晨练、下棋、喝茶的日常。园子不大，走一小段觉得够了，就从三阳广场站进站离开，不用走完整条路线。[1]\n\n老城日常，随时可散\n城中公园绕一小圈，想走就走　从三阳广场站出来步行约280米就到。绕园慢慢看本地人下棋、聊天，不必为了走满时间硬撑，觉得够了就直接进站结束。[1]\n想多看一点，只加南市桥巷一段　如果还有兴致，可以顺路走南市桥巷的一小段；这里是居民住宅区性质的普通街巷，没有门票，也没有必须消费的场景。走近住宅时放轻声音，累了就停。[1]\n撤离点按你走到哪儿算　三阳广场站、东林广场站、南禅寺站都能就近进站。不需要原路折返找起点；但南市桥巷属于额外步行段，体力一般时只逛城中公园即可。[1]\n\n去之前看一眼当天情况　工作日上午通常更接近居民日常节奏，但天气和园内实际开放情况请以当天公告为准；沿河段风大，注意保暖。[1]",
+    "links": [],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在找场馆介绍、游玩攻略和实地体验",
+      "正在核对门店与景点资料",
+      "正在核对门店与景点资料",
+      "正在挑适合你的看点与玩法"
+    ],
+    "suppliers": [
+      {
+        "provider": "meituan",
+        "tool": "consult",
+        "status": "ok",
+        "requests": 1
+      },
+      {
+        "provider": "flyai",
+        "tool": "consult",
+        "status": "ok",
+        "requests": 1
+      }
+    ],
+    "routing": {
+      "domain": "flexible_walk",
+      "required_topics": [
+        "普通街区",
+        "看当地人日常",
+        "不消费",
+        "随时可结束的散步"
+      ]
+    },
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "provider": "meituan"
+      },
+      {
+        "type": "supplier_advice",
+        "provider": "flyai"
+      }
+    ],
+    "usage": {
+      "input_tokens": 17455,
+      "output_tokens": 1357,
+      "cache_hit_tokens": 4736,
+      "model_calls": 4,
+      "tool_calls": 8,
+      "provider_calls": 0,
+      "web_calls": 6,
+      "supplier_calls": 2
+    },
+    "route": "visitor:flexible_walk",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 1250,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3390,
+          "completion_tokens": 226,
+          "total_tokens": 3616,
+          "prompt_tokens_details": {
+            "cached_tokens": 2944
+          },
+          "prompt_cache_hit_tokens": 2944,
+          "prompt_cache_miss_tokens": 446
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "discover",
+        "scope": "city",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": null,
+        "kinds": [
+          "visit"
+        ],
+        "requested_count": 1,
+        "single_adult_admission": false
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 329
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 402
+      },
+      {
+        "stage": "visitor_search",
+        "query": "无锡 本地人日常散步街区 街区 步行 可中途离开 本地生活",
+        "results": [
+          {
+            "id": "web-1",
+            "title": "不帶計劃去反而更美的街道｜Trip.com 無錫",
+            "url": "https://tw.trip.com/moments/detail/wuxi-10-143737274?curr=TWD&locale=zh-TW",
+            "chars": 895
+          },
+          {
+            "id": "web-2",
+            "title": "无锡人乐开怀！无锡南长街古巷悄悄变样，晚上去散步的人有福了！",
+            "url": "https://mp.weixin.qq.com/s?__biz=MzcxMDI5OTI0NA==&mid=2247484345&idx=2&sn=89965301465b0a22a057fdb791476f72",
+            "chars": 1552
+          },
+          {
+            "id": "web-3",
+            "title": "水辺を歩いていると、自然と歩調がゆるやかになる場所。 | Trip.com 無錫",
+            "url": "https://jp.trip.com/moments/detail/wuxi-10-143687609/",
+            "chars": 339
+          },
+          {
+            "id": "web-4",
+            "title": "无锡这条老街，值得去走走 - 新浪财经 正文",
+            "url": "https://cj.sina.cn/article/norm_detail?url=https%3A%2F%2Ffinance.sina.com.cn%2Fwm%2F2026-04-20%2Fdoc-inhvayqm8656791.shtml%3Ffroms%3Dggmp&from=redirect&autocallup=no&isfromsina=no",
+            "chars": 3109
+          },
+          {
+            "id": "web-5",
+            "title": "复兴路焕新！太好逛了~ - 复兴路焕新！太好逛了~",
+            "url": "https://m.ourjiangsu.com/news/2025/8/12/1404853431103078400.html",
+            "chars": 2205
+          },
+          {
+            "id": "web-6",
+            "title": "崇安寺牌坊下，梧桐影里慢踱光阴",
+            "url": "https://www.meipian.cn/5n25u0iv",
+            "chars": 1164
+          }
+        ]
+      },
+      {
+        "stage": "visitor_search",
+        "query": "无锡 免费城市漫步路线 散步 游记 路线 公共交通",
+        "results": [
+          {
+            "id": "web-7",
+            "title": "无锡免费公园串联路线｜一个人慢慢走完蠡湖这4站",
+            "url": "https://www.lanqingtrip.com/phone/raiders/show_5415.html",
+            "chars": 2370
+          },
+          {
+            "id": "web-8",
+            "title": "@叽里呱啦的小威廉的笔记|来无锡，请直接复制这条Citywalk路线‼️",
+            "url": "https://m.mafengwo.cn/mweng/wengdetailssr/weng?id=1840530271744984",
+            "chars": 427
+          },
+          {
+            "id": "web-9",
+            "title": "📍 路线：惠山古镇→... - JustinW_4231的「此刻」",
+            "url": "https://live.16fan.com/info/612187.html",
+            "chars": 1075
+          },
+          {
+            "id": "web-10",
+            "title": "2026 無錫夜生活推薦| Trip Moments - 無錫惠山古鎮懶人散步路線🌿從光里漫步到夜色燈海，江南古韻慢慢享",
+            "url": "https://tw.trip.com/moments/theme/destination-wuxi-10-nightlife-1002791",
+            "chars": 4460
+          },
+          {
+            "id": "web-11",
+            "title": "2026蠡湖之光 | 無錫景點指南與旅客實拍 | Trip Moments - 无锡一日遊暴走路線免費景點佔一半！",
+            "url": "https://hk.trip.com/moments/poi-the-brilliance-of-lake-lihu-69192661",
+            "chars": 4337
+          },
+          {
+            "id": "web-12",
+            "title": "无锡运河漫步指南：梁溪河与古运河精华段风景解析",
+            "url": "https://www.lanqingtrip.com/phone/raiders/show_820.html",
+            "chars": 2261
+          }
+        ]
+      },
+      {
+        "role": "visitor_sources",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 3052,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3911,
+          "completion_tokens": 374,
+          "total_tokens": 4285,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 3527
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "visitor_selection",
+        "selected": [
+          {
+            "id": "web-1",
+            "title": "不帶計劃去反而更美的街道｜Trip.com 無錫",
+            "reason": "个人游记，描述南长街适合无计划随意散步、沿运河慢行，正好对应“随时结束的散步”的体验感"
+          },
+          {
+            "id": "web-8",
+            "title": "@叽里呱啦的小威廉的笔记|来无锡，请直接复制这条Citywalk路线‼️",
+            "reason": "提供市中心步行为主的Citywalk路线，串联多个街区，可随兴从中截取段落、随时结束"
+          },
+          {
+            "id": "web-7",
+            "title": "无锡免费公园串联路线｜一个人慢慢走完蠡湖这4站",
+            "reason": "个人攻略，给出蠡湖沿岸免费公园串联散步路线，全程不收门票、随时可休息，契合不消费需求"
+          },
+          {
+            "id": "web-4",
+            "title": "无锡这条老街，值得去走走 - 新浪财经 正文",
+            "reason": "介绍老街墙上的诗与普通人投稿、书巷与驿站，呈现当地居民日常文化气息，有依据的个人观察"
+          }
+        ],
+        "discarded": [
+          {
+            "id": "web-2",
+            "title": "无锡人乐开怀！无锡南长街古巷悄悄变样，晚上去散步的人有福了！",
+            "reason": "公众号文章作者与发布主体不可确认，且有推销摊贩糕点倾向"
+          },
+          {
+            "id": "web-3",
+            "title": "水辺を歩いていると、自然と歩調がゆるやかになる場所。 | Trip.com 無錫",
+            "reason": "与web-1、web-8同为南长街散步体验，内容互抄重复"
+          },
+          {
+            "id": "web-5",
+            "title": "复兴路焕新！太好逛了~ - 复兴路焕新！太好逛了~",
+            "reason": "聚焦商业美食消费街区，与“不消费看日常”需求不符"
+          },
+          {
+            "id": "web-6",
+            "title": "崇安寺牌坊下，梧桐影里慢踱光阴",
+            "reason": "个人抒情游记，偏购物休闲，日常观察价值有限"
+          },
+          {
+            "id": "web-9",
+            "title": "📍 路线：惠山古镇→... - JustinW_4231的「此刻」",
+            "reason": "特种兵一日暴走攻略，节奏与随时结束的慢散步需求相反"
+          },
+          {
+            "id": "web-10",
+            "title": "2026 無錫夜生活推薦| Trip Moments - 無錫惠山古鎮懶人散步路線🌿從光里漫步到夜色燈海，江南古韻慢慢享",
+            "reason": "夜游主题，侧重灯光夜景与美食，与白天看日常的散步不完全契合"
+          },
+          {
+            "id": "web-11",
+            "title": "2026蠡湖之光 | 無錫景點指南與旅客實拍 | Trip Moments - 无锡一日遊暴走路線免費景點佔一半！",
+            "reason": "侧重日落拍照打卡与餐厅，偏景观消费"
+          },
+          {
+            "id": "web-12",
+            "title": "无锡运河漫步指南：梁溪河与古运河精华段风景解析",
+            "reason": "发布者身份可疑（旅游包车推广网站），内容为策划路线而非实地日常"
+          }
+        ]
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 127
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-1",
+        "url": "https://tw.trip.com/moments/detail/wuxi-10-143737274?curr=TWD&locale=zh-TW",
+        "title": "不帶計劃去反而更美的街道｜Trip.com 無錫",
+        "source": "page",
+        "original_chars": 895,
+        "selected_chars": 895,
+        "index_chars": 895,
+        "compressed": false,
+        "decision": "保留相关段落",
+        "excerpt": "不帶計劃去反而更美的街道\n\n神級旅人 Serendipityde分享的 南長街 Trip Moment\n\n30 天前發布，幫助了 312 位旅客的旅程\n\n30 位旅客與此 Trip Moment 互動，提供更多真實反饋\n\n還有另外 272 篇關於 南長街 的 Trip Moment，可為您的旅程提供更多參考\n\n2026.8.30 南長街即時旅遊資訊\n\n今日天氣：25~31℃\n\n今日營業狀態：營業中 | 24 小時全年無休\n\n點評分：4.6/5 | 746 評論 | 免費入場 | 391位旅客感興趣\n\n位於無錫的南長街(Nanchang Street Wuxi / 南长街)並不是一定要去看什麼特別景點的地方,而是隨意漫步時自然會感到滿足的地方。 這條街沿著運河延伸,不用擔心方向,只要一直走就好,周圍有許多店鋪,適合中途停下來慢慢享受。因此,即使沒有計劃,也能玩得很開心。 尤其是晚上,燈光映照在水面上,氣氛瞬間活躍起來,比白天更有感覺,這也是它的特色之一。 推薦理由就是這個 👉「無錫最適合‘不帶計劃隨意走’的街道」 比起目的地,過程更重要,這裡就是一個單純享受散步的好地方。 📍 中國無錫南長街\n\n查看原文\n\n*此內容為當地創作者撰寫，由AI翻譯\n\n發佈日期：3 月 31 日\n\n16 人按讚\n\n13 留言\n\njust_go\n\n通常需要多長時間？\n\n查看原文\n\n8 月 18 日\n\n這條街上有什麼值得推薦的店家嗎？\n\n查看原文\n\n8 月 18 日\n\n0\n\n顯示更多\n\n提交\n\n於這篇Moment中提及\n\n景點\n\n南長街\n\n南長街\n\n顯示更多\n\n相關貼文\n\n南長街\n\n沿著運河流淌的寧靜感性街道\n\n南長街\n\n沒什麼特別值得看的，所以反而更棒的街道\n\n南長街\n\n走著走著，自然沉浸在氛圍中的街道\n\n南長街\n\n沿著運河漫步，無錫感性街道\n\n南長街\n\n沒有特別顯眼的地方，但卻奇妙地讓人印象深刻的地方\n\n南長街\n\n不過於熱鬧，讓人願意久留的街道\n\n南長街\n\n沿著水邊漫步，自然放慢腳步的地方\n\n南長街\n\n靜靜地散步，讓人想久留的街道\n\n南長街\n\n一條街道，夜晚會變成一個截然不同的城市\n检索索引另载：不帶計劃去反而更美的街道\n神級旅人 Serendipityde分享的 南長街 Trip Moment\n30 天前發布，幫助了 312 位旅客的旅程\n30 位旅客與此 Trip Moment 互動，提供更多真實反饋\n還有另外 272 篇關於 南長街 的 Trip Moment，可為您的旅程提供更多參考\n2026.8.30 南長街即時旅遊資訊\n今日天氣：25~31℃\n今日營業狀態：營業中 | 24 小時全年無休\n點評分：4.6/5 | 746 評論 | 免費入場 | 391位旅客感興趣\n位於無錫的南長街(Nanchang Street Wuxi / 南长街)並不是一定要去看什麼特別景點的地方,而是隨意漫步時自然會感到滿足的地方。\n這條街沿著運河延伸,不用擔心方向,只要一直走就好,周圍有許多店鋪,適合中途停下來慢慢享受。\n因此,即使沒有計劃,也能玩得很開心。\n推薦理由就是這個 👉「無錫最適合‘不帶計劃隨意走’的街道」 比起目的地,過程更重要,這裡就是一個單純享受散步的好地方。\n📍 中國無錫南長街\n查看原文\n發佈日期：3 月 31 日\n沿著運河漫步，無錫感性街道\n沿著水邊漫步，自然放慢腳步的地方\n靜靜地散步，讓人想久留的街道\n一條街道，夜晚會變成一個截然不同的城市"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 153
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-7",
+        "url": "https://www.lanqingtrip.com/phone/raiders/show_5415.html",
+        "title": "无锡免费公园串联路线｜一个人慢慢走完蠡湖这4站",
+        "source": "page",
+        "original_chars": 2370,
+        "selected_chars": 2094,
+        "index_chars": 2370,
+        "compressed": true,
+        "decision": "保留相关段落",
+        "excerpt": "# 无锡免费公园串联路线｜一个人慢慢走完蠡湖这4站\n2026-08-13 苏旅见闻\n# 无锡免费公园串联路线｜一个人慢慢走完蠡湖这4站\n看到您说“南京的公园很多，想找一条串联免费公园的路线，适合一个人慢慢走”——我特别懂这种感觉。\n一个人散步，不需要赶景点，不需要拍太多照，只想顺着风走，累了就坐下，看湖发呆。\n如果您哪天来无锡，我想把同样悠闲的方式安利给您：蠡湖沿岸，一条线串起4个免费公园，全程不收门票，地铁能到，走路、骑车都顺。\n这条路线没有鼋头渚那么热闹，却藏着无锡本地人爱的湖岸日常。\n## 为什么偏偏推荐蠡湖？\n- 免费且不用预约：蠡湖之光、渤公岛、渔父岛、长广溪湿地公园，全部24小时开放，想什么时候去就什么时候去。\n- 步道基本连贯：从蠡湖之光到长广溪，沿湖岸线走，不需要来回跨马路，一条路走到头，特别适合一个人慢慢走。\n- 四季都有看头：春天柳树发芽、夏天绿荫遮阳、秋天蠡堤落叶踩起来沙沙响、冬天人少湖面安静。\n每个季节来，都是不同的无锡。\n## 路线这样走，不走回头路\n建议起点放在蠡湖之光，一路向南，依次经过渤公岛→渔父岛→蠡堤，后在长广溪湿地公园收尾。\n全程约6-7公里，步行3-4小时，骑行1.5-2小时。\n- 坐地铁4号线，在“夏家边”或“西园弄”站下车，出站扫一辆共享单车，骑10分钟就到蠡湖之光。\n- 从蠡湖之光开始走，沿湖岸一路向南，路牌指示很清楚。\n- 走到长广溪湿地公园后，可以在公园里继续转，也可以从公园南门出去打车或骑回地铁站。\n门票信息：这段路上所有公园全部免费，不需要预约，直接进。\n如果您赶上节假日，记得避开下午两三点的人流高峰，上午十点前人少，湖面也安静。\n## 四个站点，每一站都有自己的性格\n### ① 蠡湖之光——起点就要拍张照\n这里是蠡湖开阔的一段，标志性的百米高喷塔很显眼。\n白天看湖面波光粼粼，傍晚看城市天际线被夕阳镀成金色。\n走到湖边台阶上坐一会儿，吹吹风，整个人就松下来了。\n高喷不是随时都有，具体开放时间以当天景区公告为准，傍晚蹲到的概率更大。\n### ② 渤公岛——人少安静的“绿岛”\n渤公岛连着蠡湖之光，走一座小桥就到。\n这里绿荫浓密，主打清静，很多人不知道，本地人却喜欢来这里散步。\n春天长廊上的紫藤花垂下来，风一吹，紫色花穗轻轻摆动，特别适合一个人戴着耳机走走停停。\n岛上的路弯弯绕绕，不用看地图，随便走都是树影和湖风。\n### ③ 渔父岛——下午的光线美到犯规\n渔父岛有一段向西伸进湖里的西堤，笔直地延伸进蠡湖，两侧是水，走上去像踏在湖面上。\n下午三四点的光线适合拍照，湖面泛着细碎的金光，连头发丝都是亮的。\n周末会有本地家庭在湖边草坪野餐，但人多也不吵，各占一角，各看各的湖。\n### ④ 蠡堤——隐藏彩蛋，一定要走一走\n从渔父岛出来，接上蠡堤。\n它不算公园，却比公园更像公园。\n蠡堤不宽，一边是蠡湖，一边是湿地，走着走着会忘记时间。\n这里可能是整条路线上“一个人的时刻”。\n### ⑤ 长广溪湿地公园——越走越安静，像走进另一个世界\n这里比前面几个公园更原始、更野，人一下子少了很多。\n找个木凳坐下，看水面倒映着树影，什么都不做，就很好。\n如果走累了，公园里到处是长椅，随时可以休息。\n地铁4号线，在“夏家边”或“西园弄”下车，出站后骑共享单车约10分钟到蠡湖之光。\n蠡湖沿线停车位少，节假日更是抢手，经常看到车绕着湖边找车位。\n打车也方便，直接导航“蠡湖之光”即可。\n## 一个人也要好好吃饭\n走完五六公里，肚子肯定会饿。\n湖滨商业街离蠡湖不远，骑车10分钟，那里是本地人常去吃饭的地方，不网红、不。\n我推荐几样无锡特色，专治走饿了的胃：\n- 无锡小笼包——皮薄，馅偏甜，咬开一个小口，先喝汤，再蘸醋吃。\n外地朋友第一次吃可能会觉得甜，但这就是无锡味。\n- 玉兰饼——糯米皮炸得金黄，里面藏着一大颗肉丸，本地人从小吃到大。\n一个人吃一笼小笼、一碗馄饨，坐在店里看看窗外，有一种“把自己照顾得很好”的满足感。\n想清晨和傍晚都在蠡湖边走走，就选湖滨路或环湖路一带的酒店或民宿，出门就是湖岸线，早晚人少，风景美。\n想性价比高一些，选地铁4号线沿线（河埒口、大剧院站周围），去蠡湖方便，周围吃饭购物也齐全，晚上想加个蛋饼当夜宵也不难找。\n预算无所谓的话，直接住湖边的湖景房，早上打开窗帘就是蠡湖，整个心情都亮了。\n## 几个小提醒，让这趟慢走更舒服\n- 防晒别偷懒，湖边紫外线比城市里强，帽子、防晒霜、墨镜都带好。\n- 带一瓶水，路上自动贩卖机不多，但每个公园入口附近一般有便利店。\n- 湖边风景美，垃圾请随身带走，做无锡的朋友，别做自然的游客。\n如果您时间紧，只走蠡湖之光—渤公岛—渔父岛这段精华，大约2.5小时，也不会遗憾。\n一个人慢慢走，不用赶路，路上遇到的每一阵风、每一片水面，都是您的。\n本文由【澜青旅游｜Lanqing Travel】原创整理，联系电话:400-858-0518、152-5096-9678，我们是一群热爱无锡的本地导游与旅行策划师，愿为每一位来无锡的游客提供真实、有温度的旅行参考。\n检索索引另载：# 无锡免费公园串联路线｜一个人慢慢走完蠡湖这4站\n# 无锡免费公园串联路线｜一个人慢慢走完蠡湖这4站\n看到您说“南京的公园很多，想找一条串联免费公园的路线，适合一个人慢慢走”——我特别懂这种感觉。\n一个人散步，不需要赶景点，不需要拍太多照，只想顺着风走，累了就坐下，看湖发呆。\n如果您哪天来无锡，我想把同样悠闲的方式安利给您：蠡湖沿岸，一条线串起4个免费公园，全程不收门票，地铁能到，走路、骑车都顺。\n这条路线没有鼋头渚那么热闹，却藏着无锡本地人爱的湖岸日常。\n- 免费且不用预约：蠡湖之光、渤公岛、渔父岛、长广溪湿地公园，全部24小时开放，想什么时候去就什么时候去。\n这里绿荫浓密，主打清静，很多人不知道，本地人却喜欢来这里散步。\n这里可能是整条路线上“一个人的时刻”。\n如果走累了，公园里到处是长椅，随时可以休息。\n## 交通与停车建议\n湖滨商业街离蠡湖不远，骑车10分钟，那里是本地人常去吃饭的地方，不网红、不。\n我推荐几样无锡特色，专治走饿了的胃：\n- 无锡小笼包——皮薄，馅偏甜，咬开一个小口，先喝汤，再蘸醋吃。\n- 玉兰饼——糯米皮炸得金黄，里面藏着一大颗肉丸，本地人从小吃到大。\n一个人吃一笼小笼、一碗馄饨，坐在店里看看窗外，有一种“把自己照顾得很好”的满足感。"
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "无锡",
+          "scope": "place",
+          "topics": [
+            "flexible_walk"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 9322
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 6658
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-8",
+        "url": "https://m.mafengwo.cn/mweng/wengdetailssr/weng?id=1840530271744984",
+        "title": "@叽里呱啦的小威廉的笔记|来无锡，请直接复制这条Citywalk路线‼️",
+        "source": "page",
+        "original_chars": 427,
+        "selected_chars": 427,
+        "index_chars": 427,
+        "compressed": false,
+        "decision": "保留相关段落",
+        "excerpt": "1/16\n\n叽里呱啦的小威廉\n\n2国37城\n\n1年前\n\n关注\n\n来无锡，请直接复制这条Citywalk路线‼️\n\n如果你来无锡，一定不要错过这条citywalk路线🧵全程步行友好，景点集中，文艺与历史感拉满！ ✨我的路线：东林书院→小娄巷→钱钟书故居→健康路咖啡街→薛福成故居→夜游南长街 · 📍 第1站：东林书院 地址：解放东路867号 交通：地铁2号线 -东林广场站-1号口直达 特色：明代“东林党”发源地，顾宪成名联“家事国事天下事”就挂在依庸堂！园林式书院，小桥流水，里面还有璟鲤早午茶可享用。 · 📍 第2站：小娄巷 地址：梁溪区新生路与人民中路交口 交通：东林书院步行10分钟到 特色：无锡版“宽窄巷子”，明清状元故里，是无锡谈氏和秦氏两大望族世居之地！粉墙竹影、灯笼长廊，超级文艺… · 📍 第3站：\n\n给夏天放个假\n\n晒晒我的旅行搭子\n\n展开全部\n\n拍摄于 2025-08-12\n\n举报\n\n73\n\n107\n\n是否打开马蜂窝App？"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 10002
+      },
+      {
+        "stage": "visitor_web",
+        "operation": "fetch",
+        "url": "https://cj.sina.cn/article/norm_detail?url=https%3A%2F%2Ffinance.sina.com.cn%2Fwm%2F2026-04-20%2Fdoc-inhvayqm8656791.shtml%3Ffroms%3Dggmp&from=redirect&autocallup=no&isfromsina=no",
+        "status": "unavailable",
+        "code": "The operation was aborted due to timeout"
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-4",
+        "url": "https://cj.sina.cn/article/norm_detail?url=https%3A%2F%2Ffinance.sina.com.cn%2Fwm%2F2026-04-20%2Fdoc-inhvayqm8656791.shtml%3Ffroms%3Dggmp&from=redirect&autocallup=no&isfromsina=no",
+        "title": "无锡这条老街，值得去走走 - 新浪财经 正文",
+        "source": "search",
+        "original_chars": 3109,
+        "selected_chars": 2099,
+        "index_chars": 3109,
+        "compressed": true,
+        "decision": "保留相关段落",
+        "excerpt": "## 新浪财经 正文\nAPP下载\n# 无锡这条老街，值得去走走\n无锡日报 2026-04-20 07:32\n听全文\n芝麻AI为您解读全文APP内免费解锁\n提取摘要\n打开APP\n南泉老街，无锡最南。\n在很多人的记忆里，这里有最动人的一地烟火——青石板路被岁月磨得发亮，老灶台里飘出“五簋酒”的醇香，太湖山歌总是会在傍晚的南横河上回荡。\n越来越多的人爱上这里，就是因为那份不加修饰的市井味道和慢悠悠的生活节奏。\n今年是《全民阅读促进条例》正式施行的“元年”，也是国务院批复设立“全民阅读活动周”的启航之年。\n18日，在2026年滨湖区“开化书巷”开放周启动仪式上，南泉老街被赋予了一个新名字——“开化书巷”，活动以“人人都是生活的作者”为主题，意在让“开启教化、化育人心”的精神在书香中延续，让每一位走进街巷的人都能开启一扇阅读的窗。\n从东到西，18个文化坐标次第铺开：从宋代古井到百姓诗墙，从锡剧票友的婉转唱腔到“90后”作家的冰心奖杯——这条600米长的街巷，在这个春天成了一本可以边走边读的“立体书”。\n书香气与烟火气，在这里自然交融。\n在“新大众文艺”正在崛起的今天，从南泉老街到开化书巷，支持和引导源自生活的大众创作力量，不仅恰好回应了时代命题，也重新激活了一条老街的文化生命力。\n01\n十八地标，处处可读\n“开化书巷”的名字，取自老街西头那口宋代古井——“开化方泉”。\n相传苏轼曾游历至此，见井水清冽，欣然题写四字，寓意“开启教化、润泽四方”。\n千年之后，这口井成了整条街巷的文化原点。\n从它出发，一路向西，18个文化地标沿着老街次第展开，如同一本翻开的书，每一页都耐读耐看。\n西街口的“养正学堂”，曾是南泉中心小学的前身。\n清末民初，乡贤在此创办私塾，教授“四书”“五经”，琅琅书声从木格窗棂中传出。\n这里是南泉的“启蒙书屋”，是文脉传承的起点，也是开化书巷最厚重的底色。\n往前走几步，一面“百姓诗墙”吸引了很多人。\n墙上的每一首诗，都来自生活在这条街巷里的人，有退休教师，有外卖小哥，还有当地孩童。\n这里没有评委席，只有读者与作者的隔空暖心对话。\n墙边的二维码任何人都可以扫码投稿，每一个普通人都能拥有属于自己的“高光时刻”。\n最具巧思的是“声音邮局”。\n扫码后，耳机里传来用南泉方言讲述的老街故事、童谣、素人朗读作品。\n声音是流动的文字，这大概是数字时代对“口口相传”最温暖的致敬。\n街巷西段，“民星舞台”正在上演一场特别的演出。\n没有专业演员，登台的是退休教师、外卖小哥，他们唱锡剧、说脱口秀、朗诵自己写的诗。\n这里纪念着朱氏家族的红色家风与民国报人许锵的文字风骨，更是一个鲜活的共创空间，或抄诗、或口述历史，每一位参与者都成了《开化书巷志》的共同作者。\n02\n每个你我，皆可创作\n新大众文艺，因普通而不凡。\n“开化书巷”最动人的地方，在于让文艺从殿堂走向烟火，从专业走向大众，在于它激活了普通人身上的创作基因。\n南泉王新良是当地土生土长的农民画家，他没有受过专业训练，却用最朴素的笔触记录下长广溪的烟波、老街的深巷和农耕的场景，其每一幅画都是一篇“图像化”的散文，每一幅字都是一首“可视化”的诗歌。\n她在开化书巷长大，老街的青石板、外婆的童谣、长广溪的芦苇荡，都是她创作的底色。\n还有那些非遗传承人、民间收藏家、锡剧票友……在南泉，创作者没有门槛。\n退休工人可以是“民间艺术家”，家庭主妇可以是“美食作家”，外卖小哥可以是“脱口秀演员”。\n钟书驿站里的“啡阅直播”空间，是另一个让普通人发声的平台，民间作家在这里分享新作，民间文学爱好者在这里朗读自己的诗，民间收藏家在这里讲述老物件背后的故事。\n03\n相互赋能的老街，文化根脉深，生活气息浓。\n在“至味南泉”地标，老灶台、灶台之上的吉祥图案、厨房用具、“五簋酒”制作场景被原样保留，游客在品尝美食的同时，也在“阅读”一部流动的民俗志：从食材的选择、烹饪的手法，到餐桌的礼仪、食俗的讲究，处处都是可以品读的文化密码。\n今年，“滨湖有闲鱼”循环书市将常态化开展，以二手书漂流为主要内容，通过换书、代卖寄售、低价直售、自由集市等形式，让书流动起来，让书友连接起来，创造一个属于老街的文化小生态。\n《沐浴之王》曾在南泉老街拍摄，如今这里设置了“同款打卡点”，影迷们可以拍下属于自己的“电影画面”，形成“摄影之眼”与“影视之眼”的跨时空对话。\n数据显示，“开化书巷”开放周活动在老街启动的这几天，老街人气持续攀升，其中年轻人和孩子成为主力观众。\n当两者相遇，老街便有了灵魂。\n未来老街将常态化运营养正学堂、翰墨南泉、百姓诗墙等地标，持续孵化本土创作人才，让“大众阅读、大众创作、大众推广”的理念真正落地生根。\n南泉老街的AB面，或许就是“新大众文艺”最生动的样本：在互联网时代，文化的创造者和享用者不再是两个群体，而是同一群人。\n这个春天，南泉老街迈出了“破圈”的第一步。\n来源：无锡日报\n图解财经，轻松掌握市场动态>>\n新浪财经声明：此消息系转载自合作媒体，新浪财经登载此文出于传递更多信息之目的，文章内容仅供参考，不构成投资建议。\nA-"
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "无锡",
+          "scope": "place",
+          "topics": [
+            "flexible_walk"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 14320
+      },
+      {
+        "role": "visitor_answer",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 2684,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 8348,
+          "completion_tokens": 359,
+          "total_tokens": 8707,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 7196
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "visitor_editor",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 2649,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1806,
+          "completion_tokens": 398,
+          "total_tokens": 2204,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1550
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "visitor_advice_review",
+        "decision": "revised"
+      },
+      {
+        "stage": "visitor_answer",
+        "kind": "flexible_walk",
+        "decisions": [
+          {
+            "id": "web-1",
+            "source": "page",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "web-8",
+            "source": "page",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "web-7",
+            "source": "page",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "web-4",
+            "source": "search",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "record-meituan-m50xxa",
+            "source": "supplier",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "record-flyai-ha1z26",
+            "source": "supplier",
+            "decision": "用于正文"
+          }
+        ]
+      }
+    ],
+    "error": null,
+    "ui_map": [],
+    "destinations": [
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0VLrxJ",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=64670&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_64670&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T07:51:08.323Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "G05-1-link-1.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2XrI8T",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=146921407&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_146921407&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T07:51:08.707Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "G05-1-link-2.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0MRq2a",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=14291034&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_14291034&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T07:51:09.123Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "G05-1-link-3.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F117ONV",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=64682&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_64682&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T07:51:09.630Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "G05-1-link-4.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [
+      {
+        "id": "record-flyai-ha1z26",
+        "opened": true,
+        "provider": "查看飞猪提供的建议",
+        "text": "关于你的需求你要的是「普通街区、看当地人日常、不消费、随时可结束」。基于飞猪搜索结果，无锡市区（梁溪区）有几条免费开放、全天开放、沿街有地铁站的街区，最适合做成「单线散步 + 任意点收尾」的方案。⚠️ 说明：飞猪数据只提供 POI 基本信息（类型、开放时间、地址、附近地铁站），不含实时人流、店铺营业状态、步行路线耗时，以下路线为基于位置信息的建议，非平台官方线路。精选推荐城中公园亮点：1905 年建成的「华夏第一公园」，免费公益园林，本地人晨练、品茶、下棋的日常场所；紧邻崇安寺街区，周边是老城居民区推荐理由：最贴近「看当地人日常」这个诉求——不是景区，是市民公园；出园即接三阳广场地铁站（步行约 280 米），随时可坐地铁离开权衡：园子不大（3.6 公顷），单独逛 40 分钟就够，需要和周边街巷串起来南市桥巷小区亮点：传统老街巷，蜿蜒曲折，属居民住宅区性质，是真正的「普通街区」推荐理由：完全无门票、无消费场景，纯粹看老城生活肌理；距南禅寺地铁站 3 号口步行约 230 米，进出都方便权衡：属住宅区，请保持安静、不打扰居民；可逛范围有限，适合作为散步中的一段而非唯一目的地无锡惠山老街亮点：原「五里香塍」古道一段，保留江南民居老屋，有泥人店铺和本地生活气息；全天开放推荐理由：街本身免费通行，可以只走街不进收费的惠山古镇景区；地铁 4 号线惠山古镇站步行约 300 米，随时能撤权衡：靠近景区入口，白天游客相对多；想「看本地人」建议走街的居民段而非景区方向巡塘古镇亮点：1913 年建的老镇，三面环水，街市旧制保存完好，游客少、安静原始推荐理由：全天开放、无门票，是最「不像景点」的一个，适合慢慢走、随时折返；地铁 4 号线博览中心站步行约 400 米权衡：位置偏南（滨湖区），离老城中心较远，单程地铁时间要留足；街上店铺不多，正好符合不消费的需求一条「随时可结束」的散步方案（约 2–3 小时，全程免费）主线：三阳广场 → 城中公园 → 老城街巷 → 南禅寺/南长街外围 → 地铁撤起点：地铁 1/2 号线三阳广场站出站（市中心，任何方向都方便）第 1 段（约 20 分钟）：步行至城中公园，绕园一圈，看本地人晨练、下棋、喝茶聊天第 2 段（约 30 分钟）：从公园往南穿崇安寺—南市桥巷一带的居民街巷，走街串巷看老城日常第 3 段（约 40 分钟）：继续南行到南禅寺 / 南长街外围，只走街、不进店、不坐游船收尾：南禅寺站（1 号线/5 号线）或南长街站（5 号线）直接进站离开「随时结束」的三个撤离点（任一段走累了就近进站）：三阳广场站（1/2 号线）— 起点东林广场站（2 号线）— 城中公园东侧约 300 米南禅寺站（1/5 号线）— 南段几点实用提醒全程为公共街道与免费公园，无需任何消费；若想休息，公园长椅、街边石阶即可建议避开早晚高峰与周末午后的人流；工作日上午最接近「本地人日常」的状态无锡 11 月底天气偏凉，沿河段风大，注意保暖以上为散步建议，非预订类信息；飞猪不提供实时人流与店铺营业数据，出行前可再确认开放情况总结城中公园 + 南市桥巷 + 老城街巷这条线最符合你的诉求：免费、全天开放、地铁站点密集、可任意段落收尾，且是市民生活场景而非景区。若想更安静、更「不像游客」，可换成巡塘古镇，代价是要多花地铁时间。"
+      }
+    ],
+    "visible_link_groups": [
+      {
+        "href": "http://dpurl.cn/GOHv0s2z",
+        "title": "**南长街**",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "http://dpurl.cn/q9mnGndz",
+        "title": "**无锡惠山古镇景区**",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "http://dpurl.cn/q9mnGndz",
+        "title": "【成人】门票 ¥70",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "http://dpurl.cn/GOHv0s2z",
+        "title": "dpurl.cn ↗",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "http://dpurl.cn/q9mnGndz",
+        "title": "dpurl.cn ↗",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0VLrxJ",
+        "title": "城中公园",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2XrI8T",
+        "title": "南市桥巷小区",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0MRq2a",
+        "title": "无锡惠山老街",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F117ONV",
+        "title": "巡塘古镇",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0VLrxJ",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2XrI8T",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0MRq2a",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F117ONV",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "supplier",
+      "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0VLrxJ",
+      "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=64670&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_64670&_projVer=1.0.4",
+      "title": "",
+      "captured_at": "2026-11-29T07:51:08.323Z",
+      "visible_head": "",
+      "visible_tail": "",
+      "visible_length": 0,
+      "omitted_chars": 0,
+      "viewport_image": "G05-1-link-1.jpg"
+    }
+  }
+]

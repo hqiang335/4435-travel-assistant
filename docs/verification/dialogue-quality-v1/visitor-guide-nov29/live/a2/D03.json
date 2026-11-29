@@ -1,0 +1,655 @@
+[
+  {
+    "case": "D03",
+    "sent": "2026-11-29T08:06:10.745Z",
+    "settled": "2026-11-29T08:06:41.488Z",
+    "elapsed_ms": 30001,
+    "task": {
+      "response_focus": "other",
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "成都",
+      "answer_kind": "dishes",
+      "topics": [
+        "代表性茶饮与点心推荐",
+        "人均50元是否够用"
+      ],
+      "requested_count": null,
+      "intent": "place",
+      "day": 1,
+      "anchor": "鹤鸣茶社",
+      "kinds": [],
+      "scope": "inside",
+      "keyword": "",
+      "budget": 50,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "new_place": null,
+      "first_stop": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "第一次来成都，想和外婆在鹤鸣茶社坐下来体验喝茶，点什么最有代表性？一个人50元够不够？"
+    },
+    "evidence": {
+      "version": "research-evidence/1.4.0",
+      "claims": 26,
+      "gaps": [
+        {
+          "topic": "dishes",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-11k8ai7",
+            "claim-1h17hkh",
+            "claim-10qpxsq",
+            "claim-d2ybdz"
+          ]
+        }
+      ],
+      "excluded_count": 0
+    },
+    "research": {
+      "sources": [],
+      "research_reason": "basis_verification",
+      "errors": [
+        {
+          "stage": "web",
+          "code": "no_matching_content"
+        }
+      ]
+    },
+    "writer": {
+      "role": "researcher",
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "model_calls": 2,
+      "composition_calls": 1,
+      "draft_cache_hit": false,
+      "syntax_repaired": false,
+      "usage": {
+        "prompt_tokens": 4527,
+        "completion_tokens": 541,
+        "total_tokens": 5068,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 2479
+      },
+      "milliseconds": 9784,
+      "composition_milliseconds": 4144,
+      "review": {
+        "version": "answer-evidence-review/2.0.0",
+        "needed": true,
+        "reasons": [
+          "service_availability",
+          "decision_sensitive_claims",
+          "constraint_sensitive_claims"
+        ],
+        "model_calls": 1,
+        "milliseconds": 5639,
+        "reviewed_paragraphs": 4,
+        "total_paragraphs": 4,
+        "edited_paragraphs": 4,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "validation_failures": [],
+        "usage": {
+          "prompt_tokens": 3423,
+          "completion_tokens": 1142,
+          "total_tokens": 4565,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 2527
+        }
+      },
+      "official_checks": [],
+      "material_selection": {
+        "total": 26,
+        "selected": 15,
+        "irrelevant": 4,
+        "expired": 0
+      },
+      "skill_version": "travel-skills/1.12.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "draft_cache_hit": false,
+          "syntax_repaired": false,
+          "usage": {
+            "prompt_tokens": 4527,
+            "completion_tokens": 541,
+            "total_tokens": 5068,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 2479
+          },
+          "milliseconds": 9784,
+          "composition_milliseconds": 4144,
+          "review": {
+            "version": "answer-evidence-review/2.0.0",
+            "needed": true,
+            "reasons": [
+              "service_availability",
+              "decision_sensitive_claims",
+              "constraint_sensitive_claims"
+            ],
+            "model_calls": 1,
+            "milliseconds": 5639,
+            "reviewed_paragraphs": 4,
+            "total_paragraphs": 4,
+            "edited_paragraphs": 4,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "validation_failures": [],
+            "usage": {
+              "prompt_tokens": 3423,
+              "completion_tokens": 1142,
+              "total_tokens": 4565,
+              "prompt_tokens_details": {
+                "cached_tokens": 896
+              },
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 2527
+            }
+          },
+          "official_checks": [],
+          "material_selection": {
+            "total": 26,
+            "selected": 15,
+            "irrelevant": 4,
+            "expired": 0
+          },
+          "skill_version": "travel-skills/1.12.0"
+        }
+      ]
+    },
+    "phases": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 0,
+        "milliseconds": 11221,
+        "status": "ok",
+        "providers": [
+          "meituan"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 11223,
+        "milliseconds": 3,
+        "status": "ok"
+      },
+      {
+        "phase": "complementary_supplier",
+        "start_ms": 11227,
+        "milliseconds": 6821,
+        "status": "ok",
+        "provider": "flyai",
+        "reason": "missing_applicable_content"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 18048,
+        "milliseconds": 3,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 18385,
+        "milliseconds": 427,
+        "status": "ok",
+        "reason": "basis_verification",
+        "topics": [
+          "dishes"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 18813,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 18814,
+        "milliseconds": 9785,
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "id": "amap-place",
+        "label": "鹤鸣茶社 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B0FFH4YYGC&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "teahouse-report",
+        "label": "游青春成都，巴适！",
+        "url": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+        "kind": "curated_source"
+      },
+      {
+        "id": "teahouse-archive",
+        "label": "成都老茶馆档案里的鹤鸣茶社",
+        "url": "https://www.saac.gov.cn/daj/c100254/202507/0ee9aaebb1bd43b689356beb31f1a56a.shtml",
+        "kind": "curated_source"
+      },
+      {
+        "id": "record-meituan-1a23bal",
+        "label": "美团生成资料",
+        "url": null,
+        "kind": "supplier_record"
+      },
+      {
+        "id": "record-flyai-1a864vb",
+        "label": "飞猪生成资料",
+        "url": null,
+        "kind": "supplier_record"
+      }
+    ],
+    "question": "第一次来，想和外婆坐下来体验成都喝茶。点什么最有代表性？一个人50元够不够？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "鹤鸣茶社",
+    "text": "按目前线索估算，两个人、每人50元的预算，在鹤鸣茶社坐下来喝盖碗茶大致在预算范围内，但门店当前价格尚未确认。 有线索提到普通素茶或盖碗茶单杯通常在20–35元，若双人点两杯再加一份瓜子、花生类小食，人均50元有机会控制在预算内；但这不是门店当前价目表，到店前可先问清茶价和小食价格，再决定怎么点。[4]\n\n点什么最有代表性\n盖碗茶（如茉莉花茶、竹叶青一类）：这是老茶馆常见的点法，配瓜子、花生等小食，可作为一般性参考；具体有哪些茶、是否供应，到店看菜单或问服务员比较稳妥。[5][4]\n给外婆可以这样点：两人可以各点一杯盖碗茶，先问有没有茉莉花茶或竹叶青这类常见茶，再合点一份瓜子、花生；不必追求名贵茶，坐下来续水、聊天，才是体验重点。\n\n鹤鸣茶社的竹椅、白瓷盖碗和露天茶座氛围，是这趟体验的核心，适合带长辈慢慢坐。[2] 想清静些，可避开正午和周末下午高峰，优先找树荫或荷塘附近的矮桌；如果外婆腿脚不便，进门前可先问工作人员有没有更平坦、好走的座位。\n\n这里菜单和即时价格尚未经门店官方确认，\"人均50元够\"只是按现有线索估算的参考，不是结账保证。[4][5]",
+    "links": [
+      {
+        "title": "查看依据 2：游青春成都，巴适！",
+        "href": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在核对门店与景点资料",
+      "正在核对门店与景点资料",
+      "正在核对相关规则与门店资料",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "suppliers": [
+      {
+        "provider": "meituan",
+        "tool": "consult",
+        "item_count": 0,
+        "status": "ok",
+        "requests": 1
+      },
+      {
+        "provider": "flyai",
+        "tool": "consult",
+        "item_count": 0,
+        "status": "ok",
+        "requests": 1
+      }
+    ],
+    "routing": {
+      "version": "supplier-routing/2.1.1",
+      "strategy": "domain",
+      "domain": "food",
+      "required_topics": [
+        "dishes",
+        "activities"
+      ],
+      "initial_providers": [
+        "meituan"
+      ],
+      "secondary_provider": "flyai",
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": "flyai",
+        "reason": "missing_applicable_content",
+        "topics": [
+          "dishes"
+        ],
+        "status": "queried",
+        "added_claims": 8
+      }
+    },
+    "gaps": [
+      {
+        "topic": "dishes",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "provider": "meituan"
+      },
+      {
+        "type": "supplier_advice",
+        "provider": "flyai"
+      }
+    ],
+    "usage": {
+      "input_tokens": 12469,
+      "output_tokens": 1864,
+      "cache_hit_tokens": 5760,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "provider_calls": 0,
+      "web_calls": 1,
+      "supplier_calls": 2
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1392,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2920,
+          "completion_tokens": 176,
+          "total_tokens": 3096,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 488
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "place",
+        "scope": "inside",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": "鹤鸣茶社",
+        "kinds": [],
+        "requested_count": null,
+        "single_adult_admission": false
+      },
+      {
+        "stage": "map_read",
+        "state": "detail_receipt",
+        "path": "/v5/place/detail",
+        "params": {
+          "id": "B0FFH4YYGC"
+        }
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "成都",
+          "scope": "place",
+          "topics": [
+            "代表性茶饮与点心推荐",
+            "人均50元是否够用"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 11221
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "成都",
+          "scope": "place",
+          "topics": [
+            "dishes"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 6821
+      },
+      {
+        "phase": "complementary_supplier",
+        "start_ms": 11227,
+        "milliseconds": 6821,
+        "status": "ok",
+        "provider": "flyai",
+        "reason": "missing_applicable_content"
+      },
+      {
+        "role": "research_editor",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 333,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1599,
+          "completion_tokens": 5,
+          "total_tokens": 1604,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 1215
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 388
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "成都市 鹤鸣茶社 官方 第一次来，想和外婆坐下来体验成都喝茶。点什么最有代表性？一个人50元够不够？",
+        "status": "ok",
+        "count_returned": 5
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 4142,
+        "first_token_ms": 215,
+        "usage": {
+          "prompt_tokens": 4527,
+          "completion_tokens": 541,
+          "total_tokens": 5068,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 2479
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 5636,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3423,
+          "completion_tokens": 1142,
+          "total_tokens": 4565,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 2527
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      }
+    ],
+    "error": null,
+    "ui_map": [
+      {
+        "at": "2026-11-29T08:06:10.318Z",
+        "path": "/api/places/search",
+        "params": {
+          "city": "成都",
+          "q": "鹤鸣茶社"
+        },
+        "status": 200,
+        "ids": [
+          "B0FFH4YYGC",
+          "B0L0OCJQ9O",
+          "B0LKKNM1UV",
+          "B0H0JDU72S",
+          "B0MUPHDV44"
+        ]
+      },
+      {
+        "at": "2026-11-29T08:06:10.929Z",
+        "path": "/api/places/detail",
+        "params": {
+          "city": "成都",
+          "id": "B0FFH4YYGC"
+        },
+        "status": 200,
+        "ids": [
+          "B0FFH4YYGC"
+        ]
+      }
+    ],
+    "destinations": [
+      {
+        "origin": "body",
+        "href": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+        "destination": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+        "title": "游青春成都，巴适！",
+        "captured_at": "2026-11-29T08:06:42.289Z",
+        "visible_head": "日报\n周报\n杂志\n\n第12版:旅游天地\n\n本版新闻\n\n·游青春成都，巴适！\n·脆李结“金果” 民宿聚人气\n·游乡土中国，有了新选择\n·责编：尹 婕　邮箱：rmrbyinjie163.com\n\n人民日报海外版 2023年08月02日 星期三\n\n01版：要闻\n02版：要闻\n03版：要闻·财经\n04版：要闻·台港澳\n05版：焦点关注\n06版：华侨华人\n07版：文化万象\n08版：网络世界\n09版：健康中国\n10版：海归创业\n11版：神州速览\n12版：旅游天地\n返回目录   放大缩小全文复制   \n下一篇\n游青春成都，巴适！\n\n本报记者 尹 婕\n《 人民日报海外版 》（ 2023年08月02日   第 12 版）\n\n\n\n\n　　在四川省成都市天府新区西部（成都）科学城，鹿溪河流域一处滞洪洼地变身为综合性生态湖区兴隆湖。\n　　邱海鹰摄\n\n\n\n\n　　“大运号——成都都市圈旅游主题列车”上，小朋友拿着大熊猫文创产品。\n　　胡志强摄（人民图片）\n\n\n\n\n　　人们在成都铁像寺水街的陈锦茶铺喝茶。\n　　新华社记者 沈伯韩摄\n\n\n\n\n　　成都天府国际机场内，抵蓉的巴西代表团成员在等候行李时拍摄机场内的大运会吉祥物“蓉宝”装饰。\n　　新华社记者 胥冰洁摄\n\n　　7月28日晚，第31届世界大学生夏季运动会开幕式在四川省成都市举行，贯穿其中的巴蜀文化令人印象深刻，也让成都广受关注。这座城市既是千年古城、国家历史文化名城，也是青春之城、活力之城。据第七次全国人口普查数据，成都14至45岁青年人口数量占常住人口的45.87%。\n\n　　乘着大运会的东风，成都成为近期热门旅游目的地。途牛旅游网数据显示，7月到四川旅游的游客人数同比增长127%。去成都大熊猫繁育研究基地看“花花”、在成都街头茶馆品茶休闲、逛公园感受公园城市的魅力……旅游成为人们欣赏巴蜀风光、感受成都发展成果、体验川式休闲生活的重要途径。\n\n　　去“大美之城”赏绿\n\n　　每年暑期，成都游客张先生一家都要前往川西竹海避暑。川西竹海景区位于成都市邛崃市平乐古镇，景区内竹林茂密，空气清新，素有“天然氧吧”的美誉，是受成都市区游客喜爱的避暑胜地。\n\n　　北京游客詹书怀则是为了一睹“窗含西岭千秋雪”的风光而赴成都。“这两年我常看到新闻报道，因为生态环境变好，杜甫诗中的景象得以重现，我很想实地看一看。”在当地朋友的带领下，詹书怀登上一座高楼的顶层，用相机拍下雪山美景。朋友口中“推窗见绿景，阳台望雪山，朋友圈晒日出”的日常生活，让他羡慕不已。在成都的几天，詹书怀还登上龙泉山，夜游锦江，成都的“绿”给他留下了深刻印象。在成都大大小小的公园里，他和本地市民一道，散步、骑行、跑步，感受城市生活的新风尚。5月初，2022—2023年度“中国美好生活城市”榜单揭晓，成都入选十大“大美之城”，公园绿地这一“美好生活指数”广受赞誉。\n\n　　成都既有高山，也有平原和丘陵，气候复杂多变，造就了多样化生态环境，也催生了观雪山、露营赏星空、绿道骑游等旅游项目。日前，在成都大运会城市宣传系列新闻发布会（第14场）“绿色成都——建设践行新发展理念的公园城市示范区”专场上，成都市气象局相关负责人介绍，成都在全国首次提出观雪山气象指数，推出赏雪、露营、骑行等系列旅游气象指数，不断满足人民群众美好生活需求。\n\n　　来蓉品“川味”文化\n\n　　大运会的举办增强了成都旅游的吸引力。飞猪数据显示，大运会期间成都进出港的国内机票预订量同比去年增长约2倍，火车票预订量同比去年增长超5倍。多家在线旅游平台的数据显示，从景区景点的搜索和预订量看，成都大熊猫繁育研究基地、杜甫草堂、都江堰、金沙遗址博物馆、青城山、武侯祠、欢乐谷、动物园等成为外地游客游览的热门景区景点。\n\n　　除了去这些景点，“文化游”也成为大运会期间成都旅游的热门选择。\n\n　　大运会的吉祥物“蓉宝”是最受欢迎的文创“主角”：变脸“蓉宝”摆件、“蓉宝”钥匙扣、“蓉宝”公仔……连日来，成都博物馆的文创店内，“蓉宝”相关文创产品受到游客追捧。据了解，“蓉宝”的设计呈现出巴蜀文化魅力。例如，“蓉宝”面部构思参考了川剧的脸谱样式，它的耳朵、眼睛、尾巴呈火焰形态，融入了成都的烟火气息。\n\n　　7月20日，东华门遗址公园外场遗址区正式对外开放。东华门遗址位于成都老城的核心区域，在此发现了秦汉至明清2300年的历代文化遗存。在这里，游客可以了解成都的城市积淀，它将成为成都的又一张文化名片。\n\n　　正在成都旅游的江苏游客潘新星将观看《花重锦官城》作为一项重要内容。潘新星热衷文化游，已多次到访成都，这一次“专为看剧而来”。“花重锦官城，来了都是成都人！”《花重锦官城》是一部以成都文化底蕴和历史传承为背景的旅游演艺，通过华丽的舞台效果、精湛的表演和生动的故事情节，带领观众穿越千年，了解成都名胜古迹，亲历南丝绸之路，体验川剧蜀锦等非遗文化，让观众感受“安逸、文明、包容、进取”的成都文化特色。\n\n　　体验本地“慢生活”\n\n　　诗人梁平在《在成都吃茶》一文中写道：“满城铺天盖地的茶肆、茶馆、茶坊、茶楼，琳琅满目的茶品、茶道……选择一家沏上一壶，多至十几人、少则几人、甚至两人世界、甚至独处，几乎没有你不合适的地方。”\n\n　　茶馆算得上成都的一张特色名片。“头上晴天少，眼前茶馆多”。从这句俗语中可见成都人对喝茶的热爱。\n\n　　7月的最后一个周末，金瑾约上同事来了一场“说走就走”的旅行，从北京飞抵成都，位于成都人民公园里的鹤鸣茶社是她们的第一站。“很多成都旅游攻略都提及鹤鸣茶社，我一直很想去那里体验成都的‘慢生活’。”金瑾说，坐在竹椅子上，面前摆着白瓷盖碗茶，身边有人“摆龙门阵”，不时有掏耳朵的手艺人在身旁茶座间穿行。“在这里待上一整天，‘巴适得板’！”\n\n　　如今，有百年历史的鹤鸣茶社已成为受年轻人青睐的网红打卡地",
+        "visible_tail": "。入夜，可以逛锦里古街，看川剧变脸表演；可以乘游船沿锦江看城市夜景；或是去宽窄巷子品特色小吃……这些夜间消费新业态、新场景，成为人们感受成都城市活力的重要途径。\n\n　　\n\n　　“迎大运·游公园”（链接）\n\n　　日前，第31届世界大学生夏季运动会在成都拉开帷幕。成都向世界呈现生动美好的公园城市形象，再现杜甫笔下“花重锦官城”的动人意境。本次大运会开幕式所在地东安湖片区是成都公园城市建设的重要片区之一。成都市规划和自然资源局相关负责人介绍，片区围绕东安湖布局体育公园、公共服务、休闲娱乐等功能，合理控制建筑高度、预留望山观水廊道，营造出大疏大密、开合有致的空间形态，勾勒出滨湖观山、起伏有序、层次丰富的公园城市形态。\n\n　　五年来，成都新建各类公园110个、新增公园面积2.4万亩。截至目前，全市各类公园数量超过1500个。这些公园是赏景休闲的好去处，也是了解和感受成都文化的重要窗口。\n\n　　“迎大运·游公园”，成都市公园城市建设管理局日前正式推出四条“消夏”路线，主题涵盖“赏荷观花”“文化之旅”“活力之行”“成都风味”。\n\n　　“赏荷观花”线路：\n\n　　人民公园—文化公园—百花潭公园—望江楼公园—成都植物园—兴隆湖生态公园—凤凰湖公园。\n\n　　“文化之旅”线路：\n\n　　驿马河公园—棠湖公园—彭州园—罨画池公园—成飞公园—简阳市天星公园—邛窑遗址公园。\n\n　　“活力之行”线路：\n\n　　东安湖公园—凤凰山公园—鳌山公园—熊猫体育公园—崇州体育公园—北湖生态公园。\n\n　　“成都风味”线路：\n\n　　动物园—成都大熊猫繁育研究基地—成都露天音乐公园—天府艺术公园—红石涵养湿地—白鹤滩国家湿地公园。\n\n人 民 网 版 权 所 有 ，未 经 书 面 授 权 禁 止 使 用\nCopyright © 1997-2023 by www.people.com.cn all rights reserved",
+        "visible_length": 3376,
+        "omitted_chars": 176,
+        "viewport_image": "D03-1-link-1.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B0FFH4YYGC&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B0FFH4YYGC/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T08:06:43.585Z",
+        "visible_head": "亲，滑动下方滑块，我们马上回来哦\n\n点我反馈 >\n\n© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 71,
+        "omitted_chars": 0,
+        "viewport_image": "D03-1-link-2.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://www.saac.gov.cn/daj/c100254/202507/0ee9aaebb1bd43b689356beb31f1a56a.shtml",
+        "destination": "https://www.saac.gov.cn/daj/c100254/202507/0ee9aaebb1bd43b689356beb31f1a56a.shtml",
+        "title": "\n            四川成都 做好“成都老茶馆档案”活化利用“后半篇文章”\n            -\n            中华人民共和国国家档案局\n        ",
+        "captured_at": "2026-11-29T08:06:45.604Z",
+        "visible_head": "首页\n机构概况\n新闻动态\n工作动态\n法规标准库\n政务服务\n工作动态\n四川成都 做好“成都老茶馆档案”活化利用“后半篇文章”\n2025年07月16日 来源：\n\n近日，“成都老茶馆档案”入选《世界记忆亚太地区名录》一周年纪念封正式发行。该纪念封正面选用3件特色档案，分别为1924年养园茶社拟具的铜圆兑现券样式、1941年鹤鸣茶社的商业登记呈请书以及1942年成都市茶社商业同业公会造具评定茶价表。从中可窥见1903年至1949年成都老茶馆经营管理的历史轨迹，是成都老茶馆与城市发展互融共进、与市民生活同向共生的真实见证。\n\n自去年“成都老茶馆档案”入选《世界记忆亚太地区名录》以来，为做好入选的“后半篇文章”，市档案馆持续加大研究和宣传力度，打出一系列“组合拳”。\n\n联合四川国际茶业博览会主办方精心策划，在成都国际会展中心举办“成都老茶馆档案文献——中国茶文明学术研讨会”。来自中国人民大学、四川大学、澳门大学等高校的历史文化学者分享了对茶馆文化的研究成果，并展开热烈讨论。新华社、人民网、《四川日报》等40多家权威媒体进行报道，在国内外引起广泛关注。\n\n将《茶肆春秋：成都老茶馆档案精编》新书发布会放在四川国际茶业博览会开幕式环节，这也是茶博会历史上的首次新书发布会。编研团队进行现场分享，特邀嘉宾也对老茶馆档案文献价值进行了深入阐述，积极推动茶馆文化保护、传承与创新。该书甫一出版，便受到国际茶文化传播者、院校研究人员、编史修志人员、收藏家协会会员的热烈追捧。\n\n用活《档案资政参考》周报平台，向市领导报送《成都老茶馆档案中的时代与家国》《专家谈：老茶馆档案和成都城市名片》《激活历史文化价值，擦亮茶馆文化名片》等系列资政文章，充分阐释了“成都老茶馆档案”的时代价值、入选的重大意义等，获得市领导和多个部门肯定支持。\n\n围绕老茶馆档案的研究课题“世界记忆中的成都老茶馆档案研究与开发”“记忆之场理论下的民国时期成都茶馆研究”等获2024年度成都市哲学社会科学规划项目立项，“成都老茶馆档案文献整理研究集成”项目入选四川省2024—2025年重点图书出版规划项目，“档案文献遗产‘活化’模式研究”入选2025年国家档案局科技项目计划。\n\n在公共空间开展“读、听、探、品”系列宣传活动，邀请知名学者、茶馆业主拍摄短视频讲述老茶馆故事。制作网游线上体验老茶馆，全网传播量超4300万次。联合四川省图书馆举办“千年茶史蜀韵茗香——典籍里的川茶故事”大型展览。与《天府广记》杂志共同策办“成都老茶馆记忆”专题。国家重点档案保护与开发项目“成都老茶馆档案文献展览”预计今年9月正式开展。\n\nCopyright © 2007 www.saac.gov.cn 版权所有：国家档案局中央档案馆\n\n技术维护：国家档案局　经营许可证号：京ICP备05058328号　地址：北京市西城区阜成门外大街29号　邮编：100037\n\n ",
+        "visible_tail": "",
+        "visible_length": 1205,
+        "omitted_chars": 0,
+        "viewport_image": "D03-1-link-3.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F43aDkT",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=209542004&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_209542004&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T08:06:46.387Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "D03-1-link-4.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [
+      {
+        "id": "record-meituan-1a23bal",
+        "opened": true,
+        "provider": "查看美团提供的建议",
+        "text": "带外婆去成都人民公园的**鹤鸣茶社**体验老成都的慢生活非常合适！一个人**50元预算是足够的**，点一杯经典盖碗茶加一份小点心就能舒舒服服坐一下午。\n\n**代表性茶饮推荐**：\n- **茉莉花茶（盖碗茶）**：成都最经典、最具代表性的茶饮，香气浓郁，是体验老成都茶馆文化的必点之选。\n- **碧螺春 / 竹叶青**：如果喜欢清香型绿茶，这两款也是当地非常受欢迎的特色名茶。\n- **蒙顶甘露 / 蒙顶黄芽**：四川本土历史悠久的传统名茶，口感醇厚回甘。\n\n**特色小吃与点心**：\n- 茶社内或门口小卖部通常提供**瓜子、花生、爆米花**等经典茶食，也可以搭配**叶儿粑、三大炮、桂花糕**等川味传统小吃。\n\n**50元预算是否够用**：\n- **完全够用**。目前鹤鸣茶社素茶/盖碗茶单杯价格通常在20-35元左右，50元足够点1-2杯茶，再搭配一份小点心，人均50元即可轻松享受惬意的喝茶时光。\n\n**体验与点单建议**：\n- **选座技巧**：建议尽量避开正午和周末下午的高峰期，选择靠近荷塘或树荫下的竹椅矮桌，环境更清幽舒适，适合陪外婆聊天休息。\n- **添茶服务**：成都茶馆讲究“茶博士”高冲低斟，茶水喝到一半时招手即可续水，无需担心不够喝。\n\n🔍 **小贴士**：温馨提示：以上茶饮与价格信息来源于网络公开数据，仅供参考，具体请以茶社现场实际供应为准。如果外婆腿脚不便，建议提前在门口咨询是否有轮椅或平坦无障碍的座位哦～\n\n</answer>"
+      },
+      {
+        "id": "record-flyai-1a864vb",
+        "opened": true,
+        "provider": "查看飞猪提供的建议",
+        "text": "基于飞猪搜索结果，我找到了你提到的这家茶馆，但**飞猪数据中没有它的菜单、茶品价格或消费信息**，所以\"点什么最有代表性\"\"50元够不够\"没法用平台数据给你确切答案——下面区分说明。\n\n**[鹤鸣茶社](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F43aDkT)**\n- **亮点**：位于人民公园内（青羊区祠堂街9号），有近百年历史的老茶馆，特色标签为\"有年头的茶馆\"；适合坐下慢慢喝茶、消磨时间，也是本地人夏日纳凉的去处\n- **推荐理由**：与\"和外婆坐下来体验成都喝茶\"的诉求高度契合——老茶馆氛围、公园环境，走路节奏慢，适合长辈\n- **交通**：人民公园地铁站B口步行约330米；附近天府广场地铁站（1号线、2号线）直线约0.5公里\n- **需权衡**：飞猪数据里营业信息、游览建议、评价均为\"暂无\"，无法核实营业时段、是否需要排队、有无最低消费\n\n**关于\"点什么最有代表性\"**\n飞猪平台没有该茶馆的菜品/茶单数据，我不能凭平台资料列出具体茶品或价格。作为一般性建议（非飞猪数据，仅供参考）：成都老茶馆常见的是盖碗茶（如茉莉花茶、竹叶青一类），配瓜子、花生等小食，续水通常免费。具体以到店菜单为准。\n\n**关于\"一个人50元够不够\"**\n飞猪无价格数据，无法确认。老茶馆通常消费不高，50元/人一般能覆盖一壶盖碗茶加简单小食，但这是经验判断而非平台报价，建议到店看价目表或提前电话确认。\n\n**小提示**：12月1日成都偏湿冷，公园露天座位可能较凉，可优先选室内或背风位置，给外婆备件外套；公园茶馆周末/节假日人多，尽量避开高峰时段。\n\n如需，我可以再帮你查人民公园附近适合长辈的酒店或其他景点。"
+      }
+    ],
+    "visible_link_groups": [
+      {
+        "href": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+        "title": "查看依据 2：游青春成都，巴适！",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B0FFH4YYGC&src=manxing&callnative=0",
+        "title": "[1] 鹤鸣茶社 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+        "title": "[2] 游青春成都，巴适！",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://www.saac.gov.cn/daj/c100254/202507/0ee9aaebb1bd43b689356beb31f1a56a.shtml",
+        "title": "[3] 成都老茶馆档案里的鹤鸣茶社",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F43aDkT",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "body",
+      "href": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+      "destination": "https://paper.people.com.cn/rmrbhwb/html/2023-08/02/content_26009015.htm",
+      "title": "游青春成都，巴适！",
+      "captured_at": "2026-11-29T08:06:42.289Z",
+      "visible_head": "日报\n周报\n杂志\n\n第12版:旅游天地\n\n本版新闻\n\n·游青春成都，巴适！\n·脆李结“金果” 民宿聚人气\n·游乡土中国，有了新选择\n·责编：尹 婕　邮箱：rmrbyinjie163.com\n\n人民日报海外版 2023年08月02日 星期三\n\n01版：要闻\n02版：要闻\n03版：要闻·财经\n04版：要闻·台港澳\n05版：焦点关注\n06版：华侨华人\n07版：文化万象\n08版：网络世界\n09版：健康中国\n10版：海归创业\n11版：神州速览\n12版：旅游天地\n返回目录   放大缩小全文复制   \n下一篇\n游青春成都，巴适！\n\n本报记者 尹 婕\n《 人民日报海外版 》（ 2023年08月02日   第 12 版）\n\n\n\n\n　　在四川省成都市天府新区西部（成都）科学城，鹿溪河流域一处滞洪洼地变身为综合性生态湖区兴隆湖。\n　　邱海鹰摄\n\n\n\n\n　　“大运号——成都都市圈旅游主题列车”上，小朋友拿着大熊猫文创产品。\n　　胡志强摄（人民图片）\n\n\n\n\n　　人们在成都铁像寺水街的陈锦茶铺喝茶。\n　　新华社记者 沈伯韩摄\n\n\n\n\n　　成都天府国际机场内，抵蓉的巴西代表团成员在等候行李时拍摄机场内的大运会吉祥物“蓉宝”装饰。\n　　新华社记者 胥冰洁摄\n\n　　7月28日晚，第31届世界大学生夏季运动会开幕式在四川省成都市举行，贯穿其中的巴蜀文化令人印象深刻，也让成都广受关注。这座城市既是千年古城、国家历史文化名城，也是青春之城、活力之城。据第七次全国人口普查数据，成都14至45岁青年人口数量占常住人口的45.87%。\n\n　　乘着大运会的东风，成都成为近期热门旅游目的地。途牛旅游网数据显示，7月到四川旅游的游客人数同比增长127%。去成都大熊猫繁育研究基地看“花花”、在成都街头茶馆品茶休闲、逛公园感受公园城市的魅力……旅游成为人们欣赏巴蜀风光、感受成都发展成果、体验川式休闲生活的重要途径。\n\n　　去“大美之城”赏绿\n\n　　每年暑期，成都游客张先生一家都要前往川西竹海避暑。川西竹海景区位于成都市邛崃市平乐古镇，景区内竹林茂密，空气清新，素有“天然氧吧”的美誉，是受成都市区游客喜爱的避暑胜地。\n\n　　北京游客詹书怀则是为了一睹“窗含西岭千秋雪”的风光而赴成都。“这两年我常看到新闻报道，因为生态环境变好，杜甫诗中的景象得以重现，我很想实地看一看。”在当地朋友的带领下，詹书怀登上一座高楼的顶层，用相机拍下雪山美景。朋友口中“推窗见绿景，阳台望雪山，朋友圈晒日出”的日常生活，让他羡慕不已。在成都的几天，詹书怀还登上龙泉山，夜游锦江，成都的“绿”给他留下了深刻印象。在成都大大小小的公园里，他和本地市民一道，散步、骑行、跑步，感受城市生活的新风尚。5月初，2022—2023年度“中国美好生活城市”榜单揭晓，成都入选十大“大美之城”，公园绿地这一“美好生活指数”广受赞誉。\n\n　　成都既有高山，也有平原和丘陵，气候复杂多变，造就了多样化生态环境，也催生了观雪山、露营赏星空、绿道骑游等旅游项目。日前，在成都大运会城市宣传系列新闻发布会（第14场）“绿色成都——建设践行新发展理念的公园城市示范区”专场上，成都市气象局相关负责人介绍，成都在全国首次提出观雪山气象指数，推出赏雪、露营、骑行等系列旅游气象指数，不断满足人民群众美好生活需求。\n\n　　来蓉品“川味”文化\n\n　　大运会的举办增强了成都旅游的吸引力。飞猪数据显示，大运会期间成都进出港的国内机票预订量同比去年增长约2倍，火车票预订量同比去年增长超5倍。多家在线旅游平台的数据显示，从景区景点的搜索和预订量看，成都大熊猫繁育研究基地、杜甫草堂、都江堰、金沙遗址博物馆、青城山、武侯祠、欢乐谷、动物园等成为外地游客游览的热门景区景点。\n\n　　除了去这些景点，“文化游”也成为大运会期间成都旅游的热门选择。\n\n　　大运会的吉祥物“蓉宝”是最受欢迎的文创“主角”：变脸“蓉宝”摆件、“蓉宝”钥匙扣、“蓉宝”公仔……连日来，成都博物馆的文创店内，“蓉宝”相关文创产品受到游客追捧。据了解，“蓉宝”的设计呈现出巴蜀文化魅力。例如，“蓉宝”面部构思参考了川剧的脸谱样式，它的耳朵、眼睛、尾巴呈火焰形态，融入了成都的烟火气息。\n\n　　7月20日，东华门遗址公园外场遗址区正式对外开放。东华门遗址位于成都老城的核心区域，在此发现了秦汉至明清2300年的历代文化遗存。在这里，游客可以了解成都的城市积淀，它将成为成都的又一张文化名片。\n\n　　正在成都旅游的江苏游客潘新星将观看《花重锦官城》作为一项重要内容。潘新星热衷文化游，已多次到访成都，这一次“专为看剧而来”。“花重锦官城，来了都是成都人！”《花重锦官城》是一部以成都文化底蕴和历史传承为背景的旅游演艺，通过华丽的舞台效果、精湛的表演和生动的故事情节，带领观众穿越千年，了解成都名胜古迹，亲历南丝绸之路，体验川剧蜀锦等非遗文化，让观众感受“安逸、文明、包容、进取”的成都文化特色。\n\n　　体验本地“慢生活”\n\n　　诗人梁平在《在成都吃茶》一文中写道：“满城铺天盖地的茶肆、茶馆、茶坊、茶楼，琳琅满目的茶品、茶道……选择一家沏上一壶，多至十几人、少则几人、甚至两人世界、甚至独处，几乎没有你不合适的地方。”\n\n　　茶馆算得上成都的一张特色名片。“头上晴天少，眼前茶馆多”。从这句俗语中可见成都人对喝茶的热爱。\n\n　　7月的最后一个周末，金瑾约上同事来了一场“说走就走”的旅行，从北京飞抵成都，位于成都人民公园里的鹤鸣茶社是她们的第一站。“很多成都旅游攻略都提及鹤鸣茶社，我一直很想去那里体验成都的‘慢生活’。”金瑾说，坐在竹椅子上，面前摆着白瓷盖碗茶，身边有人“摆龙门阵”，不时有掏耳朵的手艺人在身旁茶座间穿行。“在这里待上一整天，‘巴适得板’！”\n\n　　如今，有百年历史的鹤鸣茶社已成为受年轻人青睐的网红打卡地",
+      "visible_tail": "。入夜，可以逛锦里古街，看川剧变脸表演；可以乘游船沿锦江看城市夜景；或是去宽窄巷子品特色小吃……这些夜间消费新业态、新场景，成为人们感受成都城市活力的重要途径。\n\n　　\n\n　　“迎大运·游公园”（链接）\n\n　　日前，第31届世界大学生夏季运动会在成都拉开帷幕。成都向世界呈现生动美好的公园城市形象，再现杜甫笔下“花重锦官城”的动人意境。本次大运会开幕式所在地东安湖片区是成都公园城市建设的重要片区之一。成都市规划和自然资源局相关负责人介绍，片区围绕东安湖布局体育公园、公共服务、休闲娱乐等功能，合理控制建筑高度、预留望山观水廊道，营造出大疏大密、开合有致的空间形态，勾勒出滨湖观山、起伏有序、层次丰富的公园城市形态。\n\n　　五年来，成都新建各类公园110个、新增公园面积2.4万亩。截至目前，全市各类公园数量超过1500个。这些公园是赏景休闲的好去处，也是了解和感受成都文化的重要窗口。\n\n　　“迎大运·游公园”，成都市公园城市建设管理局日前正式推出四条“消夏”路线，主题涵盖“赏荷观花”“文化之旅”“活力之行”“成都风味”。\n\n　　“赏荷观花”线路：\n\n　　人民公园—文化公园—百花潭公园—望江楼公园—成都植物园—兴隆湖生态公园—凤凰湖公园。\n\n　　“文化之旅”线路：\n\n　　驿马河公园—棠湖公园—彭州园—罨画池公园—成飞公园—简阳市天星公园—邛窑遗址公园。\n\n　　“活力之行”线路：\n\n　　东安湖公园—凤凰山公园—鳌山公园—熊猫体育公园—崇州体育公园—北湖生态公园。\n\n　　“成都风味”线路：\n\n　　动物园—成都大熊猫繁育研究基地—成都露天音乐公园—天府艺术公园—红石涵养湿地—白鹤滩国家湿地公园。\n\n人 民 网 版 权 所 有 ，未 经 书 面 授 权 禁 止 使 用\nCopyright © 1997-2023 by www.people.com.cn all rights reserved",
+      "visible_length": 3376,
+      "omitted_chars": 176,
+      "viewport_image": "D03-1-link-1.jpg"
+    }
+  }
+]

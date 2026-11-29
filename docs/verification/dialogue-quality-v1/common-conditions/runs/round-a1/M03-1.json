@@ -1,0 +1,95 @@
+{
+  "case": "M03",
+  "sent": "2026-11-28T14:40:43.817Z",
+  "settled": "2026-11-28T14:40:45.845Z",
+  "elapsed_ms": 1407,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "南京",
+    "answer_kind": "brief",
+    "topics": [],
+    "requested_count": null,
+    "intent": "clarify",
+    "day": 1,
+    "anchor": null,
+    "kinds": [],
+    "scope": "city",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": "这是同行2人、共2天的费用；但需确认“每天每人”的口径：总剩余可花为400元（1200-200应急-480车票-320住宿），若两人两天均摊，平均每天每人100元。是否按此口径回答？",
+    "resolved_question": "计算周末两人南京2天行程中，扣除200元应急、480元往返车票、320元住宿后，吃饭和市内交通每天每人可花多少钱（两天均摊）。"
+  },
+  "research": null,
+  "sources": [],
+  "question": "周末两个人总共1200元，先留200元应急。已付往返车票480元、住宿320元。剩下吃饭和市内交通每天每人能花多少？两天均摊。",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-02",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "南京之旅",
+  "text": "这是同行2人、共2天的费用；但需确认“每天每人”的口径：总剩余可花为400元（1200-200应急-480车票-320住宿），若两人两天均摊，平均每天每人100元。是否按此口径回答？",
+  "links": [],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排"
+  ],
+  "blocks": [],
+  "usage": {
+    "input_tokens": 2095,
+    "output_tokens": 198,
+    "cache_hit_tokens": 1536,
+    "model_calls": 1,
+    "tool_calls": 0,
+    "provider_calls": 0,
+    "web_calls": 0,
+    "supplier_calls": 0
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1404,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2095,
+        "completion_tokens": 198,
+        "total_tokens": 2293,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 559
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "clarify",
+      "scope": "city",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": null,
+      "kinds": [],
+      "requested_count": null,
+      "single_adult_admission": false
+    }
+  ],
+  "error": null,
+  "destinations": []
+}

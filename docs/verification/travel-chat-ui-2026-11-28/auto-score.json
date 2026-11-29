@@ -1,0 +1,206 @@
+[
+  {
+    "case": "beijing",
+    "turn": 1,
+    "q": "票价信息",
+    "answered": true,
+    "facts": [
+      {
+        "expected": "20\\s*元",
+        "found": true
+      },
+      {
+        "expected": "淡季",
+        "found": true
+      }
+    ],
+    "navigation": true,
+    "style": [],
+    "stock": true,
+    "status": "inspect_sources"
+  },
+  {
+    "case": "beijing",
+    "turn": 2,
+    "q": "12月1日联票多少钱？包括什么？",
+    "answered": false,
+    "facts": [
+      {
+        "expected": "50\\s*元",
+        "found": false
+      },
+      {
+        "expected": "佛香阁",
+        "found": false
+      },
+      {
+        "expected": "德和园",
+        "found": false
+      }
+    ],
+    "navigation": false,
+    "style": [],
+    "stock": true,
+    "status": "error"
+  },
+  {
+    "case": "suzhou",
+    "turn": 1,
+    "q": "12月1日去本馆看基本陈列要买门票吗？当天直接去可以吗？",
+    "answered": true,
+    "facts": [
+      {
+        "expected": "免费",
+        "found": false
+      },
+      {
+        "expected": "预约",
+        "found": true
+      }
+    ],
+    "navigation": true,
+    "style": [
+      "已获取的资料",
+      "跨段重复实名预约"
+    ],
+    "stock": true,
+    "status": "incomplete"
+  },
+  {
+    "case": "guangzhou",
+    "turn": 1,
+    "q": "12月1日，长隆野生动物世界和长隆欢乐世界的成人一日票分别多少钱？",
+    "answered": true,
+    "facts": [
+      {
+        "expected": "野生动物世界",
+        "found": true
+      },
+      {
+        "expected": "欢乐世界",
+        "found": true
+      }
+    ],
+    "navigation": true,
+    "style": [],
+    "stock": true,
+    "status": "inspect_sources"
+  },
+  {
+    "case": "nanjing",
+    "turn": 1,
+    "q": "我只去一次，一个成人的普通门票多少钱？",
+    "answered": true,
+    "facts": [
+      {
+        "expected": "70\\s*元|[¥￥]\\s*70",
+        "found": true
+      }
+    ],
+    "navigation": true,
+    "style": [],
+    "stock": true,
+    "status": "inspect_sources"
+  },
+  {
+    "case": "shanghai",
+    "turn": 1,
+    "q": "12月3日去上海野生动物园，一个成人的日场门票多少钱？现在能订吗？请附来源。",
+    "answered": true,
+    "facts": [
+      {
+        "expected": "184\\s*元|[¥￥]\\s*184",
+        "found": false
+      },
+      {
+        "expected": "可预订|可订|可售|有余票|可以预订|能订",
+        "found": true
+      }
+    ],
+    "navigation": false,
+    "style": [],
+    "stock": false,
+    "status": "incomplete"
+  },
+  {
+    "case": "holdout1",
+    "turn": 1,
+    "q": "12月1日自己逛，成人进去花多少钱？",
+    "answered": true,
+    "facts": [
+      {
+        "expected": "([^\\d]|^)2\\s*元|[¥￥]\\s*2(?:\\D|$)",
+        "found": true
+      }
+    ],
+    "navigation": true,
+    "style": [],
+    "stock": true,
+    "status": "inspect_sources"
+  },
+  {
+    "case": "holdout2",
+    "turn": 1,
+    "q": "12月1日只进公园和想看祈年殿，买的票有什么区别、各多少钱？",
+    "answered": false,
+    "facts": [
+      {
+        "expected": "([^\\d]|^)10\\s*元",
+        "found": false
+      },
+      {
+        "expected": "28\\s*元",
+        "found": false
+      },
+      {
+        "expected": "祈年殿",
+        "found": false
+      }
+    ],
+    "navigation": false,
+    "style": [],
+    "stock": true,
+    "status": "error"
+  },
+  {
+    "case": "blind_palace",
+    "turn": 1,
+    "q": "12月3日一个成人只进故宫大门，票面价多少钱？",
+    "answered": true,
+    "facts": [
+      {
+        "expected": "40\\s*元|[¥￥]\\s*40",
+        "found": false
+      },
+      {
+        "expected": "淡季",
+        "found": false
+      }
+    ],
+    "navigation": true,
+    "style": [],
+    "stock": true,
+    "status": "incomplete"
+  },
+  {
+    "case": "blind_chengdu",
+    "turn": 1,
+    "q": "一个人自己逛，不跟团也不用讲解，买普通全票要花多少？",
+    "answered": true,
+    "facts": [
+      {
+        "expected": "50\\s*元|[¥￥]\\s*50",
+        "found": true
+      }
+    ],
+    "navigation": false,
+    "style": [
+      "供应商生成的线索",
+      "第三方网页片段",
+      "跨段重复金额，需核对是否同一事实",
+      "成人普通票问题包含其他人群"
+    ],
+    "stock": true,
+    "status": "incomplete"
+  }
+]

@@ -1,0 +1,300 @@
+{
+  "id": "chimelong",
+  "suite": "candidate",
+  "mode": "history",
+  "as_of": "2026-11-25",
+  "visit_date": "2026-11-26",
+  "input": {
+    "question": "票价信息",
+    "scope": {
+      "type": "place",
+      "place_id": "B0FFFYPEE9",
+      "name": "广州长隆旅游度假区"
+    },
+    "party_size": 2
+  },
+  "city": "广州",
+  "name": "广州长隆旅游度假区",
+  "started_at": "2026-11-28T05:56:11.807Z",
+  "elapsed_ms": 1,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1,
+      "input": {
+        "query": "广州长隆旅游度假区 2026-11-26 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "count": 5,
+        "need_content": true
+      },
+      "fixture_miss": true,
+      "error": "FROZEN_FIXTURE_MISS",
+      "ms": 0
+    },
+    {
+      "n": 2,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1,
+      "input": {
+        "query": "广州长隆旅游度假区 门票 票价 优惠政策 2026-11-26",
+        "count": 5,
+        "need_content": true
+      },
+      "fixture_miss": true,
+      "error": "FROZEN_FIXTURE_MISS",
+      "ms": 0
+    },
+    {
+      "n": 3,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 1,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d29f7b95e23f4a18e0d183f0871542e8fac053355a4d24122e09bf601085bbe6",
+        "visible_context_hash": "0317722db1f7ca5db143644b0a2fd4b4787bb3b2cc2fb2d9bb8d8b8b1233227a",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "fixture_miss": true,
+      "error": "FROZEN_FIXTURE_MISS",
+      "ms": 0
+    }
+  ],
+  "events": [
+    {
+      "phase": "search",
+      "query": "广州长隆旅游度假区 2026-11-26 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "count": 5,
+      "need_content": true,
+      "status": "failed",
+      "error": "FROZEN_FIXTURE_MISS",
+      "milliseconds": 0
+    },
+    {
+      "phase": "search",
+      "query": "广州长隆旅游度假区 门票 票价 优惠政策 2026-11-26",
+      "count": 5,
+      "need_content": true,
+      "status": "failed",
+      "error": "FROZEN_FIXTURE_MISS",
+      "milliseconds": 0
+    }
+  ],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "WRITER_TRANSPORT"
+    }
+  ],
+  "fixture_misses": [
+    {
+      "kind": "web",
+      "tool": "search",
+      "query": "广州长隆旅游度假区 2026-11-26 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "url": "https://api.deepseek.com/v1/tools/search"
+    },
+    {
+      "kind": "web",
+      "tool": "search",
+      "query": "广州长隆旅游度假区 门票 票价 优惠政策 2026-11-26",
+      "url": "https://api.deepseek.com/v1/tools/search"
+    },
+    {
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions"
+    }
+  ],
+  "raw_archive_answer": "目前没有取得广州长隆旅游度假区各园区、各票种适用于2026年11月26日（周四）的具体票价，无法给出可靠的价格列表。现有资料只有度假区的地点字段（名称、地址、评分与电话），不包含门票金额或票种信息。[amap-place]\n\n### 注意事项\n- 广州长隆通常按园区分别售票，例如野生动物世界、欢乐世界、水上乐园、飞鸟乐园，另有国际大马戏等演出；各园票种、适用日期和儿童及长者优惠均不相同，需分别核对。\n- 可先拨打高德收录的电话 020-84780333 或 020-39932888 咨询，或到长隆官方渠道按 2026年11月26日 选择园区和人数查询实时售价与余票。[amap-place]\n- 指定日期票价和库存以查询当天页面为准，提前查到的价格不等于当天有票。",
+  "error": {
+    "message": "旅行助手暂时无法完成回答，已取得的资料保留。",
+    "code": "WRITER_TRANSPORT",
+    "trace": [
+      {
+        "stage": "ticket_scope",
+        "entity": "广州长隆旅游度假区",
+        "visit_date": "2026-11-26",
+        "date_source": "itinerary",
+        "as_of_date": "2026-11-25",
+        "map": "deferred"
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 0
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 0
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "milliseconds": 0,
+        "first_token_ms": null,
+        "status": "failed",
+        "code": "Error"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 0,
+        "milliseconds": 0,
+        "status": "WRITER_TRANSPORT"
+      }
+    ]
+  },
+  "writer_inputs": [
+    {
+      "question": "票价信息",
+      "visit_date": "2026-11-26",
+      "source_ids": [],
+      "evidence_groups": {
+        "total": 0,
+        "selected": 0,
+        "irrelevant": 0,
+        "expired": 0
+      },
+      "context_keys": [
+        "question",
+        "city",
+        "visit_date",
+        "party_size",
+        "intent",
+        "answer_kind",
+        "scope",
+        "topics",
+        "budget",
+        "kinds",
+        "keyword",
+        "exclude_terms",
+        "exclude_ids",
+        "excluded_places",
+        "preferences",
+        "history",
+        "as_of_date",
+        "response_focus",
+        "target",
+        "candidates",
+        "evidence_groups",
+        "fact_constraints",
+        "unresolved",
+        "sources",
+        "citation_sources",
+        "evidence_version",
+        "material_selection",
+        "answer_contract"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": []
+    },
+    {
+      "phase": "final",
+      "claims": [],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": []
+    }
+  ],
+  "catalogs": [
+    {
+      "place": "广州长隆旅游度假区",
+      "entries": [],
+      "visit_date": "2026-11-26",
+      "audit": []
+    }
+  ],
+  "articles": [],
+  "diagnostics": []
+}

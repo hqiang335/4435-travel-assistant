@@ -1,0 +1,173 @@
+{
+  "scope": "冻结后的离线输入识别实验；未装入正式产品，没有联网搜事实，没有启封新题。",
+  "model": "deepseek-flash",
+  "tests": [
+    {
+      "question": "长隆有什么玩的",
+      "history": [],
+      "expected": [
+        "guide"
+      ],
+      "expected_visit_quote": null,
+      "observed": {
+        "needs": [
+          "guide"
+        ],
+        "visit_quote": null,
+        "subject": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "有几个园区？",
+      "history": [
+        "广州长隆旅游度假区",
+        "刚才查了票价"
+      ],
+      "expected": [
+        "count"
+      ],
+      "expected_visit_quote": null,
+      "observed": {
+        "needs": [
+          "count"
+        ],
+        "visit_quote": null,
+        "subject": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "我俩都想看熊猫。如果在门口只买最普通的票，能进去看吗？怎么选省事？",
+      "history": [
+        "北京动物园"
+      ],
+      "expected": [
+        "entitlement"
+      ],
+      "expected_visit_quote": null,
+      "observed": {
+        "needs": [
+          "entitlement",
+          "guide"
+        ],
+        "visit_quote": null,
+        "subject": "熊猫"
+      },
+      "passed": false,
+      "error": null
+    },
+    {
+      "question": "我跟对象都二十多岁，就想白天进去耍一天。我俩进门这一笔加起来大概得留多少？",
+      "history": [
+        "成都欢乐谷"
+      ],
+      "expected": [
+        "fare"
+      ],
+      "expected_visit_quote": null,
+      "observed": {
+        "needs": [
+          "fare",
+          "entitlement"
+        ],
+        "visit_quote": "白天",
+        "subject": "门票"
+      },
+      "passed": false,
+      "error": null
+    },
+    {
+      "question": "我们三个去平遥，只买古城通票可以进县衙吗？要不要另外买？",
+      "history": [],
+      "expected": [
+        "entitlement"
+      ],
+      "expected_visit_quote": null,
+      "observed": {
+        "needs": [
+          "entitlement"
+        ],
+        "visit_quote": null,
+        "subject": "县衙"
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "武夷山竹筏需要单买吗？如果两个人一起坐，总共要留多少钱？",
+      "history": [],
+      "expected": [
+        "entitlement",
+        "fare"
+      ],
+      "expected_visit_quote": null,
+      "observed": {
+        "needs": [
+          "entitlement",
+          "fare",
+          "count"
+        ],
+        "visit_quote": null,
+        "subject": "武夷山竹筏"
+      },
+      "passed": false,
+      "error": null
+    },
+    {
+      "question": "大连森林动物园，我们两个普通成年人，正常入园预算多少？",
+      "history": [],
+      "expected": [
+        "fare"
+      ],
+      "expected_visit_quote": null,
+      "observed": {
+        "needs": [
+          "fare"
+        ],
+        "visit_quote": null,
+        "subject": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "十二月初去长沙橘子洲，只留两个最值得停的地方。",
+      "history": [],
+      "expected": [
+        "guide"
+      ],
+      "expected_visit_quote": "十二月初",
+      "observed": {
+        "needs": [
+          "guide"
+        ],
+        "visit_quote": "十二月初",
+        "subject": null
+      },
+      "passed": true,
+      "error": null
+    },
+    {
+      "question": "我没定哪天去，介绍下这里有什么可以玩的。",
+      "history": [
+        "刚才问过12月1日门票的参考价"
+      ],
+      "expected": [
+        "guide"
+      ],
+      "expected_visit_quote": null,
+      "observed": {
+        "needs": [
+          "guide"
+        ],
+        "visit_quote": null,
+        "subject": null
+      },
+      "passed": true,
+      "error": null
+    }
+  ]
+}

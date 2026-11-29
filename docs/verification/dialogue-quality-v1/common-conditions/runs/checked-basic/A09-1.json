@@ -1,0 +1,565 @@
+{
+  "case": "A09",
+  "sent": "2026-11-28T14:36:38.497Z",
+  "settled": "2026-11-28T14:36:57.777Z",
+  "elapsed_ms": 18883,
+  "task": {
+    "walk": null,
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [
+      {
+        "topic": "opening",
+        "entity": "广州动物园",
+        "terms": "开放时间 游览时长 建议"
+      }
+    ],
+    "city": "广州",
+    "answer_kind": "brief",
+    "topics": [
+      "游览时长"
+    ],
+    "requested_count": null,
+    "intent": "place",
+    "day": 1,
+    "anchor": "广州动物园",
+    "kinds": [],
+    "scope": "inside",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "广州动物园一般留多久逛比较合适？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 21,
+    "gaps": [
+      {
+        "topic": "opening",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified",
+        "claim_ids": [
+          "claim-1yafyg",
+          "claim-1j8h5kw",
+          "claim-1qividj",
+          "claim-14x89kb",
+          "claim-r1jun3",
+          "claim-n2sxh7",
+          "claim-ugkt6j",
+          "claim-zekz5p",
+          "claim-kfvnx4",
+          "claim-1pl952g"
+        ]
+      }
+    ],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0ikfe5-rfe97-web-1",
+        "label": "广州动物园-长颈鹿 - 预订",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/sight/guangzhou152/145246113.html",
+        "checked_at": "2026-11-28T14:36:53.801Z",
+        "published_at": null,
+        "entity_name": "广州动物园",
+        "entity_bound": true,
+        "publisher_type": "travel_platform",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "platform_display",
+          "availability": "not_checked",
+          "source_class": "travel_platform"
+        }
+      },
+      {
+        "id": "web-mx0ikfe5-rfe97-web-2",
+        "label": "广州动物园-猛兽区 - 预订",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/sight/guangzhou152/144089836.html",
+        "checked_at": "2026-11-28T14:36:53.804Z",
+        "published_at": null,
+        "entity_name": "广州动物园",
+        "entity_bound": true,
+        "publisher_type": "travel_platform",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "platform_display",
+          "availability": "not_checked",
+          "source_class": "travel_platform"
+        }
+      }
+    ],
+    "research_reason": "basis_verification",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 5687,
+      "completion_tokens": 243,
+      "total_tokens": 5930,
+      "prompt_tokens_details": {
+        "cached_tokens": 2048
+      },
+      "prompt_cache_hit_tokens": 2048,
+      "prompt_cache_miss_tokens": 3639
+    },
+    "milliseconds": 3845,
+    "composition_milliseconds": 2056,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "missing_citations",
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 1788,
+      "reviewed_paragraphs": 2,
+      "total_paragraphs": 4,
+      "edited_paragraphs": 2,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 4268,
+        "completion_tokens": 246,
+        "total_tokens": 4514,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 3116
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 21,
+      "selected": 14,
+      "irrelevant": 1,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.9.0",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 5687,
+          "completion_tokens": 243,
+          "total_tokens": 5930,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 3639
+        },
+        "milliseconds": 3845,
+        "composition_milliseconds": 2056,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "missing_citations",
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 1788,
+          "reviewed_paragraphs": 2,
+          "total_paragraphs": 4,
+          "edited_paragraphs": 2,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 4268,
+            "completion_tokens": 246,
+            "total_tokens": 4514,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 3116
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 21,
+          "selected": 14,
+          "irrelevant": 1,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.9.0"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 1,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 1,
+      "milliseconds": 4,
+      "status": "ok",
+      "providers": [
+        "flyai"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 6,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "complementary_supplier",
+      "start_ms": 7,
+      "milliseconds": 13375,
+      "status": "ok",
+      "provider": "meituan",
+      "reason": "missing_applicable_content"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 13382,
+      "milliseconds": 2,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 13384,
+      "milliseconds": 448,
+      "status": "ok",
+      "reason": "basis_verification",
+      "topics": [
+        "opening"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 13833,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 13833,
+      "milliseconds": 3846,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "广州动物园 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B00140UEO1&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "record-meituan-1rzb5r2",
+      "label": "美团生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "web-mx0ikfe5-rfe97-web-1",
+      "label": "广州动物园-长颈鹿 - 预订",
+      "url": "https://you.ctrip.com/sight/guangzhou152/145246113.html",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ikfe5-rfe97-web-2",
+      "label": "广州动物园-猛兽区 - 预订",
+      "url": "https://you.ctrip.com/sight/guangzhou152/144089836.html",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "广州动物园一般留多久逛比较合适？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "广州动物园",
+  "text": "广州动物园通常安排2—3小时比较合适；想轻松看熊猫、长颈鹿等核心展区，留3—4小时会更从容。 一个人慢慢走、边看边拍，2—3小时是较常见的参考强度；你们两个人同行，按各自的兴趣保留弹性即可。[2]\n\n可以从两点来取舍：\n\n走马观花或时间紧张：约2—3小时，挑大熊猫、长颈鹿、猛兽区等最想看的区域，别贪全园。\n想深度逛、带老人小孩或对投喂互动感兴趣：预留3—4小时，中途留出休息时间。[2]\n\n以上时长仅为游玩参考，并非固定耗时；实际还会受排队、停留拍照和当天人流影响。开放时间等规则尚未确认，建议出行前以官方当日公布为准。[2]",
+  "links": [],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在核对门店与景点资料",
+    "正在核对门店与景点资料",
+    "正在读取旅游平台的景点与票务页面",
+    "已读 2 篇地点原文",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件"
+  ],
+  "suppliers": [
+    {
+      "provider": "flyai",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "error",
+      "code": "rate_limited",
+      "requests": 1
+    },
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "required_topics": [
+      "opening",
+      "itinerary",
+      "duration"
+    ],
+    "initial_providers": [
+      "flyai"
+    ],
+    "secondary_provider": "meituan",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": "meituan",
+      "reason": "missing_applicable_content",
+      "topics": [
+        "itinerary",
+        "duration"
+      ],
+      "status": "queried",
+      "added_claims": 7
+    }
+  },
+  "gaps": [
+    {
+      "topic": "opening",
+      "kind": "basis",
+      "reason": "direct_current_evidence_not_verified"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "supplier_advice",
+      "provider": "meituan"
+    }
+  ],
+  "usage": {
+    "input_tokens": 12568,
+    "output_tokens": 647,
+    "cache_hit_tokens": 5248,
+    "model_calls": 3,
+    "tool_calls": 4,
+    "provider_calls": 1,
+    "web_calls": 1,
+    "supplier_calls": 2
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 1075,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2613,
+        "completion_tokens": 158,
+        "total_tokens": 2771,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 565
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "place",
+      "scope": "inside",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "广州动物园",
+      "kinds": [],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "get_place_details",
+      "input": {
+        "city": "广州",
+        "provider_id": "B00140UEO1"
+      },
+      "status": "ok",
+      "milliseconds": 125
+    },
+    {
+      "tool": "supplier_flyai",
+      "input": {
+        "city": "广州",
+        "scope": "place",
+        "topics": [
+          "游览时长"
+        ]
+      },
+      "status": "unavailable",
+      "milliseconds": 4
+    },
+    {
+      "tool": "supplier_meituan",
+      "input": {
+        "city": "广州",
+        "scope": "place",
+        "topics": [
+          "itinerary",
+          "duration"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 13375
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 436
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "广州动物园 开放时间 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": null,
+      "action": "discard",
+      "reason": "invalid_url"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": null,
+      "action": "discard",
+      "reason": "invalid_url"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": null,
+      "action": "discard",
+      "reason": "invalid_url"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://you.ctrip.com/sight/guangzhou152/145246113.html",
+      "entity": "广州动物园",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 2
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://you.ctrip.com/sight/guangzhou152/144089836.html",
+      "entity": "广州动物园",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 6
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 2054,
+      "first_token_ms": 163,
+      "usage": {
+        "prompt_tokens": 5687,
+        "completion_tokens": 243,
+        "total_tokens": 5930,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 3639
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 1788,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 4268,
+        "completion_tokens": 246,
+        "total_tokens": 4514,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 3116
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": []
+}

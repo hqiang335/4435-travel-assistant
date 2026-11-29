@@ -1,0 +1,236 @@
+[
+  {
+    "case": "blind_palace",
+    "question": "12月3日一个成人只进故宫大门，票面价多少钱？",
+    "date": "2026-12-03",
+    "scope": "故宫博物院",
+    "text": "普通成人门票（仅进大门）的票面价在现有资料中未查到，无法给出金额。[1]",
+    "links": [
+      {
+        "title": "查看依据 1：故宫博物院门票,故宫博物院门票预订,故宫博物院门票价格,去哪儿网门票 - 故宫博物院5A景区",
+        "href": "https://piao.qunar.com/ticket/detail_38170.html"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 1 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "usage": {
+      "input_tokens": 8839,
+      "output_tokens": 295,
+      "cache_hit_tokens": 3712,
+      "model_calls": 3,
+      "tool_calls": 5,
+      "provider_calls": 0,
+      "web_calls": 5,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "故宫博物院 2026-12-03 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/daytrip/detail_3405499.html",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/ticket/detail_38170.html",
+        "entity": "故宫博物院",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 17
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://touch.piao.qunar.com/touch/weekend/productdetail.htm?productId=3676234718",
+        "status": "ok",
+        "body_chars": 473,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/weekend/productdetail.htm?productId=3676234718",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "故宫博物院 成人普通门票 票面价 票价公示 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://s.visitbeijing.com.cn/index.php/attraction/117873",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://young.dpm.org.cn/tc/node/328",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://young.dpm.org.cn/node/122",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.sina.cn/gc/article/niunvxm3826901.html",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "故宫博物院 门票 成人票 联票 价格 参观指南 site:gov.cn",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://english.beijing.gov.cn/travellinginbeijing/museums/202603/t20260320_4562527.html",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://portuguese.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261110_4940494.html",
+        "status": "ok",
+        "body_chars": 1695,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://portuguese.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261110_4940494.html",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://english.beijing.gov.cn/specials/ticketing/index.html",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://arabic.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261116_4947760.html",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://english.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261109_4938430.html",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_calendar",
+        "url": "https://piao.qunar.com/ticket/detail_38170.html",
+        "entity": "故宫博物院",
+        "status": "public_date_control_missing",
+        "received_rows": 0
+      }
+    ],
+    "error": null,
+    "destinations": [
+      {
+        "href": "https://piao.qunar.com/ticket/detail_38170.html",
+        "destination": "https://piao.qunar.com/ticket/detail_38170.html",
+        "title": "故宫博物院门票,故宫博物院门票预订,故宫博物院门票价格,去哪儿网门票"
+      }
+    ],
+    "clicked": {
+      "href": "https://piao.qunar.com/ticket/detail_38170.html",
+      "destination": "https://piao.qunar.com/ticket/detail_38170.html",
+      "title": "故宫博物院门票,故宫博物院门票预订,故宫博物院门票价格,去哪儿网门票"
+    }
+  }
+]

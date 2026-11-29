@@ -1,0 +1,667 @@
+[
+  {
+    "case": "P04",
+    "sent": "2026-11-29T07:41:23.782Z",
+    "settled": "2026-11-29T07:41:39.641Z",
+    "elapsed_ms": 15260,
+    "task": {
+      "visitor": null,
+      "response_focus": "other",
+      "walk": null,
+      "spending": null,
+      "admission_group": null,
+      "area_only": false,
+      "single_adult_admission": true,
+      "check_inventory": false,
+      "research_needs": [
+        {
+          "topic": "ticket",
+          "entity": "北京动物园",
+          "terms": "普通门票 熊猫馆 是否包含"
+        },
+        {
+          "topic": "ticket",
+          "entity": "北京动物园",
+          "terms": "大门票 现场购买 入园方式"
+        }
+      ],
+      "city": "北京",
+      "answer_kind": "policy",
+      "topics": [
+        "普通门票是否包含熊猫馆",
+        "门口买票入园方式",
+        "省事购票建议"
+      ],
+      "requested_count": null,
+      "intent": "place",
+      "day": 1,
+      "anchor": "北京动物园",
+      "kinds": [],
+      "scope": "inside",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "我俩都想看熊猫，在北京动物园门口只买最普通的门票，能进园看熊猫吗？怎么买票省事？"
+    },
+    "evidence": {
+      "version": "research-evidence/1.4.0",
+      "claims": 4,
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-15thrs1",
+            "claim-4m281x",
+            "claim-1t0cgha",
+            "claim-ip6x3c"
+          ]
+        }
+      ],
+      "excluded_count": 0
+    },
+    "research": {
+      "sources": [
+        {
+          "id": "web-mx1j60mo-6y954-web-1",
+          "label": "北京动物园",
+          "provider": "去哪儿",
+          "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+          "checked_at": "2026-11-29T07:41:28.165Z",
+          "published_at": null,
+          "entity_name": "北京动物园",
+          "entity_bound": true,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "public_landing_page",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "platform_display",
+            "availability": "not_checked",
+            "source_class": "travel_platform"
+          }
+        },
+        {
+          "id": "web-mx1j60mo-6y954-web-2",
+          "label": "北京市文化和旅游局  地址：北京市朝阳区建国门外大街28号",
+          "provider": "whlyj.beijing.gov.cn",
+          "url": "https://whlyj.beijing.gov.cn/ggfw/wh/201912/P020191209383499325005.pdf",
+          "checked_at": "2026-11-29T07:41:33.986Z",
+          "published_at": null,
+          "entity_name": "北京动物园",
+          "entity_bound": true,
+          "publisher_type": "web_publisher",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "read_content",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "published",
+            "availability": "not_checked",
+            "source_class": "web_publisher"
+          }
+        }
+      ],
+      "research_reason": "official_facts",
+      "errors": []
+    },
+    "writer": {
+      "role": "researcher",
+      "presentation": "ticket_catalog",
+      "ticket_rows": 0,
+      "model_calls": 0,
+      "composition_calls": 0,
+      "milliseconds": 0,
+      "composition_milliseconds": 0,
+      "official_checks": [],
+      "skill_version": "travel-skills/1.13.3",
+      "calls": [
+        {
+          "role": "researcher",
+          "presentation": "ticket_catalog",
+          "ticket_rows": 0,
+          "model_calls": 0,
+          "composition_calls": 0,
+          "milliseconds": 0,
+          "composition_milliseconds": 0,
+          "official_checks": [],
+          "skill_version": "travel-skills/1.13.3"
+        }
+      ]
+    },
+    "phases": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 6,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 8,
+        "milliseconds": 6,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 15,
+        "milliseconds": 12479,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 12495,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 12496,
+        "milliseconds": 1,
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "id": "web-mx1j60mo-6y954-web-1",
+        "label": "北京动物园",
+        "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mx1j60mo-6y954-web-2",
+        "label": "北京市文化和旅游局  地址：北京市朝阳区建国门外大街28号",
+        "url": "https://whlyj.beijing.gov.cn/ggfw/wh/201912/P020191209383499325005.pdf",
+        "kind": "web_passage"
+      }
+    ],
+    "question": "我俩都想看熊猫。如果在门口只买最普通的票，能进去看吗？怎么选省事？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "北京动物园",
+    "text": "暂时没核实北京动物园普通成人日场票的单价。可点开平台票务页核对。[1]",
+    "links": [
+      {
+        "title": "查看依据 1：北京动物园",
+        "href": "https://touch.piao.qunar.com/touch/detail_2549325765.html"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 2 篇地点原文"
+    ],
+    "suppliers": [],
+    "routing": {
+      "version": "supplier-routing/2.1.1",
+      "strategy": "domain",
+      "domain": "attraction",
+      "official_facts": true,
+      "required_topics": [
+        "ticket"
+      ],
+      "initial_providers": [],
+      "secondary_provider": null,
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": null,
+        "reason": "no_complementary_provider",
+        "topics": [],
+        "status": "not_needed"
+      }
+    },
+    "gaps": [
+      {
+        "topic": "ticket",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified"
+      }
+    ],
+    "blocks": [],
+    "usage": {
+      "input_tokens": 4256,
+      "output_tokens": 428,
+      "cache_hit_tokens": 3200,
+      "model_calls": 3,
+      "tool_calls": 6,
+      "provider_calls": 0,
+      "web_calls": 6,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 1799,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3415,
+          "completion_tokens": 410,
+          "total_tokens": 3825,
+          "prompt_tokens_details": {
+            "cached_tokens": 2816
+          },
+          "prompt_cache_hit_tokens": 2816,
+          "prompt_cache_miss_tokens": 599
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "visitor_intent",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 364,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 619,
+          "completion_tokens": 5,
+          "total_tokens": 624,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 235
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "place",
+        "scope": "inside",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": "北京动物园",
+        "kinds": [],
+        "requested_count": null,
+        "single_adult_admission": false
+      },
+      {
+        "role": "admission_party",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 595,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 222,
+          "completion_tokens": 13,
+          "total_tokens": 235,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 222
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "ticket_scope",
+        "entity": "北京动物园",
+        "visit_date": "2026-12-01",
+        "date_source": "itinerary",
+        "as_of_date": "2026-11-29",
+        "map": "deferred"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 445
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "北京动物园 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=2229873318",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "touch.piao.qunar.com"
+        },
+        "status": "ok",
+        "milliseconds": 817
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "landing_page",
+        "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "entity": "北京动物园",
+        "reason": "verify_product_price_at_citation",
+        "status": "read"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "entity": "北京动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "landing_page",
+        "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "entity": "北京动物园",
+        "reason": "verify_product_price_at_citation",
+        "status": "read"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "landing_page",
+        "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "entity": "北京动物园",
+        "reason": "verify_product_price_at_citation",
+        "status": "read"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 392
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "北京动物园 普通门票 熊猫馆 是否包含 大门票 现场购买 入园方式 票价公示 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://itf.mafengwo.cn/client/note.php/info/?id=3479749",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://s.visitbeijing.com.cn/attraction/117808",
+        "entity": "北京动物园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://weibo.com/2/detail/comos:niqixxs3430925",
+        "entity": "北京动物园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://3g.sina.com.cn/news/article/comos_nirsqpv0333017.html",
+        "entity": "北京动物园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+        "entity": "北京动物园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 410
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "北京动物园 普通门票 成人全票 儿童 学生 老人 门票价格 授权购票渠道 site:gov.cn",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://gygl.beijing.gov.cn/xxgk/xxgk_tzgg/201912/P020191206534371712183.docx",
+        "entity": "北京动物园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 4863
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://english.beijing.gov.cn/specials/ticketing/?v%3Djt=",
+        "status": "ok",
+        "body_chars": 168645,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://english.beijing.gov.cn/specials/ticketing/?v%3Djt=",
+        "entity": "北京动物园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": true,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://whlyj.beijing.gov.cn/ggfw/wh/201912/P020191209383499325005.pdf",
+        "entity": "北京动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 5273
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://english.beijing.gov.cn/specials/ticketing/index.html",
+        "status": "ok",
+        "body_chars": 168645,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://english.beijing.gov.cn/specials/ticketing/index.html",
+        "entity": "北京动物园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": true,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://korean.beijing.gov.cn/specials/parktours/guidevisitors/beijingzoo/",
+        "entity": "北京动物园",
+        "action": "discard",
+        "reason": "no_applicable_evidence",
+        "body_clipped": false,
+        "output_blocks": 0
+      }
+    ],
+    "error": null,
+    "ui_map": [
+      {
+        "at": "2026-11-29T07:41:23.361Z",
+        "path": "/api/places/search",
+        "params": {
+          "city": "北京",
+          "q": "北京动物园"
+        },
+        "status": 200,
+        "ids": [
+          "B000A87IUX",
+          "B000A9PJ1J",
+          "B000A9PIN5",
+          "BV10006771",
+          "B0FFHHBS2N",
+          "B0FFFQ0BBJ",
+          "B0FFIAOOS9",
+          "B0FFH24Q8P",
+          "B0FFFAK6T8",
+          "B0FFFAJB8X"
+        ]
+      },
+      {
+        "at": "2026-11-29T07:41:23.832Z",
+        "path": "/api/places/detail",
+        "params": {
+          "city": "北京市",
+          "id": "B000A87IUX"
+        },
+        "status": 200,
+        "ids": [
+          "B000A87IUX"
+        ]
+      },
+      {
+        "at": "2026-11-29T07:41:30.880Z",
+        "path": "/api/places/ask",
+        "params": {},
+        "status": 200,
+        "ids": []
+      }
+    ],
+    "destinations": [
+      {
+        "origin": "body",
+        "href": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "destination": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "title": "北京动物园门票-去哪儿网门票预订",
+        "captured_at": "2026-11-29T07:41:40.988Z",
+        "visible_head": "183\n北京动物园(AAAA景区)\n4.6\n分\n很棒\n2615条评论\n6条攻略\n\n查看景点简介及开放时间\n简介\n\n北京市西城区西直门外大街137号\n\n地图\n北京动物园门票成人票-12:00-15:00场-非当日可售【12:00-15:00场】\n23:59前可订明日\n条件退无需换票\n¥10\n预订\n北京动物园门票+熊猫馆门票+北京海洋馆门票成人票-标准价\n可订明日\n随时退需换票\n¥160\n预订\n北京动物园门票+熊猫馆门票+北京海洋馆门票优待票(儿童/学生)-标准价\n可订明日\n随时退需换票\n¥105\n预订\n门票\n\n北京动物园门票\n\n优待政策：儿童票(6周岁(含)以下或1.2米(含),老人票（60周岁(含)以上）\n\n\n成人票\n¥10起\n查看\n\n北京动物园门票+熊猫馆门票+北京海洋馆门票\n\n成人票\n¥160起\n\n优待票（儿童/学生）\n¥105起\n\n\n动物园门票+海洋馆门票\n\n成人票\n¥170起\n\n学生票\n¥120起\n\n大小同价\n¥170起\n\n\n海洋馆+动物园+鱼食\n\n成人票\n¥185起\n\n学生票\n¥135起\n\n\n海洋馆权益联票\n\n成人票\n¥175起\n\n\n北京动物园门票+熊猫馆门票+智旅手册\n\n成人票\n¥19.6起\n查看\n儿童票\n¥11.8起\n查看\n\n北京动物园门票+熊猫馆门票\n\n成人票\n¥14起\n\n\n动物园门票+狮虎山全息沉浸式体验\n\n成人票\n¥78起\n查看\n学生票\n¥73起\n查看\n亲子票1大1小\n¥113起\n查看\n查看剩余1个\n\n门票+探秘大熊猫\n\n成人票\n¥69起\n查看\n学生票\n¥59起\n查看\n\n北京海洋馆门票\n\n儿童票\n¥115起\n\n老人票\n¥115起\n\n\n海洋馆夜场票\n\n成人票\n¥157起\n\n老人票\n¥100起\n\n优待票（儿童/学生）\n¥79起\n\n\n北京海洋馆百天卡\n\n成人票\n¥298起\n\n儿童票\n¥198起\n\n亲子票1大1小\n¥439起\n\n\n北京动物园门票+狮虎山全息沉浸式体验+限定冰箱贴1个\n\n成人票\n¥93起\n查看\n一日游\n【北京出发】北京海洋馆+北京动物园1日游\n¥467起\n\n【北京出发】北京动物园1日游\n¥194起\n\n【北京出发】北京动物园+慕田峪长城1日游\n¥268起\n\n查看剩余4个\n用户评论\n\n\ns*9  2026-08-19\n\n7:30到检票口，8:00进熊猫馆，想看萌兰8:00就要提前抢占位置，抢位置一是要看拿着专业照相机的朋友站在哪里，他们都是萌兰的老粉丝每天都去所以知道哪里位置最合适，二是要看饲养员把笋放在什么位置，因为熊猫进场就去吃吃吃能拍到正脸。萌兰8:30入场，9:00多一点点吃完竹子就回去睡觉了，但是10:30会吃大笋笋那个时间会很活跃。11点多看不到了，看熊猫要早去。2:00好像还会加餐，要勤问场馆的保安。\n\n共9张\n\n\nz*6  2026-10-05\n\n非常好玩，动物种类也很多，值得推荐，小孩子去了四五次了\n\n共9张\n查看全部点评\n看了该景点的人还看了\n中国国家博物馆\n¥8起\n\n\n7215条评论\n北京·东城区\n北京环球度假区\n¥385起\n\n\n4048条评论\n北京·通州区\n颐和园(5A)\n¥20起\n\n\n34783条评论\n北京·海淀区\n故宫博物院(5A)\n¥81起\n\n\n55626条评论\n北京·东城区\n泡泡玛特城市乐园\n¥128起\n\n\n41条评论\n北京·朝阳区\n故宫珍宝馆\n¥118起\n\n\n13748条评论\n北京·故宫博物院",
+        "visible_tail": "",
+        "visible_length": 1507,
+        "omitted_chars": 0,
+        "viewport_image": "P04-1-link-1.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://whlyj.beijing.gov.cn/ggfw/wh/201912/P020191209383499325005.pdf",
+        "error": "page.waitForURL: Timeout 6000ms exceeded."
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [],
+    "visible_link_groups": [
+      {
+        "href": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "title": "查看依据 1：北京动物园",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "title": "[1] 北京动物园",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://whlyj.beijing.gov.cn/ggfw/wh/201912/P020191209383499325005.pdf",
+        "title": "[2] 北京市文化和旅游局  地址：北京市朝阳区建国门外大街28号",
+        "origin": "sources",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "body",
+      "href": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+      "destination": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+      "title": "北京动物园门票-去哪儿网门票预订",
+      "captured_at": "2026-11-29T07:41:40.988Z",
+      "visible_head": "183\n北京动物园(AAAA景区)\n4.6\n分\n很棒\n2615条评论\n6条攻略\n\n查看景点简介及开放时间\n简介\n\n北京市西城区西直门外大街137号\n\n地图\n北京动物园门票成人票-12:00-15:00场-非当日可售【12:00-15:00场】\n23:59前可订明日\n条件退无需换票\n¥10\n预订\n北京动物园门票+熊猫馆门票+北京海洋馆门票成人票-标准价\n可订明日\n随时退需换票\n¥160\n预订\n北京动物园门票+熊猫馆门票+北京海洋馆门票优待票(儿童/学生)-标准价\n可订明日\n随时退需换票\n¥105\n预订\n门票\n\n北京动物园门票\n\n优待政策：儿童票(6周岁(含)以下或1.2米(含),老人票（60周岁(含)以上）\n\n\n成人票\n¥10起\n查看\n\n北京动物园门票+熊猫馆门票+北京海洋馆门票\n\n成人票\n¥160起\n\n优待票（儿童/学生）\n¥105起\n\n\n动物园门票+海洋馆门票\n\n成人票\n¥170起\n\n学生票\n¥120起\n\n大小同价\n¥170起\n\n\n海洋馆+动物园+鱼食\n\n成人票\n¥185起\n\n学生票\n¥135起\n\n\n海洋馆权益联票\n\n成人票\n¥175起\n\n\n北京动物园门票+熊猫馆门票+智旅手册\n\n成人票\n¥19.6起\n查看\n儿童票\n¥11.8起\n查看\n\n北京动物园门票+熊猫馆门票\n\n成人票\n¥14起\n\n\n动物园门票+狮虎山全息沉浸式体验\n\n成人票\n¥78起\n查看\n学生票\n¥73起\n查看\n亲子票1大1小\n¥113起\n查看\n查看剩余1个\n\n门票+探秘大熊猫\n\n成人票\n¥69起\n查看\n学生票\n¥59起\n查看\n\n北京海洋馆门票\n\n儿童票\n¥115起\n\n老人票\n¥115起\n\n\n海洋馆夜场票\n\n成人票\n¥157起\n\n老人票\n¥100起\n\n优待票（儿童/学生）\n¥79起\n\n\n北京海洋馆百天卡\n\n成人票\n¥298起\n\n儿童票\n¥198起\n\n亲子票1大1小\n¥439起\n\n\n北京动物园门票+狮虎山全息沉浸式体验+限定冰箱贴1个\n\n成人票\n¥93起\n查看\n一日游\n【北京出发】北京海洋馆+北京动物园1日游\n¥467起\n\n【北京出发】北京动物园1日游\n¥194起\n\n【北京出发】北京动物园+慕田峪长城1日游\n¥268起\n\n查看剩余4个\n用户评论\n\n\ns*9  2026-08-19\n\n7:30到检票口，8:00进熊猫馆，想看萌兰8:00就要提前抢占位置，抢位置一是要看拿着专业照相机的朋友站在哪里，他们都是萌兰的老粉丝每天都去所以知道哪里位置最合适，二是要看饲养员把笋放在什么位置，因为熊猫进场就去吃吃吃能拍到正脸。萌兰8:30入场，9:00多一点点吃完竹子就回去睡觉了，但是10:30会吃大笋笋那个时间会很活跃。11点多看不到了，看熊猫要早去。2:00好像还会加餐，要勤问场馆的保安。\n\n共9张\n\n\nz*6  2026-10-05\n\n非常好玩，动物种类也很多，值得推荐，小孩子去了四五次了\n\n共9张\n查看全部点评\n看了该景点的人还看了\n中国国家博物馆\n¥8起\n\n\n7215条评论\n北京·东城区\n北京环球度假区\n¥385起\n\n\n4048条评论\n北京·通州区\n颐和园(5A)\n¥20起\n\n\n34783条评论\n北京·海淀区\n故宫博物院(5A)\n¥81起\n\n\n55626条评论\n北京·东城区\n泡泡玛特城市乐园\n¥128起\n\n\n41条评论\n北京·朝阳区\n故宫珍宝馆\n¥118起\n\n\n13748条评论\n北京·故宫博物院",
+      "visible_tail": "",
+      "visible_length": 1507,
+      "omitted_chars": 0,
+      "viewport_image": "P04-1-link-1.jpg"
+    }
+  }
+]

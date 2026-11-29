@@ -1,0 +1,1503 @@
+{
+  "id": "qdunderwater-2026-12-03",
+  "suite": "baseline",
+  "mode": "live",
+  "replay_policy": null,
+  "as_of": "2026-11-28",
+  "visit_date": "2026-12-03",
+  "input": {
+    "question": "2026-12-03去青岛海底世界，1名普通成人的日场通票每人多少钱？这个日期现在能订吗？请附来源。",
+    "scope": {
+      "type": "day",
+      "day": 1
+    },
+    "party_size": 1
+  },
+  "city": "青岛",
+  "name": "青岛海底世界",
+  "started_at": "2026-11-28T06:04:59.768Z",
+  "elapsed_ms": 5324,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 2,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "8124745b11c8156ab5bd483999fa0b1462336f8b79124d37fdb7a87f38651be3",
+        "visible_context_hash": "fffb9c6c3fda7a0d47688ec34ec9a27ebfb6c73d1a36cfb2dab89955fed031d0",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 220
+    },
+    {
+      "n": 2,
+      "kind": "map",
+      "tool": "text",
+      "url": "https://restapi.amap.com/v3/place/text?city=%E9%9D%92%E5%B2%9B&citylimit=true&extensions=all&keywords=%E9%9D%92%E5%B2%9B%E6%B5%B7%E5%BA%95%E4%B8%96%E7%95%8C&offset=10&page=1",
+      "start_ms": 1019,
+      "input": null,
+      "status": 200,
+      "return": [
+        {
+          "id": "B0214082FI",
+          "name": "青岛海底世界",
+          "city": "青岛市",
+          "address": "莱阳路2号",
+          "has_website": true
+        },
+        {
+          "id": "B021406TF7",
+          "name": "青岛海底世界西门售票处",
+          "city": "青岛市",
+          "address": "莱阳路2号",
+          "has_website": true
+        },
+        {
+          "id": "B0FFF3NRX3",
+          "name": "青岛水族馆",
+          "city": "青岛市",
+          "address": "八大关街道莱阳路4号(近海军博物馆)",
+          "has_website": true
+        },
+        {
+          "id": "B02140ZPA8",
+          "name": "青岛奥帆海洋文化旅游区海底世界南门停车场",
+          "city": "青岛市",
+          "address": "莱阳路2号青岛奥帆海洋文化旅游区海底世界内(北侧)",
+          "has_website": true
+        },
+        {
+          "id": "B0H6D59A11",
+          "name": "青岛海底世界景区西1门售检票处",
+          "city": "青岛市",
+          "address": "莱阳路4号青岛海底世界青岛水族馆内(西南角)",
+          "has_website": true
+        },
+        {
+          "id": "B0FFG27SSO",
+          "name": "青岛海底世界-梦幻洋流",
+          "city": "青岛市",
+          "address": "莱阳路2号青岛海底世界内(东北角)",
+          "has_website": true
+        },
+        {
+          "id": "B0FFG27C7X",
+          "name": "青岛海底世界-柠檬鲨",
+          "city": "青岛市",
+          "address": "莱阳路2号青岛海底世界内(东北角)",
+          "has_website": true
+        },
+        {
+          "id": "B0LKHMQ70N",
+          "name": "青岛海底世界-鲸馆",
+          "city": "青岛市",
+          "address": "莱阳路2号青岛海底世界",
+          "has_website": true
+        },
+        {
+          "id": "B0FFG1G38F",
+          "name": "海合安青岛极地海洋公园",
+          "city": "青岛市",
+          "address": "东海东路60号海合安·青岛极地海洋公园",
+          "has_website": true
+        },
+        {
+          "id": "B02140WLH8",
+          "name": "海合安·青岛极地海洋公园",
+          "city": "青岛市",
+          "address": "东海东路60号",
+          "has_website": true
+        }
+      ],
+      "ms": 238
+    },
+    {
+      "n": 3,
+      "kind": "map",
+      "tool": "detail",
+      "url": "https://restapi.amap.com/v5/place/detail?extensions=all&id=B0214082FI&show_fields=business%2Cchildren%2Cindoor%2Cnavi%2Cphotos",
+      "start_ms": 1289,
+      "input": null,
+      "status": 200,
+      "return": [
+        {
+          "id": "B0214082FI",
+          "name": "青岛海底世界",
+          "city": "青岛市",
+          "address": "莱阳路2号",
+          "has_website": false
+        }
+      ],
+      "ms": 111
+    },
+    {
+      "n": 4,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1406,
+      "input": {
+        "query": "青岛市 青岛海底世界 2026-12-03去青岛海底世界，1名普通成人的日场通票每人多少钱？这个日期现在能订吗？请附来源。",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "【青島海底世界參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊",
+          "url": "https://www.wingontravel.com/discovery/scenic-zouping-7758/scenic-zibo-542/scenic-huantai-20805/scenic-qingdao-underwater-world-10558634",
+          "characters": 3343,
+          "body_sha256": "2eb6469e7b21a0b683821ff0f3035990475ba4862efba8b3623306d5e130944e",
+          "excerpt": "查看全部照片\n\n營業時間： 營業中 08:00-18:30營業 詳情\n\n建議逗留時間： 建議游玩3-5小時\n\n地址：\n\n## 山東省青島市市南區萊陽路2號\n\n門票 HKD 170+\n\n## 景點門票\n\n### 海底世界含船套票\n\n#### 通行證(可體驗棧橋環遊航線或特色禮品2選1)(成人票)\n\n此乃非即時確認產品\n\n免費取消\n\n電子憑證\n\nHKD 170+",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "【青島海底世界參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊 - 查看全部照片",
+          "url": "https://www.wingontravel.com/discovery/scenic-laiyang-1038/list/scenic-fei-county-21385/scenic-lanling-21180/scenic-qingdao-7/scenic-qingdao-7/scenic-qingdao-underwater-world-10558634",
+          "characters": 3020,
+          "body_sha256": "035d70e1fef56c5f06a97f79a94eba223af043653854529b7fcdf499501f6a93",
+          "excerpt": "查看全部照片\n\n營業時間： 營業中 詳情\n\n建議逗留時間： 建議游玩3-5小時\n\n地址：\n\n## 山東省青島市市南區萊陽路2號\n\n門票 HKD 194+\n\n## 景點門票\n\n### 海底世界含船套票\n\n#### 通行證(可體驗棧橋環遊航線或特色禮品2選1)(優惠票)(小童／長者／軍人／殘疾人士等)\n\n此乃非即時確認產品\n\n免費取消\n\n證件及電子憑證\n\nHKD",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "青岛海底世界 - 青岛海底世界",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=1366",
+          "characters": 2198,
+          "body_sha256": "646e23306047f94adefd0e642b8bc9feb12b2eeabd93ce61cc459814812f1945",
+          "excerpt": "# 青岛海底世界\n\n239\n\n去app享受更低价\n\n###### 青岛海底世界通票(可体验栈桥环游航线或特色礼品2选1)成人票-标准价\n\n- 随买随用\n\n- 随时退无需换票\n\n携程-国内预订须知\n\n###### 青岛海底世界通票(可体验栈桥环游航线或特色礼品2选1)双人票-标准价\n\n- 随买随用\n\n- 随时退无需换票\n\n携程-国内预订须知\n\n###### 青",
+          "amount_hints": [
+            "¥136",
+            "¥266",
+            "¥96",
+            "¥137",
+            "¥598",
+            "¥898",
+            "¥139",
+            "¥148",
+            "¥358"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "青岛海底世界 - 青岛海底世界",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=dist_city%3D%25E5%25BE%2590%25E5%25B7%259E&id=1366",
+          "characters": 2138,
+          "body_sha256": "e7556810e12e895b42035e1f23c911bcffbc7a65fbc5d6296751c85631371bdb",
+          "excerpt": "# 青岛海底世界\n\n226\n\n去app享受更低价\n\n###### 青岛海底世界通票(可体验老青岛环游线路游船/奥帆帆礼品2选1)成人票-加赠休闲食品【加赠休闲食品】\n\n- 随买随用\n\n- 随时退无需换票\n\n携程-国内预订须知\n\n###### 青岛海底世界通票(可体验老青岛环游线路游船/奥帆帆礼品2选1)学生票-标准价\n\n- 随买随用\n\n- 随时退无需换票\n\n",
+          "amount_hints": [
+            "¥106",
+            "¥75",
+            "¥96",
+            "¥66",
+            "¥66",
+            "¥518",
+            "¥1118",
+            "¥718",
+            "¥129",
+            "¥438"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "青岛海底世界 - 青岛海底世界",
+          "url": "https://touch.piao.qunar.com/touch/detail_1773310983.html?st=a3clM0QlRTYlQjUlQjclRTYlQjQlOEIlRTklQTYlODYlMjZpZCUzRDEzNjYlMjZ0eXBlJTNEMCUyNmlkeCUzRDIlMjZxdCUzRHRhZyUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2YWJ0cmFjZSUzRGJ3ZCU0MCVFNiU5QyVBQyVFNSU5QyVCMCUyNnVyJTNEJUU5JTlEJTkyJUU1JUIyJTlCJTI2bHIlM0QlRTklOUQlOTIlRTUlQjIlOUIlMjZmdCUzRCU3QiU3RA%3D%3D",
+          "characters": 2632,
+          "body_sha256": "5cc7914827a2b2e5f09b3f37d41009338e296710b408624dac3490750ccbbba5",
+          "excerpt": "# 青岛海底世界\n\n124\n\n去app享受更低价\n\n###### 青岛海底世界-成人票\n\n- 可订明日\n\n- 随时退无需换票\n\n同程旅行专卖店预订须知\n\n###### 青岛海底世界-儿童/老人/军人/残疾人票-预约\n\n- 可订明日\n\n- 随时退无需换票\n\n同程旅行专卖店预订须知\n\n###### 青岛海底世界门票亲子票1大1小\n\n- 可订明日\n\n- 随时退无需",
+          "amount_hints": [
+            "¥168",
+            "¥73",
+            "¥243",
+            "¥518",
+            "¥1118",
+            "¥718",
+            "¥43",
+            "¥119",
+            "¥214",
+            "¥0.6"
+          ],
+          "truncated": null
+        }
+      ],
+      "ms": 371
+    },
+    {
+      "n": 5,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 1796,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d29f7b95e23f4a18e0d183f0871542e8fac053355a4d24122e09bf601085bbe6",
+        "visible_context_hash": "a7161170bbd477d643e21e006f553e27f0230a74bad757b718de82e7300d0e52",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 141
+    },
+    {
+      "n": 6,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 4537,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d70c782acac6ea42284d48c3befa874a1036f51aa4b3d51c78fb4624f8535ada",
+        "visible_context_hash": "e1861066103b489b4e262899deed9c07f2bacaa185136a8234c8add8a2a41fb8",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 137
+    }
+  ],
+  "events": [],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 1,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 2,
+      "milliseconds": 2,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 4,
+      "milliseconds": 377,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 382,
+      "milliseconds": 9,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 391,
+      "milliseconds": 3527,
+      "status": "ok"
+    }
+  ],
+  "fixture_misses": [],
+  "answer": "**目前无法确认2026年12月3日普通成人日场通票的具体票价，也不能确认该日期现在是否可订。**现有网页资料只出现了“青岛海底世界门票成人票”“门票亲子票1大1小”“优待票(儿童/老人/军人/残疾人/惠才卡)”等票种名称，以及“夜场门票成人票/学生票”等信息，没有给出日场通票的价格，也看不出12月3日是否有库存可订。[web-mx00a5px-5mut2-2][web-mx00a5px-5mut2-3]\n\n已找到的相关票种线索：\n- 有“青岛海底世界门票成人票”这一票种名称，但片段未显示价格、适用时段或12月3日库存。[web-mx00a5px-5mut2-3]\n- 另有夜场门票成人票、学生票，属于夜场，不能当作你要的日场通票价格。[web-mx00a5px-5mut2-2]\n\n### 查价和预订\n- 查价：直接到青岛海底世界官方售票页或官方公众号选择“2026-12-03”，查看普通成人日场票的实际售价。\n- 订票：在同一个购票入口输入日期后看是否显示余票和可支付；只有页面能选12月3日并进入支付，才算该日期可订。现有资料不能证明可订或不可订。\n- 咨询：景区电话为0532-82892787、0532-58617777（高德地点信息），可用来核对当日票价和开放售票情况。[amap-place]\n\n**来源：**高德地点字段（电话、地址）；第三方网页片段中的票种名称。[amap-place][web-mx00a5px-5mut2-2][web-mx00a5px-5mut2-3]",
+  "trace": {
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 1009,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1275,
+          "completion_tokens": 173,
+          "total_tokens": 1448,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 379
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "attempt": 1
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "青岛",
+          "text": "青岛海底世界"
+        },
+        "status": "ok",
+        "milliseconds": 271
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/place/detail",
+        "attempt": 1
+      },
+      {
+        "tool": "get_place_details",
+        "input": {
+          "city": "青岛",
+          "provider_id": "B0214082FI"
+        },
+        "status": "ok",
+        "milliseconds": 112
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 1,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 2,
+        "milliseconds": 2,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 371
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 4,
+        "milliseconds": 377,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 382,
+        "milliseconds": 9,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 2739,
+        "first_token_ms": 149,
+        "usage": {
+          "prompt_tokens": 4704,
+          "completion_tokens": 461,
+          "total_tokens": 5165,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 3168
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 781,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3586,
+          "completion_tokens": 37,
+          "total_tokens": 3623,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 3074
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 391,
+        "milliseconds": 3527,
+        "status": "ok"
+      }
+    ],
+    "usage": {
+      "input_tokens": 9565,
+      "output_tokens": 671,
+      "cache_hit_tokens": 2944,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "provider_calls": 2,
+      "web_calls": 1,
+      "supplier_calls": 0
+    },
+    "elapsed_ms": 5318,
+    "first_progress_ms": 1,
+    "first_content_ms": 5318,
+    "route": "coordinator",
+    "skill_version": "travel-skills/1.6.0",
+    "model": "deepseek-flash"
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": true,
+    "usage": {
+      "prompt_tokens": 4704,
+      "completion_tokens": 461,
+      "total_tokens": 5165,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 3168
+    },
+    "milliseconds": 3523,
+    "composition_milliseconds": 2740,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 782,
+      "reviewed_paragraphs": 3,
+      "total_paragraphs": 4,
+      "edited_paragraphs": 0,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 3586,
+        "completion_tokens": 37,
+        "total_tokens": 3623,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 3074
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 67,
+      "selected": 12,
+      "irrelevant": 49,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.6.0",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": true,
+        "usage": {
+          "prompt_tokens": 4704,
+          "completion_tokens": 461,
+          "total_tokens": 5165,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 3168
+        },
+        "milliseconds": 3523,
+        "composition_milliseconds": 2740,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 782,
+          "reviewed_paragraphs": 3,
+          "total_paragraphs": 4,
+          "edited_paragraphs": 0,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 3586,
+            "completion_tokens": 37,
+            "total_tokens": 3623,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 3074
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 67,
+          "selected": 12,
+          "irrelevant": 49,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.6.0"
+      }
+    ]
+  },
+  "writer_inputs": [
+    {
+      "question": "2026-12-03去青岛海底世界，1名普通成人的日场通票每人多少钱？这个日期现在能订吗？请附来源。",
+      "visit_date": "2026-12-03",
+      "source_ids": [
+        "amap-place",
+        "web-mx00a5px-5mut2-1",
+        "web-mx00a5px-5mut2-2",
+        "web-mx00a5px-5mut2-3"
+      ],
+      "evidence_groups": {
+        "total": 67,
+        "selected": 12,
+        "irrelevant": 49,
+        "expired": 0
+      },
+      "context_keys": [
+        "question",
+        "city",
+        "visit_date",
+        "party_size",
+        "intent",
+        "answer_kind",
+        "scope",
+        "topics",
+        "budget",
+        "kinds",
+        "keyword",
+        "exclude_terms",
+        "exclude_ids",
+        "excluded_places",
+        "preferences",
+        "history",
+        "as_of_date",
+        "response_focus",
+        "target",
+        "candidates",
+        "place",
+        "evidence_groups",
+        "fact_constraints",
+        "unresolved",
+        "sources",
+        "citation_sources",
+        "evidence_version",
+        "material_selection",
+        "answer_contract"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [
+        {
+          "id": "claim-1jqgd22",
+          "text": "青岛海底世界"
+        },
+        {
+          "id": "claim-15wwuq4",
+          "text": "风景名胜;公园广场;水族馆"
+        },
+        {
+          "id": "claim-18lgo47",
+          "text": "莱阳路2号"
+        },
+        {
+          "id": "claim-1jp5b47",
+          "text": 4.6
+        },
+        {
+          "id": "claim-6mop3v",
+          "text": "08:30-17:00"
+        },
+        {
+          "id": "claim-1ja85ed",
+          "text": "0532-82892787;0532-58617777"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": [
+        "amap-place"
+      ]
+    },
+    {
+      "phase": "final",
+      "claims": [
+        {
+          "id": "claim-1jqgd22",
+          "text": "青岛海底世界"
+        },
+        {
+          "id": "claim-15wwuq4",
+          "text": "风景名胜;公园广场;水族馆"
+        },
+        {
+          "id": "claim-18lgo47",
+          "text": "莱阳路2号"
+        },
+        {
+          "id": "claim-1jp5b47",
+          "text": 4.6
+        },
+        {
+          "id": "claim-6mop3v",
+          "text": "08:30-17:00"
+        },
+        {
+          "id": "claim-1ja85ed",
+          "text": "0532-82892787;0532-58617777"
+        },
+        {
+          "id": "claim-1xedayj",
+          "text": "青岛海底世界"
+        },
+        {
+          "id": "claim-2vvsjb",
+          "text": "239"
+        },
+        {
+          "id": "claim-1blswqb",
+          "text": "去app享受更低价"
+        },
+        {
+          "id": "claim-5xckk5",
+          "text": "青岛海底世界通票(可体验栈桥环游航线或特色礼品2选1)成人票-标准价"
+        },
+        {
+          "id": "claim-1avbrad",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-1pegjc7",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-sjxmw4",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-i023yl",
+          "text": "青岛海底世界通票(可体验栈桥环游航线或特色礼品2选1)双人票-标准价"
+        },
+        {
+          "id": "claim-j8xjqc",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-104ihq6",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-172rh8s",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-h3fet1",
+          "text": "青岛海底世界通票(可体验栈桥环游航线或特色礼品2选1)学生票-标准价"
+        },
+        {
+          "id": "claim-8ugrkv",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-tixjqv",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-1gvdvmw",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-qv98zr",
+          "text": "门票一日游"
+        },
+        {
+          "id": "claim-tg5ro4",
+          "text": "切换分类"
+        },
+        {
+          "id": "claim-1vk4oz",
+          "text": "门票一日游"
+        },
+        {
+          "id": "claim-7wobi1",
+          "text": "门票"
+        },
+        {
+          "id": "claim-19a9bw7",
+          "text": "通票(可体验栈桥环游航线或特色礼品2选1)"
+        },
+        {
+          "id": "claim-19zcd9",
+          "text": "成人票"
+        },
+        {
+          "id": "claim-1k4elvy",
+          "text": "¥136起"
+        },
+        {
+          "id": "claim-1u0rxsn",
+          "text": "青岛海底世界通票(可体验栈桥环游航线或特色礼品2选1)成人票-标准价"
+        },
+        {
+          "id": "claim-tx9s4n",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-1nujkaj",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-5xzlcg",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-1ng2928",
+          "text": "双人票"
+        },
+        {
+          "id": "claim-wjivut",
+          "text": "¥266起"
+        },
+        {
+          "id": "claim-3lw9nd",
+          "text": "青岛海底世界通票(可体验栈桥环游航线或特色礼品2选1)双人票-标准价"
+        },
+        {
+          "id": "claim-8ws17h",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-1o8jmv3",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-132ldk",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-1fj7t9j",
+          "text": "学生票"
+        },
+        {
+          "id": "claim-yhyvrq",
+          "text": "¥96起"
+        },
+        {
+          "id": "claim-nqsq7d",
+          "text": "青岛海底世界通票(可体验栈桥环游航线或特色礼品2选1)学生票-标准价"
+        },
+        {
+          "id": "claim-14axx4n",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-si2c75",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-19fy2h2",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-1at77wx",
+          "text": "查看剩余4个"
+        },
+        {
+          "id": "claim-1rpdw8s",
+          "text": "青岛海底世界海底之音拼团人工讲解服务(不含门票)"
+        },
+        {
+          "id": "claim-1ocw1v",
+          "text": "休闲卡"
+        },
+        {
+          "id": "claim-9pev0r",
+          "text": "与年卡相比,五一、国庆及7、8月不适用"
+        },
+        {
+          "id": "claim-1fynryy",
+          "text": "成人票"
+        },
+        {
+          "id": "claim-fj29il",
+          "text": "¥137起"
+        },
+        {
+          "id": "claim-1ag8z19",
+          "text": "青岛海底世界休闲卡成人票-标准价"
+        },
+        {
+          "id": "claim-zqax9s",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-s8i27p",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-127ni79",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-pexj6b",
+          "text": "青岛海底世界休闲卡成人票-标准价"
+        },
+        {
+          "id": "claim-4dlcpx",
+          "text": "可订今日"
+        },
+        {
+          "id": "claim-u4t42y",
+          "text": "随时退需换票"
+        },
+        {
+          "id": "claim-1pii5tp",
+          "text": "青岛海底世界"
+        },
+        {
+          "id": "claim-8a3izl",
+          "text": "226"
+        },
+        {
+          "id": "claim-gfevt",
+          "text": "去app享受更低价"
+        },
+        {
+          "id": "claim-zn8l5v",
+          "text": "青岛海底世界通票(可体验老青岛环游线路游船/奥帆帆礼品2选1)成人票-加赠休闲食品【加赠休闲食品】"
+        },
+        {
+          "id": "claim-15y8ub1",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-1tmf5ew",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-1w6kyxe",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-1y4wq4s",
+          "text": "青岛海底世界通票(可体验老青岛环游线路游船/奥帆帆礼品2选1)学生票-标准价"
+        },
+        {
+          "id": "claim-18rj48a",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-1wuy9b5",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-mohevz",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-1ixb3fo",
+          "text": "青岛海底世界通票(可体验老青岛环游线路游船/奥帆帆礼品2选1)优待票(儿童/老人/军人/残疾人等)-标准价"
+        },
+        {
+          "id": "claim-dmer06",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-1j3pplt",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-10d9shi",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-qfho5a",
+          "text": "门票一日游"
+        },
+        {
+          "id": "claim-1s2uw6",
+          "text": "切换分类"
+        },
+        {
+          "id": "claim-198lavc",
+          "text": "门票一日游"
+        },
+        {
+          "id": "claim-bklcby",
+          "text": "门票"
+        },
+        {
+          "id": "claim-sdpuhg",
+          "text": "通票(可体验老青岛环游线路游船/奥帆帆礼品二选一)"
+        },
+        {
+          "id": "claim-10nib4e",
+          "text": "成人票"
+        },
+        {
+          "id": "claim-kqlm8d",
+          "text": "学生票"
+        },
+        {
+          "id": "claim-1hlpl3s",
+          "text": "¥106起"
+        },
+        {
+          "id": "claim-1gaa11u",
+          "text": "青岛海底世界通票(可体验老青岛环游线路游船/奥帆帆礼品2选1)学生票-标准价"
+        },
+        {
+          "id": "claim-1tlrf5l",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-2vo027",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-p663zo",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-qhospf",
+          "text": "优待票(儿童/老人/军人/残疾人等)"
+        },
+        {
+          "id": "claim-1b757vc",
+          "text": "¥75起"
+        },
+        {
+          "id": "claim-ljy1nq",
+          "text": "青岛海底世界通票(可体验老青岛环游线路游船/奥帆帆礼品2选1)优待票(儿童/老人/军人/残疾人等)-标准价"
+        },
+        {
+          "id": "claim-1y6apid",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-1kr8jfb",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-1cj7gq0",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-6bcrcg",
+          "text": "查看剩余3个"
+        },
+        {
+          "id": "claim-1djfjjt",
+          "text": "夜场门票"
+        },
+        {
+          "id": "claim-1jx9rbk",
+          "text": "成人票"
+        },
+        {
+          "id": "claim-weggpt",
+          "text": "¥96起"
+        },
+        {
+          "id": "claim-sao6zu",
+          "text": "青岛海底世界夜场门票成人票-标准价"
+        },
+        {
+          "id": "claim-1uz3r0j",
+          "text": "随买随用"
+        },
+        {
+          "id": "claim-1vlqlnj",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-68y8c",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-14sdsl3",
+          "text": "学生票"
+        },
+        {
+          "id": "claim-1w191el",
+          "text": "¥66起"
+        },
+        {
+          "id": "claim-gc1zq7",
+          "text": "青岛海底世界夜场门票学生票-标准价"
+        },
+        {
+          "id": "claim-s0lmuy",
+          "text": "可订今日"
+        },
+        {
+          "id": "claim-11tcg23",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-vnh9jk",
+          "text": "携程-国内预订须知"
+        },
+        {
+          "id": "claim-1f8x8df",
+          "text": "优待票(儿童/老"
+        },
+        {
+          "id": "claim-1gw2c07",
+          "text": "青岛海底世界"
+        },
+        {
+          "id": "claim-8ukfs4",
+          "text": "124"
+        },
+        {
+          "id": "claim-1v4s8dz",
+          "text": "去app享受更低价"
+        },
+        {
+          "id": "claim-k3b7cx",
+          "text": "青岛海底世界-成人票"
+        },
+        {
+          "id": "claim-lxcu9x",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-xfogez",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-54zm54",
+          "text": "同程旅行专卖店预订须知"
+        },
+        {
+          "id": "claim-kv56xp",
+          "text": "青岛海底世界-儿童/老人/军人/残疾人票-预约"
+        },
+        {
+          "id": "claim-1vcchap",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-1q368mp",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-qg4g7e",
+          "text": "同程旅行专卖店预订须知"
+        },
+        {
+          "id": "claim-r62qb9",
+          "text": "青岛海底世界门票亲子票1大1小"
+        },
+        {
+          "id": "claim-c8vjw1",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-rg381x",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-abm315",
+          "text": "伴你同行预订须知"
+        },
+        {
+          "id": "claim-1fsk27s",
+          "text": "景区门票景点项目景点导览门票+项目一日游"
+        },
+        {
+          "id": "claim-3s4tdr",
+          "text": "切换分类"
+        },
+        {
+          "id": "claim-1a5ov51",
+          "text": "景区门票景点项目景点导览门票+项目一日游"
+        },
+        {
+          "id": "claim-2c1y7m",
+          "text": "景区门票"
+        },
+        {
+          "id": "claim-voarsw",
+          "text": "青岛海底世界门票"
+        },
+        {
+          "id": "claim-waz4x2",
+          "text": "优待政策:儿童"
+        },
+        {
+          "id": "claim-1xoirli",
+          "text": "成人票"
+        },
+        {
+          "id": "claim-9p3652",
+          "text": "¥168起"
+        },
+        {
+          "id": "claim-1trb9gv",
+          "text": "青岛海底世界-成人票"
+        },
+        {
+          "id": "claim-95lv44",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-5ha0gf",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-l9ca9l",
+          "text": "同程旅行专卖店预订须知"
+        },
+        {
+          "id": "claim-88dpj9",
+          "text": "青岛海底世界门票成人票"
+        },
+        {
+          "id": "claim-1af79h0",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-ip5fw6",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-5d7hww",
+          "text": "伴你同行预订须知"
+        },
+        {
+          "id": "claim-3tyo6k",
+          "text": "优待票(儿童/老人/军人/残疾人)"
+        },
+        {
+          "id": "claim-1yb72ez",
+          "text": "¥73起"
+        },
+        {
+          "id": "claim-1jsvweu",
+          "text": "青岛海底世界-儿童/老人/军人/残疾人票-预约"
+        },
+        {
+          "id": "claim-do31zz",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-13a3ktx",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-r6w7gi",
+          "text": "同程旅行专卖店预订须知"
+        },
+        {
+          "id": "claim-17csvl3",
+          "text": "青岛海底世界门票优待票(儿童/老人/军人/残疾人/惠才卡)"
+        },
+        {
+          "id": "claim-1ukdvoh",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-ua4djb",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-tkz6gp",
+          "text": "伴你同行预订须知"
+        },
+        {
+          "id": "claim-1r6im19",
+          "text": "青岛海底世界门票优待票(儿童/老人/军人/残疾人/惠才卡)"
+        },
+        {
+          "id": "claim-kwcgns",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-1z0ny6m",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-kxcr0l",
+          "text": "蓝精灵预订须知"
+        },
+        {
+          "id": "claim-1n37f10",
+          "text": "亲子票(1大1小)"
+        },
+        {
+          "id": "claim-au4i59",
+          "text": "¥243起"
+        },
+        {
+          "id": "claim-f1n5bl",
+          "text": "青岛海底世界门票亲子票1大1小"
+        },
+        {
+          "id": "claim-ar19r5",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-19lo8ex",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-16flvex",
+          "text": "伴你同行预订须知"
+        },
+        {
+          "id": "claim-1v1rqyc",
+          "text": "青岛海底世界门票亲子票1大1小"
+        },
+        {
+          "id": "claim-1r49e4k",
+          "text": "可订明日"
+        },
+        {
+          "id": "claim-4xqbcp",
+          "text": "随时退无需换票"
+        },
+        {
+          "id": "claim-33i8qc",
+          "text": "蓝精灵"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-qv98zr",
+            "claim-1vk4oz",
+            "claim-qfho5a",
+            "claim-198lavc",
+            "claim-7wobi1",
+            "claim-bklcby",
+            "claim-1rpdw8s",
+            "claim-1djfjjt",
+            "claim-sao6zu",
+            "claim-gc1zq7",
+            "claim-r62qb9",
+            "claim-f1n5bl",
+            "claim-1v1rqyc",
+            "claim-1fsk27s",
+            "claim-1a5ov51",
+            "claim-2c1y7m",
+            "claim-voarsw",
+            "claim-88dpj9",
+            "claim-17csvl3",
+            "claim-1r6im19"
+          ]
+        }
+      ],
+      "source_ids": [
+        "amap-place",
+        "web-mx00a5px-5mut2-1",
+        "web-mx00a5px-5mut2-2",
+        "web-mx00a5px-5mut2-3"
+      ]
+    }
+  ],
+  "catalogs": [],
+  "articles": [
+    {
+      "id": "web-mx00a5px-5mut2-1",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=1366",
+      "entity": "青岛海底世界",
+      "label": "青岛海底世界 - 青岛海底世界"
+    },
+    {
+      "id": "web-mx00a5px-5mut2-2",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=dist_city%3D%25E5%25BE%2590%25E5%25B7%259E&id=1366",
+      "entity": "青岛海底世界",
+      "label": "青岛海底世界 - 青岛海底世界"
+    },
+    {
+      "id": "web-mx00a5px-5mut2-3",
+      "url": "https://touch.piao.qunar.com/touch/detail_1773310983.html?st=a3clM0QlRTYlQjUlQjclRTYlQjQlOEIlRTklQTYlODYlMjZpZCUzRDEzNjYlMjZ0eXBlJTNEMCUyNmlkeCUzRDIlMjZxdCUzRHRhZyUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2YWJ0cmFjZSUzRGJ3ZCU0MCVFNiU5QyVBQyVFNSU5QyVCMCUyNnVyJTNEJUU5JTlEJTkyJUU1JUIyJTlCJTI2bHIlM0QlRTklOUQlOTIlRTUlQjIlOUIlMjZmdCUzRCU3QiU3RA%3D%3D",
+      "entity": "青岛海底世界",
+      "label": "青岛海底世界 - 青岛海底世界"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "青岛海底世界 · 高德地图",
+      "provider": "amap",
+      "url": "https://uri.amap.com/poidetail?callnative=0&poiid=B0214082FI&src=manxing",
+      "checked_at": "2026-11-28T06:05:01.168Z",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "web-mx00a5px-5mut2-1",
+      "label": "青岛海底世界 - 青岛海底世界",
+      "provider": "去哪儿旅行",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=1366",
+      "published_at": null,
+      "checked_at": "2026-11-28T06:05:01.550Z",
+      "retrieval_kind": "read_content",
+      "publisher_type": "unverified",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "verification_status": "unverified",
+      "entity_name": "青岛海底世界",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx00a5px-5mut2-2",
+      "label": "青岛海底世界 - 青岛海底世界",
+      "provider": "去哪儿旅行",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=dist_city%3D%25E5%25BE%2590%25E5%25B7%259E&id=1366",
+      "published_at": null,
+      "checked_at": "2026-11-28T06:05:01.550Z",
+      "retrieval_kind": "read_content",
+      "publisher_type": "unverified",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "verification_status": "unverified",
+      "entity_name": "青岛海底世界",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx00a5px-5mut2-3",
+      "label": "青岛海底世界 - 青岛海底世界",
+      "provider": "去哪儿旅行",
+      "url": "https://touch.piao.qunar.com/touch/detail_1773310983.html?st=a3clM0QlRTYlQjUlQjclRTYlQjQlOEIlRTklQTYlODYlMjZpZCUzRDEzNjYlMjZ0eXBlJTNEMCUyNmlkeCUzRDIlMjZxdCUzRHRhZyUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2YWJ0cmFjZSUzRGJ3ZCU0MCVFNiU5QyVBQyVFNSU5QyVCMCUyNnVyJTNEJUU5JTlEJTkyJUU1JUIyJTlCJTI2bHIlM0QlRTklOUQlOTIlRTUlQjIlOUIlMjZmdCUzRCU3QiU3RA%3D%3D",
+      "published_at": null,
+      "checked_at": "2026-11-28T06:05:01.550Z",
+      "retrieval_kind": "read_content",
+      "publisher_type": "unverified",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "verification_status": "unverified",
+      "entity_name": "青岛海底世界",
+      "kind": "web_passage"
+    }
+  ],
+  "diagnostics": [
+    {
+      "call": 4,
+      "title": "【青島海底世界參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊",
+      "url": "https://www.wingontravel.com/discovery/scenic-zouping-7758/scenic-zibo-542/scenic-huantai-20805/scenic-qingdao-underwater-world-10558634",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 4,
+      "title": "【青島海底世界參觀攻略2026】門票優惠、開放時間及交通地址一覽 - 永安旅遊 - 查看全部照片",
+      "url": "https://www.wingontravel.com/discovery/scenic-laiyang-1038/list/scenic-fei-county-21385/scenic-lanling-21180/scenic-qingdao-7/scenic-qingdao-7/scenic-qingdao-underwater-world-10558634",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    },
+    {
+      "call": 4,
+      "title": "青岛海底世界 - 青岛海底世界",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=1366",
+      "parsed_in_isolation": [
+        {
+          "text": "### 门票\n通票(可体验栈桥环游航线或特色礼品2选1)"
+        },
+        {
+          "text": "成人票\n¥136起"
+        },
+        {
+          "text": "双人票\n¥266起"
+        },
+        {
+          "text": "学生票\n¥96起"
+        },
+        {
+          "text": "亲子票1大1小\n¥598起"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 4,
+      "title": "青岛海底世界 - 青岛海底世界",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=dist_city%3D%25E5%25BE%2590%25E5%25B7%259E&id=1366",
+      "parsed_in_isolation": [
+        {
+          "text": "### 门票\n通票(可体验老青岛环游线路游船/奥帆帆礼品二选一)"
+        },
+        {
+          "text": "学生票\n¥106起"
+        },
+        {
+          "text": "优待票（儿童/老人/军人/残疾人等）\n¥75起"
+        },
+        {
+          "text": "成人票\n¥96起"
+        },
+        {
+          "text": "学生票\n¥66起"
+        },
+        {
+          "text": "优待票（儿童/老人/军人/残疾人/惠才卡人群）\n¥66起"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 4,
+      "title": "青岛海底世界 - 青岛海底世界",
+      "url": "https://touch.piao.qunar.com/touch/detail_1773310983.html?st=a3clM0QlRTYlQjUlQjclRTYlQjQlOEIlRTklQTYlODYlMjZpZCUzRDEzNjYlMjZ0eXBlJTNEMCUyNmlkeCUzRDIlMjZxdCUzRHRhZyUyNmFwayUzRDMlMjZzYyUzRFRPVUNIJTI2YWJ0cmFjZSUzRGJ3ZCU0MCVFNiU5QyVBQyVFNSU5QyVCMCUyNnVyJTNEJUU5JTlEJTkyJUU1JUIyJTlCJTI2bHIlM0QlRTklOUQlOTIlRTUlQjIlOUIlMjZmdCUzRCU3QiU3RA%3D%3D",
+      "parsed_in_isolation": [
+        {
+          "text": "成人票\n¥168起"
+        },
+        {
+          "text": "优待票（儿童/老人/军人/残疾人）\n¥73起"
+        },
+        {
+          "text": "亲子票(1大1小)\n¥243起"
+        },
+        {
+          "text": "成人票\n¥43起"
+        },
+        {
+          "text": "优待票（儿童/老人等）\n¥119起"
+        },
+        {
+          "text": "成人票\n¥214起"
+        }
+      ],
+      "accepted_article_url": true
+    }
+  ]
+}

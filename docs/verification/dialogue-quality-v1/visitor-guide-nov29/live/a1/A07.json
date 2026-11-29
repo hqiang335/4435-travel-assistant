@@ -1,0 +1,960 @@
+[
+  {
+    "case": "A07",
+    "sent": "2026-11-29T06:52:13.210Z",
+    "settled": "2026-11-29T06:52:42.630Z",
+    "elapsed_ms": 28886,
+    "task": {
+      "response_focus": "other",
+      "walk": null,
+      "spending": null,
+      "admission_group": null,
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [
+        {
+          "topic": "activities",
+          "entity": "颐和园",
+          "terms": "主要景点 必看"
+        }
+      ],
+      "city": "北京",
+      "answer_kind": "recommendations",
+      "topics": [
+        "颐和园最值得看的两处景点"
+      ],
+      "requested_count": 2,
+      "intent": "place",
+      "day": 1,
+      "anchor": "颐和园",
+      "kinds": [
+        "visit"
+      ],
+      "scope": "inside",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "第一次来颐和园，最值得看哪两处景点？"
+    },
+    "evidence": {
+      "version": "research-evidence/1.4.0",
+      "claims": 36,
+      "gaps": [],
+      "excluded_count": 0
+    },
+    "research": {
+      "sources": [
+        {
+          "id": "web-mx1hf6mn-hkxg4-official-1",
+          "label": "颐和园 · 园方导览与园门开放时间",
+          "provider": "场所官方",
+          "url": "https://www.summerpalace.net.cn/visit.html",
+          "checked_at": "2026-11-29T06:52:36.006Z",
+          "published_at": null,
+          "entity_name": "颐和园",
+          "entity_bound": true,
+          "publisher_type": "official",
+          "publisher_verified": true,
+          "source_kind": "official_document",
+          "retrieval_kind": "html",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "excluded_blocks": 0,
+            "price_kind": "published",
+            "availability": "not_checked",
+            "image_attempted": false,
+            "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+          }
+        },
+        {
+          "id": "web-mx1hf6mn-hkxg4-web-1",
+          "label": "视频丨颐和园博物馆展览迎客流高峰 吸引超15万人次观展",
+          "provider": "m.haiwainet.cn",
+          "url": "https://m.haiwainet.cn/middle/3541083/2026/1116/content_32998766_1.html",
+          "checked_at": "2026-11-29T06:52:36.315Z",
+          "published_at": "2026-11-15T16:00:00+00:00",
+          "entity_name": "颐和园",
+          "entity_bound": true,
+          "publisher_type": "web_publisher",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "read_content",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "published",
+            "availability": "not_checked",
+            "source_class": "web_publisher"
+          }
+        },
+        {
+          "id": "web-mx1hf6mn-hkxg4-web-2",
+          "label": "颐和园博物馆展览迎客流高峰 吸引超15万人次观展 - 新乡网－旅游",
+          "provider": "xxrb.com.cn",
+          "url": "https://www.xxrb.com.cn/html/2026/lvyou_1117/46859.html",
+          "checked_at": "2026-11-29T06:52:36.316Z",
+          "published_at": "2026-11-16T16:00:00+00:00",
+          "entity_name": "颐和园",
+          "entity_bound": true,
+          "publisher_type": "web_publisher",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "read_content",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "published",
+            "availability": "not_checked",
+            "source_class": "web_publisher"
+          }
+        },
+        {
+          "id": "web-mx1hf6mn-hkxg4-web-3",
+          "label": "园说VIII——草木贲华 城园共美｜北京活动 - 在场",
+          "provider": "zainow.cn",
+          "url": "https://zainow.cn/events/evt_b22f3e1911b6/",
+          "checked_at": "2026-11-29T06:52:36.316Z",
+          "published_at": "2026-09-27T16:00:00+00:00",
+          "entity_name": "颐和园",
+          "entity_bound": true,
+          "publisher_type": "web_publisher",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "read_content",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "published",
+            "availability": "not_checked",
+            "source_class": "web_publisher"
+          }
+        }
+      ],
+      "research_reason": "content_gap",
+      "errors": []
+    },
+    "writer": {
+      "role": "researcher",
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "model_calls": 2,
+      "composition_calls": 1,
+      "draft_cache_hit": false,
+      "syntax_repaired": false,
+      "usage": {
+        "prompt_tokens": 7524,
+        "completion_tokens": 510,
+        "total_tokens": 8034,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 5476
+      },
+      "milliseconds": 6044,
+      "composition_milliseconds": 3278,
+      "review": {
+        "version": "answer-evidence-review/2.0.0",
+        "needed": true,
+        "reasons": [
+          "venue_attribution",
+          "decision_sensitive_claims"
+        ],
+        "model_calls": 1,
+        "milliseconds": 2764,
+        "reviewed_paragraphs": 5,
+        "total_paragraphs": 5,
+        "edited_paragraphs": 2,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "validation_failures": [],
+        "usage": {
+          "prompt_tokens": 3553,
+          "completion_tokens": 536,
+          "total_tokens": 4089,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 2657
+        }
+      },
+      "official_checks": [],
+      "material_selection": {
+        "total": 36,
+        "selected": 30,
+        "irrelevant": 0,
+        "expired": 0
+      },
+      "skill_version": "travel-skills/1.12.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "draft_cache_hit": false,
+          "syntax_repaired": false,
+          "usage": {
+            "prompt_tokens": 7524,
+            "completion_tokens": 510,
+            "total_tokens": 8034,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 5476
+          },
+          "milliseconds": 6044,
+          "composition_milliseconds": 3278,
+          "review": {
+            "version": "answer-evidence-review/2.0.0",
+            "needed": true,
+            "reasons": [
+              "venue_attribution",
+              "decision_sensitive_claims"
+            ],
+            "model_calls": 1,
+            "milliseconds": 2764,
+            "reviewed_paragraphs": 5,
+            "total_paragraphs": 5,
+            "edited_paragraphs": 2,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "validation_failures": [],
+            "usage": {
+              "prompt_tokens": 3553,
+              "completion_tokens": 536,
+              "total_tokens": 4089,
+              "prompt_tokens_details": {
+                "cached_tokens": 896
+              },
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 2657
+            }
+          },
+          "official_checks": [],
+          "material_selection": {
+            "total": 36,
+            "selected": 30,
+            "irrelevant": 0,
+            "expired": 0
+          },
+          "skill_version": "travel-skills/1.12.0"
+        }
+      ]
+    },
+    "phases": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 1,
+        "milliseconds": 2,
+        "status": "ok"
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 1,
+        "milliseconds": 6996,
+        "status": "ok",
+        "providers": [
+          "flyai"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 6997,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "complementary_supplier",
+        "start_ms": 6998,
+        "milliseconds": 13582,
+        "status": "ok",
+        "provider": "meituan",
+        "reason": "missing_applicable_content"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 20580,
+        "milliseconds": 3,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 20584,
+        "milliseconds": 1038,
+        "status": "ok",
+        "reason": "content_gap",
+        "topics": [
+          "activities"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 21624,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 21626,
+        "milliseconds": 6045,
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "id": "amap-place",
+        "label": "颐和园 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "record-flyai-ygiozg",
+        "label": "飞猪生成资料",
+        "url": null,
+        "kind": "supplier_record"
+      },
+      {
+        "id": "record-meituan-c6kwg",
+        "label": "美团生成资料",
+        "url": null,
+        "kind": "supplier_record"
+      },
+      {
+        "id": "web-mx1hf6mn-hkxg4-official-1",
+        "label": "颐和园 · 园方导览与园门开放时间",
+        "url": "https://www.summerpalace.net.cn/visit.html",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mx1hf6mn-hkxg4-web-1",
+        "label": "视频丨颐和园博物馆展览迎客流高峰 吸引超15万人次观展",
+        "url": "https://m.haiwainet.cn/middle/3541083/2026/1116/content_32998766_1.html",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mx1hf6mn-hkxg4-web-2",
+        "label": "颐和园博物馆展览迎客流高峰 吸引超15万人次观展 - 新乡网－旅游",
+        "url": "https://www.xxrb.com.cn/html/2026/lvyou_1117/46859.html",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mx1hf6mn-hkxg4-web-3",
+        "label": "园说VIII——草木贲华 城园共美｜北京活动 - 在场",
+        "url": "https://zainow.cn/events/evt_b22f3e1911b6/",
+        "kind": "web_passage"
+      }
+    ],
+    "question": "第一次来颐和园，最值得看哪两处？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "颐和园",
+    "text": "第一次来颐和园，优先看 佛香阁和长廊：一处看皇家园林的气势与湖山全景，一处看园林彩画精华，两处又紧挨着，走起来顺。[2]\n\n1. 佛香阁：先看全园气势\n\n佛香阁建在万寿山高约20米的方形台基上，高41米、八面三层四重檐，阁内有8根铁梨木擎天柱；南对昆明湖、背靠智慧海，是全园建筑群的中心。[2] 登上这一带，可俯瞰万寿山前山层叠的殿宇与昆明湖，是感受皇家园林气魄的必看点。[3]\n\n2. 长廊：接着看细节\n\n长廊位于万寿山南麓与昆明湖北岸之间，始建于1750年，全长728米、273间、548根柱子，是我国古建筑和园林中最长的廊；枋梁上绘有彩画14000余幅，题材包括山水花鸟与古典名著情节。[2] 它连接东宫门与万寿山，边走边看彩画，也适合冬日在园中放慢脚步。[3]\n\n走法建议：两处距离较近，可安排在同一条线里，先上万寿山看佛香阁，再顺山势走长廊到昆明湖畔。可参考从北宫门入园，先登万寿山游览佛香阁、排云殿，再顺山势走长廊至昆明湖畔。如果还想加一处，十七孔桥与南湖岛可作为长廊之后的延伸，不必挤进“最值得看的两处”。[3]\n\n你们是2026年12月1日（周二）去，园子开放时间可参考11月至12月 06:30-19:00，最晚入园18:00；出行前建议再通过官方渠道确认当日开放安排。[1] 建议早点入园，把主要体力留给登佛香阁和走长廊。",
+    "links": [
+      {
+        "title": "查看依据 1：颐和园 · 高德地图",
+        "href": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在核对门店与景点资料",
+      "正在核对门店与景点资料",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "正在读取官网相关栏目",
+      "已读 4 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "suppliers": [
+      {
+        "provider": "flyai",
+        "tool": "consult",
+        "item_count": 0,
+        "status": "ok",
+        "requests": 1
+      },
+      {
+        "provider": "meituan",
+        "tool": "consult",
+        "item_count": 0,
+        "status": "ok",
+        "requests": 1
+      }
+    ],
+    "routing": {
+      "version": "supplier-routing/2.1.1",
+      "strategy": "domain",
+      "domain": "attraction",
+      "required_topics": [
+        "activities",
+        "features"
+      ],
+      "initial_providers": [
+        "flyai"
+      ],
+      "secondary_provider": "meituan",
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": "meituan",
+        "reason": "missing_applicable_content",
+        "topics": [
+          "activities"
+        ],
+        "status": "queried",
+        "added_claims": 10
+      }
+    },
+    "gaps": [],
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "provider": "flyai"
+      },
+      {
+        "type": "supplier_advice",
+        "provider": "meituan"
+      }
+    ],
+    "usage": {
+      "input_tokens": 13975,
+      "output_tokens": 1241,
+      "cache_hit_tokens": 5376,
+      "model_calls": 3,
+      "tool_calls": 7,
+      "provider_calls": 0,
+      "web_calls": 5,
+      "supplier_calls": 2
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1209,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2898,
+          "completion_tokens": 195,
+          "total_tokens": 3093,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 466
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "place",
+        "scope": "inside",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": "颐和园",
+        "kinds": [
+          "visit"
+        ],
+        "requested_count": 2,
+        "single_adult_admission": false
+      },
+      {
+        "stage": "map_read",
+        "state": "detail_receipt",
+        "path": "/v5/place/detail",
+        "params": {
+          "id": "B000A7O1CU"
+        }
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "北京",
+          "scope": "place",
+          "topics": [
+            "颐和园最值得看的两处景点"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 6996
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "北京",
+          "scope": "place",
+          "topics": [
+            "activities"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 13581
+      },
+      {
+        "phase": "complementary_supplier",
+        "start_ms": 6998,
+        "milliseconds": 13582,
+        "status": "ok",
+        "provider": "meituan",
+        "reason": "missing_applicable_content"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 367
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "颐和园 2026年12月 在展 活动 展览 演出 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=3948140526&spuId=3744673",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "different_product",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/daytrip/detail_3744673.html?productId=3443663644",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "different_product",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 188
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://touch.piao.qunar.com/touch/detail_4268080051.html",
+        "status": "ok",
+        "body_chars": 5243,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_4268080051.html",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 213
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://you.ctrip.com/sightlist/daxing143883/s0-p25.html",
+        "status": "ok",
+        "body_chars": 2858,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://you.ctrip.com/sightlist/daxing143883/s0-p25.html",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/ticket/list_%E5%8C%97%E4%BA%AC%C2%B7%E5%8C%97%E4%BA%AC%C2%B7%E6%B5%B7%E6%B7%80%E5%8C%BA.html?page=3",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "no_applicable_evidence",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "www.summerpalace.net.cn"
+        },
+        "status": "ok",
+        "milliseconds": 55
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 396
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "颐和园 北京市 2026年12月 在展 活动 展览 演出",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://baike.baidu.com/item/%E5%9B%AD%E8%AF%B4%E2%85%A7%E2%80%94%E2%80%94%E8%8D%89%E6%9C%A8%E8%B4%B2%E5%8D%8E%E5%9F%8E%E5%9B%AD%E5%85%B1%E7%BE%8E/69202647?bst=1795474407.7363432177d52807",
+        "action": "discard",
+        "reason": "reference_or_social"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://m.haiwainet.cn/middle/3541083/2026/1116/content_32998766_1.html",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 10
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.xxrb.com.cn/html/2026/lvyou_1117/46859.html",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 5
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://zainow.cn/events/evt_b22f3e1911b6/",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://zainow.cn/en/events/evt_b22f3e1911b6/",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 3276,
+        "first_token_ms": 321,
+        "usage": {
+          "prompt_tokens": 7524,
+          "completion_tokens": 510,
+          "total_tokens": 8034,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 5476
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 2761,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3553,
+          "completion_tokens": 536,
+          "total_tokens": 4089,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 2657
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      }
+    ],
+    "error": null,
+    "ui_map": [
+      {
+        "at": "2026-11-29T06:52:12.742Z",
+        "path": "/api/places/search",
+        "params": {
+          "city": "北京",
+          "q": "颐和园"
+        },
+        "status": 200,
+        "ids": [
+          "B000A7O1CU",
+          "B0M1MUED7X",
+          "B000A7J3H1",
+          "B000A96EN1",
+          "BV10000288",
+          "B0FFF3EOGB",
+          "B000A9LFT7",
+          "BV10968850",
+          "B000A9PIJY",
+          "B0H0K9QECQ"
+        ]
+      },
+      {
+        "at": "2026-11-29T06:52:13.258Z",
+        "path": "/api/places/detail",
+        "params": {
+          "city": "北京市",
+          "id": "B000A7O1CU"
+        },
+        "status": 200,
+        "ids": [
+          "B000A7O1CU"
+        ]
+      },
+      {
+        "at": "2026-11-29T06:52:34.816Z",
+        "path": "/api/places/ask",
+        "params": {},
+        "status": 200,
+        "ids": []
+      }
+    ],
+    "destinations": [
+      {
+        "origin": "body",
+        "href": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B000A7O1CU/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:52:44.117Z",
+        "visible_head": "亲，滑动下方滑块，我们马上回来哦\n\n点我反馈 >\n\n© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 71,
+        "omitted_chars": 0,
+        "viewport_image": "A07-1-link-1.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://www.summerpalace.net.cn/visit.html",
+        "destination": "https://www.summerpalace.net.cn/visit.html",
+        "title": "导览_颐和园官网_颐和园官网",
+        "captured_at": "2026-11-29T06:52:49.857Z",
+        "visible_head": "首页\n导览\n景点\n文创\n展览\n文物\n学术\n资讯\n关于\nEN\n开放时间\n旺季：4月1日-10月31日\n公园（19:00停止入园）\n06:00 — 20:00\n园中园（佛香阁、德和园、颐和园博物馆、苏州街）（周一闭园，重点节假日除外）（17:30停止进入）\n08:00 — 18:00\n养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落（周一闭馆，重点节假日除外）\n08:00 — 18:00\n淡季：11月1日-3月31日\n票务服务\n旺季：4月1日-10月31日\n门票\n30元/张\n联票\n60元/张\n园中园\n德和园5元/张，佛香阁10元/张，苏州街10元/张，颐和园博物馆20元/张\n淡季：11月1日-3月31日\n门票\n20元/张\n联票\n50元/张\n园中园\n德和园5元/张，佛香阁10元/张，苏州街10元/张，颐和园博物馆20元/张\n须知\n1、\n联票包括门票和园中园门票。\n2、\n门票、联票和园中园均有优惠半价票。\n票价优惠减免规定\n游船信息\n开放时间：3月中旬至11月中旬（具体时间以最新资讯为准）\n自驾电瓶船\n1、\n游船信息：6客位电瓶船\n2、\n乘船码头：玉澜堂码头、文昌阁码头、八方亭码头。\n3、\n收费价格：单船200元/小时，押金600元。\n4、\n营业时间：08:30开始售票、16:30停止售票、17:30停止运营。\n航线游览船（大船摆渡航线11条，营业时间：8:30-17:30，随行1.2米以下儿童免票。）\n包船服务\n温馨提示\n导览地图\n查看完整导览地图\n在线颐和\n交通路线\n地铁路线\n公交路线\n停车场\n东宫门\n地铁线路：4号线/16号线西苑站\n\n\n北宫门\n地铁线路：4号线北宫门站\n\n\n颐和园西门\n地铁线路：西郊线\n\n\n参观须知查看完整参观须知\n网站地图 法律声明 隐私条款\n友情链接\n\nCopyright 2024 颐和园. All Rights Reserved\n\n京公网安备 11010802039974号\nICP备案号：京ICP备05050248号-6\n\n电话： 62860608 62881144  技术支持：北京分形科技",
+        "visible_tail": "",
+        "visible_length": 873,
+        "omitted_chars": 0,
+        "viewport_image": "A07-1-link-2.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://m.haiwainet.cn/middle/3541083/2026/1116/content_32998766_1.html",
+        "destination": "https://m.haiwainet.cn/middle/3541083/2026/1116/content_32998766_1.html",
+        "title": "视频丨颐和园博物馆展览迎客流高峰 吸引超15万人次观展",
+        "captured_at": "2026-11-29T06:52:51.302Z",
+        "visible_head": "视频丨颐和园博物馆展览迎客流高峰 吸引超15万人次观展\n\n央视新闻客户端 2026-11-16 11:45:20\n\n北京颐和园博物馆正在举行“园说”系列文物展览，不少游客正围在一个个精致华丽的文物前，驻足欣赏。\n\n“园说——草木贲华 城园共美”文物展览共展出160件套文物，其中超过半数“首秀”文物值得关注：白玉雕龙凤纹珮形摆件采用顶级和田玉料透雕龙纹、凤纹，是清中期玉雕的巅峰之作；花梨木染牙庆寿图圆镜插屏暗藏“机关”，上半部分可旋转45度，镜面至今光洁透亮。\n\n据了解，除颐和园博物馆馆藏展品外，展品还包含来自故宫博物院、上海博物馆、辽宁省博物馆等8家文博单位的20余件文物，展览还借助新技术让文物焕发活力。\n\n这些文物中的山水、植物、动物等意象通过AI视频进行立体化、数字化呈现，让静态的文物活起来，也让观众在互动中感受园林文化的传承与演变。\n\n同时，展览在展陈形式上也打破了传统静态陈列的局限，在博物馆中庭与后庭还设置了主题装置，将园林意象从展厅延伸至公共空间，营造出“步移景异”的观展节奏。\n\n颐和园文物保护科科员 杨馥华：我们这里也设计了一些大家可以休息的坐台，可以看完展之后在这里小憩一下，上面其实贴的都是这种幻彩的膜，在不同的阳光之下它会发出五颜六色的颜色，特别漂亮。大家坐在这里的时候，其实感受到的也是自然变化所带来的快乐。\n\n自9月底开展以来，“园说——草木贲华 城园共美”文物展览已经吸引累计超过15万人次观展，展览将持续至2027年3月7日。\n\n责任编辑：海闻、张青津、卢思宇",
+        "visible_tail": "",
+        "visible_length": 650,
+        "omitted_chars": 0,
+        "viewport_image": "A07-1-link-3.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://www.xxrb.com.cn/html/2026/lvyou_1117/46859.html",
+        "destination": "https://www.xxrb.com.cn/html/2026/lvyou_1117/46859.html",
+        "title": "颐和园博物馆展览迎客流高峰 吸引超15万人次观展 - 新乡网－旅游 - 新乡网-新乡重点新闻网站",
+        "captured_at": "2026-11-29T06:52:51.766Z",
+        "visible_head": "中共新乡市委门户网站\n\n新乡日报社承办\n\n注册\n\n登陆\n\n设为首页\n\n2026-11-29\n\n 新乡手机报\n 新乡日报电子版\n 平原晚报电子版\n首页\n新闻\n国内\n河南\n外宣\n评论\n原创\n视频\n公告\n专题\n军事\n娱乐\n文教\n消费\n房产\n汽车\n旅游\n民声\n县区\n网事\n健康\n美食\n职场\n活动\n同城\n财经\n行业\n产业\n\n首页 > 旅游 > 正文\n\n颐和园博物馆展览迎客流高峰 吸引超15万人次观展\n\n2026-11-17 09:45:09\n来源：央视网\n　　北京颐和园博物馆正在举行“园说”系列文物展览，不少游客正围在一个个精致华丽的文物前，驻足欣赏。\n\n　　“园说——草木贲华 城园共美”文物展览共展出160件套文物，其中超过半数“首秀”文物值得关注：白玉雕龙凤纹珮形摆件采用顶级和田玉料透雕龙纹、凤纹，是清中期玉雕的巅峰之作；花梨木染牙庆寿图圆镜插屏暗藏“机关”，上半部分可旋转45度，镜面至今光洁透亮。\n\n　　据了解，除颐和园博物馆馆藏展品外，展品还包含来自故宫博物院、上海博物馆、辽宁省博物馆等8家文博单位的20余件文物，展览还借助新技术让文物焕发活力。\n\n　　这些文物中的山水、植物、动物等意象通过AI视频进行立体化、数字化呈现，让静态的文物活起来，也让观众在互动中感受园林文化的传承与演变。\n\n　　同时，展览在展陈形式上也打破了传统静态陈列的局限，在博物馆中庭与后庭还设置了主题装置，将园林意象从展厅延伸至公共空间，营造出“步移景异”的观展节奏。\n\n　　颐和园文物保护科科员 杨馥华：我们这里也设计了一些大家可以休息的坐台，可以看完展之后在这里小憩一下，上面其实贴的都是这种幻彩的膜，在不同的阳光之下它会发出五颜六色的颜色，特别漂亮。大家坐在这里的时候，其实感受到的也是自然变化所带来的快乐。\n\n　　自9月底开展以来，“园说——草木贲华 城园共美”文物展览已经吸引累计超过15万人次观展，展览将持续至2027年3月7日。\n\n责任编辑：杨瑞\n\n关于 的新闻\n\n头条推荐\n\n牧野区加快推进示范街治理工作\n汽车越跑越没劲怎么回事\n信用卡退款无法抵消当期应还款？\nA股放开一人一户限制\n7月起我市上调养老保险缴费基数\n市财政局学习行为规范 弘扬志愿精神\n工信部：近期出台鼓励信息消费方案\n\n热点推荐\n\n辉县市入围国家全域旅游示范区创建单位\n我市17个乡村搭上全国乡村旅游的快车\n“仙境体验”才是旅游的真谛！\n老人旅游“国标”需保险“伴游”\n金秋时节游济南\n山东最安静的海滩之旅\n平原博物院 国庆七天乐 市民参与多\n\n关于新乡网 - 联系方式 - 集团简介 - 广告服务 - 网站地图\n\nCopyRight? Xinxiang Newspapering Network Center. All Rights Reserved\n\n新乡日报社 版权所有 豫ICP备05023767号-1\n\n未经书面特别授权，请勿转载或建立镜像\n\n电话：3046692 民生热线：3331100 站长统计\n\n河南省“网络敲诈和有偿删帖”专项整治工作 举报热线：0371-65598032 举报网站：www.henanjubao.com\n\n本网违法和不良信息举报电话：（0373）3833712 举报信箱：251077185@qq.com 邮编：453000",
+        "visible_tail": "",
+        "visible_length": 1365,
+        "omitted_chars": 0,
+        "viewport_image": "A07-1-link-4.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://zainow.cn/events/evt_b22f3e1911b6/",
+        "destination": "https://zainow.cn/events/evt_b22f3e1911b6/",
+        "title": "园说VIII——草木贲华 城园共美｜北京活动 - 在场",
+        "captured_at": "2026-11-29T06:52:52.332Z",
+        "visible_head": " 在场ONSITE\n约会路线 浏览全部活动 English\n首页›北京›详情\n展览北京正在展出\n园说VIII——草木贲华 城园共美\n测一下免费 · 无需注册\n今天，想测点什么？\n\n从日常小选择里，发现另一面的你。\n\n趣味测试与小挑战\n开始测试 →\n\n颐和园\n\n2026-09-28 至 2027-03-07\n\n费用费用与参与方式以官方页面为准\n查看来源详情↗\n首都之窗城市日历官方文章图片 ↗\n时间与地点\n出发前确认\n时间\n2026-09-28 至 2027-03-07\n地点\n颐和园\n网页地图 ↗ 复制地址\n本周海淀区，还可以去\n更多同城活动 →\n至2月28 海淀区 · 同类活动 · 本周可去 缮物——北京市属历史名园文物修复成果展（2022年—2025年）颐和园 → 至10月1 海淀区 · 同类活动 · 本周可去 永葆清正廉洁——新中国成立前后中国共产党廉洁文化建设专题展览香山革命纪念馆 →\n费用\n费用与参与方式以官方页面为准\n♡ 收藏活动 ＋ 加入日历 ↗ 分享活动\n值得看什么\n\n作为“园说”系列展览的第八期，本次展览紧扣“人与自然的关系”，系统呈现中国古典园林在自然认知、营造智慧与当代传承中的多重价值，深入解读古典园林与城市共生共美的文化内涵。\n\n信息来源\n\n本页整理自公开活动信息，不替代主办方通知。\n\n首都之窗城市日历 ↗\n\n接着去哪\n\n更多同城选择\n海淀区 · 同类活动 · 本周可去 2026-09-22 至 2026-12-31家国天下·义贯千秋——北京会馆碑刻文物史料展 北京石刻艺术博物馆\n海淀区 · 同类活动 · 本周可去 2026-04-15 至 2027-04-11以丝造境：清华大学艺术博物馆藏织绣书画展 清华大学艺术博物馆\n海淀区 · 同类活动 · 本周可去 2026-05-18 至 2027-05-06《乾隆的审美》（暂定名） 大禅堂小禅堂影堂\n查看北京全部活动 →\n\n活动时间、地点和参与方式可能调整，出发前请在原始来源再次确认。\n\n沪ICP备2026037683号-1 · 沪公网安备 31010702010595号\n\n♡ 收藏↗ 分享来源详情 ↗",
+        "visible_tail": "",
+        "visible_length": 899,
+        "omitted_chars": 0,
+        "viewport_image": "A07-1-link-5.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2ozcqj",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=211043&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_211043&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:52:53.415Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "A07-1-link-6.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F00yoBD",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=183907002&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_183907002&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:52:53.848Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "A07-1-link-7.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "http://dpurl.cn/E9HLuziz",
+        "destination": "https://m.dianping.com/awp/hfe/block-page/call-native/meituan.html?url=imeituan%3A%2F%2Fwww.meituan.com%2Fhtmrn%3Fmrn_biz%3Dtravel%26mrn_entry%3Dtravelcore%26poiId%3D271925%26mrn_component%3Dpoidetail%26_page_new%3D1%26_speed_mode%3D1",
+        "title": "美团",
+        "captured_at": "2026-11-29T06:52:54.397Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "A07-1-link-8.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [
+      {
+        "id": "record-flyai-ygiozg",
+        "opened": true,
+        "provider": "查看飞猪提供的建议",
+        "text": "基于飞猪搜索结果，第一次来颐和园，最值得看的两处是**佛香阁**和**颐和园长廊**：前者是全园的主体建筑、俯瞰昆明湖的最佳视角，后者是园内最精华的彩画长廊，两处紧邻，路线顺、性价比高。\n\n**精选推荐**\n\n**[佛香阁](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2ozcqj)**\n- **亮点**：颐和园主体建筑，建在万寿山高约20米的方形台基上，高41米、八面三层四重檐，阁内8根铁梨木擎天柱；南对昆明湖、背靠智慧海，是“众星捧月”式建筑群的中心，气派宏伟。\n- **推荐理由**：第一次来最该登临的地标，登阁可俯瞰昆明湖与长廊全景，是理解整座园林格局的关键；建议游览约1小时。\n- **权衡**：开放时间较短（约09:00–16:00），且佛香阁等院落逢周一关闭（法定节假日除外）；2026-12-01 为周二，正常开放，但需注意 16:00 前入内。\n\n**[颐和园长廊](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F00yoBD)**\n- **亮点**：位于万寿山南麓与昆明湖北岸之间，始建于1750年，全长728米、273间、548根柱子，是我国古建筑和园林中最长的廊；枋梁上绘有彩画14000余幅，题材含山水花鸟与古典名著情节。\n- **推荐理由**：与佛香阁同处一条游览主线（长廊中段穿过排云门即达佛香阁），步行即到；冬季游览可避风遮阳，边走边看彩画，观赏性强。\n- **权衡**：属开放型廊道，无单独门票，人流较大时段较拥挤；彩画细节需放慢脚步细看。\n\n**其他可考虑**（若时间充裕）：昆明湖与十七孔桥（湖光与石桥长虹，适合拍照）、谐趣园（“园中之园”，小巧精致，靠近北宫门）。\n\n**总结**：佛香阁＋长廊是“一眼看懂颐和园”的组合——一个看格局与气势，一个看细节与彩画，且位置相邻、动线顺畅，最适合首次到访。\n\n*提示：以上为基于飞猪搜索结果的景点资料与游览建议，仅供参考；门票、开放时间及院落闭馆安排请以景区现场公示为准。本回复仅提供信息，不涉及任何预订或付款。*"
+      },
+      {
+        "id": "record-meituan-c6kwg",
+        "opened": true,
+        "provider": "查看美团提供的建议",
+        "text": "第一次来**北京颐和园**，如果想抓住皇家园林的精髓，最值得看的核心两处当属**万寿山与佛香阁**（皇家礼制与湖山全景的核心）以及**昆明湖与十七孔桥**（江南水乡意境与经典景观的代表）！😊\n\n[**颐和园**](http://dpurl.cn/E9HLuziz) 全天: 06:30-19:00；门票78.00/人起。\n**万寿山与佛香阁**：万寿山是颐和园的地理与精神中心，依山而建的**佛香阁**更是全园的建筑核心与制高点。登上佛香阁，不仅能近距离感受清代皇家建筑的恢弘壮丽，还能俯瞰万寿山前山层叠的殿宇与昆明湖的万顷烟波，是领略皇家园林气魄的必打卡之地。\n**昆明湖与十七孔桥**：昆明湖仿照杭州西湖营造，水波潋滟、开阔秀美。横跨湖面的**十七孔桥**是颐和园的标志性景观，桥身雕工精美，桥洞下的**南湖岛**与远处的西堤相映成趣。傍晚时分在桥畔漫步，还能邂逅浪漫唯美的落日余晖。\n**长廊彩绘**：连接东宫门与万寿山的**长廊**全长728米，是中国园林中最长的游廊，梁枋上绘有上万幅精美彩画，漫步其间既能遮阴避雨，又能沉浸式感受传统工笔彩绘的艺术魅力。\n\n🔍 **小贴士**：\n1. **游览动线建议**：推荐从**北宫门**入园，先登万寿山游览佛香阁、排云殿，再顺山势走长廊至昆明湖畔，最后漫步至十七孔桥与南湖岛，路线顺畅不绕路。\n2. **交通与入园**：地铁4号线至**北苑站**或**西苑站**出站后步行即可到达北宫门或西门，出行十分便利。\n3. 如果你还想了解**人工讲解推荐**、**周边美食**或**其他游玩路线**，随时告诉小团哦～\n\n</answer>"
+      }
+    ],
+    "visible_link_groups": [
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0",
+        "title": "查看依据 1：颐和园 · 高德地图",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0",
+        "title": "[1] 颐和园 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://www.summerpalace.net.cn/visit.html",
+        "title": "[4] 颐和园 · 园方导览与园门开放时间",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://m.haiwainet.cn/middle/3541083/2026/1116/content_32998766_1.html",
+        "title": "[5] 视频丨颐和园博物馆展览迎客流高峰 吸引超15万人次观展",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://www.xxrb.com.cn/html/2026/lvyou_1117/46859.html",
+        "title": "[6] 颐和园博物馆展览迎客流高峰 吸引超15万人次观展 - 新乡网－旅游",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://zainow.cn/events/evt_b22f3e1911b6/",
+        "title": "[7] 园说VIII——草木贲华 城园共美｜北京活动 - 在场",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2ozcqj",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F00yoBD",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "http://dpurl.cn/E9HLuziz",
+        "title": "dpurl.cn ↗",
+        "origin": "supplier",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "body",
+      "href": "https://uri.amap.com/poidetail?poiid=B000A7O1CU&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B000A7O1CU/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截",
+      "captured_at": "2026-11-29T06:52:44.117Z",
+      "visible_head": "亲，滑动下方滑块，我们马上回来哦\n\n点我反馈 >\n\n© 1999-2026 Alibaba.com. All rights reserved.",
+      "visible_tail": "",
+      "visible_length": 71,
+      "omitted_chars": 0,
+      "viewport_image": "A07-1-link-1.jpg"
+    }
+  }
+]

@@ -1,0 +1,2781 @@
+{
+  "A01": [
+    {
+      "case": "A01",
+      "question": "成都欢乐谷普通成人白天入园，一张票多少钱？",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "成都欢乐谷",
+      "text": "成都欢乐谷票价（官网公布）\n\n单人全价票：230元；身高超过1.5米(不含)的游客。[2]\n\n部分票种来自官网价目图片；图片小字未完整识别的条款，请打开来源核对。",
+      "links": [
+        {
+          "title": "查看依据 2：成都欢乐谷 · 门票价格",
+          "href": "https://cd.happyvalley.cn/ticket.aspx?t=75"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在读取旅游平台的景点与票务页面",
+        "平台资料不足，正在补查场馆栏目与相关公告",
+        "正在读取官网相关栏目",
+        "正在读取官网图片中的价格或活动条件",
+        "已读 5 篇地点原文"
+      ],
+      "suppliers": [],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "attraction",
+        "official_facts": true,
+        "required_topics": [
+          "ticket"
+        ],
+        "initial_providers": [],
+        "secondary_provider": null,
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_provider",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "gaps": [],
+      "blocks": [],
+      "usage": {
+        "input_tokens": 2056,
+        "output_tokens": 158,
+        "cache_hit_tokens": 1536,
+        "model_calls": 1,
+        "tool_calls": 11,
+        "provider_calls": 0,
+        "web_calls": 11,
+        "supplier_calls": 0
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 945,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2056,
+            "completion_tokens": 158,
+            "total_tokens": 2214,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 520
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "place",
+          "scope": "inside",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": "成都欢乐谷",
+          "kinds": [],
+          "requested_count": null,
+          "single_adult_admission": true
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 460
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "search",
+          "query": "成都欢乐谷 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+          "status": "ok",
+          "count_returned": 5,
+          "truncated": null
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "touch.piao.qunar.com"
+          },
+          "status": "ok",
+          "milliseconds": 492
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "landing_page",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "reason": "verify_product_price_at_citation",
+          "status": "read"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 3
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "landing_page",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "reason": "verify_product_price_at_citation",
+          "status": "read"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "landing_page",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "reason": "verify_product_price_at_citation",
+          "status": "read"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "touch.piao.qunar.com"
+          },
+          "status": "ok",
+          "milliseconds": 352
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "landing_page",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+          "entity": "成都欢乐谷",
+          "reason": "verify_product_price_at_citation",
+          "status": "read"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?...=&id=8508",
+          "entity": "成都欢乐谷",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 3
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "landing_page",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "reason": "verify_product_price_at_citation",
+          "status": "read"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "cd.happyvalley.cn"
+          },
+          "status": "ok",
+          "milliseconds": 83
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "cd.happyvalley.cn"
+          },
+          "status": "ok",
+          "milliseconds": 116
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "cd.happyvalley.cn"
+          },
+          "status": "ok",
+          "milliseconds": 24
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 469
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "search",
+          "query": "成都欢乐谷 成人日场票 门票价格 实名预约 参观须知 官网",
+          "status": "ok",
+          "count_returned": 5,
+          "truncated": null
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 169
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "landing_page",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "reason": "verify_product_price_at_citation",
+          "status": "read"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "landing_page",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "reason": "verify_product_price_at_citation",
+          "status": "read"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 111
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "fetch",
+          "url": "https://www.hopetrip.com/product/1010253.html",
+          "status": "ok",
+          "body_chars": 2298,
+          "truncated": null
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.hopetrip.com/product/1010253.html",
+          "entity": "成都欢乐谷",
+          "action": "discard",
+          "reason": "entity_unbound",
+          "body_clipped": false,
+          "output_blocks": 0
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 116
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "fetch",
+          "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+          "status": "ok",
+          "body_chars": 520,
+          "truncated": null
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+          "entity": "成都欢乐谷",
+          "action": "discard",
+          "reason": "entity_unbound",
+          "body_clipped": false,
+          "output_blocks": 0
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.wingontravel.com/discovery/scenic-chengdu-28/scenic-zhongjiang-21704/scenic-santai-2735/scenic-chengdu-happy-valley-88132",
+          "entity": "成都欢乐谷",
+          "action": "discard",
+          "reason": "entity_unbound",
+          "body_clipped": false,
+          "output_blocks": 0
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 302
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "search",
+          "query": "成都欢乐谷 成人日场票 门票价格 参观门票 免费 收费标准",
+          "status": "ok",
+          "count_returned": 5,
+          "truncated": null
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "action": "discard",
+          "reason": "duplicate_body"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "action": "discard",
+          "reason": "duplicate_body"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=8508",
+          "entity": "成都欢乐谷",
+          "action": "discard",
+          "reason": "duplicate_body"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://m.tuniu.com/menpiao/54012",
+          "entity": "成都欢乐谷",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 45
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.wingontravel.com/discovery/scenic-qionglai-7553/list/scenic-luzhou-355/scenic-luzhou-355/scenic-hejiang-21213/scenic-hejiang-21213/scenic-chengdu-28/scenic-chengdu-happy-valley-88132",
+          "entity": "成都欢乐谷",
+          "action": "discard",
+          "reason": "entity_unbound",
+          "body_clipped": false,
+          "output_blocks": 0
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "ticket_gap",
+          "reason": "interactive_calendar_unverified"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+          "destination": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+          "title": "\n\t票价信息\n"
+        }
+      ],
+      "clicked": {
+        "href": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "destination": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+        "title": "\n\t票价信息\n"
+      },
+      "review": {
+        "dimensions": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          4
+        ],
+        "critical": "否",
+        "grade": "优秀",
+        "raw_score": 95.0,
+        "reason": "只给成都欢乐谷普通日场官方全价 230 元和适用身高。旧答的卡丁车 45 元、蹦极 260 元都没有混入。仍有一段笼统的图片识别提示。"
+      }
+    }
+  ],
+  "A02": [
+    {
+      "case": "A02",
+      "question": "颐和园几点开门？",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "颐和园",
+      "text": "12月1日属于淡季，颐和园大门开放时间为06:30—19:00，18:00停止入园（4—10月旺季则为06:00—20:00，19:00停止入园）[4]。\n\n如果打算逛园中园，需要注意它们并非与大门同步开放：佛香阁、德和园、颐和园博物馆、苏州街在淡季为8:30—17:00，谐趣园等院落同为8:30—17:00；除法定节假日外，德和园、佛香阁、博物馆、苏州街等逢周一闭园[2]。12月1日是周二，不受周一闭园影响，但下午到园要预留逛院落的时间，17:00前结束。\n\n出发当天仍建议以颐和园官方当日公告为准，核对大门与院落的实时开放情况。",
+      "links": [
+        {
+          "title": "查看依据 4：颐和园门票,颐和园门票预订,颐和园门票价格,去哪儿网门票 - 重置",
+          "href": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around"
+        },
+        {
+          "title": "查看依据 2：北京颐和园游玩攻略简介,北京颐和园门票/地址/图片/开放时间/照片/门票价格【携程攻略】 - 预订",
+          "href": "https://you.ctrip.com/sight/beijing1/231/s0-d-d-p24.html"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "已收到，正在查看相关资料",
+        "正在读取旅游平台的景点与票务页面",
+        "已读 4 篇地点原文",
+        "正在整理与你的问题相关的答案",
+        "正在核对价格、规则或关键条件"
+      ],
+      "suppliers": [],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "attraction",
+        "official_facts": true,
+        "required_topics": [
+          "opening"
+        ],
+        "initial_providers": [],
+        "secondary_provider": null,
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_provider",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "gaps": [
+        {
+          "topic": "opening",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified"
+        }
+      ],
+      "blocks": [],
+      "usage": {
+        "input_tokens": 20517,
+        "output_tokens": 668,
+        "cache_hit_tokens": 3456,
+        "model_calls": 2,
+        "tool_calls": 2,
+        "provider_calls": 1,
+        "web_calls": 1,
+        "supplier_calls": 0
+      },
+      "route": "standard:selected_place",
+      "trace": [
+        {
+          "stage": "resolved_task",
+          "intent": "place",
+          "scope": "nearby",
+          "mode": "walking",
+          "anchor": null,
+          "kinds": [],
+          "single_adult_admission": false
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "北京",
+            "provider_id": "B000A7O1CU"
+          },
+          "status": "ok",
+          "milliseconds": 742
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 492
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "search",
+          "query": "颐和园 开放时间 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+          "status": "ok",
+          "count_returned": 5,
+          "truncated": null
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": null,
+          "action": "discard",
+          "reason": "invalid_url"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://you.ctrip.com/sight/beijing1/231/s0-d-d-p24.html",
+          "entity": "颐和园",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 4
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://you.ctrip.com/sight/beijing1/1837498.html",
+          "entity": "颐和园",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 8
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+          "entity": "颐和园",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 2
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://you.ctrip.com/sight/beijing1/2042988.html?renderPlatform=",
+          "entity": "颐和园",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 10
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 1557,
+          "first_token_ms": 131,
+          "usage": {
+            "prompt_tokens": 16552,
+            "completion_tokens": 315,
+            "total_tokens": 16867,
+            "prompt_tokens_details": {
+              "cached_tokens": 2304
+            },
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 14248
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher_review",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 1352,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 3965,
+            "completion_tokens": 353,
+            "total_tokens": 4318,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 2813
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+          "destination": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+          "title": "颐和园门票,颐和园门票预订,颐和园门票价格,去哪儿网门票"
+        },
+        {
+          "href": "https://you.ctrip.com/sight/beijing1/231/s0-d-d-p24.html",
+          "destination": "https://you.ctrip.com/sight/beijing1/231/s0-d-d-p24.html",
+          "title": "北京颐和园游玩攻略简介,北京颐和园门票/地址/图片/开放时间/照片/门票价格【携程攻略】"
+        }
+      ],
+      "clicked": {
+        "href": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+        "destination": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+        "title": "颐和园门票,颐和园门票预订,颐和园门票价格,去哪儿网门票"
+      },
+      "review": {
+        "dimensions": [
+          4,
+          4,
+          4,
+          2,
+          3,
+          4
+        ],
+        "critical": "否",
+        "grade": "优秀",
+        "raw_score": 90.0,
+        "reason": "首句说明淡季大门 6:30 开，18:00 停止入园，19:00 闭园。后面还有旺季时间和周一规则，对这次周二出游帮助小。"
+      }
+    }
+  ],
+  "A03": [
+    {
+      "case": "A03",
+      "question": "苏州博物馆本馆要预约吗？",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "苏州博物馆(本馆)",
+      "text": "苏州博物馆本馆实行实名制全预约制度，观众可提前七天通过线上渠道预约；如未提前预约且参观当日仍有余票，可在当日预约，但余票不是保证。\n\n预约入口是苏州博物馆官方网站、官方微信公众号或“苏州博物馆全预约”微信小程序，不建议使用非官方渠道。[3][2]\n\n免预约人群：现役军人、残障人士、70周岁（含）以上行动不便老人等，可凭有效证件免预约入馆，并可由一位年满18周岁、具有完全民事行为能力的成年人免预约陪同；退役军人、烈属、消防救援人员、60周岁（含）—70周岁（不含）老人等优待人员也可凭本人有效证件免预约入馆，该权益仅限本人使用。",
+      "links": [
+        {
+          "title": "查看依据 3：苏州博物馆本馆 · 本馆预约",
+          "href": "https://www.szmuseum.com/Other/ReservationTip"
+        },
+        {
+          "title": "查看依据 2：苏州博物馆本馆 · 苏州市文广旅局本馆参观信息",
+          "href": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在读取旅游平台的景点与票务页面",
+        "平台资料不足，正在补查场馆栏目与相关公告",
+        "正在读取官网相关栏目",
+        "已读 2 篇地点原文",
+        "正在整理与你的问题相关的答案",
+        "正在核对价格、规则或关键条件"
+      ],
+      "suppliers": [],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "attraction",
+        "official_facts": true,
+        "required_topics": [
+          "reservation"
+        ],
+        "initial_providers": [],
+        "secondary_provider": null,
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_provider",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "gaps": [],
+      "blocks": [],
+      "usage": {
+        "input_tokens": 11238,
+        "output_tokens": 1576,
+        "cache_hit_tokens": 4736,
+        "model_calls": 4,
+        "tool_calls": 6,
+        "provider_calls": 1,
+        "web_calls": 5,
+        "supplier_calls": 0
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 1124,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2043,
+            "completion_tokens": 177,
+            "total_tokens": 2220,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 507
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "place",
+          "scope": "inside",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": "苏州博物馆(本馆)",
+          "kinds": [],
+          "requested_count": null,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "苏州",
+            "provider_id": "B020001285"
+          },
+          "status": "ok",
+          "milliseconds": 420
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 465
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "search",
+          "query": "苏州博物馆(本馆) 预约 参观须知 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+          "status": "ok",
+          "count_returned": 5,
+          "truncated": null
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://you.ctrip.com/asks/suzhou11/13119492.html",
+          "action": "discard",
+          "reason": "user_generated"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=4081169474&spuId=3926343",
+          "entity": "苏州博物馆(本馆)",
+          "action": "discard",
+          "reason": "different_product",
+          "body_clipped": false,
+          "output_blocks": 0
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 190
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "fetch",
+          "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=936355406",
+          "status": "ok",
+          "body_chars": 371,
+          "truncated": null
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=936355406",
+          "entity": "苏州博物馆(本馆)",
+          "action": "discard",
+          "reason": "entity_unbound",
+          "body_clipped": false,
+          "output_blocks": 0
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://piao.qunar.com/daytrip/detail_3599547.html?productId=2350736260",
+          "entity": "苏州博物馆(本馆)",
+          "action": "discard",
+          "reason": "different_product",
+          "body_clipped": false,
+          "output_blocks": 0
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://piao.qunar.com/daytrip/detail_3926343.html?productId=4081169474",
+          "entity": "苏州博物馆(本馆)",
+          "action": "discard",
+          "reason": "different_product",
+          "body_clipped": false,
+          "output_blocks": 0
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "wglj.suzhou.gov.cn"
+          },
+          "status": "ok",
+          "milliseconds": 295
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 318
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "search",
+          "query": "苏州博物馆(本馆) 预约 参观须知",
+          "status": "ok",
+          "count_returned": 5,
+          "truncated": null
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "www.szmuseum.com"
+          },
+          "status": "ok",
+          "milliseconds": 756
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 2689,
+          "first_token_ms": 111,
+          "usage": {
+            "prompt_tokens": 4608,
+            "completion_tokens": 626,
+            "total_tokens": 5234,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 2560
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher_review",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 2931,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 3784,
+            "completion_tokens": 758,
+            "total_tokens": 4542,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 2632
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "brief_facts",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 354,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 803,
+            "completion_tokens": 15,
+            "total_tokens": 818,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 803
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://www.szmuseum.com/Other/ReservationTip",
+          "error": "page.waitForEvent: Timeout 6000ms exceeded while waiting for event \"popup\""
+        },
+        {
+          "href": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml",
+          "destination": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml",
+          "title": "\n\t\t\t苏州博物馆本馆\n\t\t"
+        }
+      ],
+      "clicked": {
+        "href": "https://www.szmuseum.com/Other/ReservationTip",
+        "error": "page.waitForEvent: Timeout 6000ms exceeded while waiting for event \"popup\""
+      },
+      "review": {
+        "dimensions": [
+          4,
+          3,
+          4,
+          2,
+          3,
+          4
+        ],
+        "critical": "否",
+        "grade": "优秀",
+        "raw_score": 86.25,
+        "reason": "本馆需要实名预约，给出三个官方入口及有余票才能当日约的条件。比旧答短，但旅客没问优待，仍花了整段列人群，段末未给逐项依据。"
+      }
+    }
+  ],
+  "A04": [
+    {
+      "case": "A04",
+      "question": "从成都东站到春熙路，坐地铁怎么走？",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "成都之旅",
+      "text": "从成都东客站(地铁站)到春熙路(地铁站)约 16 分钟。\n在成都东客站上车，地铁2号线(龙泉驿--犀浦)，往犀浦方向，到春熙路下车\n乘车段无需换乘。",
+      "links": [],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "已核对起终点与路线"
+      ],
+      "blocks": [
+        {
+          "type": "route"
+        }
+      ],
+      "usage": {
+        "input_tokens": 3891,
+        "output_tokens": 150,
+        "cache_hit_tokens": 3072,
+        "model_calls": 3,
+        "tool_calls": 3,
+        "provider_calls": 3,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "route": "standard:navigation",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 742,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2024,
+            "completion_tokens": 132,
+            "total_tokens": 2156,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 488
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "navigate",
+          "scope": "city",
+          "origin": "成都东站",
+          "destination": "春熙路",
+          "mode": "subway",
+          "anchor": null,
+          "kinds": [],
+          "requested_count": null,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "成都",
+            "text": "成都东站"
+          },
+          "status": "ok",
+          "milliseconds": 897
+        },
+        {
+          "role": "place_resolver",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 524,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 808,
+            "completion_tokens": 9,
+            "total_tokens": 817,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 168
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "成都",
+            "text": "春熙路"
+          },
+          "status": "ok",
+          "milliseconds": 209
+        },
+        {
+          "role": "place_resolver",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 544,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1059,
+            "completion_tokens": 9,
+            "total_tokens": 1068,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 163
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "tool": "get_routes",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.140357,30.629330",
+            "destination": "104.080019,30.653389",
+            "coordinate_system": "GCJ-02",
+            "mode": "subway",
+            "departure_at": "2026-12-01T09:00:00+08:00"
+          },
+          "status": "ok",
+          "milliseconds": 190
+        }
+      ],
+      "error": null,
+      "destinations": [],
+      "review": {
+        "dimensions": [
+          4,
+          4,
+          4,
+          3,
+          4,
+          4
+        ],
+        "critical": "否",
+        "grade": "优秀",
+        "raw_score": 97.5,
+        "reason": "地铁 2 号线往犀浦，在春熙路下，全程无需换乘，约 16 分钟。路线卡也显示同样的乘车步骤。"
+      }
+    }
+  ],
+  "A05": [
+    {
+      "case": "A05",
+      "question": "中午想在成都春熙路附近吃川菜，推荐一家就好。",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "成都之旅",
+      "text": "推荐饕林餐厅(春熙路店)。[6]\n\n四川菜(川菜)。[6]\n\n地址是学道街81号中电大厦F1层。[6]",
+      "links": [
+        {
+          "title": "查看依据 6：饕林餐厅(春熙路店) · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0FFI36VJD&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 6：饕林餐厅(春熙路店) · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0FFI36VJD&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 6：饕林餐厅(春熙路店) · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0FFI36VJD&src=manxing&callnative=0"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在查找合适餐厅",
+        "找到 25 个符合条件的地点"
+      ],
+      "suppliers": [
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "food",
+        "required_topics": [
+          "recommendations"
+        ],
+        "initial_providers": [
+          "meituan"
+        ],
+        "secondary_provider": "flyai",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "gaps": [],
+      "blocks": [
+        {
+          "type": "places",
+          "places": [
+            "饕林餐厅(春熙路店)"
+          ]
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "meituan"
+        }
+      ],
+      "usage": {
+        "input_tokens": 5982,
+        "output_tokens": 176,
+        "cache_hit_tokens": 2944,
+        "model_calls": 4,
+        "tool_calls": 3,
+        "provider_calls": 3,
+        "web_calls": 0,
+        "supplier_calls": 1
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 766,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2019,
+            "completion_tokens": 135,
+            "total_tokens": 2154,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 483
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "discover",
+          "scope": "nearby",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": "春熙路",
+          "kinds": [
+            "restaurant"
+          ],
+          "requested_count": 1,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "成都",
+            "text": "春熙路"
+          },
+          "status": "ok",
+          "milliseconds": 275
+        },
+        {
+          "role": "place_resolver",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 854,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1061,
+            "completion_tokens": 12,
+            "total_tokens": 1073,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 165
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "成都",
+            "provider_id": "B001C8RQLM"
+          },
+          "status": "ok",
+          "milliseconds": 113
+        },
+        {
+          "tool": "supplier_meituan",
+          "input": {
+            "city": "成都",
+            "scope": "nearby",
+            "topics": [
+              "春熙路附近川菜餐厅推荐"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 10687
+        },
+        {
+          "role": "research_editor",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 447,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1858,
+            "completion_tokens": 5,
+            "total_tokens": 1863,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1346
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "dining_choice",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 444,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1044,
+            "completion_tokens": 24,
+            "total_tokens": 1068,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1044
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B0FFI36VJD&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B0FFI36VJD/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        }
+      ],
+      "clicked": {
+        "href": "https://uri.amap.com/poidetail?poiid=B0FFI36VJD&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B0FFI36VJD/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截"
+      },
+      "review": {
+        "dimensions": [
+          4,
+          4,
+          4,
+          2,
+          3,
+          3
+        ],
+        "critical": "否",
+        "grade": "优秀",
+        "raw_score": 85.0,
+        "reason": "只给饕林餐厅（春熙路店），正文、学道街 81 号的地址与地图卡一致。选店理由只写了“川菜”，可读性普通，实点高德遇验证码。"
+      }
+    }
+  ],
+  "A06": [
+    {
+      "case": "A06",
+      "question": "第一次去杭州，想逛西湖，住哪一带比较方便？",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "杭州之旅",
+      "text": "第一次逛西湖，优先住在湖滨商圈（龙翔桥—湖滨步行街—定安路一带）：这里步行5–15分钟能到湖边，靠地铁1号线龙翔桥站和定安路站，吃饭、逛街配套也最集中，往返断桥和白堤都顺手；代价是旺季房价偏高、人流大，湖景房溢价明显[8]。\n\n想要更安静、更偏风景的住宿体验，可参考北山街沿线的杭州香格里拉饭店·水知心居（北山街78号）、西湖山庄·国宾接待中心（北山街84号）、杭州新新饭店（北山路58号，紧邻西湖）等地；想住连锁、重性价比，可看湖滨外围但步行可达湖边的一档，具体位置可再按实际住址核对。[3][4][7]\n\n按方便程度选\n住在湖边一线、走几步就到湖：杭州新新饭店（北山路58号，地址标注紧邻西湖）[7]；西湖国宾馆1号楼在杨公堤18号[2]，环境更清净。\n北山街一带、兼顾湖景与安静：杭州香格里拉饭店·水知心居（北山街78号）[3]；西湖山庄·国宾接待中心（北山街84号）[4]；纬翰·王庄（北山街43号）[5]。\n图热闹、吃喝方便：可把湖滨商圈作为首选落脚区[8]。\n\n需要说明的是，以上房价与房态均未确认，这些只是基于地点字段的位置层面参考，不代表当前有房或具体价格。[3][4][7][8]\n\n你计划哪天入住、哪天退房？方便的话也告诉预算范围，我再帮你缩小到更合适的一档并核对具体房型。",
+      "links": [
+        {
+          "title": "查看依据 3：杭州香格里拉饭店·水知心居 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0LBR5HTNL&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 4：西湖山庄·国宾接待中心 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0LK0H7V83&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 7：杭州新新饭店 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B023B02UB8&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 7：杭州新新饭店 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B023B02UB8&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 2：西湖国宾馆1号楼 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0FFJGFAF8&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 3：杭州香格里拉饭店·水知心居 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0LBR5HTNL&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 4：西湖山庄·国宾接待中心 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0LK0H7V83&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 5：纬翰·王庄 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0I6ZC9YOL&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 3：杭州香格里拉饭店·水知心居 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0LBR5HTNL&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 4：西湖山庄·国宾接待中心 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0LK0H7V83&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 7：杭州新新饭店 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B023B02UB8&src=manxing&callnative=0"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在查找合适地点",
+        "找到 25 个符合条件的地点",
+        "正在整理与你的问题相关的答案",
+        "正在核对价格、规则或关键条件"
+      ],
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "lodging",
+        "required_topics": [
+          "recommendations"
+        ],
+        "initial_providers": [
+          "flyai"
+        ],
+        "secondary_provider": "meituan",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "gaps": [],
+      "blocks": [
+        {
+          "type": "places",
+          "places": [
+            "西湖国宾馆1号楼",
+            "杭州香格里拉饭店·水知心居",
+            "西湖山庄·国宾接待中心",
+            "纬翰·王庄",
+            "金丝·听海GOLDEN SILK",
+            "杭州新新饭店"
+          ]
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "usage": {
+        "input_tokens": 12684,
+        "output_tokens": 1000,
+        "cache_hit_tokens": 6016,
+        "model_calls": 3,
+        "tool_calls": 3,
+        "provider_calls": 3,
+        "web_calls": 0,
+        "supplier_calls": 1
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 862,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2022,
+            "completion_tokens": 129,
+            "total_tokens": 2151,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 486
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "discover",
+          "scope": "nearby",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": "西湖",
+          "kinds": [
+            "hotel"
+          ],
+          "requested_count": null,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "杭州",
+            "text": "西湖"
+          },
+          "status": "ok",
+          "milliseconds": 201
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "杭州",
+            "provider_id": "B0FFFEDKS3"
+          },
+          "status": "ok",
+          "milliseconds": 1366
+        },
+        {
+          "tool": "supplier_flyai",
+          "input": {
+            "city": "杭州",
+            "scope": "nearby",
+            "topics": [
+              "西湖附近住宿区域推荐"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 8867
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 2021,
+          "first_token_ms": 95,
+          "usage": {
+            "prompt_tokens": 6408,
+            "completion_tokens": 389,
+            "total_tokens": 6797,
+            "prompt_tokens_details": {
+              "cached_tokens": 3328
+            },
+            "prompt_cache_hit_tokens": 3328,
+            "prompt_cache_miss_tokens": 3080
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher_review",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 2238,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 4254,
+            "completion_tokens": 482,
+            "total_tokens": 4736,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 3102
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B0LBR5HTNL&src=manxing&callnative=0",
+          "error": "locator.textContent: Timeout 4000ms exceeded."
+        },
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B0LK0H7V83&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B0LK0H7V83/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        },
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B023B02UB8&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B023B02UB8/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        },
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B0FFJGFAF8&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B0FFJGFAF8/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        },
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B0I6ZC9YOL&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B0I6ZC9YOL/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        }
+      ],
+      "clicked": {
+        "href": "https://uri.amap.com/poidetail?poiid=B0LBR5HTNL&src=manxing&callnative=0",
+        "error": "locator.textContent: Timeout 4000ms exceeded."
+      },
+      "review": {
+        "dimensions": [
+          4,
+          3,
+          4,
+          3,
+          2,
+          3
+        ],
+        "critical": "否",
+        "grade": "达标",
+        "raw_score": 82.5,
+        "reason": "首选湖滨，并解释到湖边和地铁方便，也给出想安静时选北山街的取舍。仍用多段罗列酒店，重复地址和片区，给问“住哪一带”的人增加筛选负担。"
+      }
+    }
+  ],
+  "A07": [
+    {
+      "case": "A07",
+      "question": "第一次来颐和园，最值得看哪两处？",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "颐和园",
+      "text": "第一次来颐和园，最值得看的两处，我建议选万寿山佛香阁和昆明湖十七孔桥：前者是园里的标志性建筑与精神核心，位于万寿山前山中央，登阁可以俯瞰昆明湖和层叠山景，最能感受皇家园林的气势；后者横跨昆明湖，连接南湖岛与东岸，共有十七个券洞，石栏雕刻精美，是最具代表性的湖景打卡地。[2]\n\n怎么逛更顺\n\n可以从东宫门或北宫门入园，沿中轴线经仁寿殿、德和园、排云殿，登佛香阁看全景，再沿长廊走到昆明湖畔，最后到十七孔桥收尾。[2]\n\n你12月1日（周二）去，供应商资料提到冬季或傍晚有可能在桥洞看到“金光穿洞”，但这是光线条件凑巧时才有的景致，不能保证当天一定出现；把它当作傍晚在十七孔桥多停留一会儿的理由就好。[2]\n\n当天具体开放时间、佛香阁是否登临、各门入园安排，建议出发前查颐和园官方渠道；上面两处是园内核心看点与动线建议，不涉及预约结论。[2]",
+      "links": [],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在核对门店与景点资料",
+        "正在核对门店与景点资料",
+        "正在整理与你的问题相关的答案",
+        "正在核对价格、规则或关键条件"
+      ],
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "error",
+          "code": "rate_limited",
+          "requests": 1
+        },
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "attraction",
+        "required_topics": [
+          "features"
+        ],
+        "initial_providers": [
+          "flyai"
+        ],
+        "secondary_provider": "meituan",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": "meituan",
+          "reason": "missing_applicable_content",
+          "topics": [
+            "features"
+          ],
+          "status": "queried",
+          "added_claims": 6
+        }
+      },
+      "gaps": [],
+      "blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "meituan"
+        }
+      ],
+      "usage": {
+        "input_tokens": 7462,
+        "output_tokens": 568,
+        "cache_hit_tokens": 4992,
+        "model_calls": 3,
+        "tool_calls": 3,
+        "provider_calls": 1,
+        "web_calls": 0,
+        "supplier_calls": 2
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 809,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2055,
+            "completion_tokens": 133,
+            "total_tokens": 2188,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 519
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "place",
+          "scope": "inside",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": "颐和园",
+          "kinds": [
+            "visit"
+          ],
+          "requested_count": 2,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "北京",
+            "provider_id": "B000A7O1CU"
+          },
+          "status": "ok",
+          "milliseconds": 1337
+        },
+        {
+          "tool": "supplier_flyai",
+          "input": {
+            "city": "北京",
+            "scope": "place",
+            "topics": [
+              "颐和园最值得看的景点"
+            ]
+          },
+          "status": "unavailable",
+          "milliseconds": 3
+        },
+        {
+          "tool": "supplier_meituan",
+          "input": {
+            "city": "北京",
+            "scope": "place",
+            "topics": [
+              "features"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 13382
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 2477,
+          "first_token_ms": 636,
+          "usage": {
+            "prompt_tokens": 3394,
+            "completion_tokens": 394,
+            "total_tokens": 3788,
+            "prompt_tokens_details": {
+              "cached_tokens": 2304
+            },
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 1090
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher_review",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 650,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2013,
+            "completion_tokens": 41,
+            "total_tokens": 2054,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 861
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [],
+      "review": {
+        "dimensions": [
+          4,
+          3,
+          4,
+          3,
+          3,
+          3
+        ],
+        "critical": "否",
+        "grade": "优秀",
+        "raw_score": 85.0,
+        "reason": "只推荐佛香阁和十七孔桥，各有看点，光照效果没有作保证。两处都指向同一平台原文，未给游客可直接打开的景点链接，两种入口也没有分别说明动线。"
+      }
+    }
+  ],
+  "A08": [
+    {
+      "case": "A08",
+      "question": "第一次去西安，帮我排个轻松的一日游。",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "西安之旅",
+      "text": "第一次来西安、想走得轻松，可把主线放在市中心一条短线上：钟楼—回民街—城墙永宁门段，不跨区折返，走累了随时坐地铁回。钟楼与南门均由地铁2号线衔接。[7]\n\n上午：钟楼、鼓楼与钟鼓楼广场\n\n地铁2/6号线“钟楼”站直达，可把钟鼓楼作为全天起点，游览约1小时；不必两个楼都细看，选一个登楼、另一个在广场拍照即可。开放时间以当日现场或景区公告为准。[7][1]\n\n中午：回民街午餐、逛老街\n\n从钟楼步行约5–10分钟到回民街，午餐加闲逛可以放到约2小时。[7] 这里适合第一次来西安、想边走边吃的人；如果更在意清静，可以把午餐换到附近街巷，回民街只当穿行路线。\n\n下午：永宁门登城墙、南门段漫步\n\n从回民街过去坐地铁2号线到“永宁门”站，登城最方便，与上午行程顺路衔接。[7] 在城墙上选南门段走一段、拍拍照，留约1.5–2小时比较从容；不追求环城骑行，轻松一日游不把体力压在城墙上。城墙有多个开放门点，永宁门（南门）是常用登城口之一。[8]\n\n晚上：视体力二选一\n想继续看夜景：从永宁门一带打车或坐地铁去大雁塔北广场看夜景，再步行到大唐不夜城；大唐不夜城为24小时营业的地点字段，晚上前往不受闭园时间卡住。[3] 这条会增加一段跨区移动，适合当天体力尚好时选。\n想早早收尾：城墙下来后在永宁门附近吃晚饭，直接回酒店。\n\n建议用时：全天含午餐与休息可控制在市中心主线步行范围内，核心步行集中在钟楼—回民街—永宁门，节奏相对轻松。钟楼开放时间以地点字段和当日景区公告为准；城墙登城口、售票时间可能随季节调整，出发前用景区官方渠道核对当天开放情况。[1][11]\n\n如果当天想把行程再压短，可优先保留钟楼广场附近拍照、回民街午餐和永宁门城墙短走，夜景作为可选。\n\n你们计划住哪一区？告诉我大致位置，我可以按酒店位置把这一天的起点和收尾调顺。",
+      "links": [
+        {
+          "title": "查看依据 1：西安钟楼 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B001D09TAA&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 8：西安城墙",
+          "href": "https://m.ly.com/scenery/bailvhuidetails_7366.html"
+        },
+        {
+          "title": "查看依据 3：大唐不夜城 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B001D0VWAX&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 1：西安钟楼 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B001D09TAA&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 11：西安城墙购票时间",
+          "href": "https://www.tang.org.cn/59861.html"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在查找合适地点",
+        "已找到 25 个同城候选",
+        "正在核对具体场馆的开放与展览",
+        "已读 4 篇地点原文",
+        "正在整理与你的问题相关的答案",
+        "正在核对价格、规则或关键条件"
+      ],
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "attraction",
+        "required_topics": [
+          "itinerary"
+        ],
+        "initial_providers": [
+          "flyai"
+        ],
+        "secondary_provider": "meituan",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "gaps": [],
+      "blocks": [
+        {
+          "type": "places",
+          "places": [
+            "西安钟楼",
+            "西安城墙",
+            "大唐不夜城"
+          ]
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "usage": {
+        "input_tokens": 16891,
+        "output_tokens": 2454,
+        "cache_hit_tokens": 6400,
+        "model_calls": 4,
+        "tool_calls": 4,
+        "provider_calls": 1,
+        "web_calls": 3,
+        "supplier_calls": 1
+      },
+      "route": "research:itinerary_draft",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 659,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2018,
+            "completion_tokens": 132,
+            "total_tokens": 2150,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 482
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "draft",
+          "scope": "city",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": null,
+          "kinds": [],
+          "requested_count": null,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "supplier_flyai",
+          "input": {
+            "city": "西安",
+            "scope": "city",
+            "topics": [
+              "西安轻松一日游行程安排",
+              "itinerary"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 8334
+        },
+        {
+          "role": "research_editor",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 859,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1967,
+            "completion_tokens": 94,
+            "total_tokens": 2061,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1455
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "coverage_review",
+          "action": "search",
+          "reason": "访问日期为2026-12-01，现有开放时间仅覆盖2月中旬至3月初，无法确认12月1日城墙正常开放及售检票安排；钟楼开放时间也仅列出部分月份",
+          "query": "西安城墙 开放时间 冬季 停售 公告"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 323
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "search",
+          "query": "西安市 西安城墙 西安城墙 开放时间 冬季 停售 公告 官网",
+          "status": "ok",
+          "count_returned": 5,
+          "truncated": null
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 153
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "fetch",
+          "url": "https://m.ly.com/scenery/bailvhuidetails_7366.html",
+          "status": "ok",
+          "body_chars": 981,
+          "truncated": null
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://m.ly.com/scenery/bailvhuidetails_7366.html",
+          "entity": "西安城墙",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 1
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 3228
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "fetch",
+          "url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?channel=touch&sightId=23613",
+          "status": "ok",
+          "body_chars": 1607,
+          "truncated": null
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?channel=touch&sightId=23613",
+          "entity": "西安城墙",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 3
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://m.ly.com/scenery/booknotice_7366.html?spm0=10004.2003.10758821.2.4.1.1.7366",
+          "entity": "西安城墙",
+          "action": "discard",
+          "reason": "no_applicable_evidence",
+          "body_clipped": false,
+          "output_blocks": 0
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.tang.org.cn/58187.html",
+          "entity": "西安城墙",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 1
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.tang.org.cn/59861.html",
+          "entity": "西安城墙",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 11
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 4654,
+          "first_token_ms": 127,
+          "usage": {
+            "prompt_tokens": 7346,
+            "completion_tokens": 973,
+            "total_tokens": 8319,
+            "prompt_tokens_details": {
+              "cached_tokens": 3200
+            },
+            "prompt_cache_hit_tokens": 3200,
+            "prompt_cache_miss_tokens": 4146
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher_review",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 4480,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 5560,
+            "completion_tokens": 1255,
+            "total_tokens": 6815,
+            "prompt_tokens_details": {
+              "cached_tokens": 1152
+            },
+            "prompt_cache_hit_tokens": 1152,
+            "prompt_cache_miss_tokens": 4408
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B001D09TAA&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B001D09TAA/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        },
+        {
+          "href": "https://m.ly.com/scenery/bailvhuidetails_7366.html",
+          "destination": "https://m.ly.com/scenery/bailvhuidetails_7366.html",
+          "title": "\n西安城墙    "
+        },
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B001D0VWAX&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B001D0VWAX/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        },
+        {
+          "href": "https://www.tang.org.cn/59861.html",
+          "destination": "https://www.tang.org.cn/59861.html",
+          "title": "西安城墙购票时间_西安旅游网"
+        }
+      ],
+      "clicked": {
+        "href": "https://uri.amap.com/poidetail?poiid=B001D09TAA&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B001D09TAA/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截"
+      },
+      "review": {
+        "dimensions": [
+          4,
+          3,
+          4,
+          3,
+          2,
+          3
+        ],
+        "critical": "否",
+        "grade": "达标",
+        "raw_score": 83.75,
+        "reason": "空行程也给出上午钟鼓楼、中午回民街、下午永宁门城墙的顺路初案，晚上可直接休息。补充的跨区夜景和末尾小结偏长，“24 小时”是地点字段。"
+      }
+    }
+  ],
+  "A09": [
+    {
+      "case": "A09",
+      "question": "广州动物园一般留多久逛比较合适？",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "广州动物园",
+      "text": "常规游览留2–3小时比较合适；如果想深度逛大熊猫、长颈鹿投喂和飞禽大观等核心展区，或同行有老人、小孩走得慢，按3–4小时安排更从容。[2]\n\n两种走法\n想省脚力、带推车：从北门进，一路下坡，经过黑猩猩、飞禽大观、大熊猫馆、袋鼠、斑马等，约2–3小时，步行和推婴儿车都相对轻松。[2]\n想一次覆盖核心萌兽：走南门环线——南门进，经火烈鸟、长颈鹿、亚洲象、大熊猫馆、猴山、小熊猫、观鹭湖、猛兽区到北门，不绕路，约3–4小时。[2]\n\n建议用时只是参考，实际会受排队、投喂互动停留时间影响。园区开放时段以08:00起、16:30/17:00前后结束为参考，入园前留意当天停止入园时间，别把3–4小时排到太晚才进。[1]\n\n12月1日是周二，当天开放时间仅有地点字段（08:00-16:30、08:00-17:00）可供参考，具体停止入园时间尚未确认，建议出发前通过官方渠道核对。[1]",
+      "links": [
+        {
+          "title": "查看依据 1：广州动物园 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B00140UEO1&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 1：广州动物园 · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B00140UEO1&src=manxing&callnative=0"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在核对门店与景点资料",
+        "正在核对门店与景点资料",
+        "正在整理与你的问题相关的答案",
+        "正在核对价格、规则或关键条件"
+      ],
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "error",
+          "code": "rate_limited",
+          "requests": 1
+        },
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "attraction",
+        "required_topics": [
+          "itinerary",
+          "duration"
+        ],
+        "initial_providers": [
+          "flyai"
+        ],
+        "secondary_provider": "meituan",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": "meituan",
+          "reason": "missing_applicable_content",
+          "topics": [
+            "itinerary",
+            "duration"
+          ],
+          "status": "queried",
+          "added_claims": 6
+        }
+      },
+      "gaps": [],
+      "blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "meituan"
+        }
+      ],
+      "usage": {
+        "input_tokens": 7865,
+        "output_tokens": 693,
+        "cache_hit_tokens": 5248,
+        "model_calls": 4,
+        "tool_calls": 3,
+        "provider_calls": 1,
+        "web_calls": 0,
+        "supplier_calls": 2
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 817,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2043,
+            "completion_tokens": 122,
+            "total_tokens": 2165,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 507
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "place",
+          "scope": "inside",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": "广州动物园",
+          "kinds": [
+            "visit"
+          ],
+          "requested_count": null,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "广州",
+            "provider_id": "B00140UEO1"
+          },
+          "status": "ok",
+          "milliseconds": 1100
+        },
+        {
+          "tool": "supplier_flyai",
+          "input": {
+            "city": "广州",
+            "scope": "place",
+            "topics": [
+              "游览时长建议",
+              "园内游玩节奏"
+            ]
+          },
+          "status": "unavailable",
+          "milliseconds": 2
+        },
+        {
+          "tool": "supplier_meituan",
+          "input": {
+            "city": "广州",
+            "scope": "place",
+            "topics": [
+              "itinerary",
+              "duration"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 10240
+        },
+        {
+          "role": "research_editor",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 498,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 856,
+            "completion_tokens": 5,
+            "total_tokens": 861,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 472
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 2201,
+          "first_token_ms": 172,
+          "usage": {
+            "prompt_tokens": 3338,
+            "completion_tokens": 406,
+            "total_tokens": 3744,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 1290
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher_review",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 1045,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1628,
+            "completion_tokens": 160,
+            "total_tokens": 1788,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 348
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B00140UEO1&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B00140UEO1/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        }
+      ],
+      "clicked": {
+        "href": "https://uri.amap.com/poidetail?poiid=B00140UEO1&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00140UEO1/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截"
+      },
+      "review": {
+        "dimensions": [
+          4,
+          3,
+          4,
+          2,
+          3,
+          4
+        ],
+        "critical": "否",
+        "grade": "达标",
+        "raw_score": 82.5,
+        "reason": "直接给常规 2–3 小时、慢逛 3–4 小时。随后铺开两条游线，并重复列出 16:30 和 17:00 两个未分适用日期的闭园时间。"
+      }
+    }
+  ],
+  "A10": [
+    {
+      "case": "A10",
+      "question": "如果去上海那天下雨，推荐一个室内去处。",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "上海之旅",
+      "text": "推荐上海博物馆人民广场馆。当天人民广场馆开放，正在举办“世界树之巅：美洲古代文明大展”，适合雨天室内参观。[17]\n\n9:00-17:00,15:00后停止入场。除国定节假日外,周一闭馆。[17]",
+      "links": [
+        {
+          "title": "查看依据 17：上海博物馆人民广场馆 · 人民广场馆参观服务",
+          "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+        },
+        {
+          "title": "查看依据 17：上海博物馆人民广场馆 · 人民广场馆参观服务",
+          "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在查找合适地点",
+        "已找到 25 个同城候选",
+        "正在核对具体场馆的开放与展览",
+        "已读 5 篇地点原文",
+        "正在读取官网相关栏目",
+        "正在读取官网相关栏目",
+        "正在读取官网相关栏目"
+      ],
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "attraction",
+        "required_topics": [
+          "recommendations"
+        ],
+        "initial_providers": [
+          "flyai"
+        ],
+        "secondary_provider": "meituan",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "gaps": [],
+      "blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "usage": {
+        "input_tokens": 5415,
+        "output_tokens": 241,
+        "cache_hit_tokens": 2176,
+        "model_calls": 3,
+        "tool_calls": 9,
+        "provider_calls": 1,
+        "web_calls": 8,
+        "supplier_calls": 1
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 710,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2020,
+            "completion_tokens": 121,
+            "total_tokens": 2141,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 484
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "discover",
+          "scope": "city",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": null,
+          "kinds": [
+            "visit"
+          ],
+          "requested_count": 1,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "supplier_flyai",
+          "input": {
+            "city": "上海",
+            "scope": "city",
+            "topics": [
+              "雨天室内去处"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 6321
+        },
+        {
+          "role": "research_editor",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 716,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1801,
+            "completion_tokens": 73,
+            "total_tokens": 1874,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 1289
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "coverage_review",
+          "action": "search",
+          "reason": "2026-12-01为周二，需核实上海博物馆当天开放公告；材料仅有供应商概述，缺官方开放信息",
+          "query": "上海博物馆 开放时间 周二 闭馆 公告"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 369
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "search",
+          "query": "上海 上海博物馆 上海博物馆 开放时间 周二 闭馆 公告 官网",
+          "status": "ok",
+          "count_returned": 5,
+          "truncated": null
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+          "entity": "上海博物馆",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 5
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/index?id=211664&code=20240007",
+          "entity": "上海博物馆",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 9
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.shanghaimuseum.cn/mu/frontend/pg/m/index",
+          "entity": "上海博物馆",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 4
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/m/index?id=191621&code=20230028",
+          "entity": "上海博物馆",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 5
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "candidate_decision",
+          "url": "https://www.shanghaimuseum.cn/mu/frontend/pg/m/service/visit-east",
+          "entity": "上海博物馆",
+          "action": "retain",
+          "reason": "accepted",
+          "body_clipped": false,
+          "output_blocks": 6
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "www.snhm.org.cn"
+          },
+          "status": "ok",
+          "milliseconds": 249
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 145
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 151
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "www.shanghaimuseum.net"
+          },
+          "status": "ok",
+          "milliseconds": 224
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "www.shanghaimuseum.net"
+          },
+          "status": "ok",
+          "milliseconds": 257
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "www.shanghaimuseum.net"
+          },
+          "status": "ok",
+          "milliseconds": 290
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "official_page",
+          "status": "read",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "entity": "上海博物馆东馆"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "official_page",
+          "status": "read",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+          "entity": "上海博物馆人民广场馆"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "official_page",
+          "status": "read",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004625",
+          "entity": "上海博物馆东馆"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "unavailable",
+          "milliseconds": 3202
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "official_page",
+          "status": "unavailable",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/frontend/pg/display/index",
+          "entity": "上海博物馆东馆"
+        },
+        {
+          "role": "venue_choice",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.1",
+          "milliseconds": 690,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1594,
+            "completion_tokens": 47,
+            "total_tokens": 1641,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1466
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+          "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+          "title": "上海博物馆"
+        }
+      ],
+      "clicked": {
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "title": "上海博物馆"
+      },
+      "review": {
+        "dimensions": [
+          4,
+          3,
+          4,
+          3,
+          4,
+          4
+        ],
+        "critical": "否",
+        "grade": "优秀",
+        "raw_score": 88.75,
+        "reason": "只推荐人民广场馆的美洲古代文明特展，引用该馆的参观须知。馆区和日期匹配，开放说法来自常规日历，仍缺特展购票提示。"
+      }
+    }
+  ]
+}

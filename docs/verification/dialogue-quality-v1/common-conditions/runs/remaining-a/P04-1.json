@@ -1,0 +1,2227 @@
+{
+  "case": "P04",
+  "sent": "2026-11-28T14:30:14.393Z",
+  "settled": "2026-11-28T14:30:28.814Z",
+  "elapsed_ms": 13800,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [
+      {
+        "topic": "ticket",
+        "entity": "北京动物园",
+        "terms": "普通门票 熊猫馆 联票 入园 参观范围"
+      },
+      {
+        "topic": "reservation",
+        "entity": "北京动物园",
+        "terms": "实名预约 当日购票 入园须知"
+      }
+    ],
+    "city": "北京",
+    "answer_kind": "policy",
+    "topics": [
+      "普通门票能否入园参观",
+      "熊猫馆是否需要另行购票或预约",
+      "如何购票入园最省事"
+    ],
+    "requested_count": null,
+    "intent": "place",
+    "day": 1,
+    "anchor": "北京动物园",
+    "kinds": [
+      "visit"
+    ],
+    "scope": "inside",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "我俩都想看熊猫，在北京动物园门口只买最普通的门票能进去看熊猫吗？怎样选票入园最省事？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 44,
+    "gaps": [
+      {
+        "topic": "ticket",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified",
+        "claim_ids": [
+          "claim-cmv1iv",
+          "claim-uz9stj",
+          "claim-12izm2o",
+          "claim-tudh97",
+          "claim-1oiburf",
+          "claim-14cl8v0",
+          "claim-pnnt8u",
+          "claim-8ep3vn",
+          "claim-rpvqbz",
+          "claim-bws3gp",
+          "claim-1ihchjx",
+          "claim-5kz2dz",
+          "claim-ph68zh",
+          "claim-1hiaayr",
+          "claim-oyt9kv",
+          "claim-14imyz6",
+          "claim-vk1dex",
+          "claim-ywmdg9",
+          "claim-muieqr",
+          "claim-ha0283",
+          "claim-bp33qy",
+          "claim-t8kwln",
+          "claim-2buu6m",
+          "claim-z2043x",
+          "claim-1ecaenf",
+          "claim-wgkh08",
+          "claim-1d6t7px",
+          "claim-1ak9e23",
+          "claim-5hiuu3",
+          "claim-3r1yon",
+          "claim-458kfn",
+          "claim-otyczr",
+          "claim-1hfgt2h",
+          "claim-1ihj0jh",
+          "claim-1gpguyu",
+          "claim-rioo2d",
+          "claim-172vthi"
+        ]
+      },
+      {
+        "topic": "reservation",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified",
+        "claim_ids": [
+          "claim-5kz2dz",
+          "claim-ph68zh",
+          "claim-1hiaayr",
+          "claim-14imyz6",
+          "claim-vk1dex",
+          "claim-ywmdg9",
+          "claim-muieqr",
+          "claim-ha0283",
+          "claim-bp33qy",
+          "claim-t8kwln",
+          "claim-16dhz95",
+          "claim-i1bzbr",
+          "claim-1a0vx2j",
+          "claim-dlda64",
+          "claim-dtca0r",
+          "claim-1aftao",
+          "claim-wgkh08",
+          "claim-1d6t7px",
+          "claim-1xr560z"
+        ]
+      }
+    ],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0ibx0r-oi3bf-web-1",
+        "label": "北京动物园",
+        "provider": "去哪儿",
+        "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+        "checked_at": "2026-11-28T14:30:18.000Z",
+        "published_at": null,
+        "entity_name": "北京动物园",
+        "entity_bound": true,
+        "publisher_type": "travel_platform",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "public_landing_page",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "platform_display",
+          "availability": "not_checked",
+          "source_class": "travel_platform"
+        }
+      },
+      {
+        "id": "web-mx0ibx0r-oi3bf-web-2",
+        "label": "请使用微信扫描二维码购票",
+        "provider": "bjzoo.com",
+        "url": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+        "checked_at": "2026-11-28T14:30:22.431Z",
+        "published_at": null,
+        "entity_name": "北京动物园",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "fetch",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        }
+      },
+      {
+        "id": "web-mx0ibx0r-oi3bf-web-3",
+        "label": "北京动物园",
+        "provider": "s.visitbeijing.com.cn",
+        "url": "https://s.visitbeijing.com.cn/attraction/117808",
+        "checked_at": "2026-11-28T14:30:22.806Z",
+        "published_at": null,
+        "entity_name": "北京动物园",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        }
+      }
+    ],
+    "research_reason": "official_facts",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 8518,
+      "completion_tokens": 274,
+      "total_tokens": 8792,
+      "prompt_tokens_details": {
+        "cached_tokens": 2176
+      },
+      "prompt_cache_hit_tokens": 2176,
+      "prompt_cache_miss_tokens": 6342
+    },
+    "milliseconds": 5758,
+    "composition_milliseconds": 2191,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 3566,
+      "reviewed_paragraphs": 3,
+      "total_paragraphs": 3,
+      "edited_paragraphs": 3,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 6422,
+        "completion_tokens": 818,
+        "total_tokens": 7240,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 5654
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 44,
+      "selected": 44,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 8518,
+          "completion_tokens": 274,
+          "total_tokens": 8792,
+          "prompt_tokens_details": {
+            "cached_tokens": 2176
+          },
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 6342
+        },
+        "milliseconds": 5758,
+        "composition_milliseconds": 2191,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 3566,
+          "reviewed_paragraphs": 3,
+          "total_paragraphs": 3,
+          "edited_paragraphs": 3,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 6422,
+            "completion_tokens": 818,
+            "total_tokens": 7240,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 5654
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 44,
+          "selected": 44,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 1,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 2,
+      "milliseconds": 6508,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket",
+        "reservation"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 6511,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 6512,
+      "milliseconds": 5758,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "web-mx0ibx0r-oi3bf-web-1",
+      "label": "北京动物园",
+      "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ibx0r-oi3bf-web-2",
+      "label": "请使用微信扫描二维码购票",
+      "url": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ibx0r-oi3bf-web-3",
+      "label": "北京动物园",
+      "url": "https://s.visitbeijing.com.cn/attraction/117808",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "我俩都想看熊猫。如果在门口只买最普通的票，能进去看吗？怎么选省事？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "北京动物园",
+  "text": "只买最普通的北京动物园门票可以进园，但看熊猫需另购含熊猫馆的联票。12月1日（淡季）公布价：普通门票10元、含熊猫馆的联票14元；这是公布价，不代表当天一定有票，也尚不能确认门口是否可现场购票入园，建议提前通过官方渠道购票。[2]\n\n省事的做法是直接买淡季联票（含熊猫馆及动物园门票）公布价14元，一次把大门和熊猫馆都覆盖。[2] 通过“北京动物园购票平台”或“畅游公园”微信公众号可进行分时购票，刷身份证入园；是否需要提前预约、当天能否现场补票，尚未确认，建议提前在官方平台购票或拨打电话010-68390274问询。[2] 注意使用联票入园后不可退票；熊猫馆客流大时会限时、限流参观。[2]",
+  "links": [
+    {
+      "title": "查看依据 2：请使用微信扫描二维码购票",
+      "href": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html"
+    },
+    {
+      "title": "查看依据 2：请使用微信扫描二维码购票",
+      "href": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html"
+    },
+    {
+      "title": "查看依据 2：请使用微信扫描二维码购票",
+      "href": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html"
+    },
+    {
+      "title": "查看依据 2：请使用微信扫描二维码购票",
+      "href": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在读取旅游平台的景点与票务页面",
+    "平台资料不足，正在补查场馆栏目与相关公告",
+    "已读 3 篇地点原文",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件"
+  ],
+  "suppliers": [],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "official_facts": true,
+    "required_topics": [
+      "ticket",
+      "reservation"
+    ],
+    "initial_providers": [],
+    "secondary_provider": null,
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": null,
+      "reason": "no_complementary_provider",
+      "topics": [],
+      "status": "not_needed"
+    }
+  },
+  "gaps": [
+    {
+      "topic": "ticket",
+      "kind": "basis",
+      "reason": "direct_current_evidence_not_verified"
+    },
+    {
+      "topic": "reservation",
+      "kind": "basis",
+      "reason": "direct_current_evidence_not_verified"
+    }
+  ],
+  "blocks": [],
+  "usage": {
+    "input_tokens": 17013,
+    "output_tokens": 1302,
+    "cache_hit_tokens": 4480,
+    "model_calls": 3,
+    "tool_calls": 5,
+    "provider_calls": 0,
+    "web_calls": 5,
+    "supplier_calls": 0
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1527,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2073,
+        "completion_tokens": 210,
+        "total_tokens": 2283,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 537
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "place",
+      "scope": "inside",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "北京动物园",
+      "kinds": [
+        "visit"
+      ],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 512
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "北京动物园 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": null,
+      "action": "discard",
+      "reason": "invalid_url"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=2229873318",
+      "action": "discard",
+      "reason": "different_product"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "touch.piao.qunar.com"
+      },
+      "status": "ok",
+      "milliseconds": 1148
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "landing_page",
+      "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+      "entity": "北京动物园",
+      "reason": "verify_product_price_at_citation",
+      "status": "read"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+      "entity": "北京动物园",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 3
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "landing_page",
+      "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+      "entity": "北京动物园",
+      "reason": "verify_product_price_at_citation",
+      "status": "read"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "landing_page",
+      "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+      "entity": "北京动物园",
+      "reason": "verify_product_price_at_citation",
+      "status": "read"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 392
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "北京动物园 普通门票 熊猫馆 联票 入园 参观范围 实名预约 当日购票 入园须知 实名预约 参观须知 官网",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://itf.mafengwo.cn/client/note.php/info/?id=3479749",
+      "action": "discard",
+      "reason": "different_product"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.sina.cn/gc/article/nixwxpy4726169.html",
+      "entity": "北京动物园",
+      "action": "discard",
+      "reason": "different_product",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://weibo.com/2/detail/comos:niqixxs3430925",
+      "entity": "北京动物园",
+      "action": "discard",
+      "reason": "different_product",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.sina.cn/news/article/comos_nimxmem0755233.html",
+      "entity": "北京动物园",
+      "action": "discard",
+      "reason": "different_product",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 4000
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+      "status": "ok",
+      "body_chars": 2305,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+      "entity": "北京动物园",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 40
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 335
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "北京动物园 普通门票 熊猫馆 联票 入园 参观范围 参观门票 免费 收费标准",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://itf.mafengwo.cn/client/note.php/info/?id=5485345",
+      "action": "discard",
+      "reason": "different_product"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://s.visitbeijing.com.cn/attraction/117808",
+      "entity": "北京动物园",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 1
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.sina.cn/gc/article/nivtynr6891259.html",
+      "entity": "北京动物园",
+      "action": "discard",
+      "reason": "different_product",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.getyourguide.com/zh-cn/beijing-l186/beijing-zoo-admission-panda-house-ticket-audio-guide-t1579835/?ranking_uuid=8015aef3-509a-403a-b4ac-c544af3821bd&referral_redirect=1&visitor-id=URT79OFMWQYBGAUR9FO5JSHD3PXRJQUO&locale_autoredirect_optout=true",
+      "entity": "北京动物园",
+      "action": "discard",
+      "reason": "different_product",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+      "entity": "北京动物园",
+      "action": "discard",
+      "reason": "duplicate_body"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "ticket_gap",
+      "reason": "interactive_calendar_unverified"
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 2187,
+      "first_token_ms": 171,
+      "usage": {
+        "prompt_tokens": 8518,
+        "completion_tokens": 274,
+        "total_tokens": 8792,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 6342
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 3565,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 6422,
+        "completion_tokens": 818,
+        "total_tokens": 7240,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 5654
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+      "destination": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+      "title": "北京动物园开园时间与票价"
+    }
+  ],
+  "clicked": {
+    "href": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+    "destination": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+    "title": "北京动物园开园时间与票价"
+  },
+  "server_evidence": {
+    "question": "我俩都想看熊猫。如果在门口只买最普通的票，能进去看吗？怎么选省事？",
+    "city": "北京",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:30:14.767Z",
+    "web": [
+      {
+        "trace": [],
+        "errors": [],
+        "sources": [
+          {
+            "id": "web-mx0ibx0r-oi3bf-web-1",
+            "label": "北京动物园",
+            "provider": "去哪儿",
+            "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+            "checked_at": "2026-11-28T14:30:18.000Z",
+            "published_at": null,
+            "entity_name": "北京动物园",
+            "entity_bound": true,
+            "publisher_type": "travel_platform",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "public_landing_page",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "platform_display",
+              "availability": "not_checked",
+              "source_class": "travel_platform"
+            }
+          },
+          {
+            "id": "web-mx0ibx0r-oi3bf-web-2",
+            "label": "请使用微信扫描二维码购票",
+            "provider": "bjzoo.com",
+            "url": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+            "checked_at": "2026-11-28T14:30:22.431Z",
+            "published_at": null,
+            "entity_name": "北京动物园",
+            "entity_bound": true,
+            "publisher_type": "web_publisher",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "fetch",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "published",
+              "availability": "not_checked",
+              "source_class": "web_publisher"
+            }
+          },
+          {
+            "id": "web-mx0ibx0r-oi3bf-web-3",
+            "label": "北京动物园",
+            "provider": "s.visitbeijing.com.cn",
+            "url": "https://s.visitbeijing.com.cn/attraction/117808",
+            "checked_at": "2026-11-28T14:30:22.806Z",
+            "published_at": null,
+            "entity_name": "北京动物园",
+            "entity_bound": true,
+            "publisher_type": "web_publisher",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "read_content",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "published",
+              "availability": "not_checked",
+              "source_class": "web_publisher"
+            }
+          }
+        ],
+        "articles": [
+          {
+            "id": "web-mx0ibx0r-oi3bf-web-1",
+            "url": "https://touch.piao.qunar.com/touch/detail_2549325765.html",
+            "passage": "北京动物园\n成人票\n¥298起\n\n儿童票\n¥198起\n\n亲子票1大1小\n¥439起",
+            "evidence_blocks": [
+              {
+                "text": "成人票\n¥298起",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "北京海洋馆百天卡成人票",
+                "marketplace_section": "门票",
+                "source_quote": "门票 · 北京海洋馆百天卡成人票 · 成人票 · ¥298起 · 北京海洋馆百天卡成人票-标准价",
+                "currency": "CNY",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 298,
+                    "currency": "CNY",
+                    "quote": "成人票\n¥298起",
+                    "audience": [
+                      "成人"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "from_price",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "儿童票\n¥198起",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "北京海洋馆百天卡儿童票",
+                "marketplace_section": "门票",
+                "source_quote": "门票 · 北京海洋馆百天卡儿童票 · 儿童票 · ¥198起 · 北京海洋馆百天卡儿童票-标准价",
+                "currency": "CNY",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 198,
+                    "currency": "CNY",
+                    "quote": "儿童票\n¥198起",
+                    "audience": [
+                      "儿童"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "from_price",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "亲子票1大1小\n¥439起",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "北京海洋馆百天卡亲子票1大1小",
+                "marketplace_section": "门票",
+                "source_quote": "门票 · 北京海洋馆百天卡亲子票1大1小 · 亲子票1大1小 · ¥439起 · 北京海洋馆百天卡亲子票1大1小-标准价",
+                "currency": "CNY",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 439,
+                    "currency": "CNY",
+                    "quote": "亲子票1大1小\n¥439起",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "from_price",
+                    "availability": "not_checked"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "web-mx0ibx0r-oi3bf-web-2",
+            "url": "https://www.bjzoo.com/visitOpeningTimeTicketPrice.html",
+            "passage": "北京动物园\n## 北京动物园门票\n旺季每张15元(4月1日起至10月31日止)\n\n## 北京动物园门票\n淡季每张10元(11月1日起至次年3月31日止)\n\n## 北京动物园门票半价票\n旺季每张7.5元(4月1日起至10月31日止)\n\n## 北京动物园门票半价票\n淡季每张5元(11月1日起至次年3月31日止)\n\n## 北京动物园联票(含熊猫馆及北京动物园门票)\n旺季每张19元(4月1日起至10月31日止)\n\n## 北京动物园联票(含熊猫馆及北京动物园门票)\n淡季每张14元(11月1日起至次年3月31日止)\n\n## 北京动物园联票(含熊猫馆及北京动物园门票)\n旺季联票半价票9.5元(4月1日起至10月31日止)\n\n## 北京动物园联票(含熊猫馆及北京动物园门票)\n淡季联票半价票7元(11月1日起至次年3月31日止)\n\n尊敬的市民游客:\n因季节变化,天黑较早,为保障动物福利,公园无照明设施,请17:00时后购票且入园的游客合理安排游览时间。为保障动物福利,园区将对鸟苑进行设施维护改造工作。自2025年11月22日起,鸟苑场馆暂停开放。具体恢复开放日期根据施工进度及动物情况另行通知。饲养员和兽医将持续关注动物情况,感谢您的理解与支持。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n一、大熊猫馆客流较大时,为保障游园安全公园将适时对熊猫馆入馆区域及萌兰参观区域进行秩序管控、限时参观,请您有序排队,错峰游览,使用联票入园后即不可退票。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n二、遵守公园各项管理规定,不携带除轮椅婴儿手推车和儿童脚踏手推车之外的其他种类轮制器械、电动平衡车、电动玩具车、电动行李箱以及各种渔具、风筝和无人飞行器入园。禁止携带宠物入园。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n三、根据《北京市控制吸烟条例》要求,游览区域全面禁烟。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n四、购票游客可在“北京动物园购票平台”或“畅游公园“微信公众号(官方指定购票平台)进行分时购票,刷身份证入园。持公园年票及政策性优待人员保持原政策不变,请错时错峰游览。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n五、购票成功的游客须携带本人购票二代身份证原件于选定日期、选定时段,直接刷身份证原件入园。6周岁(不含6周岁)~18周岁(含18周岁)的未成年人和全日制本科及以下学生可购买半价票,入园时请携带有效身份证件和学生证/卡,凭二维码/身份证入园,如您所使用的学生证/卡,与购票人不相符或是不在有效期内,将出现无法入园的情况。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n六、外籍/港澳台等使用护照/通行证/永居证购买全价票的游客,请截图保留二维码,扫码入园。外籍/港澳台等使用护照/通行证/永居证购买半价票的游客,请截图保留二维码,扫码入园,入园时需出示有效证件。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n七、因动物个体差异或场馆维修等不确定因素,有场馆和动物无法开放展示,如您有较强的目的性参观需求,请您提前与公园游客服务中心联系问询后,再购票来园游览。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n八、退票规则:在”北京动物园购票平台“上购票,请在“北京动物园购票平台“履行退票手续;在畅游公园“上购票,请在”畅游公园”平台履行退票手续。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n1、游览日7天内未使用需游客自行发起退票申请,不收任何手续费,逾期不可退。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n2、所购票限选定游览当日使用,已使用情况下无法退票、退款。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n3、已经进入大门的联票不可退款。\n\n为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n感谢您的理解与配合!咨询电话:010-68390274或通过北京动物园官方微信、微博账号问询。\n\n### 免票政策\n1、持本人“北京通-养老助残卡”游客刷卡入园。60周岁及以上外省市游客凭本人身份证刷证入园、港澳台及外籍游客凭本人外国人永久居留身份证、护照等有效证件入园。\n\n### 免票政策\nForeign children at the age of 6 or below or with a height of no more than 1.2 meters are entitled to free admission.\n\n### 免票政策\n3、现役军人或武警官兵(含现役、离休、退休、残疾军人、军队院校学员或文职人员)凭本人有效证件免费入园。(暂不含中华人民共和国退役军人优待证)\n\n### 免票政策\n4、烈士遗属、因公牺牲军人遗属、病故军人遗属,凭本人有效证件免费入园。\n\n### 免票政策\n5、消防救援人员(含在职、退休、残疾、院校学员),凭本人有效证件免费入园。\n\n### 免票政策\n6、残疾人士凭本人有效证件免费入园。\n\n### 免票政策\n7、离休人员凭本人离休证免费入园。\n\n### 免票政策\n8、对持有效期内“台湾居民来往大陆通行证”且签发次数为“01”的台胞,免门票入园(不包括景区内另收费的景点/联票、套票不在此范围内)。\n\n### 优惠政策\n1、6周岁(不含6周岁)-18周岁(含18周岁)未成年人、全日制大学本科及以下学历学生 (不含成人教育、业余大学,夜大、函大等),需出示本人居民身份证或学生证等有效证件,可享受门票优惠价格;香港、澳门、台湾等入境游青少年凭《港澳居民来往内地通行证》、《台湾居民来往大陆通行证》或学生证件等有效身份证明,均可办理购票入园手续并享受门票优惠价格。\n2、6周岁(不含6周岁)-18周岁(含18周岁) ,持有外国人永久居留身份证的未成年人、全日制大学本科及以下学历学生,凭有效证件或学生证可享受门票优惠价格。\n3、持有社会保障金领取证的人员可到综合服务窗口办理购票入园手续,享受门票优惠价格。\n\n旺季每张15元（4月1日起至10月31日止）\n\n淡季每张10元（11月1日起至次年3月31日止）\n\n旺季每张7.5元（4月1日起至10月31日止）\n\n淡季每张5元（11月1日起至次年3月31日止）\n\n2、6周岁(含6周岁)或身高1.2米(含1.2米)以下儿童凭本人有效证件实行免票。\n\n3、现役军人或武警官兵（含现役、离休、退休、残疾军人、军队院校学员或文职人员）凭本人有效证件免费入园。（暂不含中华人民共和国退役军人优待证）\n\n4、烈士遗属、因公牺牲军人遗属、病故军人遗属，凭本人有效证件免费入园。\n\n5、消防救援人员(含在职、退休、残疾、院校学员)，凭本人有效证件免费入园。\n\n6、残疾人士凭本人有效证件免费入园。\n\n7、离休人员凭本人离休证免费入园。",
+            "evidence_blocks": [
+              {
+                "text": "## 北京动物园门票\n旺季每张15元(4月1日起至10月31日止)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 15,
+                    "currency": "CNY",
+                    "quote": "## 北京动物园门票\n旺季每张15元(4月1日起至10月31日止)",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "## 北京动物园门票\n淡季每张10元(11月1日起至次年3月31日止)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 10,
+                    "currency": "CNY",
+                    "quote": "## 北京动物园门票\n淡季每张10元(11月1日起至次年3月31日止)",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "## 北京动物园门票半价票\n旺季每张7.5元(4月1日起至10月31日止)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 7.5,
+                    "currency": "CNY",
+                    "quote": "## 北京动物园门票半价票\n旺季每张7.5元(4月1日起至10月31日止)",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "## 北京动物园门票半价票\n淡季每张5元(11月1日起至次年3月31日止)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 5,
+                    "currency": "CNY",
+                    "quote": "## 北京动物园门票半价票\n淡季每张5元(11月1日起至次年3月31日止)",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n旺季每张19元(4月1日起至10月31日止)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 19,
+                    "currency": "CNY",
+                    "quote": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n旺季每张19元(4月1日起至10月31日止)",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n淡季每张14元(11月1日起至次年3月31日止)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 14,
+                    "currency": "CNY",
+                    "quote": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n淡季每张14元(11月1日起至次年3月31日止)",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n旺季联票半价票9.5元(4月1日起至10月31日止)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 9.5,
+                    "currency": "CNY",
+                    "quote": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n旺季联票半价票9.5元(4月1日起至10月31日止)",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n淡季联票半价票7元(11月1日起至次年3月31日止)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 7,
+                    "currency": "CNY",
+                    "quote": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n淡季联票半价票7元(11月1日起至次年3月31日止)",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "尊敬的市民游客:\n因季节变化,天黑较早,为保障动物福利,公园无照明设施,请17:00时后购票且入园的游客合理安排游览时间。为保障动物福利,园区将对鸟苑进行设施维护改造工作。自2025年11月22日起,鸟苑场馆暂停开放。具体恢复开放日期根据施工进度及动物情况另行通知。饲养员和兽医将持续关注动物情况,感谢您的理解与支持。",
+                "topics": [
+                  "reservation",
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n一、大熊猫馆客流较大时,为保障游园安全公园将适时对熊猫馆入馆区域及萌兰参观区域进行秩序管控、限时参观,请您有序排队,错峰游览,使用联票入园后即不可退票。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n二、遵守公园各项管理规定,不携带除轮椅婴儿手推车和儿童脚踏手推车之外的其他种类轮制器械、电动平衡车、电动玩具车、电动行李箱以及各种渔具、风筝和无人飞行器入园。禁止携带宠物入园。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n三、根据《北京市控制吸烟条例》要求,游览区域全面禁烟。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n四、购票游客可在“北京动物园购票平台”或“畅游公园“微信公众号(官方指定购票平台)进行分时购票,刷身份证入园。持公园年票及政策性优待人员保持原政策不变,请错时错峰游览。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n五、购票成功的游客须携带本人购票二代身份证原件于选定日期、选定时段,直接刷身份证原件入园。6周岁(不含6周岁)~18周岁(含18周岁)的未成年人和全日制本科及以下学生可购买半价票,入园时请携带有效身份证件和学生证/卡,凭二维码/身份证入园,如您所使用的学生证/卡,与购票人不相符或是不在有效期内,将出现无法入园的情况。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n六、外籍/港澳台等使用护照/通行证/永居证购买全价票的游客,请截图保留二维码,扫码入园。外籍/港澳台等使用护照/通行证/永居证购买半价票的游客,请截图保留二维码,扫码入园,入园时需出示有效证件。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n七、因动物个体差异或场馆维修等不确定因素,有场馆和动物无法开放展示,如您有较强的目的性参观需求,请您提前与公园游客服务中心联系问询后,再购票来园游览。",
+                "topics": [
+                  "ticket",
+                  "reservation",
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n八、退票规则:在”北京动物园购票平台“上购票,请在“北京动物园购票平台“履行退票手续;在畅游公园“上购票,请在”畅游公园”平台履行退票手续。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n1、游览日7天内未使用需游客自行发起退票申请,不收任何手续费,逾期不可退。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n2、所购票限选定游览当日使用,已使用情况下无法退票、退款。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n3、已经进入大门的联票不可退款。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n感谢您的理解与配合!咨询电话:010-68390274或通过北京动物园官方微信、微博账号问询。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "### 免票政策\n1、持本人“北京通-养老助残卡”游客刷卡入园。60周岁及以上外省市游客凭本人身份证刷证入园、港澳台及外籍游客凭本人外国人永久居留身份证、护照等有效证件入园。",
+                "topics": [
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "### 免票政策\nForeign children at the age of 6 or below or with a height of no more than 1.2 meters are entitled to free admission.",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "### 免票政策\n3、现役军人或武警官兵(含现役、离休、退休、残疾军人、军队院校学员或文职人员)凭本人有效证件免费入园。(暂不含中华人民共和国退役军人优待证)",
+                "topics": [
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "### 免票政策\n4、烈士遗属、因公牺牲军人遗属、病故军人遗属,凭本人有效证件免费入园。",
+                "topics": [
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "### 免票政策\n5、消防救援人员(含在职、退休、残疾、院校学员),凭本人有效证件免费入园。",
+                "topics": [
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "### 免票政策\n6、残疾人士凭本人有效证件免费入园。",
+                "topics": [
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "### 免票政策\n7、离休人员凭本人离休证免费入园。",
+                "topics": [
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "### 免票政策\n8、对持有效期内“台湾居民来往大陆通行证”且签发次数为“01”的台胞,免门票入园(不包括景区内另收费的景点/联票、套票不在此范围内)。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "### 优惠政策\n1、6周岁(不含6周岁)-18周岁(含18周岁)未成年人、全日制大学本科及以下学历学生 (不含成人教育、业余大学,夜大、函大等),需出示本人居民身份证或学生证等有效证件,可享受门票优惠价格;香港、澳门、台湾等入境游青少年凭《港澳居民来往内地通行证》、《台湾居民来往大陆通行证》或学生证件等有效身份证明,均可办理购票入园手续并享受门票优惠价格。\n2、6周岁(不含6周岁)-18周岁(含18周岁) ,持有外国人永久居留身份证的未成年人、全日制大学本科及以下学历学生,凭有效证件或学生证可享受门票优惠价格。\n3、持有社会保障金领取证的人员可到综合服务窗口办理购票入园手续,享受门票优惠价格。",
+                "topics": [
+                  "ticket",
+                  "reservation"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "旺季每张15元（4月1日起至10月31日止）",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "北京动物园门票",
+                "marketplace_section": "北京动物园门票",
+                "source_quote": "北京动物园门票 · 旺季每张15元（4月1日起至10月31日止）",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 15,
+                    "currency": "CNY",
+                    "quote": "旺季每张15元（4月1日起至10月31日止）",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "淡季每张10元（11月1日起至次年3月31日止）",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "北京动物园门票",
+                "marketplace_section": "北京动物园门票",
+                "source_quote": "北京动物园门票 · 淡季每张10元（11月1日起至次年3月31日止）",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 10,
+                    "currency": "CNY",
+                    "quote": "淡季每张10元（11月1日起至次年3月31日止）",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "旺季每张7.5元（4月1日起至10月31日止）",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "北京动物园门票半价票",
+                "marketplace_section": "北京动物园门票半价票",
+                "source_quote": "北京动物园门票半价票 · 旺季每张7.5元（4月1日起至10月31日止）",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 7.5,
+                    "currency": "CNY",
+                    "quote": "旺季每张7.5元（4月1日起至10月31日止）",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "淡季每张5元（11月1日起至次年3月31日止）",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "北京动物园门票半价票",
+                "marketplace_section": "北京动物园门票半价票",
+                "source_quote": "北京动物园门票半价票 · 淡季每张5元（11月1日起至次年3月31日止）",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 5,
+                    "currency": "CNY",
+                    "quote": "淡季每张5元（11月1日起至次年3月31日止）",
+                    "audience": [],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              },
+              {
+                "text": "2、6周岁(含6周岁)或身高1.2米(含1.2米)以下儿童凭本人有效证件实行免票。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "免票政策",
+                "marketplace_section": "免票政策",
+                "source_quote": "免票政策 · 2、6周岁(含6周岁)或身高1.2米(含1.2米)以下儿童凭本人有效证件实行免票。",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "3、现役军人或武警官兵（含现役、离休、退休、残疾军人、军队院校学员或文职人员）凭本人有效证件免费入园。（暂不含中华人民共和国退役军人优待证）",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "免票政策",
+                "marketplace_section": "免票政策",
+                "source_quote": "免票政策 · 3、现役军人或武警官兵（含现役、离休、退休、残疾军人、军队院校学员或文职人员）凭本人有效证件免费入园。（暂不含中华人民共和国退役军人优待证）",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "4、烈士遗属、因公牺牲军人遗属、病故军人遗属，凭本人有效证件免费入园。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "免票政策",
+                "marketplace_section": "免票政策",
+                "source_quote": "免票政策 · 4、烈士遗属、因公牺牲军人遗属、病故军人遗属，凭本人有效证件免费入园。",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "5、消防救援人员(含在职、退休、残疾、院校学员)，凭本人有效证件免费入园。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "免票政策",
+                "marketplace_section": "免票政策",
+                "source_quote": "免票政策 · 5、消防救援人员(含在职、退休、残疾、院校学员)，凭本人有效证件免费入园。",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "6、残疾人士凭本人有效证件免费入园。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "免票政策",
+                "marketplace_section": "免票政策",
+                "source_quote": "免票政策 · 6、残疾人士凭本人有效证件免费入园。",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "7、离休人员凭本人离休证免费入园。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "product_name": "免票政策",
+                "marketplace_section": "免票政策",
+                "source_quote": "免票政策 · 7、离休人员凭本人离休证免费入园。",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              }
+            ]
+          },
+          {
+            "id": "web-mx0ibx0r-oi3bf-web-3",
+            "url": "https://s.visitbeijing.com.cn/attraction/117808",
+            "passage": "北京动物园\n休闲娱乐 特色游\n开放时间:\n4月1日—10月31日:7:30开园,18:00停止入园,19:00闭园\n11月1日—3月31日:7:30开园,17:00停止入园,18:00闭园",
+            "evidence_blocks": [
+              {
+                "text": "休闲娱乐 特色游\n开放时间:\n4月1日—10月31日:7:30开园,18:00停止入园,19:00闭园\n11月1日—3月31日:7:30开园,17:00停止入园,18:00闭园",
+                "topics": [
+                  "reservation",
+                  "opening"
+                ],
+                "format": "paragraph",
+                "date_check": {
+                  "status": "applicable",
+                  "ranges": [
+                    {
+                      "start": "2026-04-01",
+                      "end": "2026-10-31",
+                      "explicit_year": false,
+                      "quote": "4月1日—10月31日"
+                    },
+                    {
+                      "start": "2026-11-01",
+                      "end": "2027-03-31",
+                      "explicit_year": false,
+                      "quote": "11月1日—3月31日"
+                    }
+                  ]
+                },
+                "ticket_facts": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [],
+    "primary": {
+      "kept": [],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "成人票\n¥298起",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "儿童票\n¥198起",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 1
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "亲子票1大1小\n¥439起",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 2
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "## 北京动物园门票\n旺季每张15元(4月1日起至10月31日止)",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "## 北京动物园门票\n淡季每张10元(11月1日起至次年3月31日止)",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 1
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "## 北京动物园门票半价票\n旺季每张7.5元(4月1日起至10月31日止)",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 2
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "## 北京动物园门票半价票\n淡季每张5元(11月1日起至次年3月31日止)",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 3
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n旺季每张19元(4月1日起至10月31日止)",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 4
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n淡季每张14元(11月1日起至次年3月31日止)",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 5
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n旺季联票半价票9.5元(4月1日起至10月31日止)",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 6
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "## 北京动物园联票(含熊猫馆及北京动物园门票)\n淡季联票半价票7元(11月1日起至次年3月31日止)",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 7
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "尊敬的市民游客:\n因季节变化,天黑较早,为保障动物福利,公园无照明设施,请17:00时后购票且入园的游客合理安排游览时间。为保障动物福利,园区将对鸟苑进行设施维护改造工作。自2025年11月22日起,鸟苑场馆暂停开放。具体恢复开放日期根据施工进度及动物情况另行通知。饲养员和兽医将持续关注动物情况,感谢您的理解与支持。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 8
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n一、大熊猫馆客流较大时,为保障游园安全公园将适时对熊猫馆入馆区域及萌兰参观区域进行秩序管控、限时参观,请您有序排队,错峰游览,使用联票入园后即不可退票。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 9
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n二、遵守公园各项管理规定,不携带除轮椅婴儿手推车和儿童脚踏手推车之外的其他种类轮制器械、电动平衡车、电动玩具车、电动行李箱以及各种渔具、风筝和无人飞行器入园。禁止携带宠物入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 10
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n三、根据《北京市控制吸烟条例》要求,游览区域全面禁烟。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 11
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n四、购票游客可在“北京动物园购票平台”或“畅游公园“微信公众号(官方指定购票平台)进行分时购票,刷身份证入园。持公园年票及政策性优待人员保持原政策不变,请错时错峰游览。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 12
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n五、购票成功的游客须携带本人购票二代身份证原件于选定日期、选定时段,直接刷身份证原件入园。6周岁(不含6周岁)~18周岁(含18周岁)的未成年人和全日制本科及以下学生可购买半价票,入园时请携带有效身份证件和学生证/卡,凭二维码/身份证入园,如您所使用的学生证/卡,与购票人不相符或是不在有效期内,将出现无法入园的情况。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 13
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n六、外籍/港澳台等使用护照/通行证/永居证购买全价票的游客,请截图保留二维码,扫码入园。外籍/港澳台等使用护照/通行证/永居证购买半价票的游客,请截图保留二维码,扫码入园,入园时需出示有效证件。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 14
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n七、因动物个体差异或场馆维修等不确定因素,有场馆和动物无法开放展示,如您有较强的目的性参观需求,请您提前与公园游客服务中心联系问询后,再购票来园游览。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 15
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n八、退票规则:在”北京动物园购票平台“上购票,请在“北京动物园购票平台“履行退票手续;在畅游公园“上购票,请在”畅游公园”平台履行退票手续。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 16
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n1、游览日7天内未使用需游客自行发起退票申请,不收任何手续费,逾期不可退。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 17
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n2、所购票限选定游览当日使用,已使用情况下无法退票、退款。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 18
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n3、已经进入大门的联票不可退款。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 19
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "为保障您与他人的健康和游览安全,请您认真阅读以下游园须知及票务说明:\n感谢您的理解与配合!咨询电话:010-68390274或通过北京动物园官方微信、微博账号问询。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 20
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "### 免票政策\n1、持本人“北京通-养老助残卡”游客刷卡入园。60周岁及以上外省市游客凭本人身份证刷证入园、港澳台及外籍游客凭本人外国人永久居留身份证、护照等有效证件入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 21
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "### 免票政策\nForeign children at the age of 6 or below or with a height of no more than 1.2 meters are entitled to free admission.",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 22
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "### 免票政策\n3、现役军人或武警官兵(含现役、离休、退休、残疾军人、军队院校学员或文职人员)凭本人有效证件免费入园。(暂不含中华人民共和国退役军人优待证)",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 23
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "### 免票政策\n4、烈士遗属、因公牺牲军人遗属、病故军人遗属,凭本人有效证件免费入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 24
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "### 免票政策\n5、消防救援人员(含在职、退休、残疾、院校学员),凭本人有效证件免费入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 25
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "### 免票政策\n6、残疾人士凭本人有效证件免费入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 26
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "### 免票政策\n7、离休人员凭本人离休证免费入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 27
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "### 免票政策\n8、对持有效期内“台湾居民来往大陆通行证”且签发次数为“01”的台胞,免门票入园(不包括景区内另收费的景点/联票、套票不在此范围内)。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 28
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "### 优惠政策\n1、6周岁(不含6周岁)-18周岁(含18周岁)未成年人、全日制大学本科及以下学历学生 (不含成人教育、业余大学,夜大、函大等),需出示本人居民身份证或学生证等有效证件,可享受门票优惠价格;香港、澳门、台湾等入境游青少年凭《港澳居民来往内地通行证》、《台湾居民来往大陆通行证》或学生证件等有效身份证明,均可办理购票入园手续并享受门票优惠价格。\n2、6周岁(不含6周岁)-18周岁(含18周岁) ,持有外国人永久居留身份证的未成年人、全日制大学本科及以下学历学生,凭有效证件或学生证可享受门票优惠价格。\n3、持有社会保障金领取证的人员可到综合服务窗口办理购票入园手续,享受门票优惠价格。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 29
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "旺季每张15元（4月1日起至10月31日止）",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 30
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "淡季每张10元（11月1日起至次年3月31日止）",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 31
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "旺季每张7.5元（4月1日起至10月31日止）",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 32
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "淡季每张5元（11月1日起至次年3月31日止）",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 33
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "2、6周岁(含6周岁)或身高1.2米(含1.2米)以下儿童凭本人有效证件实行免票。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 34
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "3、现役军人或武警官兵（含现役、离休、退休、残疾军人、军队院校学员或文职人员）凭本人有效证件免费入园。（暂不含中华人民共和国退役军人优待证）",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 35
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "4、烈士遗属、因公牺牲军人遗属、病故军人遗属，凭本人有效证件免费入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 36
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "5、消防救援人员(含在职、退休、残疾、院校学员)，凭本人有效证件免费入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 37
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "6、残疾人士凭本人有效证件免费入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 38
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "7、离休人员凭本人离休证免费入园。",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 39
+          }
+        },
+        {
+          "entity": "北京动物园",
+          "field": "statement",
+          "value": "休闲娱乐 特色游\n开放时间:\n4月1日—10月31日:7:30开园,18:00停止入园,19:00闭园\n11月1日—3月31日:7:30开园,17:00停止入园,18:00闭园",
+          "source_ids": [
+            "web-mx0ibx0r-oi3bf-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "catalog": null
+  }
+}

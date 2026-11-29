@@ -1,0 +1,238 @@
+[
+  {
+    "case": "holdout1",
+    "question": "12月1日自己逛，成人进去花多少钱？",
+    "date": "2026-12-01",
+    "scope": "景山公园",
+    "text": "12:00-16:00场成人票：¥2。[1]\n\n09:00-12:00场成人票价目未显示金额，成人价尚未确认。[2]",
+    "links": [
+      {
+        "title": "查看依据 1：景山公园门票成人票-12:00-16:00场【12:00-16:00场】",
+        "href": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=863148014"
+      },
+      {
+        "title": "查看依据 2：景山公园",
+        "href": "https://touch.piao.qunar.com/touch/detail_3770579544.html"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 3 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "usage": {
+      "input_tokens": 6885,
+      "output_tokens": 480,
+      "cache_hit_tokens": 3456,
+      "model_calls": 3,
+      "tool_calls": 5,
+      "provider_calls": 0,
+      "web_calls": 5,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "景山公园 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=2817875733",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=2458905517",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=863148014",
+        "entity": "景山公园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 5
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_3770579544.html",
+        "entity": "景山公园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=2005623122",
+        "entity": "景山公园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "景山公园 成人门票价格 票价公示 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://tw.trip.com/moments/detail/beijing-1-148353514/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://s.visitbeijing.com.cn/index.php/attraction/117811",
+        "entity": "景山公园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://chinatripprimer.com/zh-cn/beijing/attractions/jingshan-park",
+        "entity": "景山公园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://korean.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202610/t20261030_4925598.html",
+        "status": "ok",
+        "body_chars": 595,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://korean.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202610/t20261030_4925598.html",
+        "entity": "景山公园",
+        "action": "discard",
+        "reason": "no_applicable_evidence",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://japanese.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261103_4930206.html",
+        "status": "ok",
+        "body_chars": 509,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://japanese.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261103_4930206.html",
+        "entity": "景山公园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "景山公园 门票 成人票 联票 价格 参观指南 site:gov.cn",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://portuguese.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261111_4942037.html",
+        "entity": "景山公园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://french.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261106_4935055.html",
+        "entity": "景山公园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562541.html?v%3Djt=",
+        "entity": "景山公园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://japanese.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261103_4930206.html",
+        "entity": "景山公园",
+        "action": "discard",
+        "reason": "duplicate_body"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://english.beijing.gov.cn/specials/strollthroughbeijing/imperialgardens/202611/t20261109_4938709.html",
+        "entity": "景山公园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      }
+    ],
+    "error": null,
+    "destinations": [
+      {
+        "href": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=863148014",
+        "destination": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=863148014",
+        "title": "门票-产品详情"
+      },
+      {
+        "href": "https://touch.piao.qunar.com/touch/detail_3770579544.html",
+        "destination": "https://touch.piao.qunar.com/touch/detail_3770579544.html",
+        "title": "景山公园门票-去哪儿网门票预订"
+      }
+    ],
+    "clicked": {
+      "href": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=863148014",
+      "destination": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=863148014",
+      "title": "门票-产品详情"
+    }
+  }
+]

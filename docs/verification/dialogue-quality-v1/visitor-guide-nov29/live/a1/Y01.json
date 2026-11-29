@@ -1,0 +1,900 @@
+[
+  {
+    "case": "Y01",
+    "sent": "2026-11-29T06:56:06.892Z",
+    "settled": "2026-11-29T06:56:38.318Z",
+    "elapsed_ms": 30772,
+    "task": {
+      "response_focus": "other",
+      "walk": null,
+      "spending": null,
+      "admission_group": null,
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "杭州",
+      "answer_kind": "guide",
+      "topics": [
+        "安静发呆的杭州去处",
+        "热闹街区逛街",
+        "两天轻松行程",
+        "半天分开再会合"
+      ],
+      "requested_count": null,
+      "intent": "draft",
+      "day": 1,
+      "anchor": null,
+      "kinds": [],
+      "scope": "city",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "new_place": null,
+      "first_stop": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "杭州两天，两人偏好不同：我想安静发呆，朋友想逛热闹街区，有半天可以分开，别排满，请商量一个两边都值得的轻松方案。"
+    },
+    "evidence": {
+      "version": "research-evidence/1.4.0",
+      "claims": 47,
+      "gaps": [],
+      "excluded_count": 0
+    },
+    "research": {
+      "sources": [],
+      "research_reason": "venue_verification",
+      "errors": [
+        {
+          "stage": "web",
+          "code": "no_matching_content"
+        }
+      ]
+    },
+    "writer": {
+      "role": "researcher",
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "model_calls": 2,
+      "composition_calls": 1,
+      "draft_cache_hit": false,
+      "syntax_repaired": false,
+      "usage": {
+        "prompt_tokens": 5117,
+        "completion_tokens": 895,
+        "total_tokens": 6012,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 2941
+      },
+      "milliseconds": 13906,
+      "composition_milliseconds": 5500,
+      "review": {
+        "version": "answer-evidence-review/2.0.0",
+        "needed": true,
+        "reasons": [
+          "venue_attribution",
+          "decision_sensitive_claims",
+          "service_availability"
+        ],
+        "model_calls": 1,
+        "milliseconds": 8040,
+        "reviewed_paragraphs": 9,
+        "total_paragraphs": 12,
+        "edited_paragraphs": 8,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "validation_failures": [],
+        "usage": {
+          "prompt_tokens": 4084,
+          "completion_tokens": 1655,
+          "total_tokens": 5739,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 2932
+        }
+      },
+      "official_checks": [],
+      "material_selection": {
+        "total": 47,
+        "selected": 13,
+        "irrelevant": 0,
+        "expired": 0
+      },
+      "skill_version": "travel-skills/1.12.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "draft_cache_hit": false,
+          "syntax_repaired": false,
+          "usage": {
+            "prompt_tokens": 5117,
+            "completion_tokens": 895,
+            "total_tokens": 6012,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 2941
+          },
+          "milliseconds": 13906,
+          "composition_milliseconds": 5500,
+          "review": {
+            "version": "answer-evidence-review/2.0.0",
+            "needed": true,
+            "reasons": [
+              "venue_attribution",
+              "decision_sensitive_claims",
+              "service_availability"
+            ],
+            "model_calls": 1,
+            "milliseconds": 8040,
+            "reviewed_paragraphs": 9,
+            "total_paragraphs": 12,
+            "edited_paragraphs": 8,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "validation_failures": [],
+            "usage": {
+              "prompt_tokens": 4084,
+              "completion_tokens": 1655,
+              "total_tokens": 5739,
+              "prompt_tokens_details": {
+                "cached_tokens": 1152
+              },
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 2932
+            }
+          },
+          "official_checks": [],
+          "material_selection": {
+            "total": 47,
+            "selected": 13,
+            "irrelevant": 0,
+            "expired": 0
+          },
+          "skill_version": "travel-skills/1.12.0"
+        }
+      ]
+    },
+    "phases": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 1,
+        "milliseconds": 357,
+        "status": "ok"
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 3,
+        "milliseconds": 13804,
+        "status": "ok",
+        "providers": [
+          "flyai"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 13808,
+        "milliseconds": 14,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 14843,
+        "milliseconds": 578,
+        "status": "ok",
+        "reason": "venue_verification",
+        "topics": [
+          "activities",
+          "opening"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 15423,
+        "milliseconds": 5,
+        "status": "ok"
+      },
+      {
+        "phase": "candidate_binding",
+        "start_ms": 15428,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 15429,
+        "milliseconds": 4,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 15433,
+        "milliseconds": 13915,
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "id": "poi-B023B13L9M",
+        "label": "杭州西湖风景名胜区 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B023B0247C",
+        "label": "杭州西湖风景名胜区-柳浪闻莺 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B023B0247C&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B0FFHJTKKP",
+        "label": "钱江世纪公园 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B0FFHJTKKP&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B023B07SJZ",
+        "label": "清河坊历史文化特色街区 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B023B015D8",
+        "label": "鼓楼 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B023B015D8&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B023B065OH",
+        "label": "杭州基督教会崇一堂 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B023B065OH&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "record-flyai-1e6zkpa",
+        "label": "飞猪生成资料",
+        "url": null,
+        "kind": "supplier_record"
+      }
+    ],
+    "question": "我想安静发呆，朋友只想逛热闹街区。杭州两天，有半天可以分开。别排满，帮我们商量一个两边都值得的方案。",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-02",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "杭州之旅",
+    "text": "可以这样安排、供你们商量：热闹的湖滨、清河坊放在一起，安静的九溪—龙井放另半天，分开后约在湖滨会合。两天只排三四个点，留足空白，会比排满更松弛。\n\n第一天｜一起逛热闹的一侧\n下午：湖滨步行街慢慢逛，累了就坐湖边。\n傍晚：步行到清河坊历史文化特色街区吃小吃、看老字号；街区全天可逛，地址在河坊街180号。[4]\n需要收尾时，鼓楼一带可以顺路看看，开放时间大致为09:00–21:00，二楼演出以景区当天安排为准。[5]\n\n这半天不用勉强全程一起走；湖滨、清河坊一带可以边走边找地方坐下。\n\n第二天上午｜分开走各自想要的\n\n你想安静发呆：九溪路—溪中溪—龙井村一线可参考，重点是在溪涧林荫里慢走、到龙井村附近歇脚，按自己的节奏留半天。\n\n如果当天不想走长线，可考虑换到桥西直街一带安静逛逛；想更彻底放空，可考虑韬光寺。桥西直街附近的中国扇博物馆是否开放、是否需要预约，建议当天出发前用官方渠道确认。\n\n朋友想逛热闹：继续湖滨商圈和湖滨步行街，或往武林夜市方向逛。[7]\n\n会合与下午\n\n约在龙翔桥地铁站或湖滨步行街碰头，傍晚可结合当天状态找家店吃饭，或去西湖边走走。西湖风景名胜区地点字段显示全天开放，柳浪闻莺一带在南山路87号、全天可到，可作为饭后散步的弹性选项。[1][2]\n\n分开的这半天是整套安排里最值得保留的：你按自己的节奏走溪线，朋友按自己的节奏逛商圈，会合后再一起安排傍晚。\n\n以上景点的实际开放状态、门票与交通以出行当天为准；若12月1日天气偏冷或下雨，九溪一线可临时换成桥西直街一带。",
+    "links": [
+      {
+        "title": "查看依据 4：清河坊历史文化特色街区 · 高德地图",
+        "href": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0"
+      },
+      {
+        "title": "查看依据 5：鼓楼 · 高德地图",
+        "href": "https://uri.amap.com/poidetail?poiid=B023B015D8&src=manxing&callnative=0"
+      },
+      {
+        "title": "查看依据 1：杭州西湖风景名胜区 · 高德地图",
+        "href": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0"
+      },
+      {
+        "title": "查看依据 2：杭州西湖风景名胜区-柳浪闻莺 · 高德地图",
+        "href": "https://uri.amap.com/poidetail?poiid=B023B0247C&src=manxing&callnative=0"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在查找合适地点",
+      "已找到 25 个同城候选",
+      "正在核对具体场馆的开放与展览",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "suppliers": [
+      {
+        "provider": "flyai",
+        "tool": "consult",
+        "item_count": 0,
+        "status": "ok",
+        "requests": 1
+      }
+    ],
+    "routing": {
+      "version": "supplier-routing/2.1.1",
+      "strategy": "domain",
+      "domain": "attraction",
+      "required_topics": [
+        "itinerary"
+      ],
+      "initial_providers": [
+        "flyai"
+      ],
+      "secondary_provider": "meituan",
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": null,
+        "reason": "no_complementary_content_gap",
+        "topics": [],
+        "status": "not_needed"
+      }
+    },
+    "gaps": [],
+    "blocks": [
+      {
+        "type": "places",
+        "places": [
+          "清河坊历史文化特色街区",
+          "鼓楼",
+          "杭州西湖风景名胜区",
+          "杭州西湖风景名胜区-柳浪闻莺"
+        ]
+      },
+      {
+        "type": "supplier_advice",
+        "provider": "flyai"
+      }
+    ],
+    "usage": {
+      "input_tokens": 13990,
+      "output_tokens": 2847,
+      "cache_hit_tokens": 6144,
+      "model_calls": 5,
+      "tool_calls": 2,
+      "provider_calls": 1,
+      "web_calls": 1,
+      "supplier_calls": 1
+    },
+    "route": "research:itinerary_draft",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1413,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2925,
+          "completion_tokens": 216,
+          "total_tokens": 3141,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 493
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "draft",
+        "scope": "city",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": null,
+        "kinds": [],
+        "requested_count": null,
+        "single_adult_admission": false
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/place/text",
+        "params": {
+          "city_limit": "true",
+          "keywords": "景点",
+          "page_num": "1",
+          "page_size": "25",
+          "region": "杭州",
+          "show_fields": "business,children,indoor,navi,photos",
+          "types": "110000|140000"
+        },
+        "attempt": 1
+      },
+      {
+        "stage": "map_read",
+        "state": "upstream_result",
+        "path": "/v5/place/text",
+        "params": {
+          "city_limit": "true",
+          "keywords": "景点",
+          "page_num": "1",
+          "page_size": "25",
+          "region": "杭州",
+          "show_fields": "business,children,indoor,navi,photos",
+          "types": "110000|140000"
+        },
+        "attempt": 1,
+        "infocode": "10000"
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "杭州",
+          "scope": "city",
+          "topics": [
+            "安静发呆的杭州去处",
+            "热闹街区逛街",
+            "两天轻松行程",
+            "半天分开再会合",
+            "itinerary"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 13803
+      },
+      {
+        "role": "research_editor",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1018,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1672,
+          "completion_tokens": 76,
+          "total_tokens": 1748,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 1288
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "coverage_review",
+        "action": "search",
+        "reason": "备选安静去处（桥西直街+中国扇博物馆）当天是否开放及展览情况需核实",
+        "query": "中国扇博物馆 开放时间 展览 公告 桥西直街"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 537
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "杭州 中国扇博物馆 中国扇博物馆 开放时间 展览 公告 桥西直街 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://baike.baidu.com/item/%E4%B8%AD%E5%9B%BD%E6%89%87%E5%8D%9A%E7%89%A9%E9%A6%86/8009045?fromtitle=%E6%9D%AD%E5%B7%9E%E4%B8%AD%E5%9B%BD%E6%89%87%E4%B8%9A%E5%8D%9A%E7%89%A9%E9%A6%86&fromid=53552447&bst=1792952736.88e1ef6a3a0d92ac",
+        "action": "discard",
+        "reason": "reference_or_social"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://wapbaike.baidu.com/item/%e4%b8%ad%e5%9b%bd%e6%89%87%e5%8d%9a%e7%89%a9%e9%a6%86/8009045",
+        "action": "discard",
+        "reason": "reference_or_social"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://tw.trip.com/moments/detail/hangzhou-14-151690113/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://jp.trip.com/moments/detail/hangzhou-14-151690113/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://wapbaike.baidu.com/item/%e4%b8%ad%e5%9b%bd%e6%89%87%e5%8d%9a%e7%89%a9%e9%a6%86",
+        "action": "discard",
+        "reason": "reference_or_social"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 5496,
+        "first_token_ms": 111,
+        "usage": {
+          "prompt_tokens": 5117,
+          "completion_tokens": 895,
+          "total_tokens": 6012,
+          "prompt_tokens_details": {
+            "cached_tokens": 2176
+          },
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 2941
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 8035,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 4084,
+          "completion_tokens": 1655,
+          "total_tokens": 5739,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 2932
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "itinerary_layout",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 360,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 192,
+          "completion_tokens": 5,
+          "total_tokens": 197,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 192
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      }
+    ],
+    "error": null,
+    "ui_map": [],
+    "destinations": [
+      {
+        "origin": "body",
+        "href": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B023B07SJZ/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:56:39.719Z",
+        "visible_head": "亲，滑动下方滑块，我们马上回来哦\n\n点我反馈 >\n\n© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 71,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-1.jpg"
+      },
+      {
+        "origin": "body",
+        "href": "https://uri.amap.com/poidetail?poiid=B023B015D8&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B023B015D8/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:56:40.268Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-2.jpg"
+      },
+      {
+        "origin": "body",
+        "href": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B023B13L9M/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:56:40.866Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-3.jpg"
+      },
+      {
+        "origin": "body",
+        "href": "https://uri.amap.com/poidetail?poiid=B023B0247C&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B023B0247C/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:56:41.431Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-4.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B0FFHJTKKP&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B0FFHJTKKP/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:56:42.068Z",
+        "visible_head": "亲，滑动下方滑块，我们马上回来哦\n\n点我反馈 >\n\n© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 71,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-5.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B023B065OH&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B023B065OH/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:56:42.750Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-6.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2FHNwx",
+        "error": "page.waitForEvent: Timeout 6000ms exceeded while waiting for event \"popup\""
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3OggXa",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=2130&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_2130&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:56:49.632Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-8.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0fUCbR",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=14761574&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_14761574&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:56:50.322Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-9.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0NsTTf",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=14304005&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_14304005&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:56:50.752Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-10.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4NW03U",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=14941369&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_14941369&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:56:51.988Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-11.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1xjoM4",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=14304045&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_14304045&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:56:52.443Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-12.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3xBpD2",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=1886&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_1886&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:56:52.918Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-13.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0pffAI",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=2131&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_2131&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:56:53.383Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-14.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3SwTLc",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=2397&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_2397&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T06:56:53.883Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "Y01-1-link-15.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [
+      {
+        "id": "record-flyai-1e6zkpa",
+        "opened": true,
+        "provider": "查看飞猪提供的建议",
+        "text": "基于飞猪搜索结果，给你一个「不排满、能分开、两边都不将就」的两天方案。\n\n## 核心思路\n把**热闹街区集中在上城区（湖滨—河坊街一带）**，把**安静发呆放在西湖西侧山里的茶村/溪涧**。这两片区域地铁可达、彼此不远，所以「半天分开」很自然：一人往西去山里，一人留在湖滨逛街，晚上在湖滨会合看喷泉。\n\n---\n\n## 精选推荐\n\n### 安静发呆组\n\n**[九溪烟树](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2FHNwx)**\n- **亮点**：溪涧、林荫、茶园，全长约5.5公里，沿溪慢走「人在画中游」；推荐走法为九溪路—溪中溪—龙井村，全程平缓\n- **推荐理由**：最适合「什么都不干」的地方，找块溪边石头坐一下午都成立，且可顺路接龙井村喝茶\n- **权衡**：公交到九溪站，需步行；雨后湿滑，12月初偏凉，带件外套\n\n**[龙井村](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3OggXa)**\n- **亮点**：近800亩高山茶园，村内小茶馆多，坐下喝龙井、吃农家菜\n- **推荐理由**：与九溪同一条线路的终点，发呆+喝茶+吃饭一次解决，不用赶场\n- **权衡**：村内买茶偏贵，建议只喝茶不买茶\n\n**[杭州西湖风景名胜区_韬光寺](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0fUCbR)**\n- **亮点**：唐代古寺，佛道合一，禅音古韵，游客少、极安静；07:00–17:00\n- **推荐理由**：想真正「清空」时的备选，比灵隐清净得多\n- **权衡**：需上山步行，体力消耗略大；关门较早\n\n**[桥西直街](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0NsTTf)**\n- **亮点**：运河边明清风格小巷，白墙黛瓦，书店、茶楼、咖啡馆、小博物馆，人不多、安静凉快\n- **推荐理由**：安静但**不无聊**，适合发呆又想有点可逛的东西；旁边就是中国扇博物馆\n- **权衡**：离湖滨稍远（地铁5号线拱宸桥东站步行约600米），适合单独安排半天\n\n**[蒋村集市慢生活街区](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4NW03U)**\n- **亮点**：西溪湿地边的慢生活街区，「一杯咖啡、一把藤椅、一个下午」，明确主打发呆\n- **推荐理由**：字面意义上的「发呆街区」，且紧邻西溪湿地\n- **权衡**：需公交前往，周边商业密度低于湖滨\n\n### 热闹逛街组\n\n**[湖滨步行街](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1xjoM4)**\n- **亮点**：一边逛街一边看西湖，「湖滨九里」九个街区；龙翔桥地铁站C口步行约120米\n- **推荐理由**：热闹+西湖景观兼得，是全城逛街的最优解，也是两人会合的最佳地点\n- **权衡**：全天开放，周末与晚间人流大\n\n**[清河坊街](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3xBpD2)**\n- **亮点**：杭州保存最完整的旧城区，老字号云集（胡庆余堂、王星记、张小泉等），小吃+夜景\n- **推荐理由**：逛的是「有内容的街」，不是纯商场；晚上来吃小吃最合适\n- **权衡**：游客密集，商业化程度高；建议 3 小时左右\n\n**[吴山夜市](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0pffAI)**\n- **亮点**：杭州最老最热闹的夜市，小饰品、小玩意、平价T恤，18:00–23:00\n- **推荐理由**：年轻人氛围，淘小东西的乐趣强\n- **权衡**：拥挤，不适合久待；与清河坊街可串联\n\n**[西湖音乐喷泉](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3SwTLc)**\n- **亮点**：湖滨三公园湖面，19:00、20:00 各一场，每场约15分钟\n- **推荐理由**：**完美的会合点**——逛街的人自然逛到，发呆回来的人也值得一看\n- **权衡**：节假日人极多，建议提前15–20分钟占位\n\n---\n\n## 建议行程（不排满版）\n\n**Day 1｜一起热闹（上城区）**\n- 下午：湖滨步行街慢慢逛，累了就坐湖边\n- 傍晚：步行至清河坊街吃小吃、看老字号\n- 晚上：吴山夜市淘小玩意 → 20:00 西湖音乐喷泉收尾\n\n**Day 2｜上午分开，下午会合**\n- **A（想发呆）**：九溪烟树 → 溪中溪 → 龙井村喝茶吃农家菜（半天刚好）\n- **B（想热闹）**：湖滨商圈 + 湖滨步行街继续逛，或去武林夜市方向\n- **会合**：约在龙翔桥地铁站 / 湖滨步行街，傍晚一起看喷泉或找家店吃饭\n\n> 备选替换：若想更「安静但不无聊」，A 可换成**桥西直街 + 中国扇博物馆**；若想更彻底放空，可换成**韬光寺**。\n\n---\n\n## 总结\n这套方案的关键是**区域分工**：热闹全压在上城区，安静全放在西湖西侧山里，两地地铁相连，所以半天分开不会互相拖累，会合点（湖滨/喷泉）本身又是双方都愿意去的地方。两天只安排 3–4 个点，留足空白时间。\n\n**说明**：以上均为飞猪搜索到的景点信息与开放时间，具体营业状态、门票与交通以出行当日实际为准；本回答仅提供行程建议，不涉及任何预订或支付。"
+      }
+    ],
+    "visible_link_groups": [
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0",
+        "title": "查看依据 4：清河坊历史文化特色街区 · 高德地图",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B023B015D8&src=manxing&callnative=0",
+        "title": "查看依据 5：鼓楼 · 高德地图",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0",
+        "title": "查看依据 1：杭州西湖风景名胜区 · 高德地图",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B023B0247C&src=manxing&callnative=0",
+        "title": "查看依据 2：杭州西湖风景名胜区-柳浪闻莺 · 高德地图",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B023B13L9M&src=manxing&callnative=0",
+        "title": "[1] 杭州西湖风景名胜区 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B023B0247C&src=manxing&callnative=0",
+        "title": "[2] 杭州西湖风景名胜区-柳浪闻莺 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B0FFHJTKKP&src=manxing&callnative=0",
+        "title": "[3] 钱江世纪公园 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0",
+        "title": "[4] 清河坊历史文化特色街区 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B023B015D8&src=manxing&callnative=0",
+        "title": "[5] 鼓楼 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B023B065OH&src=manxing&callnative=0",
+        "title": "[6] 杭州基督教会崇一堂 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2FHNwx",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3OggXa",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0fUCbR",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0NsTTf",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F4NW03U",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1xjoM4",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3xBpD2",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0pffAI",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3SwTLc",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "body",
+      "href": "https://uri.amap.com/poidetail?poiid=B023B07SJZ&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B023B07SJZ/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截",
+      "captured_at": "2026-11-29T06:56:39.719Z",
+      "visible_head": "亲，滑动下方滑块，我们马上回来哦\n\n点我反馈 >\n\n© 1999-2026 Alibaba.com. All rights reserved.",
+      "visible_tail": "",
+      "visible_length": 71,
+      "omitted_chars": 0,
+      "viewport_image": "Y01-1-link-1.jpg"
+    }
+  }
+]

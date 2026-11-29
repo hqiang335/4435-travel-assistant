@@ -1,0 +1,608 @@
+[
+  {
+    "case": "R01",
+    "sent": "2026-11-29T07:01:22.500Z",
+    "settled": "2026-11-29T07:01:30.834Z",
+    "elapsed_ms": 7586,
+    "task": {
+      "response_focus": "other",
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": true,
+      "research_needs": [
+        {
+          "topic": "reservation",
+          "entity": "故宫博物院",
+          "terms": "上午时段 预约 余票 成人票 预约入口"
+        }
+      ],
+      "city": "北京",
+      "answer_kind": "policy",
+      "topics": [
+        "上午时段余票",
+        "预约入口"
+      ],
+      "requested_count": null,
+      "intent": "place",
+      "day": 1,
+      "anchor": "故宫博物院",
+      "kinds": [],
+      "scope": "inside",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "12月1日上午故宫博物院还能预约两张成人票吗？请给一个能选择上午时段的预约入口。"
+    },
+    "evidence": {
+      "version": "research-evidence/1.4.0",
+      "claims": 9,
+      "gaps": [
+        {
+          "topic": "reservation",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-149tcph",
+            "claim-1askvzj",
+            "claim-1rml48m",
+            "claim-1fh9n7r",
+            "claim-ib0eyu",
+            "claim-1gnfrfg",
+            "claim-1d5wvop",
+            "claim-1l4lo2x",
+            "claim-dhfgmz"
+          ]
+        }
+      ],
+      "excluded_count": 0
+    },
+    "research": {
+      "sources": [
+        {
+          "id": "web-mx1hqild-ui3oz-web-1",
+          "label": "北京故宫博物院｜VIP研学私家团.大咖讲师带队.家庭深度游【[专业]北京市文旅局重点导游团队.汇集大咖文史讲师.地道老北京领路.精选讲解线路.带您畅游紫禁城】",
+          "provider": "去哪儿",
+          "url": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+          "checked_at": "2026-11-29T07:01:24.398Z",
+          "published_at": null,
+          "entity_name": "故宫博物院",
+          "entity_bound": true,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "read_content",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "platform_display",
+            "availability": "not_checked",
+            "source_class": "travel_platform"
+          }
+        },
+        {
+          "id": "web-mx1hqild-ui3oz-web-2",
+          "label": "产品特色",
+          "provider": "去哪儿",
+          "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+          "checked_at": "2026-11-29T07:01:24.398Z",
+          "published_at": null,
+          "entity_name": "故宫博物院",
+          "entity_bound": true,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "retrieval_kind": "read_content",
+          "verification_status": "unverified",
+          "read_checks": {
+            "visit_date": "2026-12-01",
+            "price_kind": "platform_display",
+            "availability": "not_checked",
+            "source_class": "travel_platform"
+          }
+        }
+      ],
+      "research_reason": "official_facts",
+      "errors": []
+    },
+    "writer": {
+      "role": "researcher",
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "model_calls": 2,
+      "composition_calls": 1,
+      "draft_cache_hit": false,
+      "syntax_repaired": false,
+      "usage": {
+        "prompt_tokens": 4659,
+        "completion_tokens": 327,
+        "total_tokens": 4986,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 2611
+      },
+      "milliseconds": 6070,
+      "composition_milliseconds": 2951,
+      "review": {
+        "version": "answer-evidence-review/2.0.0",
+        "needed": true,
+        "reasons": [
+          "decision_sensitive_claims",
+          "missing_citations"
+        ],
+        "model_calls": 1,
+        "milliseconds": 3118,
+        "reviewed_paragraphs": 2,
+        "total_paragraphs": 3,
+        "edited_paragraphs": 1,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "validation_failures": [],
+        "usage": {
+          "prompt_tokens": 3522,
+          "completion_tokens": 589,
+          "total_tokens": 4111,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 2370
+        }
+      },
+      "official_checks": [],
+      "material_selection": {
+        "total": 9,
+        "selected": 9,
+        "irrelevant": 0,
+        "expired": 0
+      },
+      "skill_version": "travel-skills/1.12.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "draft_cache_hit": false,
+          "syntax_repaired": false,
+          "usage": {
+            "prompt_tokens": 4659,
+            "completion_tokens": 327,
+            "total_tokens": 4986,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 2611
+          },
+          "milliseconds": 6070,
+          "composition_milliseconds": 2951,
+          "review": {
+            "version": "answer-evidence-review/2.0.0",
+            "needed": true,
+            "reasons": [
+              "decision_sensitive_claims",
+              "missing_citations"
+            ],
+            "model_calls": 1,
+            "milliseconds": 3118,
+            "reviewed_paragraphs": 2,
+            "total_paragraphs": 3,
+            "edited_paragraphs": 1,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "validation_failures": [],
+            "usage": {
+              "prompt_tokens": 3522,
+              "completion_tokens": 589,
+              "total_tokens": 4111,
+              "prompt_tokens_details": {
+                "cached_tokens": 1152
+              },
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 2370
+            }
+          },
+          "official_checks": [],
+          "material_selection": {
+            "total": 9,
+            "selected": 9,
+            "irrelevant": 0,
+            "expired": 0
+          },
+          "skill_version": "travel-skills/1.12.0"
+        }
+      ]
+    },
+    "phases": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 1,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 1,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 2,
+        "milliseconds": 399,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "reservation"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 402,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 403,
+        "milliseconds": 6071,
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "id": "web-mx1hqild-ui3oz-web-1",
+        "label": "北京故宫博物院｜VIP研学私家团.大咖讲师带队.家庭深度游【[专业]北京市文旅局重点导游团队.汇集大咖文史讲师.地道老北京领路.精选讲解线路.带您畅游紫禁城】",
+        "url": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+        "kind": "web_passage"
+      },
+      {
+        "id": "web-mx1hqild-ui3oz-web-2",
+        "label": "产品特色",
+        "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+        "kind": "web_passage"
+      }
+    ],
+    "question": "12月1日上午还能约两张成人票吗？给个能选到上午时段的入口。",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "故宫博物院",
+    "text": "12月1日上午是否还有两张成人票，现有资料无法确认（未查到实时余票）。可参考现有资料提到的“故宫门票提前7日开售”[1]；按此，11月29日询问时12月1日应已在可售窗口内，但现有资料不能证明该日是否放票、上午场是否有余票，需以故宫博物院官方预约页实时显示为准。\n\n能选上午时段的入口\n\n请直接进入“故宫博物院”官方微信小程序或故宫博物院官网的“购票约展”，选择参观日期 2026年12月1日，在时段列表里查看“上午”是否还有余票，再选2张成人票提交。第三方页面只说了可代抢、会联系改期，并没有提供可确认的实时余票，不能作为“上午一定约得到”的依据[1]。\n\n如果进入后上午场已灰掉或显示售罄，说明该时段当前无票；可留意是否有人退票后重新放出。故宫实行实名制，同一证件每个参观日只能预约一张门票，两人需分别用各自证件信息预约[1]。上午场的检票截止时间为当日12:00[2]。",
+    "links": [
+      {
+        "title": "查看依据 1：北京故宫博物院｜VIP研学私家团.大咖讲师带队.家庭深度游【[专业]北京市文旅局重点导游团队.汇集大咖文史讲师.地道老北京领路.精选讲解线路.带您畅游紫禁城】",
+        "href": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910"
+      },
+      {
+        "title": "查看依据 1：北京故宫博物院｜VIP研学私家团.大咖讲师带队.家庭深度游【[专业]北京市文旅局重点导游团队.汇集大咖文史讲师.地道老北京领路.精选讲解线路.带您畅游紫禁城】",
+        "href": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910"
+      },
+      {
+        "title": "查看依据 1：北京故宫博物院｜VIP研学私家团.大咖讲师带队.家庭深度游【[专业]北京市文旅局重点导游团队.汇集大咖文史讲师.地道老北京领路.精选讲解线路.带您畅游紫禁城】",
+        "href": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910"
+      },
+      {
+        "title": "查看依据 2：产品特色",
+        "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "已读 2 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "suppliers": [],
+    "routing": {
+      "version": "supplier-routing/2.1.1",
+      "strategy": "domain",
+      "domain": "attraction",
+      "official_facts": true,
+      "required_topics": [
+        "reservation"
+      ],
+      "initial_providers": [],
+      "secondary_provider": null,
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": null,
+        "reason": "no_complementary_provider",
+        "topics": [],
+        "status": "not_needed"
+      }
+    },
+    "gaps": [
+      {
+        "topic": "reservation",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified"
+      }
+    ],
+    "blocks": [],
+    "usage": {
+      "input_tokens": 11099,
+      "output_tokens": 1102,
+      "cache_hit_tokens": 5632,
+      "model_calls": 3,
+      "tool_calls": 1,
+      "provider_calls": 0,
+      "web_calls": 1,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1107,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2918,
+          "completion_tokens": 186,
+          "total_tokens": 3104,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 486
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "place",
+        "scope": "inside",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": "故宫博物院",
+        "kinds": [],
+        "requested_count": null,
+        "single_adult_admission": false
+      },
+      {
+        "stage": "ticket_scope",
+        "entity": "故宫博物院",
+        "visit_date": "2026-12-01",
+        "date_source": "user",
+        "as_of_date": "2026-11-29",
+        "map": "deferred"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 389
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "故宫博物院 预约 参观须知 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://you.ctrip.com/travels/1/4159727.html",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://you.ctrip.com/travels/beijing1/4159706.html",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+        "entity": "故宫博物院",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 6
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+        "entity": "故宫博物院",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=29567137&spuId=3679541",
+        "entity": "故宫博物院",
+        "action": "discard",
+        "reason": "different_product",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 2950,
+        "first_token_ms": 110,
+        "usage": {
+          "prompt_tokens": 4659,
+          "completion_tokens": 327,
+          "total_tokens": 4986,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 2611
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 3117,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3522,
+          "completion_tokens": 589,
+          "total_tokens": 4111,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 2370
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      }
+    ],
+    "error": null,
+    "ui_map": [
+      {
+        "at": "2026-11-29T07:01:21.843Z",
+        "path": "/api/places/search",
+        "params": {
+          "city": "北京",
+          "q": "故宫博物院"
+        },
+        "status": 200,
+        "ids": [
+          "B000A8UIN8",
+          "B0FFKL520U",
+          "B000A84GDN",
+          "B000A9PIOU",
+          "B000A9PISW",
+          "B0H65CPLW1",
+          "B000A7VMK9",
+          "B0J6BZNC6H",
+          "B0FFFCUX2K",
+          "B000A9PIZY"
+        ]
+      },
+      {
+        "at": "2026-11-29T07:01:22.451Z",
+        "path": "/api/places/detail",
+        "params": {
+          "city": "北京市",
+          "id": "B000A8UIN8"
+        },
+        "status": 200,
+        "ids": [
+          "B000A8UIN8"
+        ]
+      }
+    ],
+    "destinations": [
+      {
+        "origin": "body",
+        "href": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+        "destination": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+        "title": "产品特色",
+        "captured_at": "2026-11-29T07:01:32.081Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "R01-1-link-1.jpg"
+      },
+      {
+        "origin": "body",
+        "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+        "destination": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+        "title": "产品特色",
+        "captured_at": "2026-11-29T07:01:32.526Z",
+        "visible_head": "▲ 天安门城楼参观需要存包，大包小包都要寄存，除了手机和身份证，其他任何东西都不能带。 天安门广场至故宫午门为单向通行路段，参观完城楼后记得先取包再前往故宫午门检票，故宫默认下午场 故宫博物院和天安门城楼提前7天开售，故宫博物院和天安门城楼门票均为通过官方渠道实名制预约，我们会第一时间全力给您约票，如遇门票售罄约票不成功，城楼最晚提前2天会联系您，故宫会在预约抢票日及次日及时联系您协调变更出行日期或办理退订。\n\n▲ 天安门城楼位于中华人民共和国首都北京的天安门广场北端，东城区、西城区两个区的分界点，面临长安街。对面是天安门广场以及人民英雄纪念碑、毛主席纪念堂、人民大会堂、中国国家博物馆。 天安门城楼禁止讲解，出票成功后自行前往，天安门广场旅游旺季期间客流量大，安检严格且排队时间非常的长，请您提前规划好时间 本产品默认预约上午时段天安门广场，无法在升旗/降旗时段进入广场，如果需要升旗/降旗时段，请您自行预约。\n\n▲ 走进故宫博物院，您沿中轴线前行，从起伏跌宕的建筑乐章中可以感受盛世皇朝的博大胸怀。 【故宫预约证件限制】 大陆游客：中国居民身份证 港澳台地区游客：港澳居民来往内地通行证（回乡证）、台湾居民来往大陆通行证（台胞证） 其他国籍游客：护照、外国人永久居留身份证（中国）\n\n▲ 【故宫门票检票时段】 自2023年11月1日起，故宫执行分时段参观，请您提前安排好时间。 上午场的观众 时间为当日12:00; 下午场的观众最早检票时间为当日11:00; 淡季(11.1-3.31)最晚入馆时间:15:30; 旺季(4.1-10.31)最晚入馆时间:16:00。 【退订退票处理时间说明】 4月-10月及所有节假日期间，18点-23点内申请退款的订单，会在23点后开始处理退款退票并在24小时内处理完成，其余时间为2小时内处理退款退票，介意者慎拍!!",
+        "visible_tail": "",
+        "visible_length": 782,
+        "omitted_chars": 0,
+        "viewport_image": "R01-1-link-2.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [],
+    "visible_link_groups": [
+      {
+        "href": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+        "title": "查看依据 1：北京故宫博物院｜VIP研学私家团.大咖讲师带队.家庭深度游【[专业]北京市文旅局重点导游团队.汇集大咖文史讲师.地道老北京领路.精选讲解线路.带您畅游紫禁城】",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+        "title": "查看依据 1：北京故宫博物院｜VIP研学私家团.大咖讲师带队.家庭深度游【[专业]北京市文旅局重点导游团队.汇集大咖文史讲师.地道老北京领路.精选讲解线路.带您畅游紫禁城】",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+        "title": "查看依据 1：北京故宫博物院｜VIP研学私家团.大咖讲师带队.家庭深度游【[专业]北京市文旅局重点导游团队.汇集大咖文史讲师.地道老北京领路.精选讲解线路.带您畅游紫禁城】",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+        "title": "查看依据 2：产品特色",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+        "title": "[1] 北京故宫博物院｜VIP研学私家团.大咖讲师带队.家庭深度游【[专业]北京市文旅局重点导游团队.汇集大咖文史讲师.地道老北京领路.精选讲解线路.带您畅游紫禁城】",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://touch.piao.qunar.com/touch//product/showProductFeature.htm?productId=1508271822",
+        "title": "[2] 产品特色",
+        "origin": "sources",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "body",
+      "href": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+      "destination": "https://piao.qunar.com/daytrip/productIntroduction.htm?productId=740597596&spuId=3731910",
+      "title": "产品特色",
+      "captured_at": "2026-11-29T07:01:32.081Z",
+      "visible_head": "",
+      "visible_tail": "",
+      "visible_length": 0,
+      "omitted_chars": 0,
+      "viewport_image": "R01-1-link-1.jpg"
+    }
+  }
+]
