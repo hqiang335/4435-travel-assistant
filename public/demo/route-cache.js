@@ -1,22 +1,20 @@
 import { livePlace } from './places-client.js';
+import { legPreference } from './leg-transport.js';
 
 // Ephemeral provider results. Only user transport preferences are persisted in the trip.
 const cache = new Map(), inflight = new Map();
-// This version does not recommend a mode. Legacy "auto" means the neutral
-// walking default until the user chooses a mode; it never fans out to compare.
-export const travelMode = value => !value || value === 'auto' ? 'walking' : value;
 export function routeQuery(state, from, to, departure) {
   const origin = livePlace(from.place), destination = livePlace(to.place), date = state.days.find(d => d.day === to.day)?.date;
-  const mode = travelMode(to.travel_mode), timed = ['transit', 'subway'].includes(mode);
+  const {mode} = legPreference(from,to,origin,destination), timed = ['transit', 'subway'].includes(mode);
   const knownTime = Number.isInteger(departure) && departure >= 0 && departure < 1440;
   if (!date || !origin?.location || !destination?.location || timed && !knownTime) return null;
   const point = p => [p.longitude, p.latitude].map(n => Number(n).toFixed(6)).join(',');
   return { city: state.city, city_code: origin.city_code || '', origin: point(origin.location), destination: point(destination.location),
-    coordinate_system: 'GCJ-02', mode,
+    coordinate_system: 'GCJ-02', mode, ...(to.route_from && to.route_from === from.id && {priority:'time'}),
     departure_at: knownTime ? `${date}T${String(Math.floor(departure / 60)).padStart(2, '0')}:${String(departure % 60).padStart(2, '0')}:00+08:00` : '' };
 }
 export function routeKey(q) {
-  return [q.city, q.city_code, q.origin, q.destination, q.coordinate_system, q.mode, ['transit', 'subway', 'auto'].includes(q.mode) ? q.departure_at : 'any-time'].join('|');
+  return [q.city, q.city_code, q.origin, q.destination, q.coordinate_system, q.mode, q.priority || '', ['transit', 'subway', 'auto', 'fastest'].includes(q.mode) ? q.departure_at : 'any-time'].join('|');
 }
 export function cachedRoute(q) {
   if (!q) return null;
@@ -31,7 +29,6 @@ export function rememberRoute(q, result) {
 }
 export function clearRouteCache() { cache.clear(); }
 export async function fetchRoute(q, providerFetch = fetch) {
-  q = { ...q, mode: travelMode(q.mode) };
   const existing = cachedRoute(q);
   if (existing) return existing;
   const key = routeKey(q);

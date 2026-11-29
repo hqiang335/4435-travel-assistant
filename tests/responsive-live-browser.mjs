@@ -1,3 +1,4 @@
+import {openBrowserTestTrip} from './fixtures/chengdu-starter.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE_PATH||'playwright');
@@ -7,7 +8,7 @@ try{
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'zh-CN',serviceWorkers:'block'}),p=await context.newPage(),calls=[],errors=[],answers=[];
  p.setDefaultTimeout(60000);p.on('pageerror',e=>errors.push(e.message));
  p.on('response',async r=>{if(/\/api\/(places\/detail|routes)\?/.test(r.url())){try{const d=await r.json();calls.push({url:new URL(r.url()).pathname,query:new URL(r.url()).search,status:r.status(),data:d});}catch{/* interrupted response */}}});
- await p.goto(base);await p.getByRole('button',{name:'试试成都两日慢游'}).click();await p.getByRole('button',{name:'创建这份行程'}).click();await p.locator('.app-shell').waitFor();
+ await p.goto(base);await openBrowserTestTrip(p);await p.locator('.app-shell').waitFor();
  await p.waitForFunction(()=>document.querySelector('#map-status')?.textContent.includes('底图与路线'),{},{timeout:60000});
  const trip=await p.evaluate(()=>{const lib=JSON.parse(localStorage.getItem('manxing-trips-v2'));return lib.trips[lib.active_id];});
  assert.equal(trip.route_source,'amap');assert.equal(trip.activities.length,7);assert.equal(trip.activities.filter(a=>a.parent_activity_id).length,2);assert.deepEqual(trip.paid,[]);

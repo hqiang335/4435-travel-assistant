@@ -34,7 +34,7 @@ const dir='docs/verification/e03/entry';
   await p.getByRole('button',{name:'更多操作',exact:true}).click();await p.getByRole('button',{name:'新建行程',exact:true}).click();await create('杭州');
   await p.getByRole('button',{name:'切换行程',exact:true}).click();await p.locator(`[data-action=open-trip][data-id="${before.id}"]`).click();
   assert.equal((await saved()).activities[1].travel_mode,'driving');checks.push('switch retains transport');
-  await p.getByRole('button',{name:'更多操作',exact:true}).click();await p.locator('.more-tools summary').click();await p.getByRole('button',{name:'打开成都样例',exact:true}).click();await p.getByRole('button',{name:'打开演示样例',exact:true}).click();
+  await p.evaluate(async()=>{const {initial}=await import('/demo/trip.js');const {writeSavedTrip}=await import('/demo/trip-store.js');writeSavedTrip(localStorage,initial(),null);});await p.reload();
   await p.locator('.sample-banner').waitFor();const sample=await saved();await shot('04-explicit-sample');
   await p.locator('[data-action=convert-sample]').click();
   await p.waitForFunction(()=>document.querySelector('[name="place-station"]')?.value?.startsWith('B'),null,{timeout:65000});

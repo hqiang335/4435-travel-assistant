@@ -103,7 +103,7 @@ test('writer receives relevant task conditions and no raw sources or research lo
 const stringValue=value=>typeof value==='string'?value:JSON.stringify(value);
 
 test('versioned skills cover target-shop routing and natural synthesis without output quotas',()=>{
-  assert.equal(skillVersion,'travel-skills/1.13.3');
+  assert.equal(skillVersion,'travel-skills/1.14.0');
   assert.match(skills.dining_choice,/JSON.*index/s);
   assert.match(skills.coordinator,/anchor必须是该门店完整名称/);
   assert.match(skills.researcher,/不规定字数、句数、段数或推荐数量/);

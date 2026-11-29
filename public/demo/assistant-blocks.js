@@ -1,3 +1,4 @@
+import {placeShelf,shelfNames} from './day-shortlists.js';
 import {activityLabels} from './trip-groups.js';
 export const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const e=escapeHTML;
@@ -88,6 +89,7 @@ export function safeMarkdown(text,sources=[]) {
   return output.join('');
 }
 function placeCard(p) {
+  const shelf=placeShelf(p);
   const metrics=[p.rating!=null?'★ '+p.rating:null,p.average_spend!=null?'参考人均 ¥'+p.average_spend:null,p.relation?.label].filter(Boolean);
   const photos=(p.photos||[]).filter(x=>safeUrl(x.url)).slice(0,2);
   return `<section class="assistant-place" data-card-poi="${e(p.provider_id)}"><div class="assistant-card-title"><h3>${e(p.name)}</h3><span>${e({restaurant:'正餐',tea:'茶馆',cafe:'咖啡',visit:'逛逛',hotel:'住宿'}[p.kind]||'地点')}</span></div>
@@ -96,7 +98,7 @@ function placeCard(p) {
     ${p.tags?'<p class="assistant-special"><b>'+(['restaurant','food'].includes(p.kind)?'菜品线索':'地点标签')+'</b> '+e(p.tags.split(/[;,，、]/).slice(0,5).join(' · '))+'</p>':''}
     ${p.opening_today?'<p class="assistant-hours">今日 '+e(p.opening_today)+'</p>':p.opening_hours?'<p class="assistant-hours">营业 '+e(p.opening_hours)+'</p>':''}
     ${photos.length?'<div class="assistant-photos">'+photos.map(x=>`<img src="${e(x.url)}" alt="${e(p.name)}照片" referrerpolicy="no-referrer">`).join('')+'</div>':''}
-    <div class="assistant-card-actions"><button data-assistant-map="${e(p.provider_id)}">看地图 ↗</button><button data-assistant-route="${e(p.provider_id)}">怎么去</button><button data-assistant-add="${e(p.provider_id)}">排入行程</button></div></section>`;
+    <div class="assistant-card-actions"><button data-assistant-map="${e(p.provider_id)}">看地图 ↗</button><button data-assistant-route="${e(p.provider_id)}">怎么去</button><button data-assistant-add="${e(p.provider_id)}">排入行程</button>${shelf?'<button data-assistant-shelf="'+e(p.provider_id)+'" data-kind="'+shelf+'">存入'+shelfNames[shelf]+'备选</button>':''}</div></section>`;
 }
 function supplierAdvice(block) {
   const label={meituan:'美团',flyai:'飞猪'}[block.provider]||'旅行平台';
@@ -161,8 +163,16 @@ export function renderBlocks(message) {
     else if(block.type==='route')html+=routeCard(block,message.id);
     else if(block.type==='proposal') {
       const p=block.proposal;
-      const rows=items=>{const labels=activityLabels(items);return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+e(labels.get(a.id))+'</span>'+e(a.name)+' <small>'+e(a.time)+'</small></li>').join('');};
-      html+=`<section class="assistant-proposal"><h3>DAY ${p.day} · 调整预览</h3><p>${e(p.summary)}</p><div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">${rows(p.before)}</ol></div><div><small>建议</small><ol class="proposal-stops">${rows(p.after)}</ol></div></div><p class="assistant-metrics">${e(p.comparison)}</p><p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled data-previously-accepted':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button></section>`;
+      const rows=items=>{const labels=activityLabels(items);return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+e(labels.get(a.id))+'</span>'+e(a.name)+' <small>'+e(a.time)+'</small>'+(a.leg?'<small>'+e(a.leg.label)+' · '+(a.leg.minutes==null?'耗时待定':e(a.leg.minutes)+' 分钟')+'</small>':'')+'</li>').join('');};
+      const transport=p.operation==='transport';
+      const legs=p.after.filter(a=>a.leg);
+      const content=transport?'<ol class="proposal-transport">'+legs.map(({name,leg})=>{
+        const alternatives=leg.compared.filter(c=>c.mode!==leg.mode).map(c=>c.minutes!=null?c.label+'约 '+c.minutes+' 分钟':c.status==='departure_unknown'?'出发时间待定，公共交通尚未比较':c.label+'暂无耗时');
+        const detail=[leg.note,...alternatives].filter(Boolean).join('，');
+        return '<li><strong>'+e(leg.from)+' → '+e(name)+'</strong><span>'+e(leg.label)+'约 '+e(leg.minutes)+' 分钟'+(leg.lines.length?' · '+e(leg.lines.join(' → ')):'')+'</span>'+(detail?'<small>'+e(detail)+'</small>':'')+'</li>';
+      }).join('')+'</ol>':`<div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">${rows(p.before)}</ol></div><div><small>建议</small><ol class="proposal-stops">${rows(p.after)}</ol></div></div>`;
+      const driving=legs.some(a=>a.leg.mode==='driving'||a.leg.compared.some(c=>c.mode==='driving'&&c.minutes!=null));
+      html+=`<section class="assistant-proposal"><h3>DAY ${p.day} · ${transport?'交通安排':'调整预览'}</h3><p>${e(p.summary)}</p>${content}<p class="assistant-metrics">${e(p.comparison)}</p>${driving?'<small>驾车按查询时路况估算，打车另留接驾时间。</small>':''}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled data-previously-accepted':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button></section>`;
     }
   }
   if(!message.blocks?.length&&message.recommendations?.length) html+=message.recommendations.map(placeCard).join('');

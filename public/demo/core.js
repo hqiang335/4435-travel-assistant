@@ -4,10 +4,11 @@ import { route } from './routes.js';
 export { route };
 import { clone, initial, isTrip, dayNumbers } from './trip.js';
 import { livePlace } from './places-client.js';
+import {validVisitDuration} from './day-shortlists.js';
 export { places, clone, initial, isTrip, dayNumbers };
 export { createTrip, migrateTrip, placeReference } from './trip.js';
 export function place(id, state) {
-    const ref = state?.place_refs?.[id] || places.find(p => p.id === id);
+    const ref = state?.place_refs ? state.place_refs[id] : places.find(p => p.id === id);
     if (!ref)
         return null;
     const live = livePlace(id);
@@ -37,6 +38,9 @@ export function schedule(state, day) {
             uncertaintyReason = '';
         }
         end = start === null ? null : start + a.duration;
+        if (a.visit_kind==='meal' && a.duration===0) {
+            end=null; unknown=true; uncertaintyReason='用餐时长待定';
+        }
         return { ...a, start, end, arrival, conflict, leg, uncertain, uncertainty_reason: reason };
     });
 }
@@ -46,7 +50,7 @@ export function validate(next, base, protect = true) {
         return ['行程字段无效'];
     const ids = new Set();
     for (const a of next.activities) {
-        if (!a || typeof a.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(a.id) || ids.has(a.id) || !place(a.place, next) || !dayNumbers(next).includes(a.day) || !Number.isInteger(a.duration) || a.duration < 15 || a.duration > 1439 || (a.locked && (!Number.isInteger(a.fixed) || a.fixed < 0 || a.fixed > 1439)) || (a.done && (!Number.isInteger(a.start) || a.start < 0 || a.start > 1439)))
+        if (!a || typeof a.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(a.id) || ids.has(a.id) || !place(a.place, next) || !dayNumbers(next).includes(a.day) || !validVisitDuration(a) || (a.locked && (!Number.isInteger(a.fixed) || a.fixed < 0 || a.fixed > 1439)) || (a.done && (!Number.isInteger(a.start) || a.start < 0 || a.start > 1439)))
             errors.push('行程字段无效');
         if (a)
             ids.add(a.id);
@@ -87,7 +91,7 @@ export function validate(next, base, protect = true) {
 }
 export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.amount / (c.scope === 'group' ? state.party : 1), 0); let estimated = 0, transport = 0, unknown = 0; for (const a of state.activities) {
     const p = place(a.place, state);
-    if (p.kind === '酒店')
+    if (p.kind === '酒店' || a.visit_kind==='stay')
         continue;
     if (p.cost === null)
         unknown++;

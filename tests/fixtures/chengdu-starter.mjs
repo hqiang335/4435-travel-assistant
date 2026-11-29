@@ -1,7 +1,6 @@
-import {createTrip, placeReference} from './trip.js';
-import {newId} from './id.js';
-import {fetchPlace} from './places-client.js';
-import {insertActivity} from './trip-groups.js';
+import {createTrip, placeReference} from '../../public/demo/trip.js';
+import {newId} from '../../public/demo/id.js';
+import {insertActivity} from '../../public/demo/trip-groups.js';
 
 // Only identities and suggested stays are curated here. Details and travel times
 // come from the provider on creation; nothing is presented as a booked activity.
@@ -14,7 +13,7 @@ export const chengduStops = [
   {id:'B0FFGHAK5B', name:'方所', day:2, minutes:60, parent:'B0FFF6X49V'},
   {id:'B001C00869', name:'大慈寺', day:2, minutes:45},
 ];
-export async function createChengduStarter(startDate, {signal, progress=()=>{}, getPlace=fetchPlace}={}) {
+export async function createChengduStarter(startDate, {signal, progress=()=>{}, getPlace}) {
   const endDate=new Date(Date.parse(startDate)+86400000).toISOString().slice(0,10);
   const trip=createTrip({city:'成都',startDate,endDate,title:'成都 · 两日慢游',dayStart:600});
   const records={};
@@ -31,4 +30,15 @@ export async function createChengduStarter(startDate, {signal, progress=()=>{}, 
   signal?.throwIfAborted();
   trip.favorites=Object.keys(trip.place_refs);
   return trip;
+}
+
+export async function openBrowserTestTrip(page, records) {
+  const trip=await createChengduStarter('2026-11-20',{getPlace:async(city,id)=>records
+    ? {place:records[id]}
+    : page.evaluate(async([city,id])=>(await import('/demo/places-client.js')).fetchPlace(city,id),[city,id])});
+  await page.evaluate(async trip=>{
+    const {writeSavedTrip}=await import('/demo/trip-store.js');
+    writeSavedTrip(localStorage,trip,null);
+  },trip);
+  await page.reload();
 }

@@ -1,5 +1,6 @@
 import { changeDiagramCamera, createDiagramCamera, keepDiagramSelectionVisible, renderDiagram } from './diagram-map.js';
-import {activityLabels} from './trip-groups.js';
+import {dayMapPlaces} from './day-shortlists.js';
+import {itineraryPin,clearPinCaption,separatePins,pinLeader} from './itinerary-map-pin.js';
 
 let lastTrip = null, exploreMarker = null, exploreRecord = null;
 let nearbyMarkers = [], suggestionOrigin = null, pendingSuggestions = null, suggestionIds=new Set();
@@ -93,7 +94,7 @@ function showDiagram(reason, followSelection = true) {
     diagramSelection = view.selected;
     diagramReason = reason;
     renderDiagram(host, view, camera, onPick);
-    const labels = { offline: '示意地图 · 离线查看', error: '高德暂不可用 · 示意地图' };
+    const labels = { sample:'示例地点 · 行程顺序示意图', offline: '示意地图 · 离线查看', error: '高德暂不可用 · 示意地图' };
     updateStatus('diagram', camera.showPosition ? '示意地图 · 蓝点为示例位置' : labels[reason] || '示意地图 · 虚线仅表示游览顺序');
     host.closest('.map-page').dataset.diagramReason = reason;
 }
@@ -140,8 +141,17 @@ function locationOf(p) {
     const info = details.get(p.id);
     if (info)
         return info.location;
-    const anchor = p.id === 'coffee' ? details.get('park') : p.id === 'lunch' ? details.get('museum') : p.id === 'hotel' ? details.get('chunxi') : null;
-    return anchor?.location || null;
+    return null;
+}
+let displayedPins=[], blankTimer, pinHit=0;
+function handlePinHit(){pinHit=Date.now();clearTimeout(blankTimer);}
+
+function spreadPinsOnMap() {
+    if(!map?.lngLatToContainer||!window.AMap.Pixel)return;
+    const points=displayedPins.map(({loc})=>{const pixel=map.lngLatToContainer(loc);return [pixel.getX(),pixel.getY()];});
+    separatePins(points).forEach(([dx,dy],i)=>{
+        const {marker,pin}=displayedPins[i];marker.setOffset?.(new window.AMap.Pixel(dx,dy));pinLeader(pin,dx,dy);
+    });
 }
 function sync() {
     if (!map || !view)
@@ -149,27 +159,20 @@ function sync() {
     const { rows, places, selected, day } = view;
     for (const marker of markers)
         map.remove(marker);
-    markers = [];
+    markers = [];displayedPins=[];
     for (const line of lines) map.remove(line);
     lines = [];
-    const coords = [];
-    const labels=activityLabels(rows);
-    for (let i = 0; i < rows.length; i++) {
-        const a = rows[i], p = places.find(p => p.id === a.place), loc = locationOf(p);
-        if (!loc)
-            continue;
-        coords.push(loc);
-        const button = document.createElement('button');
-        button.className = 'map-pin' + (a.id === selected ? ' active' : '') + (!p.providerId ? ' simulated' : '')+(a.parent_activity_id?' child-pin':'');
-        button.textContent = labels.get(a.id);
-        button.setAttribute('aria-label', '地图地点 ' + labels.get(a.id) + ' ' + p.name);
-        button.setAttribute('aria-pressed', String(a.id === selected));
-        button.onclick = e => { e.stopPropagation(); onPick?.(a.id); };
-        const offsets = { tea: [-22, 0], park: [12, 0], coffee: [50, -6], lunch: [-28, 6], museum: [18, -6] };
-        const off = offsets[p.id] || [0, 0];
-        const marker = new window.AMap.Marker({ position: loc, content: button, offset: new window.AMap.Pixel(...off), anchor: 'bottom-center', zIndex: a.id === selected ? 200 : 100, title: p.name });
-        map.add(marker);
-        markers.push(marker);
+    const coords = rows.map(a=>locationOf(places.find(p=>p.id===a.place)));
+    const items=dayMapPlaces(view), visible=[];
+    for(const item of items){
+      const loc=locationOf(item.place);if(!loc)continue;
+      const pin=itineraryPin(item,selected,onPick,false,view.onCandidate);
+      pin.addEventListener('pointerdown',handlePinHit);
+      pin.addEventListener('click',handlePinHit,true);
+      pin.addEventListener('dblclick',e=>{e.stopPropagation();e.preventDefault();handlePinHit();});
+      const marker=new window.AMap.Marker({position:loc,content:pin,anchor:'center',bubble:false,
+        zIndex:item.visits.some(a=>a.id===selected)?200:item.visits.length?110:100,title:item.place.name});
+      map.add(marker);markers.push(marker);visible.push(item.id);displayedPins.push({marker,pin,loc});
     }
     const draw = (path, dashed, mode) => {
         const stroke = dashed ? {
@@ -182,7 +185,7 @@ function sync() {
         const line = new window.AMap.Polyline({ path, ...stroke, lineCap: 'round', lineJoin: 'round' });
         lines.push(line); map.add(line);
     };
-    if (view.routeSource === 'fixture') { if (coords.length > 1) draw(coords, true); }
+    if (view.routeSource === 'fixture') { for(let i=1;i<coords.length;i++)if(coords[i-1]&&coords[i])draw([coords[i-1],coords[i]],true); }
     else for (let i = 1; i < rows.length; i++) {
         const leg = rows[i].leg;
         if (leg?.minutes !== null && leg?.polylines?.length) {
@@ -204,7 +207,7 @@ function sync() {
             if (from && to) draw([from, to], true);
         }
     }
-    const fitKey = day + ':' + rows.map(a => a.id).join(',') + ':' + JSON.stringify(view.padding);
+    const fitKey = day + ':' + rows.map(a => a.id).join(',') + ':' + visible.join(',') + ':' + JSON.stringify(view.padding);
     const padding = view.padding || [65, 45, 115, 45], fitted = fitKey !== lastFit;
     if (fitted && markers.length) {
         if (!view.preserveViewport && !exploreRecord) map.setFitView(markers, false, padding, 16);
@@ -221,11 +224,11 @@ function sync() {
         }
     }
     selection = selected;
-    const missing = rows.filter(a => { const p = places.find(p => p.id === a.place); return p?.providerId && !locationOf(p); }).length;
+    const missing = items.length-visible.length;
     const real = view.routeSource !== 'fixture' && rows.some(a => a.leg?.polylines?.length);
     updateStatus(missing ? 'partial' : 'ready', missing ? `高德底图 · ${missing} 个地点位置待加载` : real ? '高德底图与路线 · 到达时间为预计值' : '高德底图 · 虚线仅表示顺序，交通待核验');
     requestAnimationFrame(() => {
-        map?.resize?.();
+        map?.resize?.();spreadPinsOnMap();
         // Late itinerary hydration must not move the camera away from the route
         // that the user has just opened from chat.
         if(chatRouteOverlays.length)map.setFitView(chatRouteOverlays,false,[90,55,200,55],16);
@@ -239,6 +242,10 @@ export async function attachMap(host, data, pick) {
     if (!navigator.onLine) {
         showDiagram('offline');
         return;
+    }
+    const pins=dayMapPlaces(data);
+    if(pins.length && pins.every(item=>!item.place.providerId&&!locationOf(item.place))){
+        showDiagram('sample');return;
     }
     if (noMapConfig) {
         showDiagram('unconfigured');
@@ -286,24 +293,25 @@ export async function attachMap(host, data, pick) {
         const centers = { '成都': [104.065, 30.657], '杭州': [120.155, 30.274], '南京': [118.797, 32.06] };
         lastTrip = active.tripId;
         map = new AMap.Map(canvas, { viewMode: '2D', zoom: centers[active.city] ? 12 : 4, center: centers[active.city] || [104, 35], resizeEnable: true, showIndoorMap: false, isHotspot:true });
-        let blankTimer, lastHotspot = 0;
+        let lastHotspot = 0;
         const hotspot = e => {
             const id = e?.id || e?.poi?.id || e?.poiId;
-            if (!id) return false;
+            if (!id || Date.now()-pinHit<420) return false;
             clearTimeout(blankTimer); lastHotspot = Date.now();
             view?.onPoi?.(id, e?.name || e?.poi?.name);
             return true;
         };
+        map.on?.('zoomend',spreadPinsOnMap);
         map.on?.('hotspotclick', hotspot);
         map.on?.('click', event => {
-            if (Date.now()-lastHotspot < 320 || hotspot(event)) return;
+            if (Date.now()-pinHit<420 || Date.now()-lastHotspot < 320 || hotspot(event)) return;
             clearTimeout(blankTimer);
             // A hotspot event may arrive after the generic map click.
-            blankTimer = setTimeout(()=>{clearFocusedMapPlace();view?.onBlank?.();},180);
+            blankTimer = setTimeout(()=>{if(Date.now()-pinHit>=420){clearPinCaption();clearFocusedMapPlace();view?.onBlank?.();}},180);
         });
         if (exploreRecord) focusMapPlace(exploreRecord,true);
         if (active.city === '成都')
-            await resolvePlaces(active.places.filter(p => !p.id.startsWith('amap-')));
+            await resolvePlaces(active.places.filter(p => p.providerId&&!p.id.startsWith('amap-')));
         sync();
         if (exploreRecord && exploreRecord.city.replace(/市$/, '')===active.city.replace(/市$/,'')) focusMapPlace(exploreRecord,true);
         if(pendingSuggestions){const {places,origin}=pendingSuggestions;pendingSuggestions=null;markChatPlaces(places,origin);}

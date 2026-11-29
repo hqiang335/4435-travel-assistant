@@ -115,10 +115,10 @@ try {
   checks.push('改期、区域内排序、记账逐步撤销，刷新后逐项重做，表单保留原生快捷键');
 
   await by(p, '地图').click();
-  await p.locator('.map-sheet .timeline').waitFor();
+  await p.locator('#map-host [data-activity]').first().waitFor();
   await p.keyboard.press('Meta+z'); await expectTrip(p, sorted, ++v);
   await p.keyboard.press('Control+z'); await expectTrip(p, dated, ++v);
-  const mapOrder = () => p.locator('.map-sheet .timeline [data-card]').evaluateAll(cards => cards.map(c => c.dataset.card));
+  const mapOrder = () => p.locator('#map-host [data-activity]').evaluateAll(pins => pins.map(p => p.dataset.activity));
   assert.deepEqual(await mapOrder(), ['P', 'X', 'Y', 'M']);
   await p.keyboard.press('Meta+Shift+z'); await expectTrip(p, sorted, ++v);
   assert.deepEqual(await mapOrder(), ['P', 'Y', 'X', 'M']);

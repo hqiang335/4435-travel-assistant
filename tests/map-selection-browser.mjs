@@ -1,3 +1,4 @@
+import {openBrowserTestTrip} from './fixtures/chengdu-starter.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE_PATH||'playwright');
@@ -18,7 +19,7 @@ try{
  await p.route('**/api/map-config',route=>route.fulfill({json:{enabled:true,key:'test',serviceHost:'/_AMapService'}}));
  await p.route('**/api/places/detail?*',async route=>{requested++;if(slow)await new Promise(r=>setTimeout(r,1000));await route.fulfill({json:{ok:true,place:records[new URL(route.request().url()).searchParams.get('id')]}});});
  await p.route('**/api/routes?*',route=>route.fulfill({json:{ok:false,message:'Selection test does not query routes'}}));
- await p.goto(base);await p.getByRole('button',{name:'试试成都两日慢游'}).click();await p.getByRole('button',{name:'创建这份行程'}).click();
+ await p.goto(base);await openBrowserTestTrip(p,records);
  await p.waitForFunction(()=>window.testMap&&document.querySelector('.map-pin'));await p.waitForTimeout(300);
  await p.evaluate(()=>window.testMap.events.hotspotclick({id:'B0FFH4YYGC'}));await p.locator('[data-temporary-poi]').waitFor();await p.locator('#modal.map-guide[open]').waitFor();
  const pins=await p.locator('.map-pin').count();await p.getByRole('button',{name:'关闭弹窗',exact:true}).click();await p.locator('#modal').waitFor({state:'hidden'});

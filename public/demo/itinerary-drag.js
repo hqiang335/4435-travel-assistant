@@ -21,11 +21,12 @@ function cardPositions(list) {
   return positions;
 }
 
-export function installItineraryDrag(root, { context, onDrop, onStep, onFinish }) {
+export function installItineraryDrag(root, { context, onDrop, onStep, onFinish, returnKind, onReturn }) {
   let gesture = null, suppressClick = false;
   const reflows = new Set();
 
   function clean(g) {
+    g.returnPanel?.classList.remove('shelf-return-hover');
     clearTimeout(g.hold);
     cancelAnimationFrame(g.frame);
     if (g.capture.hasPointerCapture(g.pointer)) g.capture.releasePointerCapture(g.pointer);
@@ -112,6 +113,10 @@ export function installItineraryDrag(root, { context, onDrop, onStep, onFinish }
 
     const bounds = g.scope.getBoundingClientRect(), gutter = g.scope === g.list ? 24 : 0;
     g.inside = inFrame && g.x >= bounds.left && g.x <= bounds.right && g.y >= bounds.top - gutter && g.y <= bounds.bottom + gutter;
+    const panel = g.kind ? root.querySelector('[data-shelf="'+g.kind+'"]') : null;
+    const target = panel?.getBoundingClientRect();
+    g.returning = !!target && g.x >= target.left && g.x <= target.right && g.y >= target.top && g.y <= target.bottom;
+    if(panel){g.returnPanel=panel;panel.classList.toggle('shelf-return-hover',g.returning);}
     const dy = g.carry + g.y - g.startY + g.scroller.scrollTop - g.initialScroll;
     let to = g.to;
     while (to + 1 < g.stops.length && dy > (g.stops[to] + g.stops[to + 1]) / 2 + 3) to++;
@@ -172,6 +177,12 @@ export function installItineraryDrag(root, { context, onDrop, onStep, onFinish }
     if (g.phase === 'armed') { clean(g); return; }
     if (g.phase !== 'dragging') return;
     draw(g);
+    if(!cancel && g.returning && onReturn){
+      const {id,token}=g;
+      g.phase='landing';clean(g);
+      await onReturn(id,token);
+      return;
+    }
     const to = cancel || !g.inside ? g.from : g.to;
     const landing = land(g, to);
     if (to !== g.from) {
@@ -200,7 +211,7 @@ export function installItineraryDrag(root, { context, onDrop, onStep, onFinish }
     const unit = card.closest('[data-sort-unit]');
     const touchSurface = event.pointerType === 'touch' && !event.target.closest('.time-column');
     const g = gesture = { phase:'armed', card, unit, scope:unit.parentElement, list:card.closest('.timeline'), capture:card,
-      id:card.dataset.card, pointer:event.pointerId, startX:event.clientX, startY:event.clientY, x:event.clientX, y:event.clientY, touchSurface, token };
+      id:card.dataset.card, kind:returnKind?.(card.dataset.card), pointer:event.pointerId, startX:event.clientX, startY:event.clientY, x:event.clientX, y:event.clientY, touchSurface, token };
     if (touchSurface) g.hold = setTimeout(() => lift(g), 220);
   });
 

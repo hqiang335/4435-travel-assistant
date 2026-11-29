@@ -15,6 +15,8 @@ function read(storage) {
 export function openLibrary(storage) {
   const library = read(storage);
   if (!Object.keys(library.trips).length) {
+    // An intentionally empty library has already completed legacy migration.
+    if (storage.getItem(LIBRARY_KEY) !== null) return { state: null, undo: null };
     const raw = storage.getItem(LEGACY_KEY);
     if (!raw) return { state: null, undo: null };
     const state = migrateTrip(JSON.parse(raw));
@@ -89,7 +91,7 @@ export function writeSavedTrip(storage, state, versionOrLegacyUndo, expectedVers
   if (!isTrip(state)) throw Error('行程字段无效，未覆盖已保存资料');
   const lib = read(storage), previous = lib.trips[state.id];
   if ((previous && previous.version !== expectedVersion) || (!previous && expectedVersion !== null)) throw Error('VERSION_CONFLICT');
-  if (!previous && Object.keys(lib.trips).length >= 20) throw Error('此设备已有 20 份行程，请先导出备份');
+  if (!previous && Object.keys(lib.trips).length >= 20) throw Error('此浏览器已保存 20 份行程，可在「我的行程」中删除不再需要的行程。');
   const history = previous ? historyFor(lib, previous) : { past: [], future: [] };
   if (previous) {
     const step = stepBetween(state, previous);
@@ -105,6 +107,23 @@ export function writeSavedTrip(storage, state, versionOrLegacyUndo, expectedVers
 }
 function withLibraryLock(write) {
   return globalThis.navigator?.locks ? navigator.locks.request('manxing-trip-library', async () => write()) : write();
+}
+export function deleteSavedTrips(storage, targets) {
+  return withLibraryLock(() => {
+    const lib = read(storage);
+    // Validate every displayed version before writing any part of the batch.
+    for (const {id, version} of targets) {
+      if (!Object.hasOwn(lib.trips, id) || lib.trips[id].version !== version) throw Error('VERSION_CONFLICT');
+    }
+    for (const {id} of targets) {
+      delete lib.trips[id];
+      delete lib.undos[id];
+      if (lib.histories) delete lib.histories[id];
+    }
+    if (!Object.hasOwn(lib.trips, lib.active_id)) lib.active_id = Object.keys(lib.trips).at(-1) ?? null;
+    storage.setItem(LIBRARY_KEY, JSON.stringify(lib));
+    return lib.active_id;
+  });
 }
 export async function writeSavedTripCoordinated(storage, state, versionOrLegacyUndo, expectedVersion = versionOrLegacyUndo) {
   const next = clone(state);

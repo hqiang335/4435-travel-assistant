@@ -213,13 +213,16 @@ try {
   checks.push('取消手势和与固定时刻冲突的排序保留原版本');
   await q.locator('[data-action=day][data-id="1"]').click();
   await byName(q,'地图').click();
-  if(!await q.locator('.map-sheet .timeline').count()) await q.locator('.grab-area').click();
-  await q.locator('.map-sheet .timeline').waitFor();
+  assert.equal(await q.locator('.map-sheet').count(),0);
+  await byName(q,'今日').click();
   await drag(q,'X','Y','after'); await waitOrder(q,'A,B,P,Y,X');
+  await byName(q,'地图').click();
+  await q.locator('#map-host [data-activity="Y"]').waitFor();
+  assert.equal(await q.locator('#map-host [data-activity="Y"]').getAttribute('aria-label').then(s=>s.includes('3.1')),true);
   await byName(q,'修改行程日期').click();
   assert.equal(await q.getByLabel('出发日期').inputValue(),'2026-12-31');
   await byName(q,'取消').click(); await q.locator('#modal').waitFor({state:'hidden'});
-  checks.push('地图面板支持同样的排序与改期入口');
+  checks.push('今日排序同步到全幅地图，地图可直接改期');
 
   // Two live tabs share the same local library.
   await byName(q,'修改行程日期').click();
@@ -233,7 +236,7 @@ try {
   const shared=new URL(base);shared.hash='plan='+encodeURIComponent(Buffer.from(JSON.stringify(await stored(q))).toString('base64'));
   const snapshot = await desk.context.newPage();
   await snapshot.goto(shared.href); await byName(snapshot,'今日').click(); await snapshot.locator('.read-only').waitFor();
-  assert.equal(await snapshot.locator('[data-reorder-handle],[data-action=trip-dates]').count(),0);
+  assert.equal(await snapshot.locator('[data-reorder-handle],[data-shelf-handle],[data-action=shelf-pick],[data-action=shelf-gap],[data-action=trip-dates]').count(),0);
   checks.push('只读分享中没有改期与拖动入口');
   await desk.context.close();
 

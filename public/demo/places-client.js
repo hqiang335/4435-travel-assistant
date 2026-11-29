@@ -52,8 +52,8 @@ async function call(path, params, signal, priority = 'normal') {
     return data;
   }
 }
-export async function searchPlaces(city, query, signal) {
-  const result = await call('/api/places/search', { city, q: query }, signal);
+export async function searchPlaces(city, query, signal, kind) {
+  const result = await call('/api/places/search', { city, q: query, ...(kind?{kind}:{}) }, signal);
   if (!Array.isArray(result.candidates)) throw Error('地点结果无法读取，请重新查询');
   result.candidates.forEach(rememberPlace);
   return result;

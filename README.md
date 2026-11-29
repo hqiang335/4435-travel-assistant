@@ -4,20 +4,23 @@
 
 ## 2026 年 11 月 29 日整合版
 
-分支 **`integration/release-2026-11-29`** 把景点检索、多轮问答和行程编辑放进同一个可运行版本，供团队先行试用。创建分支时，`main` 的提交为 `1f8bcc3`。可按本页说明在本地体验。[本地运行](#本地运行) · [景点票务检索 #47](https://github.com/hqiang335/4435-travel-assistant/pull/47) · [游客问答 #48](https://github.com/hqiang335/4435-travel-assistant/pull/48) · [行程编辑 #49](https://github.com/hqiang335/4435-travel-assistant/pull/49)
+分支 **`integration/release-2026-11-29`** 包含景点检索、多轮问答和行程编辑。11 月 30 日更新了每日餐宿备选、本机行程管理和逐段交通安排。创建分支时，`main` 的提交为 `1f8bcc3`。[本地运行](#本地运行) · [景点票务检索 #47](https://github.com/hqiang335/4435-travel-assistant/pull/47) · [游客问答 #48](https://github.com/hqiang335/4435-travel-assistant/pull/48) · [行程编辑 #49](https://github.com/hqiang335/4435-travel-assistant/pull/49)
 
 | 想做的事 | 在这个版本里怎么试 |
 | --- | --- |
 | **连续问同一个景区** | 打开广州长隆，在同一段聊天里依次问「有什么玩的」「票价」「有几个园区」。助手沿用地点，按这一问分别给玩法建议、分园票价和主题园清单。[三轮回复与实际工具调用](docs/verification/dialogue-quality-v1/visitor-guide-nov29/景区攻略/V01.md) |
 | **按自己的情况挑玩法** | 试问「带爸爸逛半天，想少走路，只看两处」。协调器把原话、所选地点和最近对话交给检索与写作环节。玩法可取材于场馆导览、实地游记、飞猪或美团，地图用于核对地点和路线。正文挑出看点和取舍，引用可打开网页或供应商原文。[六类景区的实测](docs/verification/dialogue-quality-v1/visitor-guide-nov29/景区攻略/六类景区.md) |
 | **看懂票价适用于哪张票** | 问「普通成人白天入园多少钱」时，助手按园区、票种和适用条件核对价目，必要时读取官网图片。平台参考起价、选定日期的售价和可订状态分别取证。[66 份原网页回放](docs/verification/ticket-context-2026-11-28/README.md) |
+| **管理本机行程** | 点顶部行程名称，按出发和结束日期区分同城行程。右侧垃圾桶可删除一份，「批量管理」可勾选多份再确认。[手机列表](openspec/changes/manage-saved-trips/evidence/mobile-library.png) |
+| **把餐馆和酒店加入当天** | 在「今日」搜索门店，先放入当天备选，再拖到想去的两站之间。酒店也可以放在首站或末站。地图用虚线图标标出备选，排入后变成实线图标并接入路线。[今日页](openspec/changes/day-stays-and-dining/evidence/live-today.png) · [地图](openspec/changes/day-stays-and-dining/evidence/live-map.png) |
+| **安排各站之间怎么走** | 打开当天的助手，问「这几个地方最快的通勤方式，帮我安排下」。助手保留站序，逐段给出建议，点接受后更新日程和导航。想先比较，可以追问「按现在的站序，坐公共交通每段搭哪些线？只告诉我，不用改行程」。[成都及其他三座城市的实测](openspec/changes/plan-multimodal-day-travel/tasks.md#验收记录) |
 | **更改已有行程的日期** | 在「今日」日期栏或地图日历选择「修改行程日期」。改出发日会整体平移，保留每天的活动、时刻和支出。缩短时若会裁掉有活动或支出的日期，界面会指出具体哪一天。[改期界面](docs/verification/itinerary-manual-edit/desktop-dates.png) |
 | **直接拖动行程块** | 电脑拖卡面，手机长按卡面或拖左侧手柄。相邻卡片会让位，松手完成排序。可以整块移动景区，也可以在同一区域内换序。切到地图或刷新可核对结果，也能撤回。[7 秒拖动录屏](docs/verification/itinerary-manual-edit/reorder-demo.mp4) |
 | **连续撤销和重做** | 在「今日」右上角点左箭头退一步，点右箭头恢复一步。Windows 用 `Ctrl+Z` 和 `Ctrl+Y`，Mac 用 `⌘Z` 和 `⌘⇧Z`。每份行程保留最近 50 次修改，刷新或切换行程后可以继续。撤销后保存新的修改会清空旧的重做记录。[桌面截图](docs/verification/itinerary-history/desktop-history.png) · [手机截图](docs/verification/itinerary-history/mobile-history.png) |
 
 ### 验证结果与已知问题
 
-- **行程编辑验证。** 415 项自动化测试和生产构建通过。桌面 Chrome 和手机触屏仿真覆盖 12 组改期与拖动场景、6 组撤销与重做场景，包括连续操作、刷新读回和跨标签页保存。测试使用受控交通数据和助手提案回包，实际点击页面并读回本机存档。[改期与拖动用例](tests/itinerary-manual-edit-browser.mjs) · [撤销与重做验收记录](docs/verification/itinerary-history/checks.json)
+- **行程编辑验证。** 11 月 30 日整合版通过全部 432 项自动化测试和生产构建。桌面 Chrome 和手机触屏仿真覆盖 12 组改期与拖动场景、6 组撤销与重做场景，包括连续操作、刷新读回和跨标签页保存。这两组测试使用受控交通数据和助手提案回包。餐宿和逐段交通另有浏览器实测，核对了高德返回的门店和路线。[改期与拖动用例](tests/itinerary-manual-edit-browser.mjs) · [撤销与重做](docs/verification/itinerary-history/checks.json) · [餐宿备选](openspec/changes/day-stays-and-dining/evidence/README.md) · [逐段交通](openspec/changes/plan-multimodal-day-travel/tasks.md#验收记录)
 - **对话效果。** 随分支保留的网页实验共 26 题，新旧版各测两轮，包含追问共 108 次提交。新版基础十题两轮均为 10/10。按每题两轮达标次数计，9 题改善、15 题持平、2 题退步。54 次提交中交付正文的次数由 50 增至 54。另测六类景区攻略首问，从 1/6 提升到 6/6。[逐题结果、回复和截图](docs/verification/dialogue-quality-v1/visitor-guide-nov29/README.md)
 - **接下来要修。** 一次省力游园建议缺少坡度依据，一次轮椅咨询把第三方提供的柜台位置说得过于确定。实时余票还需要对应日期和时段的证据。新题盲测仍待前述回归稳定后开展。[预约与咨询入口的实点记录](docs/verification/dialogue-quality-v1/visitor-guide-nov29/入口核对/预约与咨询.md)
 
@@ -79,7 +82,7 @@
 
 1. 阅读本页和[本次交付记录](docs/RELEASE-2026-11-15.md)，再看 [E03 实现说明](docs/architecture/E03-IMPLEMENTED.md)及对应 OpenSpec；历史报告保留其当时版本，不代表最新状态。
 2. 工作区有未提交内容时先保留自己的改动，再更新 `main` 并建立任务分支；PR #44 继续单独处理。
-3. 打开[体验站点](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site)，从“试试成都两日慢游”创建新计划；已有用户可从“更多”进入。检查两个 DAY、`1 / 1.1` 标记和真实路线。
+3. 在当前分支启动本机工作台，点「开始一份旅行」选择城市和日期。可从顶部行程名称切换或管理已保存的行程。
 4. 在地点或 DAY 下提问，例如“大概逛多久”“简短一点”“把方所加到第 1 天”。修改类任务检查差异，再接受、刷新、撤回；查询类任务不应改行程。
 5. 试一下“历史”、偏好纠正、地图连续点选，以及“每日时间”设置／清除。遇到问题记录网址、设备、问题原文、所选 DAY／地点和截图，便于复现。
 

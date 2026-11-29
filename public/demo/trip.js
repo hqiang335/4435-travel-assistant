@@ -2,6 +2,7 @@ import { newId } from './id.js';
 import { places as fixturePlaces, legacyInitial } from './fixtures.js';
 import { isExpense } from './expenses.js';
 import {hierarchyErrors} from './trip-groups.js';
+import {placeShelf, shelfNames, validVisitDuration} from './day-shortlists.js';
 
 export const clone = value => JSON.parse(JSON.stringify(value));
 const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,96}$/.test(value) && !['__proto__', 'prototype', 'constructor'].includes(value);
@@ -40,6 +41,9 @@ export function rescheduleTrip(trip, start, end) {
   if (start === trip.days[0].date && end === trip.days.at(-1).date) return trip;
   const expenses = trip.expenses || [];
   for (const removed of trip.days.slice(dates.length)) {
+    if (removed.overnight_place || Object.values(removed.candidates || {}).some(ids=>ids.length)) {
+      throw Error(`第 ${removed.day} 天还有住宿或餐馆备选，请先调整这些选择再缩短行程。`);
+    }
     if (trip.activities.some(a => a.day === removed.day) || expenses.some(e => e.date === removed.date)) {
       throw Error(`第 ${removed.day} 天（${removed.date}）还有安排或支出，请保留这一天，或先移走相应记录。`);
     }
@@ -64,6 +68,7 @@ export function placeReference(record, city = record.city) {
     id: `amap-${record.provider_id}`, provider: 'amap', providerId: record.provider_id,
     city, coordinateSystem: 'GCJ-02', name: record.name,
     kind: '地点', emoji: '点', duration: 60, cost: null,
+    ...(placeShelf(record)?{planning_kind:placeShelf(record)}:{}),
   };
 }
 export function migrateTrip(input) {
@@ -90,12 +95,18 @@ export function isTrip(s) {
     if (!identifier(id) || p?.id !== id || !plainText(p.name) || p.city !== s.city || p.coordinateSystem !== 'GCJ-02' || !['amap', 'fixture'].includes(p.provider) || (p.providerId !== null && (typeof p.providerId !== 'string' || !/^[A-Z0-9]{5,32}$/i.test(p.providerId)))) return false;
     if (p.cost !== null && p.cost !== undefined && (!finite(p.cost) || p.cost < 0)) return false;
   }
-  const owns = id => Object.hasOwn(s.place_refs, id);
+  const owns = id => typeof id==='string' && Object.hasOwn(s.place_refs, id);
+  for (const d of s.days) {
+    if (d.overnight_place !== undefined && !owns(d.overnight_place)) return false;
+    if (d.candidates !== undefined && (!d.candidates || typeof d.candidates!=='object' || Array.isArray(d.candidates) ||
+      !Object.entries(d.candidates).every(([k,ids])=>Object.hasOwn(shelfNames,k)&&Array.isArray(ids)&&ids.length<=200&&new Set(ids).size===ids.length&&ids.every(owns)))) return false;
+  }
   if (!Array.isArray(s.favorites) || s.favorites.length > 200 || !s.favorites.every(owns) || !Array.isArray(s.activities) || s.activities.length > 80) return false;
   const ids = new Set();
   for (const a of s.activities) {
+    if (a?.route_from !== undefined && (!identifier(a.route_from) || a.route_from === a.id)) return false;
     if (a?.travel_mode !== undefined && !['auto', 'walking', 'transit', 'subway', 'driving'].includes(a.travel_mode) || a?.route_choice !== undefined && (!Number.isInteger(a.route_choice) || a.route_choice < 0 || a.route_choice > 2) || a?.planned_start !== undefined && (!minute(a.planned_start) || a.planned_start === 1440)) return false;
-    if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !Number.isInteger(a.duration) || a.duration < 15 || a.duration > 1439 || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
+    if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !validVisitDuration(a) || (a.visit_kind!==undefined&&!Object.hasOwn(shelfNames,a.visit_kind)) || (a.visit_note!==undefined&&!plainText(a.visit_note,80)) || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
     ids.add(a.id);
   }
   if(hierarchyErrors(s).length)return false;

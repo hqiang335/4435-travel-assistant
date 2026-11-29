@@ -4,6 +4,7 @@ import {newId} from './id.js';
 import {threadsFor,newThread,updateThread,migrateOldThreads,rememberUser,memoryContext,forgetMemory,deleteThread} from './assistant-memory.js';
 import {renderBlocks,revealSourceRecord,escapeHTML as e} from './assistant-blocks.js';
 import {rememberPlace,detailHeaders} from './places-client.js';
+import {rememberRoute} from './route-cache.js';
 import {readAssistantStream} from './assistant-stream.js';
 export function installTravelAssistant(hooks) {
   const bubble=document.createElement('button');bubble.type='button';bubble.className='assistant-bubble';bubble.setAttribute('aria-label','打开旅行助手');bubble.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3c1 5.5 3.5 8 9 9-5.5 1-8 3.5-9 9-1-5.5-3.5-8-9-9 5.5-1 8-3.5 9-9Z"/></svg><span class="launcher-label">旅行助手</span>';document.body.append(bubble);
@@ -157,7 +158,8 @@ export function installTravelAssistant(hooks) {
       timing.complete_ms=performance.now()-timing.started_at;
       const stored=await updateThread(threadId,t=>{
         if(t.run_id!==runId||t.memory.revision!==sentRevision)throw Error('偏好已改变，已停止旧条件的回答。请重新提问');
-        const message={id:answerId,role:'assistant',content:result.answer,blocks:result.blocks,sources:result.sources,task:result.task,steps:progress,observability:result.observability,client_timing:timing,route_evidence:result.route_evidence};
+        for(const entry of result.route_evidence || [])rememberRoute(entry.query,entry.result);
+        const message={id:answerId,role:'assistant',content:result.answer,blocks:result.blocks,sources:result.sources,task:result.task,steps:progress,observability:result.observability,client_timing:timing};
         const index=t.messages.findIndex(m=>m.id===answerId);if(index<0)t.messages.push(message);else t.messages[index]=message;
         t.evidence_session=result.evidence_session||t.evidence_session;t.status='idle';t.updated=Date.now();t.events.push({type:'completed',run_id:runId,at:Date.now()});return t;
       });
@@ -195,6 +197,13 @@ export function installTravelAssistant(hooks) {
         if(b.dataset.chatPrompt){void ask(b.dataset.chatPrompt);return;}
         if(b.hasAttribute('data-chat-retry')){void ask([...thread.messages].reverse().find(m=>m.role==='user')?.content,true);return;}
         if(b.dataset.assistantViewRoute){const block=thread.messages.find(m=>m.id===b.dataset.assistantViewRoute)?.blocks?.find(x=>x.type==='route');if(block){close();hooks.showRoute?.(block,()=>open());}return;}
+        if(b.dataset.assistantShelf){
+          if(context.readonly){hooks.toast('只读行程不能修改');return;}
+          b.disabled=true;
+          const saved=await hooks.saveCandidate(b.dataset.assistantShelf,b.dataset.kind);
+          if(saved)b.textContent='已存入当天备选';else b.disabled=false;
+          return;
+        }
         const id=b.dataset.assistantMap||b.dataset.assistantAdd||b.dataset.assistantRoute;
         if(id) {
           const places=thread.messages.flatMap(m=>(m.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places));const p=places.findLast(p=>p.provider_id===id);
