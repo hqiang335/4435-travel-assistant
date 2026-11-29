@@ -162,7 +162,7 @@ export function renderBlocks(message) {
     else if(block.type==='proposal') {
       const p=block.proposal;
       const rows=items=>{const labels=activityLabels(items);return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+e(labels.get(a.id))+'</span>'+e(a.name)+' <small>'+e(a.time)+'</small></li>').join('');};
-      html+=`<section class="assistant-proposal"><h3>DAY ${p.day} · 调整预览</h3><p>${e(p.summary)}</p><div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">${rows(p.before)}</ol></div><div><small>建议</small><ol class="proposal-stops">${rows(p.after)}</ol></div></div><p class="assistant-metrics">${e(p.comparison)}</p><p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button></section>`;
+      html+=`<section class="assistant-proposal"><h3>DAY ${p.day} · 调整预览</h3><p>${e(p.summary)}</p><div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">${rows(p.before)}</ol></div><div><small>建议</small><ol class="proposal-stops">${rows(p.after)}</ol></div></div><p class="assistant-metrics">${e(p.comparison)}</p><p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled data-previously-accepted':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button></section>`;
     }
   }
   if(!message.blocks?.length&&message.recommendations?.length) html+=message.recommendations.map(placeCard).join('');

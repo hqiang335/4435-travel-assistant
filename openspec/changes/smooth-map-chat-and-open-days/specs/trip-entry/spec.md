@@ -31,3 +31,18 @@
 #### Scenario: Ordinary tap, scrolling and reduced motion
 - **WHEN** 用户轻点手柄、滑动浏览，或启用减少动态效果
 - **THEN** 轻点不打开排序菜单，普通滑动滚动列表，减少动态效果时可直接排序并省略装饰过渡
+
+### Requirement: Undo and redo itinerary edits in sequence
+系统 SHALL 支持按行程连续撤销、重做近 50 次已保存修改，并在今日页提供依次排列的撤销与重做按钮。
+
+#### Scenario: Restore multiple edits across sessions
+- **WHEN** 用户连续撤销改期、排序、记账或已接受的建议，然后刷新或切换行程后返回并重做
+- **THEN** 每次操作准确移动一步，以递增版本保存，地图与列表反映当前状态，空的一侧按钮禁用
+
+#### Scenario: Edit after undo
+- **WHEN** 用户撤销后提交另一项有效修改
+- **THEN** 新编辑可被撤销，原重做分支清空，取消表单、失败的写入和单纯查看不清除历史
+
+#### Scenario: Keyboard and read-only use
+- **WHEN** 用户在可编辑行程按 Ctrl+Z、Ctrl+Y 或 macOS 的 Cmd+Z、Cmd+Shift+Z
+- **THEN** 每次执行对应的一步操作，文字输入保留系统撤销，分享快照无法修改

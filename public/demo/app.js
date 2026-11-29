@@ -2,7 +2,7 @@ import {isDesktop, panelMotion, cancelMotion, animateSheet} from './ui-interacti
 import {createChengduStarter} from './starter-trip.js';
 import { attachMap, mapControl, retryMap, clearFocusedMapPlace, focusMapPlace, markChatPlaces,showChatRoute,clearChatRoute } from './map.js';
 import { clone, place as rawPlace, time, schedule, validate, costs, proposal, applyProposal, differences, isTrip, createTrip, migrateTrip, placeReference, dayNumbers } from './core.js';
-import { openLibrary, readSavedTrip, readSavedUndo, writeSavedTrip, writeSavedTripCoordinated, listSavedTrips, LIBRARY_KEY } from './trip-store.js';
+import { openLibrary, readSavedTrip, readHistoryStatus, moveTripHistory, writeSavedTrip, writeSavedTripCoordinated, listSavedTrips, LIBRARY_KEY, HISTORY_LIMIT } from './trip-store.js';
 import { placesAtPoint, searchPlaces, fetchPlace, livePlace } from './places-client.js';
 import { ensureRoutes } from './routing.js';
 import { clearRouteCache } from './route-cache.js';
@@ -30,7 +30,8 @@ let mapStopToReveal = null, preserveMapViewport = false, mapPickSequence = 0, re
 let entryMode = null, conversionDraft = null, starterController = null, modalTransition = 0;
 let assistantUI = null, itineraryDrag = null, routeRenderDeferred = false;
 
-let state, readonly = false, tab = 'plan', selected = 'a2', day = 1, undo = null, pending = null, mapFocus = false, storageOK = true, sheet = 'half', installEvent = null;
+let state, readonly = false, tab = 'plan', selected = 'a2', day = 1, pending = null, mapFocus = false, storageOK = true, sheet = 'half', installEvent = null;
+let historyStatus = { canUndo: false, canRedo: false }, historyQueue = Promise.resolve();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 try {
@@ -43,7 +44,7 @@ try {
         const loaded = openLibrary(localStorage);
         entryMode = loaded.state ? null : 'welcome';
         state = loaded.state || createTrip({ city: '成都', startDate: localToday(), endDate: localToday() });
-        undo = loaded.undo;
+        if (loaded.state) historyStatus = readHistoryStatus(localStorage, state.id);
         lastSavedVersion = loaded.state?.version ?? null;
     }
     if (!isTrip(state) || validate(state, state, false).some(x => x === '行程字段无效'))
@@ -105,7 +106,7 @@ function checkCurrentVersion() { if (readonly)
     if (latest && latest.version !== lastSavedVersion) {
         state = latest;
         lastSavedVersion = latest.version;
-        undo = readSavedUndo(localStorage, state.id);
+        historyStatus = readHistoryStatus(localStorage, state.id);
         pending = null;
         render();
         toast('行程已在另一标签页更新，请重新操作。');
@@ -152,10 +153,10 @@ async function commit(next, protect = true, landing) {
         if (state !== base || !checkCurrentVersion()) { toast('行程已改变，请重新操作。'); return false; }
         const errors = validate(next, state, protect);
         if (errors.length) { toast(errors[0]); return false; }
-        const nextUndo = { state: clone(state), expected: state.version + 1 }, accepted = { ...next, version: state.version + 1 };
-        try { await writeSavedTripCoordinated(localStorage,accepted,nextUndo,lastSavedVersion); }
+        const accepted = { ...next, version: state.version + 1 };
+        try { historyStatus = await writeSavedTripCoordinated(localStorage,accepted,lastSavedVersion); }
         catch(error){toast(error.message==='VERSION_CONFLICT'?'行程已在另一处更新，请重新操作。':'修改未保存，原行程保留。');return false;}
-        state=accepted;undo=nextUndo;lastSavedVersion=state.version;storageOK=true;return true;
+        state=accepted;lastSavedVersion=state.version;storageOK=true;return true;
     } finally {
         if (landing) await landing;
         checkingChange = false; routeRevision = ''; render();
@@ -236,10 +237,8 @@ async function saveExpense(element, form) {
             splitMode: form.get('splitMode'), participants: form.getAll('participant').map(Number), note: form.get('note'),
         });
         const next = { ...state, version: state.version + 1, expenses: [...(state.expenses || []), record] };
-        const nextUndo = { state: clone(state), expected: next.version };
-        await writeSavedTripCoordinated(localStorage, next, nextUndo, lastSavedVersion);
+        historyStatus = await writeSavedTripCoordinated(localStorage, next, lastSavedVersion);
         state = next;
-        undo = nextUndo;
         lastSavedVersion = next.version;
         storageOK = true;
         pending = null;
@@ -263,7 +262,7 @@ function viewContext() {
     const firstAdded = added[0];
     const addedPlace = firstAdded && { id: firstAdded.id, day: firstAdded.day,
         name: added.length === 1 ? placeForView(firstAdded.place)?.name || '地点' : '已选的 ' + added.length + ' 个地点' };
-    return { state, rows: schedule(state, day), day, selected, expandedStop, tab, mapFocus, sheet:isDesktop()?'expanded':sheet, undo, readonly, storageOK, routeStatus,
+    return { state, rows: schedule(state, day), day, selected, expandedStop, tab, mapFocus, sheet:isDesktop()?'expanded':sheet, ...historyStatus, readonly, storageOK, routeStatus,
         searchQuery, searchStatus, searchMessage, searchResults, addedPlace, placesFilter, sampleMode, samplePlaces: sampleMode ? samplePlaces(state.city) : [], checked: checkedPlaces, online: navigator.onLine,
         mobile: /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1,
         place: placeForView };
@@ -489,20 +488,37 @@ async function showProposal(id, minutes = 45, strategy = 'shorten') {
     const oldCost = costs(state), newCost = costs(p.next);
     modal('多留一会儿，怎么安排？', `<p class="proposal-intro"><strong>${place(activity.place).name}</strong> 多留 ${minutes} 分钟。<br>先看看变化，再决定。</p>${p.rest ? `<div class="strategy">${['shorten', 'remove'].map((value, i) => `<button type="button" class="${strategy === value ? 'active' : ''}" aria-pressed="${strategy === value}" data-action="strategy" data-id="${value}">${i ? '取消休息点' : '保留一些休息'}</button>`).join('')}</div>` : ''}<div class="summary-grid"><div>当天结束<strong>${time(before.at(-1)?.end)} → ${time(after.at(-1)?.end)}</strong></div><div>已知费用<strong>${oldCost.known === newCost.known ? '不变' : `${newCost.known > oldCost.known ? '+' : ''}¥${Math.round((newCost.known - oldCost.known) * 100) / 100}`}</strong></div></div>${p.errors.length ? `<div class="notice error" role="alert">${p.errors.map(esc).join('<br>')}</div>` : ''}<div class="change-list"><h3>这几处会改变 <span>${changed.length}</span></h3>${changed.map(({ a, b, kind }) => `<div class="diff-item"><span class="status">${kind}</span><div><strong>${place((b || a).place).name}</strong><p>${b ? `<del>${time(a?.start)}–${time(a?.end)}</del><br>${time(b.start)}–${time(b.end)} · ${b.duration} 分钟` : '从当天移除'}</p></div></div>`).join('')}</div><details class="kept"><summary>${kept.length} 项保持不变</summary>${kept.map(({ a }) => `<p>${a.locked ? icon('lock') : icon('check')} ${place(a.place).name} · ${time(a.start)}–${time(a.end)}</p>`).join('')}</details><button class="text-btn" data-action="conditions">修改额外停留时长</button><details class="kept"><summary>数据与规则说明</summary><p>基于修改 v${p.base_version}，接受前不会改变当前行程。固定预约与已完成事项受保护。</p><p>${after.some(a => a.uncertain) ? '部分交通尚未取得，时间待定。' : '交通时间为估算。'}开放时间和缺失费用仍需确认；当前为规则调整，尚未接入 AI。</p></details>`, `<button class="secondary" data-action="keep">保留原计划</button><button class="primary" data-action="accept" ${p.errors.length ? 'disabled' : ''}>接受调整</button>`);
 }
-async function performUndo() { if (!undo) {
-    toast('暂无可撤回的修改');
-    return;
-} if (undo.expected !== state.version) {
-    toast('行程已更新，不能覆盖后续修改');
-    return;
-} const next={ ...undo.state, version: state.version + 1 };let saved=false;
-    try{await writeSavedTripCoordinated(localStorage,next,null,lastSavedVersion);state=next;undo=null;lastSavedVersion=state.version;saved=true;}
-    catch(error){toast('撤回未保存，原行程保留。'+error.message);}
-    if ($('#modal').dataset.panel === 'more') showMore(moreMenuPosition());
-    else close();
-    render(); if (saved)
-    toast('已恢复上一步；这是单次撤回，行程修改号继续增加。'); }
-function help() { modal('先走完一次小旅行', `<p>可以新建不同城市和天数的行程，在“候选地点”按城市搜索高德真实地点，查看详情后手动加入某天。</p><ol class="small"><li>新建会保留旧计划，可从“更多 → 我的本机行程”切换。</li><li>旧版成都计划会迁移，并保留原本的停留、锁定和修改号。</li><li>点起止时间可直接修改；交通条可去高德导航或切换方式。修改会先重查受影响交通，预约不自动移动。</li><li>“多停留”仍是规则演示，DeepSeek 尚未接入这个页面。</li></ol><div class="notice">行程保存在当前浏览器和网址。当前仅支持撤回上一次修改，修改号不是完整历史版本。分享是一份只读快照，后续修改不自动同步；D1 云端保存尚未接通。</div>`, `<button class="primary" data-action="close">开始体验</button>`); }
+function performHistory(direction) {
+    const tripId = state.id;
+    // Rapid button presses and keyboard repeats must each start from the
+    // version successfully saved by the preceding press.
+    historyQueue = historyQueue.then(async () => {
+        if (entryMode || readonly || state.id !== tripId || !checkCurrentVersion()) return;
+        if (checkingChange) { toast('正在保存上一项修改，请稍候。'); return; }
+        const result = await moveTripHistory(localStorage, tripId, direction, lastSavedVersion);
+        if (!result || state.id !== tripId) return;
+        const menu = $('#modal').open && $('#modal').dataset.panel === 'more' ? moreMenuPosition() : null;
+        const focused = document.activeElement?.closest('.history-actions button')?.dataset.action;
+        state = result.state;
+        lastSavedVersion = state.version;
+        historyStatus = result.history;
+        pending = null;
+        proposalSequence++;
+        routeRevision = '';
+        render();
+        if (menu) showMore(menu);
+        else if (focused) {
+            const target = document.querySelector(`.history-actions [data-action="${focused}"]:enabled`) || $('.history-actions button:enabled');
+            target?.focus({ preventScroll: true });
+        }
+        toast(direction === 'undo' ? '已撤销一步' : '已重做一步');
+    }).catch(error => {
+        if (error.message === 'VERSION_CONFLICT') checkCurrentVersion();
+        else toast('操作未保存。' + error.message);
+    });
+    return historyQueue;
+}
+function help() { modal('先走完一次小旅行', `<p>可以新建不同城市和天数的行程，在“候选地点”按城市搜索高德真实地点，查看详情后手动加入某天。</p><ol class="small"><li>新建会保留旧计划，可从“更多 → 我的本机行程”切换。</li><li>旧版成都计划会迁移，并保留原本的停留、锁定和修改号。</li><li>点起止时间可直接修改；交通条可去高德导航或切换方式。修改会先重查受影响交通，预约不自动移动。</li><li>“多停留”仍是规则演示，DeepSeek 尚未接入这个页面。</li></ol><div class="notice">行程保存在当前浏览器和网址。今日页的左右箭头可逐步撤销和重做最近 ${HISTORY_LIMIT} 次修改。撤销后保存新修改，将从这一步继续。分享是一份只读快照，后续修改不自动同步；D1 云端保存尚未接通。</div>`, `<button class="primary" data-action="close">开始体验</button>`); }
 function share() {
     const snapshot = { ...state };
     delete snapshot.expenses;
@@ -634,9 +650,8 @@ if (action === 'edit')
     catch (err) {
         toast(err.message);
     }
-} if (action === 'undo') {
-    if (checkCurrentVersion())
-        performUndo();
+} if (action === 'undo' || action === 'redo') {
+    await performHistory(action);
 } if (action === 'delete') {
     const next = clone(state);
     next.activities = next.activities.filter(a => a.id !== id);
@@ -738,6 +753,18 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
     e.preventDefault();
     e.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 } });
+document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.altKey || (!event.ctrlKey && !event.metaKey)) return;
+    const key = event.key.toLowerCase();
+    const undo = key === 'z' && !event.shiftKey;
+    const redo = (key === 'z' && event.shiftKey) || (key === 'y' && event.ctrlKey && !event.metaKey && !event.shiftKey);
+    if ((!undo && !redo) || entryMode || readonly || itineraryDrag?.active) return;
+    const target = event.target, modal = $('#modal');
+    if (target.isContentEditable || target.closest?.('input, textarea, select, [role="textbox"], .travel-chat') ||
+        document.body.classList.contains('mobile-chat-open') || (modal.open && modal.dataset.panel !== 'more')) return;
+    event.preventDefault();
+    void performHistory(undo ? 'undo' : 'redo');
+});
 document.addEventListener('input', e => {
     if (e.target.closest('#expense-form')) {
         $('#modal .form-feedback').textContent = '';
@@ -918,7 +945,7 @@ window.addEventListener('storage', e => { if (e.key !== KEY || readonly || !e.ne
     if (latest && latest.version !== lastSavedVersion) {
         state = latest;
         lastSavedVersion = latest.version;
-        undo = readSavedUndo(localStorage, state.id);
+        historyStatus = readHistoryStatus(localStorage, state.id);
         pending = null;
         render();
         toast('检测到另一标签页修改；旧建议需重新生成。');
@@ -950,11 +977,10 @@ async function acceptAssistantProposal(proposal,threadId,evidence=[]) {
             const latest=readSavedTrip(localStorage,current.id),currentMemory=await updateThread(threadId,t=>t);
             if(latest.version!==current.version||currentMemory.memory.revision!==conversation.memory.revision)throw Error('行程或偏好已改变，请重新生成建议');
             const next={...result.next,accepted_proposals:[...(current.accepted_proposals||[]),proposal.id].slice(-50)};
-            const nextUndo={state:clone(current),expected:next.version};
-            writeSavedTrip(localStorage,next,nextUndo,current.version);
+            const savedHistory=writeSavedTrip(localStorage,next,current.version);
             const persisted=readSavedTrip(localStorage,current.id);if(JSON.stringify(persisted)!==JSON.stringify(next))throw Error('保存未能确认，请重新打开旅行检查');
             for(const entry of evidence||[])rememberRoute(entry.query,entry.result);
-            state=persisted;undo=nextUndo;lastSavedVersion=state.version;pending=null;day=proposal.day;routeRevision='';render();toast('已更新 DAY '+day+'，可撤回');return true;
+            state=persisted;historyStatus=savedHistory;lastSavedVersion=state.version;pending=null;day=proposal.day;routeRevision='';render();toast('已更新 DAY '+day+'，可撤回');return true;
         }catch(err){toast(err.message);return false;}
     });
 }
@@ -980,7 +1006,8 @@ function showMore(previous = null) {
       ${button('trips', '我的本机行程', icon('list') + ' 我的行程', '', '', readonly ? 'disabled' : '')}
       ${button('new', '新建行程', icon('plus') + ' 新建行程', '', '', readonly ? 'disabled' : '')}
       ${button('reset', '成都两日慢游', '成都两日慢游', '', '', readonly ? 'disabled' : '')}
-      ${button('undo', '撤回上次修改', icon('undo') + ' 撤回上次修改', '', '', !undo || readonly ? 'disabled' : '')}
+      ${button('undo', '撤回上次修改', icon('undo') + ' 撤销上一步', '', '', !historyStatus.canUndo || readonly ? 'disabled' : '')}
+      ${button('redo', '重做上次撤销', icon('redo') + ' 重做上一步', '', '', !historyStatus.canRedo || readonly ? 'disabled' : '')}
       ${button('share', '分享只读快照', icon('arrow') + ' 分享快照')}
       ${button('export', '导出行程备份', icon('wallet') + ' 导出备份')}
       ${button('install', '添加到主屏幕', icon('plus') + ' 添加到主屏幕')}
@@ -1125,7 +1152,7 @@ async function openNewTrip(next) {
     if (readonly)
         return;
     try {
-        await writeSavedTripCoordinated(localStorage, next, null, null);
+        historyStatus = await writeSavedTripCoordinated(localStorage, next, null);
     }
     catch (error) {
         toast('创建未保存：' + error.message);
@@ -1134,7 +1161,6 @@ async function openNewTrip(next) {
     state = next;
     entryMode = null;
     lastSavedVersion = next.version;
-    undo = null;
     pending = null;
     openTripView();
     sampleMode = false;
@@ -1162,11 +1188,9 @@ async function switchTrip(id) {
         const next = readSavedTrip(localStorage, id);
         if (!next)
             throw Error('未找到这份本机行程');
-        const previous = readSavedUndo(localStorage, id);
-        await writeSavedTripCoordinated(localStorage, next, previous, next.version);
+        historyStatus = await writeSavedTripCoordinated(localStorage, next, next.version);
         state = next;
         lastSavedVersion = next.version;
-        undo = previous?.expected === next.version ? previous : null;
         pending = null;
         openTripView();
         sampleMode = false;

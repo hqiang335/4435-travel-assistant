@@ -13,10 +13,11 @@
 | **看懂票价适用于哪张票** | 问「普通成人白天入园多少钱」时，助手按园区、票种和适用条件核对价目，必要时读取官网图片。平台参考起价、选定日期的售价和可订状态分别取证。[66 份原网页回放](docs/verification/ticket-context-2026-11-28/README.md) |
 | **更改已有行程的日期** | 在「今日」日期栏或地图日历选择「修改行程日期」。改出发日会整体平移，保留每天的活动、时刻和支出。缩短时若会裁掉有活动或支出的日期，界面会指出具体哪一天。[改期界面](docs/verification/itinerary-manual-edit/desktop-dates.png) |
 | **直接拖动行程块** | 电脑拖卡面，手机长按卡面或拖左侧手柄。相邻卡片会让位，松手完成排序。可以整块移动景区，也可以在同一区域内换序。切到地图或刷新可核对结果，也能撤回。[7 秒拖动录屏](docs/verification/itinerary-manual-edit/reorder-demo.mp4) |
+| **连续撤销和重做** | 在「今日」右上角点左箭头退一步，点右箭头恢复一步。Windows 用 `Ctrl+Z` 和 `Ctrl+Y`，Mac 用 `⌘Z` 和 `⌘⇧Z`。每份行程保留最近 50 次修改，刷新或切换行程后可以继续。撤销后保存新的修改会清空旧的重做记录。[桌面截图](docs/verification/itinerary-history/desktop-history.png) · [手机截图](docs/verification/itinerary-history/mobile-history.png) |
 
 ### 验证结果与已知问题
 
-- **整合后复验。** 411 项自动化测试全部通过，生产构建和 4 项相关 OpenSpec 严格校验通过。另在整合版网页重跑 12 项改期与拖动检查，覆盖刷新读回、撤回、固定时刻冲突和跨标签页保存。使用桌面 Chrome 和手机触屏仿真，交通返回由测试控制。[浏览器用例](tests/itinerary-manual-edit-browser.mjs)
+- **行程编辑验证。** 415 项自动化测试和生产构建通过。桌面 Chrome 和手机触屏仿真覆盖 12 组改期与拖动场景、6 组撤销与重做场景，包括连续操作、刷新读回和跨标签页保存。测试使用受控交通数据和助手提案回包，实际点击页面并读回本机存档。[改期与拖动用例](tests/itinerary-manual-edit-browser.mjs) · [撤销与重做验收记录](docs/verification/itinerary-history/checks.json)
 - **对话效果。** 随分支保留的网页实验共 26 题，新旧版各测两轮，包含追问共 108 次提交。新版基础十题两轮均为 10/10。按每题两轮达标次数计，9 题改善、15 题持平、2 题退步。54 次提交中交付正文的次数由 50 增至 54。另测六类景区攻略首问，从 1/6 提升到 6/6。[逐题结果、回复和截图](docs/verification/dialogue-quality-v1/visitor-guide-nov29/README.md)
 - **接下来要修。** 一次省力游园建议缺少坡度依据，一次轮椅咨询把第三方提供的柜台位置说得过于确定。实时余票还需要对应日期和时段的证据。新题盲测仍待前述回归稳定后开展。[预约与咨询入口的实点记录](docs/verification/dialogue-quality-v1/visitor-guide-nov29/入口核对/预约与咨询.md)
 

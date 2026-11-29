@@ -14,3 +14,10 @@
 - [x] 3.4 直接抓起卡片，自动腾位并平滑落位，实测手势、慢保存及取消
 
 本轮[浏览器验收记录与截图](../../../docs/verification/itinerary-manual-edit/checks.json)覆盖本机预览、桌面和触屏仿真。 [拖动实录](../../../docs/verification/itinerary-manual-edit/reorder-demo.mp4)
+
+## 4. 连续撤销与重做
+- [x] 4.1 将手动编辑、记账和接受建议接入按行程持久化的历史，兼容旧撤回记录及版本校验
+- [x] 4.2 在今日页和更多菜单配对提供撤销与重做，支持桌面快捷键并保留输入框原生操作
+- [x] 4.3 验证连续操作、刷新、分支与行程隔离，在桌面和手机视口验收并记录结果
+
+[浏览器验收记录](../../../docs/verification/itinerary-history/checks.json)覆盖六组场景，含[桌面截图](../../../docs/verification/itinerary-history/desktop-history.png)与[手机触屏仿真截图](../../../docs/verification/itinerary-history/mobile-history.png)。聊天确认使用受控提案回包和真实本机写入。另通过原改期与拖动的十二组浏览器回归、415 项自动化测试与生产构建。

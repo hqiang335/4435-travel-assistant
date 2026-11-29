@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createTrip} from '../public/demo/trip.js';
 import {planTripChange,acceptTripProposal} from '../lib/trip-planner.mjs';
+import {moveTripHistory,writeSavedTrip} from '../public/demo/trip-store.js';
 import {newThread,rememberUser,memoryContext} from '../public/demo/assistant-memory.js';
 const env={AMAP_WEB_SERVICE_KEY:'unit-signing-secret'};
 function example(){
@@ -27,6 +28,14 @@ test('signed proposal accepts once at its version; tampering, newer trip and cha
  await assert.rejects(acceptTripProposal({proposal,current:input.trip,memory_revision:1},env),/偏好已改变/);
  const changed=structuredClone(proposal);changed.next.activities[0].duration=99;
  await assert.rejects(acceptTripProposal({proposal:changed,current:input.trip,memory_revision:0},env),/提案内容已变化/);
+ const values=new Map(),storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)};
+ writeSavedTrip(storage,input.trip,null);
+ writeSavedTrip(storage,{...accepted.next,accepted_proposals:[proposal.id]},input.trip.version);
+ const undone=await moveTripHistory(storage,input.trip.id,'undo',accepted.next.version);
+ assert.deepEqual(undone.state.activities,input.trip.activities);
+ await assert.rejects(acceptTripProposal({proposal,current:undone.state,memory_revision:0},env),/行程已更新/);
+ const redone=await moveTripHistory(storage,input.trip.id,'redo',undone.state.version);
+ assert.deepEqual(redone.state.accepted_proposals,[proposal.id]);
 });
 test('a cancelled/budget-exhausted run never returns an acceptable proposal',async()=>{
  const run=runtime([]);run.check=()=>{throw Error('RUN_BUDGET');};

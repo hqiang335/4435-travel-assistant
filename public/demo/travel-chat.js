@@ -17,8 +17,19 @@ export function installTravelAssistant(hooks) {
   function restoredDraft(t){try{return sessionStorage.getItem(draftKey(t.id))??t.draft;}catch{return t.draft;}}
 
   function refresh(){
-    bubble.hidden=!hooks.getContext()||!!drawer;
+    const current=hooks.getContext();
+    bubble.hidden=!current||!!drawer;
+    if (drawer && current?.trip.id === thread?.tripId) {
+      context=current;
+      reflectAcceptedProposals();
+    }
     launcher.refresh();
+  }
+  function reflectAcceptedProposals() {
+    for (const button of drawer.querySelectorAll('[data-previously-accepted]')) {
+      const active=context.trip.accepted_proposals?.includes(button.dataset.assistantAccept);
+      button.textContent=active?'已保存到行程':'曾保存到行程';
+    }
   }
   function isolateBackground(open) {
     const app=document.getElementById('app'), mobile=open&&!isDesktop();
@@ -79,6 +90,7 @@ export function installTravelAssistant(hooks) {
       ${!historyOpen&&!thread.messages.length?`<div class="assistant-welcome"><span>${icon('sparkle')}</span><h3>一起把这趟旅行安排好</h3><p>找一家想坐下来的茶馆，或把今天的路线排得更顺。</p><div><button data-chat-prompt="帮我优化第${context.day}天的景点顺序">优化 DAY ${context.day}</button><button data-chat-prompt="宽窄巷子有哪些正餐和茶馆值得去？">找正餐和茶馆</button></div></div>`:''}
       <div class="place-chat-status" role="status">${e(busy?progress.at(-1)||'正在查询…':error)}${error&&!busy?'<button data-chat-retry>继续上一问</button>':''}</div><span class="chat-announcer" aria-live="polite"></span></div>
       <form class="place-question-form chat-compose"><input name="question" aria-label="追问" maxlength="1000" placeholder="说说你想怎么安排…" value="${e(thread.draft)}" autocomplete="off" required><button type="${busy?'button':'submit'}" class="primary" ${busy?'data-chat-stop':''}>${busy?'停止':'发送'}</button></form>`;
+    reflectAcceptedProposals();
     const sc=drawer.querySelector('.chat-scroll'),last=drawer.querySelector('.place-chat-message:last-of-type');
     sc.scrollTop=historyOpen?0:toEnd?(last&&!busy?last.offsetTop-sc.offsetTop:sc.scrollHeight):scroll;
   }
