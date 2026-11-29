@@ -90,7 +90,7 @@ export function safeMarkdown(text,sources=[]) {
 function placeCard(p) {
   const metrics=[p.rating!=null?'★ '+p.rating:null,p.average_spend!=null?'参考人均 ¥'+p.average_spend:null,p.relation?.label].filter(Boolean);
   const photos=(p.photos||[]).filter(x=>safeUrl(x.url)).slice(0,2);
-  return `<section class="assistant-place" data-card-poi="${e(p.provider_id)}"><div class="assistant-card-title"><h3>${e(p.name)}</h3><span>${e({restaurant:'正餐',tea:'茶馆',cafe:'咖啡',visit:'逛逛'}[p.kind]||'地点')}</span></div>
+  return `<section class="assistant-place" data-card-poi="${e(p.provider_id)}"><div class="assistant-card-title"><h3>${e(p.name)}</h3><span>${e({restaurant:'正餐',tea:'茶馆',cafe:'咖啡',visit:'逛逛',hotel:'住宿'}[p.kind]||'地点')}</span></div>
     ${metrics.length?'<p class="assistant-metrics">'+metrics.map(e).join(' · ')+'</p>':''}
     ${p.reason?'<p>'+e(p.reason)+'</p>':''}${p.address?'<p class="assistant-address">'+e(p.address)+'</p>':''}
     ${p.tags?'<p class="assistant-special"><b>'+(['restaurant','food'].includes(p.kind)?'菜品线索':'地点标签')+'</b> '+e(p.tags.split(/[;,，、]/).slice(0,5).join(' · '))+'</p>':''}
@@ -108,7 +108,7 @@ function supplierAdvice(block) {
   const links=(block.sources||[]).filter(source=>safeUrl(source.url));
   const text=String(block.text||'');
   if(!text)return '';
-  return `<details class="assistant-supplier"${block.record_id?` data-source-record-detail="${e(block.record_id)}" tabindex="-1"`:''}><summary>查看${label}提供的建议</summary><p class="assistant-supplier-meta">${label}原文${queried?' · 查询于 '+e(queried):''}</p><div class="assistant-supplier-text">${e(text)}</div>${links.length?'<div class="assistant-supplier-links">'+links.map(source=>`<a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.label||source.title||'查看来源')} ↗</a>`).join('')+'</div>':''}</details>`;
+  return `<details class="assistant-supplier"${block.record_id?` data-source-record-detail="${e(block.record_id)}" tabindex="-1"`:''}><summary>查看${label}提供的建议</summary><p class="assistant-supplier-meta">${label}原文${queried?' · 查询于 '+e(queried):''}</p><div class="assistant-supplier-text">${safeMarkdown(text)}</div>${links.length?'<div class="assistant-supplier-links">'+links.map(source=>`<a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.label||source.title||'查看来源')} ↗</a>`).join('')+'</div>':''}</details>`;
 }
 // Keep references scoped to their own message, including reopened history.
 // Supplier record citations are local evidence, never an invented web URL.

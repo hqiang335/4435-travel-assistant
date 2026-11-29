@@ -14,7 +14,7 @@ test('thin nonempty search body triggers Fetch; website is optional, package and
   const articles=await researchAttractionWeb({...place,website:null},'门票票价',env,{webFetch:async(url,request)=>{
     const body=JSON.parse(request.body);calls.push({url,body});
     if(url.endsWith('/search'))return Response.json({results:[
-      {title:'成都动物园',url:'https://touch.piao.qunar.com/touch/detail_9616.html',content:'# 成都动物园\n\n门票预订'},
+      {title:'成都动物园',url:'https://you.ctrip.com/sight/chengdu/zoo.html',content:'# 成都动物园\n\n门票预订'},
       {title:'成都动物园酒店套餐',url:'https://piao.qunar.com/daytrip/1',content:'成都动物园套票698元'},
       {title:'成都动物园游记',url:'https://you.ctrip.com/travelogue/1',content:'成都动物园门票1元'},
     ]});
@@ -40,7 +40,8 @@ test('real image transcription keeps all ordinary price rows and Friday exceptio
   const input={place:frozen.place,question:'欢乐谷票价',visit_date:date,party_size:2,articles:frozen.retrieval.articles};
   const catalog=buildTicketCatalog(input),answer=renderTicketCatalog(catalog,input);
   assert.deepEqual(catalog.entries.filter(e=>e.amount>0).map(e=>e.amount),[230,190,120,80,115,115,150,168]);
-  assert.match(answer,/周五/);assert.equal((answer.match(/### 注意事项/g)||[]).length,1);assert.doesNotMatch(answer,/460|两人|成年人|指定日票的适用条件/);
+  assert.doesNotMatch(answer,/生日|周五/);
+  const detailed=renderTicketCatalog(catalog,{...input,question:'所有票种'});assert.match(detailed,/周五/);assert.match(detailed,/生日/);assert.doesNotMatch(answer,/460|两人|成年人|指定日票的适用条件/);
 });
 test('HTML and Markdown ticket tables preserve age, free-entry and session distinctions',()=>{
   const frozen=JSON.parse(fs.readFileSync(new URL('../docs/verification/official-place-research/new-v2/panda-ticket.json',import.meta.url)));
@@ -56,7 +57,7 @@ test('ticket presentation skips expired offers, unrelated tours and ambiguous pr
 test('narrow ticket answer uses deterministic renderer without a composition or review model call',async()=>{
   const input={place,city:place.city,question:'票价信息',visit_date:date,party_size:2,articles:[article('成人票：20元/人\n\n半价票：10元/人')]};
   const response=await writeEvidenceAnswer(input,env,{modelFetch:()=>{throw Error('unexpected model');},answerReviewer:()=>{throw Error('unexpected reviewer');}});
-  assert.equal(response.trace.presentation,'ticket_catalog');assert.equal(response.trace.model_calls,0);assert.match(response.answer,/半价票：10元/);assert.doesNotMatch(response.answer,/40元|两人/);
+  assert.equal(response.selection_complete,true);assert.deepEqual(response.selected,[]);assert.equal(response.trace.presentation,'ticket_catalog');assert.equal(response.trace.model_calls,0);assert.match(response.answer,/半价票：10元/);assert.doesNotMatch(response.answer,/40元|两人/);
 });
 test('format applies to ticket overview, leaving compound questions and explicit totals to reasoning',()=>{
   assert.equal(ticketQuestionOnly('成都动物园票价',place),true);assert.equal(ticketQuestionOnly('门票及预约信息',place),false);assert.equal(ticketQuestionOnly('两个人门票一共多少钱',place),false);

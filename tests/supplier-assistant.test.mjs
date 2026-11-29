@@ -59,7 +59,7 @@ test('city request precedes old anchor handling, retains partial supplier succes
  let calls=0,writerInput;
  const result=await answerTravelQuestion(input,env,{supplierResults:[supplier,failed],routingStrategy:'dual',allowWebResearch:false,
   providerFetch:async url=>{const u=new URL(url);requests.push(u);assert.ok(!u.pathname.endsWith('/around'));return Response.json({status:'1',pois:[u.pathname.endsWith('/detail')?old:restaurant]});},
-  modelFetch:async(url,{body})=>{calls++;const request=JSON.parse(body);if(calls===1)return complete({intent:'clarify',scope:'nearby',anchor:'需要一个街区',clarification:'哪个街区？'});writerInput=JSON.parse(request.messages[1].content);return complete({answer:'可以先比较川菜等场景，美团建议提供了参考。[supplier-meituan-test]',selected:[{id:restaurant.id,reason:'已核对同城，参考人均在预算附近。'}],tip:'按口味选择，不必围绕旧中心点。',needs_research:[]});},
+  modelFetch:async(url,{body})=>{calls++;const request=JSON.parse(body);if(calls===1)return complete({intent:'discover',scope:'city',kinds:['restaurant'],anchor:old.name});writerInput=JSON.parse(request.messages[1].content);return complete({answer:'可以先比较川菜等场景，美团建议提供了参考。[supplier-meituan-test]',selected:[{id:restaurant.id,reason:'已核对同城，参考人均在预算附近。'}],tip:'按口味选择，不必围绕旧中心点。',needs_research:[]});},
  });
  assert.equal(result.task.scope,'city');assert.equal(result.task.anchor,null);assert.ok(requests.some(u=>u.pathname.endsWith('/text')&&u.searchParams.get('region')==='成都'));
  assert.equal(writerInput.supplier_results,undefined);assert.ok(writerInput.evidence_groups.some(m=>m.source_kind==='supplier_ai'));
@@ -227,13 +227,13 @@ test('a selected different branch cannot replace the named branch during read-on
  assert.equal(supplierInput.entity.name,'大妙火锅(北店)');assert.equal(supplierInput.entity.provider_id,undefined);assert.equal(result.place,null);
 });
 
-test('ambiguous navigation still requires a selected destination and never calls suppliers',async()=>{
+test('navigation with no starting point asks for it before searching for a destination',async()=>{
  let calls=0,supplierCalls=0;
  const result=await answerTravelQuestion(inputFor('怎么去青羊宫'),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token'}, {
   providerFetch:async()=>Response.json({status:'1',pois:[{...site,id:'B001C04CFE',name:'青羊宫'},{...site,id:'B0KUN7L6NW',name:'青羊宫',type:'地名地址信息;热点地名'}]}),
   supplierQuery:async()=>{supplierCalls++;return supplier;},modelFetch:async()=>{calls++;return complete({intent:'navigate',anchor:'青羊宫',destination:'青羊宫'});},
  });
- assert.equal(calls,1);assert.equal(supplierCalls,0);assert.match(result.answer,/哪一个地点/);assert.ok(result.blocks.some(b=>b.type==='places'));
+ assert.equal(calls,1);assert.equal(supplierCalls,0);assert.match(result.answer,/从哪里出发/);assert.deepEqual(result.blocks,[]);
 });
 
 test('supplier queries retain parsed follow-up conditions and user history',async()=>{

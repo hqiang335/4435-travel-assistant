@@ -3,7 +3,7 @@ import {isDesktop, panelMotion, installDraggableLauncher} from './ui-interaction
 import {newId} from './id.js';
 import {threadsFor,newThread,updateThread,migrateOldThreads,rememberUser,memoryContext,forgetMemory,deleteThread} from './assistant-memory.js';
 import {renderBlocks,revealSourceRecord,escapeHTML as e} from './assistant-blocks.js';
-import {rememberPlace} from './places-client.js';
+import {rememberPlace,detailHeaders} from './places-client.js';
 import {readAssistantStream} from './assistant-stream.js';
 export function installTravelAssistant(hooks) {
   const bubble=document.createElement('button');bubble.type='button';bubble.className='assistant-bubble';bubble.setAttribute('aria-label','打开旅行助手');bubble.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3c1 5.5 3.5 8 9 9-5.5 1-8 3.5-9 9-1-5.5-3.5-8-9-9 5.5-1 8-3.5 9-9Z"/></svg><span class="launcher-label">旅行助手</span>';document.body.append(bubble);
@@ -86,11 +86,17 @@ export function installTravelAssistant(hooks) {
     if(!drawer||historyOpen)return;
     const pane=drawer.querySelector('.chat-scroll'),top=pane.scrollTop,follow=pane.scrollHeight-pane.clientHeight-top<72;
     let node=[...pane.querySelectorAll('[data-message-id]')].find(item=>item.dataset.messageId===message.id);
+    const wasAtAnswerStart=!node||node.getBoundingClientRect().top>=pane.getBoundingClientRect().top-12;
     if(!node){node=document.createElement('article');node.className='place-chat-message assistant streaming';node.dataset.messageId=message.id;pane.insertBefore(node,pane.querySelector('.place-chat-status'));}
     const open=[...node.querySelectorAll('details[open]')].map(item=>item.dataset.sourceRecordDetail||item.className);
     node.setAttribute('aria-busy',message.partial?'true':'false');node.innerHTML=renderBlocks(message);
     for(const details of node.querySelectorAll('details'))if(open.includes(details.dataset.sourceRecordDetail||details.className))details.open=true;
-    if(follow)pane.scrollTop=pane.scrollHeight;else pane.scrollTop=top;
+    // When the result arrives with tall cards, keep the recommendation in view.
+    // Someone who already scrolled through the message can continue following its end.
+    if(follow&&wasAtAnswerStart){
+      const answerTop=pane.scrollTop+node.getBoundingClientRect().top-pane.getBoundingClientRect().top;
+      pane.scrollTop=Math.max(0,answerTop-8);
+    }else pane.scrollTop=follow?pane.scrollHeight:top;
     scroll=pane.scrollTop;
     const announcer=drawer.querySelector('.chat-announcer');if(announcer)announcer.textContent=message.partial?'回答已有新内容':'回答已完成';
   }
@@ -113,7 +119,7 @@ export function installTravelAssistant(hooks) {
       // The fresh official trip always replaces any old conversation summary.
       const previous=thread.messages.slice(thread.memory.context_reset_index||0).reverse().find(m=>m.role==='assistant'&&m.task);
       const previousPlaces=(thread.messages.slice(thread.memory.context_reset_index||0).findLast(m=>m.blocks?.some(b=>b.type==='places'))?.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
-      const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/x-ndjson'},cache:'no-store',signal:controller.signal,body:JSON.stringify({question:q,trip:fresh.trip,day:thread.scope.type==='day'?thread.scope.day:fresh.day,scope:thread.scope,memory,conversation_id:thread.id,evidence_session:thread.evidence_session,previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra})});
+      const response=await fetch('/api/assistant',{method:'POST',headers:{...detailHeaders(fresh.trip.city,thread.scope.place_id),'Content-Type':'application/json',Accept:'application/x-ndjson'},cache:'no-store',signal:controller.signal,body:JSON.stringify({question:q,trip:fresh.trip,day:thread.scope.type==='day'?thread.scope.day:fresh.day,scope:thread.scope,memory,conversation_id:thread.id,evidence_session:thread.evidence_session,previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra})});
       const result=await readAssistantStream(response,async event=>{
         if(controller.signal.aborted)return;
         if(event.type==='session'){

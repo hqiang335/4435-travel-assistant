@@ -12,6 +12,42 @@ const completion = (n, message) => Response.json({ id: 'test-'+n, object: 'chat.
   choices: [{ index: 0, message: { role: 'assistant', ...message }, finish_reason: message.tool_calls ? 'tool_calls' : 'stop' }], usage: { prompt_tokens: 30, completion_tokens: 10, total_tokens: 40 } });
 const call = (n, name, args = '{}') => completion(n, { content: null, tool_calls: [{ id: 'call-'+n, type: 'function', function: { name, arguments: args } }] });
 
+test('DeepSeek effort is optional server configuration and does not configure Qwen', () => {
+  assert.deepEqual(modelConfig(env).reasoning, {thinking:{type:'disabled'}});
+  assert.deepEqual(modelConfig({...env, DEEPSEEK_REASONING_EFFORT:'off'}).reasoning, {thinking:{type:'disabled'}});
+  for (const effort of ['low','high','max']) {
+    assert.deepEqual(modelConfig({...env, DEEPSEEK_REASONING_EFFORT:effort}).reasoning, {thinking:{type:'enabled'},reasoning_effort:effort});
+  }
+  assert.throws(() => modelConfig({...env, DEEPSEEK_REASONING_EFFORT:'unknown'}), /MODEL_CONFIG/);
+  assert.deepEqual(modelConfig({...env, LLM_PROVIDER:'qwen', DEEPSEEK_REASONING_EFFORT:'high'}).reasoning, {enable_thinking:false});
+});
+
+test('thinking uses the tool-free final step without changing forced tools or replaying private reasoning', async () => {
+  const requests = [];
+  const result = await answerPlaceQuestion({...input, history:[{role:'assistant',content:'之前在讨论行程。'}]}, {...env, DEEPSEEK_REASONING_EFFORT:'high'}, {
+    providerFetch: async () => Response.json({status:'1',pois:[poi]}),
+    modelFetch: async (_,options) => {
+      const body=JSON.parse(options.body);
+      requests.push(body);
+      if (requests.length < 4) return call(requests.length, 'get_place_details');
+      return completion(4, {content:'请查阅场馆信息。',reasoning_content:'private-test-value'});
+    },
+  });
+  assert.equal(requests.length, 4);
+  assert.equal(requests[0].tool_choice.function.name, 'get_place_details');
+  for (const body of requests.slice(0,-1)) {
+    assert.equal(body.thinking.type, 'disabled');
+    assert.equal(body.reasoning_effort, undefined);
+  }
+  const last=requests.at(-1);
+  assert.equal(last.tools, undefined);
+  assert.equal(last.thinking.type, 'enabled');
+  assert.equal(last.reasoning_effort, 'high');
+  assert.ok(last.messages.some(message=>message.role==='tool'));
+  assert.equal(result.trace.thinking, 'enabled');
+  assert.ok(!JSON.stringify(result).includes('private-test-value'));
+});
+
 test('real SDK tool loop executes bound tools, returns provenance and usage, and exposes no keys', async () => {
   let modelCalls = 0, poiCalls = 0;
   const r = await answerPlaceQuestion(input, env, {
