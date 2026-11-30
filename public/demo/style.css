@@ -109,6 +109,8 @@ body.modal-open .assistant-bubble {display:none;}
 @media(max-width:420px){.section-heading{flex-wrap:wrap;gap:10px}.scenic-children{margin-left:15px;padding-right:5px}.sheet-route-head{flex-wrap:wrap;gap:8px;}}
 .assistant-card-actions {display:flex;gap:5px;margin-top:12px;border-top:1px solid #edf0e6;padding-top:8px;}
 .assistant-card-actions button {flex:1;min-height:40px;font-size:12px;color:#244b3c;border-radius:8px;background:#f3f6ef;padding:5px 4px;}
+.assistant-venue-source {display:flex;align-items:center;justify-content:space-between;gap:12px;color:#526547;font-size:13px;margin:0 0 8px;}
+.assistant-venue-source button {color:#244b3c;background:#edf2e8;border-radius:8px;min-height:36px;padding:5px 10px;font:inherit;}
 .assistant-more>summary {padding:12px;text-align:center;background:#edf2e7;border-radius:10px;cursor:pointer;font-size:13px;}
 .assistant-route ol {padding-left:22px;margin:14px 0;font-size:14px;}
 .assistant-route li {padding:0 0 14px 4px;border-left:1px solid #dce4d4;}
@@ -726,7 +728,9 @@ body :focus-visible {outline:2px solid #407759;outline-offset:3px;}
 .open-itinerary-map .amap-copyright { left:83px!important; }
 .map-pin.category-pin { background:none; border:0; box-shadow:none; }
 .category-pin .pin-face { box-sizing:border-box; position:relative; display:grid; place-items:center; width:34px; height:34px; padding:5px; border:2px solid var(--shelf-ink); border-radius:11px; background:var(--shelf-bg); color:var(--shelf-ink); box-shadow:0 2px 5px #253f3430; }
-.category-pin.is-candidate .pin-face { border-style:dashed; background:var(--surface); }
+.category-pin.is-candidate .pin-face,.recommended-pin .pin-face { border-style:dashed; background:var(--surface); }
+.venue-pin-caption {display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:min(72vw,270px);overflow:hidden;text-overflow:ellipsis;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 8px;}
+.recommended-pin:is(:hover,:focus-visible) .venue-pin-caption {display:block;}
 .category-pin.active .pin-face { color:var(--shelf-ink); background:var(--shelf-bg); }
 .category-pin .icon { width:19px; height:19px; }
 .pin-stations { position:absolute; top:-9px; right:-9px; border:1.5px solid #fff; border-radius:9px; background:var(--shelf-ink); color:white; min-width:17px; padding:0 4px; font:700 10px/15px system-ui; }

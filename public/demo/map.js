@@ -1,9 +1,11 @@
 import { changeDiagramCamera, createDiagramCamera, keepDiagramSelectionVisible, renderDiagram } from './diagram-map.js';
 import {dayMapPlaces} from './day-shortlists.js';
 import {itineraryPin,clearPinCaption,separatePins,pinLeader} from './itinerary-map-pin.js';
+import {icon} from './ui-controls.js';
 
 let lastTrip = null, exploreMarker = null, exploreRecord = null;
 let nearbyMarkers = [], suggestionOrigin = null, pendingSuggestions = null, suggestionIds=new Set();
+let venuePins=[];
 let chatRouteOverlays=[],pendingChatRoute=null;
 export function clearChatRoute(){for(const item of chatRouteOverlays)map?.remove(item);chatRouteOverlays=[];pendingChatRoute=null;}
 export function showChatRoute(block){
@@ -23,19 +25,33 @@ export function showChatRoute(block){
     if(chatRouteOverlays.length)map.setFitView(chatRouteOverlays,false,[90,55,200,55],16);
 }
 export function markChatPlaces(places, origin) {
-    if (!places.length) return;
-    if (!map || !canvas?.isConnected) {pendingSuggestions={places,origin};return;}
-    for (const marker of nearbyMarkers) map.remove(marker);
+    for (const marker of nearbyMarkers) map?.remove(marker);
+    venuePins=[];
     nearbyMarkers = []; suggestionOrigin = origin;suggestionIds=new Set(places.map(p=>p.provider_id));
+    pendingSuggestions=null;
+    if (!map || !canvas?.isConnected) {pendingSuggestions=places.length?{places,origin}:null;return;}
     for (const p of places) {
         if (!p.location || !Number.isFinite(p.location.longitude) || !Number.isFinite(p.location.latitude)) continue;
         const button = document.createElement('button');
-        button.className = 'explore-marker nearby-marker'; button.textContent = p.name;
-        button.onclick = e => { e.stopPropagation(); view?.onPoi?.(p.provider_id); };
-        const m = new window.AMap.Marker({position:[p.location.longitude,p.location.latitude],content:button,anchor:'bottom-center',zIndex:220,title:p.name});
+        button.type='button';
+        if(p.supplier_name){
+            const kind=p.kind==='hotel'?'stay':'meal';
+            button.className='map-pin category-pin nearby-marker recommended-pin';
+            button.dataset.kind=kind;
+            button.setAttribute('aria-label','查看'+p.supplier_name);
+            button.innerHTML='<span class="pin-face">'+icon(kind)+'</span>';
+            if(p.supplier_rank){const number=document.createElement('b');number.className='pin-stations';number.textContent=p.supplier_rank;button.firstElementChild.append(number);}
+            const caption=document.createElement('small');caption.className='venue-pin-caption';caption.textContent=p.supplier_name;button.append(caption);
+        }else{button.className='explore-marker nearby-marker';button.textContent=p.name;}
+        button.dataset.recommendedPoi=p.provider_id;
+        button.onclick = e => { e.stopPropagation();handlePinHit();view?.onPoi?.(p.provider_id); };
+        const loc=[p.location.longitude,p.location.latitude];
+        const m = new window.AMap.Marker({position:loc,content:button,anchor:p.supplier_name?'center':'bottom-center',zIndex:220,title:p.supplier_name||p.name});
         nearbyMarkers.push(m); map.add(m);
+        if(p.supplier_name)venuePins.push({marker:m,pin:button,loc});
     }
-    if (nearbyMarkers.length) map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],false,[75,95,70,70],18);
+    if (nearbyMarkers.length) {map.resize?.();map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],true,[75,95,70,70],18);}
+    spreadPinsOnMap();
 }
 export function clearFocusedMapPlace() {
     if (exploreMarker) map?.remove(exploreMarker);
@@ -46,7 +62,7 @@ export function focusMapPlace(record, force=false, preserveViewport=false) {
     if (!force && exploreRecord?.provider_id === record.provider_id && exploreMarker && map) return;
     if (suggestionOrigin && suggestionOrigin !== record.provider_id && !suggestionIds.has(record.provider_id) && map) {
         for (const marker of nearbyMarkers) map.remove(marker);
-        nearbyMarkers=[]; suggestionOrigin=null;suggestionIds.clear();
+        nearbyMarkers=[];venuePins=[]; suggestionOrigin=null;suggestionIds.clear();
     }
     exploreRecord = record;
     const pos = [record.location.longitude,record.location.latitude];
@@ -148,9 +164,10 @@ function handlePinHit(){pinHit=Date.now();clearTimeout(blankTimer);}
 
 function spreadPinsOnMap() {
     if(!map?.lngLatToContainer||!window.AMap.Pixel)return;
-    const points=displayedPins.map(({loc})=>{const pixel=map.lngLatToContainer(loc);return [pixel.getX(),pixel.getY()];});
+    const pins=[...displayedPins,...venuePins];
+    const points=pins.map(({loc})=>{const pixel=map.lngLatToContainer(loc);return [pixel.getX(),pixel.getY()];});
     separatePins(points).forEach(([dx,dy],i)=>{
-        const {marker,pin}=displayedPins[i];marker.setOffset?.(new window.AMap.Pixel(dx,dy));pinLeader(pin,dx,dy);
+        const {marker,pin}=pins[i];marker.setOffset?.(new window.AMap.Pixel(dx,dy));pinLeader(pin,dx,dy);
     });
 }
 function sync() {
@@ -271,7 +288,7 @@ export async function attachMap(host, data, pick) {
             lastFit = null;
             if(exploreMarker) map.remove(exploreMarker);
             for (const marker of nearbyMarkers) map.remove(marker);
-            nearbyMarkers=[]; suggestionOrigin=null; exploreMarker=null; exploreRecord=null;pendingSuggestions=null;suggestionIds.clear();
+            nearbyMarkers=[];venuePins=[]; suggestionOrigin=null; exploreMarker=null; exploreRecord=null;pendingSuggestions=null;suggestionIds.clear();
             lastTrip = data.tripId;
         }
         sync();

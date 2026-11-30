@@ -17,3 +17,22 @@
 - **WHEN** 资料明确对应城市、分店和范围，但尚未匹配高德ID
 - **THEN** 可保留有来源的文字建议，不生成错误地图／导航／行程动作；实际错分店或范围外候选先排除
 
+
+#### Scenario: Specialist recommendations determine the map
+- **WHEN** a traveler asks for hotels or restaurants in a city, inside a site, or near a landmark, including follow-ups changing the budget
+- **THEN** the assistant requests recommendations from Fliggy for lodging or Meituan for dining with the actual constraints, presents the platform answer and links once, and looks up only its named venues in AMap
+- **AND** cards and markers use the same confirmed branch IDs in recommendation order; an ambiguous branch stays in the text without a map action, and a failed map lookup preserves the answer
+
+#### Scenario: Specialist unavailable
+- **WHEN** the preferred service cannot return recommendations
+- **THEN** the assistant identifies the unavailable service and attributes any alternative to its actual source; a failure cannot produce unrelated nearby candidates or a fabricated room rate
+
+#### Scenario: Different branch labels at the same location
+- **WHEN** a supplier uses a landmark outlet label while AMap uses another name such as a flagship label
+- **THEN** compare the actual merchant and category, city, street address or location relative to the same verified landmark, and competing branches returned by merchant-name lookup
+- **AND** a supported unique alias appears with both names and the location basis; if multiple stores remain plausible show them for disambiguation without automatically binding one
+
+#### Scenario: A numbered street address and a nearby intersection describe the same venue
+- **WHEN** the supplier gives a numbered address and the same merchant is listed on the map under a nearby intersection
+- **THEN** a precise geocode for the supplier's actual city and door can corroborate the outlet; the card may show the distance between the two locations
+- **AND** different buildings, low-precision geocodes and routes measured by car or on foot cannot establish a matching street address

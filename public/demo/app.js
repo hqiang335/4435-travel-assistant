@@ -959,7 +959,7 @@ hydratePlaces();
 assistantUI=installTravelAssistant({
     getContext:()=>entryMode?null:{trip:clone(readonly?state:readSavedTrip(localStorage,state.id)||state),day,readonly},
     prepare:()=>{close({dismiss:true});clearChatRoute();},toast,
-    recommend(pois,origin){if(!pois.length)return;if(!mapFocus){mapFocus=true;render({refresh:false});}markChatPlaces(pois,origin);},
+    recommend(pois,origin){if(pois.length&&!mapFocus){mapFocus=true;render({refresh:false});}markChatPlaces(pois,origin);},
     async showPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
     async addPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
     showRoute(block,resume){mapFocus=true;render({refresh:false});returnToChat=resume;modal('路线 · '+block.to.name,`<p>${esc(block.from.name)} → ${esc(block.to.name)}</p><p class="assistant-metrics">约 ${esc(block.route.minutes)} 分钟</p><p class="small">关闭卡片可回到刚才的对话。</p>`,'',true);$('#modal').classList.add('map-guide');showChatRoute(block);},

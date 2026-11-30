@@ -136,16 +136,17 @@ test('public request cannot inject frozen supplier evidence or disable research 
  const result=await response.json();assert.equal(calls,1);assert.equal(result.blocks.length,0);assert.ok(!JSON.stringify(result).includes(supplier.content.text));
 });
 
-test('configured production supplier transport is actually called and counted, without frozen evidence',async()=>{
- let supplierCalls=0,models=0,writerInput;
+test('configured restaurant specialist provides the answer and is counted without frozen evidence',async()=>{
+ let supplierCalls=0,models=0;
  const input=inputFor('整个成都有什么餐厅推荐');
+ const original='美团返回：按川菜和火锅比较，适合不同口味。 https://example.com/restaurant';
  const result=await answerTravelQuestion(input,{...env,MEITUAN_DEVELOPER_TOKEN:'unit-meituan-secret'},{allowWebResearch:false,
-  supplierFetch:async(url,{body,headers})=>{supplierCalls++;assert.equal(new URL(url).hostname,'mcp-open-cater.meituan.com');assert.equal(headers.Authorization,'unit-meituan-secret');assert.match(body,/成都/);return Response.json({code:0,data:'美团返回：按川菜和火锅比较，适合不同口味。 https://example.com/restaurant'});},
-  providerFetch:async()=>Response.json({status:'1',pois:[restaurant]}),
-  modelFetch:async(url,{body})=>{models++;if(models===1)return complete({intent:'discover',scope:'city',kinds:['restaurant']});writerInput=JSON.parse(JSON.parse(body).messages[1].content);return complete({answer:'平台建议按菜系比较，以下地点已在高德核对。',selected:[],needs_research:[]});},
+  supplierFetch:async(url,{body,headers})=>{supplierCalls++;assert.equal(new URL(url).hostname,'mcp-open-cater.meituan.com');assert.equal(headers.Authorization,'unit-meituan-secret');assert.match(body,/成都/);return Response.json({code:0,data:original});},
+  providerFetch:async()=>assert.fail('No named business to locate'),
+  modelFetch:async(url,{body})=>{if(++models===1)return complete({intent:'discover',scope:'city',kinds:['restaurant']});assert.equal(JSON.parse(JSON.parse(body).messages[1].content).answer,original);return complete({venues:[]});},
  });
- assert.equal(supplierCalls,1);assert.equal(result.observability.usage.supplier_calls,1);assert.equal(writerInput.supplier_results,undefined);assert.ok(writerInput.evidence_groups.some(m=>m.source_kind==='supplier_ai'));
- assert.match(result.blocks.find(b=>b.type==='supplier_advice').text,/美团返回/);assert.ok(!JSON.stringify(result).includes('unit-meituan-secret'));
+ assert.equal(supplierCalls,1);assert.equal(result.observability.usage.supplier_calls,1);assert.equal(result.answer,original);
+ assert.deepEqual(result.blocks.map(b=>b.type),['venue_source']);assert.ok(!JSON.stringify(result).includes('unit-meituan-secret'));
 });
 
 test('a missing map identity preserves supplier text without claiming a verified map place',async()=>{
@@ -243,16 +244,16 @@ test('supplier queries retain parsed follow-up conditions and user history',asyn
  assert.deepEqual(received.preferences.user_history,[{role:'user',content:'不要辣'}]);
 });
 
-test('inside dining reuses the unique scenic area alias from the real resolve shape without a duplicate lookup',async()=>{
- let models=0,received,writer,resolves=0;
- const insideRestaurant={...restaurant,id:'BINSIDE1',name:'测试餐厅',parent:'B001C7YCM4',address:'宽窄巷子景区内',location:'104.0101,30.0101'};
+test('inside dining uses the named site for the specialist and looks up only its named branch',async()=>{
+ let models=0,received;const lookups=[];
+ const insideRestaurant={...restaurant,id:'BINSIDE1',name:'测试餐厅',address:'宽窄巷子景区内',location:'104.0101,30.0101'};
  const result=await answerTravelQuestion(inputFor('宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。'),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token'},{allowWebResearch:false,
-  providerFetch:async url=>{const u=new URL(url);if(u.searchParams.get('keywords')==='宽窄巷子'){resolves++;return Response.json({status:'1',pois:[{...site,id:'B001C7YCM4',name:'宽窄巷子景区',typecode:'061000|110000',type:'购物服务;特色商业街|风景名胜;旅游景点'},{...site,id:'B0FFHHHXGE',name:'宽窄巷子步行街',typecode:'061001|190301',type:'购物服务;步行街|地名地址信息;道路名'}]});}return Response.json({status:'1',pois:[insideRestaurant]});},
+  providerFetch:async url=>{const u=new URL(url);lookups.push(u.searchParams.get('keywords'));assert.ok(!u.pathname.endsWith('/around'));return Response.json({status:'1',pois:[insideRestaurant]});},
   supplierQuery:async request=>{received=request;return {...supplier,content:{text:'**测试餐厅**\n位于宽窄巷子景区内，适合朋友聚餐。'}};},
-  modelFetch:async(_url,{body})=>{if(++models===1)return complete({intent:'discover',anchor:'宽窄巷子',scope:'inside',kinds:['restaurant']});writer=JSON.parse(JSON.parse(body).messages[1].content);return complete({answer:'可按聚餐场景比较这家景区内餐厅。'});}});
- assert.equal(models,2);assert.equal(received.scope,'inside');assert.equal(received.entity.name,'宽窄巷子');assert.equal(writer.scope,'inside');
- assert.equal(result.place.provider_id,'B001C7YCM4');assert.equal(resolves,1);assert.ok(result.sources.some(s=>s.id==='poi-BINSIDE1'));
- assert.ok(result.blocks.some(b=>b.type==='places'&&b.places.some(p=>p.provider_id==='BINSIDE1'&&p.relation.kind==='inside')));assert.ok(result.blocks.some(b=>b.type==='supplier_advice'));
+  modelFetch:async()=>++models===1?complete({intent:'discover',anchor:'宽窄巷子',scope:'inside',kinds:['restaurant']}):complete({venues:[{name:'测试餐厅'}]})});
+ assert.equal(models,2);assert.equal(received.scope,'inside');assert.equal(received.entity.name,'宽窄巷子');
+ assert.deepEqual(lookups,['测试餐厅']);assert.match(result.answer,/位于宽窄巷子景区内/);
+ assert.deepEqual(result.blocks.find(b=>b.type==='places').places.map(p=>p.provider_id),['BINSIDE1']);
 });
 
 test('an explicit restaurant inside a district supersedes the mistaken Coordinator district anchor',async()=>{

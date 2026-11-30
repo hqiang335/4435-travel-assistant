@@ -4,7 +4,7 @@
 
 ## 2026 年 11 月 29 日整合版
 
-分支 **`integration/release-2026-11-29`** 包含景点检索、多轮问答和行程编辑。11 月 30 日更新了每日餐宿备选、本机行程管理和逐段交通安排。创建分支时，`main` 的提交为 `1f8bcc3`。[本地运行](#本地运行) · [景点票务检索 #47](https://github.com/hqiang335/4435-travel-assistant/pull/47) · [游客问答 #48](https://github.com/hqiang335/4435-travel-assistant/pull/48) · [行程编辑 #49](https://github.com/hqiang335/4435-travel-assistant/pull/49)
+分支 **`integration/release-2026-11-29`** 包含景点检索、多轮问答和行程编辑。11 月 30 日加入每日餐宿备选、本机行程管理和逐段交通安排，并接通飞猪酒店、美团餐馆推荐与地图定位。创建分支时，`main` 的提交为 `1f8bcc3`。[本地运行](#本地运行) · [景点票务检索 #47](https://github.com/hqiang335/4435-travel-assistant/pull/47) · [游客问答 #48](https://github.com/hqiang335/4435-travel-assistant/pull/48) · [行程编辑 #49](https://github.com/hqiang335/4435-travel-assistant/pull/49)
 
 | 想做的事 | 在这个版本里怎么试 |
 | --- | --- |
@@ -13,6 +13,7 @@
 | **看懂票价适用于哪张票** | 问「普通成人白天入园多少钱」时，助手按园区、票种和适用条件核对价目，必要时读取官网图片。平台参考起价、选定日期的售价和可订状态分别取证。[66 份原网页回放](docs/verification/ticket-context-2026-11-28/README.md) |
 | **管理本机行程** | 点顶部行程名称，按出发和结束日期区分同城行程。右侧垃圾桶可删除一份，「批量管理」可勾选多份再确认。[手机列表](openspec/changes/manage-saved-trips/evidence/mobile-library.png) |
 | **把餐馆和酒店加入当天** | 在「今日」搜索门店，先放入当天备选，再拖到想去的两站之间。酒店也可以放在首站或末站。地图用虚线图标标出备选，排入后变成实线图标并接入路线。[今日页](openspec/changes/day-stays-and-dining/evidence/live-today.png) · [地图](openspec/changes/day-stays-and-dining/evidence/live-map.png) |
+| **在地图上看助手推荐的门店** | 打开成都大熊猫繁育研究基地，问「周围有什么好吃的餐馆」或「附近有什么方便早出发的酒店」。正文直接显示美团或飞猪的推荐和门店链接；点「在地图上看」可查看已定位的店。平台与高德的分店名有差异时，卡片会列出双方名称和匹配依据。[同店异名的实际卡片](docs/verification/venue-recommendations-2026-11-30/成都门店卡.png) |
 | **安排各站之间怎么走** | 打开当天的助手，问「这几个地方最快的通勤方式，帮我安排下」。助手保留站序，逐段给出建议，点接受后更新日程和导航。想先比较，可以追问「按现在的站序，坐公共交通每段搭哪些线？只告诉我，不用改行程」。[成都及其他三座城市的实测](openspec/changes/plan-multimodal-day-travel/tasks.md#验收记录) |
 | **两站之间骑自行车** | 在「今日」点两站之间的交通方式，选「骑行」。下一站按骑行耗时重新排时，电脑可以查看这段路线，手机可打开高德骑行导航。[选择菜单](openspec/changes/plan-multimodal-day-travel/evidence/desktop-menu.png) · [骑行地图](openspec/changes/plan-multimodal-day-travel/evidence/desktop-map.png) |
 | **更改已有行程的日期** | 在「今日」日期栏或地图日历选择「修改行程日期」。改出发日会整体平移，保留每天的活动、时刻和支出。缩短时若会裁掉有活动或支出的日期，界面会指出具体哪一天。[改期界面](docs/verification/itinerary-manual-edit/desktop-dates.png) |
@@ -21,7 +22,8 @@
 
 ### 验证结果与已知问题
 
-- **行程编辑验证。** 11 月 30 日整合版通过全部 435 项自动化测试和生产构建。桌面 Chrome 和手机触屏仿真覆盖 12 组改期与拖动场景、6 组撤销与重做场景，包括连续操作、刷新读回和跨标签页保存。这两组测试使用受控交通数据和助手提案回包。餐宿和逐段交通另有浏览器实测，核对了高德返回的门店和路线。[改期与拖动用例](tests/itinerary-manual-edit-browser.mjs) · [撤销与重做](docs/verification/itinerary-history/checks.json) · [餐宿备选](openspec/changes/day-stays-and-dining/evidence/README.md) · [逐段交通](openspec/changes/plan-multimodal-day-travel/tasks.md#验收记录)
+- **餐宿推荐。** 本版通过 446 项自动化测试和生产构建。成都、南京共 6 次真实网页问答，按每次回答分别计数，19 个推荐中有 15 个生成了与卡片一致的地图标记，其余 4 个保留平台原文和链接，位置待核实。[逐题结果、工具调用与截图](docs/verification/venue-recommendations-2026-11-30/README.md)
+- **行程编辑验证。** 此前加入骑行的版本通过了 435 项自动化测试和生产构建。桌面 Chrome 和手机触屏仿真覆盖 12 组改期与拖动场景、6 组撤销与重做场景，包括连续操作、刷新读回和跨标签页保存。这两组测试使用受控交通数据和助手提案回包。餐宿和逐段交通另有浏览器实测，核对了高德返回的门店和路线。[改期与拖动用例](tests/itinerary-manual-edit-browser.mjs) · [撤销与重做](docs/verification/itinerary-history/checks.json) · [餐宿备选](openspec/changes/day-stays-and-dining/evidence/README.md) · [逐段交通](openspec/changes/plan-multimodal-day-travel/tasks.md#验收记录)
 - **对话效果。** 随分支保留的网页实验共 26 题，新旧版各测两轮，包含追问共 108 次提交。新版基础十题两轮均为 10/10。按每题两轮达标次数计，9 题改善、15 题持平、2 题退步。54 次提交中交付正文的次数由 50 增至 54。另测六类景区攻略首问，从 1/6 提升到 6/6。[逐题结果、回复和截图](docs/verification/dialogue-quality-v1/visitor-guide-nov29/README.md)
 - **接下来要修。** 一次省力游园建议缺少坡度依据，一次轮椅咨询把第三方提供的柜台位置说得过于确定。实时余票还需要对应日期和时段的证据。新题盲测仍待前述回归稳定后开展。[预约与咨询入口的实点记录](docs/verification/dialogue-quality-v1/visitor-guide-nov29/入口核对/预约与咨询.md)
 

@@ -1,3 +1,4 @@
+import {linkDestination} from './markdown-links.js';
 import {placeShelf,shelfNames} from './day-shortlists.js';
 import {activityLabels} from './trip-groups.js';
 import {mobileNavigation,navigationUrl} from './navigation.js';
@@ -7,16 +8,23 @@ function safeUrl(value) {try{const u=new URL(value);return (u.protocol==='https:
 export function safeMarkdown(text,sources=[]) {
   const inline=(value,depth=0)=>{
     if(depth>3)return e(value);
-    const pattern=/(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|\[[^\]\n]+\]\([^\s)]+\)|\[[a-zA-Z][a-zA-Z0-9_-]*\])/g;
+    const pattern=/(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|\[[^\]\n]+\]\(|\[[a-zA-Z][a-zA-Z0-9_-]*\])/g;
     let html='',at=0;
-    for(const match of value.matchAll(pattern)){
+    let match;
+    while((match=pattern.exec(value))){
       html+=e(value.slice(at,match.index));const token=match[0];at=match.index+token.length;
       if(token.startsWith('`'))html+='<code>'+e(token.slice(1,-1))+'</code>';
       else if(token.startsWith('**'))html+='<strong>'+inline(token.slice(2,-2),depth+1)+'</strong>';
       else if(token.startsWith('*'))html+='<em>'+inline(token.slice(1,-1),depth+1)+'</em>';
       else {
-        const link=token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if(link){const url=safeUrl(link[2]);html+=url?`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(link[1])}</a>`:e(link[1]);continue;}
+        if(token.endsWith('](')){
+          const link=linkDestination(value,at);
+          if(!link){html+=e(token);continue;}
+          at=pattern.lastIndex=link.end;
+          const url=safeUrl(link.url),label=inline(token.slice(1,-2),depth+1);
+          html+=url?`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`:label;
+          continue;
+        }
         const id=token.slice(1,-1),index=sources.findIndex(source=>source.id===id),source=sources[index],url=safeUrl(source?.url);
         if(index<0){html+=e(token);continue;}
         const label=`查看依据 ${index+1}：${source.label||'资料来源'}`;
@@ -91,13 +99,19 @@ export function safeMarkdown(text,sources=[]) {
 }
 function placeCard(p) {
   const shelf=placeShelf(p);
-  const metrics=[p.rating!=null?'★ '+p.rating:null,p.average_spend!=null?'参考人均 ¥'+p.average_spend:null,p.relation?.label].filter(Boolean);
+  const metrics=p.supplier_name?[]:[p.rating!=null?'★ '+p.rating:null,p.average_spend!=null?'参考人均 ¥'+p.average_spend:null,p.relation?.label].filter(Boolean);
   const photos=(p.photos||[]).filter(x=>safeUrl(x.url)).slice(0,2);
-  return `<section class="assistant-place" data-card-poi="${e(p.provider_id)}"><div class="assistant-card-title"><h3>${e(p.name)}</h3><span>${e({restaurant:'正餐',tea:'茶馆',cafe:'咖啡',visit:'逛逛',hotel:'住宿'}[p.kind]||'地点')}</span></div>
+  const alias=p.venue_alias;
+  const distance=alias?.distance_m!=null&&alias.anchor?'距'+alias.anchor+'约 '+(alias.distance_m/1000).toFixed(1)+' 公里（直线）':'';
+  const where=alias?.basis==='geocoded_address'?['距平台门牌定位约 '+(Math.round(alias.address_gap_m/10)*10||1)+' 米',distance].filter(Boolean).join('，'):
+    alias?.basis==='street_address'?'门牌一致':alias?.basis==='name_variant'?'商号和分店名称相符':alias?.basis==='location_name'?'地标一致':distance||'位置相符';
+  const mapName=alias?'<p class="assistant-address">'+(alias.basis==='unique_near_anchor'?'按附近位置匹配，高德标为':'高德标为')+'<strong>'+e(p.name)+'</strong>。'+e(where)+'。</p>':'';
+  return `<section class="assistant-place" data-card-poi="${e(p.provider_id)}"><div class="assistant-card-title"><h3>${p.supplier_rank?e(p.supplier_rank)+'. ':''}${e(p.supplier_name||p.name)}</h3><span>${e({restaurant:'正餐',food:'餐饮',tea:'茶馆',cafe:'咖啡',visit:'逛逛',hotel:'住宿'}[p.kind]||'地点')}</span></div>
+    ${mapName}
     ${metrics.length?'<p class="assistant-metrics">'+metrics.map(e).join(' · ')+'</p>':''}
     ${p.reason?'<p>'+e(p.reason)+'</p>':''}${p.address?'<p class="assistant-address">'+e(p.address)+'</p>':''}
-    ${p.tags?'<p class="assistant-special"><b>'+(['restaurant','food'].includes(p.kind)?'菜品线索':'地点标签')+'</b> '+e(p.tags.split(/[;,，、]/).slice(0,5).join(' · '))+'</p>':''}
-    ${p.opening_today?'<p class="assistant-hours">今日 '+e(p.opening_today)+'</p>':p.opening_hours?'<p class="assistant-hours">营业 '+e(p.opening_hours)+'</p>':''}
+    ${p.tags&&!p.supplier_name?'<p class="assistant-special"><b>'+(['restaurant','food'].includes(p.kind)?'菜品线索':'地点标签')+'</b> '+e(p.tags.split(/[;,，、]/).slice(0,5).join(' · '))+'</p>':''}
+    ${!p.supplier_name&&(p.opening_today||p.opening_hours)?'<p class="assistant-hours">'+(p.opening_today?'今日 ':'营业 ')+e(p.opening_today||p.opening_hours)+'</p>':''}
     ${photos.length?'<div class="assistant-photos">'+photos.map(x=>`<img src="${e(x.url)}" alt="${e(p.name)}照片" referrerpolicy="no-referrer">`).join('')+'</div>':''}
     <div class="assistant-card-actions"><button data-assistant-map="${e(p.provider_id)}">看地图 ↗</button><button data-assistant-route="${e(p.provider_id)}">怎么去</button><button data-assistant-add="${e(p.provider_id)}">排入行程</button>${shelf?'<button data-assistant-shelf="'+e(p.provider_id)+'" data-kind="'+shelf+'">存入'+shelfNames[shelf]+'备选</button>':''}</div></section>`;
 }
@@ -153,7 +167,18 @@ function routeCard(block,id) {
   return `<section class="assistant-route"><h3>${e(block.from.name)} → ${e(block.to.name)}</h3><p class="assistant-metrics">${summary.map(e).join(' · ')}</p><ol>${stages.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="assistant-card-actions"><button data-assistant-view-route="${e(id)}">在地图上查看</button>${nav&&safeUrl(nav)?`<a class="assistant-route-link" href="${e(nav)}" target="_blank" rel="noopener noreferrer">打开高德导航 ↗</a>`:''}</div></section>`;
 }
 export function renderBlocks(message) {
-  let html='<div class="assistant-prose">'+safeMarkdown(message.content||'',message.sources||[])+'</div>';
+  const venue=message.blocks?.find(b=>b.type==='venue_source');
+  const mapped=message.blocks?.find(b=>b.type==='places')?.places.length||0;
+  let html='';
+  if(venue&&venue.status!=='unavailable'){
+    const provider={flyai:'飞猪',meituan:'美团'}[venue.provider];
+    if(provider)html+='<div class="assistant-venue-source"><span>'+provider+'推荐</span>'+(mapped?'<button type="button" data-venue-map="'+e(message.id)+'">在地图上看 '+mapped+' 家 ↗</button>':'')+'</div>';
+  }
+  html+='<div class="assistant-prose">'+safeMarkdown(message.content||'',message.sources||[])+'</div>';
+  if(venue?.venues?.length>mapped)html+='<p class="small">'+(mapped?'部分门店':'这些门店')+'的位置尚未确认，可通过平台原文核对分店。</p>';
+  if(venue?.ambiguous?.length){
+    html+='<details class="chat-sources"><summary>查看待区分的分店</summary>'+venue.ambiguous.map(v=>'<strong>'+e(v.name)+'</strong>'+v.options.filter(p=>safeUrl(p.url)).map(p=>'<a href="'+e(safeUrl(p.url))+'" target="_blank" rel="noopener noreferrer">'+e(p.name)+(p.address?' · '+e(p.address):'')+'</a>').join('')).join('')+'</details>';
+  }
   if(message.partial)html+='<p class="assistant-partial-note">'+e(message.partial_note||'回答尚未完成，以上内容已保留。')+'</p>';
   const originals=[];
   for(const block of message.blocks||[]) {

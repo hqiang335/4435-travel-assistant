@@ -43,7 +43,7 @@ export function installTravelAssistant(hooks) {
     void updateThread(thread.id,t=>{t.draft=draft;return t;}).catch(err=>hooks.toast(err.message));
     if(!historyOpen)scroll=drawer.querySelector('.chat-scroll')?.scrollTop||0;
     const old=drawer;drawer=null;old.inert=true;old.setAttribute('aria-hidden','true');
-    void panelMotion(old,false,isDesktop()?'x':'y').then(()=>{
+    return panelMotion(old,false,isDesktop()?'x':'y').then(()=>{
       old.remove();
       if(!drawer){document.body.classList.remove('chat-is-open');isolateBackground(false);refresh();bubble.focus({preventScroll:true});}
     });
@@ -145,7 +145,8 @@ export function installTravelAssistant(hooks) {
         }
         if(event.type==='answer'&&event.answer){
           if(timing.first_content_ms===null)timing.first_content_ms=performance.now()-timing.started_at;
-          const message={id:answerId,role:'assistant',content:event.answer,sources:event.sources||[],blocks:event.blocks||[],partial:true,partial_note:event.complete?'':'正在补充其余内容…',run_id:runId};
+          const locating=event.blocks?.some(b=>b.type==='venue_source');
+          const message={id:answerId,role:'assistant',content:event.answer,sources:event.sources||[],blocks:event.blocks||[],partial:true,partial_note:locating?'正在标注推荐门店…':event.complete?'':'正在补充其余内容…',run_id:runId};
           const stored=await updateThread(threadId,t=>{
             if(t.run_id!==runId||t.memory.revision!==sentRevision)throw Error('偏好已改变，已停止旧条件的回答。');
             const index=t.messages.findIndex(m=>m.id===answerId);if(index<0)t.messages.push(message);else t.messages[index]=message;
@@ -165,7 +166,9 @@ export function installTravelAssistant(hooks) {
       });
       completed=true;if(thread.id===threadId){thread=stored;patchAnswer(thread.messages.find(m=>m.id===answerId));}
       for(const p of (result.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places))if(p.location)rememberPlace(p);
-      hooks.recommend?.((result.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places),result.anchor?.id);
+      const venues=result.blocks?.some(b=>b.type==='venue_source');
+      const places=(result.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
+      if(venues||places.length)hooks.recommend?.(places,result.anchor?.id);
     }catch(err){error=err.name==='AbortError'?'已停止查询，已显示的内容保留。':err.message;const stored=await updateThread(threadId,t=>{if(t?.run_id===runId){t.status='interrupted';const message=t.messages.find(m=>m.id===answerId);if(message){message.partial=true;message.partial_note='回答尚未完成，以上内容已保留。';message.client_timing=timing;message.observability=err.details?.observability;}t.events.push({type:'interrupted',run_id:runId,at:Date.now(),code:err.details?.code});}return t;}).catch(()=>null);if(stored&&thread.id===threadId){thread=stored;const message=thread.messages.find(m=>m.id===answerId);if(message)patchAnswer(message);}}
     finally{
       busy=false;
@@ -196,6 +199,11 @@ export function installTravelAssistant(hooks) {
         if(b.hasAttribute('data-chat-new')){thread=newThread(context);await updateThread(thread.id,()=>thread);historyOpen=false;scroll=0;error='';render();return;}
         if(b.dataset.chatPrompt){void ask(b.dataset.chatPrompt);return;}
         if(b.hasAttribute('data-chat-retry')){void ask([...thread.messages].reverse().find(m=>m.role==='user')?.content,true);return;}
+        if(b.dataset.venueMap){
+          const places=thread.messages.find(m=>m.id===b.dataset.venueMap)?.blocks?.find(x=>x.type==='places')?.places;
+          if(places?.length){places.forEach(rememberPlace);await close();hooks.recommend?.(places,thread.scope.place_id);}
+          return;
+        }
         if(b.dataset.assistantViewRoute){const block=thread.messages.find(m=>m.id===b.dataset.assistantViewRoute)?.blocks?.find(x=>x.type==='route');if(block){close();hooks.showRoute?.(block,()=>open());}return;}
         if(b.dataset.assistantShelf){
           if(context.readonly){hooks.toast('只读行程不能修改');return;}
