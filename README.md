@@ -1,132 +1,77 @@
-> **2026-11-18 整合验收分支**：最新 main 的旅行助手与 A04/A05、和风小时天气、时间选择器已整合。[本轮范围、验证及限制](docs/INTEGRATED-WORKBENCH-HANDOFF.md)。PR47票务与AI转室内不在本轮范围。以下早期发布记录保留作历史。
+# 慢行 · 旅行工作台 v15
 
-# 慢行 · 4435 旅游助手
+已通过用户验收的地图与对话式旅行工作台，交给协作者继续整合。v15 是 A 站点的验收/部署编号，不是 npm 包版本或 Trip 数据版本。本 PR 不自动合并 main、不部署网站，也不包含其他开放 PR 的新增实现。
 
-面向自由行的地图与 AI 行程工作台。支持自选城市、日期、人数和每日时段：先了解地点、比较安排，再确认保存到行程。
+[在线体验 A 的 v15](https://manxing-travel-workbench-jchen.rarecherry8.chatgpt.site) · [完整交接与合并说明](docs/V15-HANDOFF.md) · [项目现状](docs/PROJECT_STATUS.md)
 
-**2026-11-13 当前验收版本：** A04 / A05 已实现固定安排、手动交通选择、实付记账与删除、整份本机行程删除、每日时段编辑、城市通用地图定位、照片放大，以及不含账目和个人预算的只读 / 独立副本分享。详细范围和验证见 [A04 / A05 交接](docs/A04-A05-HANDOFF.md)。下文历史阶段记录不代表当前功能缺项。
+## 当前功能
 
-费用按“整笔实付总额 → 选择分摊人”记录，个人预算只统计已付份额。路线金额作为独立参考；不做预计费用录入、全程预算预测或云端自动同步。删除地点保留消费，删除账单才删除那笔消费。
+- 自选城市、日期、人数，地图选点与真实地点/交通查询；固定酒店、预约、车站、最晚到达及缓冲。
+- 对话查询地点、图片和路线，结合已保存偏好；模型选择工具，同一天多站联合调整，区分主动修改与后续时刻变化。
+- 预览不保存；用户接受后原子保存，支持刷新读回与撤回。连续修订替代旧卡、取消使旧卡失效，5分钟核算有效期和主动重新核算。
+- 假设下雨时委托挑选室内组合并预览，保护固定事项；整段改期保留天数和历史账目日期金额。
+- 设备定位/手动选点、GCJ-02转换、蓝点精度和时间；保持缩放、拖图解除跟随、关闭停止更新、失败可恢复。
+- 每次新找附近核对位置，按当前快照检索与核实路线；跨城市推荐不改原旅行，旧卡片/路线保持原快照。
+- 和风小时天气、地点/区域时段概览；地点照片放大与返回、偏好编辑、本机实付记账分摊、隔离账目的只读/独立副本分享。
 
-固定网址验收入口：[慢行旅行工作台](https://manxing-travel-workbench-jchen.rarecherry8.chatgpt.site)。手机可直接联网访问，无需电脑运行预览。数据保存在当前浏览器；旧的本机网址数据不会自动搬到新网址。用户已完成线上功能、速度及复制粘贴验收，当前提交 #11 / #12 的合并内容 PR，等待组员 Review 与 iOS 适配。
+参考费用不计实付，也不以参考预算阻止保存。地点删除保留账目；费用删除和整份旅行删除有各自的确认/撤回边界。
 
-两人协作开发的旅游 Agent，界面暂名“慢行”。当前采用 A 的“今日慢行”手机布局，继续支持自选城市、日期、人数和每日时段；电脑端适配放在手机体验完成之后。成都两日保留为回归样例。
+## 拉取与运行
 
-**更新：2026-11-15。** [在线体验](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [本次整合 PR #46](https://github.com/hqiang335/4435-travel-assistant/pull/46) · [交付与验收记录](docs/RELEASE-2026-11-15.md)
-
-线上为 **Sites v25**。GitHub 合并和网站发布是独立步骤；本次整合的应用运行逻辑与已发布 v25 一致。队友的 [PR #44](https://github.com/hqiang335/4435-travel-assistant/pull/44) 暂不合并，其固定安排／独立分享等改动不计入本次新增功能。
-
-## 相比 11 月 13 日上传版，新增了什么？
-
-对比基线为 [11 月 13 日整合发布版](docs/RELEASE-2026-11-13.md)（GitHub `f02c60e`，Sites v6）。当时已有真实地点、三种交通、手动改程、规则候选、记账分摊和本机保存。下面列的是这之后增加或改善的能力；E02／E03 已通过 PR #45 进入主分支，工作台、供应商和响应优化由本次 PR #46 整合。
-
-| 模块 | 11 月 13 日版本 | 现在可以做什么 |
-| --- | --- | --- |
-| **AI 对话与改程** | 主要是手动操作和“多停留”规则候选 | 自由提问、连续追问，查景点／餐厅、沿途推荐、导航；对已有某天行程提出增点、替换、调整顺序或时长的建议。先看前后差异，点“接受并更新行程”才保存，可刷新读回、撤回；固定／已完成等活动受保护。 |
-| **资料与来源** | 高德地点与路线信息 | 高德负责地点身份、地图和交通；美团偏餐饮，飞猪偏景区游玩，缺资料再补已有 Search／Fetch。电话、资料来源和平台查询原文可查看；未知票价、预约或菜单保持未知。 |
-| **会话与偏好** | 没有完整的自由对话历史 | 按旅行、DAY 或地点讨论；保留历史、草稿和阅读位置，支持切换／新建会话。明确偏好可以纠正、忘记，后续规划读取有效条件。 |
-| **桌面与手机工作台** | 手机布局优先，桌面适配后置 | 桌面显示侧栏、行程与地图；手机保留底部导航和可展开行程。助手可拖动贴边，地点与聊天面板适配视口；修复 WebKit 弹窗、键盘模拟和来源展开后的布局移位。 |
-| **真实模板与景区层级** | 成都旧样例混有模拟活动 | “成都两日慢游”创建时核对 7 个真实高德地点及路线；景区与园内活动显示为 `1 / 1.1`，地图和列表对应。已有计划继续保留，不虚构酒店、预约或账单。 |
-| **地图点选** | 详情等待、反复查询和选点跳动影响操作 | 点地图保留中心与缩放，立即显示名称／加载卡；同请求合并、短时详情缓存、前台请求优先，过期响应不会覆盖新选点或重开已关闭卡片。 |
-| **每日时间** | 默认每日结束时间会限制加点 | 新计划默认不设结束时间；可逐日指定、修改或清除。仍检查开始时间、预约和当天日界线；旧计划已有时间保留，可手动清除。 |
-| **响应速度与阅读** | 尚无自由对话模型链路 | 简单问候／已知字段走快速路径；同条件原始资料可短时复用，“简短一点”不再重新检索。可安全展示的正文分块出现，重要规则先审校；支持标题、列表、表格、可点击引用，取消或中断后保留已显示内容。 |
-
-11 月 13 日已有的地点记账、同行分摊、个人预算、照片、手动交通切换、分享快照与导出继续保留，**不重复算作本轮新增**。
-
-## 效果截图
-
-以下均为真实产品截图。地图和每日时间图是在当前 v25 线上重新操作拍摄；问答来自 v25 的真实模型／供应商验收。改程预览保留 E03 真实验收截图，用于展示已加入的确认保存流程。手机图为浏览器 390px 视口。[截图来源与边界](docs/images/release-2026-11-15/README.md)
-
-**桌面工作台：行程、景区内安排与真实地图同时可见。**
-
-![桌面工作台，左侧行程与右侧高德路线地图](docs/images/release-2026-11-15/desktop-workspace.png)
-
-| 手机地图与园内安排 | 地点追问与精简正文 |
-| --- | --- |
-| <img src="docs/images/release-2026-11-15/mobile-map.png" alt="手机地图，人民公园与鹤鸣茶社层级标记" width="310"> | <img src="docs/images/release-2026-11-15/assistant-duration.png" alt="成都欢乐谷游玩时长的实际回答，来源按需展开" width="310"> |
-
-| AI 改程先预览、再确认保存 | 每日结束时间可以留空 |
-| --- | --- |
-| <img src="docs/images/release-2026-11-15/agent-proposal.png" alt="新增方所前后对照与接受并更新行程按钮" width="310"> | <img src="docs/images/release-2026-11-15/daily-time.png" alt="每日时间设置，结束时间可选并可清除" width="310"> |
-
-## 响应优化的实测效果
-
-这里比较的是**优化前 v19 与优化后 v23 后端**，不是与尚无该 AI 链路的 11 月 13 日版比较。v25 与 v23 后端一致，另修复了消息区域滚动。相同站点、DeepSeek Flash、日期和人数，每条路径尝试 3 次；下表为成功回答的完整耗时中位数。
-
-| 场景 | 优化前 | 优化后 | 变化 |
-| --- | ---: | ---: | --- |
-| 问候 | 2.98 s | 0.55 s | 无需模型调用 |
-| 重复问同一门票问题 | 22.25 s | 4.89 s | 复用适用的原始资料，避免重复查源 |
-| 要求“简短一点” | 10.13 s | 1.94 s | 1 次模型调用，0 次新检索 |
-| 问游玩时长 | 33.16 s | 15.15 s | 减少协调、检索和无关材料 |
-| 景区介绍 | 34.86 s | 14.54 s | 首段正文中位 **10.87 s** 开始显示 |
-
-全组 21 次请求：旧版 16 次得到答案、5 次失败；新版 20 次得到答案、1 次传输中断，失败均保留。不同版本顺序测试、样本很小，不能把这些数字当作稳定 SLA。票价、预约等内容可能等待审校完成再出现。[完整报告、p95、调用和 Token 记录](docs/research/2026-11-15-response-performance-verification.md)
-
-## 队友快速跟进
-
-1. 阅读本页和[本次交付记录](docs/RELEASE-2026-11-15.md)，再看 [E03 实现说明](docs/architecture/E03-IMPLEMENTED.md)及对应 OpenSpec；历史报告保留其当时版本，不代表最新状态。
-2. 工作区有未提交内容时先保留自己的改动，再更新 `main` 并建立任务分支；PR #44 继续单独处理。
-3. 打开[体验站点](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site)，从“试试成都两日慢游”创建新计划；已有用户可从“更多”进入。检查两个 DAY、`1 / 1.1` 标记和真实路线。
-4. 在地点或 DAY 下提问，例如“大概逛多久”“简短一点”“把方所加到第 1 天”。修改类任务检查差异，再接受、刷新、撤回；查询类任务不应改行程。
-5. 试一下“历史”、偏好纠正、地图连续点选，以及“每日时间”设置／清除。遇到问题记录网址、设备、问题原文、所选 DAY／地点和截图，便于复现。
-
-## 当前边界与待完成
-
-- **数据仍在本机。** 行程在 localStorage，会话和偏好在 IndexedDB；同一浏览器、同一网址可恢复。本地与线上、不同设备之间不自动同步，账户／D1 云端保存尚未实现。
-- **来源并非万能。** 尚无可靠的原始游客评论、分店实时菜单、票务库存／下单；平台 AI 原文不是官方确认。品牌与分店归属、忌口／口味推理和语义重复仍有反例，第二层质量任务 `4.3` 保持未完成。
-- **规划范围有限。** 已有行程调整已落地；酒店筛选、真实天气、任意城市完整多日 AI 初始规划及完整营业时间约束仍待后续实现。真实模板不等于通用初始规划已完成。
-- **验证分层。** 282 项 Node 回归、生产构建、7 组受控流式浏览器检查及 v25 三题真实线上 UI 检查通过；受控接口测试不代表真实资料质量，浏览器手机视口不等于真机键盘验收。GitHub Actions 曾因账户计费／额度限制在启动前失败，远端状态以 PR 检查记录为准。
-
-## 本地运行
-
-建议 Node.js 24 LTS。首次安装：
+建议 Node.js 24 LTS。先完整拉取交接分支，避免只取最后一个定位补丁：
 
 ```sh
-git clone https://github.com/hqiang335/4435-travel-assistant.git
+git clone --branch codex/workbench-v15-handoff https://github.com/hqiang335/4435-travel-assistant.git
 cd 4435-travel-assistant
 npm run install:ci
-cp .env.example .env.local
 ```
 
-按 [.env.example](.env.example) 填写本机配置；Windows 可直接复制文件。密钥不能写入源码、截图或提交记录。按所需能力配置：
+复制 `.env.example` 为 `.env.local` 并填写自己的配置。macOS/Linux 可用 `cp .env.example .env.local`；PowerShell 可用 `Copy-Item .env.example .env.local`。不要提交实际凭据。
+
+标准开发入口：
+
+```sh
+npm run dev
+```
+
+打开终端打印的本机网址（默认5173）。跨平台兼容预览也支持同一套业务处理函数及定位转换接口：
+
+```sh
+node scripts/preview-local.mjs --port 4173
+```
+
+后端变更后重启兼容预览。设备定位使用 HTTPS 或 localhost；手机同Wi-Fi的普通 LAN HTTP 不能作为真实定位的可靠验收环境，真机建议直接访问 HTTPS 站点。手动选点可以独立使用。
 
 | 能力 | 配置 |
 | --- | --- |
-| 高德底图、地点、路线 | `AMAP_JS_KEY`、`AMAP_SECURITY_JS_CODE`、`AMAP_WEB_SERVICE_KEY`；三者不可互换 |
-| 默认 AI 问答与规划 | `DEEPSEEK_API_KEY`；默认 `deepseek-flash`，可选服务端配置见示例 |
-| 美团资料 | `MEITUAN_DEVELOPER_TOKEN` |
-| 飞猪资料 | `FLYAI_BRIDGE_URL`、`FLYAI_BRIDGE_TOKEN`；有部署保护时还需服务端 bypass token，详见[桥接说明](services/flyai-bridge/README.md) |
+| 地图、POI、路线、定位转换 | `AMAP_JS_KEY`、`AMAP_SECURITY_JS_CODE`、`AMAP_WEB_SERVICE_KEY` |
+| 默认模型问答/改程 | `DEEPSEEK_API_KEY`；可选模型配置见 `.env.example` |
+| 和风小时天气 | `QWEATHER_API_HOST`、开发者/项目/凭据ID及 `QWEATHER_PRIVATE_KEY` |
+| 可选美团资料 | `MEITUAN_DEVELOPER_TOKEN` |
+| 可选飞猪桥接 | `FLYAI_BRIDGE_URL`、`FLYAI_BRIDGE_TOKEN`，见[桥接说明](services/flyai-bridge/README.md) |
 
-只有高德 Web JS Key 用于浏览器底图；其余敏感凭据留在服务端。缺少模型或供应商配置会限制对应能力，不会自动使用他人的配置。线上环境需独立配置，本机文件不会自动上传。
+Key不可互换。除底图所需公开配置外，敏感凭据仅留服务端。缺配置须显示缺项，不表示这些服务可以免配置使用。A线上密钥不会随Git传给协作者。
 
-```sh
-node scripts/preview-local.mjs
-```
-
-打开终端输出的 <http://127.0.0.1:4173>，保持进程运行。修改后端后需重启；停止预览不会清空浏览器资料。`npm run dev` 是标准开发命令；旧版 macOS 无法启动 Cloudflare 本地运行时时，可用上面的兼容预览，它调用相同业务处理函数。
-
-真机同 Wi-Fi 预览：`node scripts/preview-local.mjs --host 0.0.0.0 --port 4186`，手机打开终端打印的 LAN 地址。手机中的 `127.0.0.1` 指手机自身。
-
-## 验证与资料入口
+## 验证
 
 ```sh
 npm test
+npx --no-install tsc --noEmit
 npm run build
 ```
 
-上述检查不需要真实接口 Key。要执行完整的 282 项检查，先运行 `npm ci --prefix services/flyai-bridge` 安装桥接的固定 CLI 依赖；未安装时其中 2 项完整性检查会明确跳过，其余 280 项仍可执行。
+用户验收的v15基线为435项：433通过、2项需要额外FlyAI CLI依赖的既有可选检查跳过。本次交接新增兼容预览端点回归，最终干净副本计数及构建结果见[交接验证](docs/verification/v15-handoff.md)。这些工程检查不需要真实接口凭据。
 
-浏览器脚本需另有 Chrome 和 Playwright；可用 `PLAYWRIGHT_MODULE_PATH` 指向安装的 Playwright 入口文件。`tests/response-stream-browser.mjs` 使用受控流；`tests/response-live-ui.mjs --live`、`scripts/verify-response-live.mjs --live` 会访问真实接口并消耗配额，输出请使用新目录，保留原验收记录。
+真实模型/高德接口、浏览器、生产冒烟与模拟设备更新的边界分别记录在 [v15验收](docs/verification/conversation-local-adjustment/v15-verification.md)、[v14验收](docs/verification/conversation-local-adjustment/v14-verification.md)及[发布记录](docs/verification/conversation-local-adjustment/release.md)。历史截图/日志保留其原日期，不表示本次又重跑了全部真机测试。真实手机定位精度与走动效果尚未验收。
 
-| 资料 | 用途 |
-| --- | --- |
-| [项目现状](docs/PROJECT_STATUS.md) / [11 月 15 日交付](docs/RELEASE-2026-11-15.md) | 当前范围、版本、团队接续与验收 |
-| [E03 实现](docs/architecture/E03-IMPLEMENTED.md) / [运行时 Skills](docs/architecture/RUNTIME-SKILLS.md) | Coordinator、Researcher、Planner、Reviewer，提案与保存保护 |
-| [供应商接入](docs/verification/supplier-integration/RESULTS.md) / [第二层质量](docs/verification/layer-two/RESULTS.md) | 美团、飞猪、来源归属、实际增益和失败 |
-| [响应优化](docs/research/2026-11-15-response-performance-verification.md) / [地图与时间修复](docs/verification/ui-fixes-2026-11-15/README.md) | 最新实现、性能与交互证据 |
-| [OpenSpec](openspec/README.md) / [项目开发约定](AGENTS.md) | 需求、变更、验证与进度同步 |
-| [Notion 执行清单](https://app.notion.com/p/4179b3ed3a15814886b1d9070805ad13) / [E03](https://app.notion.com/p/4179b3ed3a15818b9cc8e5014acd258b) | 团队计划与更新记录 |
-| [协作流程](docs/planning/COLLABORATION.md) / [历史日程](docs/planning/SCHEDULE.md) | 分工、PR 与历史计划；日程本身不表示功能已完成 |
+## 整合边界
 
-11 月 5 日设计 Demo 在 `public/design-demos/`，运行 `node scripts/preview-design-demos.mjs` 可查看；它是历史设计归档，使用示例数据。正式工作台与归档 Demo 分开维护。
+- 当前为浏览器本机行程/会话存储，无账户云端同步或共同编辑；换网址的数据不自动迁移。
+- 精确位置临时使用，不默认进入行程、账目或分享；普通聊天只发送位置可用性与不含坐标的版本信息。
+- 不实现后台导航；实际导航交给高德。无实时票务库存、付款/下单，也不保证所有第三方事实和完整营业约束均已覆盖。
+- 任意城市完整多日AI初始规划仍不等于已实现；已有行程局部调整才是本次验收重点。
+- [PR47](https://github.com/hqiang335/4435-travel-assistant/pull/47)、[PR48](https://github.com/hqiang335/4435-travel-assistant/pull/48)检索质量，以及[PR49](https://github.com/hqiang335/4435-travel-assistant/pull/49)拖动/改期是其他分支，需按[合并说明](docs/V15-HANDOFF.md)逐项整合。
+
+`.openai/hosting.json` 保持目标main的绑定，不把A站点ID覆盖给接收方；各站点独立配置、独立发布。GitHub push/merge不会自动发布A或B站点。
+
+历史资料：[11月15日交付](docs/RELEASE-2026-11-15.md)、[11月18日整合](docs/INTEGRATED-WORKBENCH-HANDOFF.md)、[OpenSpec](openspec/README.md)、[开发约定](AGENTS.md)、[协作流程](docs/planning/COLLABORATION.md)。旧说明中的版本/未完成项只代表当时状态，以本页和v15交接为准。
