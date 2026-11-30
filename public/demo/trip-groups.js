@@ -32,6 +32,29 @@ export function sortUnits(rows, source) {
 export function movableUnit(unit) {
   return unit.every(row => !row.done && !row.locked);
 }
+export function hasActivityPayment(a,trip) {
+  return trip.paid.some(p=>p.activity_id===a.id||p.activity===a.id||p.place===a.place)||
+    (trip.expenses||[]).some(e=>e.place_id===a.place&&e.date===trip.days[a.day-1]?.date);
+}
+export function canChangeDay(trip, id) {
+  const row=trip.activities.find(a=>a.id===id);
+  if(!row || row.parent_activity_id)return false;
+  const group=trip.activities.filter(a=>a.id===id||a.parent_activity_id===id);
+  return group.every(a=>!a.done&&!a.locked&&!a.day_pinned&&a.planned_start==null&&
+    !hasActivityPayment(a,trip)&&
+    !(a.visit_kind==='stay'&&[trip.days[a.day-1].overnight_place,trip.days[a.day-2]?.overnight_place].includes(a.place)));
+}
+export function moveGroupToDay(trip,id,day) {
+  if(!trip.days[day-1]||!canChangeDay(trip,id))throw Error('这组地点有固定安排，或属于同一天的景区。');
+  const source=trip.activities.find(a=>a.id===id);
+  if(source.day===day)return trip;
+  const moving=trip.activities.filter(a=>a.id===id||a.parent_activity_id===id);
+  const remaining=trip.activities.filter(a=>!moving.includes(a));
+  const next={...trip,activities:trip.days.flatMap(d=>[
+    ...remaining.filter(a=>a.day===d.day),...(d.day===day?moving.map(a=>({...a,day})):[])
+  ])};
+  return next;
+}
 export function reorderActivity(trip, sourceId, targetId, edge) {
   const source = trip.activities.find(row => row.id === sourceId);
   if (!source || !['before', 'after'].includes(edge)) throw Error('请选择当天的安排。');

@@ -21,11 +21,13 @@ function cardPositions(list) {
   return positions;
 }
 
-export function installItineraryDrag(root, { context, onDrop, onStep, onFinish, returnKind, onReturn }) {
+export function installItineraryDrag(root, { context, onDrop, onStep, onFinish, returnKind, onReturn, destinations, onChangeDay }) {
   let gesture = null, suppressClick = false;
   const reflows = new Set();
 
   function clean(g) {
+    g.dayTarget?.classList.remove('day-drop-hover');
+    g.dayTray?.remove();
     g.returnPanel?.classList.remove('shelf-return-hover');
     clearTimeout(g.hold);
     cancelAnimationFrame(g.frame);
@@ -81,6 +83,18 @@ export function installItineraryDrag(root, { context, onDrop, onStep, onFinish, 
     g.scope.append(g.slot);
     if (painted) g.units.forEach(unit => { if (unit !== g.unit) unit.style.transform = ''; });
     g.capture.setPointerCapture(g.pointer);
+    g.days=destinations?.(g.id)||[];
+    if(g.days.length){
+      const tray=document.createElement('div');
+      tray.className='day-drop-tray';
+      const label=document.createElement('small');label.textContent='拖到要去的日期';tray.append(label);
+      for(const d of g.days){
+        const target=document.createElement('span');
+        target.dataset.dropDay=d.day;target.textContent=d.date.slice(5).replace('-','.');
+        target.title='移到第 '+d.day+' 天';tray.append(target);
+      }
+      root.append(tray);g.dayTray=tray;
+    }
     suppressClick = true;
     draw(g);
   }
@@ -99,6 +113,14 @@ export function installItineraryDrag(root, { context, onDrop, onStep, onFinish, 
   }
 
   function draw(g, elapsed = 0) {
+    if(g.dayTray){
+      const tabs=[...root.querySelectorAll('.days [data-action="day"],.map-days [data-action="day"]')].filter(t=>g.days.some(d=>d.day===Number(t.dataset.id)));
+      const visible=tabs.some(t=>{const b=t.getBoundingClientRect();return b.height&&b.top>=0&&b.bottom<=innerHeight;});
+      g.dayTray.hidden=visible&&tabs.every(t=>{const b=t.getBoundingClientRect();return b.width&&b.left>=0&&b.right<=innerWidth;});
+      const targets=[...tabs,...g.dayTray.children].filter(t=>t.dataset.id||t.dataset.dropDay);
+      const hit=targets.find(t=>{const b=t.getBoundingClientRect();return b.width&&b.height&&g.x>=b.left&&g.x<=b.right&&g.y>=b.top&&g.y<=b.bottom;});
+      if(hit!==g.dayTarget){g.dayTarget?.classList.remove('day-drop-hover');hit?.classList.add('day-drop-hover');g.dayTarget=hit;}
+    }
     const frame = g.scroller === document.scrollingElement ? {top:0,bottom:innerHeight,left:0,right:innerWidth} : g.scroller.getBoundingClientRect();
     const top = Math.max(0, frame.top), bottom = Math.min(innerHeight, frame.bottom);
     const inFrame = g.x >= frame.left && g.x <= frame.right && g.y >= top && g.y <= bottom;
@@ -122,7 +144,7 @@ export function installItineraryDrag(root, { context, onDrop, onStep, onFinish, 
     while (to + 1 < g.stops.length && dy > (g.stops[to] + g.stops[to + 1]) / 2 + 3) to++;
     while (to > 0 && dy < (g.stops[to - 1] + g.stops[to]) / 2 - 3) to--;
     makeRoom(g, g.inside ? to : g.from);
-    g.unit.style.transform = translate(clamp(dy, Math.min(g.carry, g.stops[0] - 5), Math.max(g.carry, g.stops.at(-1) + 5)));
+    g.unit.style.transform = g.days?.length&&!g.inside ? `translate3d(${g.x-g.startX}px,${dy}px,0)` : translate(clamp(dy, Math.min(g.carry, g.stops[0] - 5), Math.max(g.carry, g.stops.at(-1) + 5)));
     return speed;
   }
 
@@ -177,6 +199,10 @@ export function installItineraryDrag(root, { context, onDrop, onStep, onFinish, 
     if (g.phase === 'armed') { clean(g); return; }
     if (g.phase !== 'dragging') return;
     draw(g);
+    if(!cancel&&g.dayTarget){
+      const target=Number(g.dayTarget.dataset.dropDay||g.dayTarget.dataset.id);
+      g.phase='landing';clean(g);await onChangeDay(g.id,target,g.token);return;
+    }
     if(!cancel && g.returning && onReturn){
       const {id,token}=g;
       g.phase='landing';clean(g);
@@ -244,8 +270,14 @@ export function installItineraryDrag(root, { context, onDrop, onStep, onFinish, 
   }, true);
   root.addEventListener('keydown', e => {
     const handle = e.target.closest('[data-reorder-handle]');
-    if (!handle || !['ArrowUp','ArrowDown'].includes(e.key)) return;
+    if (!handle || !['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) return;
     e.preventDefault();
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){
+      const id=handle.dataset.id,tab=root.querySelector('.days [aria-pressed="true"]');
+      const day=Number(tab?.dataset.id)+(e.key==='ArrowLeft'?-1:1);
+      if(!e.repeat&&!gesture&&destinations?.(id).some(d=>d.day===day))void onChangeDay(id,day,context());
+      return;
+    }
     if (!e.repeat && !gesture) void onStep(handle.dataset.id, e.key === 'ArrowUp' ? 'up' : 'down');
   });
   document.addEventListener('keydown', e => { if (gesture && e.key === 'Escape') { e.preventDefault(); cancel(); } });

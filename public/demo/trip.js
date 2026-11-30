@@ -40,6 +40,11 @@ export function createTrip({ city, startDate, endDate, party = 2, title, dayStar
 export function rescheduleTrip(trip, start, end) {
   const dates = dateRange(start, end);
   if (start === trip.days[0].date && end === trip.days.at(-1).date) return trip;
+  for (const day of trip.days) {
+    if(dates[day.day-1]!==day.date&&trip.activities.some(a=>a.day===day.day&&a.done))throw Error(day.date+' 已有完成记录，请保留这个日期。');
+    if (dates[day.day-1]!==day.date && (day.overnight_locked || trip.activities.some(a=>a.day===day.day && (a.locked||a.day_pinned))))
+      throw Error(day.date+' 有固定日期的安排或住宿，请先解锁再改期。');
+  }
   const expenses = trip.expenses || [];
   for (const removed of trip.days.slice(dates.length)) {
     if (removed.overnight_place || Object.values(removed.candidates || {}).some(ids=>ids.length)) {
@@ -98,13 +103,21 @@ export function isTrip(s) {
   }
   const owns = id => typeof id==='string' && Object.hasOwn(s.place_refs, id);
   for (const d of s.days) {
+    if (d.rest_day !== undefined && typeof d.rest_day !== 'boolean') return false;
     if (d.overnight_place !== undefined && !owns(d.overnight_place)) return false;
+    if (d.overnight_locked !== undefined && (typeof d.overnight_locked!=='boolean' || d.overnight_locked&&!d.overnight_place)) return false;
+    const t=d.hotel_transfer;
+    if (t!==undefined && (!t||!owns(t.from)||!owns(t.to)||t.suggested!==undefined&&typeof t.suggested!=='boolean'||!routeModes.includes(t.mode)||!Number.isInteger(t.choice)||t.choice<0||t.choice>2)) return false;
     if (d.candidates !== undefined && (!d.candidates || typeof d.candidates!=='object' || Array.isArray(d.candidates) ||
       !Object.entries(d.candidates).every(([k,ids])=>Object.hasOwn(shelfNames,k)&&Array.isArray(ids)&&ids.length<=200&&new Set(ids).size===ids.length&&ids.every(owns)))) return false;
   }
   if (!Array.isArray(s.favorites) || s.favorites.length > 200 || !s.favorites.every(owns) || !Array.isArray(s.activities) || s.activities.length > 80) return false;
   const ids = new Set();
   for (const a of s.activities) {
+    if (a?.duration_source !== undefined && !['default','manual','guide'].includes(a.duration_source)) return false;
+    if(a?.slot_locked!==undefined&&(typeof a.slot_locked!=='boolean'||a.slot_locked&&!a.locked))return false;
+    if(a?.appointment!==undefined&&typeof a.appointment!=='boolean')return false;
+    if (a?.day_pinned!==undefined && typeof a.day_pinned!=='boolean' || a?.arrival_buffer!==undefined && (!a.locked||!Number.isInteger(a.arrival_buffer)||a.arrival_buffer<0||a.arrival_buffer>a.fixed)) return false;
     if (a?.route_from !== undefined && (!identifier(a.route_from) || a.route_from === a.id)) return false;
     if (a?.travel_mode !== undefined && a.travel_mode !== 'auto' && !routeModes.includes(a.travel_mode) || a?.route_choice !== undefined && (!Number.isInteger(a.route_choice) || a.route_choice < 0 || a.route_choice > 2) || a?.planned_start !== undefined && (!minute(a.planned_start) || a.planned_start === 1440)) return false;
     if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !validVisitDuration(a) || (a.visit_kind!==undefined&&!Object.hasOwn(shelfNames,a.visit_kind)) || (a.visit_note!==undefined&&!plainText(a.visit_note,80)) || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;

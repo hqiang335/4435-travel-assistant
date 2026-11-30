@@ -1,0 +1,430 @@
+{
+  "city": "成都",
+  "entry": "统筹多日",
+  "before": [
+    [
+      "宽窄巷子景区",
+      1,
+      60
+    ],
+    [
+      "春熙路步行街",
+      1,
+      60
+    ],
+    [
+      "文殊院",
+      1,
+      60
+    ],
+    [
+      "成都武侯祠博物馆",
+      1,
+      60
+    ],
+    [
+      "成都大熊猫繁育研究基地",
+      1,
+      60
+    ]
+  ],
+  "errors": [],
+  "question": "把已加入的景点放在整段旅行里规划，空白日也可以安排。参考飞猪、美团和游览攻略估算默认停留，保留我设定的时间、休息日和预约。按每天可用时间与地理位置分天，并建议能衔接前后两天的住宿备选。",
+  "answer": "第 1 天 3 站，第 2 天 2 站。已按游览资料估算 5 站的停留。 第 2 天上午给成都大熊猫繁育研究基地预留了 3 小时。",
+  "task": {
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "topics": [],
+    "intent": "optimize",
+    "day": 1,
+    "kinds": [
+      "visit"
+    ],
+    "scope": "nearby",
+    "keyword": "",
+    "exclude_terms": [],
+    "change_choices": false,
+    "mode": "auto",
+    "operation": "multi_day"
+  },
+  "usage": {
+    "input_tokens": 18761,
+    "output_tokens": 413,
+    "cache_hit_tokens": 4992,
+    "model_calls": 2,
+    "tool_calls": 34,
+    "provider_calls": 42,
+    "web_calls": 5,
+    "supplier_calls": 4
+  },
+  "sources": [
+    {
+      "id": "guide-flyai",
+      "label": "飞猪游览建议",
+      "record_id": "guide-flyai"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "get_place_details",
+      "status": "ok",
+      "milliseconds": 716
+    },
+    {
+      "tool": "get_place_details",
+      "status": "ok",
+      "milliseconds": 1409
+    },
+    {
+      "tool": "get_place_details",
+      "status": "ok",
+      "milliseconds": 1385
+    },
+    {
+      "tool": "get_place_details",
+      "status": "ok",
+      "milliseconds": 1411
+    },
+    {
+      "tool": "get_place_details",
+      "status": "ok",
+      "milliseconds": 1692
+    },
+    {
+      "tool": "search_visit_guides",
+      "status": "ok",
+      "query": "成都 文殊院 游玩攻略 建议游玩时长 游览顺序",
+      "milliseconds": 438
+    },
+    {
+      "tool": "search_visit_guides",
+      "status": "ok",
+      "query": "成都 成都大熊猫繁育研究基地 游玩攻略 建议游玩时长 游览顺序",
+      "milliseconds": 444
+    },
+    {
+      "tool": "search_visit_guides",
+      "status": "ok",
+      "query": "成都 春熙路步行街 游玩攻略 建议游玩时长 游览顺序",
+      "milliseconds": 454
+    },
+    {
+      "tool": "search_visit_guides",
+      "status": "ok",
+      "query": "成都 宽窄巷子景区 游玩攻略 建议游玩时长 游览顺序",
+      "milliseconds": 457
+    },
+    {
+      "tool": "search_visit_guides",
+      "status": "ok",
+      "query": "成都 成都武侯祠博物馆 游玩攻略 建议游玩时长 游览顺序",
+      "milliseconds": 546
+    },
+    {
+      "tool": "supplier_meituan",
+      "status": "ok",
+      "topics": [
+        "攻略",
+        "游览时长",
+        "分天安排"
+      ],
+      "milliseconds": 8285
+    },
+    {
+      "tool": "supplier_flyai",
+      "status": "ok",
+      "topics": [
+        "攻略",
+        "游览时长",
+        "分天安排"
+      ],
+      "milliseconds": 12788
+    },
+    {
+      "role": "multi_day_guide",
+      "status": "ok",
+      "milliseconds": 1973
+    },
+    {
+      "stage": "visit_guide_evidence",
+      "estimates": [
+        {
+          "id": "sight4",
+          "minutes": 180,
+          "source": "guide-flyai",
+          "quote": "成都大熊猫繁育研究基地｜建议 3 小时（180 分钟）"
+        },
+        {
+          "id": "sight3",
+          "minutes": 120,
+          "source": "guide-flyai",
+          "quote": "成都武侯祠博物馆｜建议 2 小时（120 分钟）"
+        },
+        {
+          "id": "sight2",
+          "minutes": 120,
+          "source": "guide-flyai",
+          "quote": "文殊院｜建议 2 小时（120 分钟）"
+        },
+        {
+          "id": "sight0",
+          "minutes": 120,
+          "source": "guide-flyai",
+          "quote": "宽窄巷子景区｜建议 2 小时（120 分钟）"
+        },
+        {
+          "id": "sight1",
+          "minutes": 180,
+          "source": "guide-flyai",
+          "quote": "春熙路步行街｜建议 3 小时（180 分钟）"
+        }
+      ]
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 392
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 701
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 737
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 692
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 828
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 632
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 755
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 620
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 506
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 865
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 669
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 546
+    },
+    {
+      "role": "reviewer",
+      "status": "ok",
+      "milliseconds": 1751
+    },
+    {
+      "stage": "multi_day_review",
+      "issues": [],
+      "days": [
+        3,
+        2
+      ]
+    },
+    {
+      "tool": "supplier_flyai",
+      "status": "ok",
+      "topics": [
+        "住宿"
+      ],
+      "milliseconds": 2151
+    },
+    {
+      "tool": "supplier_flyai",
+      "status": "ok",
+      "topics": [
+        "住宿"
+      ],
+      "milliseconds": 2196
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 178
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 755
+    },
+    {
+      "tool": "plan_hotel_connection",
+      "status": "ok",
+      "milliseconds": 115
+    },
+    {
+      "tool": "plan_hotel_connection",
+      "status": "ok",
+      "milliseconds": 385
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 171
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 693
+    },
+    {
+      "tool": "plan_hotel_connection",
+      "status": "ok",
+      "milliseconds": 472
+    },
+    {
+      "tool": "plan_hotel_connection",
+      "status": "ok",
+      "milliseconds": 595
+    }
+  ],
+  "progress": "",
+  "stays": [
+    {
+      "type": "overnight_choices",
+      "night": 1,
+      "evening": "春熙路步行街",
+      "morning": "成都大熊猫繁育研究基地",
+      "choices": [
+        {
+          "name": "东方丽致酒店（成都春熙路太古里店）",
+          "near": "春熙路步行街",
+          "url": "https://router.feizhu.com",
+          "address": "上东大街段289号",
+          "place": "B0J0LHL4I0",
+          "evening": {
+            "minutes": 5,
+            "label": "步行"
+          },
+          "morning": {
+            "minutes": 44,
+            "label": "打车／驾车"
+          },
+          "lateBy": null
+        },
+        {
+          "name": "LUME既白·童趣隐奢亲子民宿(成都熊猫基地店)",
+          "near": "成都大熊猫繁育研究基地",
+          "url": "https://router.feizhu.com",
+          "address": "成华区斧头山四巷6号菁华翠庭D区15栋1单元3楼304号",
+          "place": "B0LRB6MDU3",
+          "evening": {
+            "minutes": 29,
+            "label": "打车／驾车"
+          },
+          "morning": {
+            "minutes": 21,
+            "label": "打车／驾车"
+          },
+          "lateBy": null
+        }
+      ]
+    }
+  ],
+  "after": [
+    [
+      "宽窄巷子景区",
+      1,
+      120,
+      "09:00–11:00"
+    ],
+    [
+      "成都武侯祠博物馆",
+      1,
+      120,
+      "11:23–13:23"
+    ],
+    [
+      "春熙路步行街",
+      1,
+      180,
+      "13:47–16:47"
+    ],
+    [
+      "成都大熊猫繁育研究基地",
+      2,
+      180,
+      "09:00–12:00"
+    ],
+    [
+      "文殊院",
+      2,
+      120,
+      "12:38–14:38"
+    ]
+  ],
+  "estimates": [
+    {
+      "id": "sight4",
+      "minutes": 180,
+      "source": "guide-flyai",
+      "quote": "成都大熊猫繁育研究基地｜建议 3 小时（180 分钟）"
+    },
+    {
+      "id": "sight3",
+      "minutes": 120,
+      "source": "guide-flyai",
+      "quote": "成都武侯祠博物馆｜建议 2 小时（120 分钟）"
+    },
+    {
+      "id": "sight2",
+      "minutes": 120,
+      "source": "guide-flyai",
+      "quote": "文殊院｜建议 2 小时（120 分钟）"
+    },
+    {
+      "id": "sight0",
+      "minutes": 120,
+      "source": "guide-flyai",
+      "quote": "宽窄巷子景区｜建议 2 小时（120 分钟）"
+    },
+    {
+      "id": "sight1",
+      "minutes": 180,
+      "source": "guide-flyai",
+      "quote": "春熙路步行街｜建议 3 小时（180 分钟）"
+    }
+  ],
+  "savedCandidate": {
+    "night": 1,
+    "id": "amap-B0J0LHL4I0"
+  },
+  "persisted": true,
+  "mapAndList": true,
+  "undo": true,
+  "redo": true
+}

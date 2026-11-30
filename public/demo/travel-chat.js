@@ -1,3 +1,4 @@
+import {planningPrompts} from './planning-prompts.js';
 import {icon} from './mobile-ui.js';
 import {isDesktop, panelMotion, installDraggableLauncher} from './ui-interactions.js';
 import {newId} from './id.js';
@@ -61,7 +62,7 @@ export function installTravelAssistant(hooks) {
   window.visualViewport?.addEventListener('scroll',viewport);
   window.addEventListener('resize',viewport);
   window.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&drawer&&!document.querySelector('#modal[open]')){ev.preventDefault();close();}});
-  async function open(scope,question) {
+  async function open(scope,question,extra={}) {
     const fresh=hooks.getContext();if(!fresh)return;
     if(busy&&context?.trip.id!==fresh.trip.id)controller?.abort();
     context=fresh;hooks.prepare?.();
@@ -76,19 +77,21 @@ export function installTravelAssistant(hooks) {
       if(thread.status==='running'&&!busy) {await save(t=>{t.status='interrupted';for(const message of t.messages)if(message.partial)message.partial_note='回答尚未完成，以上内容已保留。';t.events.push({type:'interrupted',at:Date.now()});});error='上次查询被中断。已显示的内容已保存，可以继续上一问。';}
       const entering=!drawer;
       if(!drawer){drawer=document.createElement('section');drawer.className='travel-chat assistant-v2';drawer.setAttribute('role','dialog');drawer.setAttribute('aria-label','旅行助手');document.body.append(drawer);document.body.classList.add('chat-is-open');bind();}
-      render();viewport();refresh();if(entering){void panelMotion(drawer,true,isDesktop()?'x':'y');drawer.querySelector('.chat-back').focus({preventScroll:true});}if(question)void ask(question);
+      render();viewport();refresh();if(entering){void panelMotion(drawer,true,isDesktop()?'x':'y');drawer.querySelector('.chat-back').focus({preventScroll:true});}if(question)void ask(question,false,extra);
     }catch(err){hooks.toast(err.message);}
   }
   function title(){return thread.scope.type==='place'?thread.scope.name:thread.scope.type==='day'?'DAY '+thread.scope.day+' · '+context.trip.city:context.trip.city+'之旅';}
+  function promptButtons(trip){return '<div class="planning-prompts">'+planningPrompts(trip,thread.scope).map(p=>'<button data-chat-prompt="'+e(p.question)+'"'+(p.action?' data-planning-action="'+e(p.action)+'"':'')+'>'+e(p.label)+'</button>').join('')+'</div>';}
   function render(toEnd=false) {
     if(!drawer)return;
     const memories=thread.memory.items.filter(m=>m.active),current=hooks.getContext();
+    const chips=promptButtons(current.trip);
     drawer.innerHTML=`<header class="chat-head"><button type="button" class="chat-back" aria-label="收起旅行助手" data-chat-close>‹</button><div><small>慢行 · 旅行助手</small><h2>${e(title())}</h2></div><button class="assistant-history" data-chat-history aria-label="历史对话" aria-expanded="${historyOpen}" aria-controls="assistant-history-list">${historyOpen?'返回对话':'历史'}</button></header>
       <div class="assistant-context"><label>正在讨论 <select aria-label="讨论范围" data-chat-scope ${busy?'disabled':''}><option value="trip" ${thread.scope.type==='trip'?'selected':''}>整段旅行</option>${current.trip.days.map(d=>`<option value="day-${d.day}" ${thread.scope.type==='day'&&thread.scope.day===d.day?'selected':''}>DAY ${d.day} · ${e(d.date.slice(5))}</option>`).join('')}${thread.scope.place_id?`<option value="place" ${thread.scope.type==='place'?'selected':''}>${e(thread.scope.name)}</option>`:''}</select></label><button data-chat-memory>偏好${memories.length?' · '+memories.length:''}</button></div>
       <div class="chat-scroll place-chat">${historyOpen?`<section class="assistant-history-list" id="assistant-history-list" aria-label="历史对话列表"><button data-chat-new>＋ 新对话</button>${threads.map(t=>`<div><button data-chat-thread="${e(t.id)}">${e(t.title)}<small>${e(t.scope.name||('DAY '+(t.scope.day||1)))}</small></button><button data-chat-delete="${e(t.id)}" aria-label="删除对话：${e(t.title)}">删除</button></div>`).join('')}<p class="small">删除只移除对话。旅行偏好可在“偏好”中忘记。</p></section>`:''}
       ${!historyOpen&&memoryOpen?`<section class="assistant-memory"><h3>这次旅行的偏好</h3><p class="small">来自你的原话，可直接纠正或忘记。</p>${memories.map(m=>`<div><span>${e(m.text)}</span><button data-chat-forget="${e(m.id)}">忘记</button></div>`).join('')||'<p>暂时没有保存的偏好。</p>'}</section>`:''}
       ${(historyOpen?[]:thread.messages).map(m=>`<article class="place-chat-message ${m.role==='user'?'user':'assistant'}" data-message-id="${e(m.id)}">${m.role==='user'?'<p>'+e(m.content)+'</p>':renderBlocks(m)}</article>`).join('')}
-      ${!historyOpen&&!thread.messages.length?`<div class="assistant-welcome"><span>${icon('sparkle')}</span><h3>一起把这趟旅行安排好</h3><p>找一家想坐下来的茶馆，或把今天的路线排得更顺。</p><div><button data-chat-prompt="帮我优化第${context.day}天的景点顺序">优化 DAY ${context.day}</button><button data-chat-prompt="宽窄巷子有哪些正餐和茶馆值得去？">找正餐和茶馆</button></div></div>`:''}
+      ${!historyOpen&&!busy?(thread.messages.length?'<details class="chat-followup-prompts"><summary>可问的问题</summary>'+chips+'</details>':'<div class="assistant-welcome"><span>'+icon('sparkle')+'</span><h3>一起把这趟旅行安排好</h3>'+chips+'</div>'):''}
       <div class="place-chat-status" role="status">${e(busy?progress.at(-1)||'正在查询…':error)}${error&&!busy?'<button data-chat-retry>继续上一问</button>':''}</div><span class="chat-announcer" aria-live="polite"></span></div>
       <form class="place-question-form chat-compose"><input name="question" aria-label="追问" maxlength="1000" placeholder="说说你想怎么安排…" value="${e(thread.draft)}" autocomplete="off" required><button type="${busy?'button':'submit'}" class="primary" ${busy?'data-chat-stop':''}>${busy?'停止':'发送'}</button></form>`;
     reflectAcceptedProposals();
@@ -174,7 +177,10 @@ export function installTravelAssistant(hooks) {
       busy=false;
       if(drawer&&thread.id===threadId){
         if(!streamed&&!completed){scroll=drawer.querySelector('.chat-scroll')?.scrollTop||0;render();}
-        else{const button=drawer.querySelector('.chat-compose button');if(button){button.type='submit';button.removeAttribute('data-chat-stop');button.textContent='发送';}const select=drawer.querySelector('[data-chat-scope]');if(select)select.disabled=false;const status=drawer.querySelector('.place-chat-status');if(status)status.innerHTML=e(error)+(error?'<button data-chat-retry>继续上一问</button>':'');}
+        else{const button=drawer.querySelector('.chat-compose button');if(button){button.type='submit';button.removeAttribute('data-chat-stop');button.textContent='发送';}const select=drawer.querySelector('[data-chat-scope]');if(select)select.disabled=false;
+          const scrollArea=drawer.querySelector('.chat-scroll'),statusNode=scrollArea?.querySelector('.place-chat-status');
+          if(statusNode&&!historyOpen&&!scrollArea.querySelector('.chat-followup-prompts'))statusNode.insertAdjacentHTML('beforebegin','<details class="chat-followup-prompts"><summary>可问的问题</summary>'+promptButtons(hooks.getContext().trip)+'</details>');
+          const status=drawer.querySelector('.place-chat-status');if(status)status.innerHTML=e(error)+(error?'<button data-chat-retry>继续上一问</button>':'');}
       }
     }
   }
@@ -197,7 +203,7 @@ export function installTravelAssistant(hooks) {
         if(b.dataset.chatDelete){try{sessionStorage.removeItem(draftKey(b.dataset.chatDelete));}catch{/* optional */}await deleteThread(b.dataset.chatDelete);threads=await threadsFor(context.trip.id);if(thread.id===b.dataset.chatDelete){thread=threads[0]||newThread(context);thread=await updateThread(thread.id,t=>t||thread);}render();return;}
         if(b.dataset.chatThread){thread=await updateThread(b.dataset.chatThread,t=>{if(t)t.draft=restoredDraft(t);return t;})||thread;historyOpen=false;scroll=0;error='';render(true);return;}
         if(b.hasAttribute('data-chat-new')){thread=newThread(context);await updateThread(thread.id,()=>thread);historyOpen=false;scroll=0;error='';render();return;}
-        if(b.dataset.chatPrompt){void ask(b.dataset.chatPrompt);return;}
+        if(b.dataset.chatPrompt){void ask(b.dataset.chatPrompt,false,b.dataset.planningAction?{planning_action:b.dataset.planningAction}:{});return;}
         if(b.hasAttribute('data-chat-retry')){void ask([...thread.messages].reverse().find(m=>m.role==='user')?.content,true);return;}
         if(b.dataset.venueMap){
           const places=thread.messages.find(m=>m.id===b.dataset.venueMap)?.blocks?.find(x=>x.type==='places')?.places;
@@ -208,8 +214,14 @@ export function installTravelAssistant(hooks) {
         if(b.dataset.assistantShelf){
           if(context.readonly){hooks.toast('只读行程不能修改');return;}
           b.disabled=true;
-          const saved=await hooks.saveCandidate(b.dataset.assistantShelf,b.dataset.kind);
-          if(saved)b.textContent='已存入当天备选';else b.disabled=false;
+          const targetDay=b.dataset.night?Number(b.dataset.night):undefined;
+          if(targetDay){
+            const place=thread.messages.flatMap(m=>(m.blocks||[]).filter(block=>block.type==='overnight_choices'&&block.night===targetDay)
+              .flatMap(block=>block.choices.map(choice=>choice.place))).find(p=>p?.provider_id===b.dataset.assistantShelf);
+            if(place?.location)rememberPlace(place);
+          }
+          const saved=await hooks.saveCandidate(b.dataset.assistantShelf,b.dataset.kind,targetDay);
+          if(saved)b.textContent=targetDay?'已存入第 '+targetDay+' 晚备选':'已存入当天备选';else b.disabled=false;
           return;
         }
         const id=b.dataset.assistantMap||b.dataset.assistantAdd||b.dataset.assistantRoute;
@@ -229,6 +241,9 @@ export function installTravelAssistant(hooks) {
       }catch(err){error=err instanceof TypeError?'这一步未完成，请重新打开对话后再试':err.message;render();}
     });
   }
-  bubble.onclick=()=>void open();refresh();
+  bubble.onclick=()=>{
+    const active=hooks.getContext()?.day;
+    void open(thread?.scope.type==='day'&&thread.scope.day!==active?{type:'day',day:active}:undefined);
+  };refresh();
   return {open,close,refresh};
 }

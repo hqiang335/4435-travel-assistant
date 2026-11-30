@@ -20,7 +20,7 @@ export function visitShelf(trip, activity) {
   return placeShelf(trip.place_refs[id])||placeShelf(livePlace(id));
 }
 export function validVisitDuration(a) {
-  return Number.isInteger(a.duration) && (a.duration >= 15 && a.duration <= 1439 ||
+  return Number.isInteger(a.duration) && (a.appointment===true&&a.duration>=0&&a.duration<=1439 || a.duration >= 15 && a.duration <= 1439 ||
     a.duration === 0 && Object.hasOwn(shelfNames,a.visit_kind));
 }
 export function dailyCandidates(trip, day, kind) {
@@ -53,10 +53,12 @@ export function nightDate(trip,day) {
 export function setStay(trip,day,until,id,replace=false) {
   if(!trip.days[day-1]||!Number.isInteger(until)||until<=day||until>trip.days.length+1||!Object.hasOwn(trip.place_refs,id))throw Error('请选择有效的入住和退房日期。');
   const others=[...new Set(trip.days.slice(day-1,until-1).map(d=>d.overnight_place).filter(v=>v&&v!==id))];
+  if (trip.days.slice(day-1,until-1).some(d=>d.overnight_locked && d.overnight_place!==id)) throw Error('这段住宿已锁定，请先解锁。');
   if(others.length&&!replace)return others;
   const old=stayFor(trip,day,id);
-  if(trip.days[day-1].overnight_place===id && old.to>until)for(let n=until;n<old.to;n++)delete trip.days[n-1].overnight_place;
-  for(let n=day;n<until;n++){trip.days[n-1].overnight_place=id;setCandidate(trip,n,'stay',id);}
+  if (old?.to>until && trip.days.slice(until-1,old.to-1).some(d=>d.overnight_locked)) throw Error('这段住宿已锁定，请先解锁。');
+  if(trip.days[day-1].overnight_place===id && old.to>until)for(let n=until;n<old.to;n++){delete trip.days[n-1].overnight_place;delete trip.days[n-1].hotel_transfer;}
+  for(let n=day;n<until;n++){const d=trip.days[n-1];if(d.hotel_transfer?.to!==id)delete d.hotel_transfer;d.overnight_place=id;setCandidate(trip,n,'stay',id);}
   return [];
 }
 export function stopRole(rows,activity) {
@@ -90,7 +92,7 @@ export function returnShelfVisit(trip,id) {
   trip.activities.splice(trip.activities.indexOf(a),1);
 }
 export function dayMapPlaces({rows,places,candidates={}}) {
-  const refs=new Map(places.map(p=>[p.id,p])), labels=activityLabels(rows), markers=new Map();
+  const refs=new Map(places.map(p=>[p.id,p])), labels=activityLabels(rows.filter(a=>!a.hotel_boundary)), markers=new Map();
   const add=(id,kind,a)=>{
     const p=refs.get(id);
     if(!p)return;
@@ -98,7 +100,7 @@ export function dayMapPlaces({rows,places,candidates={}}) {
     if(!markers.has(identity))markers.set(identity,{id,place:p,kind,visits:[],labels:[]});
     const m=markers.get(identity);
     m.kind ||= kind;
-    if(a){m.visits.push(a);m.labels.push(labels.get(a.id));}
+    if(a){m.visits.push(a);m.labels.push(a.hotel_boundary==='departure'?'出':a.hotel_boundary==='arrival'?'宿':labels.get(a.id));}
   };
   rows.forEach(a=>add(a.place,a.visit_kind||placeShelf(refs.get(a.place)),a));
   for(const kind of Object.keys(shelfNames))for(const id of candidates[kind]||[])add(id,kind);

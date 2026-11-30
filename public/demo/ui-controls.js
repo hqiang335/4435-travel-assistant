@@ -1,5 +1,6 @@
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const paths = {
+  unlock: 'M7 10V7a5 5 0 0 1 9.7-1.7M5 10h14v11H5zM12 14v3',
   stay: 'M3 19V7m18 12V9a2 2 0 0 0-2-2h-7v6M3 13h18M3 17h18M5 9h4v3H5z',
   meal: 'M5 3v6a3 3 0 0 0 6 0V3M8 3v18m12 0V3c-4 1-5 5-5 10h5',
   calendar: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',

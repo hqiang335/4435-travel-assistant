@@ -1,9 +1,14 @@
 import {dailyCandidates, setCandidate, setStay, stayFor, nightDate, addShelfVisit, returnShelfVisit, stopRole, shelfNames, visitShelf, placeShelf} from './day-shortlists.js';
+import {ensureRoutes} from './routing.js';
+import {schedule} from './core.js';
+import {nightCandidates,overnightEndpoints,compareHotel,nightComparisonText} from './overnight.js';
+import {routeQuery,fetchRoute} from './route-cache.js';
+import {selectedRoute,transportLabel} from './leg-transport.js';
 import {icon, button, esc} from './ui-controls.js';
 import {loadStationHint,stationHint} from './shortlist-route-hints.js';
 import {searchPlaces, livePlace, fetchPlace} from './places-client.js';
 
-export function createDayShelves({get, token, place, ensureRef, commit, render, modal, close, toast, grouping, prepareGroup}) {
+export function createDayShelves({get, token, place, ensureRef, commit, render, modal, close, toast, grouping, prepareGroup, askHotels}) {
   let expandedDay='', opened=new Set(), pending=null, modalToken='';
   const current=()=>{const {trip,day}=get();return trip.id+':'+day;};
   function expanded(kind) {
@@ -19,33 +24,33 @@ export function createDayShelves({get, token, place, ensureRef, commit, render, 
   const data=kind=>'data-kind="'+kind+'"';
   const cmd=(action,label,kind,id,cls='secondary',extra='')=>button('shelf-'+action,label,esc(label),cls,id,data(kind)+' '+extra);
 
-  async function save(mutate, key=token()) {
+  async function save(mutate, key=token(), booking) {
     if(!key||key!==token()){toast('行程已改变，请重新操作。');return false;}
     const {trip}=get(), next=structuredClone(trip);
     try {
       if(mutate(next)===false)return false;
-      return JSON.stringify(next)===JSON.stringify(trip)||await commit(next);
+      return JSON.stringify(next)===JSON.stringify(trip)||await commit(next,true,undefined,booking);
     } catch(error){toast(error.message);return false;}
   }
-  async function saveCandidate(id,kind,key=token()) {
+  async function saveCandidate(id,kind,key=token(),targetDay=get().day) {
     if(!Object.hasOwn(shelfNames,kind))return false;
-    const {day}=get();
+    const day=targetDay;
     const ok=await save(next=>{
       if(!ensureRef(id,next))return false;
       const ref=next.place_refs[id];
       if(ref.provider!=='amap'||!ref.providerId){toast('请搜索并选择实际门店。');return false;}
       setCandidate(next,day,kind,id);
     },key);
-    if(ok)toast('已存入当天'+shelfNames[kind]+'备选');
+    if(ok)toast('已存入第 '+day+' 天'+shelfNames[kind]+'备选');
     return ok;
   }
-  async function fromAssistant(providerId,kind) {
+  async function fromAssistant(providerId,kind,targetDay=get().day) {
     const key=token(),{trip}=get();
     if(!key){toast('请先打开可编辑的行程。');return false;}
     const id='amap-'+providerId;
     try{
       if(!trip.place_refs[id]&&!livePlace(id))await fetchPlace(trip.city,providerId,undefined,{priority:'interactive'});
-      return await saveCandidate(id,kind,key);
+      return await saveCandidate(id,kind,key,targetDay);
     }catch(error){toast(error.message);return false;}
   }
   function pick(kind) {
@@ -126,6 +131,7 @@ export function createDayShelves({get, token, place, ensureRef, commit, render, 
     if(!p)return;
     const choices=[];
     if(!readonly){
+      if(kind==='stay'&&night)choices.push(cmd('lock-night',trip.days.slice(night.from-1,night.to-1).some(d=>d.overnight_locked)?'解锁这段住宿':'锁定这段住宿',kind,id));
       if(kind==='stay')choices.push(cmd('night',night?'调整入住日期':'选为今晚住宿',kind,id));
       choices.push(cmd('place',visits.length&&kind==='meal'?'再安排一次用餐':'排入当天安排',kind,id,'primary',visits.length&&kind==='meal'?'data-repeat':''));
       for(const a of visits.filter(a=>!a.done&&!a.locked))choices.push(cmd('edit','编辑第 '+(trip.activities.filter(b=>b.day===day).findIndex(b=>b.id===a.id)+1)+' 站',kind,a.id));
@@ -136,26 +142,64 @@ export function createDayShelves({get, token, place, ensureRef, commit, render, 
     const out=document.querySelector('[data-station-hint]');
     if(out)void loadStationHint(trip,day,id).then(h=>{if(out.isConnected&&h)out.textContent=h.text;});
   }
+  async function compare(offset=0){
+    const {trip,day}=get(),key=token(),{last,first}=overnightEndpoints(trip,day);
+    const ids=nightCandidates(trip,day), batch=ids.slice(offset,offset+3);
+    const endpoint=a=>a?esc(place(a.place).name):'尚未安排';
+    const actions=[last&&cmd('find-hotels','在今晚末站附近找酒店','stay',last.place),first&&cmd('find-hotels','在明早首站附近找酒店','stay',first.place)].filter(Boolean);
+    if(offset)actions.push(cmd('compare','上一组酒店','stay','','secondary','data-offset="'+(offset-3)+'"'));
+    if(ids.length>offset+3)actions.push(cmd('compare','下一组酒店','stay','','secondary','data-offset="'+(offset+3)+'"'));
+    show('比较住宿通勤','<p>今晚从 <strong>'+endpoint(last)+'</strong> 出发，明早去 <strong>'+endpoint(first)+'</strong>。</p>'+
+      '<div class="hotel-compare" data-hotel-compare aria-live="polite">'+(ids.length?'正在核对两段交通…':'可以围绕其中一站找酒店，存入今晚的住宿备选后比较。')+'</div>',actions.join(''));
+    const output=document.querySelector('[data-hotel-compare]');if(!batch.length)return;
+    if(last&&schedule(trip,day).find(a=>a.id===last.id)?.end==null)await ensureRoutes(trip,{days:[day],through:last.id});
+    if(!output.isConnected||key!==token())return;
+    const evening=last&&schedule(trip,day).find(a=>a.id===last.id)?.end;
+    async function lookup(from,to,d,when){
+      for(const id of [from,to])if(!livePlace(id)?.location&&trip.place_refs[id]?.providerId)await fetchPlace(trip.city,trip.place_refs[id].providerId);
+      const q=routeQuery(trip,{place:from},{place:to,day:d},when);
+      if(!q)return null;
+      const r=selectedRoute(await fetchRoute(q));return r?{minutes:r.minutes,label:transportLabel(r)}:null;
+    }
+    const results=[], measured=[];
+    const label=leg=>leg?esc(leg.label)+' '+leg.minutes+' 分钟':'耗时待核对';
+    for(const id of batch){
+      if(!output.isConnected||key!==token())return;
+      const h=await compareHotel(trip,day,id,evening,lookup);measured.push(h);
+      results.push('<article class="night-option"><strong>'+esc(place(id).name)+'</strong><div>今晚到店　'+label(h.evening)+'</div><div>明早出发　'+label(h.morning)+'</div>'+
+        (h.total==null?'':'<small>两段合计 '+h.total+' 分钟</small>')+(h.lateBy?'<p>按次日出发时间预计晚 '+h.lateBy+' 分钟，请提前出发或换酒店。</p>':'')+
+        (trip.days[day-1].overnight_place===id?'<small>　已选住</small>':cmd('night','选住这家','stay',id,'shelf-link'))+'</article>');
+      if(output.isConnected&&key===token()){
+        const tip=batch.length===ids.length&&measured.length===batch.length?nightComparisonText(trip,measured):'';
+        output.innerHTML=(tip?'<p class="night-fit">'+esc(tip)+'</p>':'')+results.join('');
+      }
+    }
+  }
   function nightForm(id) {
     const {trip,day}=get(),night=stayFor(trip,day,id), currentNight=trip.days[day-1].overnight_place===id;
+    if(currentNight&&trip.days.slice(night.from-1,night.to-1).some(d=>d.overnight_locked)){toast('这段住宿已锁定，请先解锁。');return;}
     const from=currentNight?night.from:day, end=currentNight?night.to:day+1;
     const options=(lo,hi,chosen)=>Array.from({length:hi-lo+1},(_,i)=>lo+i).map(n=>'<option value="'+n+'" '+(n===chosen?'selected':'')+'>'+nightDate(trip,n)+'</option>').join('');
-    show('安排住宿','<p>'+esc(place(id).name)+'</p><form id="shelf-night"><div class="time-fields"><label class="field">入住<select name="from">'+options(1,trip.days.length,from)+'</select></label><label class="field">退房<select name="to">'+options(from+1,trip.days.length+1,end)+'</select></label></div></form>',
+    show('安排住宿','<p>'+esc(place(id).name)+'</p><form id="shelf-night"><div class="time-fields"><label class="field">入住<select name="from">'+options(1,trip.days.length,from)+'</select></label><label class="field">退房<select name="to">'+options(from+1,trip.days.length+1,end)+'</select></label></div><label class="stay-booked"><input name="booked" type="checkbox"> 已订好，锁定这段住宿</label></form>',
       (currentNight?cmd('clear-night','取消这段住宿','stay',id,'text-btn'):'')+'<button class="primary" form="shelf-night">保存住宿</button>');
     const form=document.querySelector('#shelf-night'), key=token();
     form.elements.from.onchange=()=>{const start=Number(form.elements.from.value);form.elements.to.innerHTML=options(start+1,trip.days.length+1,Math.max(start+1,Number(form.elements.to.value)));};
     form.onsubmit=async event=>{
       event.preventDefault();event.stopPropagation();if(key!==token())return;
-      const start=Number(form.elements.from.value), until=Number(form.elements.to.value);
+      const start=Number(form.elements.from.value), until=Number(form.elements.to.value), booked=form.elements.booked.checked;
+      const record=booked?{stay:id}:undefined;
       const apply=(next,replace)=>{
-        if(currentNight)for(let n=night.from;n<night.to;n++)delete next.days[n-1].overnight_place;
-        return setStay(next,start,until,id,replace);
+        if(currentNight)for(let n=night.from;n<night.to;n++){delete next.days[n-1].overnight_place;if(n<start||n>=until)delete next.days[n-1].hotel_transfer;}
+        const overlap=setStay(next,start,until,id,replace);
+        if(!overlap.length&&booked)for(const n of next.days.slice(start-1,until-1))n.overnight_locked=true;
+        return overlap;
       };
-      const conflicts=apply(structuredClone(trip),false);
+      let conflicts;
+      try{conflicts=apply(structuredClone(trip),false);}catch(e){toast(e.message);return;}
       if(conflicts.length){
         show('替换已有住宿','<p>'+esc(nightDate(trip,start)+' 至 '+nightDate(trip,until)+' 与 '+conflicts.map(v=>place(v).name).join('、')+' 的住宿重叠。')+'</p>',button('close','保留原住宿','保留原住宿','secondary')+'<button class="primary" id="shelf-replace">替换重叠夜晚</button>');
-        document.querySelector('#shelf-replace').onclick=async()=>{if(await save(next=>apply(next,true),key)){dismiss();toast('住宿已更新');}};
-      }else if(await save(next=>apply(next,false),key)){dismiss();toast('住宿已保存');}
+        document.querySelector('#shelf-replace').onclick=async()=>{if(await save(next=>apply(next,true),key,record)){dismiss();toast('住宿已更新');}};
+      }else if(await save(next=>apply(next,false),key,record)){dismiss();toast(booked?'已保存并锁定住宿':'住宿已保存');}
     };
   }
   function edit(id) {
@@ -188,10 +232,19 @@ export function createDayShelves({get, token, place, ensureRef, commit, render, 
         break;
       }
       case 'shelf-source': if(await saveCandidate(id,kind))dismiss();break;
+      case 'shelf-compare':await compare(Number(el.dataset.offset)||0);break;
+      case 'shelf-find-hotels':{const ref=trip.place_refs[id];if(ref){dismiss();await askHotels?.(ref,'请推荐'+ref.name+'附近的酒店，用于'+nightDate(trip,day)+'这一晚；我在比较当天末站和次日首站两种住宿位置。');}break;}
+      case 'shelf-lock-night':{
+        const n=stayFor(trip,day,id);if(!n)break;
+        const lock=!trip.days.slice(n.from-1,n.to-1).some(d=>d.overnight_locked);
+        if(await save(next=>{for(const night of next.days.slice(n.from-1,n.to-1)){if(lock)night.overnight_locked=true;else delete night.overnight_locked;}})){
+          dismiss();toast(lock?'这段住宿已锁定':'已解锁住宿');
+        }break;
+      }
       case 'shelf-night':nightForm(id);break;
       case 'shelf-clear-night': {
         const n=stayFor(trip,day,id);
-        if(n&&await save(next=>{for(let i=n.from;i<n.to;i++)delete next.days[i-1].overnight_place;})){dismiss();toast('已取消这段住宿');}
+        if(n&&await save(next=>{if(next.days.slice(n.from-1,n.to-1).some(d=>d.overnight_locked))throw Error('请先解锁住宿');for(let i=n.from;i<n.to;i++){delete next.days[i-1].overnight_place;delete next.days[i-1].hotel_transfer;}})){dismiss();toast('已取消这段住宿');}
         break;
       }
       case 'shelf-place':startPosition(id,kind,el.hasAttribute('data-repeat'));break;

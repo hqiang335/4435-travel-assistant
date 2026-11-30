@@ -15,10 +15,12 @@ function grouped() {
   return trip;
 }
 
-test('move a whole trip over a year boundary while preserving times, bookings, expenses and identity', () => {
+test('protect fixed calendar dates and move a flexible trip over a year boundary with expenses and identity', () => {
   const before = initial(), [one, two] = before.days;
   before.days[1].end = null;
   before.expenses = [one, two].map(d => createExpense(before, { name:'午餐', date:d.date, category:'餐饮', amount:'37.50' }));
+  assert.throws(()=>rescheduleTrip(before,'2026-12-31','2027-01-01'),/固定日期|完成记录/);
+  before.activities=before.activities.filter(a=>!a.done).map(a=>{const row={...a};delete row.locked;delete row.fixed;return row;});
   const original = structuredClone(before), next = rescheduleTrip(before, '2026-12-31', '2027-01-01');
   assert.deepEqual(before, original);
   assert.deepEqual(next.activities, before.activities);

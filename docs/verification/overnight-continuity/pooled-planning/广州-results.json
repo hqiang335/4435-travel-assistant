@@ -1,0 +1,396 @@
+{
+  "city": "广州",
+  "entry": "原话",
+  "before": [
+    [
+      "长隆欢乐世界",
+      1,
+      60
+    ],
+    [
+      "陈家祠",
+      1,
+      60
+    ],
+    [
+      "沙面岛",
+      1,
+      60
+    ],
+    [
+      "广州塔",
+      1,
+      60
+    ]
+  ],
+  "errors": [],
+  "question": "先把这几个景点收在了一起。帮我分到前两天，欢乐世界想玩尽兴，陈家祠第一天就去，只逛我设好的一个小时。第三天留白休息。酒店看明早去哪里方便。",
+  "answer": "第 1 天 3 站，第 2 天 1 站。已按游览资料估算 3 站的停留。 第 2 天给长隆欢乐世界预留了 9 小时。",
+  "task": {
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "topics": [],
+    "intent": "optimize",
+    "day": 1,
+    "kinds": [
+      "visit"
+    ],
+    "scope": "nearby",
+    "keyword": "",
+    "exclude_terms": [],
+    "change_choices": false,
+    "mode": "auto",
+    "planning_days": [
+      1,
+      2
+    ],
+    "rest_days": [
+      3
+    ],
+    "keep_minutes": [
+      "sight1"
+    ],
+    "suggest_stays": true,
+    "balance_days": true,
+    "operation": "multi_day"
+  },
+  "usage": {
+    "input_tokens": 20583,
+    "output_tokens": 1010,
+    "cache_hit_tokens": 7936,
+    "model_calls": 4,
+    "tool_calls": 30,
+    "provider_calls": 33,
+    "web_calls": 4,
+    "supplier_calls": 4
+  },
+  "sources": [
+    {
+      "id": "guide-flyai",
+      "label": "飞猪游览建议",
+      "record_id": "guide-flyai"
+    }
+  ],
+  "trace": [
+    {
+      "role": "coordinator",
+      "status": "ok",
+      "milliseconds": 2030
+    },
+    {
+      "tool": "get_place_details",
+      "status": "ok",
+      "milliseconds": 397
+    },
+    {
+      "tool": "get_place_details",
+      "status": "ok",
+      "milliseconds": 691
+    },
+    {
+      "tool": "get_place_details",
+      "status": "ok",
+      "milliseconds": 723
+    },
+    {
+      "tool": "get_place_details",
+      "status": "ok",
+      "milliseconds": 716
+    },
+    {
+      "tool": "search_visit_guides",
+      "status": "ok",
+      "query": "广州 长隆欢乐世界 游玩攻略 建议游玩时长 游览顺序",
+      "milliseconds": 398
+    },
+    {
+      "tool": "search_visit_guides",
+      "status": "ok",
+      "query": "广州 广州塔 游玩攻略 建议游玩时长 游览顺序",
+      "milliseconds": 430
+    },
+    {
+      "tool": "search_visit_guides",
+      "status": "ok",
+      "query": "广州 陈家祠 游玩攻略 建议游玩时长 游览顺序",
+      "milliseconds": 431
+    },
+    {
+      "tool": "search_visit_guides",
+      "status": "ok",
+      "query": "广州 沙面岛 游玩攻略 建议游玩时长 游览顺序",
+      "milliseconds": 520
+    },
+    {
+      "tool": "supplier_flyai",
+      "status": "ok",
+      "topics": [
+        "攻略",
+        "游览时长",
+        "分天安排"
+      ],
+      "milliseconds": 9634
+    },
+    {
+      "tool": "supplier_meituan",
+      "status": "ok",
+      "topics": [
+        "攻略",
+        "游览时长",
+        "分天安排"
+      ],
+      "milliseconds": 19479
+    },
+    {
+      "role": "multi_day_guide",
+      "status": "ok",
+      "milliseconds": 2620
+    },
+    {
+      "role": "visit_duration_rows",
+      "status": "ok",
+      "milliseconds": 1193
+    },
+    {
+      "stage": "visit_guide_evidence",
+      "estimates": [
+        {
+          "id": "sight3",
+          "minutes": 120,
+          "source": "guide-flyai",
+          "quote": "- 建议游览时长：约 2 小时（官方建议）"
+        },
+        {
+          "id": "sight0",
+          "minutes": 540,
+          "source": "guide-flyai",
+          "quote": "- 建议游览时长：约 8–10 小时（官方建议 1 天，含夜场可到 21:00）"
+        },
+        {
+          "id": "sight2",
+          "minutes": 150,
+          "source": "guide-flyai",
+          "quote": "- 建议游览时长：约 2–3 小时"
+        }
+      ]
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 534
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 609
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 819
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 397
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 788
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 671
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 798
+    },
+    {
+      "tool": "plan_route",
+      "status": "ok",
+      "milliseconds": 524
+    },
+    {
+      "role": "reviewer",
+      "status": "ok",
+      "milliseconds": 1610
+    },
+    {
+      "stage": "multi_day_review",
+      "issues": [],
+      "days": [
+        3,
+        1
+      ]
+    },
+    {
+      "tool": "supplier_flyai",
+      "status": "ok",
+      "topics": [
+        "住宿"
+      ],
+      "milliseconds": 1999
+    },
+    {
+      "tool": "supplier_flyai",
+      "status": "ok",
+      "topics": [
+        "住宿"
+      ],
+      "milliseconds": 2076
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 278
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 602
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 788
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 627
+    },
+    {
+      "tool": "plan_hotel_connection",
+      "status": "ok",
+      "milliseconds": 570
+    },
+    {
+      "tool": "plan_hotel_connection",
+      "status": "ok",
+      "milliseconds": 696
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 151
+    },
+    {
+      "tool": "locate_recommended_venue",
+      "status": "ok",
+      "milliseconds": 812
+    },
+    {
+      "tool": "plan_hotel_connection",
+      "status": "ok",
+      "milliseconds": 373
+    },
+    {
+      "tool": "plan_hotel_connection",
+      "status": "ok",
+      "milliseconds": 729
+    }
+  ],
+  "progress": "",
+  "stays": [
+    {
+      "type": "overnight_choices",
+      "night": 1,
+      "evening": "广州塔",
+      "morning": "长隆欢乐世界",
+      "choices": [
+        {
+          "name": "希岸酒店（广州客村地铁站琶洲会展中心店）",
+          "near": "广州塔",
+          "url": "https://router.feizhu.com",
+          "address": "广州海珠区赤岗路60号",
+          "place": "B0FFKS6UKP",
+          "evening": {
+            "minutes": 8,
+            "label": "打车／驾车"
+          },
+          "morning": {
+            "minutes": 24,
+            "label": "打车／驾车"
+          },
+          "lateBy": null
+        },
+        {
+          "name": "广州番禺汉溪长隆旅游度假区轻居酒店",
+          "near": "长隆欢乐世界",
+          "url": "https://router.feizhu.com",
+          "address": "广州市番禺区大石街植村工业四路9号",
+          "place": "B0JUDMT9FY",
+          "evening": {
+            "minutes": 21,
+            "label": "打车／驾车"
+          },
+          "morning": {
+            "minutes": 14,
+            "label": "打车／驾车"
+          },
+          "lateBy": null
+        }
+      ]
+    }
+  ],
+  "after": [
+    [
+      "陈家祠",
+      1,
+      60,
+      "09:00–10:00"
+    ],
+    [
+      "沙面岛",
+      1,
+      150,
+      "10:14–12:44"
+    ],
+    [
+      "广州塔",
+      1,
+      120,
+      "13:19–15:19"
+    ],
+    [
+      "长隆欢乐世界",
+      2,
+      540,
+      "09:00–18:00"
+    ]
+  ],
+  "estimates": [
+    {
+      "id": "sight3",
+      "minutes": 120,
+      "source": "guide-flyai",
+      "quote": "- 建议游览时长：约 2 小时（官方建议）"
+    },
+    {
+      "id": "sight0",
+      "minutes": 540,
+      "source": "guide-flyai",
+      "quote": "- 建议游览时长：约 8–10 小时（官方建议 1 天，含夜场可到 21:00）"
+    },
+    {
+      "id": "sight2",
+      "minutes": 150,
+      "source": "guide-flyai",
+      "quote": "- 建议游览时长：约 2–3 小时"
+    }
+  ],
+  "savedCandidate": {
+    "night": 1,
+    "id": "amap-B0FFKS6UKP"
+  },
+  "persisted": true,
+  "mapAndList": true,
+  "undo": true,
+  "redo": true
+}

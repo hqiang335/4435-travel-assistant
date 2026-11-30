@@ -15,7 +15,7 @@ test('independent nightly spans, overlap protection, checkout and reschedule',()
   assert.deepEqual(dailyCandidates(t,3,'stay'),['h']);assert.equal(stayFor(t,3,'h').label,'今天退房');
   const keep=structuredClone(t);assert.deepEqual(setStay(t,2,4,'g'),['h']);assert.deepEqual(t,keep);
   setStay(t,2,4,'g',true);assert.equal(t.days[0].overnight_place,'h');
-  assert.equal(t.activities.length,1);assert.deepEqual(costs(t),expense);
+  assert.equal(t.activities.length,1);assert.equal(costs(t).paid,expense.paid);assert.equal(costs(t).estimated,expense.estimated);assert.ok(costs(t).unknown>expense.unknown);
   const shifted=rescheduleTrip(t,'2027-01-31','2027-02-02');
   assert.equal(nightDate(shifted,4),'2027-02-03');assert.equal(stayFor(shifted,2,'g').to,4);
   assert.throws(()=>rescheduleTrip(t,t.days[0].date,t.days[1].date),/住宿/);assert.ok(isTrip(t));
