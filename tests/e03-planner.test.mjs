@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {createTrip} from '../public/demo/trip.js';
 import {planTripChange,acceptTripProposal} from '../lib/trip-planner.mjs';
 import {moveTripHistory,writeSavedTrip} from '../public/demo/trip-store.js';
-import {newThread,rememberUser,memoryContext} from '../public/demo/assistant-memory.js';
+import {newThread,memoryContext} from '../public/demo/assistant-memory.js';
+import {applyPreferenceTurn} from '../public/demo/preference-records.js';
 const env={AMAP_WEB_SERVICE_KEY:'unit-signing-secret'};
 function example(){
  const trip=createTrip({city:'成都',startDate:'2026-11-14',endDate:'2026-11-14'});
@@ -68,7 +69,8 @@ test('an early morning preference still constrains actual scheduling after ten l
  const input=example();input.trip.days[0].start=600;input.trip.activities.forEach(a=>a.duration=90);
  const thread=newThread({trip:input.trip,day:1},{type:'place',place_id:'B0000C',day:1});
  for(const [i,content] of ['这站保留在上午',...Array(10).fill('附近还有什么可以看看')].entries()){
-  const message={id:'morning-'+i,role:'user',content};thread.messages.push(message);rememberUser(thread,message);
+  const message={id:'morning-'+i,role:'user',content};thread.messages.push(message);
+  if(i===0)applyPreferenceTurn(thread,message,{mode:'manage',operations:[{action:'save',scope:'trip',day:1,key:'morning_anchor',value:'B0000C',quote:content,text:content}]});
  }
  input.memory=memoryContext(thread);assert.ok(input.memory.items.some(m=>m.key==='morning_anchor'&&m.source_id==='morning-0'));
  // The model and an approving Reviewer cannot make the invalid noon arrival acceptable.

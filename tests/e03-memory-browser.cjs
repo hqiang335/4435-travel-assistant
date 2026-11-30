@@ -10,10 +10,12 @@ const dir='docs/verification/e03/memory',base=process.env.DEMO_URL||'http://127.
   const result=await p.evaluate(async trip=>{
     const m=await import('/demo/assistant-memory.js'),checks=[];
     const check=(pass,label)=>{if(!pass)throw Error(label);checks.push(label);};
+    const {applyPreferenceTurn}=await import('/demo/preference-records.js');
+    const stored=(scope,key,value,text)=>({scope,key,value,text,quote:text,action:'save'});
     const ctx={trip,day:1};let t=m.newThread(ctx),id=t.id;
     await m.updateThread(id,()=>t);
-    const say=async content=>m.updateThread(id,t=>{const msg={id:crypto.randomUUID(),role:'user',content,scope:t.scope};t.messages.push(msg);m.rememberUser(t,msg);return t;});
-    await say('以后都喜欢清淡一点');await say('人均80元以内，不要甜品');
+    const say=async (content,operations=[])=>m.updateThread(id,t=>{const msg={id:crypto.randomUUID(),role:'user',content,scope:t.scope};t.messages.push(msg);applyPreferenceTurn(t,msg,{mode:'answer',operations});return t;});
+    await say('以后都喜欢清淡一点',[stored('global','taste','清淡','喜欢清淡一点')]);await say('人均80元以内，不要甜品',[stored('trip','dining_budget',80,'人均80元以内'),stored('trip','exclude_food',['甜品'],'不要甜品')]);
     for(let i=0;i<8;i++)await say('第'+i+'个其他问题');
     t=await m.updateThread(id,t=>t);let c=m.memoryContext(t);
     check(c.items.some(i=>i.key==='dining_budget'&&i.value===80)&&c.summary.some(s=>s.text.includes('80')),'more than six turns preserves sourced constraints');
@@ -22,7 +24,7 @@ const dir='docs/verification/e03/memory',base=process.env.DEMO_URL||'http://127.
     check(s.memory.items.filter(i=>i.active).length===3,'new conversation inherits matching trip and global preferences');
     const other=m.newThread({trip:{...trip,id:'another-trip',city:'杭州'},day:1});const o=await m.updateThread(other.id,()=>other);
     check(o.memory.items.filter(i=>i.active).length===1&&o.memory.items[0].key==='taste','global preference crosses trips; trip budget does not');
-    await say('预算改为100元');t=await m.updateThread(id,t=>t);
+    await say('预算改为100元',[stored('trip','dining_budget',100,'预算改为100元')]);t=await m.updateThread(id,t=>t);
     check(t.memory.items.filter(i=>i.active&&i.key==='dining_budget').length===1&&t.memory.items.find(i=>i.active&&i.key==='dining_budget').value===100,'explicit budget correction supersedes old value');
     const stale=structuredClone(t),revision=t.memory.revision,food=t.memory.items.find(i=>i.active&&i.key==='exclude_food');
     await m.updateThread(id,t=>m.forgetMemory(t,food.id));
@@ -44,7 +46,7 @@ const dir='docs/verification/e03/memory',base=process.env.DEMO_URL||'http://127.
   assert.equal(await p.locator('.chat-compose input').inputValue(),'明天改坐地铁');
   assert.match(await p.locator('.place-chat-status').innerText(),/中断/);result.checks.push('reload restores draft and interrupted run');
   await p.getByRole('button',{name:/^偏好/}).click();await p.screenshot({path:dir+'/01-preferences.png'});
-  await p.getByRole('button',{name:'历史对话'}).click();await p.screenshot({path:dir+'/02-history.png'});
+  await p.getByRole('button',{name:'关闭弹窗'}).click();await p.getByRole('button',{name:'历史对话'}).click();await p.screenshot({path:dir+'/02-history.png'});
   // Fault injection exercises actual IndexedDB error handling, not model quality.
   await p.evaluate(()=>{IDBDatabase.prototype.transaction=function(){throw new DOMException('disk unavailable','QuotaExceededError');};});
   await p.locator('[data-chat-close]').click();await p.getByRole('button',{name:'打开旅行助手',exact:true}).click();

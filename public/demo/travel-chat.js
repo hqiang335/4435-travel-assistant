@@ -2,14 +2,15 @@ import {planningPrompts} from './planning-prompts.js';
 import {icon} from './mobile-ui.js';
 import {isDesktop, panelMotion, installDraggableLauncher} from './ui-interactions.js';
 import {newId} from './id.js';
-import {threadsFor,newThread,updateThread,migrateOldThreads,rememberUser,memoryContext,forgetMemory,deleteThread} from './assistant-memory.js';
+import {threadsFor,newThread,updateThread,migrateOldThreads,memoryContext,deleteThread} from './assistant-memory.js';
 import {renderBlocks,revealSourceRecord,escapeHTML as e} from './assistant-blocks.js';
 import {rememberPlace,detailHeaders} from './places-client.js';
 import {rememberRoute} from './route-cache.js';
 import {readAssistantStream} from './assistant-stream.js';
+import {applyPreferenceTurn,preferenceAnswer,preferenceScope,preferenceText} from './preference-records.js';
 export function installTravelAssistant(hooks) {
   const bubble=document.createElement('button');bubble.type='button';bubble.className='assistant-bubble';bubble.setAttribute('aria-label','打开旅行助手');bubble.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3c1 5.5 3.5 8 9 9-5.5 1-8 3.5-9 9-1-5.5-3.5-8-9-9 5.5-1 8-3.5 9-9Z"/></svg><span class="launcher-label">旅行助手</span>';document.body.append(bubble);
-  let drawer=null,thread=null,context=null,busy=false,controller=null,progress=[],error='',historyOpen=false,memoryOpen=false,threads=[],scroll=0,draftTimer=null;
+  let drawer=null,thread=null,context=null,busy=false,controller=null,progress=[],error='',historyOpen=false,threads=[],scroll=0,draftTimer=null;
   const save=change=>updateThread(thread.id,t=>{if(!t)throw Error('对话已失效');change(t);t.updated=Date.now();return t;}).then(t=>thread=t);
   const launcher=installDraggableLauncher(bubble);
   // A synchronous tab-local copy closes the debounce/unload window. IndexedDB
@@ -77,7 +78,7 @@ export function installTravelAssistant(hooks) {
       if(thread.status==='running'&&!busy) {await save(t=>{t.status='interrupted';for(const message of t.messages)if(message.partial)message.partial_note='回答尚未完成，以上内容已保留。';t.events.push({type:'interrupted',at:Date.now()});});error='上次查询被中断。已显示的内容已保存，可以继续上一问。';}
       const entering=!drawer;
       if(!drawer){drawer=document.createElement('section');drawer.className='travel-chat assistant-v2';drawer.setAttribute('role','dialog');drawer.setAttribute('aria-label','旅行助手');document.body.append(drawer);document.body.classList.add('chat-is-open');bind();}
-      render();viewport();refresh();if(entering){void panelMotion(drawer,true,isDesktop()?'x':'y');drawer.querySelector('.chat-back').focus({preventScroll:true});}if(question)void ask(question,false,extra);
+      render();viewport();refresh();if(entering){void panelMotion(drawer,true,isDesktop()?'x':'y');drawer.querySelector('.chat-back').focus({preventScroll:true});}if(question)void ask(question,false,extra,false);
     }catch(err){hooks.toast(err.message);}
   }
   function title(){return thread.scope.type==='place'?thread.scope.name:thread.scope.type==='day'?'DAY '+thread.scope.day+' · '+context.trip.city:context.trip.city+'之旅';}
@@ -89,14 +90,54 @@ export function installTravelAssistant(hooks) {
     drawer.innerHTML=`<header class="chat-head"><button type="button" class="chat-back" aria-label="收起旅行助手" data-chat-close>‹</button><div><small>慢行 · 旅行助手</small><h2>${e(title())}</h2></div><button class="assistant-history" data-chat-history aria-label="历史对话" aria-expanded="${historyOpen}" aria-controls="assistant-history-list">${historyOpen?'返回对话':'历史'}</button></header>
       <div class="assistant-context"><label>正在讨论 <select aria-label="讨论范围" data-chat-scope ${busy?'disabled':''}><option value="trip" ${thread.scope.type==='trip'?'selected':''}>整段旅行</option>${current.trip.days.map(d=>`<option value="day-${d.day}" ${thread.scope.type==='day'&&thread.scope.day===d.day?'selected':''}>DAY ${d.day} · ${e(d.date.slice(5))}</option>`).join('')}${thread.scope.place_id?`<option value="place" ${thread.scope.type==='place'?'selected':''}>${e(thread.scope.name)}</option>`:''}</select></label><button data-chat-memory>偏好${memories.length?' · '+memories.length:''}</button></div>
       <div class="chat-scroll place-chat">${historyOpen?`<section class="assistant-history-list" id="assistant-history-list" aria-label="历史对话列表"><button data-chat-new>＋ 新对话</button>${threads.map(t=>`<div><button data-chat-thread="${e(t.id)}">${e(t.title)}<small>${e(t.scope.name||('DAY '+(t.scope.day||1)))}</small></button><button data-chat-delete="${e(t.id)}" aria-label="删除对话：${e(t.title)}">删除</button></div>`).join('')}<p class="small">删除只移除对话。旅行偏好可在“偏好”中忘记。</p></section>`:''}
-      ${!historyOpen&&memoryOpen?`<section class="assistant-memory"><h3>这次旅行的偏好</h3><p class="small">来自你的原话，可直接纠正或忘记。</p>${memories.map(m=>`<div><span>${e(m.text)}</span><button data-chat-forget="${e(m.id)}">忘记</button></div>`).join('')||'<p>暂时没有保存的偏好。</p>'}</section>`:''}
-      ${(historyOpen?[]:thread.messages).map(m=>`<article class="place-chat-message ${m.role==='user'?'user':'assistant'}" data-message-id="${e(m.id)}">${m.role==='user'?'<p>'+e(m.content)+'</p>':renderBlocks(m)}</article>`).join('')}
+
+      ${(historyOpen?[]:thread.messages).map(m=>`<article class="place-chat-message ${m.role==='user'?'user':'assistant'}" data-message-id="${e(m.id)}">${m.role==='user'?'<p>'+e(m.content)+'</p>'+receiptNote(m):renderBlocks(m)}</article>`).join('')}
       ${!historyOpen&&!busy?(thread.messages.length?'<details class="chat-followup-prompts"><summary>可问的问题</summary>'+chips+'</details>':'<div class="assistant-welcome"><span>'+icon('sparkle')+'</span><h3>一起把这趟旅行安排好</h3>'+chips+'</div>'):''}
       <div class="place-chat-status" role="status">${e(busy?progress.at(-1)||'正在查询…':error)}${error&&!busy?'<button data-chat-retry>继续上一问</button>':''}</div><span class="chat-announcer" aria-live="polite"></span></div>
       <form class="place-question-form chat-compose"><input name="question" aria-label="追问" maxlength="1000" placeholder="说说你想怎么安排…" value="${e(thread.draft)}" autocomplete="off" required><button type="${busy?'button':'submit'}" class="primary" ${busy?'data-chat-stop':''}>${busy?'停止':'发送'}</button></form>`;
     reflectAcceptedProposals();
     const sc=drawer.querySelector('.chat-scroll'),last=drawer.querySelector('.place-chat-message:last-of-type');
     sc.scrollTop=historyOpen?0:toEnd?(last&&!busy?last.offsetTop-sc.offsetTop:sc.scrollHeight):scroll;
+  }
+  function receiptNote(message){
+    const receipt=message.preference_receipt;
+    const note=message.preference_unavailable?'这条消息的偏好未保存，可手动添加。':
+      receipt?.mode==='answer'&&receipt.entries.length?preferenceAnswer(receipt,[]):'';
+    return note?'<small class="chat-preference-note">'+e(note).replaceAll('\n','<br>')+'</small>':'';
+  }
+  async function reloadPreferences(){
+    if(!thread||!drawer)return;
+    const id=thread.id,latest=await updateThread(id,t=>t);
+    if(!latest||thread.id!==id)return;
+    thread=latest;scroll=drawer.querySelector('.chat-scroll')?.scrollTop||0;
+    if(!busy)render();
+  }
+  async function capturePreferences(message,runId,threadId,fresh){
+    const revision=thread.memory.revision;
+    const recent=memoryContext(thread);
+    const history=recent.history.at(-1)?.role==='user'&&recent.history.at(-1).content===message.content?recent.history.slice(0,-1):recent.history;
+    const payload={question:message.content,history:history.slice(-6),city:fresh.trip.city,days:fresh.trip.days.length,
+      day:thread.scope.day||fresh.day,place:thread.scope.type==='place'?{id:thread.scope.place_id,name:thread.scope.name}:null,
+      items:thread.memory.items.filter(i=>i.active).map(i=>({id:i.id,scope:preferenceScope(i),key:i.key,text:preferenceText(i),day:i.scope.day,city:i.scope.city,place_id:i.scope.place_id}))};
+    let decision;
+    try{
+      const response=await fetch('/api/assistant/preferences',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload),signal:controller.signal,cache:'no-store'});
+      const data=await response.json();
+      if(!response.ok||!data.ok)throw Error('偏好暂时无法识别');
+      decision=data.decision;
+    }catch(err){if(controller.signal.aborted)throw err;}
+    const stored=await updateThread(threadId,t=>{
+      if(t.run_id!==runId||t.memory.revision!==revision)throw Error('偏好已改变，请重新发送这条消息');
+      const user=t.messages.find(m=>m.id===message.id);
+      if(!user)throw Error('当前对话已改变');
+      if(decision){delete user.preference_unavailable;applyPreferenceTurn(t,user,decision);}
+      else user.preference_unavailable=true;
+      return t;
+    });
+    if(thread?.id!==threadId)throw Error('已切换对话');
+    thread=stored;
+    return stored.messages.find(m=>m.id===message.id);
   }
   function patchAnswer(message) {
     if(!drawer||historyOpen)return;
@@ -116,7 +157,7 @@ export function installTravelAssistant(hooks) {
     scroll=pane.scrollTop;
     const announcer=drawer.querySelector('.chat-announcer');if(announcer)announcer.textContent=message.partial?'回答已有新内容':'回答已完成';
   }
-  async function ask(question,retry=false,extra={}) {
+  async function ask(question,retry=false,extra={},capture=true) {
     const q=question?.trim();if(!q||busy)return;
     const fresh=hooks.getContext();if(!fresh||fresh.trip.id!==thread.tripId){error='当前旅行已切换，请重新打开助手';render();return;}
     historyOpen=false;context=fresh;busy=true;error='';progress=[];controller=new AbortController();stashDraft(thread.id,'');
@@ -125,11 +166,20 @@ export function installTravelAssistant(hooks) {
     const answerId=previousPartial?.id||newId();let streamed=false,completed=false;
     const timing={started_at:performance.now(),first_status_ms:null,first_content_ms:null,complete_ms:null};
     try {
-      await save(t=>{t.draft='';t.status='running';t.run_id=runId;if(!retry){const m={id:newId(),role:'user',content:q,scope:structuredClone(t.scope)};t.messages.push(m);rememberUser(t,m);if(t.messages.length===1)t.title=q.slice(0,36);}t.events.push({type:'started',id:runId,at:Date.now(),question:q});});
+      await save(t=>{t.draft='';t.status='running';t.run_id=runId;if(!retry){const m={id:newId(),role:'user',content:q,scope:structuredClone(t.scope)};t.messages.push(m);if(t.messages.length===1)t.title=q.slice(0,36);}t.events.push({type:'started',id:runId,at:Date.now(),question:q});});
       render(true);
-      if(thread.messages.at(-1)?.memory_action?.type==='forget'){
-        const count=thread.messages.at(-1).memory_action.count;
-        await save(t=>{t.messages.push({id:newId(),role:'assistant',content:'已忘记这 '+count+' 条偏好，后续建议不再沿用。',blocks:[]});t.status='idle';});return;
+      let user=thread.messages.findLast(m=>m.role==='user');
+      if(capture&&!fresh.readonly&&!user.preference_receipt){
+        user=await capturePreferences(user,runId,threadId,fresh);
+        if(user.preference_receipt?.entries.length||user.preference_unavailable)render(true);
+      }
+      if(user.preference_receipt&&user.preference_receipt.mode!=='answer'){
+        await save(t=>{
+          const content=preferenceAnswer(user.preference_receipt,t.memory.items);
+          t.messages.push({id:answerId,role:'assistant',preference_response:true,content,blocks:[]});
+          t.status='idle';
+        });
+        render(true);return;
       }
       const memory=memoryContext(thread),sentRevision=memory.revision;
       // The fresh official trip always replaces any old conversation summary.
@@ -196,14 +246,13 @@ export function installTravelAssistant(hooks) {
         if(b.dataset.sourceRecord){revealSourceRecord(b);return;}
         if(b.hasAttribute('data-chat-close')){close();return;}
         if(b.hasAttribute('data-chat-stop')){controller?.abort();return;}
-        if(b.dataset.chatForget){controller?.abort();await save(t=>forgetMemory(t,b.dataset.chatForget));render();return;}
         if(b.hasAttribute('data-chat-history')){if(!historyOpen)scroll=drawer.querySelector('.chat-scroll').scrollTop;historyOpen=!historyOpen;render();threads=await threadsFor(context.trip.id);if(historyOpen)render();drawer?.querySelector('[data-chat-history]')?.focus({preventScroll:true});return;}
-        if(b.hasAttribute('data-chat-memory')){memoryOpen=!memoryOpen;render();return;}
+        if(b.hasAttribute('data-chat-memory')){await hooks.preferences?.(context.readonly?'global':'trip');return;}
         if(busy)return;
         if(b.dataset.chatDelete){try{sessionStorage.removeItem(draftKey(b.dataset.chatDelete));}catch{/* optional */}await deleteThread(b.dataset.chatDelete);threads=await threadsFor(context.trip.id);if(thread.id===b.dataset.chatDelete){thread=threads[0]||newThread(context);thread=await updateThread(thread.id,t=>t||thread);}render();return;}
         if(b.dataset.chatThread){thread=await updateThread(b.dataset.chatThread,t=>{if(t)t.draft=restoredDraft(t);return t;})||thread;historyOpen=false;scroll=0;error='';render(true);return;}
-        if(b.hasAttribute('data-chat-new')){thread=newThread(context);await updateThread(thread.id,()=>thread);historyOpen=false;scroll=0;error='';render();return;}
-        if(b.dataset.chatPrompt){void ask(b.dataset.chatPrompt,false,b.dataset.planningAction?{planning_action:b.dataset.planningAction}:{});return;}
+        if(b.hasAttribute('data-chat-new')){thread=newThread(context);thread=await updateThread(thread.id,()=>thread);historyOpen=false;scroll=0;error='';render();return;}
+        if(b.dataset.chatPrompt){void ask(b.dataset.chatPrompt,false,b.dataset.planningAction?{planning_action:b.dataset.planningAction}:{},false);return;}
         if(b.hasAttribute('data-chat-retry')){void ask([...thread.messages].reverse().find(m=>m.role==='user')?.content,true);return;}
         if(b.dataset.venueMap){
           const places=thread.messages.find(m=>m.id===b.dataset.venueMap)?.blocks?.find(x=>x.type==='places')?.places;
@@ -245,5 +294,5 @@ export function installTravelAssistant(hooks) {
     const active=hooks.getContext()?.day;
     void open(thread?.scope.type==='day'&&thread.scope.day!==active?{type:'day',day:active}:undefined);
   };refresh();
-  return {open,close,refresh};
+  return {open,close,refresh,reloadPreferences};
 }

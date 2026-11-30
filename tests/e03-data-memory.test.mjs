@@ -4,7 +4,8 @@ import {readFile} from 'node:fs/promises';
 import {normalizePlace} from '../lib/place-service.mjs';
 import {normalizeRoutes} from '../lib/route-service.mjs';
 import {createPlaceDiscovery,matchesKind,belonging} from '../lib/place-discovery.mjs';
-import {newThread,rememberUser,forgetMemory,memoryContext} from '../public/demo/assistant-memory.js';
+import {newThread,forgetMemory,memoryContext} from '../public/demo/assistant-memory.js';
+import {applyPreferenceTurn} from '../public/demo/preference-records.js';
 import {safeMarkdown} from '../public/demo/assistant-blocks.js';
 import {createTrip} from '../public/demo/trip.js';
 import {validateChanges} from '../lib/trip-planner.mjs';
@@ -38,7 +39,9 @@ test('place query cache includes category, budget, exclusions and anchor; keywor
 test('constraints retain source beyond six turns, accumulate dislikes and forget cannot re-enter summary',()=>{
  const trip=createTrip({city:'成都',startDate:'2026-11-14',endDate:'2026-11-14'}),thread=newThread({trip,day:1});
  for(const [i,q] of ['不要火锅','人均80元以内','不要甜品',...Array(9).fill('附近还有什么')].entries()){
-  const m={id:'u'+i,role:'user',content:q};thread.messages.push(m);rememberUser(thread,m);
+  const m={id:'u'+i,role:'user',content:q};thread.messages.push(m);
+  const entry=[['exclude_food',['火锅']],['dining_budget',80],['exclude_food',['甜品']]][i];
+  if(entry)applyPreferenceTurn(thread,m,{mode:'answer',operations:[{action:'save',key:entry[0],value:entry[1],scope:'trip',quote:q,text:q}]});
  }
  let context=memoryContext(thread);assert.equal(context.items.length,3);assert.ok(context.summary.some(s=>s.source_id==='u0'));assert.equal(context.items[1].value,80);
  const oldRevision=thread.memory.revision;forgetMemory(thread,thread.memory.items[0].id);context=memoryContext(thread);

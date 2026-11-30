@@ -19,6 +19,7 @@ import { createExpense, expenseCategories, expenseNoteLimit, expensePersonLabel,
 import { localToday, welcomeHTML, convertSampleTrip } from './trip-entry.js';
 import { installTravelAssistant } from './travel-chat.js';
 import { updateThread } from './assistant-memory.js';
+import {openPreferenceEditor} from './preference-editor.js';
 import { rememberRoute } from './route-cache.js';
 import {findParentActivity,insertActivity,hierarchyErrors,arrangeGroups,sortUnits,reorderActivity,moveGroupToDay,canChangeDay} from './trip-groups.js';
 import { placeContentHTML, mountPlaceAssistant, closePlaceChat, resumePlaceChat, enrichSelectedCard } from './place-details.js';
@@ -563,6 +564,7 @@ if (document.querySelector('.travel-chat') && ['tab','day','new'].includes(actio
     return;
 } if (action === 'day-times') dayTimeForm();
 if (action === 'trip-dates') tripDatesForm();
+if (action === 'trip-requirements' || action === 'travel-preferences') await showPreferences(action==='travel-preferences'?'global':'trip');
 if (action === 'clear-day-end') { const field = $('#day-times-form [name="end-' + id + '"]'); if(field) { field.value = ''; field.dataset.midnight = 'false'; } }
 if (action === 'places-filter') { placesFilter = id; render(); }
 if (action === 'search-again') runSearch(submittedQuery);
@@ -996,6 +998,7 @@ hydratePlaces();
 assistantUI=installTravelAssistant({
     getContext:()=>entryMode?null:{trip:clone(readonly?state:readSavedTrip(localStorage,state.id)||state),day,readonly},
     prepare:()=>{close({dismiss:true});clearChatRoute();},toast,
+    preferences:showPreferences,
     recommend(pois,origin){if(pois.length&&!mapFocus){mapFocus=true;render({refresh:false});}markChatPlaces(pois,origin);},
     async showPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
     async addPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
@@ -1032,6 +1035,11 @@ $('#modal').addEventListener('cancel', e => {
     proposalSequence++;
     close();
 });
+async function showPreferences(scope){
+    const trip=entryMode||readonly?null:state;
+    if(!trip&&scope==='trip'){toast('请先打开自己的行程');return;}
+    await openPreferenceEditor({trip,initial:scope,modal,onChange:()=>assistantUI?.reloadPreferences()});
+}
 function moreMenuPosition() {
     const d = $('#modal');
     return {
@@ -1044,6 +1052,7 @@ function showMore(previous = null) {
     delete d.dataset.panel;
     modal('更多', `<p class="small muted">${esc(state.city)} · ${state.days.length} 天 · ${readonly ? '只读快照' : storageOK ? '已保存到此浏览器' : '保存失败，请导出备份'}</p>
     <div class="tools-grid">
+      ${button('travel-preferences', '长期旅游偏好', icon('heart') + ' 长期旅游偏好')}
       ${button('trips', '我的本机行程', icon('list') + ' 我的行程', '', '', readonly ? 'disabled' : '')}
       ${button('new', '新建行程', icon('plus') + ' 新建行程', '', '', readonly ? 'disabled' : '')}
       ${button('undo', '撤回上次修改', icon('undo') + ' 撤销上一步', '', '', !historyStatus.canUndo || readonly ? 'disabled' : '')}

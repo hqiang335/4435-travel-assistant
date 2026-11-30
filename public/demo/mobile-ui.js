@@ -25,7 +25,7 @@ function dateEditButton(readonly) {
   return readonly ? '' : button('trip-dates', '修改行程日期', icon('calendar') + '<span>改日期</span>', 'date-edit');
 }
 export function daysHTML(state, day, readonly = false) {
-  return `<div class="trip-dates-bar"><div class="days" aria-label="选择日期">${state.days.map(d => `<button type="button" data-action="day" data-id="${d.day}" class="${d.day === day ? 'active' : ''}" aria-pressed="${d.day === day}"><span>DAY ${d.day}</span><strong>${esc(d.date.slice(5).replace('-', '.'))}</strong><small>${new Intl.DateTimeFormat('zh-CN', { weekday: 'short', timeZone: state.timezone }).format(new Date(d.date + 'T12:00:00+08:00'))}</small></button>`).join('')}</div>${dateEditButton(readonly)}</div>`;
+  return `<div class="trip-dates-bar"><div class="days" aria-label="选择日期">${state.days.map(d => `<button type="button" data-action="day" data-id="${d.day}" class="${d.day === day ? 'active' : ''}" aria-pressed="${d.day === day}"><span>DAY ${d.day}</span><strong>${esc(d.date.slice(5).replace('-', '.'))}</strong><small>${new Intl.DateTimeFormat('zh-CN', { weekday: 'short', timeZone: state.timezone }).format(new Date(d.date + 'T12:00:00+08:00'))}</small></button>`).join('')}</div><div class="trip-date-tools">${readonly?'':button('trip-requirements','本次行程要求',icon('list')+'<span>行程要求</span>','date-edit')}${dateEditButton(readonly)}</div></div>`;
 }
 function timeButton(a, ctx) {
   const editable = !ctx.readonly && !a.done && !a.locked;
