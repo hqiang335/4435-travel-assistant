@@ -1,3 +1,5 @@
+import {mealBreakLabel} from './meal-breaks.js';
+import {time as clockTime} from './core.js';
 import {linkDestination} from './markdown-links.js';
 import {placeShelf,shelfNames} from './day-shortlists.js';
 import {activityLabels} from './trip-groups.js';
@@ -133,13 +135,11 @@ function supplierAdvice(block) {
   const label={meituan:'美团',flyai:'飞猪'}[block.provider]||'旅行平台';
   const date=new Date(block.queried_at);
   const queried=Number.isNaN(date.getTime())?'':date.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
-  // Supplier text remains complete and separate from our synthesis. Only
-  // HTTPS and Meituan's original dpurl.cn shortlinks become anchors;
-  // upstream HTML is never executed and shortlinks are not silently rewritten.
+  // Preserve permitted links in the admitted excerpt and in older saved answers.
   const links=(block.sources||[]).filter(source=>safeUrl(source.url));
   const text=String(block.text||'');
   if(!text)return '';
-  return `<details class="assistant-supplier"${block.record_id?` data-source-record-detail="${e(block.record_id)}" tabindex="-1"`:''}><summary>查看${label}提供的建议</summary><p class="assistant-supplier-meta">${label}原文${queried?' · 查询于 '+e(queried):''}</p><div class="assistant-supplier-text">${safeMarkdown(text)}</div>${links.length?'<div class="assistant-supplier-links">'+links.map(source=>`<a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.label||source.title||'查看来源')} ↗</a>`).join('')+'</div>':''}</details>`;
+  return `<details class="assistant-supplier"${block.record_id?` data-source-record-detail="${e(block.record_id)}" tabindex="-1"`:''}><summary>查看${label}提供的建议</summary><p class="assistant-supplier-meta">${label}${block.reviewed_excerpt?'原文摘录':'原文'}${queried?' · 查询于 '+e(queried):''}</p><div class="assistant-supplier-text">${safeMarkdown(text)}</div>${links.length?'<div class="assistant-supplier-links">'+links.map(source=>`<a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.label||source.title||'查看来源')} ↗</a>`).join('')+'</div>':''}</details>`;
 }
 // Keep references scoped to their own message, including reopened history.
 // Supplier record citations are local evidence, never an invented web URL.
@@ -161,7 +161,7 @@ export function revealSourceRecord(button) {
   }
   return true;
 }
-function routeCard(block,id) {
+function routeCard(block,id,index) {
   const r=block.route;
   const cycling=r.mode==='cycling';
   const nav=cycling ? (mobileNavigation() ? navigationUrl(block.from,block.to,'cycling',true) : null) : block.navigation_url;
@@ -178,24 +178,34 @@ function routeCard(block,id) {
     flush(s);stages.push(`<strong>${e(s.line)}</strong><p>${e(s.boarding_stop)}${s.entrance?' · '+e(s.entrance)+'进站':''} → ${e(s.alighting_stop)}${s.exit?' · '+e(s.exit)+'出站':''}</p><small>${[s.direction?e(s.direction)+'方向':null,s.stop_count!=null?'乘坐 '+s.stop_count+' 站':null].filter(Boolean).join(' · ')}</small>`);
   }
   flush(null);
-  return `<section class="assistant-route"><h3>${e(block.from.name)} → ${e(block.to.name)}</h3><p class="assistant-metrics">${summary.map(e).join(' · ')}</p><ol>${stages.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="assistant-card-actions"><button data-assistant-view-route="${e(id)}">在地图上查看</button>${nav&&safeUrl(nav)?`<a class="assistant-route-link" href="${e(nav)}" target="_blank" rel="noopener noreferrer">打开高德导航 ↗</a>`:''}</div></section>`;
+  return `<section class="assistant-route"><h3>${e(block.from.name)} → ${e(block.to.name)}</h3><p class="assistant-metrics">${summary.map(e).join(' · ')}</p><ol>${stages.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="assistant-card-actions"><button data-assistant-view-route="${e(id)}" data-block-index="${index}">在地图上查看</button>${nav&&safeUrl(nav)?`<a class="assistant-route-link" href="${e(nav)}" target="_blank" rel="noopener noreferrer">打开高德导航 ↗</a>`:''}</div></section>`;
 }
 export function renderBlocks(message) {
-  const venue=message.blocks?.find(b=>b.type==='venue_source');
-  const mapped=message.blocks?.find(b=>b.type==='places')?.places.length||0;
+  const venues=(message.blocks||[]).filter(b=>b.type==='venue_source'&&b.status!=='unavailable');
+  const allPlaces=(message.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
+  const mapped=new Set(allPlaces.map(p=>p.provider_id)).size;
   let html='';
-  if(venue&&venue.status!=='unavailable'){
-    const provider={flyai:'飞猪',meituan:'美团'}[venue.provider];
-    if(provider)html+='<div class="assistant-venue-source"><span>'+provider+'推荐</span>'+(mapped?'<button type="button" data-venue-map="'+e(message.id)+'">在地图上看 '+mapped+' 家 ↗</button>':'')+'</div>';
+  const guide=message.blocks?.find(b=>b.type==='guide_source');
+  if(message.blocks?.some(b=>b.type==='guide_followup_source'))html+='<div class="assistant-venue-source"><span>旅行助手 · 依据上轮攻略</span></div>';
+  if(guide){
+    const authors=(guide.authors||[]).map(id=>({flyai:'飞猪',meituan:'美团'})[id]).filter(Boolean);
+    const minutes=guide.visit?.minutes;
+    const visit=Number.isInteger(minutes)&&minutes>0?'<small>第 '+e(guide.visit.day)+' 天已排 '+minutes+' 分钟</small>':'';
+    if(authors.length)html+='<div class="assistant-venue-source"><span>'+authors.join('、')+(guide.supporting?' · 游览资料':'攻略')+'</span>'+visit+(guide.verified?'<small>附来源核对</small>':'')+'</div>';
+  }
+  if(venues.length){
+    const providers=[...new Set(venues.map(v=>({flyai:'飞猪',meituan:'美团'})[v.provider]).filter(Boolean))];
+    if(providers.length)html+='<div class="assistant-venue-source"><span>'+providers.join('、')+(venues.some(v=>v.supporting)?' · 选店资料':'推荐')+'</span>'+(mapped?'<button type="button" data-venue-map="'+e(message.id)+'">在地图上看 '+mapped+' 家 ↗</button>':'')+'</div>';
   }
   html+='<div class="assistant-prose">'+safeMarkdown(message.content||'',message.sources||[])+'</div>';
-  if(venue?.venues?.length>mapped)html+='<p class="small">'+(mapped?'部分门店':'这些门店')+'的位置尚未确认，可通过平台原文核对分店。</p>';
-  if(venue?.ambiguous?.length){
-    html+='<details class="chat-sources"><summary>查看待区分的分店</summary>'+venue.ambiguous.map(v=>'<strong>'+e(v.name)+'</strong>'+v.options.filter(p=>safeUrl(p.url)).map(p=>'<a href="'+e(safeUrl(p.url))+'" target="_blank" rel="noopener noreferrer">'+e(p.name)+(p.address?' · '+e(p.address):'')+'</a>').join('')).join('')+'</details>';
+  const names=new Set(venues.flatMap(v=>v.venues||[])),ambiguous=venues.flatMap(v=>v.ambiguous||[]);
+  if(names.size>mapped)html+='<p class="small">'+(mapped?'部分门店':'这些门店')+'的位置尚未确认，可通过平台原文核对分店。</p>';
+  if(ambiguous.length){
+    html+='<details class="chat-sources"><summary>查看待区分的分店</summary>'+ambiguous.map(v=>'<strong>'+e(v.name)+'</strong>'+v.options.filter(p=>safeUrl(p.url)).map(p=>'<a href="'+e(safeUrl(p.url))+'" target="_blank" rel="noopener noreferrer">'+e(p.name)+(p.address?' · '+e(p.address):'')+'</a>').join('')).join('')+'</details>';
   }
   if(message.partial)html+='<p class="assistant-partial-note">'+e(message.partial_note||'回答尚未完成，以上内容已保留。')+'</p>';
   const originals=[];
-  for(const block of message.blocks||[]) {
+  for(const [index,block] of (message.blocks||[]).entries()) {
     if(block.type==='places') {
       html+=block.places.slice(0,3).map(placeCard).join('');
       if(block.places.length>3)html+=`<details class="assistant-more"><summary>再看 ${block.places.length-3} 个选择</summary>${block.places.slice(3).map(placeCard).join('')}</details>`;
@@ -205,10 +215,10 @@ export function renderBlocks(message) {
       const phone=String(block.phone).split(/[;,，、]/)[0].replace(/[^+\d-]/g,'');
       if(phone.length>=7)html+=`<section class="assistant-contact"><strong>${e(block.name)}</strong><a href="tel:${e(phone)}">拨打门店电话 · ${e(phone)}</a><p class="small">可确认是否需要订位、到店时间和人数。</p></section>`;
     }else if(block.type==='supplier_advice')originals.push(supplierAdvice(block));
-    else if(block.type==='route')html+=routeCard(block,message.id);
+    else if(block.type==='route')html+=routeCard(block,message.id,index);
     else if(block.type==='proposal') {
       const p=block.proposal;
-      const rows=items=>{const labels=activityLabels(items.filter(a=>!a.hotel_boundary));return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+(a.hotel_boundary?'宿':e(labels.get(a.id)))+'</span>'+e(a.name)+(a.hotel_boundary?' · '+(a.hotel_boundary==='departure'?'出发':'到店'):a.locked?' · 已锁定':a.day_pinned?' · 固定日期':'')+' <small>'+e(a.time)+'</small>'+(a.leg?'<small>'+e(a.leg.label)+' · '+(a.leg.minutes==null?'耗时待定':e(a.leg.minutes)+' 分钟')+'</small>':'')+'</li>').join('');};
+      const rows=items=>{const labels=activityLabels(items.filter(a=>!a.hotel_boundary));return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+(a.hotel_boundary?'宿':e(labels.get(a.id)))+'</span>'+e(a.name)+(a.hotel_boundary?' · '+(a.hotel_boundary==='departure'?'出发':'到店'):a.locked?' · 已锁定':a.day_pinned?' · 固定日期':'')+' <small>'+e(a.time)+'</small>'+(a.leg?'<small>'+e(a.leg.label)+' · '+(a.leg.minutes==null?'耗时待定':e(a.leg.minutes)+' 分钟')+'</small>':'')+(a.breaks||[]).map(b=>'<small class="proposal-meal-break">'+e(mealBreakLabel(b,clockTime))+'</small>').join('')+'</li>').join('');};
       const estimates=p.policy?.updates||[];
       const durations=estimates.length?'<details class="guide-durations"><summary>游览时长依据 · '+estimates.length+' 站</summary><ul>'+estimates.map(u=>{
         const row=p.after.find(a=>a.id===u.id),old=p.before.find(a=>a.id===u.id);
@@ -219,12 +229,14 @@ export function renderBlocks(message) {
       const transport=p.operation==='transport';
       const legs=p.after.filter(a=>a.leg);
       const comparison=(before,after)=>'<div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">'+rows(before)+'</ol></div><div><small>建议</small><ol class="proposal-stops">'+rows(after)+'</ol></div></div>';
-      const multi=p.operation==='multi_day';
-      const content=multi?p.scope_days.map(d=>'<h4>第 '+e(d)+' 天 · '+e(p.next.days[d-1].date)+'</h4>'+comparison(p.before.filter(a=>a.day===d),p.after.filter(a=>a.day===d))).join(''):transport?'<ol class="proposal-transport">'+legs.map(({name,leg})=>{
+      const multi=p.operation==='multi_day'||p.scope_days?.length>1;
+      const impact=p.impacts?.direct.length?'<div class="proposal-impact"><strong>主动修改</strong><ul>'+p.impacts.direct.map(r=>'<li>'+e(r.name)+' · '+e(r.changes.join('，'))+'</li>').join('')+'</ul>'+
+        (p.impacts.derived.length?'<details><summary>随之调整的时刻 · '+p.impacts.derived.length+' 站</summary><ul>'+p.impacts.derived.map(r=>'<li>'+e(r.name)+' · '+e(r.before)+' → '+e(r.after)+'</li>').join('')+'</ul></details>':'')+'</div>':'';
+      const content=multi?impact+p.scope_days.map(d=>'<h4>第 '+e(d)+' 天 · '+e(p.next.days[d-1].date)+'</h4>'+comparison(p.before.filter(a=>a.day===d),p.after.filter(a=>a.day===d))).join(''):transport?'<ol class="proposal-transport">'+legs.map(({name,leg})=>{
         const alternatives=leg.compared.filter(c=>c.mode!==leg.mode).map(c=>c.minutes!=null?c.label+'约 '+c.minutes+' 分钟':c.status==='departure_unknown'?'出发时间待定，公共交通尚未比较':c.label+'暂无耗时');
         const detail=[leg.note,...alternatives].filter(Boolean).join('，');
         return '<li><strong>'+e(leg.from)+' → '+e(name)+'</strong><span>'+e(leg.label)+'约 '+e(leg.minutes)+' 分钟'+(leg.lines.length?' · '+e(leg.lines.join(' → ')):'')+'</span>'+(detail?'<small>'+e(detail)+'</small>':'')+'</li>';
-      }).join('')+'</ol>':comparison(p.before,p.after);
+      }).join('')+'</ol>':impact+comparison(p.before,p.after);
       const driving=legs.some(a=>a.leg.mode==='driving'||a.leg.compared.some(c=>c.mode==='driving'&&c.minutes!=null));
       html+=`<section class="assistant-proposal"><h3>${multi?'多日调整预览':'DAY '+e(p.day)+' · '+(transport?'交通安排':'调整预览')}</h3><p>${e(p.summary)}</p>${content}${durations}<p class="assistant-metrics">${e(p.comparison)}</p>${driving?'<small>驾车按查询时路况估算，打车另留接驾时间。</small>':''}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled data-previously-accepted':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button></section>`;
     }

@@ -1,8 +1,10 @@
+import {mealBreakLabel,mealNames} from './meal-breaks.js';
 // A's Today visual direction; all itinerary data and operations come from the app.
 import { costs, time } from './core.js';
 import { expensePersonLabel, expenseShares, formatYuan, placeExpenses } from './expenses.js';
 import { navigationUrl } from './navigation.js';
 import {activityGroups,activityLabels,movableUnit} from './trip-groups.js';
+import {transportLabel} from './leg-transport.js';
 
 import {dayShelves,placeGap} from './day-shelves-ui.js';
 import {stopRole,visitShelf} from './day-shortlists.js';
@@ -57,8 +59,8 @@ export function cardHTML(a, i, ctx, compact = false) {
   const canReturn = editable && visitShelf(ctx.state,a) && !ctx.rows.some(r=>r.parent_activity_id===a.id);
   const canReorder = !ctx.readonly && (ctx.movable?.has(a.id) || canReturn);
   const placeholder=a.duration_source==='default'||a.duration_source==null&&a.duration===60;
-  const durationLabel=(a.duration_source==='guide'?'预计 ':placeholder&&!a.locked&&!a.day_pinned&&a.planned_start==null?'暂按 ':'')+a.duration+' 分钟';
-  const meta=a.visit_kind==='stay'?stopRole(ctx.rows,a):a.visit_kind==='meal'?('用餐'+(a.duration?' · '+a.duration+' 分钟':'')):(a.duration===0&&a.appointment?'固定时刻':durationLabel)+' · '+(p.kind||'地点');
+  const durationLabel=(a.duration_source==='guide'?'预计 ':a.duration_source==='suggested'?'建议 ':placeholder&&!a.locked&&!a.day_pinned&&a.planned_start==null?'暂按 ':'')+a.duration+' 分钟';
+  const meta=a.visit_kind==='stay'?stopRole(ctx.rows,a):a.visit_kind==='meal'?((mealNames[a.meal_period]||'用餐')+(a.duration?' · '+a.duration+' 分钟':'')+(a.meal_budget_per_person?' · 每人 ≤ ¥'+a.meal_budget_per_person:'')):(a.duration===0&&a.appointment?'固定时刻':durationLabel)+' · '+(p.kind||'地点');
   const grip = canReorder ? `<button type="button" class="reorder-handle" data-reorder-handle data-id="${esc(a.id)}"
     aria-label="调整${name}顺序" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight" aria-description="上下排序，拖到日期或按左右方向键换天。"
     title="拖动排序，拖到日期可换天"><span class="grip-dots" aria-hidden="true"></span></button>` : '';
@@ -73,6 +75,7 @@ export function cardHTML(a, i, ctx, compact = false) {
         ${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}
       </div>
       <div class="stop-time">${timeButton(a, ctx)}${commitmentButton(a,ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : a.locked ? '<span class="tag locked">固定安排'+(a.arrival_buffer?' · 提前 '+a.arrival_buffer+' 分钟到':'')+'</span>' : a.day_pinned?'<span class="tag locked">固定日期</span>':a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}${compact ? '' : expenseBadge(a, ctx)}</div>
+      ${(a.breaks||[]).map(slot=>'<div class="meal-break">'+icon('meal')+'<span>'+esc(mealBreakLabel(slot,time))+'</span></div>').join('')}
       ${a.locked&&(a.conflict||a.uncertain)?'<small class="booking-conflict">'+(a.conflict?'按当前路线赶不上，预计 '+time(a.arrival)+' 到，须在 '+time(a.fixed-(a.arrival_buffer||0))+' 前到。':'到达时间待核对，已保留预约时段。')+'</small>':''}
       ${expanded ? `<div class="stop-actions">
         ${editable && !a.visit_kind ? button('extend', '调整后续安排', icon('plus') + ' 调整后续', 'primary stop-extend', a.id) :
@@ -97,9 +100,12 @@ export function transportHTML(a, ctx) {
   if (leg.status === 'sample') return `<div class="leg transport" data-leg="${esc(a.id)}"><span class="fixture-leg">${icon('walk')} 交通待核验 <small>示例地点</small></span></div>`;
   const fixture = ctx.state.route_source === 'fixture';
   const mode = leg.resolved_mode;
-  const name = leg.mode;
+  const name = leg.planned?transportLabel(leg.planned):leg.mode;
   const distance = leg.distance_m == null ? '' : ` · ${leg.distance_m < 1000 ? `${leg.distance_m} 米` : `${(leg.distance_m / 1000).toFixed(1)} 公里`}`;
-  const duration = leg.minutes == null ? (leg.status === 'pending' ? '查询中' : '暂无耗时') : `约 ${leg.minutes} 分钟`;
+  const liveDuration = leg.minutes == null ? (leg.status === 'pending' ? '查询中' : '暂无耗时') : `约 ${leg.minutes} 分钟`;
+  const duration = leg.planned
+    ? `计划 ${leg.planned.minutes} 分钟`+(leg.minutes!=null&&(leg.minutes!==leg.planned.minutes||mode!==leg.planned.mode)?' · 当前'+leg.mode+liveDuration:'')
+    : liveDuration;
   const nav = !fixture && mode && mode !== 'auto' && navigationUrl(ctx.place(leg.from_place), ctx.place(leg.to_place), mode, ctx.mobile);
   const displayMode = mode === 'subway' ? 'transit' : mode;
   const glyph = transportOptions.find(([value]) => value === displayMode)?.[2] || 'sparkle';
@@ -155,7 +161,7 @@ function today(ctx) {
   const refresh = hasLegs ? button('routes-retry', '刷新交通', icon('refresh'), 'icon-btn small-icon') : '';
   const status = hasLegs ? `<div id="route-status" class="route-status" role="status"><span id="route-message" class="sr-only">${esc(ctx.routeStatus)}</span><span id="route-hint">${routeHint(ctx.routeStatus)}</span></div>` : '';
   const placing = ctx.shelves?.placement();
-  const summary = ctx.rows.length > 1 ? '<div class="plan-bottom">' + range({start:ctx.rows[0].start,end:ctx.rows.at(-1).end}) + '</div>' : '';
+  const summary = ctx.rows.length > 1 ? '<div class="plan-bottom">' + range({start:ctx.rows[0].start,end:ctx.rows.at(-1).departure}) + '</div>' : '';
   return `<section class="today-page" data-scroll="main" aria-label="行程工作台" data-placing="${!!placing}">
     <div class="page-heading"><div><span class="eyebrow">YOUR CITY, YOUR PACE</span><h1>今天，不赶路<span class="title-dot">.</span></h1></div>${historyActions(ctx)}</div>
     ${daysHTML(ctx.state, ctx.day, ctx.readonly)}${dayShelves(ctx)}

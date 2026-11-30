@@ -11,6 +11,13 @@ const mixed='我平时坐公交，这趟每天十点半以后出门。';
 const ops=[{action:'save',scope:'global',text:'平时坐公交',quote:'平时坐公交',key:'transport',value:'公交'},
   {action:'save',scope:'trip',text:'这趟每天十点半以后出门',quote:'这趟每天十点半以后出门',key:'day_start',value:630}];
 const input={question:mixed,items:[],day:1,days:2};
+test('saving an isolated budget cannot consume a compound itinerary edit',()=>{
+  const text='把景点换成之前讨论的顺序，草堂后新增午饭，每餐人均上限120元。一次给我预览。';
+  const entry={action:'save',scope:'trip',text:'每餐人均上限120元',quote:'每餐人均上限120元',key:'dining_budget',value:120,amount_scope:'per_person'};
+  const decision=validatePreferenceIntent({...input,question:text},{mode:'manage',operations:[entry]});
+  assert.equal(decision.mode,'answer');assert.equal(decision.operations[0].value,120);
+  assert.equal(validatePreferenceIntent({...input,question:entry.text},{mode:'manage',operations:[entry]}).mode,'manage');
+});
 test('semantic changes keep atomic evidence, independent scopes and idempotent message receipts',()=>{
   const thread=newThread({trip,day:1}),msg={id:'u1',role:'user',content:mixed};thread.messages.push(msg);
   const result=validatePreferenceIntent(input,{mode:'manage',operations:ops});

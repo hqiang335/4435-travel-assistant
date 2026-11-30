@@ -1,3 +1,4 @@
+import {validMealTimes} from './meal-breaks.js';
 import { newId } from './id.js';
 import { places as fixturePlaces, legacyInitial } from './fixtures.js';
 import { isExpense } from './expenses.js';
@@ -114,13 +115,13 @@ export function isTrip(s) {
   if (!Array.isArray(s.favorites) || s.favorites.length > 200 || !s.favorites.every(owns) || !Array.isArray(s.activities) || s.activities.length > 80) return false;
   const ids = new Set();
   for (const a of s.activities) {
-    if (a?.duration_source !== undefined && !['default','manual','guide'].includes(a.duration_source)) return false;
+    if (a?.duration_source !== undefined && !['default','manual','guide','suggested'].includes(a.duration_source)) return false;
     if(a?.slot_locked!==undefined&&(typeof a.slot_locked!=='boolean'||a.slot_locked&&!a.locked))return false;
     if(a?.appointment!==undefined&&typeof a.appointment!=='boolean')return false;
     if (a?.day_pinned!==undefined && typeof a.day_pinned!=='boolean' || a?.arrival_buffer!==undefined && (!a.locked||!Number.isInteger(a.arrival_buffer)||a.arrival_buffer<0||a.arrival_buffer>a.fixed)) return false;
     if (a?.route_from !== undefined && (!identifier(a.route_from) || a.route_from === a.id)) return false;
     if (a?.travel_mode !== undefined && a.travel_mode !== 'auto' && !routeModes.includes(a.travel_mode) || a?.route_choice !== undefined && (!Number.isInteger(a.route_choice) || a.route_choice < 0 || a.route_choice > 2) || a?.planned_start !== undefined && (!minute(a.planned_start) || a.planned_start === 1440)) return false;
-    if (!a || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !validVisitDuration(a) || (a.visit_kind!==undefined&&!Object.hasOwn(shelfNames,a.visit_kind)) || (a.visit_note!==undefined&&!plainText(a.visit_note,80)) || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
+    if (!a || !validMealTimes(a) || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !validVisitDuration(a) || (a.visit_kind!==undefined&&!Object.hasOwn(shelfNames,a.visit_kind)) || (a.visit_note!==undefined&&!plainText(a.visit_note,80)) || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
     ids.add(a.id);
   }
   if(hierarchyErrors(s).length)return false;

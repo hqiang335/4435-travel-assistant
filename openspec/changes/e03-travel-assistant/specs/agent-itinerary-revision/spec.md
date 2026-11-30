@@ -64,3 +64,38 @@
 #### Scenario: Release evidence
 - **WHEN** 宣布某阶段已通过
 - **THEN** 对应鹤鸣茶社、宽窄巷子或DAY1路径具备测试与截图证据，模拟数据、真实API和独立用户验收分别记录
+
+### Requirement: Model-directed conversational tools and joint revisions
+系统 SHALL 让主模型结合本轮上下文和实际工具结果继续选工具，按用户授权一次预览同日的多站修改，并支持继续讨论、修订和取消。
+
+#### Scenario: Resolve and use a candidate
+- **WHEN** 游客引用刚展示的第二个候选查询路线并要求用它替换午餐
+- **THEN** 模型能读取候选、路线或核算结果，后续工具绑定同一真实地点，保留相应卡片，接受前正式行程不变
+
+#### Scenario: Revise a joint preview
+- **WHEN** 游客改两站停留，查看资料后单独追改第二站
+- **THEN** 新预览保留第一站和范围外活动，列出主动修改及其他站顺延，只有当前草案可采纳；取消、过期、偏好或版本冲突可辨认，接受后可读回与撤回
+
+#### Scenario: Continue using existing expertise
+- **WHEN** 游客询问单景区攻略、餐馆推荐或将多个景点分配到数日
+- **THEN** 原有专家正文、地点卡、住宿接驳与多日预览仍由对应工具生成，查询按需执行
+
+#### Scenario: Amend a multi-day preview
+- **WHEN** 游客在多日统筹的预览上说「沿用刚才两天的分配，只把第二天第一站改为 75 分钟」
+- **THEN** 助手按预览中的日期和活动识别该站，保留其他日期的调整，展示可一次采纳的完整方案。接受前正式行程保持原版本
+
+#### Scenario: Plan the saved day and amend it together
+- **WHEN** 游客要求给当天原有景点安排停留、留午晚餐、指定每餐预算，随后要求更新行程卡并指定顺序和午餐门店
+- **THEN** 主模型基于正式活动及既有草案安排各站，未选店也能预留用餐时段。指定分店后可在一次预览里合并顺序、时长和门店，保留晚餐和实际路线。旧方案失效，接受后今日、地图、刷新与撤回结果一致。固定活动、已付款、分组与日期限制在整份方案上生效。
+
+#### Scenario: Accept the displayed preview in chat
+- **WHEN** 游客看到当前有效的预览，并明确要求原样更新行程卡
+- **THEN** 对话使用该预览的签名和旅行版本提交，成功读回后显示保存结果。若同一句还要求调整停留或换店，则先展示更新后的预览。
+
+#### Scenario: Fill one meal under a per-person limit
+- **WHEN** 已有每餐每人上限和两个用餐空档，游客指定一家餐馆用于午餐
+- **THEN** 以同城分店的参考人均核对上限。符合条件时保留另一餐和原景点，报价超限或缺少价格时说明该分店的缺口，可继续使用空档。
+
+#### Scenario: Refresh an accepted day after traffic changes
+- **WHEN** 旅客接受时间表后刷新页面，同一路段返回不同的实时路况
+- **THEN** 今日卡和地图仍显示接受时的计划时间，同时显示新查的交通估算。修改活动、接驳方式或日期时重新核算，并用当前路线检查固定预约能否赶上。

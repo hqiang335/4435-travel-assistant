@@ -1,0 +1,152 @@
+{
+  "group": "guide",
+  "preference_modes": [
+    {
+      "q": "宽窄巷子的详细游玩攻略和注意事项",
+      "mode": "answer",
+      "operations": 0
+    },
+    {
+      "q": "就按刚才那份攻略，我给这个景点留的时间内最该保留什么？先不改行程。",
+      "mode": "answer",
+      "operations": 0
+    },
+    {
+      "q": "这次看整段旅行，把我现在放在第一天的三个景点分到现有的两天里，原停留时长保留。不用研究住宿，给我调整预览。",
+      "mode": "answer",
+      "operations": 0
+    },
+    {
+      "q": "沿用刚才两天的分配，只把这份草案里第二天的第一站改成75分钟，其他站和日期都按你刚才的建议，先给我完整预览。",
+      "mode": "answer",
+      "operations": 0
+    }
+  ],
+  "model": "deepseek-flash",
+  "map": "synthetic, zero external calls",
+  "suppliers": "synthetic professional responses",
+  "turns": [
+    {
+      "question": "宽窄巷子的详细游玩攻略和注意事项",
+      "answer": "## 游览动线\n先看宽巷子的传统院落，再步行到井巷子看街巷建筑。把茶馆放在最后，依余下时间决定是否停留。\n## 时间取舍\n已安排的一小时可优先看院落和门头，把较长的茶馆体验留作候选。",
+      "strategy": "expert_guide",
+      "tools": [
+        {
+          "tool": "consult_travel",
+          "step": 1,
+          "status": "ok"
+        }
+      ],
+      "specialist": [
+        "flyai"
+      ],
+      "simulated_map_reads": 0,
+      "blocks": [
+        "guide_source",
+        "supplier_advice"
+      ],
+      "candidates": []
+    },
+    {
+      "question": "就按刚才那份攻略，我给这个景点留的时间内最该保留什么？先不改行程。",
+      "answer": "在给宽窄巷子留的一小时内，最该保留的是宽巷子的传统院落和门头建筑，这是这轮游览的核心。井巷子的街巷建筑可以顺带步行经过，茶馆体验时间较长，不适合硬塞进这一小时里，最好留作余时间的候选。这样取舍能保证在有限时间内看到宽窄巷子最有代表性的部分；目前不需要改行程。",
+      "strategy": "saved_guide",
+      "tools": [
+        {
+          "tool": "consult_travel",
+          "step": 1,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 0,
+      "blocks": [
+        "guide_followup_source",
+        "supplier_advice"
+      ],
+      "candidates": []
+    },
+    {
+      "question": "这次看整段旅行，把我现在放在第一天的三个景点分到现有的两天里，原停留时长保留。不用研究住宿，给我调整预览。",
+      "answer": "第 1 天 2 站，第 2 天 1 站。",
+      "tools": [
+        {
+          "tool": "plan_itinerary",
+          "step": 1,
+          "status": "ok"
+        }
+      ],
+      "specialist": [
+        "meituan",
+        "flyai"
+      ],
+      "simulated_map_reads": 5,
+      "blocks": [
+        "proposal",
+        "supplier_advice",
+        "supplier_advice"
+      ],
+      "state": "preview",
+      "candidates": [],
+      "proposed": [
+        {
+          "id": "park",
+          "place": "人民公园",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "id": "lanes",
+          "place": "宽窄巷子",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "id": "museum",
+          "place": "成都博物馆",
+          "day": 2,
+          "minutes": 60
+        }
+      ]
+    },
+    {
+      "question": "沿用刚才两天的分配，只把这份草案里第二天的第一站改成75分钟，其他站和日期都按你刚才的建议，先给我完整预览。",
+      "answer": "已将这次修改合入刚才的方案，可以一并查看和接受。",
+      "tools": [
+        {
+          "tool": "preview_changes",
+          "step": 1,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 0,
+      "blocks": [
+        "proposal"
+      ],
+      "state": "preview",
+      "candidates": [],
+      "proposed": [
+        {
+          "id": "park",
+          "place": "人民公园",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "id": "lanes",
+          "place": "宽窄巷子",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "id": "museum",
+          "place": "成都博物馆",
+          "day": 2,
+          "minutes": 75
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

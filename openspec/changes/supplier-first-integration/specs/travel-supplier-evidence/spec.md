@@ -96,3 +96,29 @@ The assistant SHALL keep current listing prices attached to a purchasable produc
 
 - **WHEN** the map lists outlets and a travel supplier describes themed areas or food choices
 - **THEN** the writer can use attributed qualitative guidance, seeks more evidence where location matters, and keeps unconfirmed outlets separate from map actions
+
+### Requirement: Specialist guide authorship
+
+The assistant SHALL use the traveler's current request, its conversational referents, scoped preferences and the applicable saved stop to select the author of a place guide. It SHALL present the specialist's useful original wording, order, named links and qualifications in the main answer. A complementary specialist or web lookup SHALL serve an identified need. A guide SHALL NOT write the itinerary or use generic nearby map discovery.
+
+#### Scenario: Detailed sightseeing with a saved stop
+
+- **WHEN** the traveler asks for a detailed guide with compatible trip and long-term preferences
+- **THEN** the sightseeing specialist receives those conditions and the unique matching scheduled visit, and the traveler can read the useful guide sections and links without opening a source
+
+#### Scenario: Mixed guide and changing conditions
+
+- **WHEN** a sightseeing guide also requests specific local dining advice and a dated operating notice
+- **THEN** the coordinator can consult both specialists and search for that notice, preserve attribution, and mark unverified conditions without suppressing usable advice
+
+#### Scenario: Failed or irrelevant specialist
+
+- **WHEN** a specialist fails or returns advice for a different place
+- **THEN** the assistant tries applicable alternatives within the request budget and identifies the actual author and remaining gaps
+
+### Requirement: 供应商选店资料展示前复核
+系统 SHALL 在首段展示前检验平台资料的范围、餐宿要求和来源。复合问题的行程由主模型使用已审核的资料和正式行程编排。
+
+#### Scenario: A shop consultation returns a different itinerary
+- **WHEN** 餐馆或酒店子题返回其他景点行程、未核验的天气、促销和少量有关的门店资料
+- **THEN** 只选与子题及约束相符的原文与门店，将其作为候选资料。复核失败时说明缺口，任何流式或最终回答均不会采用无关攻略。

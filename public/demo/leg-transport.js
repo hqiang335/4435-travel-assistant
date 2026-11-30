@@ -1,4 +1,10 @@
 export const routeModes = ['walking', 'cycling', 'transit', 'subway', 'driving'];
+export const walkingLookupMeters = 2500;
+export function metersBetween(a,b) {
+  if (!a?.location || !b?.location) return null;
+  const rad=Math.PI/180, x=(b.location.longitude-a.location.longitude)*rad*Math.cos((a.location.latitude+b.location.latitude)*rad/2), y=(b.location.latitude-a.location.latitude)*rad;
+  return Math.round(Math.hypot(x,y)*6371000);
+}
 const modeNames = {walking:'步行', cycling:'骑行', transit:'公共交通', subway:'地铁', driving:'打车／驾车', auto:'自动选择', fastest:'比较交通方式'};
 
 export function isRailRide(step) {
@@ -22,7 +28,9 @@ export function fastestIndex(alternatives) {
 // A recommendation belongs to an ordered pair. A manual choice retains its existing semantics.
 export function legPreference(from, to, fromPlace, toPlace) {
   const mode = to.travel_mode;
-  const manual = Boolean(mode && mode !== 'auto' && !to.route_from);
+  // Early imports defaulted to walking. Reconsider long transfers, but respect a user's selected route.
+  const legacyLongWalk = mode === 'walking' && to.route_choice == null && metersBetween(fromPlace,toPlace) > walkingLookupMeters;
+  const manual = Boolean(mode && mode !== 'auto' && !to.route_from && !legacyLongWalk);
   const within = Boolean(from.id && to.parent_activity_id === from.id ||
     from.parent_activity_id && (to.id === from.parent_activity_id || to.parent_activity_id === from.parent_activity_id) ||
     fromPlace?.provider_id && toPlace?.parent_id === fromPlace.provider_id ||

@@ -66,7 +66,8 @@ test('city request precedes old anchor handling, retains partial supplier succes
  const record=result.sources.find(s=>s.kind==='supplier_record');assert.equal(record.url,null);assert.equal(record.provider,'meituan');
  assert.deepEqual(writerInput.sources.find(s=>s.id===record.id),{id:record.id,kind:'supplier_record',record_id:record.record_id});
  assert.ok(result.blocks.some(b=>b.type==='places'&&b.places.some(p=>p.provider_id===restaurant.id)));
- assert.deepEqual(result.blocks.filter(b=>b.type==='supplier_advice').map(b=>b.text),[supplier.content.text]);
+ const excerpts=result.blocks.filter(b=>b.type==='supplier_advice');
+ assert.equal(excerpts.length,1);assert.equal(excerpts[0].reviewed_excerpt,true);assert.match(excerpts[0].text,/川菜和火锅/);
  assert.match(result.answer,/小贴士/);assert.equal(result.supplier_results.find(r=>r.provider==='flyai').error.code,'timeout');assert.deepEqual(input.trip,before);
 });
 
@@ -127,7 +128,8 @@ test('the standalone bound place endpoint uses the same supplier writer and pres
  let webCalls=0,modelCalls=0;
  const result=await answerPlaceQuestion({question:'推荐菜是什么',city:'成都',provider_id:restaurant.id},env,{supplierResults:[supplier],allowWebResearch:false,
   providerFetch:async()=>Response.json({status:'1',pois:[restaurant]}),webFetch:async()=>{webCalls++;throw Error('not allowed');},modelFetch:async()=>{modelCalls++;return complete({answer:'资料只提供一般建议，尚不能确认本店当前菜品。[supplier-meituan-test]',selected:[],needs_research:['分店菜单']});}});
- assert.equal(modelCalls,1);assert.equal(webCalls,0);assert.equal(result.place.provider_id,restaurant.id);assert.ok(result.blocks.some(b=>b.type==='supplier_advice'));
+ assert.equal(modelCalls,1);assert.equal(webCalls,0);assert.equal(result.place.provider_id,restaurant.id);
+ assert.ok(!result.blocks.some(b=>b.type==='supplier_advice'),'一般景区游玩材料不能作为这家餐馆的菜单依据');
 });
 
 test('public request cannot inject frozen supplier evidence or disable research permissions',async()=>{
@@ -143,7 +145,7 @@ test('configured restaurant specialist provides the answer and is counted withou
  const result=await answerTravelQuestion(input,{...env,MEITUAN_DEVELOPER_TOKEN:'unit-meituan-secret'},{allowWebResearch:false,
   supplierFetch:async(url,{body,headers})=>{supplierCalls++;assert.equal(new URL(url).hostname,'mcp-open-cater.meituan.com');assert.equal(headers.Authorization,'unit-meituan-secret');assert.match(body,/成都/);return Response.json({code:0,data:original});},
   providerFetch:async()=>assert.fail('No named business to locate'),
-  modelFetch:async(url,{body})=>{if(++models===1)return complete({intent:'discover',scope:'city',kinds:['restaurant']});assert.equal(JSON.parse(JSON.parse(body).messages[1].content).answer,original);return complete({venues:[]});},
+  modelFetch:async(url,{body})=>{if(++models===1)return complete({intent:'discover',scope:'city',kinds:['restaurant']});assert.deepEqual(JSON.parse(JSON.parse(body).messages[1].content).lines,[[1,original]]);return complete({keep:[1],venues:[]});},
  });
  assert.equal(supplierCalls,1);assert.equal(result.observability.usage.supplier_calls,1);assert.equal(result.answer,original);
  assert.deepEqual(result.blocks.map(b=>b.type),['venue_source']);assert.ok(!JSON.stringify(result).includes('unit-meituan-secret'));
@@ -216,7 +218,9 @@ for(const sample of [
  });
  assert.equal(calls,2);assert.equal(supplierInput.entity.name,sample.name);assert.equal(supplierInput.entity.provider_id,undefined);
  assert.equal(writerInput.place,undefined);assert.equal(writerInput.target.name,sample.name);assert.deepEqual(writerInput.target.provider_ids,{});assert.equal(writerInput.errors,undefined);assert.equal(result.place,null);
- assert.ok(result.blocks.some(b=>b.type==='supplier_advice'));assert.ok(!result.blocks.some(b=>b.type==='places'));assert.deepEqual(input.trip,before);
+ const excerpts=result.blocks.filter(b=>b.type==='supplier_advice');
+ assert.ok(excerpts.every(b=>b.reviewed_excerpt&&!b.text.includes('火锅、聚餐场景')));
+ assert.ok(!result.blocks.some(b=>b.type==='places'));assert.deepEqual(input.trip,before);
 });
 
 test('a selected different branch cannot replace the named branch during read-only research',async()=>{
@@ -250,7 +254,7 @@ test('inside dining uses the named site for the specialist and looks up only its
  const result=await answerTravelQuestion(inputFor('宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。'),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token'},{allowWebResearch:false,
   providerFetch:async url=>{const u=new URL(url);lookups.push(u.searchParams.get('keywords'));assert.ok(!u.pathname.endsWith('/around'));return Response.json({status:'1',pois:[insideRestaurant]});},
   supplierQuery:async request=>{received=request;return {...supplier,content:{text:'**测试餐厅**\n位于宽窄巷子景区内，适合朋友聚餐。'}};},
-  modelFetch:async()=>++models===1?complete({intent:'discover',anchor:'宽窄巷子',scope:'inside',kinds:['restaurant']}):complete({venues:[{name:'测试餐厅'}]})});
+  modelFetch:async()=>++models===1?complete({intent:'discover',anchor:'宽窄巷子',scope:'inside',kinds:['restaurant']}):complete({keep:[1,2],venues:[{name:'测试餐厅'}]})});
  assert.equal(models,2);assert.equal(received.scope,'inside');assert.equal(received.entity.name,'宽窄巷子');
  assert.deepEqual(lookups,['测试餐厅']);assert.match(result.answer,/位于宽窄巷子景区内/);
  assert.deepEqual(result.blocks.find(b=>b.type==='places').places.map(p=>p.provider_id),['BINSIDE1']);

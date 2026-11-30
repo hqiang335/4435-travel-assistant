@@ -43,6 +43,13 @@ test('hierarchy and manual selection apply per leg; a saved recommendation is sc
   const saved={id:'rail',travel_mode:'driving',route_from:'east',route_choice:1};
   assert.equal(legPreference(children[0],saved).choice,1);assert.deepEqual(legPreference(children[1],saved),{mode:'auto',choice:undefined,manual:false,within:false});
 });
+test('old walking defaults on long transfers compare modes while the same explicit manual choice is preserved',()=>{
+  const origin={location:{longitude:104,latitude:31}},destination={location:{longitude:104.2,latitude:31}};
+  const old={id:'second',travel_mode:'walking'};
+  assert.equal(legPreference({id:'first'},old,origin,destination).mode,'auto');
+  assert.equal(legPreference({id:'first'},{...old,route_choice:0},origin,destination).mode,'walking');
+  assert.equal(legPreference({id:'first'},old,origin,origin).mode,'walking');
+});
 function itinerary() {
   const trip=createTrip({city:'武汉',startDate:'2026-12-01',endDate:'2026-12-01'});
   const records={};

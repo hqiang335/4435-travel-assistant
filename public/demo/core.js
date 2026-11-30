@@ -1,3 +1,5 @@
+import {visitTiming} from './meal-breaks.js';
+import {acceptedTransfers} from './accepted-timetable.js';
 import { newId } from './id.js';
 import { places } from './fixtures.js';
 import { route } from './routes.js';
@@ -20,29 +22,39 @@ export function place(id, state) {
     } : {}) };
 }
 export const time = n => n === null || n === undefined ? '待核验' : `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
-export function schedule(state, day) {
+export function schedule(state, day, {useAcceptedTimes=true}={}) {
     let end = state.days.find(d => d.day === day)?.start ?? 540, unknown = false, uncertaintyReason = '';
-    return dayRouteStops(state,day).map((a, i, arr) => {
+    let liveEnd=end;
+    const stops=dayRouteStops(state,day);
+    const transfers=useAcceptedTimes&&stops.length?acceptedTransfers(state,day,stops):null;
+    return stops.map((a, i, arr) => {
         const leg = i ? route(arr[i - 1], a, state, end) : null;
-        if (leg?.minutes === null) {
+        const planned=transfers?.[a.id];
+        if(leg&&planned&&Number.isInteger(planned.minutes)&&planned.minutes>=0&&planned.minutes<1440)leg.planned=planned;
+        const minutes=leg?.planned?.minutes??leg?.minutes;
+        if (minutes === null) {
             if (!unknown) uncertaintyReason = `${place(arr[i - 1].place, state).name} → ${place(a.place, state).name} 的交通未确定`;
             unknown = true;
         }
-        const arrival = unknown || end === null ? null : end + (leg?.minutes ?? 0);
+        const plannedArrival = unknown || end === null ? null : end + (minutes ?? 0);
+        const liveArrival=liveEnd===null||leg?.minutes===null?null:liveEnd+(leg?.minutes??0);
+        liveEnd=visitTiming(a,liveArrival).departure;
         const manual = a.planned_start !== undefined;
-        const start = a.done ? a.start : a.locked ? a.fixed : manual ? a.planned_start : arrival;
+        const timing = visitTiming(a, plannedArrival);
+        const start = timing.start;
+        const arrival=a.locked||a.done||manual?liveArrival:plannedArrival;
         const conflict = !!((a.locked || a.done || manual) && arrival !== null && arrival > start - (a.arrival_buffer || 0));
-        const uncertain = unknown;
+        const uncertain = unknown || arrival===null;
         const reason = uncertain ? uncertaintyReason : '';
         if (a.done || a.locked || manual) {
             unknown = false;
             uncertaintyReason = '';
         }
-        end = start === null ? null : start + a.duration;
+        end = timing.departure;
         if (a.visit_kind==='meal' && a.duration===0) {
             end=null; unknown=true; uncertaintyReason='用餐时长待定';
         }
-        return { ...a, start, end, arrival, conflict, leg, uncertain, uncertainty_reason: reason };
+        return { ...a, ...timing, arrival, conflict, leg, uncertain, uncertainty_reason: reason };
     });
 }
 // A traveler may already hold a booking even if the current route would miss it.
@@ -108,11 +120,11 @@ export function validate(next, base, protect = true, bookingId) {
         const window = next.days.find(w => w.day === d);
         // A missing journey time is unknown, but the known stops still take time.
         let earliestEnd = window.start;
-        for (const a of schedule(next, d)) {
+        for (const a of schedule(next, d, {useAcceptedTimes:false})) {
             const earliestArrival = earliestEnd + (a.leg?.minutes ?? 0);
             if (a.arrival === null && a.start !== null && earliestArrival > a.start - (a.arrival_buffer || 0))
                 errors.push(`${place(a.place, next).name} 前的安排最早也要到 ${time(earliestArrival)}，晚于已设时间 ${time(a.start)}`);
-            earliestEnd = (a.start ?? earliestArrival) + a.duration;
+            earliestEnd = visitTiming(a,earliestArrival).departure ?? ((a.start ?? earliestArrival) + a.duration);
             if (a.conflict)
                 errors.push(`${place(a.place, next).name} 到达 ${time(a.arrival)}，晚于${a.arrival_buffer?'要求到达':a.planned_start !== undefined && !a.locked ? '你设置的' : '固定'}时间 ${time(a.start-(a.arrival_buffer||0))}`);
             if (a.start !== null && a.start < window.start)

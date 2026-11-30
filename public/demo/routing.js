@@ -1,6 +1,6 @@
 import { schedule } from './core.js';
 import { livePlace, fetchPlace } from './places-client.js';
-import { fetchRoute } from './route-cache.js';
+import { fetchRoute, routeKey } from './route-cache.js';
 import {dayRouteStops} from './overnight.js';
 
 // Resolve each leg at the preceding activity's actual computed finish time.
@@ -24,10 +24,17 @@ export async function ensureRoutes(state, { signal, onProgress = () => {}, loadP
     for (let i = 1; i < activities.length; i++) {
       check();
       if (activities[i].done) continue;
-      const row = schedule(state, d.day).find(a => a.id === activities[i].id);
-      if (row.leg?.query) {
+      const destination=activities[i].id;
+      const row = schedule(state, d.day).find(a => a.id === destination);
+      const queries=new Map();
+      if(row.leg?.query)queries.set(routeKey(row.leg.query),row.leg.query);
+      if(row.leg?.planned){
+        const live=schedule(state,d.day,{useAcceptedTimes:false}).find(a=>a.id===destination)?.leg?.query;
+        if(live)queries.set(routeKey(live),live);
+      }
+      if (queries.size) {
         onProgress(`正在核对第 ${d.day} 天第 ${i} 段交通…`);
-        await loadRoute(row.leg.query);
+        await Promise.all([...queries.values()].map(q=>loadRoute(q)));
         check();
       }
     }

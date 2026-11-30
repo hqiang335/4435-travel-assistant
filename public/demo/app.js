@@ -7,6 +7,7 @@ import { openLibrary, readSavedTrip, readHistoryStatus, moveTripHistory, writeSa
 import { placesAtPoint, searchPlaces, fetchPlace, livePlace } from './places-client.js';
 import { ensureRoutes } from './routing.js';
 import { clearRouteCache } from './route-cache.js';
+import {timetableKey} from './accepted-timetable.js';
 import { mobileNavigation } from './navigation.js';
 import { shellHTML, icon, button, routeHint, placeExpenseRows, placeIdentity, placePhoto } from './mobile-ui.js';
 import { newId } from './id.js';
@@ -19,8 +20,8 @@ import { createExpense, expenseCategories, expenseNoteLimit, expensePersonLabel,
 import { localToday, welcomeHTML, convertSampleTrip } from './trip-entry.js';
 import { installTravelAssistant } from './travel-chat.js';
 import { updateThread } from './assistant-memory.js';
+import { assertCurrentProposal } from './conversation-proposal.js';
 import {openPreferenceEditor} from './preference-editor.js';
-import { rememberRoute } from './route-cache.js';
 import {findParentActivity,insertActivity,hierarchyErrors,arrangeGroups,sortUnits,reorderActivity,moveGroupToDay,canChangeDay} from './trip-groups.js';
 import { placeContentHTML, mountPlaceAssistant, closePlaceChat, resumePlaceChat, enrichSelectedCard } from './place-details.js';
 let routeStatus = '', routeRevision = '', routeController = null, checkingChange = false, proposalSequence = 0;
@@ -133,8 +134,7 @@ function progressRoutes(message) {
     if (hint) hint.textContent = routeHint(message);
 }
 function routeKey(trip) {
-    return JSON.stringify([trip.id,trip.days.map(d=>[d.date,d.start,d.end,d.overnight_place,d.hotel_transfer]),trip.activities.map(a=>[
-        a.id,a.day,a.place,a.duration,a.visit_kind,a.parent_activity_id,a.travel_mode,a.route_from,a.route_choice,a.planned_start,a.done,a.start,a.locked,a.fixed,a.arrival_buffer])]);
+    return JSON.stringify([trip.id,trip.days.map(d=>timetableKey(trip,d.day))]);
 }
 async function refreshRoutes(force = false) {
     if (entryMode) return;
@@ -445,7 +445,8 @@ async function showPlace(id, activity = null, showExpenses = false, savedDate = 
         if (openPanel) $('#place-expenses').replaceWith(openPanel);
         if (assistantPanel) $('#place-assistant')?.replaceWith(assistantPanel);
         mountPlaceAssistant($('#place-assistant'), {
-            openChat: question => assistantUI?.open({type:'place',place_id:providerId,name:record?.name||p.name},question),
+            openChat: question => assistantUI?.open({type:'place',place_id:providerId,name:record?.name||p.name,
+              ...(activity?{activity_id:activity.id,day:activity.day}:{})},question),
             city: state.city, tripId: state.id, providerId, name: record?.name || p.name,
             mapSuggestions: (pois, origin) => markChatPlaces(pois, origin),
             prepareMap(poi) {
@@ -511,7 +512,7 @@ async function showProposal(id, minutes = 45, strategy = 'shorten') {
     const p = pending, activity = state.activities.find(a => a.id === id), before = schedule(state, activity.day), after = schedule(p.next, activity.day);
     const diff = differences(state, p.next, activity.day), changed = diff.filter(d => d.kind !== '保留'), kept = diff.filter(d => d.kind === '保留');
     const oldCost = costs(state), newCost = costs(p.next);
-    modal('多留一会儿，怎么安排？', `<p class="proposal-intro"><strong>${place(activity.place).name}</strong> 多留 ${minutes} 分钟。<br>先看看变化，再决定。</p>${p.rest ? `<div class="strategy">${['shorten', 'remove'].map((value, i) => `<button type="button" class="${strategy === value ? 'active' : ''}" aria-pressed="${strategy === value}" data-action="strategy" data-id="${value}">${i ? '取消休息点' : '保留一些休息'}</button>`).join('')}</div>` : ''}<div class="summary-grid"><div>当天结束<strong>${time(before.at(-1)?.end)} → ${time(after.at(-1)?.end)}</strong></div><div>已知费用<strong>${oldCost.known === newCost.known ? '不变' : `${newCost.known > oldCost.known ? '+' : ''}¥${Math.round((newCost.known - oldCost.known) * 100) / 100}`}</strong></div></div>${p.errors.length ? `<div class="notice error" role="alert">${p.errors.map(esc).join('<br>')}</div>` : ''}<div class="change-list"><h3>这几处会改变 <span>${changed.length}</span></h3>${changed.map(({ a, b, kind }) => `<div class="diff-item"><span class="status">${kind}</span><div><strong>${place((b || a).place).name}</strong><p>${b ? `<del>${time(a?.start)}–${time(a?.end)}</del><br>${time(b.start)}–${time(b.end)} · ${b.duration} 分钟` : '从当天移除'}</p></div></div>`).join('')}</div><details class="kept"><summary>${kept.length} 项保持不变</summary>${kept.map(({ a }) => `<p>${a.locked ? icon('lock') : icon('check')} ${place(a.place).name} · ${time(a.start)}–${time(a.end)}</p>`).join('')}</details><button class="text-btn" data-action="conditions">修改额外停留时长</button><details class="kept"><summary>数据与规则说明</summary><p>接受后才会更新行程。固定预约与已完成事项会保留。</p><p>${after.some(a => a.uncertain) ? '部分路段的交通时间待确认。' : ''}开放时间和缺失费用可在地点详情中查看。</p></details>`, `<button class="secondary" data-action="keep">保留原计划</button><button class="primary" data-action="accept" ${p.errors.length ? 'disabled' : ''}>接受调整</button>`);
+    modal('多留一会儿，怎么安排？', `<p class="proposal-intro"><strong>${place(activity.place).name}</strong> 多留 ${minutes} 分钟。<br>先看看变化，再决定。</p>${p.rest ? `<div class="strategy">${['shorten', 'remove'].map((value, i) => `<button type="button" class="${strategy === value ? 'active' : ''}" aria-pressed="${strategy === value}" data-action="strategy" data-id="${value}">${i ? '取消休息点' : '保留一些休息'}</button>`).join('')}</div>` : ''}<div class="summary-grid"><div>当天结束<strong>${time(before.at(-1)?.departure)} → ${time(after.at(-1)?.departure)}</strong></div><div>已知费用<strong>${oldCost.known === newCost.known ? '不变' : `${newCost.known > oldCost.known ? '+' : ''}¥${Math.round((newCost.known - oldCost.known) * 100) / 100}`}</strong></div></div>${p.errors.length ? `<div class="notice error" role="alert">${p.errors.map(esc).join('<br>')}</div>` : ''}<div class="change-list"><h3>这几处会改变 <span>${changed.length}</span></h3>${changed.map(({ a, b, kind }) => `<div class="diff-item"><span class="status">${kind}</span><div><strong>${place((b || a).place).name}</strong><p>${b ? `<del>${time(a?.start)}–${time(a?.end)}</del><br>${time(b.start)}–${time(b.end)} · ${b.duration} 分钟` : '从当天移除'}</p></div></div>`).join('')}</div><details class="kept"><summary>${kept.length} 项保持不变</summary>${kept.map(({ a }) => `<p>${a.locked ? icon('lock') : icon('check')} ${place(a.place).name} · ${time(a.start)}–${time(a.end)}</p>`).join('')}</details><button class="text-btn" data-action="conditions">修改额外停留时长</button><details class="kept"><summary>数据与规则说明</summary><p>接受后才会更新行程。固定预约与已完成事项会保留。</p><p>${after.some(a => a.uncertain) ? '部分路段的交通时间待确认。' : ''}开放时间和缺失费用可在地点详情中查看。</p></details>`, `<button class="secondary" data-action="keep">保留原计划</button><button class="primary" data-action="accept" ${p.errors.length ? 'disabled' : ''}>接受调整</button>`);
 }
 function performHistory(direction) {
     const tripId = state.id;
@@ -998,6 +999,7 @@ hydratePlaces();
 assistantUI=installTravelAssistant({
     getContext:()=>entryMode?null:{trip:clone(readonly?state:readSavedTrip(localStorage,state.id)||state),day,readonly},
     prepare:()=>{close({dismiss:true});clearChatRoute();},toast,
+    pickTopic:pickDiscussionPlace,
     preferences:showPreferences,
     recommend(pois,origin){if(pois.length&&!mapFocus){mapFocus=true;render({refresh:false});}markChatPlaces(pois,origin);},
     async showPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
@@ -1006,7 +1008,38 @@ assistantUI=installTravelAssistant({
     saveCandidate:shelves.fromAssistant,
     accept:acceptAssistantProposal,
 });
-async function acceptAssistantProposal(proposal,threadId,evidence=[]) {
+function pickDiscussionPlace(onPick) {
+    const {id:tripId,city}=state;
+    modal('搜索其他地点','<form class="shelf-search" data-topic-search><input type="search" name="query" aria-label="地点名称" placeholder="搜索'+esc(city)+'的地点" required maxlength="80"><button class="primary">搜索</button></form><p role="status" data-topic-status></p><div class="shelf-results" data-topic-results></div>');
+    const dialog=$('#modal'), form=dialog.querySelector('[data-topic-search]'), status=dialog.querySelector('[data-topic-status]'), list=dialog.querySelector('[data-topic-results]');
+    let request, candidates=[];
+    dialog.addEventListener('close',()=>request?.abort(),{once:true});
+    form.onsubmit=async ev=>{
+        ev.preventDefault();
+        const query=form.elements.query.value.trim();
+        if(!query)return;
+        request?.abort();request=new AbortController();
+        const {signal}=request;
+        const active=()=>!signal.aborted&&dialog.open&&form.isConnected&&state.id===tripId;
+        candidates=[];list.replaceChildren();status.textContent='正在搜索…';
+        try{
+            const result=await searchPlaces(city,query,signal);
+            if(!active())return;
+            candidates=result.candidates;
+            status.textContent=candidates.length?'选择要讨论的地点':'没有找到，可换一个名称。';
+            list.innerHTML=candidates.map(p=>'<button type="button" class="shelf-choice" data-topic-id="'+esc(p.provider_id)+'"><span><strong>'+esc(p.name)+'</strong><small>'+esc(p.address||p.district||city)+'</small></span>'+icon('chevron')+'</button>').join('');
+        }catch(err){if(active())status.textContent=err.message;}
+    };
+    list.onclick=ev=>{
+        const id=ev.target.closest('[data-topic-id]')?.dataset.topicId;
+        const selected=candidates.find(p=>p.provider_id===id);
+        if(!selected||state.id!==tripId)return;
+        close({dismiss:true});
+        void onPick({type:'place',place_id:id,name:selected.name});
+    };
+    form.elements.query.focus();
+}
+async function acceptAssistantProposal(proposal,threadId) {
     if(readonly){toast('只读行程不能修改');return false;}
     if(!navigator.locks){toast('当前浏览器不支持安全保存，请使用新版浏览器');return false;}
     return navigator.locks.request('manxing-trip-library',async()=>{
@@ -1015,14 +1048,16 @@ async function acceptAssistantProposal(proposal,threadId,evidence=[]) {
             if(state.id!==proposal.trip_id)throw Error('请回到这份旅行后再接受');
             if(current?.accepted_proposals?.includes(proposal.id)){toast('这份建议已保存');return true;}
             const conversation=await updateThread(threadId,t=>t);
-            const response=await fetch('/api/assistant/accept',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({proposal,current,memory_revision:conversation.memory.revision})});
+            assertCurrentProposal(conversation,current,proposal);
+            const response=await fetch('/api/assistant/accept',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({proposal,current,memory_revision:conversation.memory.revision,
+                conversation_id:threadId,evidence_session:conversation.evidence_session,current_preview_id:conversation.conversation_state?.pending?.proposal_id})});
             const result=await response.json();if(!response.ok||!result.ok)throw Error(result.message||'保存前复核未通过');
             const latest=readSavedTrip(localStorage,current.id),currentMemory=await updateThread(threadId,t=>t);
             if(latest.version!==current.version||currentMemory.memory.revision!==conversation.memory.revision)throw Error('行程或偏好已改变，请重新生成建议');
+            assertCurrentProposal(currentMemory,latest,proposal);
             const next={...result.next,accepted_proposals:[...(current.accepted_proposals||[]),proposal.id].slice(-50)};
             const savedHistory=writeSavedTrip(localStorage,next,current.version);
             const persisted=readSavedTrip(localStorage,current.id);if(JSON.stringify(persisted)!==JSON.stringify(next))throw Error('保存未能确认，请重新打开旅行检查');
-            for(const entry of evidence||[])rememberRoute(entry.query,entry.result);
             state=persisted;historyStatus=savedHistory;lastSavedVersion=state.version;pending=null;day=proposal.day;routeRevision='';render();toast(proposal.operation==='multi_day'?'已更新所选日期，可撤回':'已更新 DAY '+day+'，可撤回');return true;
         }catch(err){toast(err.message);return false;}
     });

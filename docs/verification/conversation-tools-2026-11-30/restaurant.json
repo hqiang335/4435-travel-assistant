@@ -1,0 +1,121 @@
+{
+  "group": "restaurant",
+  "preference_modes": [
+    {
+      "q": "在成都给我推荐两家适合清淡午餐的川菜馆，只要美团的建议，先别排行程。",
+      "mode": "answer",
+      "operations": 0
+    },
+    {
+      "q": "从人民公园步行到刚才第二家怎么走？查完再用那家替换第1天的宽窄巷子，午餐留50分钟。一起给我路线和预览。",
+      "mode": "answer",
+      "operations": 0
+    },
+    {
+      "q": "这份替换先取消，还是按原来的走。",
+      "mode": "answer",
+      "operations": 0
+    }
+  ],
+  "model": "deepseek-flash",
+  "map": "synthetic, zero external calls",
+  "suppliers": "synthetic professional responses",
+  "turns": [
+    {
+      "question": "在成都给我推荐两家适合清淡午餐的川菜馆，只要美团的建议，先别排行程。",
+      "answer": "1. 成都小院。可以询问清蒸做法，适合清淡午餐。\n2. 蓉城小馆。可选择少油的蒸菜，点单时和店家说清口味。",
+      "strategy": "specialist",
+      "tools": [
+        {
+          "tool": "consult_travel",
+          "step": 1,
+          "status": "ok"
+        }
+      ],
+      "specialist": [
+        "meituan"
+      ],
+      "simulated_map_reads": 2,
+      "blocks": [
+        "venue_source",
+        "places"
+      ],
+      "candidates": [
+        "BCONV00004",
+        "BCONV00005"
+      ]
+    },
+    {
+      "question": "从人民公园步行到刚才第二家怎么走？查完再用那家替换第1天的宽窄巷子，午餐留50分钟。一起给我路线和预览。",
+      "answer": "从人民公园到蓉城小馆，步行约 8 分钟。\n\n第 1 天的调整已核算。你可以继续改其中一站，或接受下面的方案。",
+      "tools": [
+        {
+          "tool": "route_between",
+          "step": 1,
+          "status": "ok"
+        },
+        {
+          "tool": "find_place",
+          "step": 1,
+          "status": "ok"
+        },
+        {
+          "tool": "preview_changes",
+          "step": 2,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 9,
+      "blocks": [
+        "route",
+        "proposal"
+      ],
+      "state": "preview",
+      "candidates": [
+        "BCONV00004",
+        "BCONV00005"
+      ],
+      "proposed": [
+        {
+          "id": "park",
+          "place": "人民公园",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "id": "lanes",
+          "place": "蓉城小馆",
+          "day": 1,
+          "minutes": 50
+        },
+        {
+          "id": "museum",
+          "place": "成都博物馆",
+          "day": 1,
+          "minutes": 60
+        }
+      ]
+    },
+    {
+      "question": "这份替换先取消，还是按原来的走。",
+      "answer": "已取消这份草案，正式行程保持原样。",
+      "tools": [
+        {
+          "tool": "cancel_draft",
+          "step": 1,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 0,
+      "blocks": [],
+      "state": "cancelled",
+      "candidates": [
+        "BCONV00004",
+        "BCONV00005"
+      ]
+    }
+  ],
+  "passed": true
+}

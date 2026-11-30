@@ -152,9 +152,9 @@ export function createDayShelves({get, token, place, ensureRef, commit, render, 
     show('比较住宿通勤','<p>今晚从 <strong>'+endpoint(last)+'</strong> 出发，明早去 <strong>'+endpoint(first)+'</strong>。</p>'+
       '<div class="hotel-compare" data-hotel-compare aria-live="polite">'+(ids.length?'正在核对两段交通…':'可以围绕其中一站找酒店，存入今晚的住宿备选后比较。')+'</div>',actions.join(''));
     const output=document.querySelector('[data-hotel-compare]');if(!batch.length)return;
-    if(last&&schedule(trip,day).find(a=>a.id===last.id)?.end==null)await ensureRoutes(trip,{days:[day],through:last.id});
+    if(last&&schedule(trip,day).find(a=>a.id===last.id)?.departure==null)await ensureRoutes(trip,{days:[day],through:last.id});
     if(!output.isConnected||key!==token())return;
-    const evening=last&&schedule(trip,day).find(a=>a.id===last.id)?.end;
+    const evening=last&&schedule(trip,day).find(a=>a.id===last.id)?.departure;
     async function lookup(from,to,d,when){
       for(const id of [from,to])if(!livePlace(id)?.location&&trip.place_refs[id]?.providerId)await fetchPlace(trip.city,trip.place_refs[id].providerId);
       const q=routeQuery(trip,{place:from},{place:to,day:d},when);
