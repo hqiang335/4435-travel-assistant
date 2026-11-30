@@ -26,17 +26,18 @@ test('protect fixed calendar dates and move a flexible trip over a year boundary
   assert.deepEqual(next.activities, before.activities);
   assert.deepEqual(next.paid, before.paid);
   assert.deepEqual(next.days, [{...one, date:'2026-12-31'}, {...two,date:'2027-01-01'}]);
-  assert.deepEqual(next.expenses, before.expenses.map((item,i) => ({...item, date:next.days[i].date})));
+  assert.deepEqual(next.expenses, before.expenses);
+  assert.deepEqual(next.expense_dates, before.days.map(d=>d.date));
   assert.equal(next.id, before.id);
   assert.equal(next.title, before.title);
   assert.equal(next.date_source, 'user_confirmed');
   assert.deepEqual(validate(next, before), []);
 });
-test('overlapping changes map expense dates exactly once and the original range is an identity operation', () => {
+test('overlapping changes keep original expense dates and the original range is an identity operation', () => {
   const trip = initial(true);
   trip.expenses = trip.days.map(d => createExpense(trip, { name:'饮品', date:d.date, category:'餐饮', amount:'8' }));
   assert.equal(rescheduleTrip(trip, trip.days[0].date, trip.days[1].date), trip);
-  assert.deepEqual(rescheduleTrip(trip,'2026-10-31','2026-11-01').expenses.map(e=>e.date), ['2026-10-31','2026-11-01']);
+  assert.deepEqual(rescheduleTrip(trip,'2026-10-31','2026-11-01').expenses, trip.expenses);
 });
 test('extend and shorten only empty tail days, respect leap dates and keep a custom title', () => {
   const trip = createTrip({ city:'北京', startDate:'2028-02-28', endDate:'2028-02-29', firstDayStart:630, lastDayEnd:1010 });
@@ -53,12 +54,14 @@ test('extend and shorten only empty tail days, respect leap dates and keep a cus
     assert.throws(() => rescheduleTrip(trip,start,end));
   }
 });
-test('cannot truncate a populated day, including a day with only an expense', () => {
+test('protect activities when truncating days and retain expenses on removed dates', () => {
   const t = grouped();
   assert.throws(() => rescheduleTrip(t,'2026-10-30','2026-10-30'), /第 2 天/);
   t.activities = [];
   t.expenses = [createExpense(t,{ name:'停车', date:t.days[1].date, category:'交通', amount:'5' })];
-  assert.throws(() => rescheduleTrip(t,'2026-10-30','2026-10-30'), /第 2 天/);
+  const shorter=rescheduleTrip(t,'2026-10-30','2026-10-30');
+  assert.deepEqual(shorter.expenses,t.expenses);
+  assert.equal(isTrip(shorter),true);
 });
 test('insert root blocks intact at either end, leaving other days in their original slots', () => {
   const t = grouped();

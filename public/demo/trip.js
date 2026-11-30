@@ -46,23 +46,21 @@ export function rescheduleTrip(trip, start, end) {
     if (dates[day.day-1]!==day.date && (day.overnight_locked || trip.activities.some(a=>a.day===day.day && (a.locked||a.day_pinned))))
       throw Error(day.date+' 有固定日期的安排或住宿，请先解锁再改期。');
   }
-  const expenses = trip.expenses || [];
   for (const removed of trip.days.slice(dates.length)) {
     if (removed.overnight_place || Object.values(removed.candidates || {}).some(ids=>ids.length)) {
       throw Error(`第 ${removed.day} 天还有住宿或餐馆备选，请先调整这些选择再缩短行程。`);
     }
-    if (trip.activities.some(a => a.day === removed.day) || expenses.some(e => e.date === removed.date)) {
-      throw Error(`第 ${removed.day} 天（${removed.date}）还有安排或支出，请保留这一天，或先移走相应记录。`);
+    if (trip.activities.some(a => a.day === removed.day)) {
+      throw Error(`第 ${removed.day} 天（${removed.date}）还有安排，请保留这一天，或先移走相应安排。`);
     }
   }
   const next = clone(trip);
   next.days = dates.map((date, index) => ({
     ...(trip.days[index] || { day: index + 1, start: 540, end: null }), date,
   }));
-  if (next.expenses) {
-    const movedDates = new Map(trip.days.map((day, i) => [day.date, dates[i]]));
-    next.expenses.forEach(expense => { expense.date = movedDates.get(expense.date); });
-  }
+  const historicalDates = [...new Set((next.expenses || []).map(record => record.date).filter(date => !dates.includes(date)))];
+  if (historicalDates.length) next.expense_dates = historicalDates;
+  else delete next.expense_dates;
   if (next.day > dates.length) next.day = dates.length;
   next.date_source = 'user_confirmed';
   if (trip.title === `${trip.city} · ${trip.days.length}天行程`) next.title = `${trip.city} · ${dates.length}天行程`;
@@ -95,6 +93,7 @@ export function migrateTrip(input) {
 }
 export function initial(empty = false) { return migrateTrip(legacyInitial(empty)); }
 export function isTrip(s) {
+  if (s?.meal_budget_per_person !== undefined && (!Number.isFinite(s.meal_budget_per_person) || s.meal_budget_per_person <= 0 || s.meal_budget_per_person > 100000)) return false;
   if (!s || s.schema !== 2 || !identifier(s.id) || !Number.isInteger(s.version) || s.version < 1 || !plainText(s.title) || !plainText(s.city, 30) || s.timezone !== 'Asia/Shanghai' || s.currency !== 'CNY' || !Number.isInteger(s.party) || s.party < 1 || s.party > 20 || !finite(s.budget) || s.budget < 0) return false;
   if (!Array.isArray(s.days) || !s.days.length || s.days.length > 14 || s.days.some((d, i) => d?.day !== i + 1 || !validDate(d.date) || !minute(d.start) || d.start === 1440 || (d.end !== null && (!minute(d.end) || d.start >= d.end)) || (i > 0 && Date.parse(d.date) - Date.parse(s.days[i - 1].date) !== 86400000))) return false;
   if (!s.place_refs || Array.isArray(s.place_refs) || typeof s.place_refs !== 'object' || Object.keys(s.place_refs).length > 200) return false;
@@ -126,7 +125,8 @@ export function isTrip(s) {
   }
   if(hierarchyErrors(s).length)return false;
   if (s.expenses !== undefined) {
-    const dates = new Set(s.days.map(d => d.date));
+    if (s.expense_dates !== undefined && (!Array.isArray(s.expense_dates) || s.expense_dates.length > 200 || !s.expense_dates.every(validDate))) return false;
+    const dates = new Set([...s.days.map(d => d.date), ...(s.expense_dates || [])]);
     if (!Array.isArray(s.expenses) || s.expenses.length > 200 || !s.expenses.every(e => isExpense(e, dates)) ||
         new Set(s.expenses.map(e => e.id)).size !== s.expenses.length) return false;
   }

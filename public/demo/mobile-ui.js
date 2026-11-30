@@ -27,7 +27,7 @@ function dateEditButton(readonly) {
   return readonly ? '' : button('trip-dates', '修改行程日期', icon('calendar') + '<span>改日期</span>', 'date-edit');
 }
 export function daysHTML(state, day, readonly = false) {
-  return `<div class="trip-dates-bar"><div class="days" aria-label="选择日期">${state.days.map(d => `<button type="button" data-action="day" data-id="${d.day}" class="${d.day === day ? 'active' : ''}" aria-pressed="${d.day === day}"><span>DAY ${d.day}</span><strong>${esc(d.date.slice(5).replace('-', '.'))}</strong><small>${new Intl.DateTimeFormat('zh-CN', { weekday: 'short', timeZone: state.timezone }).format(new Date(d.date + 'T12:00:00+08:00'))}</small></button>`).join('')}</div><div class="trip-date-tools">${readonly?'':button('trip-requirements','本次行程要求',icon('list')+'<span>行程要求</span>','date-edit')}${dateEditButton(readonly)}</div></div>`;
+  return `<div class="trip-dates-bar"><div class="days" aria-label="选择日期">${state.days.map(d => `<button type="button" data-action="day" data-id="${d.day}" class="${d.day === day ? 'active' : ''}" aria-pressed="${d.day === day}"><span>DAY ${d.day}</span><strong>${esc(d.date.slice(5).replace('-', '.'))}</strong><small>${new Intl.DateTimeFormat('zh-CN', { weekday: 'short', timeZone: state.timezone }).format(new Date(d.date + 'T12:00:00+08:00'))}</small></button>`).join('')}</div><div class="trip-date-tools"><span data-weather-slot></span>${readonly?'':button('trip-requirements','本次行程要求',icon('list')+'<span>行程要求</span>','date-edit')}${dateEditButton(readonly)}</div></div>`;
 }
 function timeButton(a, ctx) {
   const editable = !ctx.readonly && !a.done && !a.locked;
@@ -61,7 +61,7 @@ export function cardHTML(a, i, ctx, compact = false) {
   const placeholder=a.duration_source==='default'||a.duration_source==null&&a.duration===60;
   const durationLabel=(a.duration_source==='guide'?'预计 ':a.duration_source==='suggested'?'建议 ':placeholder&&!a.locked&&!a.day_pinned&&a.planned_start==null?'暂按 ':'')+a.duration+' 分钟';
   const meta=a.visit_kind==='stay'?stopRole(ctx.rows,a):a.visit_kind==='meal'?((mealNames[a.meal_period]||'用餐')+(a.duration?' · '+a.duration+' 分钟':'')+(a.meal_budget_per_person?' · 每人 ≤ ¥'+a.meal_budget_per_person:'')):(a.duration===0&&a.appointment?'固定时刻':durationLabel)+' · '+(p.kind||'地点');
-  const grip = canReorder ? `<button type="button" class="reorder-handle" data-reorder-handle data-id="${esc(a.id)}"
+  const grip = canReorder && !compact ? `<button type="button" class="reorder-handle" data-reorder-handle data-id="${esc(a.id)}"
     aria-label="调整${name}顺序" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight" aria-description="上下排序，拖到日期或按左右方向键换天。"
     title="拖动排序，拖到日期可换天"><span class="grip-dots" aria-hidden="true"></span></button>` : '';
   return `<article class="stop activity ${active ? 'selected' : ''} ${a.done ? 'done' : ''}" data-card="${esc(a.id)}" data-sort-parent="${esc(a.parent_activity_id || '')}">
@@ -243,26 +243,27 @@ function expenseView(expense) {
   const mine = expense.split ? (shares.find(share => share.person === 0)?.amount_fen ?? 0) : null;
   return { expense, shares, mine };
 }
-function expenseRow({ name, info, mine, note, details }) {
+function expenseRow({ name, info, mine, note, details, remove = '' }) {
   return `<div class="expense-item"><span class="expense-symbol">${icon('wallet')}</span>
     <div><strong>${esc(name)}</strong><p>${esc(info)}</p>${note ? `<p class="expense-note">${esc(note)}</p>` : ''}</div>
-    <strong class="personal-expense">${mine === null ? '待确认' : money(mine)}<small>我的份额</small></strong>${details || ''}
+    <strong class="personal-expense">${mine === null ? '待确认' : money(mine)}<small>我的份额</small></strong>${details || ''}${remove}
   </div>`;
 }
-function recordedExpenseRow({ expense, mine, shares }, atPlace = false) {
+function recordedExpenseRow({ expense, mine, shares }, atPlace = false, readonly = false) {
   const mode = expense.split?.mode;
   const label = { self: '仅我自己', all: '全体同行人', selected: '指定分摊人' }[mode] || '未设置分账';
   const detailLabel = shares.length > 1 ? label + ' · ' + shares.length + ' 人分摊' : label + ' · 查看金额';
   return expenseRow({
     name: atPlace ? expense.category : expense.name, info: atPlace ? expense.date : expense.category + ' · ' + expense.date,
     mine, note: expense.note, details: expenseDetails(detailLabel, expense.amount_fen, shares),
+    remove: readonly ? '' : button('delete-expense', '删除消费记录：' + expense.name, '删除记录', 'text-btn expense-delete', expense.id),
   });
 }
 function newestExpenses(records) {
   return [...records].reverse().sort((a, b) => b.date.localeCompare(a.date));
 }
-export function placeExpenseRows(records) {
-  return newestExpenses(records).map(expense => recordedExpenseRow(expenseView(expense), true)).join('');
+export function placeExpenseRows(records, readonly = false) {
+  return newestExpenses(records).map(expense => recordedExpenseRow(expenseView(expense), true, readonly)).join('');
 }
 function budgetProgress(spent, budget) {
   const remaining = budget - spent;
@@ -290,22 +291,29 @@ function costPage(ctx) {
   const c = costs(state), expected = c.estimated + c.transport;
   return `<section class="cost-page" data-scroll="main"><div class="page-heading"><div><span class="eyebrow">KNOW WHAT YOU SPEND</span><h1>花得明白<span class="title-dot">.</span></h1></div>${!readonly ? button('budget', '编辑每人预算', icon('edit'), 'icon-btn') : ''}</div>
     <article class="budget-hero paid-summary"><span>我的实付 · 个人预算</span><strong><span class="personal-spent">${money(spent)}</span><small> / ${money(budget)}</small></strong>${budgetProgress(spent, budget)}</article>
+    ${state.meal_budget_per_person!=null?'<p class="meal-budget-note">餐饮参考上限 · 每人每餐 ¥'+formatYuan(state.meal_budget_per_person)+'</p>':''}
     <div class="section-heading"><h2>实付记录</h2>${readonly ? '' : button('expense', '记一笔支出', icon('plus') + ' 记一笔', 'text-btn')}</div>
     ${unassigned ? `<p class="small muted">${unassigned} 笔旧记录的个人份额待确认，暂未计入。</p>` : ''}
-    <div class="expense-list">${records.length ? records.map(record => recordedExpenseRow(record)).join('') : '<div class="empty expense-empty"><h3>还没有新记账</h3><p>在这里或从地点详情记录实际支出。</p></div>'}</div>
-    ${prior.length ? `<details class="kept legacy-paid"><summary>原有已付 · 我的份额 ${money(priorSpent)}</summary>${prior.map(({ entry, amount, mine }) => expenseRow({
+    <div class="expense-list">${records.length ? records.map(record => recordedExpenseRow(record,false,readonly)).join('') : '<div class="empty expense-empty"><h3>还没有新记账</h3><p>在这里或从地点详情记录实际支出。</p></div>'}</div>
+    ${prior.length ? `<details class="kept legacy-paid"><summary>原有已付 · 我的份额 ${money(priorSpent)}</summary>${prior.map(({ entry, amount, mine }, i) => expenseRow({
       name: typeof entry.name === 'string' ? entry.name : '已付记录',
       info: state.route_source === 'fixture' ? '成都样例' : '行程中已有记录',
+      remove: readonly ? '' : button('delete-expense','删除原有消费记录：'+(entry.name||'已付记录'),'删除记录','text-btn expense-delete',String(i),'data-kind="legacy"'),
       mine, details: entry.scope === 'group' ? expenseDetails('按 ' + state.party + ' 人分摊', amount) : '',
     })).join('')}</details>` : ''}
     <div class="estimate-panel"><div><span>已知预计 / 人</span><strong>${expected || !c.unknown ? '¥' + formatYuan(expected) : '待核验'}</strong></div><p>${c.unknown ? `另有 ${c.unknown} 项费用待核验` : '当前未发现缺失金额'}${state.route_source === 'fixture' ? ' · 成都示例估算' : ''}</p></div>
+    ${c.transportItems.length?'<details class="estimate-panel"><summary>交通参考估算 / 人 · ¥'+formatYuan(c.transport)+'</summary><ul>'+c.transportItems.map(item=>'<li><span>'+esc(item.label)+' · '+esc(item.mode)+'</span><strong>¥'+formatYuan(item.amount)+'</strong></li>').join('')+'</ul></details>':''}
     <p class="notice">预算进度按我的实付份额计算。预计费用单独用于行程规划。</p></section>`;
 }
 function mapPage(ctx) {
+  const a = ctx.rows.find(x=>x.id===ctx.selected), p = a && ctx.place(a.place);
+  const description = p && (a.hotel_boundary ? esc(stopRole(ctx.rows,a)) : a.duration+' 分钟 · '+esc(p.kind||'地点'));
+  const collapsed = ctx.sheet === 'collapsed', expanded = ctx.sheet === 'expanded';
+  const sheetAction = collapsed ? '查看摘要' : expanded ? '缩小行程' : '展开行程';
   const dateButtons = ctx.state.days.map(d => button('day', `第${d.day}天`, `DAY ${d.day}<small>${esc(d.date.slice(5).replace('-', '.'))}</small>`, d.day === ctx.day ? 'active' : '', String(d.day), `aria-pressed="${d.day === ctx.day}"`)).join('');
-  return `<section class="map-page open-itinerary-map" aria-label="行程地图">
+  return `<section class="map-page" data-sheet="${ctx.sheet}" aria-label="行程地图">
     <div class="map-canvas" id="map-host"><div class="map-loading">正在打开地图…</div></div>
-    <div class="map-top"><div class="map-date" role="group" aria-label="地图日期">${dateButtons}</div>${dateEditButton(ctx.readonly)}</div>
+    <div class="map-top"><span class="map-weather-slot" data-weather-slot></span><div class="map-date" role="group" aria-label="地图日期">${dateButtons}</div>${dateEditButton(ctx.readonly)}</div>
     <div class="map-controls" role="group" aria-label="地图工具">
       ${button('zoom', '缩小地图', icon('minus'), 'icon-btn', 'out', 'title="缩小地图"')}
       ${button('zoom', '放大地图', icon('plus'), 'icon-btn', 'in', 'title="放大地图"')}
@@ -313,7 +321,15 @@ function mapPage(ctx) {
       ${button('zoom', '我的位置', icon('locate'), 'icon-btn', 'locate', 'title="我的位置" aria-pressed="false"')}
     </div>
     <div class="map-bottom-note">${ctx.state.days[ctx.day-1]?.overnight_place||Object.values(ctx.state.days[ctx.day-1]?.candidates||{}).some(ids=>ids.length)||ctx.rows.some(a=>visitShelf(ctx.state,a))?'<span class="pin-key">虚线备选 · 实线已排</span>':''}<span id="map-status" role="status">正在打开地图</span>${button('map-retry', '重新连接地图', icon('refresh'), 'icon-btn small-icon')}</div>
-  </section>`;
+    <section class="map-sheet" aria-label="地图行程面板">
+      <div class="sheet-handle">
+        <button type="button" class="grab-area" data-action="sheet" ${collapsed ? '' : `aria-expanded="${expanded}" aria-controls="sheet-body"`}><span class="grab" aria-hidden="true"></span><span>${sheetAction} ${icon(expanded ? 'down' : 'up')}</span></button>
+        ${collapsed ? '' : button('sheet', '收起行程', '收起 ' + icon('down'), 'sheet-collapse', 'collapsed')}
+      </div>
+      ${p ? `<div class="sheet-selected">${art(p, 54)}<div><span class="eyebrow">当前选中 · ${range(a)}</span><h2>${esc(p.name)}</h2><p>${description}</p></div>${a.hotel_boundary ? button('shelf-detail',p.name+'详情','详情 '+icon('chevron'),'secondary compact',a.place,'data-kind="stay"') : button('detail',p.name+'详情','详情 '+icon('chevron'),'secondary compact',a.id)}</div>` :
+        `<div class="sheet-selected"><div><h2>这天还没有地点</h2><p>添加地点后会显示在地图上</p></div>${button('mobile', '添加第一站', icon('plus') + ' 添加地点', 'compact primary', 'places')}</div>`}
+      <div id="sheet-body" ${expanded ? '' : 'hidden'}>${expanded && p ? `<div class="sheet-route-head"><span>DAY ${ctx.day} · ${stopCount(ctx)}</span><div class="day-actions">${button('day-times', '每日时间', icon('clock'), 'icon-btn small-icon', '', ctx.readonly ? 'disabled' : '')}${optimizeButton(ctx)}${button('mobile', '添加地点', icon('plus') + ' 加地点', 'text-btn', 'places')}</div></div>${timeline(ctx, true)}` : ''}</div>
+    </section></section>`;
 }
 export function shellHTML(ctx) {
   const view = ctx.mapFocus ? 'map' : ctx.tab;

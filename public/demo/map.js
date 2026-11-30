@@ -1,7 +1,31 @@
+import {currentLocation} from './current-location.js';
 import { changeDiagramCamera, createDiagramCamera, keepDiagramSelectionVisible, renderDiagram } from './diagram-map.js';
 import {dayMapPlaces} from './day-shortlists.js';
 import {itineraryPin,clearPinCaption,separatePins,pinLeader} from './itinerary-map-pin.js';
 import {icon} from './ui-controls.js';
+
+let positionMarker=null,accuracyCircle=null,mapLocationPick=null;
+export function pickLocationOnMap(){
+    if(!(map&&canvas?.isConnected)&&status!=='starting')return Promise.reject(Error('当前没有可选点的地理底图，请重新连接地图后再试。'));
+    mapLocationPick?.reject(Error('已取消选点'));
+    return new Promise((resolve,reject)=>{mapLocationPick={resolve,reject};drawPosition();});
+}
+function drawPosition(){
+    const s=currentLocation.get(),page=globalThis.document?.querySelector?.('.map-page');
+    const control=page?.querySelector('[data-id="locate"]');control?.setAttribute('aria-pressed',String(!!s.position));control?.setAttribute('title',s.position?.source==='manual'?'回到所选位置':'回到我的位置');control?.setAttribute('aria-label',s.position?.source==='manual'?'回到所选位置':'回到我的位置');
+    let bar=page?.querySelector('.current-location-status');
+    if(page&&!bar){bar=document.createElement('div');bar.className='current-location-status';bar.setAttribute('role','status');page.append(bar);bar.addEventListener('click',event=>{if(event.target.closest('[data-position-off]'))currentLocation.stop();if(event.target.closest('[data-position-cancel]')){mapLocationPick?.reject(Error('已取消选点'));mapLocationPick=null;drawPosition();}if(event.target.closest('[data-position-options]'))document.dispatchEvent(new CustomEvent('manxing-location-options'));});}
+    if(bar){bar.hidden=!s.enabled&&!s.position&&!mapLocationPick&&s.phase!=='error';bar.replaceChildren();const text=document.createElement('span');
+      const age=s.position?Math.max(0,Math.floor((Date.now()-s.position.captured_at)/1000)):0;
+      text.textContent=mapLocationPick?'点击地图选择位置':s.phase==='locating'?s.message:s.position?(s.position.source==='manual'?'手动选点':('我的位置 · 精度约 '+Math.round(s.position.accuracy)+'米 · '+age+'秒前'))+(s.phase==='paused'?' · 已暂停':s.message&&s.message!=='手动选择的位置'?' · '+s.message:'')+(s.position.source==='device'&&age>120?' · 上次位置已过期':''):s.message;
+      bar.append(text);for(const [key,label]of mapLocationPick?[['cancel','取消']]:[['options','位置选项'],['off','关闭']]){const b=document.createElement('button');b.type='button';b.dataset['position'+key[0].toUpperCase()+key.slice(1)]='';b.textContent=label;bar.append(b);}}
+    if(!map)return;
+    if(!s.position){if(positionMarker)map.remove(positionMarker);if(accuracyCircle)map.remove(accuracyCircle);positionMarker=accuracyCircle=null;return;}
+    const p=[s.position.longitude,s.position.latitude];
+    if(!positionMarker){const dot=document.createElement('span');dot.className='current-location-dot';dot.setAttribute('aria-label','我的位置');positionMarker=new window.AMap.Marker({position:p,content:dot,anchor:'center',zIndex:350,title:'我的位置'});map.add(positionMarker);accuracyCircle=new window.AMap.Circle({center:p,radius:s.position.accuracy,strokeColor:'#2876df',strokeOpacity:.3,fillColor:'#4b96ef',fillOpacity:.12,zIndex:60});map.add(accuracyCircle);}
+    else{positionMarker.setPosition(p);accuracyCircle.setCenter(p);accuracyCircle.setRadius(s.position.accuracy);}
+    if(s.following&&s.phase==='ready'&&canvas?.isConnected)map.setCenter(p,true);
+}
 
 let lastTrip = null, exploreMarker = null, exploreRecord = null;
 let nearbyMarkers = [], suggestionOrigin = null, pendingSuggestions = null, suggestionIds=new Set();
@@ -22,7 +46,7 @@ export function showChatRoute(block){
         label.onclick=e=>{e.stopPropagation();view?.onPoi?.(p.provider_id);};
         const marker=new window.AMap.Marker({position:[p.location.longitude,p.location.latitude],content:label,anchor:'bottom-center',zIndex:300});map.add(marker);chatRouteOverlays.push(marker);
     }
-    if(chatRouteOverlays.length)map.setFitView(chatRouteOverlays,false,[90,55,200,55],16);
+    if(chatRouteOverlays.length)map.setFitView(chatRouteOverlays,false,view?.padding||[90,55,200,55],16);
 }
 export function markChatPlaces(places, origin) {
     for (const marker of nearbyMarkers) map?.remove(marker);
@@ -50,7 +74,7 @@ export function markChatPlaces(places, origin) {
         nearbyMarkers.push(m); map.add(m);
         if(p.supplier_name)venuePins.push({marker:m,pin:button,loc});
     }
-    if (nearbyMarkers.length) {map.resize?.();map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],true,[75,95,70,70],18);}
+    if (nearbyMarkers.length) {map.resize?.();map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],true,view?.padding||[75,95,70,70],18);}
     spreadPinsOnMap();
 }
 export function clearFocusedMapPlace() {
@@ -94,12 +118,13 @@ function updateStatus(next, text) { status = next; message = text; const el = do
     const page = host?.closest('.map-page');
     if (page) {
         page.dataset.mapStatus = next;
-        page.querySelector('[data-id="locate"]')?.setAttribute('aria-pressed', String(next === 'diagram' && camera.showPosition));
+        drawPosition();
     }
 }
 function showDiagram(reason, followSelection = true) {
     const host = document.getElementById('map-host');
     if (!host || !view) return;
+    if(mapLocationPick){mapLocationPick.reject(Error('地理底图暂不可用，请重新连接地图后再选点。'));mapLocationPick=null;}
     const key = view.tripId + ':' + view.day;
     if (key !== diagramKey) {
         diagramKey = key;
@@ -255,14 +280,16 @@ function sync() {
         map?.resize?.();spreadPinsOnMap();
         // Late itinerary hydration must not move the camera away from the route
         // that the user has just opened from chat.
-        if(chatRouteOverlays.length)map.setFitView(chatRouteOverlays,false,[90,55,200,55],16);
+        if(chatRouteOverlays.length)map.setFitView(chatRouteOverlays,false,view?.padding||[90,55,200,55],16);
     });
 }
 export async function attachMap(host, data, pick) {
     view = data;
     onPick = pick;
-    if (!host)
+    if (!host) {
+        if(mapLocationPick){mapLocationPick.reject(Error('已离开地图'));mapLocationPick=null;}
         return;
+    }
     if (!navigator.onLine) {
         showDiagram('offline');
         return;
@@ -317,8 +344,10 @@ export async function attachMap(host, data, pick) {
         const centers = { '成都': [104.065, 30.657], '杭州': [120.155, 30.274], '南京': [118.797, 32.06] };
         lastTrip = active.tripId;
         map = new AMap.Map(canvas, { viewMode: '2D', zoom: centers[active.city] ? 12 : 4, center: centers[active.city] || [104, 35], resizeEnable: true, showIndoorMap: false, isHotspot:true });
+        map.on?.('dragstart',()=>currentLocation.unfollow());
         let lastHotspot = 0;
         const hotspot = e => {
+            if(mapLocationPick)return false;
             const id = e?.id || e?.poi?.id || e?.poiId;
             if (!id || Date.now()-pinHit<420) return false;
             clearTimeout(blankTimer); lastHotspot = Date.now();
@@ -328,6 +357,7 @@ export async function attachMap(host, data, pick) {
         map.on?.('zoomend',spreadPinsOnMap);
         map.on?.('hotspotclick', hotspot);
         map.on?.('click', event => {
+            if(mapLocationPick&&event.lnglat){const pending=mapLocationPick;mapLocationPick=null;pending.resolve({longitude:event.lnglat.getLng(),latitude:event.lnglat.getLat()});drawPosition();return;}
             if (Date.now()-pinHit<420 || Date.now()-lastHotspot < 320 || hotspot(event)) return;
             clearTimeout(blankTimer);
             // A hotspot event may arrive after the generic map click.
@@ -346,20 +376,26 @@ export async function attachMap(host, data, pick) {
         else status = 'idle';
     }
 }
-export function mapControl(type) {
+export async function mapControl(type) {
+    if(type==='locate'){
+        if(currentLocation.snapshot()){currentLocation.follow();return '';}
+        await currentLocation.start();drawPosition();return '';
+    }
     if (status === 'diagram') {
         camera = changeDiagramCamera(camera, type);
         showDiagram(diagramReason, false);
-        return type === 'locate' ? '已回到示例位置，缩放保持不变' : '';
+        return '';
     }
-    if (type === 'locate') return map ? '此版本的定位为示意，真实定位尚未接入' : '地图正在加载，请稍候';
     if (!map) return '地图正在加载，请稍候';
     if (type === 'in') map.zoomIn();
     else if (type === 'out') map.zoomOut();
     else { lastFit = null; sync(); }
     return '';
 }
+currentLocation.subscribe(drawPosition);
+if(globalThis.document?.addEventListener)setInterval(()=>{if(document.querySelector('.current-location-status'))drawPosition();},15000);
 export async function retryMap() { if (status === 'starting') return; noMapConfig = false; if (status !== 'ready') {
+    positionMarker=accuracyCircle=null;
     map?.destroy();
     map = null;
     sdkPromise = null;

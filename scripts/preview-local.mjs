@@ -1,3 +1,5 @@
+import { handleWeatherRequest } from '../lib/weather-service.mjs';
+import { handleLocationRequest } from '../lib/location-service.mjs';
 import http from 'node:http';
 import { Readable } from 'node:stream';
 import { readFile, stat } from 'node:fs/promises';
@@ -54,7 +56,7 @@ http.createServer(async (req, res) => {
   const controller = new AbortController();
   res.once('close', () => { if (!res.writableEnded) controller.abort(); });
   const request = new Request(url, { signal: controller.signal, method: req.method, headers: req.headers, ...(chunks.length ? { body: Buffer.concat(chunks) } : {}) });
-  const apiResponse = await handleTravelAssistantRequest(request, process.env,assistantOptions) || await handlePlaceAssistantRequest(request, process.env) || await handleRouteRequest(request, process.env) || await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
+  const apiResponse = (url.pathname === '/api/location/convert' ? await handleLocationRequest(request, process.env) : null) || await handleWeatherRequest(request, process.env) || await handleTravelAssistantRequest(request, process.env,assistantOptions) || await handlePlaceAssistantRequest(request, process.env) || await handleRouteRequest(request, process.env) || await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
   if (apiResponse) { res.writeHead(apiResponse.status, Object.fromEntries(apiResponse.headers)); if (apiResponse.body) Readable.fromWeb(apiResponse.body).on('error', () => res.destroy()).pipe(res); else res.end(); return; }
   if (url.pathname === '/') { res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' }); res.end(html); return; }
   const path = resolve(root, '.' + decodeURIComponent(url.pathname));

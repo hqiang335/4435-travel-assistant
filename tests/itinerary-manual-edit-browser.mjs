@@ -143,7 +143,7 @@ try {
   await q.getByLabel('结束日期').fill(initial.days[1].date);
   await q.getByLabel('出发日期').fill('2026-12-31'); await byName(q,'保存日期').click(); await q.locator('#modal').waitFor({state:'hidden'});
   let current=await stored(q); assert.equal(current.id,initial.id); assert.deepEqual(current.activities,initial.activities);
-  assert.equal(current.expenses[0].date,'2026-12-31'); assert.equal(current.days[1].date,'2027-01-01');
+  assert.equal(current.expenses[0].date,initial.expenses[0].date); assert.equal(current.days[1].date,'2027-01-01');
   assert.equal(current.days[0].start,570); assert.equal(current.days[1].end,null);
   await byName(q,'修改行程日期').click(); await byName(q,'保存日期').click(); await q.locator('#modal').waitFor({state:'hidden'});
   assert.equal((await stored(q)).version,current.version);

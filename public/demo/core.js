@@ -135,7 +135,7 @@ export function validate(next, base, protect = true, bookingId) {
     }
     return [...new Set(errors)];
 }
-export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.amount / (c.scope === 'group' ? state.party : 1), 0); let estimated = 0, transport = 0, unknown = 0; for (const a of state.activities) {
+export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.amount / (c.scope === 'group' ? state.party : 1), 0); const transportItems=[]; let estimated = 0, transport = 0, unknown = 0; for (const a of state.activities) {
     const p = place(a.place, state);
     if (p.kind === '酒店' || a.visit_kind==='stay')
         continue;
@@ -145,11 +145,17 @@ export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.am
         estimated += p.cost;
 } for (const d of dayNumbers(state))
     for (const a of schedule(state, d).filter(a => a.leg)) {
-        if (a.leg.minutes !== null && a.leg.fare?.currency === 'CNY' && Number.isFinite(a.leg.fare.amount)) transport += a.leg.fare.amount / (a.leg.fare.scope === 'group' ? state.party : 1);
+        const fare=a.leg.fare;
+        if (a.leg.minutes != null && fare?.currency === 'CNY' && Number.isFinite(fare.amount)) {
+            const amount= fare.amount / (fare.scope === 'group' ? state.party : 1);
+            transport += amount;
+            const from=place(a.leg.from_place,state), to=place(a.leg.to_place,state);
+            transportItems.push({label:'第 '+d+' 天 · '+from.name+' → '+to.name, mode:a.leg.mode, amount});
+        }
         else unknown++;
     }
     const money = n => Math.round(n * 100) / 100;
-    return { paid: money(paid), estimated: money(estimated), transport: money(transport), known: money(paid + estimated + transport), unknown }; }
+    return { transportItems, paid: money(paid), estimated: money(estimated), transport: money(transport), known: money(paid + estimated + transport), unknown }; }
 export function proposal(state, id, minutes = 45, strategy = 'shorten') { const target = state.activities.find(a => a.id === id); if (!target || target.done || target.locked)
     return { error: '请选择尚未完成且未锁定的活动。' }; if (!Number.isInteger(minutes) || minutes < 5 || minutes > 1439)
     return { error: '额外停留请输入 5–1439 分钟，且须在当天可用时间内。' }; const next = clone(state); const extended=next.activities.find(a => a.id === id); extended.duration += minutes; extended.duration_source='manual'; const idx = next.activities.findIndex(a => a.id === id); const rest = next.activities.slice(idx + 1).find(a => a.day === target.day && !a.locked && !a.done && place(a.place, state).kind === '休息'); if (rest) {

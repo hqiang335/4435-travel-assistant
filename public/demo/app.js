@@ -1,3 +1,6 @@
+import {createWeatherClient, weatherModel, weatherButton, weatherPanel} from './weather.js';
+import {openLocationPanel} from './location-panel.js';
+import {pickLocationOnMap} from './map.js';
 import {planTripQuestion} from './planning-prompts.js';
 import {isDesktop, panelMotion, cancelMotion} from './ui-interactions.js';
 import {showTripLibrary} from './trip-library.js';
@@ -16,7 +19,7 @@ import {createDayShelves} from './day-shelves-controller.js';
 import {dailyCandidates,placeShelf,shelfNames,stopRole} from './day-shortlists.js';
 import {installShelfDrag} from './shelf-drag.js';
 import { installItineraryDrag } from './itinerary-drag.js';
-import { createExpense, expenseCategories, expenseNoteLimit, expensePersonLabel, placeExpenses } from './expenses.js';
+import { createExpense, removeExpense, expenseCategories, expenseNoteLimit, expensePersonLabel, placeExpenses } from './expenses.js';
 import { localToday, welcomeHTML, convertSampleTrip } from './trip-entry.js';
 import { installTravelAssistant } from './travel-chat.js';
 import { updateThread } from './assistant-memory.js';
@@ -31,6 +34,10 @@ const KEY = LIBRARY_KEY;
 let placesFilter = 'all';
 const checkedPlaces = new Set(), scrollPositions = new Map();
 let renderedView = '', renderedTrip = '', renderedDay = 1;
+const weatherPreferences = new Map();
+let weatherOpen=false, weatherBrowse=false;
+const weatherClient=createWeatherClient({onChange:updateWeatherUI});
+let phoneSheet='collapsed';
 let expandedStop = null, moreReturn = null;
 let preserveMapViewport = false, mapPickSequence = 0, returnToChat = null;
 let entryMode = null, conversionDraft = null, modalTransition = 0;
@@ -281,7 +288,7 @@ function viewContext() {
     const firstAdded = added[0];
     const addedPlace = firstAdded && { id: firstAdded.id, day: firstAdded.day,
         name: added.length === 1 ? placeForView(firstAdded.place)?.name || '地点' : '已选的 ' + added.length + ' 个地点' };
-    return { state, rows: schedule(state, day), shelves, day, selected, expandedStop, tab, mapFocus, ...historyStatus, readonly, storageOK, routeStatus,
+    return { state, rows: schedule(state, day), sheet:isDesktop()?'expanded':phoneSheet, shelves, day, selected, expandedStop, tab, mapFocus, ...historyStatus, readonly, storageOK, routeStatus,
         searchQuery, searchStatus, searchMessage, searchResults, addedPlace, placesFilter, checked: checkedPlaces, online: navigator.onLine,
         mobile: mobileNavigation(),
         place: placeForView };
@@ -321,14 +328,17 @@ function render({ refresh = true, focusLeg } = {}) {
     if(nextView==='map')void loadCandidateLocations(candidates);
     void attachMap(document.getElementById('map-host'), { rows, candidates, places: Object.keys(state.place_refs).map(id => rawPlace(id, state)), selected, day, focusLeg,
         // AMap's avoid order is top, bottom, left, right.
-        onCandidate:id=>void showPlace(id), onBlank:()=>{++mapPickSequence;if($('#modal').open&&$('#modal').classList.contains('map-guide'))close({dismiss:true});}, onPoi: (id, name) => void openMapPlace(id, null, { preserveViewport: true, name }), preserveViewport: preserveMapViewport, city: state.city, tripId: state.id, routeSource: state.route_source, padding: isDesktop()?[95,65,75,80]:[80,65,35,35] }, id => {
+        onCandidate:id=>void showPlace(id), onBlank:()=>{++mapPickSequence;if($('#modal').open&&$('#modal').classList.contains('map-guide'))close({dismiss:true});}, onPoi: (id, name) => void openMapPlace(id, null, { preserveViewport: true, name }), preserveViewport: preserveMapViewport, city: state.city, tripId: state.id, routeSource: state.route_source, padding: isDesktop()?[85,65,($('.map-sheet')?.offsetWidth||0)+35,(document.querySelector('.travel-chat')?.offsetWidth||42)+28]:[75,($('.map-sheet')?.offsetHeight||36)+25,28,28] }, id => {
         selected = id;
         preserveMapViewport = true;
         render({refresh:false});
         const endpoint=rows.find(row=>row.id===id&&row.hotel_boundary);
-        if(endpoint)void showPlace(endpoint.place);else detail(id);
+        if(endpoint)void showPlace(endpoint.place);
+        else if(isDesktop() || phoneSheet==='expanded') $('.map-sheet .stop.selected')?.scrollIntoView({block:'nearest'});
+        else {phoneSheet='half';render({refresh:false});}
     });
     preserveMapViewport = false;
+    if (document.querySelector('[data-weather-slot]') || weatherOpen) syncWeather();
     if (refresh && !checkingChange) void refreshRoutes();
 }
 const candidateRequests=new Map();
@@ -379,7 +389,7 @@ async function openMapPlace(providerId, resume = null, { preserveViewport = fals
     } else loading();
     const body = $('#modal .dialog-body');
     try {
-        const { place: record } = await fetchPlace(state.city, providerId, undefined, { priority: 'interactive' });
+        const { place: record } = await fetchPlace(cached?.city || state.city, providerId, undefined, { priority: 'interactive' });
         if (!current() || !$('#modal').open || $('#modal .dialog-body') !== body) return;
         if (record !== cached) {
             const scrollTop = body.scrollTop;
@@ -393,6 +403,44 @@ async function openMapPlace(providerId, resume = null, { preserveViewport = fals
     }
 }
 
+function currentWeatherModel() {
+    const date = state.days.find(d => d.day === day)?.date;
+    return weatherModel({ ...state, rows: schedule(state, day) }, day, selected, placeForView, weatherPreferences.get(state.id + ':' + date));
+}
+function updateWeatherUI() {
+    const model = currentWeatherModel();
+    for (const slot of document.querySelectorAll('[data-weather-slot]')) slot.innerHTML = weatherButton(model, weatherClient.current);
+    const panel = document.getElementById('weather-panel');
+    if (weatherOpen && panel?.open) {
+        const focused = document.activeElement?.id;
+        const scroll = panel.querySelector('.weather-content')?.scrollTop || 0;
+        panel.innerHTML = weatherPanel(model, weatherClient.current, weatherBrowse, { canAdjust: false });
+        panel.querySelector('.weather-content').scrollTop = scroll;
+        if (focused === 'weather-location') panel.querySelector('#weather-location')?.focus({ preventScroll: true });
+    }
+}
+function syncWeather() {
+    void weatherClient.select(currentWeatherModel().input);
+    updateWeatherUI();
+}
+function openWeather() {
+    let panel = document.getElementById('weather-panel');
+    if (!panel) {
+        panel = document.createElement('dialog'); panel.id = 'weather-panel';
+        panel.setAttribute('aria-labelledby', 'weather-title');
+        panel.addEventListener('close', () => { weatherOpen = false; });
+        document.body.appendChild(panel);
+    }
+    weatherOpen = true;
+    panel.innerHTML = weatherPanel(currentWeatherModel(), weatherClient.current, weatherBrowse, { canAdjust: false });
+    if (!panel.open) panel.showModal();
+    syncWeather();
+}
+document.addEventListener('change', e => {
+    if (e.target.id !== 'weather-location') return;
+    weatherPreferences.set(state.id + ':' + state.days.find(d => d.day === day).date, e.target.value);
+    weatherBrowse = false; syncWeather();
+});
 function detail(id, showExpenses = false) { const a = state.activities.find(a => a.id === id); if (a) {
     ++mapPickSequence;clearFocusedMapPlace();void showPlace(a.place, a, showExpenses);
 } }
@@ -413,8 +461,8 @@ async function showPlace(id, activity = null, showExpenses = false, savedDate = 
           ${readonly ? '' : button('expense', '为' + p.name + '记一笔', icon('wallet') + ' 记一笔', 'secondary', id, activity ? 'data-activity="' + esc(activity.id) + '"' : '')}
         </div>
         ${savedDate ? '<p class="expense-saved" role="status">已保存这笔支出</p>' : ''}
-        ${currentExpenses.length ? `<div class="place-expense-list">${placeExpenseRows(currentExpenses)}</div>` : ''}
-        ${otherExpenses.length ? `<details class="kept other-place-expenses" ${savedDate && savedDate !== date ? 'open' : ''}><summary>其他日期 · ${otherExpenses.length} 笔</summary>${placeExpenseRows(otherExpenses)}</details>` : ''}
+        ${currentExpenses.length ? `<div class="place-expense-list">${placeExpenseRows(currentExpenses,readonly)}</div>` : ''}
+        ${otherExpenses.length ? `<details class="kept other-place-expenses" ${savedDate && savedDate !== date ? 'open' : ''}><summary>其他日期 · ${otherExpenses.length} 笔</summary>${placeExpenseRows(otherExpenses,readonly)}</details>` : ''}
     </section>`;
     const cached = livePlace(id) || (providerId && livePlace('amap-' + providerId));
     const renderDetails = (record, refresh = false, problem = '') => {
@@ -546,9 +594,30 @@ function performHistory(direction) {
 function help() {
     modal('使用说明', `<ol class="small"><li>点顶部行程名称，可以按日期切换、新建或删除行程。</li><li>在「地点」搜索想去的地方，收藏后可排入当天。酒店和餐馆也能先保存为备选。</li><li>点时间可调整停留，点路段可切换交通方式或打开导航。</li></ol><p>今日页的左右箭头能撤销和恢复最近 ${HISTORY_LIMIT} 次行程编辑。行程保存在当前浏览器，分享链接记录分享时的安排。</p>`);
 }
+async function pickManualLocation(){
+    const reopen=!!document.querySelector('.travel-chat:not([inert])');
+    if(reopen)await assistantUI.close();
+    mapFocus=true;phoneSheet='collapsed';preserveMapViewport=true;render({refresh:false});
+    try{return await pickLocationOnMap();}
+    catch(error){toast(error.message);return null;}
+    finally{if(reopen)await assistantUI.open();}
+}
+document.addEventListener('manxing-location-options',()=>openLocationPanel({onPickMap:pickManualLocation}));
+function confirmExpenseDeletion(el) {
+    const kind = el.dataset.kind || 'expense', id = el.dataset.id;
+    const record = kind === 'legacy' ? state.paid[Number(id)] : state.expenses?.find(e => e.id === id);
+    if (!record) { toast('这笔记录已不存在'); return; }
+    const amount = kind === 'legacy' ? record.amount : record.amount_fen / 100;
+    modal('删除消费记录？', `<p>${esc(record.name || '已付记录')} · 整笔 ¥${amount.toFixed(2)}</p><p>删除后会更新实付合计、分摊和预算进度。可以从“更多”撤回这次删除。</p>`,
+      '<button class="secondary" data-action="close">取消</button>' + button('confirm-delete-expense', '确认删除消费记录', '删除这笔消费', 'primary', id, `data-kind="${kind}" data-trip="${esc(state.id)}" data-version="${state.version}"`));
+}
 function share() {
     const snapshot = { ...state };
     delete snapshot.expenses;
+    delete snapshot.expense_dates;
+    snapshot.paid=[];
+    snapshot.budget=0;
+    delete snapshot.meal_budget_per_person;
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(snapshot))));
     const url = location.origin + location.pathname + '#plan=' + encodeURIComponent(encoded);
     modal('分享一份只读快照', `<p>打开链接可查看此刻的行程，复制后可独立编辑。实付记账保存在本机，可随完整备份导出。</p><label class="field">快照链接<input readonly id="share-url" value="${esc(url)}"></label>`, '<button class="secondary" data-action="export">下载备份</button><button class="primary" data-action="copy-link">复制链接</button>');
@@ -557,6 +626,25 @@ $('#app').addEventListener('input', e => { if (e.target.id === 'search')
     searchQuery = e.target.value; });
 document.addEventListener('click', async (e) => { const el = e.target.closest('[data-action]'); if (!el)
     return; const { action, id } = el.dataset;
+    if (action.startsWith('weather-')) {
+        if (action === 'weather-open') openWeather();
+        if (action === 'weather-close') document.getElementById('weather-panel')?.close();
+        if (action === 'weather-day') { day = +id; weatherBrowse = false; render(); }
+        if (action === 'weather-browse') { weatherBrowse = true; updateWeatherUI(); }
+        if (action === 'weather-cancel') weatherClient.cancel();
+        if (action === 'weather-refresh') void weatherClient.select(currentWeatherModel().input, { force: true });
+        return;
+    }
+if(action==='sheet'){
+    phoneSheet=id==='collapsed'?'collapsed':phoneSheet==='collapsed'?'half':phoneSheet==='half'?'expanded':'half';
+    preserveMapViewport=true;render({refresh:false});return;
+}
+if(action==='delete-expense'&&!readonly){confirmExpenseDeletion(el);return;}
+if(action==='confirm-delete-expense'&&!readonly){
+    if(el.dataset.trip!==state.id || Number(el.dataset.version)!==state.version){toast('账单已更新，请重新打开');return;}
+    if(await commit(removeExpense(state,id,el.dataset.kind))){close();toast('消费记录已删除，可撤回');}
+    return;
+}
 if(action.startsWith('shelf-')){await shelves.click(el);return;}
 if(['mobile','tab','day'].includes(action))shelves.cancel(false);
 if (['tab','day','new'].includes(action) && !el.closest('#modal') && $('#modal').open && $('#modal').classList.contains('map-guide')) close({dismiss:true});
@@ -629,7 +717,12 @@ if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
     render({focusLeg:el.dataset.focusLeg});
     window.scrollTo({ top: 0, behavior: 'smooth' });
 } if (action === 'zoom') {
-    const feedback = mapControl(id);
+    if(id==='locate') {
+        try {await mapControl(id);}
+        catch(error){toast(error.message);openLocationPanel({onPickMap:pickManualLocation});}
+        return;
+    }
+    const feedback = await mapControl(id);
     if (feedback) toast(feedback);
 } if (action === 'map-retry')
     retryMap(); if (action === 'routes-retry') {
@@ -737,7 +830,7 @@ if (action === 'edit')
     modal('排入行程', `<div class="place-confirm">${placeIdentity(p)}</div><form id="add-form" data-id="${esc(id)}"><label class="field">停留时间（分钟）<input type="number" name="duration" min="15" max="1439" step="1" value="${p.duration || 60}" required></label><label class="field">选择日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${day === d.day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><p class="add-placement">${esc(placement(day))}</p></form>`, cancel + '<button class="primary" form="add-form" type="submit">确认排入</button>');
     $('#add-form [name=day]').onchange=ev=>$('#add-form .add-placement').textContent=placement(Number(ev.target.value));
 } if (action === 'budget') {
-    modal('每人预算', `<form id="budget-form"><label class="field">预算上限（元 / 人）<input name="budget" type="number" min="0" max="100000" step="0.01" value="${state.budget}" required></label><p>为这趟 ${state.days.length} 天的行程设置个人上限。费用页按你实际分摊的支出显示预算进度。</p></form>`, `<button class="primary" form="budget-form" type="submit">保存预算</button>`);
+    modal('每人预算', `<form id="budget-form"><label class="field">预算上限（元 / 人）<input name="budget" type="number" min="0" max="100000" step="0.01" value="${state.budget}" required></label><label class="field">餐饮人均上限（元 / 餐，选填）<input name="mealBudget" type="number" min="0.01" max="100000" step="0.01" value="${state.meal_budget_per_person??''}"></label><p>为这趟 ${state.days.length} 天的行程设置个人上限。费用页按你实际分摊的支出显示预算进度。</p></form>`, `<button class="primary" form="budget-form" type="submit">保存预算</button>`);
 } if (action === 'share')
     share(); if (action === 'copy-link') {
     try {
@@ -923,6 +1016,8 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
 } if (f.id === 'budget-form') {
     const next = clone(state);
     next.budget = +form.get('budget');
+    if(form.get('mealBudget'))next.meal_budget_per_person=Number(form.get('mealBudget'));
+    else delete next.meal_budget_per_person;
     if (await commit(next)) {
         close();
         toast('预算已更新。');
@@ -999,7 +1094,7 @@ hydratePlaces();
 assistantUI=installTravelAssistant({
     getContext:()=>entryMode?null:{trip:clone(readonly?state:readSavedTrip(localStorage,state.id)||state),day,readonly},
     prepare:()=>{close({dismiss:true});clearChatRoute();},toast,
-    pickTopic:pickDiscussionPlace,
+    pickTopic:pickDiscussionPlace,pickLocation:pickManualLocation,
     preferences:showPreferences,
     recommend(pois,origin){if(pois.length&&!mapFocus){mapFocus=true;render({refresh:false});}markChatPlaces(pois,origin);},
     async showPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
@@ -1121,7 +1216,7 @@ if ('serviceWorker' in navigator) {
 function tripDatesForm() {
     const first = state.days[0].date, last = state.days.at(-1).date;
     const expenseCount = state.expenses?.length || 0;
-    const notes = [expenseCount ? `${expenseCount} 笔支出也会随原行程日移动。` : '',
+    const notes = [expenseCount ? `${expenseCount} 笔实付保留原发生日期。` : '',
         state.activities.some(a => a.locked||a.day_pinned)||state.days.some(d=>d.overnight_locked) ? '固定日期的安排和已锁住宿须先解锁，才能移动对应日期。' : ''].filter(Boolean);
     modal('修改行程日期', `<p>改出发日会保留天数，每天的安排和时间一起移动。</p>
       <form id="trip-dates-form" class="trip-date-form" data-trip="${esc(state.id)}" data-version="${state.version}">

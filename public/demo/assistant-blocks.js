@@ -1,3 +1,4 @@
+import {locationRoute} from './location-routes.js';
 import {mealBreakLabel} from './meal-breaks.js';
 import {time as clockTime} from './core.js';
 import {linkDestination} from './markdown-links.js';
@@ -102,13 +103,18 @@ export function safeMarkdown(text,sources=[]) {
 function placeCard(p) {
   const shelf=placeShelf(p);
   const metrics=p.supplier_name?[]:[p.rating!=null?'★ '+p.rating:null,p.average_spend!=null?'参考人均 ¥'+p.average_spend:null,p.relation?.label].filter(Boolean);
+  if(p.location_origin){
+    if(Number.isFinite(p.straight_distance_m))metrics.push('直线 '+Math.round(p.straight_distance_m)+' 米');
+    metrics.push(p.walking_minutes!=null?'步行约 '+p.walking_minutes+' 分钟':'步行时间待核实');
+    if(['restaurant','food','cafe','tea'].includes(p.kind)&&p.average_spend==null)metrics.push('人均价格待核实');
+  }
   const photos=(p.photos||[]).filter(x=>safeUrl(x.url)).slice(0,2);
   const alias=p.venue_alias;
   const distance=alias?.distance_m!=null&&alias.anchor?'距'+alias.anchor+'约 '+(alias.distance_m/1000).toFixed(1)+' 公里（直线）':'';
   const where=alias?.basis==='geocoded_address'?['距平台门牌定位约 '+(Math.round(alias.address_gap_m/10)*10||1)+' 米',distance].filter(Boolean).join('，'):
     alias?.basis==='street_address'?'门牌一致':alias?.basis==='name_variant'?'商号和分店名称相符':alias?.basis==='location_name'?'地标一致':distance||'位置相符';
   const mapName=alias?'<p class="assistant-address">'+(alias.basis==='unique_near_anchor'?'按附近位置匹配，高德标为':'高德标为')+'<strong>'+e(p.name)+'</strong>。'+e(where)+'。</p>':'';
-  return `<section class="assistant-place" data-card-poi="${e(p.provider_id)}"><div class="assistant-card-title"><h3>${p.supplier_rank?e(p.supplier_rank)+'. ':''}${e(p.supplier_name||p.name)}</h3><span>${e({restaurant:'正餐',food:'餐饮',tea:'茶馆',cafe:'咖啡',visit:'逛逛',hotel:'住宿'}[p.kind]||'地点')}</span></div>
+  return `<section class="assistant-place" data-card-poi="${e(p.provider_id)}"><div class="assistant-card-title"><h3>${p.supplier_rank?e(p.supplier_rank)+'. ':''}${e(p.supplier_name||p.name)}</h3><span>${e({restaurant:'正餐',food:'餐饮',tea:'茶馆',cafe:'咖啡',visit:'逛逛',hotel:'住宿',toilet:'卫生间',service:'生活服务'}[p.kind]||'地点')}</span></div>
     ${mapName}
     ${metrics.length?'<p class="assistant-metrics">'+metrics.map(e).join(' · ')+'</p>':''}
     ${p.reason?'<p>'+e(p.reason)+'</p>':''}${p.address?'<p class="assistant-address">'+e(p.address)+'</p>':''}
@@ -162,6 +168,11 @@ export function revealSourceRecord(button) {
   return true;
 }
 function routeCard(block,id,index) {
+  const original=locationRoute(block);
+  if(!original){
+    return '<section class="assistant-route"><h3>'+e(block.from.name)+' → '+e(block.to.name)+'</h3><p>上次查询约 '+e(block.route.minutes)+' 分钟。</p><button type="button" class="secondary" data-position-route="'+e(block.to.provider_id)+'" data-mode="'+e(block.route.mode)+'" data-destination-name="'+e(block.to.name)+'">从现在的位置重新查</button></section>';
+  }
+  block=original;
   const r=block.route;
   const cycling=r.mode==='cycling';
   const nav=cycling ? (mobileNavigation() ? navigationUrl(block.from,block.to,'cycling',true) : null) : block.navigation_url;
@@ -206,6 +217,9 @@ export function renderBlocks(message) {
   if(message.partial)html+='<p class="assistant-partial-note">'+e(message.partial_note||'回答尚未完成，以上内容已保留。')+'</p>';
   const originals=[];
   for(const [index,block] of (message.blocks||[]).entries()) {
+    if(block.type==='location_request'){
+      html+='<section class="assistant-location"><strong>这次查询需要一个位置</strong><p>使用设备位置或在地图上选择出发点。</p><button type="button" class="primary" data-assistant-location>选择位置并继续</button></section>';continue;
+    }
     if(block.type==='places') {
       html+=block.places.slice(0,3).map(placeCard).join('');
       if(block.places.length>3)html+=`<details class="assistant-more"><summary>再看 ${block.places.length-3} 个选择</summary>${block.places.slice(3).map(placeCard).join('')}</details>`;

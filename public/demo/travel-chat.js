@@ -7,7 +7,10 @@ import {discussionChoices,discussionLabel,discussionOptions,resolveDiscussion,sa
 import {renderBlocks,revealSourceRecord,escapeHTML as e} from './assistant-blocks.js';
 import {rememberPlace,detailHeaders} from './places-client.js';
 import {rememberRoute} from './route-cache.js';
-import {readAssistantStream} from './assistant-stream.js';
+import {requestAssistantWithLocation} from './location-request.js';
+import {currentLocation} from './current-location.js';
+import {openLocationPanel} from './location-panel.js';
+import {privateLocationBlocks,locationRoute} from './location-routes.js';
 import {proposalControl,recordConversationState} from './conversation-proposal.js';
 import {applyPreferenceTurn,preferenceAnswer,preferenceScope,preferenceText} from './preference-records.js';
 export function installTravelAssistant(hooks) {
@@ -166,7 +169,7 @@ export function installTravelAssistant(hooks) {
     const newChat='<button type="button" class="chat-new-topic" data-chat-new title="'+e('为「'+discussionLabel(topic)+'」新建对话')+'">'+icon('plus')+'新对话</button>';
     const chips=promptButtons(current.trip);
     drawer.innerHTML=`<header class="chat-head"><button type="button" class="chat-back" aria-label="收起旅行助手" data-chat-close>‹</button><div><small>慢行 · 旅行助手${topic.type==='place'&&topic.day?' · DAY '+e(topic.day):''}</small><h2>${e(title(topic))}</h2></div><button class="assistant-history" data-chat-history aria-label="历史对话" aria-expanded="${historyOpen}" aria-controls="assistant-history-list">${historyOpen?'返回对话':'历史'}</button></header>
-      <div class="assistant-context"><label><span>正在讨论</span><select aria-label="讨论范围" data-chat-scope>${discussionOptions(topic,choices)}</select></label>${historyOpen?'':newChat}<button data-chat-memory>偏好${memories.length?' · '+memories.length:''}</button></div>
+      <div class="assistant-context"><label><span>正在讨论</span><select aria-label="讨论范围" data-chat-scope>${discussionOptions(topic,choices)}</select></label>${historyOpen?'':newChat}<button data-chat-memory>偏好${memories.length?' · '+memories.length:''}</button><button type="button" data-chat-nearby class="chat-nearby" aria-label="按当前位置找附近">找附近</button></div>
       <div class="chat-scroll place-chat">${historyOpen?`<section class="assistant-history-list" id="assistant-history-list" aria-label="历史对话列表">${newChat}${historyRows(choices)}<p class="small">删除只移除对话。旅行偏好可在“偏好”中忘记。</p></section>`:''}
 
       ${(historyOpen?[]:thread.messages).map(m=>`<article class="place-chat-message ${m.role==='user'?'user':'assistant'}" data-message-id="${e(m.id)}">${m.role==='user'?'<p>'+e(m.content)+'</p>'+receiptNote(m):renderBlocks(m)}</article>`).join('')}
@@ -248,7 +251,7 @@ export function installTravelAssistant(hooks) {
     const answerId=previousPartial?.id||newId();let streamed=false,completed=false;
     const timing={started_at:performance.now(),first_status_ms:null,first_content_ms:null,complete_ms:null};
     try {
-      await save(t=>{t.scope=scope;t.draft='';t.status='running';t.run_id=runId;if(!retry){const m={id:newId(),role:'user',content:q,scope:structuredClone(t.scope)};t.messages.push(m);if(t.messages.length===1)t.title=q.slice(0,36);}t.events.push({type:'started',id:runId,at:Date.now(),question:q});});
+      await save(t=>{t.scope=scope;t.draft='';t.status='running';t.run_id=runId;if(!retry){const m={id:newId(),role:'user',content:q,scope:structuredClone(t.scope)};if(extra.position_route)m.location_action={position_route:extra.position_route};if(extra.nearby_query)m.location_action={nearby_query:extra.nearby_query};t.messages.push(m);if(t.messages.length===1)t.title=q.slice(0,36);}t.events.push({type:'started',id:runId,at:Date.now(),question:q});});
       render(true);
       let user=thread.messages.findLast(m=>m.role==='user');
       if(capture&&!fresh.readonly&&!user.preference_receipt){
@@ -270,8 +273,8 @@ export function installTravelAssistant(hooks) {
       const conversation=thread.conversation_state;
       const basisId=conversation?.draft?.basis_id||(conversation?.pending?.status==='preview'&&conversation.pending.operation!=='local'&&conversation.pending.proposal_id);
       const basis=basisId?(thread.messages.findLast(m=>m.planning_basis?.id===basisId)?.planning_basis||thread.messages.flatMap(m=>m.blocks||[]).find(b=>b.proposal?.id===basisId)?.proposal):undefined;
-      const response=await fetch('/api/assistant',{method:'POST',headers:{...detailHeaders(fresh.trip.city,scope.place_id),'Content-Type':'application/json',Accept:'application/x-ndjson'},cache:'no-store',signal:controller.signal,body:JSON.stringify({question:q,trip:fresh.trip,day:scope.day||fresh.day,scope,memory,conversation_id:thread.id,conversation_protocol:1,conversation_state:conversation,preview_basis:basis,evidence_session:thread.evidence_session,previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra})});
-      const result=await readAssistantStream(response,async event=>{
+      const payload={question:q,trip:fresh.trip,day:scope.day||fresh.day,scope,memory,conversation_id:thread.id,conversation_protocol:1,conversation_state:conversation,preview_basis:basis,evidence_session:thread.evidence_session,previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra};
+      const result=await requestAssistantWithLocation(payload,{signal:controller.signal,headers:detailHeaders(fresh.trip.city,scope.place_id),onEvent:async event=>{
         if(controller.signal.aborted)return;
         if(event.type==='draft'){
           const stored=await updateThread(threadId,t=>{
@@ -292,7 +295,7 @@ export function installTravelAssistant(hooks) {
         if(event.type==='answer'&&event.answer){
           if(timing.first_content_ms===null)timing.first_content_ms=performance.now()-timing.started_at;
           const locating=event.blocks?.some(b=>b.type==='venue_source');
-          const message={id:answerId,role:'assistant',content:event.answer,sources:event.sources||[],blocks:event.blocks||[],partial:true,partial_note:locating?'正在标注推荐门店…':event.complete?'':'正在补充其余内容…',run_id:runId};
+          const message={id:answerId,role:'assistant',content:event.answer,sources:event.sources||[],blocks:privateLocationBlocks(event.blocks||[]),partial:true,partial_note:locating?'正在标注推荐门店…':event.complete?'':'正在补充其余内容…',run_id:runId};
           const stored=await updateThread(threadId,t=>{
             if(t.run_id!==runId||t.memory.revision!==sentRevision)throw Error('偏好已改变，已停止旧条件的回答。');
             const index=t.messages.findIndex(m=>m.id===answerId);if(index<0)t.messages.push(message);else t.messages[index]=message;
@@ -300,13 +303,13 @@ export function installTravelAssistant(hooks) {
           });
           streamed=true;if(thread.id===threadId){thread=stored;patchAnswer(message);}
         }
-      });
+      }});
       if(!result.ok)throw Error(result.message||'这次查询没有完成');
       timing.complete_ms=performance.now()-timing.started_at;
       const stored=await updateThread(threadId,t=>{
         if(t.run_id!==runId||t.memory.revision!==sentRevision)throw Error('偏好已改变，已停止旧条件的回答。请重新提问');
         for(const entry of result.route_evidence || [])rememberRoute(entry.query,entry.result);
-        const message={id:answerId,role:'assistant',content:result.answer,blocks:result.blocks,planning_basis:result.planning_basis,sources:result.sources,task:result.task,steps:progress,observability:result.observability,client_timing:timing};
+        const message={id:answerId,role:'assistant',content:result.answer,blocks:privateLocationBlocks(result.blocks||[]),planning_basis:result.planning_basis,sources:result.sources,task:result.task,steps:progress,observability:result.observability,client_timing:timing};
         const index=t.messages.findIndex(m=>m.id===answerId);if(index<0)t.messages.push(message);else t.messages[index]=message;
         recordConversationState(t,result.conversation_state);
         t.evidence_session=result.evidence_session||t.evidence_session;t.status='idle';t.updated=Date.now();t.events.push({type:'completed',run_id:runId,at:Date.now()});return t;
@@ -401,6 +404,29 @@ export function installTravelAssistant(hooks) {
         }
         if(b.hasAttribute('data-chat-memory')){await hooks.preferences?.(context.readonly?'global':'trip');return;}
         if(busy||navigating||saving)return;
+        const messageId=b.closest('[data-message-id]')?.dataset.messageId;
+        const messageIndex=thread.messages.findIndex(m=>m.id===messageId);
+        const messageBlocks=thread.messages[messageIndex]?.blocks||[];
+        const withPosition=onUse=>{
+          const point=currentLocation.snapshot();
+          if(point)onUse(point);
+          else openLocationPanel({onPickMap:hooks.pickLocation,onUse});
+        };
+        if(b.hasAttribute('data-chat-nearby')){
+          const preferences=memoryContext(thread).items;
+          const query=preferences.length?{}:{nearby_query:{kinds:['visit','restaurant']}};
+          const question=preferences.length?'按我已保存的偏好，找我当前位置附近的景点和餐厅。':'找我附近的景点和餐厅';
+          withPosition(point=>void ask(question,false,{...query,location_context:point},false));return;
+        }
+        if(b.hasAttribute('data-assistant-location')){
+          const original=thread.messages.slice(0,messageIndex).findLast(m=>m.role==='user');
+          if(original)withPosition(point=>void ask(original.content,original.id===thread.messages.findLast(m=>m.role==='user')?.id,{...original.location_action,location_context:point},false));
+          return;
+        }
+        if(b.dataset.positionRoute){
+          withPosition(point=>void ask('从现在的位置到'+b.dataset.destinationName+'怎么去？',false,{location_context:point,position_route:{destination_id:b.dataset.positionRoute,mode:b.dataset.mode||'walking'}},false));
+          return;
+        }
         if(b.dataset.chatDelete){
           if(thread.id===b.dataset.chatDelete)clearTimeout(draftTimer);
           try{sessionStorage.removeItem(draftKey(b.dataset.chatDelete));}catch{/* optional */}
@@ -421,7 +447,7 @@ export function installTravelAssistant(hooks) {
           if(places?.length){places.forEach(rememberPlace);await close();hooks.recommend?.(places,thread.scope.place_id);}
           return;
         }
-        if(b.dataset.assistantViewRoute){const block=thread.messages.find(m=>m.id===b.dataset.assistantViewRoute)?.blocks?.[Number(b.dataset.blockIndex)];if(block?.type==='route'){close();hooks.showRoute?.(block,()=>open());}return;}
+        if(b.dataset.assistantViewRoute){const block=thread.messages.find(m=>m.id===b.dataset.assistantViewRoute)?.blocks?.[Number(b.dataset.blockIndex)];if(block?.type==='route'){const route=locationRoute(block);if(route){await close();hooks.showRoute?.(route,()=>open());}else render();}return;}
         if(b.dataset.assistantShelf){
           if(context.readonly){hooks.toast('只读行程不能修改');return;}
           b.disabled=true;
@@ -437,7 +463,15 @@ export function installTravelAssistant(hooks) {
         }
         const id=b.dataset.assistantMap||b.dataset.assistantAdd||b.dataset.assistantRoute;
         if(id) {
-          const places=thread.messages.flatMap(m=>(m.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places));const p=places.findLast(p=>p.provider_id===id);
+          const p=messageBlocks.filter(item=>item.type==='places').flatMap(item=>item.places).find(p=>p.provider_id===id);
+          if(p?.location)rememberPlace(p);
+          if(b.dataset.assistantRoute&&p?.location_origin){
+            const saved=messageBlocks.find(item=>item.type==='route'&&item.to?.provider_id===id);
+            const route=saved&&locationRoute(saved);
+            if(route){await close();hooks.showRoute?.(route,()=>open());}
+            else withPosition(point=>void ask('从现在的位置到'+p.name+'怎么去？',false,{location_context:point,position_route:{destination_id:id,mode:'walking'}},false));
+            return;
+          }
           if(b.dataset.assistantRoute){void ask('从'+(thread.scope.name||'当前行程的第一站')+'到'+(p?.name||'这个地点')+'怎么去？',false,{selected_destination:id});return;}
           if(b.dataset.assistantAdd){close();await hooks.addPlace(id,()=>open());return;}
           close();await hooks.showPlace(id,()=>open());return;

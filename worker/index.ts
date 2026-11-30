@@ -1,3 +1,5 @@
+import { handleWeatherRequest } from "../lib/weather-service.mjs";
+import { handleLocationRequest } from "../lib/location-service.mjs";
 import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
@@ -7,6 +9,9 @@ import { handlePlaceRequest } from "../lib/place-service.mjs";
 
 const worker = {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    if (new URL(request.url).pathname === "/api/location/convert") return handleLocationRequest(request, env);
+    const weather = await handleWeatherRequest(request, env);
+    if (weather) return weather;
     const placed = await handlePlaceRequest(request, env);
     if (placed) return placed;
     const mapped = await handleMapRequest(request, env);
