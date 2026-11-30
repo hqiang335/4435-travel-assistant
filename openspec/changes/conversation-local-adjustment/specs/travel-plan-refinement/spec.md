@@ -38,6 +38,9 @@
 #### Scenario: Existing position before natural question
 - **WHEN** 地图已有设备位置或手动点，用户自然提问附近推荐或点找附近
 - **THEN** 模型按需取得该位置快照，在同一回答直接推荐，不重复要求定位；普通聊天不携带精确坐标。
+#### Scenario: Repeated nearby query after moving
+- **WHEN** 设备位置更新、用户改选地图点或切换位置来源，再次要求找附近
+- **THEN** 新轮先核对当前不含坐标的位置版本，再读取本轮位置快照并检索，不把上轮结果直接当作新结果；位置不变也核对并查询。旧卡片与路线保持其原快照，旧地点介绍继续引用原地点，正式行程和待接受方案不变。
 #### Scenario: Manual center and device switch
 - **WHEN** 手动选点超过两分钟后拖图并点定位按钮
 - **THEN** 保持缩放回到该手动点，不启动设备定位；只有显式切换成功才替代手动点，失败保留手动点。

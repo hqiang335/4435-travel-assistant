@@ -17,6 +17,6 @@ export async function requestAssistantWithLocation(payload,{signal,onEvent=()=>{
     const snapshot=location.snapshot();
     if(!snapshot)return result.needs_location?{...result,answer:'当前没有可用位置，请获取当前位置或手动选点后继续。',blocks:[{type:'location_request'}]}:result;
     signal?.throwIfAborted();transferred=true;
-    next={...next,location_context:structuredClone(snapshot),evidence_session:result.evidence_session||next.evidence_session,conversation_state:result.conversation_state||next.conversation_state};
+    next={...next,location_status:location.availability(),location_context:structuredClone(snapshot),evidence_session:result.evidence_session||next.evidence_session,conversation_state:result.conversation_state||next.conversation_state};
   }
 }
