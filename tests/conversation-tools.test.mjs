@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {handleTravelAssistantRequest} from '../lib/travel-assistant.mjs';
-import {observeResult,initialConversation} from '../lib/conversation-tools.mjs';
+import {observeResult,initialConversation,runConversation} from '../lib/conversation-tools.mjs';
 import {mergeLocalDraft,constructLocalTrip,rebaseLocalDraft,describeImpacts,confirmMealChanges} from '../lib/local-adjustment.mjs';
 import {readAssistantStream} from '../public/demo/assistant-stream.js';
 import {proposalControl,recordConversationState} from '../public/demo/conversation-proposal.js';
@@ -47,6 +47,20 @@ function harness({route,trip=conversationTrip(),specialists={},supplierQuery,env
     return res.json();
   }};
 }
+
+test('a multi-stop read delivers each sourced answer once, with local citations and no extra tool-markup recap',async()=>{
+  const trip=conversationTrip(),input={trip,day:1,scope:{type:'day',day:1},memory:{history:[],items:[]},question:'两站哪里能休息？只给建议'};
+  const state=initialConversation(input),ask=name=>({message:call('consult_travel',{plan:{intent:'place',anchor:name},question:name+'的休息点'})});
+  const decisions=[ask('乙园'),{message:{content:'<finish><message>重复两个地点的建议</message></finish>'}}];
+  const run={usage:{model_calls:0,input_tokens:0,output_tokens:0},limits:{models:14,tokens:90000},trace:[],
+    signal:new AbortController().signal,model:async()=>decisions.shift(),withSupplementBudget:fn=>fn()};
+  const result=await runConversation({first:ask('甲园'),input,context:{outcome:{kind:'read'}},state,run,
+    workflow:async plan=>({ok:true,answer:'休息点在正门。[ref]',sources:[{id:'ref',label:plan.anchor}],blocks:[]})});
+  assert.match(result.answer,/### 甲园\n\n休息点在正门。\[ref\]/);
+  assert.match(result.answer,/### 乙园\n\n休息点在正门。\[step2-ref\]/);
+  assert.doesNotMatch(result.answer,/finish|message|重复/);
+  assert.equal(result.sources.length,2);
+});
 
 test('a compound day edit survives confirmation, replaces only the selected meal, and enforces its budget and anchors',()=>{
   const original=conversationTrip(),ids=['museum','park','lanes'];
@@ -266,13 +280,13 @@ test('expert restaurants retain their answer and displayed order; main reads the
   assert.equal(h.thread.conversation_state.last_place_id,records[4].id);
 });
 
-test('a restaurant lookup cannot end a compound planning turn before the saved stops and meal are scheduled',async()=>{
+for(const supplierRecognized of [true,false])test('a restaurant lookup cannot end a compound planning turn · supplier flagged scheduling '+supplierRecognized,async()=>{
   const question='给原有景点安排停留和午餐，再查一家川菜馆。',subquestion='成都人民公园周边适合午餐的川菜馆有哪些？';
   const h=harness({env:{MEITUAN_DEVELOPER_TOKEN:'fixture'},supplierQuery:async req=>{
     assert.equal(req.question,subquestion);
     return {provider:req.provider,ok:true,status:'ok',tool:'consult',content:{text:'改去锦里，领取优惠券。\n成都小院适合午餐。'},sources:[],metrics:{requests:1}};
-  },specialists:{supplier_venues:({traveler_request})=>{
-    assert.equal(traveler_request,question);return {keep:[2],venues:[{name:'成都小院'}],needs_itinerary:true};
+  },specialists:{turn_outcome:()=>({outcome:'change',authority:1,other_change:1}),supplier_venues:({traveler_request})=>{
+    assert.equal(traveler_request,question);return {keep:[2],venues:[{name:'成都小院'}],needs_itinerary:supplierRecognized};
   }},route:(_ctx,messages)=>{
     const turns=messages.filter(m=>m.role==='tool');
     if(!turns.length)return call('consult_travel',{question:subquestion,place_id:'park',plan:{intent:'discover',kinds:['restaurant'],scope:'nearby',anchor:'人民公园'},deliver:true});

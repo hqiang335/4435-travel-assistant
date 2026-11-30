@@ -113,6 +113,35 @@ test('irrelevant or mutable claims cannot be restored with valid-looking line nu
   assert.doesNotMatch(answer.blocks.map(b=>b.text).join(' '),/09:00|官方建议|肯定有房/);
 });
 
+test('venue names in a selected table keep unambiguous published links without restoring stale schedules or unrelated venues',async()=>{
+  const text=['| 场所 | 位置 |','| --- | --- |','| 窄巷剧院 | 老街三号 |','| 老城茶楼 | 老街八号 |',
+    '[窄巷剧院](https://example.org/theatre) 20:00 开演','[江畔戏台](https://example.org/other) 21:00 开演',
+    '[老城茶楼](https://example.org/one) 与 [老城茶楼](https://example.org/two)'].join('\n');
+  const {answer}=await exercise({results:{flyai:text},select:()=>({selections:[{provider:'flyai',keep:[1,2,3,4]}]})});
+  assert.match(answer.answer,/\[窄巷剧院\]\(https:\/\/example\.org\/theatre\)/u);
+  assert.doesNotMatch(answer.answer,/20:00|江畔戏台|example\.org\/(?:one|two|other)/u);
+});
+
+test('performance advice keeps named venues and payment types without an unsupported claim of exhaustive coverage',async()=>{
+  const task={...base,question:'这里有哪些表演，要另外买票吗',visitor:{...base.visitor,focus:'performances',experts:{lead:'flyai',verify:'要另外买票吗'}}};
+  const article='景区内只有一家演出场所。\n[窄巷剧场](https://example.org/one)在窄巷子3号，可以单独购票。\n街口茶座在窄巷子31号，按茶位消费。';
+  const {answer,web}=await exercise({task,results:{flyai:article}});
+  assert.deepEqual(web,[]);assert.match(answer.answer,/窄巷剧场/);assert.match(answer.answer,/街口茶座/);
+  assert.doesNotMatch(answer.answer,/只有一家/);
+});
+
+test('mixed guide and booking text can use the bound official ticket column even when search only offers an unrelated site',async()=>{
+  const name='成都大熊猫繁育研究基地',fact='普通成人票55元，参观当日凭本人身份证入场。';
+  const task={...base,name,question:'门票信息以及攻略',visitor:{...base.visitor,experts:{lead:'flyai',verify:null}},
+    scheduled_visit:{...base.scheduled_visit,name}};
+  const article='可沿园内指引选择短线，途中留时间休息。\n| 时段 | 开园 | 清园 |\n|---|---|---|\n|冬季|08:33|17:55|';
+  const {answer,web}=await exercise({task,results:{flyai:article},fetched:(name+'票务服务。').repeat(5)+fact,
+    check:({pages})=>({id:pages.find(p=>p.url.includes('panda.org.cn'))?.id,quote:fact})});
+  assert.ok(web.some(call=>call.url==='https://www.panda.org.cn/cn/service/ticket/'));
+  assert.equal(answer.routing.verification_status,'sourced');assert.match(answer.answer,/55元/);
+  assert.doesNotMatch(answer.answer,/08:33|17:55/);
+});
+
 test('a missing initial assignment recovers two explicit subquestions by their original clause numbers',async()=>{
   const task={...mixed,visitor:{kind:'guide'},question:'带我看看古建筑，想在河边吃鱼，明天有没有闭馆公告？'};
   const {answer,queries,web}=await exercise({task,results:{flyai:'看城门和陶器。',meituan:'去河畔食堂尝鱼汤。'},

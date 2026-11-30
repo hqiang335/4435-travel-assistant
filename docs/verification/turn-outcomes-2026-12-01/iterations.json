@@ -1,0 +1,197 @@
+[
+  {
+    "completed": 17,
+    "passed": 15,
+    "failed": [
+      {
+        "case": "budgetPace",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "paced_day",
+          "day": 1,
+          "authority": "带父母把这三站安排得轻松点，排进今天的行程",
+          "duration_quote": null,
+          "pace": "带父母把这三站安排得轻松点",
+          "companions": "父母",
+          "lunch": null,
+          "lunch_quote": null,
+          "rest": "饭后歇歇，下午在园里留一处休息",
+          "food_constraint": "川菜",
+          "meal_budget": 120,
+          "lunch_host": null,
+          "rest_host": null
+        },
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(plan?.signature)\n"
+      },
+      {
+        "case": "advice",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "read",
+          "day": 1
+        },
+        "reason": "草堂"
+      }
+    ]
+  },
+  {
+    "completed": 17,
+    "passed": 16,
+    "failed": [
+      {
+        "case": "advice",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "other",
+          "day": 1
+        },
+        "reason": "Expected values to be strictly equal:\n\n'other' !== 'read'\n"
+      }
+    ]
+  },
+  {
+    "completed": 17,
+    "passed": 16,
+    "failed": [
+      {
+        "case": "panda",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "guide",
+          "day": 1,
+          "name": "成都大熊猫繁育研究基地",
+          "focus": "visit",
+          "verify": null,
+          "complement": null,
+          "depth": "detailed"
+        },
+        "reason": "The input did not match the regular expression /核对结果|待核实/. Input:\n\n'- **地址**：成都市成华区外北熊猫大道 1375 号\\n' +\n  '- **官网**：http://www.panda.org.cn/（门票与公告以官网为准）\\n' +\n  '- **平台建议游览时长**：飞猪平台标注为 **3 小时**（你行程中给这个点排了 60 分钟，见第四节说明）\\n' +\n  '\\n' +\n  '- 景区实行**分时段入园**（上午票、下午票），并非全天任意时段进入；\\n' +\n  '- 需**实名**（平台标注 needRealName，具体规则以官方为准）；\\n' +\n  '- 票价、免票/半票政策、是否需要预约、当日余量"
+      }
+    ]
+  },
+  {
+    "completed": 17,
+    "passed": 17,
+    "failed": []
+  },
+  {
+    "completed": 7,
+    "passed": 6,
+    "failed": [
+      {
+        "case": "budgetPace",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "change",
+          "day": 1,
+          "authority": "带父母把这三站安排得轻松点，排进今天的行程",
+          "duration_quote": null
+        },
+        "reason": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'change'\n- 'paced_day'\n"
+      }
+    ]
+  },
+  {
+    "completed": 17,
+    "passed": 12,
+    "failed": [
+      {
+        "case": "guide",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "guide",
+          "day": 1,
+          "name": "宽窄巷子景区",
+          "focus": "visit",
+          "verify": null,
+          "complement": null,
+          "depth": "detailed"
+        },
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(result.routing.authors.includes('flyai'))\n"
+      },
+      {
+        "case": "shows",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "guide",
+          "day": 1,
+          "name": "宽窄巷子景区",
+          "focus": "performances",
+          "verify": null,
+          "complement": null,
+          "depth": "detailed"
+        },
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(types.includes('guide_source'))\n"
+      },
+      {
+        "case": "originalReword",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "guide",
+          "day": 1,
+          "name": "宽窄巷子景区",
+          "focus": "performances",
+          "verify": null,
+          "complement": null,
+          "depth": "detailed"
+        },
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(result.routing.authors.includes('flyai'))\n"
+      },
+      {
+        "case": "panda",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "guide",
+          "day": 1,
+          "name": "成都大熊猫繁育研究基地",
+          "focus": "visit",
+          "verify": null,
+          "complement": null,
+          "depth": "detailed"
+        },
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(result.routing.authors.includes('flyai'))\n"
+      },
+      {
+        "case": "guangzhou",
+        "generalResult": null,
+        "reason": "Expected values to be strictly equal:\n\n429 !== 200\n"
+      }
+    ]
+  },
+  {
+    "completed": 7,
+    "passed": 7,
+    "failed": []
+  },
+  {
+    "completed": 17,
+    "passed": 16,
+    "failed": [
+      {
+        "case": "multi",
+        "generalResult": {
+          "stage": "turn_outcome",
+          "kind": "change",
+          "day": 1,
+          "authority": "请帮我把已有三站分成两天，第一天熊猫基地，第二天草堂和宽窄巷子，给我可接受的两日行程方案",
+          "duration_quote": null
+        },
+        "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(plan?.signature)\n"
+      }
+    ]
+  },
+  {
+    "completed": 17,
+    "passed": 17,
+    "failed": []
+  },
+  {
+    "completed": 8,
+    "passed": 8,
+    "failed": []
+  },
+  {
+    "scope": "Chrome guide links",
+    "result": "两个场所、收费、保存和撤回通过。一轮正文没有具名链接，旧断言失败。新断言逐一比对服务响应与可点击链接。供应商没有链接时，要求两个具体场所及门牌。另以固定原文检验能够恢复被选段漏掉的同名链接。"
+  }
+]

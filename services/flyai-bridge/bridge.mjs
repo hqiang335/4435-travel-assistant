@@ -106,8 +106,32 @@ async function requestBody(req) {
 }
 
 /** Node/Vercel handler factory. It never prints request bodies, tokens, or CLI diagnostics. */
-export function createFlyaiBridgeHandler({env = process.env, execute = executeFlyai, maxConcurrent = 2, timeoutMs = 115000} = {}) {
+export function createFlyaiBridgeHandler({env = process.env, execute = executeFlyai, maxConcurrent = 2,
+  maxQueued = 4, queueWaitMs = 20000, timeoutMs = 115000} = {}) {
   let active = 0;
+  const waiting = new Set();
+  function acquire(signal) {
+    if (signal.aborted) return false;
+    if (active < maxConcurrent) { active++; return true; }
+    if (waiting.size >= maxQueued) return false;
+    return new Promise(resolve => {
+      const finish = admitted => {
+        waiting.delete(finish);
+        clearTimeout(timer);
+        signal.removeEventListener('abort', cancel);
+        resolve(admitted);
+      };
+      const cancel = () => finish(false);
+      const timer = setTimeout(cancel, queueWaitMs);
+      waiting.add(finish);
+      signal.addEventListener('abort', cancel, {once: true});
+    });
+  }
+  function release() {
+    const next = waiting.values().next().value;
+    if (next) next(true);
+    else active--;
+  }
   return async function flyaiBridgeHandler(req, res) {
     const send = (status, data) => {
       if (res.destroyed || res.writableEnded) return;
@@ -127,25 +151,30 @@ export function createFlyaiBridgeHandler({env = process.env, execute = executeFl
     if (!env.FLYAI_BRIDGE_TOKEN || env.FLYAI_BRIDGE_TOKEN.length < 24) { send(503, errorResult('not_configured')); return; }
     if (!authenticated(req.headers.authorization, env.FLYAI_BRIDGE_TOKEN)) { send(401, errorResult('unauthorized')); return; }
     if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) { send(415, errorResult('invalid_request')); return; }
-    if (active >= maxConcurrent) { send(429, errorResult('rate_limited')); return; }
+    if (active >= maxConcurrent && waiting.size >= maxQueued) { send(429, errorResult('rate_limited')); return; }
     let body;
     try { body = await requestBody(req); }
     catch (error) { send(error.message === 'too_large' ? 413 : 400, errorResult('invalid_request')); return; }
     if (!body || body.version !== SUPPLIER_PROTOCOL_VERSION || typeof body.request_id !== 'string' || !/^[\w-]{1,80}$/.test(body.request_id)
       || !body.request || body.request.provider !== 'flyai') { send(400, errorResult('invalid_request')); return; }
     try { normalizeSupplierRequest(body.request); } catch { send(400, errorResult('invalid_request')); return; }
-    // Recheck after asynchronously reading the body, before acquiring the execution slot.
-    if (active >= maxConcurrent) { send(429, errorResult('rate_limited')); return; }
-    active++;
     const controller = new AbortController();
     const cancel = () => controller.abort(new DOMException('Client disconnected', 'AbortError'));
     const closed = () => { if (!res.writableEnded) cancel(); };
     req.once('aborted', cancel); res.once('close', closed);
+    if (req.aborted || res.destroyed) cancel();
+    let admitted = false;
     try {
+      admitted = await acquire(controller.signal);
+      if (controller.signal.aborted) return;
+      if (!admitted) { send(429, errorResult('rate_limited')); return; }
       const result = await execute(body.request, env, {signal: controller.signal, timeoutMs});
       // Return known execution failures in the authenticated protocol envelope.
       send(200, {version: SUPPLIER_PROTOCOL_VERSION, request_id: body.request_id, ...result});
     } catch { send(200, {version: SUPPLIER_PROTOCOL_VERSION, request_id: body.request_id, ...errorResult('bridge_unavailable')}); }
-    finally { active--; req.removeListener('aborted', cancel); res.removeListener('close', closed); }
+    finally {
+      if (admitted) release();
+      req.removeListener('aborted', cancel); res.removeListener('close', closed);
+    }
   };
 }

@@ -116,6 +116,21 @@ The assistant SHALL use the traveler's current request, its conversational refer
 - **WHEN** a specialist fails or returns advice for a different place
 - **THEN** the assistant tries applicable alternatives within the request budget and identifies the actual author and remaining gaps
 
+#### Scenario: A visitor asks what performances to see and whether admission is separate
+
+- **WHEN** the selected attraction supplies the subject and the question asks for practical choices, even without the word guide
+- **THEN** the primary travel guide supplies identifiable options, location clues and trade-offs where available. Dated prices and inventory use separate evidence. The chat displays the reviewed guide text once and identifies its actual author.
+
+#### Scenario: A selected venue table omits the platform link
+
+- **WHEN** a selected passage names a venue in plain text and the original provider document links that same name to a single destination
+- **THEN** the guide preserves the provider's named link. Venues without a matching link retain their available names and location clues.
+
+#### Scenario: Short overlap between authenticated guide queries
+
+- **WHEN** multiple valid guide queries reach the local FlyAI bridge while both execution slots are occupied
+- **THEN** the bridge admits a bounded number of pending queries in arrival order, removes cancelled queries, and returns a rate limit when the wait expires or the queue is full. The assistant attributes any fallback answer to the provider that supplied it.
+
 ### Requirement: 供应商选店资料展示前复核
 系统 SHALL 在首段展示前检验平台资料的范围、餐宿要求和来源。复合问题的行程由主模型使用已审核的资料和正式行程编排。
 

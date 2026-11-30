@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-01",
+  "question": "同行有老人，希望能把行程安排的轻松一些，不要太急，午餐留出休息时间并安排好距离景点近的餐馆，下午想逛累了在景区里找个茶馆之类的可以坐着休息的地方，帮我更新行程",
+  "source": "Live local application and configured providers",
+  "outcome": {
+    "stage": "turn_outcome",
+    "kind": "paced_day",
+    "day": 1,
+    "authority": "帮我更新行程",
+    "duration_quote": null,
+    "pace": "希望能把行程安排的轻松一些，不要太急",
+    "companions": "同行有老人",
+    "lunch": "choose",
+    "lunch_quote": "午餐留出休息时间并安排好距离景点近的餐馆",
+    "rest": "下午想逛累了在景区里找个茶馆之类的可以坐着休息的地方",
+    "food_constraint": null,
+    "lunch_host": null,
+    "rest_host": null
+  },
+  "duplicate_status": 409,
+  "cards": [
+    {
+      "name": "成都大熊猫繁育研究基地",
+      "time": "09:00–11:00",
+      "duration": 120
+    },
+    {
+      "name": "成都大熊猫基地熊猫全景餐厅",
+      "time": "11:30–12:45",
+      "duration": 75
+    },
+    {
+      "name": "成都杜甫草堂博物馆",
+      "time": "13:20–14:50",
+      "duration": 60,
+      "breaks": [
+        {
+          "meal": "rest",
+          "minutes": 30,
+          "earliest": 780,
+          "start": 830,
+          "end": 860
+        }
+      ]
+    },
+    {
+      "name": "宽窄巷子景区",
+      "time": "15:03–15:48",
+      "duration": 45
+    }
+  ],
+  "rest": "景区内休息 · 13:50–14:20 · 30 分钟",
+  "liveRouteLinks": 3,
+  "routeRetryButtons": 0,
+  "pins": [
+    "panda",
+    "local-lunch-1",
+    "cottage",
+    "lanes"
+  ],
+  "versions": [
+    1,
+    2,
+    3
+  ],
+  "guide": {
+    "question": "宽窄巷子里 有什么表演可以看，要买票吗",
+    "authors": [
+      "flyai"
+    ],
+    "route": "expert_guide",
+    "decision": {
+      "stage": "turn_outcome",
+      "kind": "guide",
+      "day": 1,
+      "name": "宽窄巷子景区",
+      "focus": "performances",
+      "verify": null,
+      "complement": null,
+      "depth": "detailed"
+    },
+    "suppliers": [
+      {
+        "provider": "flyai",
+        "status": "ok"
+      }
+    ],
+    "resultNames": [
+      "宽窄堂会川剧变脸秀",
+      "禧来蜀韵园"
+    ],
+    "suppliedLinks": 2,
+    "shown": [
+      "宽窄堂会川剧变脸秀",
+      "禧来蜀韵园"
+    ],
+    "links": 2,
+    "tripVersion": 3
+  },
+  "passed": true
+}

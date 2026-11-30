@@ -75,7 +75,7 @@ export function cardHTML(a, i, ctx, compact = false) {
         ${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}
       </div>
       <div class="stop-time">${timeButton(a, ctx)}${commitmentButton(a,ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : a.locked ? '<span class="tag locked">固定安排'+(a.arrival_buffer?' · 提前 '+a.arrival_buffer+' 分钟到':'')+'</span>' : a.day_pinned?'<span class="tag locked">固定日期</span>':a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}${compact ? '' : expenseBadge(a, ctx)}</div>
-      ${(a.breaks||[]).map(slot=>'<div class="meal-break">'+icon('meal')+'<span>'+esc(mealBreakLabel(slot,time))+'</span></div>').join('')}
+      ${(a.breaks||[]).map(slot=>'<div class="meal-break">'+icon(slot.meal==='rest'?'clock':'meal')+'<span>'+esc(mealBreakLabel(slot,time))+'</span></div>').join('')}
       ${a.locked&&(a.conflict||a.uncertain)?'<small class="booking-conflict">'+(a.conflict?'按当前路线赶不上，预计 '+time(a.arrival)+' 到，须在 '+time(a.fixed-(a.arrival_buffer||0))+' 前到。':'到达时间待核对，已保留预约时段。')+'</small>':''}
       ${expanded ? `<div class="stop-actions">
         ${editable && !a.visit_kind ? button('extend', '调整后续安排', icon('plus') + ' 调整后续', 'primary stop-extend', a.id) :

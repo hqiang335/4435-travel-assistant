@@ -99,3 +99,13 @@
 #### Scenario: Refresh an accepted day after traffic changes
 - **WHEN** 旅客接受时间表后刷新页面，同一路段返回不同的实时路况
 - **THEN** 今日卡和地图仍显示接受时的计划时间，同时显示新查的交通估算。修改活动、接驳方式或日期时重新核算，并用当前路线检查固定预约能否赶上。
+
+#### Scenario: Scope a day update before researching individual venues
+
+- **WHEN** a traveler asks to adapt an existing day to their companions, including a nearby lunch, lunch rest and an afternoon on-site break
+- **THEN** the assistant interprets the whole request, looks up per-stop duration evidence, checks venue identity and location, and returns one reviewed preview or a specific scheduling conflict. A venue lookup alone cannot satisfy the request. Acceptance persists the same timetable, including the break. Advice without edit authority leaves the itinerary and pending draft intact.
+
+#### Scenario: Preserve visit lengths when the traveler assigns each day
+
+- **WHEN** a traveler asks to split existing stops over two dates, names each day's stops in order, and explicitly retains their durations
+- **THEN** the preview and acceptance check use the requested dates and stop order with the saved durations. An existing fixed appointment or date lock that prevents the move is identified before acceptance.
