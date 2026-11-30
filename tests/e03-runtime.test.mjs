@@ -40,17 +40,17 @@ test('HTTP boundary rejects cross-origin and rate-limits before additional model
 test('cancelling the response stream aborts in-flight provider/model work',async()=>{
  const trip=createTrip({city:'成都',startDate:'2026-11-14',endDate:'2026-11-14'});
  const body={question:'推荐附近的茶馆',trip,day:1,scope:{type:'day',day:1},memory:{revision:0,items:[],summary:[],history:[]}};
- let modelSignal;const options={modelFetch:async(url,{signal})=>{modelSignal=signal;return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));}};
+ let started;const ready=new Promise(resolve=>started=resolve);let modelSignal;const options={modelFetch:async(url,{signal})=>{modelSignal=signal;started();return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));}};
  const request=new Request('http://localhost/api/assistant',{method:'POST',headers:{Accept:'application/x-ndjson','CF-Connecting-IP':'stream-cancel-test'},body:JSON.stringify(body)});
  const response=await handleTravelAssistantRequest(request,{DEEPSEEK_API_KEY:'unit-key'},options),reader=response.body.getReader();
- await reader.read();assert.ok(modelSignal);await reader.cancel();assert.equal(modelSignal.aborted,true);
+ await reader.read();await ready;assert.ok(modelSignal);await reader.cancel();assert.equal(modelSignal.aborted,true);
 });
 for(const stream of [false,true])test('review diagnostics expose only approved fields in '+(stream?'NDJSON':'JSON')+' failures',async()=>{
  const trip=createTrip({city:'成都',startDate:'2026-11-14',endDate:'2026-11-14'}),secret='unit-private-completion';
  const input={question:'未知餐厅需要订位吗',trip,day:1,scope:{type:'day',day:1},memory:{revision:0,items:[],summary:[],history:[]}};
  let models=0;
  const request=new Request('https://demo.test/api/assistant',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':'review-diagnostics-'+stream,...(stream?{Accept:'application/x-ndjson'}:{})},body:JSON.stringify(input)});
- const response=await handleTravelAssistantRequest(request,{DEEPSEEK_API_KEY:'unit-key'}, {supplierResults:[],baseEvidence:{place:null,candidates:[],sources:[],errors:[]},allowWebResearch:false,
+ const response=await handleTravelAssistantRequest(request,{DEEPSEEK_API_KEY:'unit-key'}, {legacyTaskRouter:true,supplierResults:[],baseEvidence:{place:null,candidates:[],sources:[],errors:[]},allowWebResearch:false,
   providerFetch:async()=>Response.json({status:'1',pois:[]}),
   modelFetch:async()=>Response.json({choices:[{message:{content:JSON.stringify(++models===1?{intent:'place',anchor:'未知餐厅'}:{answer:'是否必须订位尚未确认。'})},finish_reason:'stop'}]}),
   answerReviewer:async()=>{const error=Error('回答依据检查未完成，请重试');error.code='WRITER_REVIEW_FAILED';error.diagnostics={stage:'answer_review',reason:'REVIEW_OUTPUT_JSON',version:'answer-evidence-review/1.1.0',raw_completion:secret,env:{key:secret}};error.raw_completion=secret;throw error;}});

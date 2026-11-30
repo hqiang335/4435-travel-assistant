@@ -28,7 +28,8 @@ export function placeContentHTML(record, date = '') {
   const c=record.content;
   const type=record.category?.split(';').filter(Boolean).at(-1);
   const food=/餐饮|餐厅|茶馆|茶艺馆/.test(record.category || '');
-  const questions=c.questions || [];
+  const questions=[...(c.questions || [])];
+  if(!questions.some(q=>/怎么过去|怎么去|查路线/.test(q)))questions.push('查路线');
   const tel=String(record.phone||'').split(/[;,；]/).map(p=>p.trim()).find(p=>/^[+\d][\d\s()-]{4,30}$/.test(p));
   const facts=c.facts.filter(f=>f.topic!=='茶座');
   return `<div class="place-guide">
@@ -36,7 +37,7 @@ export function placeContentHTML(record, date = '') {
     <div class="guide-intro">${c.summary ? '<p class="guide-summary">'+escape(c.summary.text)+'</p>' : ''}</div>
     <div class="guide-metrics">${record.rating!=null?metric(record.rating+' / 5','高德评分'):''}${food&&record.average_spend!=null?metric('¥'+record.average_spend,'参考人均'):''}${record.opening_hours?metric(record.opening_hours,'营业时间'):''}</div>
     <section class="guide-ask" id="place-assistant"><div class="guide-section-head"><h3>问旅行助手</h3><button type="button" class="guide-text" data-open-chat>自由提问 ↗</button></div>
-    <div class="guide-prompts">${questions.map(q=>`<button type="button" data-place-question="${escape(q)}">${escape(q)}</button>`).join('')}</div>
+    <div class="guide-prompts">${questions.map(q=>`<button type="button" data-place-question="${escape(q)}">${/怎么过去|怎么去/.test(q)?'查路线':escape(q)}</button>`).join('')}</div>
     <input type="hidden" name="visit-date" value="${escape(date)}"></section>
     <section class="guide-arrival"><h3>到店信息</h3>${record.address?`<p>${icon('map')} ${escape(record.address)}</p>`:''}
     <div class="guide-links">${tel?`<a class="place-phone" href="tel:${escape(tel.replace(/[^+\d]/g,''))}">拨打电话</a>`:''}
@@ -131,6 +132,7 @@ export function mountPlaceAssistant(root,ctx) {
   root.onclick = e=>{
     const trigger=e.target.closest('[data-place-question],[data-open-chat]');
     if(!trigger) return;
+    if(/怎么过去|怎么去|查路线/.test(trigger.dataset.placeQuestion||'')&&ctx.routePlace){ctx.routePlace();return;}
     if(ctx.openChat){ctx.openChat(trigger.dataset.placeQuestion);return;}
     const date=root.querySelector('[name="visit-date"]').value;
     const saved=readThreads().find(t=>t.trip===ctx.tripId && t.place.id===ctx.providerId && t.date===date);

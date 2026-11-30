@@ -5,7 +5,7 @@ import {selectedQuestionPlan,contextualReply,presentationRequest} from '../lib/a
 import {readModelResponse,partialAnswer} from '../lib/model-stream.mjs';
 import {parseModelJSON} from '../lib/model-json.mjs';
 import {safeAnswerPrefix,reviewEvidenceAnswer,applyEvidenceReview} from '../lib/answer-evidence-review.mjs';
-import {handleTravelAssistantRequest,answerTravelQuestion} from '../lib/travel-assistant.mjs';
+import {handleTravelAssistantRequest,answerLegacyTravelQuestion as answerTravelQuestion} from '../lib/travel-assistant.mjs';
 import {createTrip} from '../public/demo/trip.js';
 import {safeMarkdown} from '../public/demo/assistant-blocks.js';
 import {readAssistantStream} from '../public/demo/assistant-stream.js';
@@ -166,7 +166,7 @@ test('browser stream deduplicates sequence, preserves partial before disconnect,
 
 test('HTTP stream starts status immediately and delivers sequenced useful content before result',async()=>{
  const request=new Request('https://demo.test/api/assistant',{method:'POST',headers:{Accept:'application/x-ndjson','CF-Connecting-IP':'response-fast'},body:JSON.stringify(inputFor('你好'))});
- const response=await handleTravelAssistantRequest(request,{}),events=(await response.text()).trim().split('\n').map(line=>JSON.parse(line));
+ const response=await handleTravelAssistantRequest(request,{}, {legacyTaskRouter:true}),events=(await response.text()).trim().split('\n').map(line=>JSON.parse(line));
  assert.deepEqual(events.map(e=>e.type),['session','progress','answer','result']);assert.equal(events[2].sequence,1);assert.equal(events[2].answer,events[3].result.answer);assert.ok(events[3].result.evidence_session);
 });
 

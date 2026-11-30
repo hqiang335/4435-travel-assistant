@@ -10,7 +10,7 @@ import {extractConstraints} from '../public/demo/assistant-memory.js';
 const places=JSON.parse(await readFile('docs/verification/e03/feedback2/places.json','utf8'));
 const evidence=JSON.parse(await readFile('docs/verification/e03/feedback2/containment-results.json','utf8'));
 const env={AMAP_WEB_SERVICE_KEY:'feedback2-unit-key'},records=Object.fromEntries(Object.values(places).map(p=>['amap-'+p.provider_id,p]));
-const tripFor=ids=>{const trip=createTrip({city:'成都',startDate:'2026-11-15',endDate:'2026-11-15',dayEnd:1300});for(const [i,id] of ids.entries()){const p=places[id],ref=placeReference(p,trip.city);trip.place_refs[ref.id]=ref;trip.activities.push({id:'a'+i,place:ref.id,day:1,duration:60});}return trip;};
+const tripFor=ids=>{const trip=createTrip({city:'成都',startDate:'2026-11-15',endDate:'2026-11-15',dayStart:540,dayEnd:1300});for(const [i,id] of ids.entries()){const p=places[id],ref=placeReference(p,trip.city);trip.place_refs[ref.id]=ref;trip.activities.push({id:'a'+i,place:ref.id,day:1,duration:60});}return trip;};
 test('real multi-city pairs use the same evidence for manual grouping and discovery; neighbours stay separate',()=>{
  for(const c of evidence.results){
   assert.equal(!!containmentEvidence(places[c.child],places[c.parent],places),c.expected,c.name);

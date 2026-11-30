@@ -1547,3 +1547,17 @@ body[data-variant="b"] .title-dot {
 .assistant-markdown-table .markdown-align-left{text-align:left}
 .assistant-markdown-table .markdown-align-center{text-align:center}
 .assistant-markdown-table .markdown-align-right{text-align:right}
+/* Trip preferences are edited outside the conversation scroll area. */
+.trip-preference-panel { width:min(38rem,calc(100vw - 1.5rem)); max-height:90dvh; padding:0; border:1px solid #ccd6c7; border-radius:1.5rem; color:#25473b; background:#fffdf7; }
+.trip-preference-panel::backdrop { background:#183b2d66; }
+.trip-preference-panel form { display:flex; flex-direction:column; max-height:90dvh; }
+.trip-preference-panel header,.trip-preference-panel footer { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 1.3rem; flex-shrink:0; }
+.trip-preference-panel header { border-bottom:1px solid #dce2d5; }.trip-preference-panel h2 { font-size:1.3rem; margin:0; }
+.trip-preference-panel header button { font-size:1.8rem; border:0; background:transparent; color:inherit; }
+.trip-preference-panel .preference-fields { overflow:auto; padding:1rem 1.3rem; min-height:0; }
+.trip-preference-panel fieldset { border:0; padding:0; margin:0 0 1.3rem; }.trip-preference-panel legend { font-weight:650; margin-bottom:.6rem; }
+.preference-checks { display:flex; flex-wrap:wrap; gap:.55rem; }.preference-checks label { display:flex; align-items:center; gap:.45rem; padding:.6rem .75rem; background:#eef2e8; border-radius:.7rem; cursor:pointer; font-size:1rem; }
+.preference-checks input { accent-color:#254c3e; width:1.1rem; height:1.1rem; }
+.trip-preference-panel .field { display:flex; flex-direction:column; gap:.45rem; margin:0 0 1rem; font-size:1rem; }
+.trip-preference-panel input[type=number],.trip-preference-panel select,.trip-preference-panel textarea { width:100%; box-sizing:border-box; padding:.75rem; border:1px solid #d1dacb; border-radius:.7rem; color:inherit; background:#fffdf7; font:inherit; }
+.trip-preference-panel footer { border-top:1px solid #dce2d5; }.trip-preference-panel footer button { flex:1; min-height:2.8rem; font-size:1rem; }

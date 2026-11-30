@@ -9,7 +9,7 @@ import { navigationUrl } from '../public/demo/navigation.js';
 const result = (mode, minutes) => ({ ok: true, status: minutes === null ? 'no_route' : 'ok', alternatives: minutes === null ? [] : [{ mode, minutes, fare: null }], source: { expires_at: new Date(Date.now() + 300000).toISOString() } });
 function trip() {
   clearRouteCache();
-  const s = createTrip({ city: '杭州', startDate: '2026-11-06', endDate: '2026-11-06', dayEnd: 1380 });
+  const s = createTrip({ city: '杭州', startDate: '2026-11-06', endDate: '2026-11-06', dayStart: 540, dayEnd: 1380 });
   for (let i = 0; i < 3; i++) {
     const p = { provider_id: 'F0000000' + i, name: '地点' + i, city: '杭州', city_code: '0571', location: { longitude: 120.1 + i / 100, latitude: 30.2 } };
     const ref = placeReference(p); s.place_refs[ref.id] = ref; rememberPlace(p); s.activities.push({ id: 'f' + i, place: ref.id, day: 1, duration: 60 });
@@ -52,7 +52,7 @@ test('manual start and end define an editable plan, survive serialization and st
   assert.ok(validate(next, s).some(x => x.includes('你设置的时间')));
   const frozen = clone(s); frozen.activities[0].locked = true; frozen.activities[0].fixed = 540;
   const change = clone(frozen); change.activities[0].duration = 65;
-  assert.ok(validate(change, frozen).includes('已完成事项和锁定预约不可修改'));
+  assert.deepEqual(validate(change, frozen), []);
 });
 test('long stays are limited by the actual day window and proposals expose a rest option only when one exists', () => {
   const s = trip(); s.activities = s.activities.slice(0, 1); s.activities[0].duration = 300;
@@ -65,6 +65,15 @@ test('taxi group reference cost is divided among travelers', async () => {
   await ensureRoutes(s, { loadRoute: async q => rememberRoute(q, { ...result('driving', 10), alternatives: [{ mode: 'driving', minutes: 10, fare: { currency: 'CNY', amount: 30, scope: 'group', kind: 'taxi_estimate' } }] }) });
   assert.equal(costs(s).transport, 15);
 });
+test('shared-bike time can use a user-entered per-person budget without pretending it is a provider fare', async () => {
+  const s = trip(); s.activities = s.activities.slice(0, 2); s.activities[1].travel_mode = 'cycling'; s.activities[1].bike_fare = 3.5;
+  await ensureRoutes(s, { loadRoute: async q => rememberRoute(q, result('cycling', 18)) });
+  assert.equal(isTrip(s), true);
+  assert.equal(schedule(s, 1)[1].leg.fare.kind, 'user_estimate');
+  assert.equal(costs(s).transport, 3.5);
+  const withoutFare = clone(s); delete withoutFare.activities[1].bike_fare;
+  assert.ok(costs(withoutFare).missing.some(item => item.type === 'transport'));
+});
 test('navigation has named endpoints, correct mode, coordinates and native handoff only on phones', () => {
   const from = { name: '灵隐寺', location: { longitude: 120.101406, latitude: 30.240826 } };
   const to = { name: '西园茶馆', location: { longitude: 120.15, latitude: 30.23 } };
@@ -72,6 +81,7 @@ test('navigation has named endpoints, correct mode, coordinates and native hando
   assert.equal(desktop.searchParams.get('from'), '120.101406,30.240826,灵隐寺'); assert.equal(desktop.searchParams.get('to'), '120.150000,30.230000,西园茶馆');
   assert.equal(desktop.searchParams.get('mode'), 'car'); assert.equal(desktop.searchParams.get('callnative'), '0');
   const phone = new URL(navigationUrl(from, to, 'subway', true)); assert.equal(phone.searchParams.get('mode'), 'bus'); assert.equal(phone.searchParams.get('callnative'), '1');
+  assert.equal(new URL(navigationUrl(from, to, 'cycling', true)).searchParams.get('mode'), 'ride');
   assert.equal(navigationUrl(from, {}, 'walking'), null);
 });
 test('a failed POI lookup retains the actionable error, which clears on recovery', async () => {

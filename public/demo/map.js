@@ -1,5 +1,30 @@
 import { changeDiagramCamera, createDiagramCamera, keepDiagramSelectionVisible, renderDiagram } from './diagram-map.js';
 import {activityLabels} from './trip-groups.js';
+import { createCityLocator } from './city-location.js';
+import {currentLocation} from './current-location.js';
+
+let positionMarker=null,accuracyCircle=null,mapLocationPick=null;
+export function pickLocationOnMap(){
+    if(!map||!canvas?.isConnected) return Promise.reject(Error('地图尚未连接，请先打开地图后再选点。'));
+    mapLocationPick?.reject(Error('已取消选点'));
+    return new Promise((resolve,reject)=>{mapLocationPick={resolve,reject};drawPosition();});
+}
+function drawPosition(){
+    const s=currentLocation.get(),page=globalThis.document?.querySelector?.('.map-page');
+    const control=page?.querySelector('[data-id="locate"]');control?.setAttribute('aria-pressed',String(!!s.position));control?.setAttribute('title',s.position?.source==='manual'?'回到所选位置':'回到我的位置');control?.setAttribute('aria-label',s.position?.source==='manual'?'回到所选位置':'回到我的位置');
+    let bar=page?.querySelector('.current-location-status');
+    if(page&&!bar){bar=document.createElement('div');bar.className='current-location-status';bar.setAttribute('role','status');page.append(bar);bar.addEventListener('click',event=>{if(event.target.closest('[data-position-off]'))currentLocation.stop();if(event.target.closest('[data-position-cancel]')){mapLocationPick?.reject(Error('已取消选点'));mapLocationPick=null;drawPosition();}if(event.target.closest('[data-position-options]'))document.dispatchEvent(new CustomEvent('manxing-location-options'));});}
+    if(bar){bar.hidden=!s.enabled&&!s.position&&!mapLocationPick&&s.phase!=='error';bar.replaceChildren();const text=document.createElement('span');
+      const age=s.position?Math.max(0,Math.floor((Date.now()-s.position.captured_at)/1000)):0;
+      text.textContent=mapLocationPick?'点击地图选择位置':s.phase==='locating'?s.message:s.position?(s.position.source==='manual'?'手动选点':('我的位置 · 精度约 '+Math.round(s.position.accuracy)+'米 · '+age+'秒前'))+(s.phase==='paused'?' · 已暂停':s.message&&s.message!=='手动选择的位置'?' · '+s.message:'')+(s.position.source==='device'&&age>120?' · 上次位置已过期':''):s.message;
+      bar.append(text);for(const [key,label]of mapLocationPick?[['cancel','取消']]:[['options','位置选项'],['off','关闭']]){const b=document.createElement('button');b.type='button';b.dataset['position'+key[0].toUpperCase()+key.slice(1)]='';b.textContent=label;bar.append(b);}}
+    if(!map)return;
+    if(!s.position){if(positionMarker)map.remove(positionMarker);if(accuracyCircle)map.remove(accuracyCircle);positionMarker=accuracyCircle=null;return;}
+    const p=[s.position.longitude,s.position.latitude];
+    if(!positionMarker){const dot=document.createElement('span');dot.className='current-location-dot';dot.setAttribute('aria-label','我的位置');positionMarker=new window.AMap.Marker({position:p,content:dot,anchor:'center',zIndex:350,title:'我的位置'});map.add(positionMarker);accuracyCircle=new window.AMap.Circle({center:p,radius:s.position.accuracy,strokeColor:'#2876df',strokeOpacity:.3,fillColor:'#4b96ef',fillOpacity:.12,zIndex:60});map.add(accuracyCircle);}
+    else{positionMarker.setPosition(p);accuracyCircle.setCenter(p);accuracyCircle.setRadius(s.position.accuracy);}
+    if(s.following&&s.phase==='ready'&&canvas?.isConnected)map.setCenter(p,true);
+}
 
 let lastTrip = null, exploreMarker = null, exploreRecord = null;
 let nearbyMarkers = [], suggestionOrigin = null, pendingSuggestions = null, suggestionIds=new Set();
@@ -16,13 +41,15 @@ export function showChatRoute(block){
     for(const [index,p] of [block.from,block.to].entries()){
         if(!p.location)continue;
         const label=document.createElement('button');label.className='explore-marker';label.textContent=(index?'终点 · ':'起点 · ')+p.name;
-        label.onclick=e=>{e.stopPropagation();view?.onPoi?.(p.provider_id);};
+        label.onclick=e=>{e.stopPropagation();if(p.provider_id)view?.onPoi?.(p.provider_id);};
         const marker=new window.AMap.Marker({position:[p.location.longitude,p.location.latitude],content:label,anchor:'bottom-center',zIndex:300});map.add(marker);chatRouteOverlays.push(marker);
     }
     if(chatRouteOverlays.length)map.setFitView(chatRouteOverlays,false,[90,55,200,55],16);
 }
 export function markChatPlaces(places, origin) {
     if (!places.length) return;
+    const planned=new Set((view?.rows||[]).map(a=>view.places.find(p=>p.id===a.place)?.providerId));
+    places=places.filter(p=>!planned.has(p.provider_id));
     if (!map || !canvas?.isConnected) {pendingSuggestions={places,origin};return;}
     for (const marker of nearbyMarkers) map.remove(marker);
     nearbyMarkers = []; suggestionOrigin = origin;suggestionIds=new Set(places.map(p=>p.provider_id));
@@ -31,7 +58,7 @@ export function markChatPlaces(places, origin) {
         const button = document.createElement('button');
         button.className = 'explore-marker nearby-marker'; button.textContent = p.name;
         button.onclick = e => { e.stopPropagation(); view?.onPoi?.(p.provider_id); };
-        const m = new window.AMap.Marker({position:[p.location.longitude,p.location.latitude],content:button,anchor:'bottom-center',zIndex:220,title:p.name});
+        const m = new window.AMap.Marker({position:[p.location.longitude,p.location.latitude],content:button,anchor:'bottom-center',zIndex:220,title:p.name,extData:{provider_id:p.provider_id}});
         nearbyMarkers.push(m); map.add(m);
     }
     if (nearbyMarkers.length) map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],false,[75,95,70,70],18);
@@ -67,17 +94,20 @@ export function focusMapPlace(record, force=false, preserveViewport=false) {
 }
 let map = null, canvas = null, sdkPromise = null, selection = null, lastFit = null, markers = [], lines = [], details = new Map(), view = null, onPick = null, status = 'loading', message = '正在连接高德地图';
 let noMapConfig = false, diagramKey = '', diagramSelection = null, camera = createDiagramCamera(), diagramReason = '';
+let cityLocator = null, cityRequest = null, cityViewKey = null, cityFailureKey = null, cityFailureMessage = '';
+const cityKey = () => view && [view.tripId, view.day, view.city].join(':');
 export function mapState() { return { status, message }; }
 export function mapDetails(id) { return details.get(id); }
 function updateStatus(next, text) { status = next; message = text; const el = document.getElementById('map-status'); if (el) {
     el.textContent = text;
     el.dataset.status = next;
+    el.classList.toggle('sr-only', !['locating', 'city_error'].includes(next));
 } const host = document.getElementById('map-host');
     host?.setAttribute('data-status', next);
     const page = host?.closest('.map-page');
     if (page) {
         page.dataset.mapStatus = next;
-        page.querySelector('[data-id="locate"]')?.setAttribute('aria-pressed', String(next === 'diagram' && camera.showPosition));
+        drawPosition();
     }
 }
 function showDiagram(reason, followSelection = true) {
@@ -143,10 +173,41 @@ function locationOf(p) {
     const anchor = p.id === 'coffee' ? details.get('park') : p.id === 'lunch' ? details.get('museum') : p.id === 'hotel' ? details.get('chunxi') : null;
     return anchor?.location || null;
 }
+async function showCity() {
+    const key = cityKey(), currentMap = map;
+    if (cityViewKey === key) { updateStatus('ready', '城市地图已加载'); return; }
+    if (cityFailureKey === key) { updateStatus('city_error', cityFailureMessage); return; }
+    if (cityRequest?.key === key) { updateStatus('locating', `正在定位${view.city}…`); return; }
+    const request = { key };
+    cityRequest = request;
+    canvas.style.visibility = 'hidden';
+    updateStatus('locating', `正在定位${view.city}…`);
+    try {
+        cityLocator ||= createCityLocator(window.AMap);
+        const result = await cityLocator.resolve(view.city);
+        // A late response must not move a different trip/day, or override its pins.
+        if (cityRequest !== request || map !== currentMap || cityKey() !== key || markers.length) return;
+        map.setZoomAndCenter(result.zoom, result.center, true);
+        cityViewKey = key;
+        canvas.style.visibility = 'visible';
+        updateStatus('ready', '城市地图已加载');
+    } catch (error) {
+        if (cityRequest !== request || map !== currentMap || cityKey() !== key || markers.length) return;
+        cityFailureKey = key;
+        cityFailureMessage = error.message;
+        map.setZoomAndCenter(4, [104, 35], true);
+        canvas.style.visibility = 'visible';
+        updateStatus('city_error', error.message);
+    } finally { if (cityRequest === request) cityRequest = null; }
+}
 function sync() {
     if (!map || !view)
         return;
     const { rows, places, selected, day } = view;
+    // Accepted recommendations now use the official itinerary number.
+    const scheduled=new Set(rows.map(a=>places.find(p=>p.id===a.place)?.providerId).filter(Boolean));
+    if(exploreRecord&&scheduled.has(exploreRecord.provider_id))clearFocusedMapPlace();
+    nearbyMarkers=nearbyMarkers.filter(marker=>{if(scheduled.has(marker.getExtData?.()?.provider_id)){map.remove(marker);return false;}return true;});
     for (const marker of markers)
         map.remove(marker);
     markers = [];
@@ -154,6 +215,14 @@ function sync() {
     lines = [];
     const coords = [];
     const labels=activityLabels(rows);
+    const duplicateGroups = new Map();
+    rows.forEach((a, i) => {
+        const loc = locationOf(places.find(p => p.id === a.place));
+        if (!loc) return;
+        const key = loc.map(value => Number(value).toFixed(5)).join(',');
+        if (!duplicateGroups.has(key)) duplicateGroups.set(key, []);
+        duplicateGroups.get(key).push(i);
+    });
     for (let i = 0; i < rows.length; i++) {
         const a = rows[i], p = places.find(p => p.id === a.place), loc = locationOf(p);
         if (!loc)
@@ -166,7 +235,11 @@ function sync() {
         button.setAttribute('aria-pressed', String(a.id === selected));
         button.onclick = e => { e.stopPropagation(); onPick?.(a.id); };
         const offsets = { tea: [-22, 0], park: [12, 0], coffee: [50, -6], lunch: [-28, 6], museum: [18, -6] };
-        const off = offsets[p.id] || [0, 0];
+        const key = loc.map(value => Number(value).toFixed(5)).join(',');
+        const siblings = duplicateGroups.get(key) || [];
+        const siblingIndex = siblings.indexOf(i);
+        const angle = siblings.length === 2 ? (siblingIndex ? 0 : Math.PI) : 2 * Math.PI * siblingIndex / siblings.length;
+        const off = siblings.length > 1 ? [Math.round(Math.cos(angle) * 28), Math.round(Math.sin(angle) * 28)] : offsets[p.id] || [0, 0];
         const marker = new window.AMap.Marker({ position: loc, content: button, offset: new window.AMap.Pixel(...off), anchor: 'bottom-center', zIndex: a.id === selected ? 200 : 100, title: p.name });
         map.add(marker);
         markers.push(marker);
@@ -204,26 +277,30 @@ function sync() {
             if (from && to) draw([from, to], true);
         }
     }
-    const fitKey = day + ':' + rows.map(a => a.id).join(',') + ':' + JSON.stringify(view.padding);
+    if (!markers.length) { void showCity(); requestAnimationFrame(() => map?.resize?.()); return; }
+    cityRequest = null;
+    cityViewKey = cityFailureKey = null;
+    canvas.style.visibility = 'visible';
+    const fitKey = view.tripId + ':' + day + ':' + rows.map(a => a.id).join(',') + ':' + JSON.stringify(view.padding);
     const padding = view.padding || [65, 45, 115, 45], fitted = fitKey !== lastFit;
     if (fitted && markers.length) {
-        if (!view.preserveViewport && !exploreRecord) map.setFitView(markers, false, padding, 16);
+        if (!view.preserveViewport && !exploreRecord && !currentLocation.get().position) map.setFitView(markers, false, padding, 16);
         // Remember layout changes even when selection intentionally keeps the
         // camera, so later route hydration cannot refit the same view.
         lastFit = fitKey;
     }
-    if (!fitted && selection !== selected && !view.preserveViewport && !exploreRecord) {
+    if (!fitted && selection !== selected && !view.preserveViewport && !exploreRecord && !currentLocation.get().position) {
         const a = rows.find(a => a.id === selected), p = a && places.find(p => p.id === a.place), loc = p && locationOf(p);
         if (loc) {
             const pixel = map.lngLatToContainer(loc), x = pixel.getX(), y = pixel.getY();
             // Keep selected points above the sheet instead of centering underneath it.
-            if (x < padding[2] || x > canvas.clientWidth - padding[3] || y < padding[0] || y > canvas.clientHeight - padding[1]) map.setFitView(markers, false, padding, 16);
+            if (x < padding[2] || x > canvas.clientWidth - padding[3] || y < padding[0] || y > canvas.clientHeight - padding[1]) map.setFitView(markers, true, padding, 16);
         }
     }
     selection = selected;
     const missing = rows.filter(a => { const p = places.find(p => p.id === a.place); return p?.providerId && !locationOf(p); }).length;
     const real = view.routeSource !== 'fixture' && rows.some(a => a.leg?.polylines?.length);
-    updateStatus(missing ? 'partial' : 'ready', missing ? `高德底图 · ${missing} 个地点位置待加载` : real ? '高德底图与路线 · 到达时间为预计值' : '高德底图 · 虚线仅表示顺序，交通待核验');
+    updateStatus(missing ? 'partial' : 'ready', missing ? `${missing} 个地点位置待加载` : '');
     requestAnimationFrame(() => {
         map?.resize?.();
         // Late itinerary hydration must not move the camera away from the route
@@ -252,8 +329,8 @@ export async function attachMap(host, data, pick) {
     if (map) {
         if (lastTrip !== data.tripId) {
             clearChatRoute();
-            const centers = { '成都': [104.065, 30.657], '杭州': [120.155, 30.274], '南京': [118.797, 32.06] };
-            map.setZoomAndCenter(centers[data.city] ? 12 : 4, centers[data.city] || [104, 35]);
+            cityRequest = null;
+            cityViewKey = cityFailureKey = null;
             lastFit = null;
             if(exploreMarker) map.remove(exploreMarker);
             for (const marker of nearbyMarkers) map.remove(marker);
@@ -283,11 +360,12 @@ export async function attachMap(host, data, pick) {
             return;
         }
         const active = view || data;
-        const centers = { '成都': [104.065, 30.657], '杭州': [120.155, 30.274], '南京': [118.797, 32.06] };
         lastTrip = active.tripId;
-        map = new AMap.Map(canvas, { viewMode: '2D', zoom: centers[active.city] ? 12 : 4, center: centers[active.city] || [104, 35], resizeEnable: true, showIndoorMap: false, isHotspot:true });
+        map = new AMap.Map(canvas, { viewMode: '2D', zoom: 4, center: [104, 35], mapStyle: 'amap://styles/whitesmoke', resizeEnable: true, showIndoorMap: false, isHotspot:true });
+        map.on?.('dragstart',()=>currentLocation.unfollow());
         let blankTimer, lastHotspot = 0;
         const hotspot = e => {
+            if(mapLocationPick)return false;
             const id = e?.id || e?.poi?.id || e?.poiId;
             if (!id) return false;
             clearTimeout(blankTimer); lastHotspot = Date.now();
@@ -296,6 +374,7 @@ export async function attachMap(host, data, pick) {
         };
         map.on?.('hotspotclick', hotspot);
         map.on?.('click', event => {
+            if(mapLocationPick&&event.lnglat){const pending=mapLocationPick;mapLocationPick=null;pending.resolve({longitude:event.lnglat.getLng(),latitude:event.lnglat.getLat()});drawPosition();return;}
             if (Date.now()-lastHotspot < 320 || hotspot(event)) return;
             clearTimeout(blankTimer);
             // A hotspot event may arrive after the generic map click.
@@ -314,23 +393,38 @@ export async function attachMap(host, data, pick) {
         else status = 'idle';
     }
 }
-export function mapControl(type) {
+export async function mapControl(type) {
+    if(type==='locate'){
+        if(currentLocation.snapshot()){currentLocation.follow();return '';}
+        await currentLocation.start();drawPosition();return '';
+    }
     if (status === 'diagram') {
         camera = changeDiagramCamera(camera, type);
         showDiagram(diagramReason, false);
         return type === 'locate' ? '已回到示例位置，缩放保持不变' : '';
     }
-    if (type === 'locate') return map ? '此版本的定位为示意，真实定位尚未接入' : '地图正在加载，请稍候';
     if (!map) return '地图正在加载，请稍候';
     if (type === 'in') map.zoomIn();
     else if (type === 'out') map.zoomOut();
-    else { lastFit = null; sync(); }
+    else { lastFit = cityViewKey = null; sync(); }
     return '';
 }
-export async function retryMap() { if (status === 'starting') return; noMapConfig = false; if (status !== 'ready') {
+currentLocation.subscribe(drawPosition);
+if(globalThis.document?.addEventListener)setInterval(()=>{if(document.querySelector('.current-location-status'))drawPosition();},15000);
+export async function retryMap() { if (status === 'starting') return; noMapConfig = false;
+if (status === 'city_error' && map) {
+    cityLocator?.clear(view?.city);
+    cityFailureKey = cityViewKey = null;
+    sync();
+    return;
+}
+if (status !== 'ready') {
     map?.destroy();
     map = null;
+    positionMarker=accuracyCircle=null;
     sdkPromise = null;
+    cityRequest = null;
+    cityViewKey = cityFailureKey = null;
 } if (view)
     await attachMap(document.getElementById('map-host'), view, onPick); }
 window.addEventListener('offline', () => { showDiagram('offline'); });
