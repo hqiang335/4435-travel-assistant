@@ -35,3 +35,12 @@
 #### Scenario: Remaining production demo
 - **WHEN** 用户打开欢迎页或更多菜单
 - **THEN** 不显示成都两日慢游入口；已有行程不删除。
+#### Scenario: Existing position before natural question
+- **WHEN** 地图已有设备位置或手动点，用户自然提问附近推荐或点找附近
+- **THEN** 模型按需取得该位置快照，在同一回答直接推荐，不重复要求定位；普通聊天不携带精确坐标。
+#### Scenario: Manual center and device switch
+- **WHEN** 手动选点超过两分钟后拖图并点定位按钮
+- **THEN** 保持缩放回到该手动点，不启动设备定位；只有显式切换成功才替代手动点，失败保留手动点。
+#### Scenario: Update failure after success
+- **WHEN** 成功后更新超时或转换失败
+- **THEN** 保留仍新鲜的上次位置并标明失败和时间，有限恢复；过期位置不可冒充实时点，关闭后迟到回调不得复活。

@@ -1,6 +1,6 @@
 import {activityLabels} from './trip-groups.js';
 import {locationRoute} from './location-routes.js';
-import {proposalControl} from './proposal-state.js';
+import {proposalControl,proposalTiming} from './proposal-state.js';
 export const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const e=escapeHTML;
 function safeUrl(value) {try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:'&&u.hostname==='dpurl.cn')&&!u.username&&!u.password?u.href:'';}catch{return '';}}
@@ -167,7 +167,7 @@ export function renderBlocks(message) {
       const p=block.proposal;
       const control=proposalControl(message,p);
       const rows=items=>{const labels=activityLabels(items);return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+e(labels.get(a.id))+'</span>'+e(a.name)+' <small>'+e(a.time)+'</small></li>').join('');};
-      html+=`<section class="assistant-proposal"><h3>DAY ${p.day} · 调整预览</h3><p>${e(p.summary)}</p><div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">${rows(p.before)}</ol></div><div><small>建议</small><ol class="proposal-stops">${rows(p.after)}</ol></div></div><p class="assistant-metrics">${e(p.comparison)}</p>${p.impacts?`<div class="proposal-impacts"><strong>主动修改</strong><ul>${p.impacts.direct.map(x=>`<li>${e(x.name)}：${x.changes.map(e).join("；")}</li>`).join("")||"<li>无</li>"}</ul><strong>后续时刻重算（活动未改）</strong><ul>${p.impacts.derived.map(x=>`<li>${e(x.name)}：${e(x.before)} → ${e(x.after)}；地点、停留与交通方式保留</li>`).join("")||"<li>无</li>"}</ul></div>`:""}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')} 核算过期后可更新，草案会保留。</p><button class="primary" data-assistant-accept="${e(p.id)}" ${control.disabled?'disabled':''} ${control.refresh?'data-assistant-refresh="'+e(p.id)+'"':''}>${e(control.label)}</button></section>`;
+      html+=`<section class="assistant-proposal"><h3>DAY ${p.day} · 调整预览</h3><p>${e(p.summary)}</p><div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">${rows(p.before)}</ol></div><div><small>建议</small><ol class="proposal-stops">${rows(p.after)}</ol></div></div><p class="assistant-metrics">${e(p.comparison)}</p>${p.impacts?`<div class="proposal-impacts"><strong>主动修改</strong><ul>${p.impacts.direct.map(x=>`<li>${e(x.name)}：${x.changes.map(e).join("；")}</li>`).join("")||"<li>无</li>"}</ul><strong>后续时刻重算（活动未改）</strong><ul>${p.impacts.derived.map(x=>`<li>${e(x.name)}：${e(x.before)} → ${e(x.after)}；地点、停留与交通方式保留</li>`).join("")||"<li>无</li>"}</ul></div>`:""}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><p class="small" data-proposal-status="${e(p.id)}">${e(proposalTiming(p))}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${control.disabled?'disabled':''} ${control.refresh?'data-assistant-refresh="'+e(p.id)+'"':''}>${e(control.label)}</button><button class="secondary" data-assistant-recalculate="${e(p.id)}" ${control.disabled?'disabled':''}>重新核算</button></section>`;
     }
   }
   if(!message.blocks?.length&&message.recommendations?.length) html+=message.recommendations.map(p=>placeCard(p,['awaiting_place','preview'].includes(message.task?.status),message.accepted||message.invalidated?null:message.task?.pending_preview)).join('');

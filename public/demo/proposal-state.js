@@ -18,4 +18,28 @@ export function syncProposalControls(root,thread,options={}) {
     button.disabled=state.disabled;button.textContent=state.label;
     if(state.refresh)button.dataset.assistantRefresh=proposal.id;else delete button.dataset.assistantRefresh;
   }
+  for(const button of root.querySelectorAll('[data-assistant-recalculate]')){
+    if(!button.dataset.assistantRecalculate)continue;
+    const message=thread.messages.find(m=>m.blocks?.some(b=>b.type==='proposal'&&b.proposal.id===button.dataset.assistantRecalculate));
+    const proposal=message?.blocks.find(b=>b.type==='proposal').proposal;if(!proposal)continue;
+    button.disabled=proposalControl(message,proposal,{...options,pending:thread.conversation_state?.pending_change}).disabled;
+  }
+  for(const label of root.querySelectorAll('[data-proposal-status]')){
+    if(!label.dataset.proposalStatus)continue;
+    const message=thread.messages.find(m=>m.blocks?.some(b=>b.type==='proposal'&&b.proposal.id===label.dataset.proposalStatus));
+    const proposal=message?.blocks.find(b=>b.type==='proposal').proposal;if(!proposal)continue;
+    label.textContent=proposalTiming(proposal,options.now);
+  }
+}
+export function proposalTiming(proposal,now=Date.now()){
+  if(!proposal.expires_at)return '接受后保存到当前旅行，可撤回。';
+  const stamp=t=>new Date(t).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+  return '核算于 '+stamp(proposal.expires_at-300000)+(now>=proposal.expires_at?' · 已过期，草案保留，请更新核算':' · 有效至 '+stamp(proposal.expires_at)+'（5分钟）');
+}
+export function watchProposalClock(sync,{page=globalThis.window,visibility=globalThis.document,setTimer=setInterval,clearTimer=clearInterval}={}){
+  let timer=null;
+  const start=()=>{if(timer===null)timer=setTimer(sync,1000);sync();};
+  const stop=()=>{if(timer!==null)clearTimer(timer);timer=null;};
+  page.addEventListener('pagehide',stop);page.addEventListener('pageshow',start);page.addEventListener('focus',sync);visibility.addEventListener('visibilitychange',sync);start();
+  return ()=>{stop();page.removeEventListener('pagehide',stop);page.removeEventListener('pageshow',start);page.removeEventListener('focus',sync);visibility.removeEventListener('visibilitychange',sync);};
 }

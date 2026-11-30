@@ -11,11 +11,12 @@ export function pickLocationOnMap(){
 }
 function drawPosition(){
     const s=currentLocation.get(),page=globalThis.document?.querySelector?.('.map-page');
-    page?.querySelector('[data-id="locate"]')?.setAttribute('aria-pressed',String(s.enabled&&s.phase!=='error'));
+    const control=page?.querySelector('[data-id="locate"]');control?.setAttribute('aria-pressed',String(!!s.position));control?.setAttribute('title',s.position?.source==='manual'?'回到所选位置':'回到我的位置');control?.setAttribute('aria-label',s.position?.source==='manual'?'回到所选位置':'回到我的位置');
     let bar=page?.querySelector('.current-location-status');
     if(page&&!bar){bar=document.createElement('div');bar.className='current-location-status';bar.setAttribute('role','status');page.append(bar);bar.addEventListener('click',event=>{if(event.target.closest('[data-position-off]'))currentLocation.stop();if(event.target.closest('[data-position-cancel]')){mapLocationPick?.reject(Error('已取消选点'));mapLocationPick=null;drawPosition();}if(event.target.closest('[data-position-options]'))document.dispatchEvent(new CustomEvent('manxing-location-options'));});}
     if(bar){bar.hidden=!s.enabled&&!s.position&&!mapLocationPick&&s.phase!=='error';bar.replaceChildren();const text=document.createElement('span');
-      text.textContent=mapLocationPick?'点击地图选择位置':s.phase==='locating'?'正在获取位置…':s.phase==='error'?s.message:s.position?(s.position.source==='manual'?'手动选点':('我的位置 · 精度约 '+Math.round(s.position.accuracy)+'米'))+' · '+Math.max(0,Math.floor((Date.now()-s.position.captured_at)/1000))+'秒前'+(s.phase==='paused'?' · 已暂停':''):s.message;
+      const age=s.position?Math.max(0,Math.floor((Date.now()-s.position.captured_at)/1000)):0;
+      text.textContent=mapLocationPick?'点击地图选择位置':s.phase==='locating'?s.message:s.position?(s.position.source==='manual'?'手动选点':('我的位置 · 精度约 '+Math.round(s.position.accuracy)+'米 · '+age+'秒前'))+(s.phase==='paused'?' · 已暂停':s.message&&s.message!=='手动选择的位置'?' · '+s.message:'')+(s.position.source==='device'&&age>120?' · 上次位置已过期':''):s.message;
       bar.append(text);for(const [key,label]of mapLocationPick?[['cancel','取消']]:[['options','位置选项'],['off','关闭']]){const b=document.createElement('button');b.type='button';b.dataset['position'+key[0].toUpperCase()+key.slice(1)]='';b.textContent=label;bar.append(b);}}
     if(!map)return;
     if(!s.position){if(positionMarker)map.remove(positionMarker);if(accuracyCircle)map.remove(accuracyCircle);positionMarker=accuracyCircle=null;return;}
@@ -394,7 +395,7 @@ export async function attachMap(host, data, pick) {
 }
 export async function mapControl(type) {
     if(type==='locate'){
-        if(currentLocation.snapshot()&&currentLocation.get().enabled){currentLocation.follow();return '';}
+        if(currentLocation.snapshot()){currentLocation.follow();return '';}
         await currentLocation.start();drawPosition();return '';
     }
     if (status === 'diagram') {

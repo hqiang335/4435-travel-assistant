@@ -20,9 +20,10 @@ test('denial, timeout and conversion failure end loading and retain manual recov
  for(const e of [{code:1},{code:3},{message:'服务不可用'}]){const f=fixture();const p=f.controller.start();f.error(e);await assert.rejects(p);assert.equal(f.controller.get().phase,'error');assert.equal(f.controller.get().following,false);assert.ok(f.cleared.includes(7));const selected=f.controller.manual({longitude:120,latitude:30});assert.equal(selected.source,'manual');assert.equal(selected.longitude,120);f.controller.dispose();}
  const f=fixture(async()=>{throw Error('转换失败');}),p=f.controller.start();f.position();await assert.rejects(p,/转换失败/);f.controller.dispose();
 });
-test('stop or a newer sample cannot be overwritten by a late asynchronous conversion',async()=>{
- const pending=[];const f=fixture(()=>new Promise(resolve=>pending.push(resolve))),p=f.controller.start();f.position();f.position();pending[1]({longitude:120,latitude:30});await p;pending[0]({longitude:121,latitude:31});await pause();assert.equal(f.controller.snapshot().longitude,120);
- f.position();f.controller.stop();pending[2]({longitude:122,latitude:32});await pause();assert.equal(f.controller.snapshot(),null);assert.equal(f.controller.get().enabled,false);f.position();assert.equal(pending.length,3,'native callback after stop must not request conversion');f.controller.dispose();
+test('conversion coalesces frequent samples without starvation; stop discards late results',async()=>{
+ const pending=[];const f=fixture(()=>new Promise(resolve=>pending.push(resolve))),p=f.controller.start();f.position();f.position();f.position();assert.equal(pending.length,1);
+ pending[0]({longitude:120,latitude:30});await p;await pause();assert.equal(pending.length,2);pending[1]({longitude:121,latitude:31});await pause();assert.equal(f.controller.snapshot().longitude,121);
+ f.position();f.controller.stop();pending[2]({longitude:122,latitude:32});await pause();assert.equal(f.controller.snapshot(),null);assert.equal(f.controller.get().enabled,false);f.position();assert.equal(pending.length,3);f.controller.dispose();
 });
 test('location validity rejects stale, future, unconverted and very inaccurate positions',()=>{
  const p={longitude:120,latitude:30,accuracy:10,captured_at:1000000,coordinate_system:'GCJ-02'};assert.equal(usableLocation(p,1000000),true);

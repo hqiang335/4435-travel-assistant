@@ -25,3 +25,6 @@
 #### Scenario: Delegated indoor selection
 - **WHEN** 用户委托下雨时挑选两处室内替换并给预览
 - **THEN** 模型选择真实合适组合并联合核算；保护固定安排，不将假设描述为天气事实。
+#### Scenario: Renew visible preview
+- **WHEN** 用户主动重新核算，或预览过期及页面从后台/历史返回
+- **THEN** 显示核算时间和有效状态，提供原草案重新核算；正式行程不自动保存，取消和被替代预览不可重新启用。

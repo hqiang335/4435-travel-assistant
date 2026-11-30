@@ -8,8 +8,8 @@ import {newId} from './id.js';
 import {threadsFor,newThread,updateThread,migrateOldThreads,memoryContext,forgetMemory,deleteThread} from './assistant-memory.js';
 import {renderBlocks,revealSourceRecord,escapeHTML as e} from './assistant-blocks.js';
 import {rememberPlace} from './places-client.js';
-import {readAssistantStream} from './assistant-stream.js';
-import {syncProposalControls} from './proposal-state.js';
+import {requestAssistantWithLocation} from './location-request.js';
+import {syncProposalControls,watchProposalClock} from './proposal-state.js';
 import {currentLocation} from './current-location.js';
 import {openLocationPanel} from './location-panel.js';
 import {privateLocationBlocks,locationRoute} from './location-routes.js';
@@ -19,8 +19,7 @@ export function installTravelAssistant(hooks) {
   const save=change=>updateThread(thread.id,t=>{if(!t)throw Error('对话已失效');change(t);t.updated=Date.now();return t;}).then(t=>thread=t);
   const launcher=installDraggableLauncher(bubble);
   const syncControls=()=>{if(drawer&&thread)syncProposalControls(drawer,thread,{trip:hooks.getContext()?.trip,busy,saving});};
-  const proposalClock=setInterval(syncControls,1000);
-  window.addEventListener('pagehide',()=>clearInterval(proposalClock),{once:true});
+  watchProposalClock(syncControls);
   // A synchronous tab-local copy closes the debounce/unload window. IndexedDB
   // remains the durable conversation store; the copy is cleared when sent.
   const draftKey=id=>'manxing-assistant-draft:'+id;
@@ -116,7 +115,7 @@ export function installTravelAssistant(hooks) {
     historyOpen=false;context=fresh;busy=true;error='';progress=[];controller=new AbortController();stashDraft(thread.id,'');
     const runId=newId(),threadId=thread.id;
     const previousPartial=retry&&thread.messages.at(-1)?.partial?thread.messages.at(-1):null;
-    const answerId=previousPartial?.id||newId();let streamed=false,completed=false,continueLocation=false;
+    const answerId=previousPartial?.id||newId();let streamed=false,completed=false;
     const timing={started_at:performance.now(),first_status_ms:null,first_content_ms:null,complete_ms:null};
     try {
       await save(t=>{t.draft='';t.status='running';t.run_id=runId;if(!retry){const m={id:newId(),role:'user',content:q,scope:structuredClone(t.scope)};t.messages.push(m);if(t.messages.length===1)t.title=q.slice(0,36);}t.events.push({type:'started',id:runId,at:Date.now(),question:q});});
@@ -129,8 +128,7 @@ export function installTravelAssistant(hooks) {
       // The fresh official trip always replaces any old conversation summary.
       const previous=thread.messages.slice(thread.memory.context_reset_index||0).reverse().find(m=>m.role==='assistant'&&m.task);
       const previousPlaces=(thread.messages.slice(thread.memory.context_reset_index||0).findLast(m=>m.blocks?.some(b=>b.type==='places'))?.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
-      const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/x-ndjson'},cache:'no-store',signal:controller.signal,body:JSON.stringify({question:q,trip:fresh.trip,day:thread.scope.day||fresh.day,scope:thread.scope,memory,conversation_id:thread.id,evidence_session:thread.evidence_session,conversation_state:conversationState(thread,fresh.trip),previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra})});
-      const result=await readAssistantStream(response,async event=>{
+      const result=await requestAssistantWithLocation({question:q,trip:fresh.trip,day:thread.scope.day||fresh.day,scope:thread.scope,memory,conversation_id:thread.id,evidence_session:thread.evidence_session,conversation_state:conversationState(thread,fresh.trip),previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra},{signal:controller.signal,onEvent:async event=>{
         if(controller.signal.aborted)return;
         if(event.type==='session'){
           const stored=await updateThread(threadId,t=>{if(t?.run_id===runId)t.evidence_session=event.evidence_session;return t;});if(thread.id===threadId)thread=stored;return;
@@ -157,10 +155,9 @@ export function installTravelAssistant(hooks) {
           });
           streamed=true;if(thread.id===threadId){thread=stored;patchAnswer(message);}
         }
-      });
+      }});
       if(!result.ok)throw Error(result.message||'这次查询没有完成');
       result.blocks=privateLocationBlocks(result.blocks);
-      continueLocation=!extra.location_context&&result.blocks.some(b=>b.type==='location_request')&&!!currentLocation.snapshot();
       timing.complete_ms=performance.now()-timing.started_at;
       const stored=await updateThread(threadId,t=>{
         if(t.run_id!==runId||t.memory.revision!==sentRevision)throw Error('偏好已改变，已停止旧条件的回答。请重新提问');
@@ -181,7 +178,6 @@ export function installTravelAssistant(hooks) {
         else{const button=drawer.querySelector('.chat-compose button');if(button){button.type='submit';button.removeAttribute('data-chat-stop');button.textContent='发送';}const select=drawer.querySelector('[data-chat-scope]');if(select)select.disabled=false;const status=drawer.querySelector('.place-chat-status');if(status)status.innerHTML=e(error)+(error?'<button data-chat-retry>继续上一问</button>':'');}
       }
     }
-    if(continueLocation&&drawer&&thread.id===threadId&&thread.run_id===runId){const snapshot=currentLocation.snapshot();if(snapshot)void ask(q,true,{location_context:snapshot});}
   }
   function bind() {
     drawer.addEventListener('load',ev=>{if(ev.target.matches('.assistant-photos img'))ev.target.hidden=false;},true);
@@ -202,9 +198,9 @@ export function installTravelAssistant(hooks) {
         if(b.hasAttribute('data-chat-history')){if(!historyOpen)scroll=drawer.querySelector('.chat-scroll').scrollTop;historyOpen=!historyOpen;render();threads=await threadsFor(context.trip.id);if(historyOpen)render();drawer?.querySelector('[data-chat-history]')?.focus({preventScroll:true});return;}
         if(b.hasAttribute('data-chat-memory')){if(busy||saving){hooks.toast('当前查询或保存完成后可编辑偏好。');return;}scroll=readingPosition(drawer.querySelector('.chat-scroll')).top;openPreferencePanel(thread,{save,onSaved:()=>render(),toast:hooks.toast});return;}
         if(busy||saving)return;
-        if(b.hasAttribute('data-chat-nearby')){openLocationPanel({onPickMap:hooks.pickLocation,onUse:p=>void ask('以我当前选择的位置为中心，结合已保存的偏好，推荐附近值得去的景点和餐厅，各精选两家；只推荐，不改行程。',false,{location_context:p})});return;}
-        if(b.hasAttribute('data-assistant-location')){const q=[...thread.messages].reverse().find(m=>m.role==='user')?.content;openLocationPanel({onPickMap:hooks.pickLocation,onUse:p=>{if(q)void ask(q,true,{location_context:p});}});return;}
-        if(b.dataset.assistantRefresh){void ask('更新核算当前待接受的调整草案，地点、停留、顺序与交通方式都按草案保留。先给新预览，不要保存。');return;}
+        if(b.hasAttribute('data-chat-nearby')){const p=currentLocation.snapshot();if(p){void ask('以我当前选择的位置为中心，结合已保存的偏好，推荐附近值得去的景点和餐厅，各精选两家；只推荐，不改行程。',false,{location_context:p});return;}openLocationPanel({onPickMap:hooks.pickLocation,onUse:p=>void ask('以我当前选择的位置为中心，结合已保存的偏好，推荐附近值得去的景点和餐厅，各精选两家；只推荐，不改行程。',false,{location_context:p})});return;}
+        if(b.hasAttribute('data-assistant-location')){const q=[...thread.messages].reverse().find(m=>m.role==='user')?.content;const p=currentLocation.snapshot();if(p&&q){void ask(q,true,{location_context:p});return;}openLocationPanel({onPickMap:hooks.pickLocation,onUse:p=>{if(q)void ask(q,true,{location_context:p});}});return;}
+        if(b.dataset.assistantRefresh||b.dataset.assistantRecalculate){void ask('更新核算当前待接受的调整草案，地点、停留、顺序与交通方式都按草案保留。先给新预览，不要保存。');return;}
         if(b.dataset.chatDelete){try{sessionStorage.removeItem(draftKey(b.dataset.chatDelete));}catch{/* optional */}await deleteThread(b.dataset.chatDelete);threads=await threadsFor(context.trip.id);if(thread.id===b.dataset.chatDelete){thread=threads[0]||newThread(context);thread=await updateThread(thread.id,t=>t||thread);}render();return;}
         if(b.dataset.chatThread){thread=await updateThread(b.dataset.chatThread,t=>{if(t)t.draft=restoredDraft(t);return t;})||thread;historyOpen=false;scroll=0;error='';render(true);return;}
         if(b.hasAttribute('data-chat-new')){thread=newThread(context);await updateThread(thread.id,()=>thread);historyOpen=false;scroll=0;error='';render();return;}
