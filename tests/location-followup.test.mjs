@@ -26,6 +26,7 @@ test('update timeout retains fresh fix, retries once, rejects expired fix and ca
  const diagnostics=JSON.stringify(f.controller.diagnostics());assert.equal(diagnostics.includes('longitude'),false);assert.equal(diagnostics.includes(String(point.longitude)),false);f.controller.dispose();
 });
 test('permission denial never retries automatically',async()=>{const f=setup(),p=f.controller.start();f.error({code:1});await assert.rejects(p);assert.equal(f.timers.size,0);f.controller.dispose();});
+test('permission revoked after success clears device snapshot and leaves a visible recoverable error',async()=>{const f=setup(),p=f.controller.start();f.position();await p;f.error({code:1});assert.equal(f.controller.snapshot(),null);assert.equal(f.controller.get().phase,'error');assert.equal(f.controller.get().enabled,false);assert.match(f.controller.get().message,/权限/);assert.equal(f.timers.size,0);f.controller.dispose();});
 test('a natural question internally obtains one frozen snapshot; ordinary first request has no coordinates or rendered denial',async()=>{
  let current={...point};const sent=[],visible=[];
  const location={availability:()=>({available:true,source:current.source,age_ms:1}),snapshot:()=>({...current})};

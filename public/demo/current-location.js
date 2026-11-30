@@ -15,7 +15,7 @@ export function createLocationController({geolocation=globalThis.navigator?.geol
     if(g!==generation)return;record(stage,error.code||'UNAVAILABLE');clear();generation++;
     const manual=state.position?.source==='manual',fresh=usableLocation(state.position,now());
     const message=error.code===1?'位置权限未开启，请在浏览器或系统设置中允许定位，或手动选点。':error.code===3?'定位超时，请重试或手动选点。':error.message||'暂时无法取得位置，请重试或手动选点。';
-    state={...state,phase:fresh?'ready':'error',enabled:manual||error.code===1?false:state.enabled,following:false,...(!manual&&error.code===1?{position:null}:{}),message:manual?'设备定位未成功，保留手动选点。'+message:state.position?'位置更新暂时失败，保留上次位置。'+message:message};
+    state={...state,phase:fresh&&(manual||error.code!==1)?'ready':'error',enabled:manual||error.code===1?false:state.enabled,following:false,...(!manual&&error.code===1?{position:null}:{}),message:manual?'设备定位未成功，保留手动选点。'+message:error.code!==1&&state.position?'位置更新暂时失败，保留上次位置。'+message:message};
     finish(Error(message));emit();
     if(!manual&&state.position&&error.code!==1&&retries<1&&!visibility?.hidden){const retryGeneration=generation;retries++;recoveryTimer=setTimer(()=>{if(generation===retryGeneration&&!visibility?.hidden)void begin(true).catch(()=>{});},1500);}
   };
