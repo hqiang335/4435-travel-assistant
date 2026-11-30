@@ -48,3 +48,13 @@ production.json保留线上请求和核算摘要。
 - 完整最终回归430项，428通过、2项既有可选跳过；类型、严格规格检查及发布构建通过。真实五分钟过期→更新→接受→刷新读回→撤回的本地同版GUI通过，另有手动点/自然问题/找附近/手机布局检查。
 - 发布后真实模型与高德位置查询、四个关键前端源码一致性检查及线上页面加载通过；未把加载冒烟声称为生产完整GUI验收。
 - 自验与边界：v14-verification.md；交付用户事项：v14-acceptance.md。真实手机精度/走动后置，用户本轮验收待进行。Notion两个入口仍404，进度与证据已留项目文档；团队原有未跟踪文档未改动。
+
+
+## v15 · 2026-11-30 · 再次找附近核对位置
+- 固定网址：https://manxing-travel-workbench-jchen.rarecherry8.chatgpt.site，保持public。
+- 结果：succeeded，2026-11-30T06:33:23.314997+00:00（Asia/Shanghai 14:33:23）。
+- version：appgprj_6af6aedc4b94819186e2fca30c81c3d5~appgver_8efb424eba688191b1e7d9185d65ddbe（15）。
+- deployment：appgdep_6b0d18a59ca081918134778cfdef334e，env revision 3。
+- 发布源码：2cf4b476a0aa853c7a76042b14a6f5cb894c21a2；实施提交：6eda745；归档包：.sites-runtime/nearby-position-v15.tar.gz。
+- 完整回归435项，433通过2项既有可选跳过；类型/严格规格/发布构建通过。真实模型与高德五轮位置切换/同点重问，本地浏览器改选A→B重复找附近，以及生产同会话A→B重复问均通过；线上五个关键前端文件与源码一致。真实设备更新是受控模拟，不冒充用户手机实测。
+- 其他v14反馈按用户认可保留，本次最终验收只需换位置后重复问附近。自验与具体步骤见v15-verification.md。Notion仍404，项目内记录完整，原团队未跟踪文件未改动。
