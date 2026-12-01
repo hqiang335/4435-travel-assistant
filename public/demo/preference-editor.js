@@ -2,13 +2,13 @@ import {esc,icon} from './ui-controls.js';
 import {preferenceSettings} from './assistant-memory.js';
 import {preferenceLabels} from './preference-records.js';
 
-export async function openPreferenceEditor({trip,initial='trip',modal,onChange}){
+export async function openPreferenceEditor({trip,account=false,initial='trip',modal,onChange}){
   modal('旅行偏好','<section class="preference-editor" aria-label="偏好设置"></section>');
   const panel=document.querySelector('#modal .preference-editor');
   let scope=initial,rows=[],editing=null,removing=null,reading=0,saving=false;
   const regions=trip?['trip','global']:['global'];
   function render(feedback=''){
-    const label=preferenceLabels[scope],hint=scope==='global'?'保存在这个浏览器，之后每趟旅行都能用。':'仅用于「'+trip.title+'」，同一行程的新对话也能用。';
+    const label=preferenceLabels[scope],hint=scope==='global'?(account?'保存到账号，之后每趟旅行都能用。':'保存在这个浏览器，之后每趟旅行都能用。'):'仅用于「'+trip.title+'」，同一行程的新对话也能用。';
     panel.innerHTML='<nav class="preference-tabs" aria-label="偏好范围">'+regions.map(s=>
       '<button type="button" data-pref-scope="'+s+'" aria-pressed="'+(scope===s)+'">'+preferenceLabels[s]+'</button>').join('')+'</nav>'+
       '<p class="preference-hint">'+esc(hint)+'</p><ul class="preference-list">'+rows.map(r=>{

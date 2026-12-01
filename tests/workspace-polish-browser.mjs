@@ -63,7 +63,7 @@ async function centered(thumb){
 try{
   await p.goto(base);
   await p.getByRole('heading',{name:'下一站，想去哪？'}).waitFor();
-  assert.equal(await p.locator('.trip-welcome button:visible').count(),1);
+  assert.equal(await p.locator('.trip-welcome button.primary:visible').count(),1);
   assert.doesNotMatch(await p.locator('.trip-welcome').innerText(),/长期|偏好|记忆/);
   await shot(p,'welcome');
   await action('new').click();await p.locator('#new-trip-form').waitFor();

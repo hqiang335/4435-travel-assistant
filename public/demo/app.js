@@ -1,4 +1,6 @@
 import {createWeatherClient, weatherModel, weatherButton, weatherPanel} from './weather.js';
+import {openWorkspace} from './workspace-sync.js';
+import {loadAccountSession, watchAccount, accountControls} from './account-ui.js';
 import {openLocationPanel} from './location-panel.js';
 import {pickLocationOnMap} from './map.js';
 import {planTripQuestion} from './planning-prompts.js';
@@ -6,7 +8,7 @@ import {isDesktop, panelMotion, cancelMotion} from './ui-interactions.js';
 import {showTripLibrary} from './trip-library.js';
 import { attachMap, mapControl, retryMap, clearFocusedMapPlace, focusMapPlace, markChatPlaces,showChatRoute,clearChatRoute } from './map.js';
 import { clone, place as rawPlace, time, schedule, validate, costs, proposal, applyProposal, differences, isTrip, createTrip, migrateTrip, placeReference, dayNumbers } from './core.js';
-import { openLibrary, listSavedTrips, readSavedTrip, readHistoryStatus, moveTripHistory, writeSavedTrip, writeSavedTripCoordinated, LIBRARY_KEY, HISTORY_LIMIT } from './trip-store.js';
+import { openLibrary, listSavedTrips, readSavedTrip, readHistoryStatus, moveTripHistory, writeSavedTrip, writeSavedTripCoordinated, HISTORY_LIMIT } from './trip-store.js';
 import { placesAtPoint, searchPlaces, fetchPlace, livePlace } from './places-client.js';
 import { ensureRoutes } from './routing.js';
 import { clearRouteCache } from './route-cache.js';
@@ -31,7 +33,7 @@ import { placeContentHTML, mountPlaceAssistant, closePlaceChat, resumePlaceChat,
 let routeStatus = '', routeRevision = '', routeController = null, checkingChange = false, proposalSequence = 0;
 let lastSavedVersion = null, searchResults = [], searchQuery = '', submittedQuery = '', searchStatus = 'idle';
 let searchMessage = '', searchAbort = null, searchSequence = 0, addedPlaceIds = [];
-const KEY = LIBRARY_KEY;
+
 let placesFilter = 'all';
 const checkedPlaces = new Set(), scrollPositions = new Map();
 let renderedView = '', renderedTrip = '', renderedDay = 1;
@@ -49,6 +51,19 @@ let state, readonly = false, tab = 'plan', selected = 'a2', day = 1, pending = n
 let historyStatus = { canUndo: false, canRedo: false }, historyQueue = Promise.resolve();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const accountSession = await loadAccountSession();
+let accountUI, workspaceReady = false;
+const workspace = openWorkspace(accountSession.user?.id || null, {
+    onStatus: () => accountUI?.update(),
+    onChange: event => { if (workspaceReady && !readonly) refreshAccountData(event); },
+    onUnauthorized: async () => {
+        const next = await loadAccountSession();
+        if (!next.disconnected && next.user?.id !== accountSession.user?.id) location.reload();
+    },
+});
+const tripStorage = workspace.storage;
+accountUI = accountControls(accountSession, workspace, {modal,toast});
+watchAccount(accountSession, () => location.reload());
 try {
     const encoded = new URLSearchParams(location.hash.slice(1)).get('plan');
     if (encoded) {
@@ -56,10 +71,10 @@ try {
         readonly = true;
     }
     else {
-        const loaded = openLibrary(localStorage);
+        const loaded = openLibrary(tripStorage);
         entryMode = loaded.state ? null : 'welcome';
         state = loaded.state || createTrip({ city: '成都', startDate: localToday(), endDate: localToday() });
-        if (loaded.state) historyStatus = readHistoryStatus(localStorage, state.id);
+        if (loaded.state) historyStatus = readHistoryStatus(tripStorage, state.id);
         lastSavedVersion = loaded.state?.version ?? null;
     }
     if (!isTrip(state) || validate(state, state, false).some(x => x === '行程字段无效'))
@@ -121,16 +136,16 @@ function toast(message, undoVersion) {
 }
 function checkCurrentVersion() { if (readonly)
     return false; try {
-    const latest = readSavedTrip(localStorage, state.id);
+    const latest = readSavedTrip(tripStorage, state.id);
     if (!latest && lastSavedVersion !== null) {
-        displayLocalTrip(openLibrary(localStorage).state);
+        displayLocalTrip(openLibrary(tripStorage).state);
         toast('这份行程已在其他页面删除。');
         return false;
     }
     if (latest && latest.version !== lastSavedVersion) {
         state = latest;
         lastSavedVersion = latest.version;
-        historyStatus = readHistoryStatus(localStorage, state.id);
+        historyStatus = readHistoryStatus(tripStorage, state.id);
         pending = null;
         render();
         toast('行程已在另一标签页更新，请重新操作。');
@@ -184,7 +199,7 @@ async function commit(next, protect = true, landing, bookingId) {
         const errors = (routeChanged||JSON.stringify(next.activities)!==JSON.stringify(base.activities)) ? validate(next,state,protect,bookingId) : isTrip(next)?[]:['行程字段无效'];
         if (errors.length) { toast(errors[0]); return false; }
         const accepted = { ...next, version: state.version + 1 };
-        try { historyStatus = await writeSavedTripCoordinated(localStorage,accepted,lastSavedVersion); }
+        try { historyStatus = await writeSavedTripCoordinated(tripStorage,accepted,lastSavedVersion); }
         catch(error){toast(error.message==='VERSION_CONFLICT'?'行程已在另一处更新，请重新操作。':'修改未保存，原行程保留。');return false;}
         state=accepted;lastSavedVersion=state.version;storageOK=true;
         if(routeChanged&&navigator.onLine){
@@ -270,7 +285,7 @@ async function saveExpense(element, form) {
             splitMode: form.get('splitMode'), participants: form.getAll('participant').map(Number), note: form.get('note'),
         });
         const next = { ...state, version: state.version + 1, expenses: [...(state.expenses || []), record] };
-        historyStatus = await writeSavedTripCoordinated(localStorage, next, lastSavedVersion);
+        historyStatus = await writeSavedTripCoordinated(tripStorage, next, lastSavedVersion);
         state = next;
         lastSavedVersion = next.version;
         storageOK = true;
@@ -307,7 +322,8 @@ function render({ refresh = true, focusLeg } = {}) {
     const sortLayout = itineraryDrag?.beforeRender();
     assistantUI?.refresh();
     if (entryMode) {
-        $('#app').innerHTML = welcomeHTML(entryMode === 'recovery');
+        $('#app').innerHTML = welcomeHTML(entryMode === 'recovery', accountUI.button);
+        accountUI.update();
         const archive=$('[data-action="chat-archive"]');
         if(archive)void migrateOldThreads().then(()=>conversationIndex()).then(rows=>{archive.hidden=!rows.length;}).catch(()=>{});
         return;
@@ -322,7 +338,8 @@ function render({ refresh = true, focusLeg } = {}) {
     const rows = schedule(state, day);
     if (!rows.some(a => a.id === selected)) selected = rows.find(a => !a.done)?.id || rows[0]?.id;
     if (!rows.some(a => a.id === expandedStop)) expandedStop = null;
-    $('#app').innerHTML = shellHTML(viewContext());
+    $('#app').innerHTML = shellHTML({...viewContext(), accountButton: readonly ? '' : accountUI.button});
+    accountUI.update();
     document.querySelectorAll('[data-scroll]').forEach(el => { el.scrollTop = scrollPositions.get(scrollKey(state.id, nextView, day, el.dataset.scroll)) || 0; });
     const activeDate = $('[data-action="day"].active');
     if (activeDate) {
@@ -618,7 +635,7 @@ function performHistory(direction, expectedVersion) {
         if (entryMode || readonly || state.id !== tripId || !checkCurrentVersion()) return;
         if(expectedVersion!==undefined&&state.version!==expectedVersion)return;
         if (checkingChange) { toast('正在保存上一项修改，请稍候。'); return; }
-        const result = await moveTripHistory(localStorage, tripId, direction, lastSavedVersion);
+        const result = await moveTripHistory(tripStorage, tripId, direction, lastSavedVersion);
         if (!result || state.id !== tripId) return;
         const menu = $('#modal').open && $('#modal').dataset.panel === 'more' ? moreMenuPosition() : null;
         const focused = document.activeElement?.closest('.history-actions button')?.dataset.action;
@@ -641,7 +658,7 @@ function performHistory(direction, expectedVersion) {
     return historyQueue;
 }
 function help() {
-    modal('使用说明', `<ol class="small"><li>点顶部行程名称，可以按日期切换、新建或删除行程。</li><li>在「地点」搜索想去的地方，收藏后可排入当天。酒店和餐馆也能先保存为备选。</li><li>点时间可调整停留，点路段可切换交通方式或打开导航。</li></ol><p>今日页的左右箭头能撤销和恢复最近 ${HISTORY_LIMIT} 次行程编辑。行程保存在当前浏览器，分享链接记录分享时的安排。</p>`);
+    modal('使用说明', `<ol class="small"><li>点顶部行程名称，可以按日期切换、新建或删除行程。</li><li>在「地点」搜索想去的地方，收藏后可排入当天。酒店和餐馆也能先保存为备选。</li><li>点时间可调整停留，点路段可切换交通方式或打开导航。</li></ol><p>今日页的左右箭头能撤销和恢复最近 ${HISTORY_LIMIT} 次行程编辑。游客行程保存在当前浏览器。登录后，行程、私人对话和已保存偏好会自动同步。</p>`);
 }
 async function pickManualLocation(){
     const reopen=!!document.querySelector('.travel-chat:not([inert])');
@@ -669,7 +686,7 @@ function share() {
     delete snapshot.meal_budget_per_person;
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(snapshot))));
     const url = location.origin + location.pathname + '#plan=' + encodeURIComponent(encoded);
-    modal('分享一份只读快照', `<p>打开链接可查看此刻的行程，复制后可独立编辑。实付记账保存在本机，可随完整备份导出。</p><label class="field">快照链接<input readonly id="share-url" value="${esc(url)}"></label>`, '<button class="secondary" data-action="export">下载备份</button><button class="primary" data-action="copy-link">复制链接</button>');
+    modal('分享一份只读快照', `<p>打开链接可查看此刻的行程，复制后可独立编辑。链接仅包含行程安排，实付记账和私人对话仅自己可见。</p><label class="field">快照链接<input readonly id="share-url" value="${esc(url)}"></label>`, '<button class="secondary" data-action="export">下载备份</button><button class="primary" data-action="copy-link">复制链接</button>');
 }
 $('#app').addEventListener('input', e => { if (e.target.id === 'search')
     searchQuery = e.target.value; });
@@ -925,7 +942,7 @@ if (action === 'edit')
     }
 } if (action === 'copy') {
     readonly = false;
-    if(await openNewTrip({ ...clone(state), id: newId(), version: 1 })){history.replaceState(null, '', location.pathname);toast('已复制为此浏览器的独立计划');}
+    if(await openNewTrip({ ...clone(state), id: newId(), version: 1 })){history.replaceState(null, '', location.pathname);toast('已复制为我的独立行程');}
     else readonly=true;
 } if (action === 'export') {
     const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
@@ -944,7 +961,7 @@ if (action === 'new') {
 } if (action === 'reload') {
     location.reload();
 } if (action === 'export-storage') {
-    const data = Object.fromEntries(['manxing-trips-v2','manxing-prototype-v1','manxing-prototype-v1-undo'].map(key => [key, localStorage.getItem(key)]));
+    const data = Object.fromEntries(['manxing-trips-v2','manxing-prototype-v1','manxing-prototype-v1-undo'].map(key => [key, tripStorage.getItem(key)]));
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
     const link = document.createElement('a'); link.href = url; link.download = '慢行-原始存档备份.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 } if (action === 'trips') {
@@ -1153,32 +1170,46 @@ itineraryDrag=installItineraryDrag($('#app'),{context:sortContext,onDrop:saveOrd
     },
     returnKind:shelves.returnKind,onReturn:shelves.moveBack,onFinish:finishDrag});
 window.addEventListener('keydown',event=>{if(event.key==='Escape'&&shelves.placement()&&!$('#modal').open)shelves.cancel();});
-window.addEventListener('storage', e => { if (e.key !== KEY || readonly || !e.newValue)
-    return; try {
-    const latest = readSavedTrip(localStorage, state.id);
+function refreshAccountData({keys = [],conflicts = []} = {}) {
+    if (keys.includes('preferences')) void assistantUI?.reloadPreferences();
+    if (keys.some(k => k.startsWith('thread:'))) {
+        void assistantUI?.refreshSyncedThreads?.(keys);
+        if (entryMode === 'welcome' && !$('#modal').open) render({refresh:false});
+    }
+    if (conflicts.length) toast('另一台设备也修改了资料，已保留冲突副本。');
+    if (keys.length && !keys.some(k => k.startsWith('trip:'))) return;
+    reloadSavedTrip(true);
+}
+window.addEventListener('storage', e => {
+    if (e.key === workspace.libraryKey && !readonly && e.newValue) reloadSavedTrip(false);
+});
+function reloadSavedTrip(fromCloud) {
+    try {
+    const latest = readSavedTrip(tripStorage, state.id);
     if (!latest && (lastSavedVersion !== null || entryMode === 'welcome')) {
-        const remaining = openLibrary(localStorage).state;
+        const remaining = openLibrary(tripStorage).state;
         if (lastSavedVersion !== null || remaining) displayLocalTrip(remaining);
         return;
     }
-    if (latest && latest.version !== lastSavedVersion) {
+    if (latest && (latest.version !== lastSavedVersion || (fromCloud && JSON.stringify(latest) !== JSON.stringify(state)))) {
         state = latest;
         lastSavedVersion = latest.version;
-        historyStatus = readHistoryStatus(localStorage, state.id);
+        historyStatus = readHistoryStatus(tripStorage, state.id);
         pending = null;
         render();
-        toast('检测到另一标签页修改；旧建议需重新生成。');
+        if (!fromCloud) toast('另一标签页更新了行程，请重新查看建议。');
     }
 }
-catch { } });
+catch { }
+}
 render();
 hydratePlaces();
 assistantUI=installTravelAssistant({
-    getContext:()=>entryMode?null:{trip:clone(readonly?state:readSavedTrip(localStorage,state.id)||state),day,readonly},
+    getContext:()=>entryMode?null:{trip:clone(readonly?state:readSavedTrip(tripStorage,state.id)||state),day,readonly},
     prepare:()=>{close({dismiss:true});clearChatRoute();},toast,
     pickTopic:pickDiscussionPlace,pickLocation:pickManualLocation,
     preferences:showPreferences,
-    savedTrips:()=>listSavedTrips(localStorage),
+    savedTrips:()=>listSavedTrips(tripStorage),
     previewConversation:id=>previewSavedConversation(id,()=>close({dismiss:true})),
     recommend(pois,origin){if(pois.length&&!mapFocus){mapFocus=true;render({refresh:false});}markChatPlaces(pois,origin);},
     async showPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
@@ -1187,11 +1218,13 @@ assistantUI=installTravelAssistant({
     saveCandidate:shelves.fromAssistant,
     accept:acceptAssistantProposal,
 });
+workspaceReady = true;
+if (!readonly) workspace.start();
 async function previewSavedConversation(id,back) {
     const viewingTrip=state.id,thread=await readConversation(id);
     if(readonly||state.id!==viewingTrip)return;
     if(!thread){toast('这段对话已删除');return;}
-    const owner=readSavedTrip(localStorage,thread.tripId);
+    const owner=readSavedTrip(tripStorage,thread.tripId);
     showConversationPreview(thread,owner,{modal,back,resume:async()=>{
         if(readonly||state.id!==viewingTrip||!await switchTrip(thread.tripId,thread.scope))return;
         await assistantUI.open(null,null,{}, {id:thread.id});
@@ -1201,7 +1234,7 @@ async function showWelcomeArchive(){
     const entries=await conversationIndex();
     if(entryMode!=='welcome')return;
     if(!entries.length){close({dismiss:true});render();return;}
-    modal('历史对话','<div class="assistant-history-list">'+historyListHTML(entries,listSavedTrips(localStorage))+'</div>');
+    modal('历史对话','<div class="assistant-history-list">'+historyListHTML(entries,listSavedTrips(tripStorage))+'</div>');
     $('#modal .assistant-history-list').onclick=async event=>{
         const target=event.target.closest('button');if(!target)return;
         try{
@@ -1246,7 +1279,7 @@ async function acceptAssistantProposal(proposal,threadId) {
     if(!navigator.locks){toast('当前浏览器不支持安全保存，请使用新版浏览器');return false;}
     return navigator.locks.request('manxing-trip-library',async()=>{
         try{
-            const current=readSavedTrip(localStorage,proposal.trip_id);
+            const current=readSavedTrip(tripStorage,proposal.trip_id);
             if(state.id!==proposal.trip_id)throw Error('请回到这份旅行后再接受');
             if(current?.accepted_proposals?.includes(proposal.id)){toast('这份建议已保存');return true;}
             const conversation=await updateThread(threadId,t=>t);
@@ -1254,12 +1287,12 @@ async function acceptAssistantProposal(proposal,threadId) {
             const response=await fetch('/api/assistant/accept',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({proposal,current,memory_revision:conversation.memory.revision,
                 conversation_id:threadId,evidence_session:conversation.evidence_session,current_preview_id:conversation.conversation_state?.pending?.proposal_id})});
             const result=await response.json();if(!response.ok||!result.ok)throw Error(result.message||'保存前复核未通过');
-            const latest=readSavedTrip(localStorage,current.id),currentMemory=await updateThread(threadId,t=>t);
+            const latest=readSavedTrip(tripStorage,current.id),currentMemory=await updateThread(threadId,t=>t);
             if(latest.version!==current.version||currentMemory.memory.revision!==conversation.memory.revision)throw Error('行程或偏好已改变，请重新生成建议');
             assertCurrentProposal(currentMemory,latest,proposal);
             const next={...result.next,accepted_proposals:[...(current.accepted_proposals||[]),proposal.id].slice(-50)};
-            const savedHistory=writeSavedTrip(localStorage,next,current.version);
-            const persisted=readSavedTrip(localStorage,current.id);if(JSON.stringify(persisted)!==JSON.stringify(next))throw Error('保存未能确认，请重新打开旅行检查');
+            const savedHistory=writeSavedTrip(tripStorage,next,current.version);
+            const persisted=readSavedTrip(tripStorage,current.id);if(JSON.stringify(persisted)!==JSON.stringify(next))throw Error('保存未能确认，请重新打开旅行检查');
             state=persisted;historyStatus=savedHistory;lastSavedVersion=state.version;pending=null;day=proposal.day;routeRevision='';render();toast(proposal.operation==='multi_day'?'已更新所选日期，可撤回':'已更新 DAY '+day+'，可撤回');return true;
         }catch(err){toast(err.message);return false;}
     });
@@ -1275,7 +1308,7 @@ $('#modal').addEventListener('cancel', e => {
 async function showPreferences(scope){
     const trip=entryMode||readonly?null:state;
     if(!trip&&scope==='trip'){toast('请先打开自己的行程');return;}
-    await openPreferenceEditor({trip,initial:scope,modal,onChange:()=>assistantUI?.reloadPreferences()});
+    await openPreferenceEditor({trip,account:!!accountSession.user,initial:scope,modal,onChange:()=>assistantUI?.reloadPreferences()});
 }
 function moreMenuPosition() {
     const d = $('#modal');
@@ -1287,10 +1320,10 @@ function moreMenuPosition() {
 function showMore(previous = null) {
     const d = $('#modal');
     delete d.dataset.panel;
-    modal('更多', `<p class="small muted">${esc(state.city)} · ${state.days.length} 天 · ${readonly ? '只读快照' : storageOK ? '已保存到此浏览器' : '保存失败，请导出备份'}</p>
+    modal('更多', `<p class="small muted">${esc(state.city)} · ${state.days.length} 天 · ${readonly ? '只读快照' : storageOK ? (accountSession.user ? esc(workspace.status.message) : '已保存到此浏览器') : '保存失败，请导出备份'}</p>
     <div class="tools-grid">
       ${button('travel-preferences', '长期旅游偏好', icon('heart') + ' 长期旅游偏好')}
-      ${button('trips', '我的本机行程', icon('list') + ' 我的行程', '', '', readonly ? 'disabled' : '')}
+      ${button('trips', '我的行程', icon('list') + ' 我的行程', '', '', readonly ? 'disabled' : '')}
       ${button('new', '新建行程', icon('plus') + ' 新建行程', '', '', readonly ? 'disabled' : '')}
       ${button('undo', '撤回上次修改', icon('undo') + ' 撤销上一步', '', '', !historyStatus.canUndo || readonly ? 'disabled' : '')}
       ${button('redo', '重做上次撤销', icon('redo') + ' 重做上一步', '', '', !historyStatus.canRedo || readonly ? 'disabled' : '')}
@@ -1313,7 +1346,7 @@ function installApp() { if (installEvent) {
     installEvent.prompt();
     installEvent.userChoice.finally(() => { installEvent = null; });
     return;
-} const ios = /iPhone|iPad|iPod/.test(navigator.userAgent); modal('把慢行放到主屏幕', `<p>${ios ? '在 Safari 中打开此链接，点分享按钮，再选择“添加到主屏幕”。' : '打开浏览器菜单，选择“安装应用”或“添加到主屏幕”。若没有此项，可换用 Chrome 或系统浏览器。'}</p><p>安装后可从桌面图标进入；行程保存在此设备。离线仅查看已保存的行程，地图与外部数据需要网络。</p>`, `<button class="primary" data-action="close">知道了</button>`); }
+} const ios = /iPhone|iPad|iPod/.test(navigator.userAgent); modal('把慢行放到主屏幕', `<p>${ios ? '在 Safari 中打开此链接，点分享按钮，再选择“添加到主屏幕”。' : '打开浏览器菜单，选择“安装应用”或“添加到主屏幕”。若没有此项，可换用 Chrome 或系统浏览器。'}</p><p>安装后可从桌面图标进入。离线可查看已保存资料，联网后自动同步账号修改。</p>`, `<button class="primary" data-action="close">知道了</button>`); }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
 window.addEventListener('online', () => { routeRevision = ''; render(); });
 window.addEventListener('offline', render);
@@ -1411,7 +1444,7 @@ async function openNewTrip(next) {
     if (readonly)
         return;
     try {
-        historyStatus = await writeSavedTripCoordinated(localStorage, next, null);
+        historyStatus = await writeSavedTripCoordinated(tripStorage, next, null);
     }
     catch (error) {
         toast('创建未保存：' + error.message);
@@ -1434,7 +1467,7 @@ function displayLocalTrip(trip,scope) {
     entryMode = trip ? null : 'welcome';
     state = trip || createTrip({city:'成都', startDate:localToday(), endDate:localToday()});
     lastSavedVersion = trip?.version ?? null;
-    historyStatus = trip ? readHistoryStatus(localStorage, trip.id) : {canUndo:false, canRedo:false};
+    historyStatus = trip ? readHistoryStatus(tripStorage, trip.id) : {canUndo:false, canRedo:false};
     storageOK = true;
     openTripView();
     if(trip&&scope){
@@ -1451,9 +1484,9 @@ function tripList() {
     if (readonly) return;
     try {
         showTripLibrary({
-            storage: localStorage, currentId: () => state.id, modal, toast,
+            storage: tripStorage, account: !!accountSession.user, currentId: () => state.id, modal, toast,
             onRemoved(targets) {
-                if (targets.some(trip => trip.id === state.id)) displayLocalTrip(openLibrary(localStorage).state);
+                if (targets.some(trip => trip.id === state.id)) displayLocalTrip(openLibrary(tripStorage).state);
                 return !entryMode;
             },
         });
@@ -1462,9 +1495,9 @@ function tripList() {
 async function switchTrip(id,scope) {
     if (readonly) return false;
     try {
-        const next = readSavedTrip(localStorage, id);
-        if (!next) throw Error('未找到这份本机行程');
-        await writeSavedTripCoordinated(localStorage, next, next.version);
+        const next = readSavedTrip(tripStorage, id);
+        if (!next) throw Error('未找到这份行程');
+        await writeSavedTripCoordinated(tripStorage, next, next.version);
         displayLocalTrip(next,scope);return true;
     } catch (error) { toast(error.message);return false; }
 }

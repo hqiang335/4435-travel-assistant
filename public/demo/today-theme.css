@@ -1600,3 +1600,16 @@ body:has(.day-drop-hover) .sort-scope > .sort-source { opacity:.72; }
 .preference-feedback {margin:6px 0 0;font-size:.85rem;color:var(--primary)}
 @media(max-width:600px){.trip-dates-bar{flex-wrap:wrap}.trip-dates-bar .days{flex:1 1 48%}.trip-date-tools{flex-wrap:wrap;gap:4px}.trip-date-tools .date-edit{padding:0 6px;font-size:12px}}
 .chat-preference-note {display:block;margin-top:6px;line-height:1.4;color:var(--muted);font-size:.78rem}
+/* The identity control stays in the same place on the welcome screen and workspace. */
+.welcome-account-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.account-entry { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; gap:.4rem; min-height:36px; padding:.35rem .75rem; border:1px solid var(--line,#cfd7c9); border-radius:99px; color:var(--primary,#244b3c); background:transparent; font:inherit; font-size:.875rem; white-space:nowrap; cursor:pointer; }
+.account-entry:hover,.account-entry:focus-visible { background:var(--soft,#e8ede4); }
+.account-entry:not([data-sync="guest"])::before { content:""; width:.46rem; height:.46rem; border-radius:50%; background:#718573; }
+.account-entry[data-sync="synced"]::before { background:#28734c; }
+.account-entry:is([data-sync="error"],[data-sync="conflict"],[data-sync="offline"])::before { background:#a65c35; }
+.account-panel { display:grid; gap:1rem; }
+.account-panel p,.account-panel .field { margin:0; }
+.account-name { overflow-wrap:anywhere; font-size:1.1rem; }
+.account-actions { display:flex; gap:.625rem; align-items:center; flex-wrap:wrap; }
+.account-panel a.primary { text-align:center; text-decoration:none; }
+.account-status { color:var(--primary,#244b3c); }

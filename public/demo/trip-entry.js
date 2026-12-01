@@ -1,10 +1,10 @@
 import { createTrip, placeReference, validDate } from './trip.js';
 
 export const localToday = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());
-export function welcomeHTML(recovery = false) {
+export function welcomeHTML(recovery = false, accountButton = '') {
   const brand='<span class="welcome-brand"><img src="/favicon.svg" width="32" height="32" alt="">慢行</span>';
   if(recovery)return `<main class="trip-welcome recovery"><section>${brand}<h1>先找回你的行程</h1><p>本机资料暂时无法读取。你可以先下载备份，再重新读取。</p><div class="welcome-actions"><button class="primary" data-action="export-storage">下载原始备份</button><button class="secondary" data-action="reload">重新读取</button></div></section></main>`;
-  return `<main class="trip-welcome"><section class="welcome-copy">${brand}<h1>下一站，想去哪？</h1><div class="welcome-actions"><button class="primary" data-action="new">开始一份旅行 <span aria-hidden="true">↗</span></button><button class="text-btn" data-action="chat-archive" hidden>历史对话</button></div></section><div class="welcome-landscape" aria-hidden="true"></div></main>`;
+  return `<main class="trip-welcome"><section class="welcome-copy"><div class="welcome-account-bar">${brand}${accountButton}</div><h1>下一站，想去哪？</h1><div class="welcome-actions"><button class="primary" data-action="new">开始一份旅行 <span aria-hidden="true">↗</span></button><button class="text-btn" data-action="chat-archive" hidden>历史对话</button></div></section><div class="welcome-landscape" aria-hidden="true"></div></main>`;
 }
 
 export function convertSampleTrip(source, mappings, startDate) {

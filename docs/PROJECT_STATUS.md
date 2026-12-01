@@ -1,39 +1,13 @@
-# 项目现状 · 2026-11-15
+# 慢行 · 版本与验收索引
 
-当前产品说明、相对 11 月 13 日的变化和效果截图统一见[根目录 README](../README.md)；版本、测试与团队接续见[本次交付](RELEASE-2026-11-15.md)。本页替换此前“E02 尚未合入、E03 尚未实现”的过期状态。
+[产品入口、配置与工作原理](../README.md) · [线上演示站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [GitHub 构建与测试](https://github.com/hqiang335/4435-travel-assistant/actions/workflows/ci.yml)
 
-## 当前已经实现
+| 版本 | 能从这个版本查到什么 |
+| --- | --- |
+| [12 月 1 日最终整合](https://github.com/hqiang335/4435-travel-assistant/tree/release/2026-12-01-final) | 行程工作台、LangGraph 旅行助手和个人账号工作区。本地整库回归 626/626、两轮 Chrome 同步实测各 9/9，另验证本地 Worker 与 D1 数据读写。本地演示、线上数据范围与配置见[根 README](../README.md)。[账号同步验收](verification/account-sync-2026-12-01/README.md) · [账号与持久化规格](../openspec/changes/account-workspace-sync/specs/account-workspace/spec.md) |
+| 12 月 1 日 · 4196 课堂快照 | LangChain 和 LangGraph 接管旅行问答与排程。对照 4176 运行自动化、固定回包、三城真实问答、浏览器接受与撤回。该快照仍由当前浏览器保存个人数据。[快照分支](https://github.com/hqiang335/4435-travel-assistant/tree/snapshot/2026-12-01-langgraph-4196) · [图与验收报告](verification/langgraph-runtime-2026-12-01/README.md) |
+| 12 月 1 日 · 4176 基线 | 按结果区分攻略与改程，支持长辈同行组合请求和每日出发时间调整，接入逐小时天气、预算和地图行程栏。[固定版本](https://github.com/hqiang335/4435-travel-assistant/tree/manxing-4176-2026-12-01) · [问答与行程](verification/turn-outcomes-2026-12-01/README.md) · [站点、天气、费用](verification/trip-field-tools-2026-12-01/README.md) |
+| 11 月 29–30 日 | 景区玩法和票务咨询、餐宿备选、真实分店的地图定位与逐段交通。[景区问答](verification/dialogue-quality-v1/visitor-guide-nov29/README.md) · [餐宿推荐](verification/venue-recommendations-2026-11-30/README.md) |
+| 11 月 13–18 日 | 高德地点与路线、记账、行程修改、工作台和供应商查证逐步发布。各记录注明当时的 Sites 版本与检验范围。[11 月 13 日](RELEASE-2026-11-13.md) · [11 月 15 日](RELEASE-2026-11-15.md) · [11 月 18 日](RELEASE-2026-11-18.md) |
 
-- 城市、日期、人数、1–14 天、首末日半天、本机多行程保存、旧数据迁移、导出与只读快照。
-- 高德真实地点搜索／详情、照片、地图、步行／公交地铁／驾车路线；手动增删、排序、跨天移动、起止编辑、预约与已完成保护。
-- 地点实付记账、同行分摊、个人预算；保留旧账目，未知金额不当作零。
-- E02 地点问答与 E03 按需协调／研究／规划／审查。AI 调整已有某天行程，先预览，用户确认后保存与读回；版本、幂等、偏好变更和最近一次撤回保护。
-- 景区／园内活动层级、真实成都两日模板、桌面与手机工作台、助手拖动、历史／草稿／阅读位置恢复、显式偏好纠正和忘记。
-- 美团／飞猪真实后端接入，按问题选源并补 Search／Fetch；来源、平台原文、实体／日期支持片段与按需审校。
-- 地图点选保持视野、详情缓存／合并／优先队列和过期结果保护；每日结束时间默认可空，可设置、清除、刷新和撤回。
-- 简单问答快速分流、同条件原始证据短时复用、纯精简追问免检索；安全正文渐进显示、结构化排版、引用定位、取消与中断后的恢复。
-
-## 版本与证据
-
-- **11 月 13 日基线**：GitHub `f02c60e` / Sites v6，见[历史整合记录](RELEASE-2026-11-13.md)。已有记账、真实路线等不重复记作新增。
-- **E02／E03**：PR #45 已合入主分支；[实现说明](architecture/E03-IMPLEMENTED.md)与 `verification/e03/` 保存规划、接受、刷新、撤回和偏好验收。
-- **本轮整合**：PR #46 汇总其后的工作台、真实模板、供应商、质量、地图／时间与响应优化，以及 README 交接。
-- **线上版本**：原网址 Sites v25，发布源码 `fde516f20d276df6012e273bf5e1b1fd6a101892`。当前应用运行逻辑与此源码一致；114 个文件中 113 个逐字节相同，1 个仅去除行尾空格，详见交付记录。GitHub commit 与 Sites 源码 commit 属于不同仓库。
-- **队友 PR #44**：暂不合并，其新增能力不计入当前主线交付。
-
-最近完整 Node 回归 282 项通过；最终 7 组受控流式 UI 和 3 题真实线上 UI 通过。线上性能对照每类 3 次，新版 20/21 返回答案、1 次传输中断，不能声称零失败。GitHub Actions 的当前结论以 PR 检查为准，不把本机通过写作远端 CI 通过。
-
-## 保持未完成的范围
-
-- E04 酒店选择、真实天气、完整多日 AI 初始规划、账户／D1 云端持久化和跨设备同步。
-- 实时库存／下单、可靠原始评论、分店当前菜单及官方预约规则的完整覆盖。
-- `supplier-first-integration` 的质量任务 **4.3 仍未完成**：品牌／分店归属、硬忌口／口味推理、重复表达仍有反例。引用格式正确、模型调用成功都不能代替事实质量验收。
-- 真正手机硬件、iOS 键盘与地址栏、原生高德 App 调起的完整验证。浏览器视口或模拟键盘检查只覆盖相应测试条件。
-
-行程与会话仍保存在当前浏览器、当前网址。不要为更新版本清空网站数据。本机、原 Sites 站点和队友自己的站点分别保存记录，也分别发布；GitHub 合并不会自动更新任何站点。
-
-## 接续入口
-
-先读 README、对应 Issue／Notion 和真实代码，再看适用 OpenSpec。历史 Schedule 与中期研究用于理解背景，不能替代当前完成状态。开发按 [AGENTS.md](../AGENTS.md) 与[协作流程](planning/COLLABORATION.md)执行；验收区分本地、回放、真实接口与正式发布。
-
-历史范围可查[手机布局交接](MOBILE-TODAY-HANDOFF.md)、[第一包](PACKAGE1-HANDOFF.md)、[第二包](PACKAGE2-HANDOFF.md)、[E02](E02-HANDOFF.md)、[11 月 13 日发布](RELEASE-2026-11-13.md)；这些文档的“尚未接通／未发布”只表示其记录当时的状态。
+复验具体能力时，请对照记录里的源版本、运行环境、真实接口或固定回包。做新的行程改动要验证接受前后的版本、地图与列表、刷新后的读回及撤回结果。[项目开发约定](../AGENTS.md) · [团队执行清单](https://app.notion.com/p/4179b3ed3a15814886b1d9070805ad13)

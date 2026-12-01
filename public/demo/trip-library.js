@@ -22,7 +22,7 @@ function tripLabel(trip) {
   return {title, date: location + date};
 }
 
-export function showTripLibrary({storage, currentId, modal, onRemoved, toast}) {
+export function showTripLibrary({storage, account=false, currentId, modal, onRemoved, toast}) {
   const dialog = document.querySelector('#modal');
   let trips, managing = false, scroll = 0;
   const selected = new Set();
@@ -97,7 +97,7 @@ export function showTripLibrary({storage, currentId, modal, onRemoved, toast}) {
       return '<li><strong>' + esc(title) + '</strong><span>' + esc(date) + '</span></li>';
     }).join('');
     modal(targets.length === 1 ? '删除这份行程？' : '删除这 ' + targets.length + ' 份行程？',
-      '<ul class="library-confirm-list">' + names + '</ul><p class="small muted">这些行程的安排、收藏和账目将从此浏览器删除。</p>',
+      '<ul class="library-confirm-list">' + names + '</ul><p class="small muted">这些行程的安排、收藏和账目将从' + (account?'账号及其同步设备':'此浏览器') + '删除。</p>',
       '<button class="secondary" data-library-cancel>取消</button><button class="library-destructive" data-confirm-delete>确认删除</button>');
     const cancel = dialog.querySelector('[data-library-cancel]');
     cancel.focus({preventScroll:true});

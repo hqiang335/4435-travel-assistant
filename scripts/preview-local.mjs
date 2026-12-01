@@ -1,4 +1,7 @@
 import { handleWeatherRequest } from '../lib/weather-service.mjs';
+import { handleAccountRequest, WORKSPACE_BODY_LIMIT } from '../lib/account-workspace.mjs';
+import { openAccountDatabase } from './local-account-db.mjs';
+import { localAccountAuth } from './local-account-auth.mjs';
 import { handleLocationRequest } from '../lib/location-service.mjs';
 import http from 'node:http';
 import { Readable } from 'node:stream';
@@ -12,11 +15,7 @@ import { handleRouteRequest } from '../lib/route-service.mjs';
 import { handlePlaceAssistantRequest } from '../lib/place-assistant.mjs';
 import { handleTravelAssistantRequest } from '../lib/travel-assistant.mjs';
 try {
- for (const line of (await readFile(new URL('../.env.local', import.meta.url), 'utf8')).split('\n')) {
-  if (!line.trim() || line.trim().startsWith('#')) continue;
-  const i = line.indexOf('=');
-  if (i > 0) process.env[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^['"]|['"]$/g, '');
- }
+ process.loadEnvFile(new URL('../.env.local', import.meta.url));
 } catch (error) { if (error.code !== 'ENOENT') throw error; }
 // Reuse the pinned, authenticated official CLI bridge on loopback when a
 // standalone preview has supplier credentials but no external bridge URL.
@@ -44,6 +43,7 @@ async function readLocalCalendar(task,options){
   return publicCalendarReader(await calendarBrowser)(task,options);
 }
 const assistantOptions=process.env.PLAYWRIGHT_MODULE_PATH?{readTicketCalendar:readLocalCalendar}:{};
+const accountDb = openAccountDatabase();
 const root = resolve('public');
 const revision = (() => { try { return execFileSync('git', ['rev-parse', '--short', 'HEAD'], {encoding:'utf8'}).trim(); } catch { return 'unversioned'; } })();
 const html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#244b3c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>慢行 · 旅行工作台</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/icon-192.png"><link rel="stylesheet" href="/demo/style.css"></head><body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="modal"></dialog><script type="module" src="/demo/app.js"></script></body></html>';
@@ -52,11 +52,13 @@ http.createServer(async (req, res) => {
  try {
   const url = new URL(req.url, `http://${req.headers.host || `127.0.0.1:${port}`}`);
   const chunks = []; let size = 0;
-  if (req.method !== 'GET' && req.method !== 'HEAD') for await (const chunk of req) { size += chunk.length; if (size > 128000) { res.writeHead(413); res.end('Request too large'); return; } chunks.push(chunk); }
+  const limit = url.pathname === '/api/account/workspace' ? WORKSPACE_BODY_LIMIT : 128000;
+  if (req.method !== 'GET' && req.method !== 'HEAD') for await (const chunk of req) { size += chunk.length; if (size > limit) { res.writeHead(413); res.end('Request too large'); return; } chunks.push(chunk); }
   const controller = new AbortController();
   res.once('close', () => { if (!res.writableEnded) controller.abort(); });
   const request = new Request(url, { signal: controller.signal, method: req.method, headers: req.headers, ...(chunks.length ? { body: Buffer.concat(chunks) } : {}) });
-  const apiResponse = (url.pathname === '/api/location/convert' ? await handleLocationRequest(request, process.env) : null) || await handleWeatherRequest(request, process.env) || await handleTravelAssistantRequest(request, process.env,assistantOptions) || await handlePlaceAssistantRequest(request, process.env) || await handleRouteRequest(request, process.env) || await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
+  const account = await handleAccountRequest(request, accountDb, localAccountAuth(req.socket.remoteAddress));
+  const apiResponse = account || (url.pathname === '/api/location/convert' ? await handleLocationRequest(request, process.env) : null) || await handleWeatherRequest(request, process.env) || await handleTravelAssistantRequest(request, process.env,assistantOptions) || await handlePlaceAssistantRequest(request, process.env) || await handleRouteRequest(request, process.env) || await handlePlaceRequest(request, process.env) || await handleMapRequest(request, process.env);
   if (apiResponse) { res.writeHead(apiResponse.status, Object.fromEntries(apiResponse.headers)); if (apiResponse.body) Readable.fromWeb(apiResponse.body).on('error', () => res.destroy()).pipe(res); else res.end(); return; }
   if (url.pathname === '/') { res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' }); res.end(html); return; }
   const path = resolve(root, '.' + decodeURIComponent(url.pathname));

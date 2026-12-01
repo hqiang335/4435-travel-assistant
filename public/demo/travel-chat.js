@@ -3,6 +3,7 @@ import {icon} from './mobile-ui.js';
 import {isDesktop, panelMotion, installDraggableLauncher, installChatResize} from './ui-interactions.js';
 import {newId} from './id.js';
 import {threadsFor,newThread,updateThread,migrateOldThreads,memoryContext,deleteThread,conversationIndex} from './assistant-memory.js';
+import {scopedKey,workspaceAccount} from './workspace-context.js';
 import {historyListHTML} from './chat-history.js';
 import {discussionChoices,discussionLabel,discussionOptions,resolveDiscussion,sameDiscussion} from './assistant-scope.js';
 import {renderBlocks,revealSourceRecord,escapeHTML as e} from './assistant-blocks.js';
@@ -19,6 +20,7 @@ export function installTravelAssistant(hooks) {
   let drawer=null,thread=null,context=null,busy=false,controller=null,progress=[],error='',historyOpen=false,historyEntries=[],scroll=0,draftTimer=null,expiryTimer=null;
   let resizeChat=null;
   let navigating=false,saving=false,navigationVersion=0;
+  const changedThreads=new Set();
   const save=async change=>{
     const id=thread.id;
     const stored=await updateThread(id,t=>{if(!t)throw Error('对话已失效');change(t);t.updated=Date.now();return t;});
@@ -28,7 +30,7 @@ export function installTravelAssistant(hooks) {
   const launcher=installDraggableLauncher(bubble);
   // A synchronous tab-local copy closes the debounce/unload window. IndexedDB
   // remains the durable conversation store; the copy is cleared when sent.
-  const draftKey=id=>'manxing-assistant-draft:'+id;
+  const draftKey=id=>scopedKey(workspaceAccount(),'manxing-assistant-draft:'+id);
   function stashDraft(id,value){try{sessionStorage.setItem(draftKey(id),value);}catch{/* IndexedDB still saves the conversation. */}}
   function restoredDraft(t){try{return sessionStorage.getItem(draftKey(t.id))??t.draft;}catch{return t.draft;}}
   function saveView(){
@@ -47,6 +49,7 @@ export function installTravelAssistant(hooks) {
     }
     const input=drawer.querySelector('[name=question]');
     if(input)input.readOnly=navigating||saving;
+    if(changedThreads.size&&!busy&&!navigating&&!saving)queueMicrotask(()=>void refreshSyncedThreads([]));
   }
 
   function refresh(){
@@ -142,7 +145,7 @@ export function installTravelAssistant(hooks) {
         const next=t||target;
         next.scope=resolveDiscussion(next.scope,choices);
         next.tripTitle=fresh.trip.title;next.tripDate=fresh.trip.days[0]?.date;
-        next.draft=restoredDraft(next);next.updated=Date.now();return next;
+        next.draft=restoredDraft(next);if(!t||!workspaceAccount())next.updated=Date.now();return next;
       });
       if(version!==navigationVersion||hooks.getContext()?.trip.id!==fresh.trip.id)return;
       const changed=thread?.id!==stored.id;
@@ -201,6 +204,24 @@ export function installTravelAssistant(hooks) {
     if(!latest||thread.id!==id)return;
     thread=latest;scroll=drawer.querySelector('.chat-scroll')?.scrollTop||0;
     if(!busy)render();
+  }
+  async function refreshSyncedThreads(keys){
+    if(!drawer)return;
+    for(const key of keys)changedThreads.add(key);
+    if(busy||navigating||saving||!changedThreads.size)return;
+    const touchesCurrent=changedThreads.has('thread:'+thread.id);
+    changedThreads.clear();
+    if(historyOpen){await refreshHistory();return;}
+    if(!touchesCurrent)return;
+    const id=thread.id,version=navigationVersion,latest=await updateThread(id,t=>t);
+    if(!drawer||thread.id!==id||version!==navigationVersion)return;
+    if(!latest){await close();hooks.toast('这段对话已在另一台设备删除');return;}
+    const input=drawer.querySelector('[name=question]'),editing=input===document.activeElement;
+    const selection=editing?[input.selectionStart,input.selectionEnd]:null;
+    latest.draft=input?.value??latest.draft;
+    scroll=drawer.querySelector('.chat-scroll')?.scrollTop||0;
+    thread=latest;render();
+    if(editing){const next=drawer.querySelector('[name=question]');next?.focus({preventScroll:true});next?.setSelectionRange(...selection);}
   }
   async function capturePreferences(message,runId,threadId,fresh){
     const revision=thread.memory.revision;
@@ -278,8 +299,9 @@ export function installTravelAssistant(hooks) {
       const memory=memoryContext(thread),sentRevision=memory.revision;
       // The fresh official trip always replaces any old conversation summary.
       const previous=thread.messages.slice(thread.memory.context_reset_index||0).reverse().find(m=>m.role==='assistant'&&m.task);
-      const previousPlaces=(thread.messages.slice(thread.memory.context_reset_index||0).findLast(m=>m.blocks?.some(b=>b.type==='places'))?.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
       const conversation=thread.conversation_state;
+      const lastPlaces=(thread.messages.slice(thread.memory.context_reset_index||0).findLast(m=>m.blocks?.some(b=>b.type==='places'))?.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
+      const previousPlaces=lastPlaces.length?lastPlaces:(conversation?.entities||[]);
       const basisId=conversation?.draft?.basis_id||(conversation?.pending?.status==='preview'&&conversation.pending.operation!=='local'&&conversation.pending.proposal_id);
       const basis=basisId?(thread.messages.findLast(m=>m.planning_basis?.id===basisId)?.planning_basis||thread.messages.flatMap(m=>m.blocks||[]).find(b=>b.proposal?.id===basisId)?.proposal):undefined;
       const payload={question:q,trip:fresh.trip,day:scope.day||fresh.day,scope,memory,conversation_id:thread.id,conversation_protocol:1,conversation_state:conversation,preview_basis:basis,evidence_session:thread.evidence_session,previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra};
@@ -502,5 +524,5 @@ export function installTravelAssistant(hooks) {
     const active=hooks.getContext();
     if(active)void open(thread?.scope.type==='day'&&context?.trip.id===active.trip.id&&context.day!==active.day?{type:'day',day:active.day}:undefined);
   };refresh();
-  return {open,close,refresh,reloadPreferences};
+  return {open,close,refresh,reloadPreferences,refreshSyncedThreads};
 }

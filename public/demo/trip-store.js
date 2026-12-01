@@ -38,6 +38,40 @@ export function openLibrary(storage) {
 export function readSavedTrip(storage, id) { const lib = read(storage); return lib.trips[id] ? clone(lib.trips[id]) : null; }
 export function listSavedTrips(storage) { return Object.values(read(storage).trips).map(clone); }
 
+// The active tab selection stays on this device. A saved itinerary and the
+// undo/redo history that describes this version travel as one document.
+function tripDocument(lib,id) {
+  const trip=lib.trips[id];
+  if(!trip)return null;
+  const history=lib.histories?.[id],undo=lib.undos[id];
+  return {trip,...(history?.expected===trip.version?{history}:{}),...(undo?.expected===trip.version?{undo}:{})};
+}
+export function tripDocuments(storage) {
+  openLibrary(storage);
+  const lib=read(storage);
+  return Object.fromEntries(Object.keys(lib.trips).map(id=>['trip:'+id,tripDocument(lib,id)]));
+}
+export function applySyncedTrips(storage,changes,expected,equal) {
+  return withLibraryLock(()=>{
+    const lib=read(storage),applied=[],skipped=[];
+    for(const [key,doc] of Object.entries(changes)) {
+      const id=key.slice(5),current=tripDocument(lib,id);
+      if(equal(current,doc))continue;
+      if(!equal(current,expected[key]??null)){skipped.push(key);continue;}
+      if(doc && (doc.trip.id!==id||!isTrip(doc.trip)))throw Error('云端行程字段无效');
+      if(doc)lib.trips[id]=doc.trip;else delete lib.trips[id];
+      if(doc?.history)(lib.histories??={})[id]=doc.history;else if(lib.histories)delete lib.histories[id];
+      if(doc?.undo)lib.undos[id]=doc.undo;else delete lib.undos[id];
+      applied.push(key);
+    }
+    if(applied.length){
+      if(!Object.hasOwn(lib.trips,lib.active_id))lib.active_id=Object.keys(lib.trips).at(-1)??null;
+      storage.setItem(LIBRARY_KEY,JSON.stringify(lib));
+    }
+    return {applied,skipped};
+  });
+}
+
 // Keep only changed trip fields. Active proposals travel with the itinerary
 // they describe; the increasing revision prevents a stale proposal replay.
 function stepBetween(from, to) {

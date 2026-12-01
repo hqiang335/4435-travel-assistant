@@ -1,0 +1,135 @@
+import {esc} from './ui-controls.js';
+
+const identityKey = 'manxing-last-account-v1';
+const empty = {mode: 'unavailable', user: null};
+
+function remember(session) {
+  try {
+    if (session.user) localStorage.setItem(identityKey, JSON.stringify({mode: session.mode, user: session.user}));
+    else localStorage.removeItem(identityKey);
+  } catch { /* Guest access also works with blocked browser storage. */ }
+}
+function cached() {
+  try { return JSON.parse(localStorage.getItem(identityKey)); } catch { return null; }
+}
+
+export async function loadAccountSession() {
+  try {
+    const response = await fetch('/api/account/session', {credentials:'same-origin', cache:'no-store', signal:AbortSignal.timeout(4500)});
+    if (!response.ok) throw Error();
+    const session = await response.json();
+    if (!['local','sites'].includes(session.mode)) throw Error();
+    remember(session);
+    return session;
+  } catch {
+    const last = cached();
+    return {...(last?.user?.id ? last : empty), disconnected:true};
+  }
+}
+
+export function watchAccount(session, onChanged) {
+  window.addEventListener('storage', event => {
+    if (event.key !== identityKey || (cached()?.user?.id || null) === (session.user?.id || null)) return;
+    onChanged();
+  });
+  let checking = false;
+  async function recheck() {
+    if (checking || !navigator.onLine || document.hidden) return;
+    checking = true;
+    try {
+      const next = await loadAccountSession();
+      if (!next.disconnected && (next.mode !== session.mode || next.user?.id !== session.user?.id || session.disconnected)) onChanged();
+    } finally { checking = false; }
+  }
+  window.addEventListener('focus', recheck);
+  window.addEventListener('online', recheck);
+  document.addEventListener('visibilitychange', recheck);
+}
+
+export function accountControls(session, workspace, {modal, toast}) {
+  const visitor = !session.user;
+  const statusText = () => session.disconnected && !workspace.status?.message ? '等待联网' : workspace.status?.message || '正在同步';
+  const button = '<button type="button" class="account-entry" data-account-open></button>';
+  function update() {
+    for (const el of document.querySelectorAll('[data-account-open]')) {
+      el.textContent = visitor ? '登录' : '我的账号';
+      el.title = visitor ? '登录并同步行程' : statusText();
+      el.setAttribute('aria-label', visitor ? '登录账号' : '我的账号，' + statusText());
+      el.dataset.sync = visitor ? 'guest' : workspace.status?.state || 'pending';
+    }
+    for (const el of document.querySelectorAll('[data-account-status]')) el.textContent = statusText();
+    for (const el of document.querySelectorAll('[data-account-ack]')) el.hidden = workspace.status?.state !== 'conflict';
+    const dot = document.querySelector('.save-dot');
+    if (!visitor && dot && !dot.classList.contains('failed')) dot.title = statusText();
+  }
+  function show(mode='login') {
+    if (!visitor) {
+      const logout = session.mode === 'sites' ? '<a class="text-btn" target="_top" data-account-logout href="/signout-with-chatgpt?return_to=%2F">退出登录</a>'
+        : '<button type="button" class="text-btn" data-account-logout>退出登录</button>';
+      modal('我的账号', '<div class="account-panel"><strong class="account-name">' + esc(session.user.name) + '</strong><p class="account-status" data-account-status role="status"></p><button type="button" class="text-btn" data-account-ack hidden>已查看副本</button><div class="account-actions"><button type="button" class="secondary" data-account-import>带入本机游客数据</button>' + logout + '</div><p class="small muted">带入本机游客的行程、对话和偏好。游客原件会保留。</p></div>');
+      update();
+      return;
+    }
+    if (session.mode === 'sites') {
+      modal('登录慢行', '<div class="account-panel"><p>登录后，可以在另一台设备上继续行程和对话。</p><a class="primary" target="_top" href="/signin-with-chatgpt?return_to=%2F">使用 ChatGPT 登录</a></div>');
+      return;
+    }
+    if (session.mode !== 'local') {
+      modal('账号连接', '<div class="account-panel"><p>暂时无法连接账号服务。恢复连接后可以登录。</p><button class="secondary" data-account-retry>重试连接</button></div>');
+      return;
+    }
+    const creating = mode === 'register';
+    modal(creating ? '创建本地账号' : '登录本地演示', '<form class="account-panel" id="account-form" data-mode="' + mode + '"><label class="field">用户名<input name="username" required minlength="3" maxlength="40" autocapitalize="none" autocomplete="username"></label><label class="field">密码<input type="password" name="password" required minlength="10" maxlength="128" autocomplete="' + (creating?'new-password':'current-password') + '"></label>' + (creating?'<p class="small muted">用户名 3–40 位，密码至少 10 位。</p>':'') + '<div class="account-actions"><button type="submit" class="primary">' + (creating?'创建账号':'登录') + '</button><button type="button" class="text-btn" data-account-mode="' + (creating?'login':'register') + '">' + (creating?'已有账号，去登录':'创建账号') + '</button></div></form>');
+  }
+  async function post(route, body) {
+    const result = await fetch('/api/account/' + route, {method:'POST', credentials:'same-origin', cache:'no-store',
+      headers:{'Content-Type':'application/json'}, body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+    const data = await result.json();
+    if (!result.ok) throw Error(data.error || '账号服务暂时不可用');
+    return data;
+  }
+  function feedback(text) {
+    const element = document.querySelector('#modal .form-feedback');
+    if (element) element.textContent = text;
+    else toast(text);
+  }
+  document.addEventListener('submit', async e => {
+    const form = e.target;
+    if (form.id !== 'account-form') return;
+    e.preventDefault();
+    const submit = form.querySelector('[type=submit]');
+    if (submit.disabled) return;
+    submit.disabled = true;
+    try {
+      const data = await post(form.dataset.mode, Object.fromEntries(new FormData(form)));
+      remember(data);
+      location.reload();
+    } catch (error) { feedback(error.message); submit.disabled = false; }
+  });
+  document.addEventListener('click', async e => {
+    const el = e.target.closest('[data-account-open],[data-account-mode],[data-account-import],[data-account-logout],[data-account-retry],[data-account-ack]');
+    if (!el) return;
+    if (el.hasAttribute('data-account-open')) { show(); return; }
+    if (el.dataset.accountMode) { show(el.dataset.accountMode); return; }
+    if (el.hasAttribute('data-account-retry')) { location.reload(); return; }
+    e.preventDefault();
+    if (el.getAttribute('aria-busy')==='true') return;
+    el.setAttribute('aria-busy','true');
+    try {
+      if (el.hasAttribute('data-account-ack')) {
+        await workspace.acknowledgeConflicts(); update(); return;
+      }
+      if (el.hasAttribute('data-account-import')) {
+        const result = await workspace.importGuest();
+        if (result?.ok === false) throw Error(result.message);
+        toast(result.count ? '已带入 ' + result.count + ' 份游客资料' : '游客资料已经带入，暂无新内容'); update(); return;
+      }
+      await workspace.sync(); // Pending data stays in its owner's local partition even if this final attempt fails.
+      if (session.mode === 'sites') { window.top.location.href = el.href; return; }
+      await post('logout',{});
+      remember(empty); location.reload();
+    } catch (error) { feedback(error.message || '连接失败，请重试'); }
+    finally { el.removeAttribute('aria-busy'); }
+  });
+  return {button, update, show};
+}

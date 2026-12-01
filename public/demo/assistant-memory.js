@@ -1,20 +1,21 @@
 import {newId} from './id.js';
 import {effectivePreferences,preferenceScope,preferenceText,retirePreference,writePreference} from './preference-records.js';
+import {notifyWorkspaceWrite,scopedKey,workspaceAccount} from './workspace-context.js';
 const DB='manxing-assistant-v1', STORE='threads', PROFILE='__preference_profile__';
-let opening;
-export function database() {
-  if(!opening) opening=new Promise((resolve,reject)=>{
-    const req=indexedDB.open(DB,1);
+const connections=new Map();
+export function database(account=workspaceAccount()) {
+  if(!connections.has(account)) connections.set(account,new Promise((resolve,reject)=>{
+    const req=indexedDB.open(scopedKey(account,DB),1);
     req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});
     req.onsuccess=async()=>{
       const db=req.result;
-      db.onversionchange=()=>{db.close();opening=null;};
+      db.onversionchange=()=>{db.close();connections.delete(account);};
       try{await upgradePreferenceProfile(db);resolve(db);}
-      catch{db.close();opening=null;reject(Error('偏好读取失败，请重新打开后再试'));}
+      catch{db.close();connections.delete(account);reject(Error('偏好读取失败，请重新打开后再试'));}
     };
-    req.onerror=()=>{opening=null;reject(Error('对话未能保存，请检查浏览器存储空间'));};
-  });
-  return opening;
+    req.onerror=()=>{connections.delete(account);reject(Error('对话未能保存，请检查浏览器存储空间'));};
+  }));
+  return connections.get(account);
 }
 function upgradePreferenceProfile(db){
   return new Promise((resolve,reject)=>{
@@ -44,8 +45,8 @@ function upgradePreferenceProfile(db){
     tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error);
   });
 }
-export async function updateThread(id,change) {
-  const db=await database();
+export async function updateThread(id,change,account=workspaceAccount()) {
+  const db=await database(account);
   return new Promise((resolve,reject)=>{
     const tx=db.transaction(STORE,'readwrite'), store=tx.objectStore(STORE);let result;
     const request=store.get(id);
@@ -63,7 +64,7 @@ export async function updateThread(id,change) {
         store.put(profile);
       }catch(e){reject(e);tx.abort();}};
     };
-    tx.oncomplete=()=>resolve(result);
+    tx.oncomplete=()=>{notifyWorkspaceWrite(account);resolve(result);};
     tx.onerror=()=>reject(Error('对话未保存，原有记录仍保留'));
     tx.onabort=()=>reject(Error('对话保存中断，原有记录仍保留'));
   });
@@ -160,7 +161,7 @@ function forEditor(item,trip,scope){
 // No conversation is needed to create, read or edit the profile.
 export async function preferenceSettings(trip,scope,edit){
   if(!['global','trip'].includes(scope)||scope==='trip'&&!trip?.id)throw Error('请打开要设置的旅行');
-  const db=await database();
+  const account=workspaceAccount(),db=await database(account);
   return new Promise((resolve,reject)=>{
     const tx=db.transaction(STORE,edit?'readwrite':'readonly'),store=tx.objectStore(STORE);
     const request=store.get(PROFILE);let rows;
@@ -185,7 +186,7 @@ export async function preferenceSettings(trip,scope,edit){
       }
       rows=profile.items.filter(i=>forEditor(i,trip,scope)).map(i=>({...i,text:preferenceText(i)}));
     }catch(error){reject(error);tx.abort();}};
-    tx.oncomplete=()=>resolve(rows);
+    tx.oncomplete=()=>{if(edit)notifyWorkspaceWrite(account);resolve(rows);};
     tx.onabort=tx.onerror=()=>reject(Error('偏好未能保存，请检查浏览器存储空间'));
   });
 }
@@ -207,14 +208,15 @@ export function memoryContext(thread) {
     history:recent.filter(m=>!forgotten.has(m.id)).slice(-12).map(m=>({role:m.role,content:m.content.slice(0,2000),scope:m.scope}))};
 }
 export async function deleteThread(id) {
-  const db=await database();
+  const account=workspaceAccount(),db=await database(account);
   return new Promise((resolve,reject)=>{
     const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);
     if(id.startsWith('legacy-'))store.put({id,removedLegacy:true});else store.delete(id);
-    tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(Error('对话未能删除'));
+    tx.oncomplete=()=>{notifyWorkspaceWrite(account);resolve();};tx.onerror=tx.onabort=()=>reject(Error('对话未能删除'));
   });
 }
-export async function migrateOldThreads(storage=localStorage) {
+export async function migrateOldThreads(storage=localStorage,account=workspaceAccount()) {
+  if(account)return;
   let old;try{old=JSON.parse(storage.getItem('manxing-place-conversations-v1')||'[]');}catch{return;}
   if(!Array.isArray(old))return;
   for(const item of old.filter(t=>t?.id&&t.trip&&Array.isArray(t.messages))) {
@@ -222,6 +224,6 @@ export async function migrateOldThreads(storage=localStorage) {
       id:'legacy-'+item.id,tripId:item.trip,city:item.city,title:item.title||item.place?.name||'地点对话',
       scope:{type:'place',place_id:item.place?.id,name:item.place?.name},messages:item.messages.map((m,i)=>({...m,id:'legacy-'+item.id+'-'+i})),events:[],draft:'',updated:0,
       memory:{revision:0,items:[],tombstones:[]},status:'idle',migrated_from:item.id,
-    });
+    },null);
   }
 }
