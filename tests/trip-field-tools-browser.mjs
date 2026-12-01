@@ -90,8 +90,9 @@ try{
   assert.match(await p.locator('#weather-panel').innerText(),/多云/);
   await shot(p,'desktop-hourly-weather');
   await p.locator('#weather-panel [data-action=weather-day][data-id="2"]').click();
-  await action(p,'weather-browse').click();
-  await p.waitForFunction(()=>document.querySelector('.weather-range')?.textContent.includes(document.querySelector('#weather-panel .weather-days .active')?.textContent.replace('.','-')));
+  await p.waitForFunction(date=>document.querySelector('#weather-panel .weather-hours')?.dataset.date===date,dates[1]);
+  assert.ok(await p.locator('#weather-panel .weather-hour').count()>0);
+  assert.equal(await p.locator('#weather-panel .is-planned').count(),0);
   await action(p,'weather-close').click();
   await nav(p,'cost').click();await action(p,'budget').click();
   await p.locator('[name=budget]').fill('2000');await p.locator('[name=mealBudget]').fill('80');

@@ -1,7 +1,16 @@
-const esc = x => String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+import { esc, icon } from './ui-controls.js';
 const minute = t => { const d=new Date(t);return d.getUTCHours()*60+d.getUTCMinutes()+480; };
-export function relevantHours(hours,rows) {
-  return hours.filter(h=>rows.some(r=>r.start!=null && r.end!=null && ((minute(h.time)%1440)>=Math.floor(r.start/60)*60 && (minute(h.time)%1440)<Math.ceil(r.end/60)*60)));
+function itineraryHours(rows) {
+  const starts = new Set();
+  for (const {start, end} of rows) {
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) continue;
+    for (let h = Math.max(0, Math.floor(start / 60) * 60); h < Math.min(end, 1440); h += 60) starts.add(h);
+  }
+  return starts;
+}
+export function relevantHours(hours, rows) {
+  const starts = itineraryHours(rows);
+  return hours.filter(h => starts.has(minute(h.time) % 1440));
 }
 export function weatherGlyph(hour) {
   const code=Number(hour?.code);
@@ -13,28 +22,19 @@ export function weatherGlyph(hour) {
   if(code===900||code===901)return '🌡️';
   return [101,102,103,104,151,152,153,154].includes(code)?'☁️':'◌';
 }
-export function weatherModel(state,day,selected,place,preference='') {
-  const rows=state.rows, groups=new Map();
-  for(const row of rows) {
-    const p=place(row.place), district=p?.district||'', key=district?'district:'+district:'city';
-    if(!groups.has(key)) groups.set(key,{key,title:district||'城市参考',district,rows:[]});
-    groups.get(key).rows.push(row);
+export function weatherModel({city, days, rows}, day, selected, place, preference = '') {
+  const districts = new Map();
+  for (const row of rows) {
+    const name = place(row.place)?.district;
+    const district = typeof name === 'string' ? name.trim() : '';
+    if (!district) continue;
+    if (!districts.has(district)) districts.set(district, {key:'district:' + district, title:district, district, rows:[]});
+    districts.get(district).rows.push(row);
   }
-  if(!groups.size) groups.set('city',{key:'city',title:'城市参考',district:'',rows:[]});
-  const options=[...groups.values()];
-  const pointGroups=new Map();
-  for(const row of rows) {
-    const p=place(row.place);
-    if(p?.providerId) {
-      if(!pointGroups.has(p.providerId))pointGroups.set(p.providerId,{key:'place:'+p.providerId,title:p.name+' · 地点天气',place_id:p.providerId,rows:[]});
-      pointGroups.get(p.providerId).rows.push(row);
-    }
-  }
-  options.push(...pointGroups.values());
-  const picked=rows.find(r=>r.id===selected), district=picked&&place(picked.place)?.district;
-  const target=options.find(t=>t.key===preference)||options.find(t=>t.key===(district?'district:'+district:'city'))||options[0];
-  return {city:state.city,date:state.days.find(d=>d.day===day).date,days:state.days,day,options,target,focusRow:target.rows.find(r=>r.id===selected)||target.rows[0],
-    input:{city:state.city,date:state.days.find(d=>d.day===day).date,...(target.place_id?{place_id:target.place_id}:target.district?{district:target.district}:{})}};
+  const options = districts.size ? [...districts.values()] : [{key:'city', title:city, rows}];
+  const target = options.find(t => t.key === preference) || options.find(t => t.rows.some(r => r.id === selected)) || options[0];
+  const date = days.find(d => d.day === day).date;
+  return {city, date, days, day, options, target, input:{city, date, ...(target.district && {district:target.district})}};
 }
 export function createWeatherClient({fetcher=fetch,now=Date.now,onChange=()=>{},timeoutMs=18000}={}) {
   const cache=new Map(); let current={key:'',status:'idle',data:null,message:''}, sequence=0, controller;
@@ -42,7 +42,7 @@ export function createWeatherClient({fetcher=fetch,now=Date.now,onChange=()=>{},
   function cancel() { ++sequence;controller?.abort();current={...current,status:'cancelled',message:'已取消查询；原行程保留'};emit(); }
   async function select(input,{force=false}={}) {
     const key=JSON.stringify(input);
-    if(key===current.key&&!force) return;
+    if(key===current.key&&!force && !(current.status==='success' && Date.parse(current.data?.expires_at)<=now())) return;
     controller?.abort();const id=++sequence;controller=new AbortController();const own=controller;
     const old=cache.get(key), fresh=old&&Date.parse(old.expires_at)>now();
     current={key,status:fresh&&!force?'success':'loading',data:old||null,message:''};emit();
@@ -131,33 +131,73 @@ export function summarizeWeather(model,data) {
   if(partial)text.push('部分时段或天气现象缺失，概览不完整');
   return {hour:representative?.hour||null,text:text.join('；'),partial,coveredMinutes:covered,totalMinutes:total};
 }
-export function displayedHours(model,data,browse=false) {
-  return browse&& !model.target.rows.some(r=>r.start!=null)?data?.hours||[]:relevantHours(data?.hours||[],model.target.rows);
-}
 export function weatherButton(model,current) {
   const summary=summarizeWeather(model,current.data);
   const old=current.data&&(current.status!=='success'||Date.parse(current.data.expires_at)<Date.now())?' · 上次数据':'';
   return `<button type="button" class="weather-launch" data-action="weather-open" aria-label="查看${esc(model.date+' '+model.target.title)}天气" title="${esc(model.target.title+' · 行程时段概览：'+summary.text+old)}"><span aria-hidden="true">${weatherGlyph(summary.hour)}</span><small>天气</small></button>`;
 }
-export function weatherPanel(model,current,browse=false,{canAdjust=true}={}) {
-  const d=current.data, hours=displayedHours(model,d,browse), stale=d&&(current.status!=='success'||Date.parse(d.expires_at)<Date.now());
-  const summary=summarizeWeather(model,d);
-  const hasTimes=model.target.rows.some(r=>r.start!=null&&r.end!=null);
-  const status=current.status==='loading'?'正在查询天气…':current.status==='cancelled'?current.message:current.status==='error'?current.message:d?.message||'';
-  const actions=current.status==='loading'?'<button data-action="weather-cancel" class="text-btn">取消查询</button>':`<button data-action="weather-refresh" class="text-btn">${['error','cancelled'].includes(current.status)?'重试':'↻ 刷新'}</button>`;
-  const sourceLinks=(d?.source?.attributions||[]).filter(x=>/^https:\/\//.test(x));
-  return `<div class="weather-heading"><div><small>${esc(model.city)} · 小时预报</small><h2 id="weather-title">行程天气</h2></div><button type="button" data-action="weather-close" class="icon-btn" aria-label="收起天气">✕</button></div>
-    <div class="weather-content"><div class="weather-days" role="group" aria-label="天气日期">${model.days.map(x=>`<button data-action="weather-day" data-id="${x.day}" aria-pressed="${x.day===model.day}" class="${x.day===model.day?'active':''}">${esc(x.date.slice(5).replace('-','.'))}</button>`).join('')}</div>
-    <label class="field">区域或地点<select id="weather-location" aria-label="天气区域或地点">${model.options.map(t=>`<option value="${esc(t.key)}" ${t.key===model.target.key?'selected':''}>${esc(t.title)}</option>`).join('')}</select></label>
-    <div class="weather-meta"><span>${esc(d?.location?d.location.name+(d.location.scope==='place'?' · 地点附近预报':' · '+(d.location.scope==='district'?'区域':'城市')+'参考天气'):model.target.title)}</span>${actions}</div>
-    ${d?.location?.fallback?'<p class="weather-notice">该区域未能定位，当前为城市参考天气。</p>':''}
-    ${status?`<p class="weather-notice" role="status">${esc(status)}</p>`:''}
-    ${stale?'<p class="weather-notice">以下为上次取得的数据，尚未更新。</p>':''}
-    ${canAdjust?'<div class="weather-adjust"><button type="button" class="text-btn" data-action="rain-weather">下雨想转室内 · 体验调整</button><small>先选择范围，再看样例；不会自动改行程。</small></div>':''}
-    ${d?.hours?.length&&hasTimes?`<section class="weather-overview" aria-label="行程时段概览"><strong>行程时段概览</strong><p>${esc(summary.text)}</p></section>`:''}
-    ${d?.hours?.length&&!hasTimes?`<p class="small">${model.target.rows.length?'地点时间待定，设置时间后显示相关小时。':'当天尚无安排，添加安排后显示相关小时。'}</p>${!browse?'<button class="text-btn" data-action="weather-browse">查看可用小时</button>':''}`:''}
-    ${hours.length?`<p class="weather-range">${esc(model.date)} · ${hasTimes?'仅显示安排涉及的小时':'可用小时预报'}</p><div class="weather-hours" aria-label="相关小时天气">${hours.map(h=>`<article><time datetime="${esc(h.time)}">${hourSpan(h.time)}</time><span class="weather-symbol" aria-hidden="true">${weatherGlyph(h)}</span><strong>${h.temperature_c===null?'—':Math.round(h.temperature_c)+'°'}</strong><span>${esc(h.text||'天气未提供')}</span><small>降水 ${h.probability===null?'待提供':Math.round(h.probability*100)+'%'}</small><small>${h.precipitation_mm===null?'雨量待提供':h.precipitation_mm+' mm'}</small></article>`).join('')}</div>`:d?.hours?.length&&hasTimes?'<p class="weather-notice">预报未覆盖这些活动时段，当前没有相关小时数据。</p>':''}
-    ${d?.date_coverage?`<p class="weather-footnote">当天可用 ${fmt(d.date_coverage.start)}–${fmt(d.date_coverage.end)}${fmt(d.date_coverage.end)==='00:00'?'（次日）':''}</p>`:''}
-    ${d?.source?`<p class="weather-footnote">${sourceLinks.length?sourceLinks.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i===0?'和风天气':'数据声明 '+(i+1)}</a>`).join(' · '):'和风天气'} · ${fmt(d.fetched_at,true)} 获取${d.cached?' · 缓存':''}</p><details class="weather-source"><summary>数据说明</summary><p>预报发布时间：${fmt(d.issued_at,true)}。卡片时间跨度是关联行程的小时分段，原始数据为该整点的逐小时预报，并不保证整段天气不变。概览按活动重叠时长汇总，雨雪提示依据天气现象，不按降水概率大于零判定；缺失时段不补值。这不是官方全天预报，也不代表场所关闭。${d.location?.scope==='place'?'地点坐标已转换并按接口精度取整，预报不代表精确到门口。':'区域或城市参考位置不代表区内每个地点。'}</p>${d.coverage?`<p>预报覆盖 ${fmt(d.coverage.start,true)} 至 ${fmt(d.coverage.end,true)}</p>`:''}<p>缺项：${esc((d.missing_fields||[]).map(k=>({issued_at:'发布时间',probability:'降水概率',precipitation_mm:'降水量',temperature_c:'温度',text:'天气现象'}[k]||k)).join('、')||'无')}</p></details>`:''}
-    </div>`;
+
+const weekday = new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai', weekday:'short'});
+const monthDay = date => Number(date.slice(5,7)) + '月' + Number(date.slice(-2)) + '日';
+const labelDate = date => monthDay(date) + ' ' + weekday.format(new Date(date + 'T12:00:00+08:00'));
+
+function hourCard(hour, planned) {
+  const temperature = Number.isFinite(hour.temperature_c) ? Math.round(hour.temperature_c) + '°' : '—';
+  const chance = Number.isFinite(hour.probability) ? '降水 ' + Math.round(hour.probability * 100) + '%' : '';
+  const amount = Number.isFinite(hour.precipitation_mm) && hour.precipitation_mm > 0 ? hour.precipitation_mm + ' mm' : '';
+  const span = hourSpan(hour.time);
+  return `<article class="weather-hour${planned ? ' is-planned' : ''}" aria-label="${esc(span + (planned ? ' 行程时段' : ''))}">
+    <time datetime="${esc(hour.time)}" title="${esc(span)}">${esc(fmt(hour.time))}</time>
+    <span class="weather-symbol" aria-hidden="true">${weatherGlyph(hour)}</span>
+    <strong>${temperature}</strong><span class="weather-condition">${esc(hour.text || '—')}</span>
+    ${chance ? `<small>${chance}</small>` : ''}${amount ? `<small>雨量 ${amount}</small>` : ''}</article>`;
+}
+
+function weatherStatus(current, hasHours, scheduled, covered) {
+  if (current.status === 'loading') return hasHours ? '正在更新预报…' : '正在获取预报…';
+  if (current.status === 'error') return current.message || '天气暂不可用，请稍后重试';
+  if (current.status === 'cancelled') return '已取消查询';
+  if (!hasHours) return current.data?.message || '暂无小时预报';
+  if (scheduled && !covered) return '行程时段暂无预报，可查看当天其他小时。';
+  if (covered < scheduled) return '部分行程时段暂无预报。';
+  return '';
+}
+
+export function weatherPanel(model, current) {
+  const {city, date, days, options, target} = model;
+  const data = current.data;
+  const byTime = new Map();
+  for (const h of data?.hours || []) {
+    const time = Date.parse(h.time);
+    if (Number.isFinite(time) && new Date(time + 8 * HOUR).toISOString().slice(0,10) === date && !byTime.has(time)) byTime.set(time,h);
+  }
+  const hours = [...byTime.values()];
+  const scheduled = itineraryHours(target.rows);
+  const planned = new Set(hours.filter(h => scheduled.has(minute(h.time) % 1440)));
+  const status = weatherStatus(current, hours.length > 0, scheduled.size, planned.size);
+  const links = (data?.source?.attributions || []).filter(url => /^https:\/\//.test(url));
+  const source = links.length ? links.map((url, i) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${i === 0 ? '和风天气' : '数据来源 ' + (i + 1)}</a>`).join(' · ') : '和风天气';
+  const stale = current.status !== 'success' || Date.parse(data?.expires_at) < Date.now();
+  const retry = ['error','cancelled'].includes(current.status);
+  const loading = current.status === 'loading';
+  const context = [days.length === 1 && labelDate(date), options.length === 1 && target.district].filter(Boolean).join(' · ');
+
+  return `<header class="weather-heading"><div><h2 id="weather-title">${esc(city)}天气</h2>
+    ${context ? `<p>${esc(context)}</p>` : ''}</div>
+    <button type="button" data-action="weather-close" class="icon-btn" aria-label="关闭天气">${icon('close')}</button></header>
+  <div class="weather-content">
+    ${days.length > 1 ? `<div class="weather-days" role="group" aria-label="天气日期">${days.map(d => `<button type="button" data-action="weather-day" data-id="${d.day}" aria-label="${esc(labelDate(d.date))}" aria-pressed="${d.day === model.day}">${monthDay(d.date)}</button>`).join('')}</div>` : ''}
+    ${options.length > 1 ? `<div class="weather-regions" role="group" aria-label="行程区县">${options.map(t => `<button type="button" data-action="weather-region" data-id="${esc(t.key)}" aria-pressed="${t.key === target.key}">${esc(t.title)}</button>`).join('')}</div>` : ''}
+    ${data?.location?.fallback ? `<p class="weather-status">区县预报暂缺，当前显示${esc(city)}天气。</p>` : ''}
+    ${status ? `<p class="weather-status" role="status">${esc(status)}</p>` : ''}
+    ${hours.length ? `<section class="weather-forecast" aria-labelledby="weather-hourly-title">
+      <div class="weather-timeline-heading"><h3 id="weather-hourly-title">逐小时预报</h3>
+      ${planned.size ? '<span class="weather-legend">行程时段</span>' : ''}
+      <div class="weather-navigation" hidden>
+        <button type="button" data-action="weather-earlier" aria-label="查看更早的小时">${icon('chevron')}</button>
+        <button type="button" data-action="weather-later" aria-label="查看更晚的小时">${icon('chevron')}</button></div></div>
+      <div class="weather-hours" tabindex="0" role="region" aria-label="逐小时预报" data-date="${esc(date)}">${hours.map(h => hourCard(h, planned.has(h))).join('')}</div></section>` : ''}
+    <footer class="weather-footer"><small>${data?.source ? source : ''}${data?.fetched_at ? ` · ${stale ? '上次获取' : '更新于'} ${esc(fmt(data.fetched_at,true))}` : ''}</small>
+      <button type="button" data-action="${loading ? 'weather-cancel' : 'weather-refresh'}">${loading ? '' : icon('refresh')}${loading ? '取消查询' : retry ? '重试' : '刷新'}</button></footer>
+  </div>`;
 }

@@ -1,0 +1,82 @@
+[
+  {
+    "scenario": "second_day",
+    "question": "第二天想睡个懒觉，帮我把当天出门时间定在上午十点，第一天照旧。",
+    "status": 200,
+    "answer": "第 2 天的出发时间从 09:00 调到 10:00。接受后保存到行程。",
+    "expected": [
+      540,
+      600
+    ],
+    "preview": [
+      540,
+      600
+    ],
+    "outcome": "change",
+    "passed": true
+  },
+  {
+    "scenario": "prior_advice",
+    "question": "好，按你刚提的出发时间改行程吧。",
+    "previous": "第一天可以八点半出发，先逛宽窄巷子再去公园。",
+    "status": 200,
+    "answer": "第 1 天的出发时间从 09:00 调到 08:30。接受后保存到行程。",
+    "expected": [
+      510,
+      540
+    ],
+    "preview": [
+      510,
+      540
+    ],
+    "outcome": "change",
+    "passed": true
+  },
+  {
+    "scenario": "relative",
+    "question": "两天的出发时间都提早半小时，帮我这么调整。",
+    "status": 200,
+    "answer": "第 1 天的出发时间从 09:00 调到 08:30，第 2 天的出发时间从 10:00 调到 09:30。接受后保存到行程。",
+    "expected": [
+      510,
+      570
+    ],
+    "preview": [
+      510,
+      570
+    ],
+    "outcome": "change",
+    "passed": true
+  },
+  {
+    "scenario": "fixed",
+    "question": "把今天的出发时间改到十点半。",
+    "status": 200,
+    "answer": "宽窄巷子 赶不上固定时间。活动超出当天可用时段。可以继续调整这份草案。",
+    "expected": null,
+    "preview": null,
+    "outcome": "change",
+    "passed": true
+  },
+  {
+    "scenario": "advice",
+    "question": "早上八点半出发合适吗？先给建议，别改我的行程。",
+    "status": 200,
+    "answer": "- **宽窄巷子 → 人民公园**　打车／驾车约 12 分钟。当前已选步行，步行约 16 分钟，公共交通约 24 分钟。\n\n各段交通合计约 12 分钟。驾车按查询时路况估算，打车另留接驾时间。\n\n2026-12-01 · 成都（城市参考） · 和风小时预报\n12:00 晴间多云 · 13.5°C · 降水概率 0%\n仅覆盖以上时段。\n\n2026-12-01 · 预报未覆盖所问时段。\n\n先说结论：**8:30 出发是合适的**，甚至对你现在这条线来说挺划算。行程没改，只给建议。\n\n**按 8:30 算下来（第1天：宽",
+    "expected": null,
+    "preview": null,
+    "outcome": "read",
+    "passed": true
+  },
+  {
+    "scenario": "ambiguous",
+    "question": "按你说的出发时间调整吧。",
+    "previous": "第一天你可以八点出发，或者九点半出发。",
+    "status": 200,
+    "answer": "上条建议里有几个出发时间。你想按几点出发？",
+    "expected": null,
+    "preview": null,
+    "outcome": "change",
+    "passed": true
+  }
+]

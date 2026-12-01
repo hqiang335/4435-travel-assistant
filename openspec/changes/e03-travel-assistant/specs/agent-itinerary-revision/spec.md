@@ -109,3 +109,13 @@
 
 - **WHEN** a traveler asks to split existing stops over two dates, names each day's stops in order, and explicitly retains their durations
 - **THEN** the preview and acceptance check use the requested dates and stop order with the saved durations. An existing fixed appointment or date lock that prevents the move is identified before acceptance.
+
+#### Scenario: Change the day's departure in chat
+
+- **WHEN** a traveler asks to start a specified day earlier or later, including when adopting a previously suggested time
+- **THEN** the assistant previews the old and new day start and recalculates visits, transfers and fixed appointments. Confirmation saves the same day setting and timetable to the list and map. Reloading retains them and undo restores the prior trip.
+
+#### Scenario: Distinguish a departure edit from a clock mentioned in conversation
+
+- **WHEN** the traveler asks for advice only, mentions a meal or appointment time, or requests a day start that conflicts with a fixed visit or the day's end
+- **THEN** the assistant preserves the official start. A conflicting edit identifies the constraint and can be revised in chat.

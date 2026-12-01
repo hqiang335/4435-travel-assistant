@@ -120,7 +120,8 @@ test('failed refresh preserves only the matching selection cached data and is re
 test('related hours include only the activity intervals, group by district, and default to selected stop',()=>{
   const rows=[{id:'a',place:'a',start:600,end:660},{id:'b',place:'b',start:900,end:960}];
   const model=weatherModel({city:'广州',days:[{day:1,date:'2026-11-14'}],rows},1,'b',id=>({name:id,district:id==='a'?'南沙区':'番禺区',providerId:'B'+id}));
-  assert.equal(model.target.title,'番禺区');assert.equal(model.options.length,4);
+  assert.equal(model.target.title,'番禺区');assert.deepEqual(model.options.map(o=>o.title),['南沙区','番禺区']);
+  assert.deepEqual(model.input,{city:'广州',date:'2026-11-14',district:'番禺区'});
   assert.equal(relevantHours([row('2026-11-14T08:00+08:00'),row('2026-11-14T10:00+08:00')].map(h=>({time:h.forecastTime})),rows).length,1);
   const html=weatherPanel(model,{status:'error',message:'<script>x</script>',data:null});assert.ok(!html.includes('<script>'));assert.ok(html.includes('重试'));
   assert.ok(weatherButton(model,{data:null}).includes('◌'));

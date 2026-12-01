@@ -239,7 +239,6 @@ try{
       writeSavedTrip(localStorage,createTrip({city:'成都',startDate:date,endDate:date}),null);
     },date);
     await page.reload();await page.locator('[data-action=weather-open]:visible').first().click();
-    await page.locator('[data-action=weather-browse]').click();
     const hours=page.locator('#weather-panel .weather-hours article');await hours.first().waitFor();
     assert.equal(await hours.count(),samples[0].hours);
     assert.match(await page.locator('#weather-panel').innerText(),/和风天气/);

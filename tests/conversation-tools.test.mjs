@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {handleTravelAssistantRequest} from '../lib/travel-assistant.mjs';
 import {observeResult,initialConversation,runConversation} from '../lib/conversation-tools.mjs';
-import {mergeLocalDraft,constructLocalTrip,rebaseLocalDraft,describeImpacts,confirmMealChanges} from '../lib/local-adjustment.mjs';
+import {mergeLocalDraft,constructLocalTrip,rebaseLocalDraft,describeImpacts,confirmMealChanges,validateLocalChanges} from '../lib/local-adjustment.mjs';
 import {readAssistantStream} from '../public/demo/assistant-stream.js';
 import {proposalControl,recordConversationState} from '../public/demo/conversation-proposal.js';
 import {readSavedTrip,writeSavedTrip,moveTripHistory} from '../public/demo/trip-store.js';
@@ -10,6 +10,7 @@ import {skills} from '../lib/agent-skills.mjs';
 import {createRuntime} from '../lib/agent-runtime.mjs';
 import {conversationTrip,fixtureMap,records} from './fixtures/conversation-trip.mjs';
 import {visitTiming} from '../public/demo/meal-breaks.js';
+import {departureRequest} from '../lib/preference-start-time.mjs';
 
 const call=(name,args)=>({tool_calls:[{type:'function',id:crypto.randomUUID(),function:{name,arguments:JSON.stringify(args)}}],content:null});
 const changes=(rows,extra={})=>call('preview_changes',{day:1,changes:rows.map(([id,minutes])=>({action:'update',activity_id:id,minutes})),deliver:true,...extra});
@@ -47,6 +48,101 @@ function harness({route,trip=conversationTrip(),specialists={},supplierQuery,env
     return res.json();
   }};
 }
+
+test('changing departure previews the real day window and all downstream stops before a versioned, undoable save',async()=>{
+  const question='按照你之前的建议把早上出发提前到 8:30那样改';
+  const h=harness({specialists:{turn_outcome:()=>({outcome:'change',authority:1,day:1,departure:{days:[1],minutes:510,quote:'8:30',only:true}})}});
+  const original=structuredClone(h.trip);
+  const p=proposal(await h.turn(question));
+  assert.deepEqual(h.trip,original);
+  assert.equal(p.next.days[0].start,510);assert.deepEqual(p.next.days[1],original.days[1]);
+  assert.deepEqual(p.next.activities,original.activities);
+  assert.deepEqual(p.before.map(r=>r.start),[540,608,676]);assert.deepEqual(p.after.map(r=>r.start),[510,578,646]);
+  assert.deepEqual(p.impacts.direct,[{id:'day-start-1',name:'第 1 天出发',changes:['09:00 → 08:30']}]);
+  assert.equal(p.impacts.derived.length,3);
+  const changed=structuredClone(p.next);changed.days[1].start=330;
+  assert.ok(validateLocalChanges(original,changed,1,p.allowed_id).length);
+  assert.equal((await h.turn('接受并保存')).accept_preview,p.id);
+  const forged=structuredClone(p);forged.next.days[0].start=400;
+  assert.equal((await h.accept(forged)).ok,false);
+  const accepted=await h.accept(p);assert.ok(accepted.ok);
+  const data=new Map(),storage={getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)};
+  writeSavedTrip(storage,original,null);writeSavedTrip(storage,accepted.next,original.version);
+  const saved=readSavedTrip(storage,original.id);
+  assert.equal(saved.days[0].start,510);assert.equal(saved.version,original.version+1);
+  assert.equal((await h.accept(p,{current:saved})).ok,false);
+  await moveTripHistory(storage,original.id,'undo',saved.version);
+  assert.deepEqual(readSavedTrip(storage,original.id).days,original.days);
+});
+
+test('second-day and all-day departures include empty days and preserve first-day appointments',async()=>{
+  const trip=conversationTrip();Object.assign(trip.activities[0],{locked:true,fixed:570});
+  const h=harness({trip,specialists:{turn_outcome:({question})=>({outcome:'change',authority:1,day:2,
+    departure:{days:question.includes('每天')?[1,2]:[2],minutes:525,quote:'八点四十五分',only:true}})}});
+  const second=proposal(await h.turn('第二天改成八点四十五分出发'));
+  assert.deepEqual(second.next.days.map(d=>d.start),[540,525]);assert.deepEqual(second.after,[]);
+  const both=proposal(await h.turn('每天都改成八点四十五分出发'));
+  assert.deepEqual(both.scope_days,[1,2]);assert.deepEqual(both.next.days.map(d=>d.start),[525,525]);
+  assert.equal(both.next.activities[0].fixed,570);assert.equal(both.after[0].start,570);
+  assert.deepEqual((await h.accept(both)).next.days,both.next.days);
+});
+
+test('a clock adopted from the previous answer and relative amendments use the pending proposal as the baseline',async()=>{
+  const h=harness({specialists:{turn_outcome:({question})=>({outcome:'change',authority:1,day:1,departure:question.includes('之前')?
+    {days:[1],minutes:510,quote:'八点半出发',from_previous:true,only:true}:{days:[1],quote:'推迟半小时',only:true}})}});
+  h.thread.memory.history.push({role:'assistant',content:'建议早上八点半出发，然后去公园。'});
+  const first=proposal(await h.turn('按照你之前提的出发时间改吧'));
+  assert.equal(first.next.days[0].start,510);
+  const amended=await h.turn('在这个方案上再推迟半小时');
+  assert.match(amended.answer,/正式行程已经/);assert.equal(proposal(amended),undefined);
+  assert.equal(h.trip.days[0].start,540);
+});
+
+test('a combined edit uses the authorized clock alongside a duration, while an infeasible departure explains the fixed appointment',async()=>{
+  const trip=conversationTrip();Object.assign(trip.activities[1],{locked:true,fixed:615});
+  const h=harness({trip,specialists:{turn_outcome:({question})=>({outcome:'change',authority:1,day:1,departure:
+    question.includes('十点')?{days:[1],minutes:600,quote:'十点',only:true}:{days:[1],minutes:495,quote:'08:15',only:false}})},
+    route:()=>changes([['park',75]],{day_starts:[{day:2,start:60}]})});
+  const p=proposal(await h.turn('从08:15开始，第一站多停留到75分钟'));
+  assert.deepEqual(p.next.days.map(d=>d.start),[495,540]);assert.equal(p.next.activities[0].duration,75);
+  const conflict=await h.turn('那就改到十点出发');assert.match(conflict.answer,/宽窄巷子.*赶不上固定时间/);
+  assert.equal(proposal(conflict),undefined);assert.equal(h.trip.days[0].start,540);assert.equal((await h.accept(p)).ok,false);
+});
+
+test('departure tracking requires a grounded clock or shift and cannot turn meal advice into a day edit',async()=>{
+  const trip=conversationTrip(),input={trip,memory:{history:[{role:'assistant',content:'可以八点半出发'}]},question:'午饭约在12:30'};
+  assert.equal(departureRequest({days:[1],minutes:510,quote:'八点半'},input),null);
+  assert.equal(departureRequest({days:[3],minutes:750,quote:'12:30'},input),null);
+  assert.deepEqual(departureRequest({days:[1],quote:'提前半小时',only:true},{...input,question:'把出发提前半小时'}),{days:[1],shift:-30,only:true});
+  const h=harness({trip,specialists:{turn_outcome:()=>({outcome:'read',day:1})},route:(_c,msgs)=>msgs.some(m=>m.role==='tool')?
+    call('finish',{message:'可以按当天安排选择午餐。'}):changes([],{day_starts:[{day:1,start:750}]})});
+  assert.equal(proposal(await h.turn('午饭约在12:30，附近能吃什么？只给建议。')),undefined);
+  assert.equal(h.thread.conversation_state.draft,null);assert.equal(trip.days[0].start,540);
+});
+
+test('an authorized edit recovers an omitted time from the utterance or prior suggestion and asks about competing departures',async()=>{
+  const h=harness({specialists:{turn_outcome:()=>({outcome:'change',authority:1,day:1})}});
+  const first=proposal(await h.turn('按照你之前的建议把早上出发提前到 8:30那样改'));
+  assert.equal(first.next.days[0].start,510);
+  h.thread.memory.history.push({role:'assistant',content:'当天可以九点半出发，再去公园。'});
+  const amended=proposal(await h.turn('好，按你刚提的出发时间改行程吧。'));
+  assert.equal(amended.next.days[0].start,570);
+  h.thread.memory.history.push({role:'assistant',content:'可以八点出发，或者九点半出发。'});
+  const unclear=await h.turn('按你说的出发时间调整');
+  assert.match(unclear.answer,/几点出发/);assert.equal(proposal(unclear),undefined);
+  assert.equal(h.trip.days[0].start,540);
+});
+
+test('a later day start must precede the saved end and keep the day within its available hours',async()=>{
+  const trip=conversationTrip();trip.days[0].end=780;
+  const h=harness({trip,specialists:{turn_outcome:()=>({outcome:'change',authority:1,day:1})}});
+  const afterEnd=await h.turn('把今天的出发时间改为下午两点');
+  assert.match(afterEnd.answer,/早于当天结束时间 13:00/);assert.equal(proposal(afterEnd),undefined);
+  const overrun=await h.turn('出发改到中午十二点');
+  assert.match(overrun.answer,/超出当天可用时段/);assert.equal(proposal(overrun),undefined);
+  const feasible=proposal(await h.turn('还是改成早上九点半出门'));
+  assert.equal(feasible.next.days[0].start,570);assert.equal(feasible.next.days[0].end,780);
+});
 
 test('a multi-stop read delivers each sourced answer once, with local citations and no extra tool-markup recap',async()=>{
   const trip=conversationTrip(),input={trip,day:1,scope:{type:'day',day:1},memory:{history:[],items:[]},question:'两站哪里能休息？只给建议'};

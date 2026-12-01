@@ -50,19 +50,56 @@ test('missing times, absent forecasts and another day never turn into a sunny ov
   }
   const r=summary([row(600,660)],[{...hour(10),time:'2026-11-15T10:00:00+08:00'}]);assert.equal(r.hour,null);
 });
-test('repeated visits to a POI share one selector and include all visits in its overview',()=>{
+test('visits to the same district share a timeline, including a saved legacy place preference',()=>{
   const rows=[{...row(600,660),id:'a',place:'station'},{...row(1140,1200),id:'b',place:'station'}];
   const m=weatherModel({city:'广州',days:[{day:1,date}],rows},1,'b',()=>({name:'车站',district:'天河区',providerId:'B12345'}),'place:B12345');
-  assert.equal(m.options.length,2);assert.equal(m.target.rows.length,2);
+  assert.equal(m.options.length,1);assert.equal(m.target.title,'天河区');assert.equal(m.target.rows.length,2);
   assert.equal(summarizeWeather(m,{hours:[hour(10),hour(19,'305','小雨')]}).hour.code,'305');
 });
-test('visible cards, summary and tooltip agree, with a compact range and escaped supplier text',()=>{
+test('activity hours are marked, the map tooltip still flags rain and supplier text is escaped',()=>{
   const m=model([row(860,980)]), current={status:'success',data:{hours:[hour(14),hour(15),hour(16,'305','小雨')],expires_at:'2099-01-01',source:{attributions:[]}}};
   const html=weatherPanel(m,current);
-  assert.ok(html.includes('16:00–17:00'));assert.ok(html.includes('行程时段概览'));assert.ok(weatherButton(m,current).includes('🌧️'));
-  assert.match(html,/原始数据为该整点/);
+  assert.ok(html.includes('16:00–17:00 行程时段'));assert.match(html,/逐小时预报/);assert.ok(weatherButton(m,current).includes('🌧️'));
+  assert.equal((html.match(/class="weather-hour is-planned"/g)||[]).length,3);
   const unsafe={status:'success',data:{hours:[hour(14,'500','<script>bad</script>'),hour(15,'500','雾'),hour(16,'500','雾')]}};
   assert.ok(!weatherPanel(m,unsafe).includes('<script>'));assert.ok(!weatherButton(m,unsafe).includes('<script>'));
+});
+test('only known districts appear; an empty or wholly unlocated day defaults to its city',()=>{
+  const rows=['campus','resort','other','unknown'].map((place,i)=>({id:place,place,start:540+i*60,end:600+i*60}));
+  const districts={campus:'南沙区',resort:'番禺区',other:' 南沙区 '};
+  const place=id=>({name:id,providerId:id,district:districts[id]});
+  const trip={city:'广州',days:[{day:1,date}],rows};
+  const m=weatherModel(trip,1,'resort',place);
+  assert.deepEqual(m.options.map(o=>o.title),['南沙区','番禺区']);
+  assert.equal(m.target.title,'番禺区');
+  const manual=weatherModel(trip,1,'resort',place,'district:南沙区');
+  assert.deepEqual(manual.target.rows.map(r=>r.id),['campus','other']);
+  for(const missing of [[],[rows[3]]]){
+    const city=weatherModel({...trip,rows:missing},1,'unknown',place);
+    assert.deepEqual(city.input,{city:'广州',date});assert.deepEqual(city.target.rows,missing);
+    assert.equal(city.options.length,1);
+  }
+});
+test('unplanned, untimed, partial and elapsed days render all available hours directly without inventing data',()=>{
+  const hours=[hour(8),hour(8),{...hour(10),temperature_c:null,probability:null,precipitation_mm:0.5},hour(11),
+    {...hour(12),time:'2026-11-15T12:00:00+08:00'}];
+  for(const [rows,count] of [[[],0],[[row(null,null)],0],[[row(420,480)],0],[[row(495,645)],2]]){
+    const html=weatherPanel(model(rows),{status:'success',data:{status:'partial',hours,source:{attributions:[]}}});
+    assert.equal((html.match(/<article /g)||[]).length,3);
+    assert.equal((html.match(/weather-hour is-planned/g)||[]).length,count);
+    assert.match(html,/降水 0%/);assert.match(html,/雨量 0.5 mm/);assert.match(html,/<strong>—<\/strong>/);
+    assert.doesNotMatch(html,/查看可用小时|数据说明|展开|0 mm|NaN/);
+    assert.equal(html.includes('可查看当天其他小时'),rows[0]?.start===420);
+    assert.equal(html.includes('部分行程时段暂无预报'),rows[0]?.start===495);
+  }
+});
+test('out-of-range, fallback city and stale data give specific context once',()=>{
+  const m=model([]),past='该日期已过去，小时预报不提供历史天气';
+  const unavailable=weatherPanel(m,{status:'success',data:{status:'out_of_range',hours:[],message:past}});
+  assert.ok(unavailable.includes(past));assert.doesNotMatch(unavailable,/<article /);
+  const stale=weatherPanel(m,{status:'error',message:'查询失败',data:{location:{fallback:true},hours:[hour(10)],fetched_at:hour(9).time,source:{attributions:['https://www.qweather.com/','javascript:alert(1)']}}});
+  assert.match(stale,/当前显示广州天气/);assert.match(stale,/上次获取/);assert.match(stale,/重试/);
+  assert.doesNotMatch(stale,/javascript:/);assert.equal((stale.match(/查询失败/g)||[]).length,1);
 });
 test('cancel then retry succeeds and ignores the late cancelled response, while preserving prior data',async()=>{
   let release,calls=0;const client=createWeatherClient({fetcher:async()=>{

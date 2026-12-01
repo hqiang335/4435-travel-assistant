@@ -36,7 +36,7 @@ let placesFilter = 'all';
 const checkedPlaces = new Set(), scrollPositions = new Map();
 let renderedView = '', renderedTrip = '', renderedDay = 1;
 const weatherPreferences = new Map();
-let weatherOpen=false, weatherBrowse=false;
+let weatherOpen=false;
 const weatherClient=createWeatherClient({onChange:updateWeatherUI});
 let phoneSheet='collapsed';
 let expandedStop = null, moreReturn = null;
@@ -421,15 +421,47 @@ function currentWeatherModel() {
 }
 function updateWeatherUI() {
     const model = currentWeatherModel();
-    for (const slot of document.querySelectorAll('[data-weather-slot]')) slot.innerHTML = weatherButton(model, weatherClient.current);
+    const key = JSON.stringify(model.input);
+    const current = weatherClient.current.key === key ? weatherClient.current : {status:'loading', data:null};
+    for (const slot of document.querySelectorAll('[data-weather-slot]')) slot.innerHTML = weatherButton(model, current);
     const panel = document.getElementById('weather-panel');
     if (weatherOpen && panel?.open) {
-        const focused = document.activeElement?.id;
-        const scroll = panel.querySelector('.weather-content')?.scrollTop || 0;
-        panel.innerHTML = weatherPanel(model, weatherClient.current, weatherBrowse, { canAdjust: false });
-        panel.querySelector('.weather-content').scrollTop = scroll;
-        if (focused === 'weather-location') panel.querySelector('#weather-location')?.focus({ preventScroll: true });
+        const focused = panel.contains(document.activeElement) ? document.activeElement : null;
+        const previous = panel.dataset.query === key ? panel.querySelector('.weather-hours') : null;
+        const offset = previous?.scrollLeft;
+        const anchor = previous?.querySelector('.is-planned time')?.dateTime;
+        const top = panel.dataset.query === key ? panel.querySelector('.weather-content')?.scrollTop : 0;
+        panel.innerHTML = weatherPanel(model, current);
+        panel.dataset.query = key;
+        panel.querySelector('.weather-content').scrollTop = top || 0;
+        const timeline = panel.querySelector('.weather-hours');
+        if (timeline) {
+            const first = timeline.querySelector('.is-planned');
+            const keepOffset = offset !== undefined && first?.querySelector('time')?.dateTime === anchor;
+            timeline.scrollLeft = keepOffset ? offset : first?.offsetLeft || 0;
+        }
+        for (const active of panel.querySelectorAll('[aria-pressed="true"]')) {
+            const bar = active.parentElement;
+            if (active.offsetLeft < bar.scrollLeft || active.offsetLeft + active.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = active.offsetLeft;
+        }
+        updateWeatherNavigation(panel);
+        if (focused) {
+            const control = [...panel.querySelectorAll('button, a, .weather-hours')].find(el =>
+                focused.matches('.weather-hours') ? el === timeline :
+                focused.matches('a') ? el.href === focused.href :
+                el.dataset.action && el.dataset.action === focused.dataset.action && el.dataset.id === focused.dataset.id);
+            const replacement = control || (focused.matches('[data-action="weather-cancel"], [data-action="weather-refresh"]') && panel.querySelector('.weather-footer button'));
+            replacement?.focus?.({preventScroll:true});
+        }
     }
+}
+function updateWeatherNavigation(panel) {
+    const timeline = panel.querySelector('.weather-hours');
+    if (!timeline) return;
+    const end = timeline.scrollWidth - timeline.clientWidth;
+    panel.querySelector('.weather-navigation').hidden = end <= 1;
+    panel.querySelector('[data-action="weather-earlier"]').setAttribute('aria-disabled', String(timeline.scrollLeft <= 1));
+    panel.querySelector('[data-action="weather-later"]').setAttribute('aria-disabled', String(timeline.scrollLeft >= end - 1));
 }
 function syncWeather() {
     void weatherClient.select(currentWeatherModel().input);
@@ -440,19 +472,23 @@ function openWeather() {
     if (!panel) {
         panel = document.createElement('dialog'); panel.id = 'weather-panel';
         panel.setAttribute('aria-labelledby', 'weather-title');
-        panel.addEventListener('close', () => { weatherOpen = false; });
+        panel.addEventListener('close', () => {
+            if (panel.open) return;
+            weatherOpen = false;
+            weatherPreferences.clear();
+            syncWeather();
+            document.querySelector('[data-weather-slot] .weather-launch')?.focus({preventScroll:true});
+        });
+        panel.addEventListener('scroll', e => { if (e.target.matches('.weather-hours')) updateWeatherNavigation(panel); }, true);
+        new ResizeObserver(() => updateWeatherNavigation(panel)).observe(panel);
         document.body.appendChild(panel);
     }
     weatherOpen = true;
-    panel.innerHTML = weatherPanel(currentWeatherModel(), weatherClient.current, weatherBrowse, { canAdjust: false });
+    delete panel.dataset.query;
+    panel.innerHTML = weatherPanel(currentWeatherModel(), {status:'loading'});
     if (!panel.open) panel.showModal();
     syncWeather();
 }
-document.addEventListener('change', e => {
-    if (e.target.id !== 'weather-location') return;
-    weatherPreferences.set(state.id + ':' + state.days.find(d => d.day === day).date, e.target.value);
-    weatherBrowse = false; syncWeather();
-});
 function detail(id, showExpenses = false) { const a = state.activities.find(a => a.id === id); if (a) {
     ++mapPickSequence;clearFocusedMapPlace();void showPlace(a.place, a, showExpenses);
 } }
@@ -642,8 +678,22 @@ document.addEventListener('click', async (e) => { const el = e.target.closest('[
     if (action.startsWith('weather-')) {
         if (action === 'weather-open') openWeather();
         if (action === 'weather-close') document.getElementById('weather-panel')?.close();
-        if (action === 'weather-day') { day = +id; weatherBrowse = false; render(); }
-        if (action === 'weather-browse') { weatherBrowse = true; updateWeatherUI(); }
+        if (action === 'weather-day' && day !== +id) { day = +id; render(); }
+        if (action === 'weather-region') {
+            weatherPreferences.set(state.id + ':' + currentWeatherModel().date, id);
+            syncWeather();
+        }
+        if (action === 'weather-earlier' || action === 'weather-later') {
+            const timeline = document.querySelector('#weather-panel .weather-hours');
+            if (el.getAttribute('aria-disabled') !== 'true' && timeline?.children.length > 1) {
+                const cards = [...timeline.children];
+                const first = cards.findIndex(card => card.offsetLeft + card.offsetWidth > timeline.scrollLeft + 1);
+                const stride = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+                const step = Math.max(1, Math.round(timeline.clientWidth / stride) - 1);
+                const next = action === 'weather-earlier' ? Math.max(0, first - step) : Math.min(cards.length - 1, first + step);
+                timeline.scrollLeft = cards[next].offsetLeft;
+            }
+        }
         if (action === 'weather-cancel') weatherClient.cancel();
         if (action === 'weather-refresh') void weatherClient.select(currentWeatherModel().input, { force: true });
         return;

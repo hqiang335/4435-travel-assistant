@@ -2,7 +2,20 @@
 
 面向中国大陆自由行的地图与 AI 行程工作台。选好城市、日期和同行人数后，可以边看地图边问攻略，比较安排，再把想去的地方排进行程。
 
-## 2026 年 11 月 29 日整合版
+## 当前版本 · 2026 年 12 月 1 日收尾前基线
+
+这是团队在本机 **4176** 验证后用于收尾讨论的版本。GitHub 分支为 `release/2026-12-01-4176`，固定标签为 **`manxing-4176-2026-12-01`**。[GitHub 版本页](https://github.com/hqiang335/4435-travel-assistant/releases/tag/manxing-4176-2026-12-01) · [本地运行](#本地运行)
+
+| 在这个版本里可以做什么 | 验证记录 |
+| --- | --- |
+| 在聊天里说“把今天的出发时间提前到 8:30”，查看新时间表并确认保存。列表和地图显示相同的时间，刷新后保留，也可以撤回。 | [成都两站的前后对照](docs/verification/day-departure-2026-12-01/README.md) |
+| 问景区攻略、注意事项和推荐，或委托助手把停留时长、午餐和休息排进行程。 | [问法与改程验收](docs/verification/turn-outcomes-2026-12-01/README.md) |
+| 按当天涉及的区域直接看逐小时天气，查看行程时段。 | [广州两区天气验收](docs/verification/region-weather-2026-12-01/checks.json) |
+| 从今日或地图删除一站、拖宽助手面板，切换行程后从历史里继续原对话。 | [工作台与跨行程历史验收](docs/verification/workspace-polish-2026-12-01/README.md) |
+
+本版完整自动化测试 592 项通过，生产构建通过。出发时间修改另有真实模型、高德路线及 Chrome 保存读回记录。
+
+## 历史版本 · 2026 年 11 月 29 日整合版
 
 分支 **`integration/release-2026-11-29`** 包含景点检索、多轮问答和行程编辑。11 月 30 日加入每日餐宿备选、本机行程管理和逐段交通安排，并接通飞猪酒店、美团餐馆推荐与地图定位。创建分支时，`main` 的提交为 `1f8bcc3`。[本地运行](#本地运行) · [景点票务检索 #47](https://github.com/hqiang335/4435-travel-assistant/pull/47) · [游客问答 #48](https://github.com/hqiang335/4435-travel-assistant/pull/48) · [行程编辑 #49](https://github.com/hqiang335/4435-travel-assistant/pull/49)
 
@@ -100,31 +113,32 @@
 
 ## 本地运行
 
-建议使用 Node.js 24 LTS。首次获取这个版本可直接克隆整合分支。
+建议使用 Node.js 24 LTS。首次获取 12 月 1 日的收尾前版本，可直接克隆对应分支。
 
 ```sh
-git clone --branch integration/release-2026-11-29 https://github.com/hqiang335/4435-travel-assistant.git
+git clone --branch release/2026-12-01-4176 https://github.com/hqiang335/4435-travel-assistant.git
 cd 4435-travel-assistant
 npm run install:ci
 cp .env.example .env.local
 ```
 
-已有干净工作区可先执行 `git fetch origin`，再执行 `git switch integration/release-2026-11-29`。保留自己的 `.env.local`，按需要补齐对应服务的配置。[配置示例](.env.example)
+已有干净工作区可先执行 `git fetch origin --tags`，再执行 `git switch release/2026-12-01-4176`。要精确复现这次验收，可用 `git switch --detach manxing-4176-2026-12-01`。服务凭据填写在本机的 `.env.local`。[配置示例](.env.example)
 
 | 能力 | 配置 |
 | --- | --- |
 | 高德底图、地点、路线 | `AMAP_JS_KEY`、`AMAP_SECURITY_JS_CODE`、`AMAP_WEB_SERVICE_KEY`；三者不可互换 |
 | 默认 AI 问答与规划 | `DEEPSEEK_API_KEY`；默认 `deepseek-flash`，可选服务端配置见示例 |
 | 美团资料 | `MEITUAN_DEVELOPER_TOKEN` |
+| 和风逐小时天气 | `QWEATHER_API_HOST`、`QWEATHER_API_KEY`，也支持配置示例中的 JWT 凭据 |
 | 飞猪资料 | `FLYAI_BRIDGE_URL`、`FLYAI_BRIDGE_TOKEN`；有部署保护时还需服务端 bypass token，详见[桥接说明](services/flyai-bridge/README.md) |
 
 只有高德 Web JS Key 用于浏览器底图；其余敏感凭据留在服务端。缺少模型或供应商配置会限制对应能力，不会自动使用他人的配置。线上环境需独立配置，本机文件不会自动上传。
 
 ```sh
-node scripts/preview-local.mjs
+node scripts/preview-local.mjs --port 4176
 ```
 
-打开终端输出的 <http://127.0.0.1:4173>，保持进程运行。修改后端后需重启；停止预览不会清空浏览器资料。`npm run dev` 是标准开发命令；旧版 macOS 无法启动 Cloudflare 本地运行时时，可用上面的兼容预览，它调用相同业务处理函数。
+打开终端输出的 <http://127.0.0.1:4176>，保持进程运行。修改后端后重新启动。行程保存在当前浏览器中。`npm run dev` 是标准开发命令，上面的兼容预览调用相同的业务处理函数。
 
 真机同 Wi-Fi 预览：`node scripts/preview-local.mjs --host 0.0.0.0 --port 4186`，手机打开终端打印的 LAN 地址。手机中的 `127.0.0.1` 指手机自身。
 
@@ -140,7 +154,7 @@ npm run build
 
 浏览器脚本需另有 Chrome 和 Playwright；可用 `PLAYWRIGHT_MODULE_PATH` 指向安装的 Playwright 入口文件。`tests/response-stream-browser.mjs` 使用受控流；`tests/response-live-ui.mjs --live`、`scripts/verify-response-live.mjs --live` 会访问真实接口并消耗配额，输出请使用新目录，保留原验收记录。
 
-要复验改期与拖动，先按上文启动预览，然后在另一终端运行 `DEMO_URL=http://127.0.0.1:4173 node tests/itinerary-manual-edit-browser.mjs`。如果 Chrome 安装在自定义位置，可通过 `CHROME_PATH` 指定可执行文件。
+要复验改期与拖动，先按上文启动预览，然后在另一终端运行 `DEMO_URL=http://127.0.0.1:4176 node tests/itinerary-manual-edit-browser.mjs`。如果 Chrome 安装在自定义位置，可通过 `CHROME_PATH` 指定可执行文件。
 
 | 资料 | 用途 |
 | --- | --- |
