@@ -46,3 +46,16 @@ node scripts/verify-account-sync-browser.mjs --url http://127.0.0.1:4206 --out /
 | 原游客资料 | 在最初创建游客行程的设备退出账号，可重新进入原游客行程，核对原金额。 |
 
 两端均操作同一套真实网页、账号接口和 SQLite 数据库。聊天使用一句问候，因此这次验收衡量的是问答历史的持久化。手机端采用 Chrome 手机视口，线上原址的 ChatGPT 登录与 D1 有各自的部署验收记录。
+
+## 原网址发布验收
+
+12 月 1 日，GitHub 将账号同步和 LangGraph 版本合入 `main`。发布标签为 `manxing-final-2026-12-01`。原慢行网址运行 Sites v29，应用代码对应 Git 提交 `78deedc`。随后的提交补全发布记录。[整合 PR #51](https://github.com/hqiang335/4435-travel-assistant/pull/51) · [合并前持续集成](https://github.com/hqiang335/4435-travel-assistant/actions/runs/46600957506) · [最终版 README 和架构图](../../../README.md#工作原理)
+
+| 检查 | 实际观察 |
+| --- | --- |
+| 原站登录 | 在访客浏览器打开欢迎页，点击「登录」，页面显示「使用 ChatGPT 登录」。 |
+| 线上数据库 | 会话接口读取 D1 工作区表后报告数据库就绪。访客请求个人工作区得到「请重新登录当前账号」。 |
+| 线上天气 | 浏览器向原站查询广州番禺 2026 年 12 月 2 日的天气，和风返回当天 00:00 至 23:00 的 24 个整点预报。 |
+| 数据写入与隔离 | 本地 Chrome 双会话验收覆盖 SQLite 的双向写入。本地 Worker 应用 D1 迁移后，以两个测试身份验证写入、隔离、版本冲突和删除。线上同一 ChatGPT 账号在两台已登录设备之间的写入与读回仍待实测。 |
+
+复验时，使用相同的慢行网址和 ChatGPT 账号，在两台设备上分别打开「费用」。在一台设备新增一笔测试支出，观察另一台已打开页面上的总额，然后在第二台删除并回到第一台核对总额。[原站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [Worker 与 D1 验收脚本](../../../scripts/verify-account-d1.mjs)

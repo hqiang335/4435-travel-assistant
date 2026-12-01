@@ -2,7 +2,7 @@
 
 慢行把旅行问答和当天的时间表放在同一个工作台。问「宽窄巷子哪里能坐着看川剧，要买票吗」，可以看到有出处的演出建议。再说「带长辈出门，帮我把午餐和下午休息排进去」，助手会给出调整前后的行程，点「接受并更新行程」后就能在地图和今日列表看到变化。
 
-[打开慢行](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [12 月 1 日最终整合分支](https://github.com/hqiang335/4435-travel-assistant/tree/release/2026-12-01-final) · [本地启动](#本地启动) · [工作原理](#工作原理) · [数据保存与分享](#数据保存与分享) · [验证记录](#验证记录)
+[打开慢行 · Sites v29](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [最终整合 PR #51](https://github.com/hqiang335/4435-travel-assistant/pull/51) · [本地启动](#本地启动) · [工作原理](#工作原理) · [数据保存与分享](#数据保存与分享) · [验证记录](#验证记录)
 
 ![成都行程接受 08:30 出发后，左栏显示宽窄巷子和人民公园的时间，右侧地图显示两站与步行路线](docs/verification/langgraph-runtime-2026-12-01/departure-map.png)
 
@@ -125,6 +125,7 @@ npm run build
 | 范围 | 已保存的证据 |
 | --- | --- |
 | 账号与同步 | 本地 SQLite 服务使用新账号和独立浏览器测了两轮，每轮 9 项均通过。桌面原有 28.50 元，同账号的手机视口新增 18 元后，桌面自动变为 46.50 元。另核对了 08:30 行程、对话、偏好、离线补传和换账号隔离。[桌面读回截图](docs/verification/account-sync-2026-12-01/desktop-autosync.png) · [完整结果](docs/verification/account-sync-2026-12-01/browser-results.json) · [复跑命令](docs/verification/account-sync-2026-12-01/README.md) |
+| 原站发布验收 | Sites v29 在原网址显示「使用 ChatGPT 登录」，会话接口读到线上 D1 已就绪，游客访问个人工作区时收到登录提示。和风实际返回了 12 月 2 日广州番禺的 24 个小时预报。线上同账号两台已登录设备的写入与读回仍待真实会话核验。[原站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [发布 PR #51](https://github.com/hqiang335/4435-travel-assistant/pull/51) |
 | 攻略、选店、行程操作的真实问答 | LangGraph 课堂快照在成都、广州、苏州共 17 题，最后两轮串行各 17/17。较早的并发轮有 2 题超时，供应商补查也曾只核实 1 家店。[逐轮结果和失败记录](docs/verification/langgraph-runtime-2026-12-01/README.md#验收结果) |
 | 改程接受、刷新与撤回 | 在真实 Chrome 中接受了长辈改程与 08:30 出发。刷新后查看地图、列表和版本，撤回恢复原安排。报告区分了真实供应商调用、固定回包以及手机视口测试。[浏览器读回](docs/verification/langgraph-runtime-2026-12-01/browser.json) · [同题迁移对照](docs/verification/langgraph-runtime-2026-12-01/README.md#同题比较与耗时) |
 | 逐小时天气、导航和实付分摊 | 保存了广州两区的天气交互、成都的高德查询，以及定位、地图配额耗尽、预算与分摊用例。[区域天气](docs/verification/region-weather-2026-12-01/checks.json) · [地图与费用验收](docs/verification/trip-field-tools-2026-12-01/README.md) |
@@ -139,4 +140,5 @@ npm run build
 | --- | --- |
 | [旅行界面](public/demo/) · [后端入口](worker/index.ts) · [共享业务代码](lib/) | 工作台用浏览器 JavaScript 实现，由 React / Vinext 应用托管。Node 本地预览和线上 Worker 复用同一套业务处理函数。 |
 | [项目状态与版本索引](docs/PROJECT_STATUS.md) · [OpenSpec](openspec/README.md) · [开发约定](AGENTS.md) | 功能规格、版本边界和如何验收一次改动。 |
+| [最终整合分支](https://github.com/hqiang335/4435-travel-assistant/tree/release/2026-12-01-final) · [最终版标签](https://github.com/hqiang335/4435-travel-assistant/tree/manxing-final-2026-12-01) | `manxing-final-2026-12-01` 标识 GitHub 交付版本，v29 是原网址的 Sites 发布版本号。 |
 | [原版 4176 标签](https://github.com/hqiang335/4435-travel-assistant/tree/manxing-4176-2026-12-01) · [4196 课堂快照](https://github.com/hqiang335/4435-travel-assistant/tree/snapshot/2026-12-01-langgraph-4196) | 4176 保留迁移前的 Agent，4196 快照保留 LangChain / LangGraph 迁移后的浏览器存储版。端口号是当时的本机演示标识。 |

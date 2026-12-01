@@ -5,4 +5,4 @@
 ## 2. Verify and release
 - [x] 2.1 Verify isolation, conflicts, idempotence, deletions and persistence with automated tests.
 - [x] 2.2 Check the actual browser flow across two independent sessions and document its evidence.
-- [ ] 2.3 Publish setup instructions, the architecture diagram, the verified default branch and the existing Site.
+- [x] 2.3 Publish setup instructions, the architecture diagram, the verified default branch and the existing Site. See the [release checks](../../../docs/verification/account-sync-2026-12-01/README.md#原网址发布验收).
