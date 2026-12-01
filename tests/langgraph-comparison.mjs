@@ -55,7 +55,9 @@ async function compareFrozen(){
       const start=performance.now();const res=await implementations[i].handleTravelAssistantRequest(request,env,options);
       const result=await res.json();assert.ok(res.ok&&result.ok,JSON.stringify(result.message));
       if(repeat>=2)samples[id][i].push(performance.now()-start);
-      const {nodes,first_content_ms,...contract}=project(result);
+      const contract=project(result);
+      delete contract.nodes;
+      delete contract.first_content_ms;
       pair[i]={...contract,answer:result.answer};
     }
     assert.deepEqual(pair[1],pair[0],id);
