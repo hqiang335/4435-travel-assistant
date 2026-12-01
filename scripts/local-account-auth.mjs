@@ -9,6 +9,21 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 const tokenIn = request => (request.headers.get('cookie') || '').split(';').map(s => s.trim()).find(s => s.startsWith(cookieName + '='))?.slice(cookieName.length + 1);
 const cookie = (request, token, maxAge) => cookieName + '=' + token + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=' + maxAge + (new URL(request.url).protocol === 'https:' ? '; Secure' : '');
 
+function isEmail(name) {
+  const parts = name.split('@');
+  if (parts.length !== 2 || name.length > 254) return false;
+  const [mailbox, domain] = parts;
+  const labels = domain.split('.');
+  return mailbox.length <= 64 && /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/i.test(mailbox)
+    && labels.length >= 2 && labels.every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label));
+}
+
+function admitAttempt(db, key, now, maximum) {
+  const row = db.prepare('INSERT INTO local_auth_attempts (bucket,count,expires) VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET count=count+1 RETURNING count')
+    .bind(digest(key), now + 15 * 60_000).first();
+  return row.count <= maximum;
+}
+
 export function localAccountAuth(address) {
   return {
     async user(request, db) {
@@ -19,26 +34,29 @@ export function localAccountAuth(address) {
     async action(route, request, db) {
       if (route === 'logout') {
         const token = tokenIn(request);
-        if (token) await db.prepare('DELETE FROM local_sessions WHERE digest=?').bind(digest(token)).run();
+        if (token) await db.batch([db.prepare('DELETE FROM local_sessions WHERE digest=?').bind(digest(token))]);
         return accountResponse({ok:true}, 200, {'Set-Cookie':cookie(request, '', 0)});
       }
       const body = await accountJson(request, 4096);
-      const name = typeof body?.username === 'string' ? body.username.trim().normalize('NFKC').toLowerCase() : '';
+      const identifier = body?.email ?? body?.identifier ?? body?.username;
+      const name = typeof identifier === 'string' ? identifier.trim().normalize('NFKC').toLowerCase() : '';
       const pw = body?.password;
-      if (!/^[\p{L}\p{N}_.-]{3,40}$/u.test(name) || typeof pw !== 'string' || pw.length < 10 || pw.length > 128)
-        return accountResponse({error:'用户名需 3–40 位，密码需 10–128 位'}, 400);
+      const legacyLogin = route === 'login' && /^[\p{L}\p{N}_.-]{3,40}$/u.test(name);
+      if (!isEmail(name) && !legacyLogin) return accountResponse({error:'请输入完整的邮箱地址'}, 400);
+      if (typeof pw !== 'string' || pw.length < 10 || pw.length > 128) return accountResponse({error:'密码需 10–128 位'}, 400);
       const now = Date.now();
       db.prepare('DELETE FROM local_auth_attempts WHERE expires<=?').bind(now).run();
       db.prepare('DELETE FROM local_sessions WHERE expires<=?').bind(now).run();
-      const bucket = digest(route + ':' + address);
-      const {count} = db.prepare('INSERT INTO local_auth_attempts (bucket,count,expires) VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET count=count+1 RETURNING count').bind(bucket, now+15*60_000).first();
-      if (count > (route==='register' ? 15 : 40)) return accountResponse({error:'尝试次数较多，请稍后再试'},429);
+      // Students can share a school network or a hosting proxy. Limit each login as well as the whole peer.
+      if (!admitAttempt(db, route + ':address:' + address, now, route === 'register' ? 120 : 240)
+        || !admitAttempt(db, route + ':account:' + name, now, route === 'register' ? 8 : 20))
+        return accountResponse({error:'尝试次数较多，请稍后再试'},429);
       const existing = db.prepare('SELECT owner,salt,password_hash FROM local_users WHERE username=?').bind(name).first();
       const salt = route==='login' && existing ? existing.salt : randomBytes(16).toString('hex');
       const hash = await derive(pw, salt, 32, {N:32768,r:8,p:1,maxmem:64*1024*1024});
       if (route==='login' && (!existing || !timingSafeEqual(hash, Buffer.from(existing.password_hash,'hex'))))
-        return accountResponse({error:'用户名或密码有误'},401);
-      if (route==='register' && existing) return accountResponse({error:'该用户名已被使用'},409);
+        return accountResponse({error:'账号或密码有误'},401);
+      if (route==='register' && existing) return accountResponse({error:'该邮箱已注册，请登录'},409);
       const id = route==='register' ? 'local-' + randomUUID() : existing.owner;
       const token = randomBytes(32).toString('hex');
       const statements = [];
@@ -47,9 +65,10 @@ export function localAccountAuth(address) {
       const previous = tokenIn(request);
       if(previous) statements.push(db.prepare('DELETE FROM local_sessions WHERE digest=?').bind(digest(previous)));
       statements.push(db.prepare('INSERT INTO local_sessions (digest,owner,expires) VALUES (?,?,?)').bind(digest(token),id,now+age*1000));
-      try { db.batch(statements); }
+      try { await db.batch(statements); }
       catch (error) {
-        if(route==='register' && db.prepare('SELECT owner FROM local_users WHERE username=?').bind(name).first()) return accountResponse({error:'该用户名已被使用'},409);
+        // SQLITE_CONSTRAINT_PRIMARYKEY from a concurrent registration of the same username.
+        if(route==='register' && error.errcode===1555 && db.prepare('SELECT owner FROM local_users WHERE username=?').bind(name).first()) return accountResponse({error:'该邮箱已注册，请登录'},409);
         throw error;
       }
       return accountResponse({user:{id,name},mode:'local'},200,{'Set-Cookie':cookie(request,token,age)});

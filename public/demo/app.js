@@ -1220,6 +1220,12 @@ assistantUI=installTravelAssistant({
 });
 workspaceReady = true;
 if (!readonly) workspace.start();
+const entryURL = new URL(location.href);
+if (!readonly && entryURL.searchParams.get('account') === 'login') {
+    entryURL.searchParams.delete('account');
+    history.replaceState(null, '', entryURL);
+    accountUI.show();
+}
 async function previewSavedConversation(id,back) {
     const viewingTrip=state.id,thread=await readConversation(id);
     if(readonly||state.id!==viewingTrip)return;

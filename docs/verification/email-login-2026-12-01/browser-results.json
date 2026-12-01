@@ -1,0 +1,80 @@
+{
+  "result": "passed",
+  "checks": [
+    "从嵌入页点一次即可打开独立网址的邮箱登录表单",
+    "未登录的独立设备看不到游客行程，私有工作区接口返回 401",
+    "注册后游客资料仍独立，主动导入后 SQLite 读回已有行程和原费用",
+    "另一设备首次登录，从页面读回 08:30 的行程开始时间、原金额、长期偏好和同一段问答",
+    "手机新增交通支出，桌面已打开的费用页自动出现，桌面刷新后总额仍正确",
+    "桌面离线记账在本机立即可见，联网后自动出现在手机，总额精确到分",
+    "手机确认删除一笔支出后，桌面自动移除同一条记录并重新计算总额",
+    "退出后会话失效，第二账号在同一台手机得到独立的空工作区，第一账号仍保有行程、会话和偏好",
+    "原设备退出账号后可重新看到游客的原行程和原金额，账号内后续编辑仍归账号所有",
+    "全部操作未触发浏览器未处理异常"
+  ],
+  "screens": [
+    {
+      "file": "email-registration.png",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      }
+    },
+    {
+      "file": "mobile-imported-expense.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "mobile-restored-conversation.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "desktop-autosync.png",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      }
+    },
+    {
+      "file": "mobile-isolated-workspace.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "responses": {
+    "GET /api/account/session 200": 9,
+    "POST /api/account/register 200": 2,
+    "GET /api/account/workspace 200": 20,
+    "PUT /api/account/workspace 200": 4,
+    "POST /api/account/login 200": 1,
+    "POST /api/account/logout 200": 2
+  },
+  "observations": {
+    "importPanelOpenAfterSave": false
+  },
+  "storageRecordTypes": [
+    "preferences",
+    "thread",
+    "trip"
+  ],
+  "browser": "158.0.8127.37",
+  "contexts": [
+    {
+      "width": 1280,
+      "height": 860
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "finishedAt": "2026-12-01T08:57:47.784Z"
+}

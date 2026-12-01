@@ -32,8 +32,8 @@ const fixture = {
 };
 const runId = randomBytes(6).toString('hex');
 const credentials = {
-  owner: { username: 'tour_' + runId, password: randomBytes(24).toString('base64url') },
-  other: { username: 'new_' + runId, password: randomBytes(24).toString('base64url') },
+  owner: { email: 'tour_' + runId + '@example.test', password: randomBytes(24).toString('base64url') },
+  other: { email: 'new_' + runId + '@example.test', password: randomBytes(24).toString('base64url') },
 };
 const checked = name => { checks.push(name); console.info('✓', name); };
 const button = (page, name) => page.getByRole('button', { name, exact: true });
@@ -60,16 +60,16 @@ async function createDevice(viewport, mobile = false) {
   return { context, page };
 }
 
-async function screenshot(page, name) {
+async function screenshot(page, name, maskCredentials = true) {
   if (!options.out) return;
   await page.evaluate(() => document.fonts.ready);
   // Generated account identifiers and password fields are unrelated to the evidence.
   const mask = [
-    page.getByText(credentials.owner.username, { exact: false }),
-    page.getByText(credentials.other.username, { exact: false }),
-    page.locator('input[type=password],input[name=username]'),
+    page.getByText(credentials.owner.email, { exact: false }),
+    page.getByText(credentials.other.email, { exact: false }),
+    page.locator('input[type=password],input[autocomplete=username]'),
   ];
-  await page.screenshot({ path: join(options.out, name + '.png'), animations: 'disabled', mask });
+  await page.screenshot({ path: join(options.out, name + '.png'), animations: 'disabled', mask: maskCredentials ? mask : [] });
   screens.push({ file: name + '.png', viewport: page.viewportSize() });
 }
 
@@ -92,7 +92,13 @@ async function authenticate(page, identity, register = false) {
   await account(page);
   if (register) await page.locator('[data-account-mode="register"]').click();
   const form = page.locator('#account-form');
-  await form.locator('[name=username]').fill(identity.username);
+  if (register && identity === credentials.owner) {
+    assert.equal(await form.getByLabel('邮箱').getAttribute('type'), 'email');
+    assert.equal(await form.getByLabel('密码').inputValue(), '');
+    assert.equal(await form.getByLabel('邮箱').inputValue(), '');
+    await screenshot(page, 'email-registration', false);
+  }
+  await form.getByLabel('邮箱').fill(identity.email);
   await form.locator('[name=password]').fill(identity.password);
   const accepted = page.waitForResponse(r =>
     new URL(r.url()).pathname === '/api/account/' + (register ? 'register' : 'login') && r.request().method() === 'POST');
@@ -191,6 +197,20 @@ try {
   const desktop = await createDevice(desktopSize);
   const mobile = await createDevice(phoneSize, true);
   const a = desktop.page, b = mobile.page;
+  stage = '从创空间内嵌页进入邮箱登录';
+  const wrapper = await desktop.context.newPage();
+  const portal = new URL('/studio',base);
+  portal.hostname = 'localhost';
+  await wrapper.route(portal.href,route => route.fulfill({contentType:'text/html',body:'<iframe src="' + base.href + '"></iframe>'}));
+  await wrapper.goto(portal.href);
+  const frame = wrapper.frameLocator('iframe');
+  await frame.getByRole('button',{name:'登录账号'}).first().click();
+  const [direct] = await Promise.all([desktop.context.waitForEvent('page'),frame.getByRole('link',{name:'在独立页面登录'}).click()]);
+  await direct.locator('#account-form').getByLabel('邮箱').waitFor();
+  assert.equal(new URL(direct.url()).origin,base.origin);
+  await direct.close();
+  await wrapper.close();
+  checked('从嵌入页点一次即可打开独立网址的邮箱登录表单');
   stage = '游客本机数据';
   const anonymous = await b.request.get(new URL('/api/account/workspace', base).href);
   assert.equal(anonymous.status(), 401);

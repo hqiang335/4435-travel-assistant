@@ -2,7 +2,7 @@
 
 慢行把旅行问答和当天的时间表放在同一个工作台。问「宽窄巷子哪里能坐着看川剧，要买票吗」，可以看到有出处的演出建议。再说「带长辈出门，帮我把午餐和下午休息排进去」，助手会给出调整前后的行程，点「接受并更新行程」后就能在地图和今日列表看到变化。
 
-[打开慢行 · Sites v29](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [最终整合 PR #51](https://github.com/hqiang335/4435-travel-assistant/pull/51) · [本地启动](#本地启动) · [工作原理](#工作原理) · [数据保存与分享](#数据保存与分享) · [验证记录](#验证记录)
+[课堂演示与邮箱登录](#本地启动) · [独立站部署](#部署邮箱独立站) · [原演示站 · Sites v29](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [工作原理](#工作原理) · [数据保存与分享](#数据保存与分享) · [验证记录](#验证记录)
 
 ![成都行程接受 08:30 出发后，左栏显示宽窄巷子和人民公园的时间，右侧地图显示两站与步行路线](docs/verification/langgraph-runtime-2026-12-01/departure-map.png)
 
@@ -77,7 +77,9 @@ flowchart TD
     Accept --> Trip["今日与地图读取同一份行程"]
     Trip --> Workspace["个人工作区"]
     Answer -->|保存会话历史| Workspace
-    Workspace <-->|登录后自动同步| Store[("本地 SQLite 或线上 D1")]
+    Workspace <-->|慢行邮箱账号| SQLite[("课堂或独立站的 SQLite")]
+    SQLite -->|独立站提交后校验| Backup[("私有持久化目录 · 最近两代副本")]
+    Workspace <-->|原 Sites 账号| D1[("原站 D1")]
 ```
 
 **LangChain** 把模型消息和工具参数接到同一套接口。**LangGraph** 规定下一步要执行什么。以长辈同行的请求为例，程序会分别调查每站游玩时长、附近午餐和园内休息，把结果汇合后才排程。即使查餐馆的请求先返回，仍要等其他子任务完成。能否保存由行程版本、签名和排程校验决定。[可放大的架构图](docs/verification/langgraph-runtime-2026-12-01/architecture.svg) · [七张状态图说明](docs/verification/langgraph-runtime-2026-12-01/README.md) · [主图](lib/travel-assistant.mjs) · [慢节奏排程](lib/paced-day.mjs)
@@ -88,10 +90,13 @@ flowchart TD
 
 | 使用方式 | 如何登录 | 数据写到哪里 |
 | --- | --- | --- |
-| 本地课堂演示 | 在欢迎页或工作台右上点「登录」，首次点「创建账号」，设置用户名和至少 10 位的密码。另一浏览器使用相同的本地账号。 | 运行预览服务的电脑上的 SQLite 文件 `.data/manxing.sqlite`。可用 `MANXING_DB_PATH` 指定持久化文件路径。 |
-| 线上慢行 | 在原网址点「登录」后选「使用 ChatGPT 登录」，第二台设备使用同一 ChatGPT 账号。 | 原站绑定的 Cloudflare D1。网站按登录者的身份读取个人工作区。 |
+| 本地课堂演示 | 点「登录 → 创建账号」，填写邮箱和至少 10 位的密码。以后用邮箱和密码登录。已有的本机用户名可继续填在邮箱栏。 | 演示电脑的 SQLite 文件 `.data/manxing.sqlite`，可用 `MANXING_DB_PATH` 指定其他路径。 |
+| 独立邮箱站 | 两台设备打开同一个独立网址，登录同一慢行账号。使用邮箱和密码，日常登录免收验证码。 | 单实例运行 SQLite。每次保存成功前，将完整数据库写入私有持久化目录并校验，容器更换时从副本恢复。 |
+| 原 Sites v29 | 在原网址选「使用 ChatGPT 登录」。 | 该站原有的 Cloudflare D1。老账号仍可在原站读取。 |
 
-本地和线上是两套独立的账号与数据库。课堂用一台电脑也能展示同步，两个隔离的浏览器窗口均打开 [本地服务](http://127.0.0.1:4206)。用两台真实设备时，可以各自打开[同一个线上地址](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site)，也可以连接同一台演示服务器。
+各站分别保存账号和工作区。邮箱在独立版中用作登录名，当前版本没有邮件找回密码。课堂用一台电脑也能展示同步，两个独立的浏览器环境均打开[本地服务](http://127.0.0.1:4206)。用手机演示时，电脑和手机连同一 Wi-Fi，电脑以 `--host 0.0.0.0 --port 4206` 启动，两端打开终端列出的局域网网址。
+
+若要把原站某份行程带到新站，在原站复制分享链接，保留从 `#plan=` 开始的完整片段，把它接到新站首页地址后打开，再点「复制为我的行程」。分享只含行程快照。原站的对话、偏好和私人账目仍在原账号下，同名邮箱不会自动关联两个站的账号。
 
 原来有游客记录的设备，先在**原来的浏览器和网址**登录，再从账号面板点「带入本机游客数据」。游客原件会保留。以前若用的是本机 4176 或 4196，要沿用原协议、主机名和端口（`localhost` 和 `127.0.0.1` 各有一份浏览器存储）。先退出旧预览，用本版在原地址启动一次，登录并带入资料。此后使用同一 SQLite 数据库的本地服务就能读到。
 
@@ -106,11 +111,27 @@ flowchart TD
 
 **课堂备份。** 退出本地预览服务后，把整个 `.data/` 目录复制到自己的备份位置，恢复时在服务停止状态下放回原路径。自定义了 `MANXING_DB_PATH` 时，备份对应数据库及其同名 SQLite 辅助文件。数据库包含个人账号和旅行记录，请勿放进仓库或演示素材包。
 
-### 部署到原站
+### 部署邮箱独立站
+
+仓库根目录的 Dockerfile 提供独立的网页、账号服务和旅行助手，监听 `7860`。部署目标为魔搭 Docker 创空间，发布者使用已绑定阿里云并完成实名的账号。创建时选平台显示免费的 CPU 资源，设为**应用公开、源码受保护（Protected）**，使用单实例。访客直接打开应用提供的独立 HTTPS 网址。正式网址在发布并验证后登记。[魔搭 Docker 创空间](https://modelscope.cn/docs/studios/docker) · [官方部署流程](https://github.com/modelscope/modelscope-skills/blob/main/skills/ms-studio-deploy/references/deployment-workflow.md)
+
+1. 只上传当前版本的运行文件。根目录的 `.dockerignore` 定义构建范围。在 Git 中同步到创空间时，使用下方清单将运行文件导出到单独的目录，再提交到受保护的创空间。账号数据库、开发历史和课堂材料保存在原处。
+2. 把应用的直接访问地址设置为 `MANXING_PUBLIC_ORIGIN`（含 `https://`）。在创空间的 **Secrets** 中添加本页配置表中的高德、DeepSeek、美团、飞猪和和风凭据。容器自带飞猪 CLI 与票务日历浏览器；使用内置飞猪桥时设置 `FLYAI_API_KEY`、独立生成的 `FLYAI_BRIDGE_TOKEN`，将 `FLYAI_BRIDGE_URL` 留空。魔搭发布令牌只在发布者本机使用。
+3. 挂载可由应用用户写入的持久化目录 `/mnt/workspace`。镜像默认把已校验的最新两代副本保存到 `/mnt/workspace/manxing-account-checkpoints`。备份该目录时按私人账号资料保管。在普通本地磁盘部署可只设置 `MANXING_DB_PATH` 并清空 `MANXING_SNAPSHOT_DIR`。[魔搭的持久化目录说明](https://github.com/modelscope/ms-cookbook/blob/main/AUTH-AND-DISCUSSION.md#创空间部署)
+4. 发布后直接打开应用地址，在两个独立浏览器中注册、登录同一账号，保存并读回一份行程。替换容器后再次登录读回，最后从课堂使用的网络检查地图、助手和天气。
+
+```sh
+git archive --format=tar HEAD -- Dockerfile .dockerignore package.json package-lock.json \
+  public lib drizzle scripts/preview-local.mjs scripts/local-account-auth.mjs scripts/local-account-db.mjs \
+  scripts/account-checkpoints.mjs services/flyai-bridge/bridge.mjs services/flyai-bridge/package*.json \
+  services/ticket-calendar/reader.mjs services/ticket-calendar/public-offer.mjs services/ticket-calendar/package*.json > /tmp/manxing-studio.tar
+```
+
+### 部署到原 Sites 站
 
 `.openai/hosting.json` 保留原 Sites 项目的标识，并声明 D1 绑定 `DB`。Sites 负责登录入口和托管数据库。数据库表在 `db/schema.ts` 定义，结构变更后运行 `npm run db:generate`，将生成的 SQL 与元数据一同保存在 `drizzle/`。[托管配置](.openai/hosting.json) · [数据库结构](db/schema.ts) · [迁移目录](drizzle/)
 
-将需要的供应商变量和签名密钥设在**原站的服务端环境**。构建 `npm run build` 会生成 `dist/server/index.js`。从目标版本向原 Sites 项目发布源码和构建物时，托管平台会应用数据库迁移并保留原网址。自行部署到其他域名时需要接入对应服务的身份验证。GitHub 合并和站点发布是两步。每次发布后可分别在两个登录窗口核对同一份新行程。
+将需要的供应商变量和签名密钥设在**原站的服务端环境**。构建 `npm run build` 会生成 `dist/server/index.js`。从目标版本向原 Sites 项目发布源码和构建物时，托管平台会应用数据库迁移并保留原网址。GitHub 合并和站点发布是两步。
 
 ## 验证记录
 
@@ -124,6 +145,8 @@ npm run build
 
 | 范围 | 已保存的证据 |
 | --- | --- |
+| 独立邮箱版 | 本地通过 631 项自动化测试。真实 Chrome 的两个独立会话通过 10 项操作检查，包含从嵌入页打开登录、双向同步、离线补传、旧游客数据导入和换号隔离。另用两个相继启动的服务进程验证 HTTPS 代理后的会话与行程恢复。[邮箱注册页面](docs/verification/email-login-2026-12-01/email-registration.png) · [浏览器结果](docs/verification/email-login-2026-12-01/browser-results.json) |
+| 独立站容器 | GitHub 的 Linux 环境实测从仓库构建 Docker 镜像。第一个容器通过邮箱注册并保存广州行程，第二个全新容器挂载同一份持久化目录后，使用原邮箱登录并读回该行程。[Linux 构建与容器替换验收](https://github.com/hqiang335/4435-travel-assistant/actions/runs/46612752812/job/142521891391) |
 | 账号与同步 | 本地 SQLite 服务使用新账号和独立浏览器测了两轮，每轮 9 项均通过。桌面原有 28.50 元，同账号的手机视口新增 18 元后，桌面自动变为 46.50 元。另核对了 08:30 行程、对话、偏好、离线补传和换账号隔离。[桌面读回截图](docs/verification/account-sync-2026-12-01/desktop-autosync.png) · [完整结果](docs/verification/account-sync-2026-12-01/browser-results.json) · [复跑命令](docs/verification/account-sync-2026-12-01/README.md) |
 | 原站发布验收 | Sites v29 在原网址显示「使用 ChatGPT 登录」，会话接口读到线上 D1 已就绪，游客访问个人工作区时收到登录提示。和风实际返回了 12 月 2 日广州番禺的 24 个小时预报。线上同账号两台已登录设备的写入与读回仍待真实会话核验。[原站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [发布 PR #51](https://github.com/hqiang335/4435-travel-assistant/pull/51) |
 | 攻略、选店、行程操作的真实问答 | LangGraph 课堂快照在成都、广州、苏州共 17 题，最后两轮串行各 17/17。较早的并发轮有 2 题超时，供应商补查也曾只核实 1 家店。[逐轮结果和失败记录](docs/verification/langgraph-runtime-2026-12-01/README.md#验收结果) |

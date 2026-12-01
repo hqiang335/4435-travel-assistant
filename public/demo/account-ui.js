@@ -78,8 +78,16 @@ export function accountControls(session, workspace, {modal, toast}) {
       modal('账号连接', '<div class="account-panel"><p>暂时无法连接账号服务。恢复连接后可以登录。</p><button class="secondary" data-account-retry>重试连接</button></div>');
       return;
     }
+    if (window.self !== window.top) {
+      modal('登录慢行', '<div class="account-panel"><a class="primary" href="/?account=login" target="_blank" rel="noopener">在独立页面登录</a></div>');
+      return;
+    }
     const creating = mode === 'register';
-    modal(creating ? '创建本地账号' : '登录本地演示', '<form class="account-panel" id="account-form" data-mode="' + mode + '"><label class="field">用户名<input name="username" required minlength="3" maxlength="40" autocapitalize="none" autocomplete="username"></label><label class="field">密码<input type="password" name="password" required minlength="10" maxlength="128" autocomplete="' + (creating?'new-password':'current-password') + '"></label>' + (creating?'<p class="small muted">用户名 3–40 位，密码至少 10 位。</p>':'') + '<div class="account-actions"><button type="submit" class="primary">' + (creating?'创建账号':'登录') + '</button><button type="button" class="text-btn" data-account-mode="' + (creating?'login':'register') + '">' + (creating?'已有账号，去登录':'创建账号') + '</button></div></form>');
+    modal(creating ? '创建慢行账号' : '登录慢行', `<form class="account-panel" id="account-form" data-mode="${mode}">
+      <label class="field">邮箱<input type="${creating ? 'email' : 'text'}" name="${creating ? 'email' : 'identifier'}" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></label>
+      <label class="field">密码<input type="password" name="password" required minlength="10" maxlength="128" autocomplete="${creating ? 'new-password' : 'current-password'}" ${creating ? 'placeholder="至少 10 位"' : ''}></label>
+      <p class="form-feedback small" role="status"></p>
+      <div class="account-actions"><button type="submit" class="primary">${creating ? '创建账号' : '登录'}</button><button type="button" class="text-btn" data-account-mode="${creating ? 'login' : 'register'}">${creating ? '已有账号，去登录' : '创建账号'}</button></div></form>`);
   }
   async function post(route, body) {
     const result = await fetch('/api/account/' + route, {method:'POST', credentials:'same-origin', cache:'no-store',
