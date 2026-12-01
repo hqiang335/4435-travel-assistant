@@ -6,7 +6,9 @@
     "stability-fixed-context": 12,
     "stability-fixed-repeat": 6,
     "stability-jchen": 10,
-    "stability-previous": 7
+    "stability-previous": 7,
+    "holdout-hangzhou": 3,
+    "chengdu-cross-v2.1.1": 1
   },
   "baseline_native": {
     "questions_per_version": 7,
@@ -246,17 +248,17 @@
     }
   ],
   "engineering": {
-    "unit_tests": 690,
-    "passed": 688,
+    "unit_tests": 695,
+    "passed": 693,
     "failed": 0,
     "skipped": 2,
     "skip_reason": "Optional FlyAI CLI integrity checks; real FlyAI calls used the existing official CLI installation.",
-    "targeted_stability_tests": 23,
+    "targeted_stability_tests": 28,
     "modified_file_eslint": "passed",
     "typescript_no_emit": "passed",
     "build": "passed with existing vinext route classification warning",
     "strict_openspec": "passed",
-    "runtime_skill": "travel-skills/2.1.0-browser-stability",
+    "runtime_skill": "travel-skills/2.1.1-browser-stability",
     "tests_are_not_end_to_end_success_rate": true
   },
   "not_claimed": [
@@ -266,12 +268,12 @@
     "No production deploy, remote push or merge."
   ],
   "source_hashes": {
-    "lib/conversation-tools.mjs": "2b0030532b3d71599d0984326e7cfadc7dbed21d1b30325e40bb8475e38607c4",
+    "lib/conversation-tools.mjs": "d42c8477ec214ff82a4aedb7cef20268abfa059d1087687dde281f71fd46418f",
     "lib/local-adjustment.mjs": "18c047fe923a8a418747e9ba6c70f46704c2d9263cb9d0ae83f36e3e8d1e5a13",
-    "lib/agent-skills.mjs": "eb7ed41edeaaa5c96a79c5b9405667f257a3196d757180a09dae2d09ed01f19c",
+    "lib/agent-skills.mjs": "981a92716365b0a58815d09ddf54734de8f7af4835f0000747f022e7034c754c",
     "lib/travel-assistant.mjs": "4075f08c81c73aea14e21f229bfe52b13731a13936b3f19970210649c7aa7817",
     "lib/travel-suppliers.mjs": "863eb06966fa7abea22aad534e13e155feffe287661a0ca6e5667ed5de6e2895",
-    "lib/jchen-dialogue.mjs": "6e59ba39a80444e06cb2384f6ae07a2bd02b2fd7f5b037f4eeee82261b585553",
+    "lib/jchen-dialogue.mjs": "7bbe5ae9e51b3ad557d31e0ecc8e31e88605c0944282047427b6a580a74b390b",
     "lib/assistant-research.mjs": "d78220788c040b1e0f596603fd0ccc0cc75aef86f783cd1c9ebed372407bd1bd",
     "lib/response-citations.mjs": "aef2f4342e80df7a7bc90745f1d358ffd85772d78d9c2e92444da8a2379e1ab6",
     "lib/discussion-plan.mjs": "d6198e4006fb178fb6d81bfc9c8544359433a13ff7544b49808d07f61408c4b4",
@@ -280,15 +282,41 @@
     "public/demo/assistant-blocks.js": "7b359d801e2a2c1deb2661f9b79837233a2bc2c33ba92c90e37b56783a4a30e1",
     "public/demo/conversation-proposal.js": "72e1173920552473f551f662eaacd1053a36fcc36942bf82c86ac52b8f05b704",
     "public/demo/travel-chat.js": "c0a3de1aec4d34e7db45b48aa2f262897e40bd06ea12436594a70056efa629e3",
-    "public/sw.js": "e4b3fcfef1e09dcc86de5f679b601fe73363581ff017af26f7510b0f8e4320e0"
+    "public/sw.js": "e4b3fcfef1e09dcc86de5f679b601fe73363581ff017af26f7510b0f8e4320e0",
+    "lib/agent-runtime.mjs": "2497ee85560628c0aec143392afb04befba1dc4e346d99822751a001311486f6",
+    "lib/supplier-routing.mjs": "b6763f4af0bd35d7dad89cca7dc8b5c45658a0c2ba26b2c0ac0187d2462d7165"
   },
   "notion_sync": {
     "E03": "4179b3ed3a15818b9cc8e5014acd258b",
     "execution_checklist": "4179b3ed3a15814886b1d9070805ad13",
-    "status": "append confirmed on both pages; no warnings",
+    "status": "initial summary and cross-city addendum confirmed on both pages; no warnings",
     "date": "2026-12-02 Asia/Shanghai"
   },
   "local_entry": "http://127.0.0.1:48622",
   "final_head_basis": "5114910",
-  "final_format_only_change": "Repeated identical dietary caution is collapsed within the same adjacent section; focused regression included in final full suite."
+  "final_format_only_change": "Repeated identical dietary caution is collapsed within the same adjacent section; focused regression included in final full suite.",
+  "cross_city_holdout": {
+    "records": "holdout-runs.json",
+    "hangzhou_original_question_attempts": 3,
+    "initial_incomplete_ms": 61685,
+    "second_timeout_ms": 77476,
+    "final_completed_ms": 52367,
+    "final_formal_activities": 0,
+    "final_discussion_visits": 2,
+    "final_meals": [
+      "lunch",
+      "dinner"
+    ],
+    "accepted_or_written": false,
+    "chengdu_existing_two_stops": "complete discussion, saved activities unchanged",
+    "corrections": [
+      "Current-turn candidate lookup set outlives rolling 30-entity memory",
+      "Server-owned itinerary draft routes to itinerary research",
+      "Busy venue supplier is not re-queried at changed anchors within one day draft",
+      "Nested lookup cannot replace main conversation deadline with old 55-second query timer",
+      "Incomplete draft does not expose unrelated meal/hotel cards as its route"
+    ],
+    "boundary": "This is a specific cross-city holdout with failures retained, not a product-wide success rate. Final answer remains verbose and source-dependent."
+  },
+  "followup_basis": "92a8607"
 }

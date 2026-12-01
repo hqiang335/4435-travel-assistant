@@ -6,6 +6,8 @@ import {scheduledVisit} from '../lib/guide-experts.mjs';
 import {missingPreviewMeals,previewTimetable} from '../lib/discussion-plan.mjs';
 import {runConversation,initialConversation} from '../lib/conversation-tools.mjs';
 import {mergeLocalDraft} from '../lib/local-adjustment.mjs';
+import {planSupplierRoute} from '../lib/supplier-routing.mjs';
+import {createRuntime} from '../lib/agent-runtime.mjs';
 import {conversationTrip} from './fixtures/conversation-trip.mjs';
 import {renderBlocks} from '../public/demo/assistant-blocks.js';
 
@@ -215,4 +217,51 @@ test('a first direct prose reply cannot bypass dietary review or publish unresol
   const result=await runConversation({...h,first:{message:{role:'assistant',content:'不要鳝鱼。[poi-BGUESSED01]'}},
     run:{...h.run,model:async role=>role==='dietary_claim_review'?{unsupported:[{line:1,claim:'不要鳝鱼'}]}:{edits:[]}}});
   assert.doesNotMatch(result.answer,/鳝鱼|BGUESSED01/);assert.match(result.answer,/不吃内脏/);
+});
+
+test('a researched place remains known for the whole turn after more than thirty later candidates',async()=>{
+  const h=harness('湖边加老街，给讨论草案');let turns=0;
+  const result=await runConversation({...h,first:call('create_itinerary_draft',{day:1}),workflow:async()=>({ok:true,answer:'资料已取得',draft_evidence:{},blocks:[],sources:[]}),
+    lookup:async name=>({candidates:Array.from({length:10},(_,i)=>({provider_id:'B'+String(Number(name.slice(1))*10+i).padStart(9,'0'),name:'景点'+name+'-'+i,address:'已查地址'}))}),
+    run:{...h.run,model:async role=>{
+      if(role==='conversation_summary_review')return {edits:[]};
+      if(++turns===1)return {message:{role:'assistant',tool_calls:[0,1,2,3].map(i=>call('find_place',{name:'q'+i}).message.tool_calls[0])}};
+      return call('finish',{message:'| 时间 | 安排 |\n| --- | --- |\n| 09:00–09:30 | 景点q0-0 |',discussion_plan:{day:1,visits:[{place_id:'B000000000',name:'景点q0-0',minutes:30}],meals:[]}});
+    }}});
+  assert.equal(result.discussion_draft,true);assert.equal(h.state.discussion_plan.visits[0].place_id,'B000000000');
+  assert.equal(result.blocks.find(b=>b.type==='places').places[0].provider_id,'B000000000');
+});
+
+test('an incomplete new draft cannot fall back to displaying unrelated selected hotel or dining cards',async()=>{
+  const h=harness('先讨论整天');h.run.usage.model_calls=1;
+  h.state.discussion_plan={day:1,visits:[{place_id:'B001C7X8QA',name:'旧草案公园',minutes:60}],meals:[]};
+  const first={message:{role:'assistant',tool_calls:[call('create_itinerary_draft',{day:1}),call('show_places',{place_ids:['B001C7YCM4']})].flatMap(c=>c.message.tool_calls)}};
+  const result=await runConversation({...h,first,readPlace:async id=>({provider_id:id,name:'餐宿备选'}),
+    workflow:async()=>({ok:true,answer:'取得资料',draft_evidence:{},sources:[],blocks:[]}),run:{...h.run,limits:{models:1,tokens:140000}}});
+  assert.match(result.answer,/尚未完成完整时间安排/);assert.ok(!result.blocks.some(b=>b.type==='places'));
+});
+
+test('a server-owned day discussion requests itinerary research even when meals and an unknown hotel are mentioned',()=>{
+  const route=planSupplierRoute({intent:'discover',deliverable:'itinerary_draft',kinds:['visit'],question:'酒店和餐馆没定，湖边加老街的一天，含两餐的讨论草案'}, {configuredProviders:['flyai','meituan']});
+  assert.equal(route.domain,'attraction');assert.deepEqual(route.initial_providers,['flyai']);
+});
+
+test('a nested lookup cannot replace the conversation deadline with a legacy fifty-five-second timer',t=>{
+  t.mock.timers.enable({apis:['setTimeout','Date'],now:0});
+  const run=createRuntime({});run.conversationCapacity();run.classify('place');t.mock.timers.tick(55001);
+  assert.equal(run.signal.aborted,false);run.dispose();
+  const legacy=createRuntime({});legacy.classify('place');t.mock.timers.tick(55001);assert.equal(legacy.signal.aborted,true);legacy.dispose();
+});
+
+test('a busy meal provider is not re-queried at another anchor while a complete day draft is still owed',async()=>{
+  const h=harness('湖边和老街，完整讨论草案'),text='| 时间 | 安排 |\n| --- | --- |\n| 09:00–10:00 | 人民公园 |';let turn=0,mealQueries=0;
+  const result=await runConversation({...h,first:call('create_itinerary_draft',{day:1}),workflow:async plan=>{
+    if(plan.intent==='draft')return {ok:true,answer:'取得资料',draft_evidence:{},sources:[],blocks:[]};
+    mealQueries++;return {ok:true,answer:'来源繁忙',sources:[],blocks:[{type:'venue_source',provider:'meituan',status:'unavailable',reason:'upstream_busy'}]};
+  },run:{...h.run,withSupplementBudget:fn=>fn(),model:async role=>{
+    if(role==='conversation_summary_review')return {edits:[]};
+    if(++turn<=2)return call('consult_travel',{plan:{intent:'discover',kinds:['restaurant'],scope:'nearby',anchor:turn===1?'湖边':'老街'}});
+    return call('finish',{message:text,discussion_plan:{day:1,visits:[{place_id:'B001C7X8QA',name:'人民公园',minutes:60}],meals:[]}});
+  }}});
+  assert.equal(mealQueries,1);assert.match(result.answer,/09:00/);assert.equal(result.discussion_draft,true);
 });

@@ -63,3 +63,18 @@ The main model MUST own the delivered discussion plan. Every answer and supplier
 #### Scenario: Complete source viewing
 - **WHEN** the user expands a platform source
 - **THEN** the full returned text retains its structure, is distinguished from the admitted excerpt, and no internal citation placeholders appear in the answer
+
+### Requirement: 本轮已查地点与主会话时限
+系统 SHALL 在本轮结束前保留全部实际检索候选用于引用校验，即使跨轮摘要中的地点数量有上限；嵌套资料任务 SHALL 保留主会话的总时限，不用旧的简单查询时限截断整轮。
+
+#### Scenario: 多个检索后的主路线仍引用最早已查地点
+- **WHEN** 主模型为同一讨论草案查到超过 30 个候选，最终选择其中早先已核对的地点
+- **THEN** 该地点仍可用于结构化讨论路线及实际地图卡片，不因滚动摘要淘汰而变成未知 ID
+
+#### Scenario: 推荐来源繁忙后继续完成讨论交付
+- **WHEN** 餐宿来源本轮已明确繁忙，但整日时间表和餐段尚未交付
+- **THEN** 系统阻止对同一繁忙来源仅换锚点重复查询，并允许使用已有景点资料完成草案或明确采用地图降级
+
+#### Scenario: 嵌套查询不重装较短的旧时限
+- **WHEN** 主会话调用普通地点资料子任务
+- **THEN** 子任务不安装旧的 55 秒简单查询计时；主会话仍由原有总时限和用量上限约束
