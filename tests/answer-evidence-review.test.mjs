@@ -62,11 +62,11 @@ test('review failure is retained and unsafe original is not returned',async()=>{
   assert.equal(failure.code,'REVIEW_FORMAT');assert.ok(failure.raw_completion);
 });
 test('cancellation passes through without another model call or fallback answer',async()=>{
-  const controller=new AbortController();let calls=0;
+  const started=Promise.withResolvers(),controller=new AbortController();let calls=0;
   const pending=reviewEvidenceAnswer('需要订位。',{},evidence,{},environment,{signal:controller.signal,reviewFetch:async(_url,{signal})=>{
-    calls++;return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));
+    calls++;started.resolve();return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));
   }});
-  controller.abort();await assert.rejects(pending,{name:'AbortError'});assert.equal(calls,1);
+  await started.promise;controller.abort();await assert.rejects(pending,{name:'AbortError'});assert.equal(calls,1);
 });
 
 test('only intact review edits with misplaced known metadata can be parsed',()=>{

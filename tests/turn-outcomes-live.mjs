@@ -100,7 +100,7 @@ async function check([id,kind,question]){
       authors:result.routing?.authors,requestedLead:result.routing?.requested_lead,
       supplierResults:result.supplier_results?.map(({provider,status,error})=>({provider,status,code:error?.code})),
       sources:result.sources.map(s=>s.label),blocks:result.blocks.map(b=>b.type),
-      ...(id==='dining'&&{mapVenues:result.blocks.filter(b=>b.type==='places').flatMap(b=>b.places).map(p=>({name:p.name,referencePerPerson:p.average_spend}))}),
+      ...(id==='dining'&&{coverage:trace.filter(t=>['venue_lookup_coverage','venue_coverage'].includes(t.stage)),mapVenues:result.blocks.filter(b=>b.type==='places').flatMap(b=>b.places).map(p=>({name:p.name,referencePerPerson:p.average_spend}))}),
       durationEvidence:trace.find(t=>t.stage==='visit_guide_evidence')?.estimates?.map(({id,minutes,source})=>({id,minutes,source})),
       stops:plan?.next.activities.map(a=>({name:plan.next.place_refs[a.place].name,day:a.day,minutes:a.duration,mealBudget:a.meal_budget_per_person})),
       timetable:plan?.after.map(({name,time,breaks})=>({name,time,breaks})),answer:result.answer});

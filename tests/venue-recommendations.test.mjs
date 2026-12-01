@@ -128,3 +128,32 @@ test('only admitted lines can become visible text, mapped candidates or streamed
     assert.doesNotMatch(empty.result.answer,/优惠券|锦里/);
   }
 });
+
+for(const [label,recover] of [['available',true],['still missing',false]]){
+  test('an explicit two-restaurant request preserves the budget and confirmed outlets · '+label,async()=>{
+    const supplierNames=['湖边小馆','新街饭屋','暂无线索'];
+    const calls=[],published=[],trace=[];
+    const run={signal:new AbortController().signal,started:Date.now(),usage:{model_calls:0,supplier_calls:0},limits:{models:14},
+      setRoute(){},report(){},trace,publish:event=>published.push(event),tool:(_name,_input,work)=>work(),
+      model:async(role,input)=>{assert.equal(role,'supplier_venues');return {keep:input.lines.map(([id])=>id),
+        venues:input.lines.map(([,name])=>({name}))};}};
+    const countFromCoordinator=recover?{}:{requested_count:2};
+    const result=await answerVenueRecommendations({...task,...countFromCoordinator,question:'推荐两家附近的人均一百以内的餐馆',budget:100},
+      'meituan',{AMAP_WEB_SERVICE_KEY:'fixture'},{run,supplierProviders:['meituan'],
+        supplierQuery:async query=>{
+          calls.push(query.question);
+          const text=[supplierNames[0],calls.length===2&&recover?supplierNames[1]:supplierNames[2]].join('\n');
+          return {ok:true,status:'ok',provider:'meituan',tool:'consult',content:{text},sources:[],metrics:{requests:1}};
+        },
+        providerFetch:async raw=>{
+          const word=new URL(raw).searchParams.get('keywords'),i=supplierNames.indexOf(word);
+          const pois=i>=0&&i<2?[{...first,id:'BLOCAL0'+i,name:word,biz_ext:{cost:'66'}}]:[];
+          return Response.json({status:'1',count:String(pois.length),pois});
+        }});
+    const cards=result.blocks.find(b=>b.type==='places').places;
+    assert.equal(calls.length,2);assert.match(calls[1],/暂无线索/);
+    assert.deepEqual(cards.map(p=>p.name),supplierNames.slice(0,recover?2:1));
+    assert.ok(cards.every(p=>p.average_spend<=100));assert.equal(published.filter(e=>e.complete).length,1);
+    assert.deepEqual(trace.find(e=>e.stage==='venue_coverage'),{stage:'venue_coverage',requested:2,first:1,alternative:recover?2:1});
+  });
+}
