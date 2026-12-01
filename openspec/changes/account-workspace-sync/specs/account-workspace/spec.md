@@ -11,6 +11,17 @@ The system SHALL determine the owner on the server and keep guest storage and ea
 - **WHEN** the previous traveler signs out and a different account signs in
 - **THEN** the new traveler sees only data owned by that account.
 
+### Requirement: Independent email login
+The standalone workspace SHALL accept an email address and password without redirecting to an external identity provider or requiring an email on ordinary sign-in.
+
+#### Scenario: A classmate visits the free demo
+- **WHEN** a visitor creates an email account and signs in from another browser on the same HTTPS origin
+- **THEN** both sessions access the same durable workspace using that email and password, including after a service restart.
+
+#### Scenario: Existing accounts and email normalization
+- **WHEN** an email differs only by case, a traveler signs in with an existing local username, or an external identity has the same email
+- **THEN** the system recognizes the original standalone login without creating duplicates and maintains ownership boundaries between deployments and identity providers.
+
 ### Requirement: Durable automatic synchronization
 The system SHALL automatically upload saved changes and fetch remote changes, preserve offline writes, and resolve diverging revisions without silent data loss.
 

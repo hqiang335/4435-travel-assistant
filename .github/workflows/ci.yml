@@ -29,3 +29,17 @@ jobs:
         run: npm run build
       - name: Verify local Workers D1
         run: node --import ./scripts/sites-env.mjs scripts/verify-account-d1.mjs
+      - name: Build the independent classroom site
+        run: docker build --tag manxing-studio:test .
+      - name: Verify email login and restore after container replacement
+        run: |
+          docker volume create manxing-ci-data
+          docker run --rm --user root --entrypoint chown -v manxing-ci-data:/mnt/workspace manxing-studio:test node:node /mnt/workspace
+          start_site() {
+            docker run -d --name manxing-ci -p 127.0.0.1:7860:7860 -v manxing-ci-data:/mnt/workspace -e MANXING_PUBLIC_ORIGIN=https://classroom.example.test manxing-studio:test
+          }
+          start_site
+          node scripts/verify-standalone-host.mjs init http://127.0.0.1:7860 "$RUNNER_TEMP/test-account"
+          docker rm -f manxing-ci
+          start_site
+          node scripts/verify-standalone-host.mjs restore http://127.0.0.1:7860 "$RUNNER_TEMP/test-account"
