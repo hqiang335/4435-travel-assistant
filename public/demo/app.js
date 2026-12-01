@@ -6,7 +6,7 @@ import {isDesktop, panelMotion, cancelMotion} from './ui-interactions.js';
 import {showTripLibrary} from './trip-library.js';
 import { attachMap, mapControl, retryMap, clearFocusedMapPlace, focusMapPlace, markChatPlaces,showChatRoute,clearChatRoute } from './map.js';
 import { clone, place as rawPlace, time, schedule, validate, costs, proposal, applyProposal, differences, isTrip, createTrip, migrateTrip, placeReference, dayNumbers } from './core.js';
-import { openLibrary, readSavedTrip, readHistoryStatus, moveTripHistory, writeSavedTrip, writeSavedTripCoordinated, LIBRARY_KEY, HISTORY_LIMIT } from './trip-store.js';
+import { openLibrary, listSavedTrips, readSavedTrip, readHistoryStatus, moveTripHistory, writeSavedTrip, writeSavedTripCoordinated, LIBRARY_KEY, HISTORY_LIMIT } from './trip-store.js';
 import { placesAtPoint, searchPlaces, fetchPlace, livePlace } from './places-client.js';
 import { ensureRoutes } from './routing.js';
 import { clearRouteCache } from './route-cache.js';
@@ -22,7 +22,8 @@ import { installItineraryDrag } from './itinerary-drag.js';
 import { createExpense, removeExpense, expenseCategories, expenseNoteLimit, expensePersonLabel, placeExpenses } from './expenses.js';
 import { localToday, welcomeHTML, convertSampleTrip } from './trip-entry.js';
 import { installTravelAssistant } from './travel-chat.js';
-import { updateThread } from './assistant-memory.js';
+import { updateThread, conversationIndex, readConversation, migrateOldThreads, deleteThread } from './assistant-memory.js';
+import {historyListHTML, showConversationPreview} from './chat-history.js';
 import { assertCurrentProposal } from './conversation-proposal.js';
 import {openPreferenceEditor} from './preference-editor.js';
 import {findParentActivity,insertActivity,hierarchyErrors,arrangeGroups,sortUnits,reorderActivity,moveGroupToDay,canChangeDay} from './trip-groups.js';
@@ -101,12 +102,18 @@ async function prepareGrouping(record,parentId){
     return true;
 }
 function place(id) { const p = placeForView(id); return p ? { ...p, name: esc(p.name), kind: esc(p.kind), area: esc(p.area || p.city || ''), emoji: esc(p.emoji || '点') } : null; }
-function toast(message) {
+function toast(message, undoVersion) {
     const el = $('#toast');
     el.textContent = message;
+    if (undoVersion !== undefined) {
+        const owner=state.id, undo=document.createElement('button');
+        undo.type='button';undo.textContent='撤回';
+        undo.onclick=()=>{if(state.id===owner&&state.version===undoVersion)void performHistory('undo',undoVersion);else toast('行程已更新，请查看修改记录');};
+        el.append(undo);
+    }
     el.classList.add('visible');
     clearTimeout(window.toastTimer);
-    window.toastTimer = setTimeout(() => el.classList.remove('visible'), 3600);
+    window.toastTimer = setTimeout(() => {el.classList.remove('visible');el.replaceChildren();}, undoVersion===undefined?3600:8000);
     if ($('#modal').open) {
         const feedback = $('#modal .form-feedback');
         if (feedback) feedback.textContent = message;
@@ -299,7 +306,12 @@ function render({ refresh = true, focusLeg } = {}) {
     shelfDrag?.clear();
     const sortLayout = itineraryDrag?.beforeRender();
     assistantUI?.refresh();
-    if (entryMode) { $('#app').innerHTML = welcomeHTML(entryMode === 'recovery'); return; }
+    if (entryMode) {
+        $('#app').innerHTML = welcomeHTML(entryMode === 'recovery');
+        const archive=$('[data-action="chat-archive"]');
+        if(archive)void migrateOldThreads().then(()=>conversationIndex()).then(rows=>{archive.hidden=!rows.length;}).catch(()=>{});
+        return;
+    }
     const nextView = mapFocus ? 'map' : tab;
     const focusId = document.activeElement?.id, cursor = focusId === 'search' ? document.activeElement.selectionStart : null;
     document.querySelectorAll('[data-scroll]').forEach(el => {
@@ -562,12 +574,13 @@ async function showProposal(id, minutes = 45, strategy = 'shorten') {
     const oldCost = costs(state), newCost = costs(p.next);
     modal('多留一会儿，怎么安排？', `<p class="proposal-intro"><strong>${place(activity.place).name}</strong> 多留 ${minutes} 分钟。<br>先看看变化，再决定。</p>${p.rest ? `<div class="strategy">${['shorten', 'remove'].map((value, i) => `<button type="button" class="${strategy === value ? 'active' : ''}" aria-pressed="${strategy === value}" data-action="strategy" data-id="${value}">${i ? '取消休息点' : '保留一些休息'}</button>`).join('')}</div>` : ''}<div class="summary-grid"><div>当天结束<strong>${time(before.at(-1)?.departure)} → ${time(after.at(-1)?.departure)}</strong></div><div>已知费用<strong>${oldCost.known === newCost.known ? '不变' : `${newCost.known > oldCost.known ? '+' : ''}¥${Math.round((newCost.known - oldCost.known) * 100) / 100}`}</strong></div></div>${p.errors.length ? `<div class="notice error" role="alert">${p.errors.map(esc).join('<br>')}</div>` : ''}<div class="change-list"><h3>这几处会改变 <span>${changed.length}</span></h3>${changed.map(({ a, b, kind }) => `<div class="diff-item"><span class="status">${kind}</span><div><strong>${place((b || a).place).name}</strong><p>${b ? `<del>${time(a?.start)}–${time(a?.end)}</del><br>${time(b.start)}–${time(b.end)} · ${b.duration} 分钟` : '从当天移除'}</p></div></div>`).join('')}</div><details class="kept"><summary>${kept.length} 项保持不变</summary>${kept.map(({ a }) => `<p>${a.locked ? icon('lock') : icon('check')} ${place(a.place).name} · ${time(a.start)}–${time(a.end)}</p>`).join('')}</details><button class="text-btn" data-action="conditions">修改额外停留时长</button><details class="kept"><summary>数据与规则说明</summary><p>接受后才会更新行程。固定预约与已完成事项会保留。</p><p>${after.some(a => a.uncertain) ? '部分路段的交通时间待确认。' : ''}开放时间和缺失费用可在地点详情中查看。</p></details>`, `<button class="secondary" data-action="keep">保留原计划</button><button class="primary" data-action="accept" ${p.errors.length ? 'disabled' : ''}>接受调整</button>`);
 }
-function performHistory(direction) {
+function performHistory(direction, expectedVersion) {
     const tripId = state.id;
     // Rapid button presses and keyboard repeats must each start from the
     // version successfully saved by the preceding press.
     historyQueue = historyQueue.then(async () => {
         if (entryMode || readonly || state.id !== tripId || !checkCurrentVersion()) return;
+        if(expectedVersion!==undefined&&state.version!==expectedVersion)return;
         if (checkingChange) { toast('正在保存上一项修改，请稍候。'); return; }
         const result = await moveTripHistory(localStorage, tripId, direction, lastSavedVersion);
         if (!result || state.id !== tripId) return;
@@ -638,6 +651,9 @@ document.addEventListener('click', async (e) => { const el = e.target.closest('[
 if(action==='sheet'){
     phoneSheet=id==='collapsed'?'collapsed':phoneSheet==='collapsed'?'half':phoneSheet==='half'?'expanded':'half';
     preserveMapViewport=true;render({refresh:false});return;
+}
+if(action==='chat-archive'&&entryMode==='welcome'){
+    try{await showWelcomeArchive();}catch(error){toast(error.message);}return;
 }
 if(action==='delete-expense'&&!readonly){confirmExpenseDeletion(el);return;}
 if(action==='confirm-delete-expense'&&!readonly){
@@ -788,13 +804,29 @@ if (action === 'edit')
     }
 } if (action === 'undo' || action === 'redo') {
     await performHistory(action);
-} if (action === 'delete') {
+} if (['remove-stop','delete','confirm-remove-stop'].includes(action)) {
+    const stop=state.activities.find(a=>a.id===id);
+    if(!stop||stop.done||stop.locked||stop.day_pinned||readonly)return;
+    if(action==='confirm-remove-stop'&&(el.dataset.trip!==state.id||Number(el.dataset.version)!==state.version)){toast('行程已更新，请重新选择要移除的站点');return;}
+    const children=state.activities.filter(a=>a.parent_activity_id===id);
+    if(children.length&&action!=='confirm-remove-stop'){
+        modal('移除'+placeForView(stop.place).name+'？','<p>区域内的 '+children.length+' 处安排将成为当天的独立站点。</p>',
+            '<button type="button" class="secondary" data-action="close">取消</button>'+button('confirm-remove-stop','确认移除这一站','移除这一站','library-destructive',id,`data-trip="${esc(state.id)}" data-version="${state.version}"`));
+        return;
+    }
+    const owner=state.id,name=placeForView(stop.place).name, fromCard=el.closest('[data-card]');
+    const stops=state.activities.filter(a=>a.day===stop.day),pos=stops.indexOf(stop);
+    const neighbor=stops[pos+1]||stops[pos-1];
     const next = clone(state);
     next.activities = next.activities.filter(a => a.id !== id);
     next.activities.forEach(a=>{if(a.parent_activity_id===id)delete a.parent_activity_id;});
-    if (await commit(next)) {
-        close();
-        toast('已移除；可撤回。');
+    if (await commit(next) && state.id===owner) {
+        if(el.closest('#modal'))close({dismiss:true});
+        if(fromCard||action==='confirm-remove-stop'){
+            const focus=neighbor&&document.querySelector(`[data-card="${CSS.escape(neighbor.id)}"] .stop-pick`);
+            (focus||document.querySelector('[aria-label="添加第一站"],[aria-label="添加地点"],.trip-switch'))?.focus({preventScroll:true});
+        }
+        toast('已移除「'+name+'」',state.version);
     }
 } if (action === 'unlock') {
     showLocked(id);
@@ -1096,6 +1128,8 @@ assistantUI=installTravelAssistant({
     prepare:()=>{close({dismiss:true});clearChatRoute();},toast,
     pickTopic:pickDiscussionPlace,pickLocation:pickManualLocation,
     preferences:showPreferences,
+    savedTrips:()=>listSavedTrips(localStorage),
+    previewConversation:id=>previewSavedConversation(id,()=>close({dismiss:true})),
     recommend(pois,origin){if(pois.length&&!mapFocus){mapFocus=true;render({refresh:false});}markChatPlaces(pois,origin);},
     async showPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
     async addPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
@@ -1103,6 +1137,29 @@ assistantUI=installTravelAssistant({
     saveCandidate:shelves.fromAssistant,
     accept:acceptAssistantProposal,
 });
+async function previewSavedConversation(id,back) {
+    const viewingTrip=state.id,thread=await readConversation(id);
+    if(readonly||state.id!==viewingTrip)return;
+    if(!thread){toast('这段对话已删除');return;}
+    const owner=readSavedTrip(localStorage,thread.tripId);
+    showConversationPreview(thread,owner,{modal,back,resume:async()=>{
+        if(readonly||state.id!==viewingTrip||!await switchTrip(thread.tripId,thread.scope))return;
+        await assistantUI.open(null,null,{}, {id:thread.id});
+    }});
+}
+async function showWelcomeArchive(){
+    const entries=await conversationIndex();
+    if(entryMode!=='welcome')return;
+    if(!entries.length){close({dismiss:true});render();return;}
+    modal('历史对话','<div class="assistant-history-list">'+historyListHTML(entries,listSavedTrips(localStorage))+'</div>');
+    $('#modal .assistant-history-list').onclick=async event=>{
+        const target=event.target.closest('button');if(!target)return;
+        try{
+            if(target.dataset.chatThread)await previewSavedConversation(target.dataset.chatThread,showWelcomeArchive);
+            if(target.dataset.chatDelete){await deleteThread(target.dataset.chatDelete);await showWelcomeArchive();}
+        }catch(error){toast(error.message);}
+    };
+}
 function pickDiscussionPlace(onPick) {
     const {id:tripId,city}=state;
     modal('搜索其他地点','<form class="shelf-search" data-topic-search><input type="search" name="query" aria-label="地点名称" placeholder="搜索'+esc(city)+'的地点" required maxlength="80"><button class="primary">搜索</button></form><p role="status" data-topic-status></p><div class="shelf-results" data-topic-results></div>');
@@ -1314,7 +1371,7 @@ async function openNewTrip(next) {
     toast('已创建行程');
     return true;
 }
-function displayLocalTrip(trip) {
+function displayLocalTrip(trip,scope) {
     // Cancel work tied to the previous itinerary before showing another one.
     routeController?.abort();
     routeRevision = routeStatus = '';
@@ -1330,6 +1387,13 @@ function displayLocalTrip(trip) {
     historyStatus = trip ? readHistoryStatus(localStorage, trip.id) : {canUndo:false, canRedo:false};
     storageOK = true;
     openTripView();
+    if(trip&&scope){
+        const stop=scope.activity_id&&trip.activities.find(a=>a.id===scope.activity_id);
+        const target=stop?.day??scope.day;
+        if(trip.days.some(d=>d.day===target)){
+            day=target;selected=stop?.id||trip.activities.find(a=>a.day===day)?.id;
+        }
+    }
     render();
     if (trip) hydratePlaces();
 }
@@ -1345,14 +1409,14 @@ function tripList() {
         });
     } catch (error) { toast(error.message); }
 }
-async function switchTrip(id) {
-    if (readonly) return;
+async function switchTrip(id,scope) {
+    if (readonly) return false;
     try {
         const next = readSavedTrip(localStorage, id);
         if (!next) throw Error('未找到这份本机行程');
         await writeSavedTripCoordinated(localStorage, next, next.version);
-        displayLocalTrip(next);
-    } catch (error) { toast(error.message); }
+        displayLocalTrip(next,scope);return true;
+    } catch (error) { toast(error.message);return false; }
 }
 function ensurePlaceReference(id, draft) {
     if (readonly)
@@ -1493,4 +1557,7 @@ function showLocked(id) {
 
 window.matchMedia('(min-width:960px)').addEventListener('change',()=>render({refresh:false}));
 
+document.addEventListener('load',event=>{
+    if(event.target.matches?.('img[data-place-thumbnail]'))event.target.dataset.loaded='';
+},true);
 document.addEventListener('error',event=>{if(event.target.matches?.('img[data-place-thumbnail]'))event.target.hidden=true;},true);

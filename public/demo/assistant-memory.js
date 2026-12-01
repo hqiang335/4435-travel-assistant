@@ -54,6 +54,7 @@ export async function updateThread(id,change) {
       preferenceRequest.onsuccess=()=>{try{
         const profile=preferenceRequest.result||emptyProfile();
         const current=request.result;
+        if(current?.removedLegacy)return;
         // Upgrade old per-thread items without allowing a stale copy to revive a newer tombstone.
         if(current)mergeProfile(profile,current.memory);
         if(current)hydrateMemory(current,profile);
@@ -74,8 +75,36 @@ export async function threadsFor(tripId) {
     r.onsuccess=()=>resolve(r.result.filter(t=>t.tripId===tripId&&Array.isArray(t.messages)).sort((a,b)=>b.updated-a.updated));r.onerror=()=>reject(r.error);
   });
 }
+// A history listing contains only labels and ownership. Read the actual
+// transcript when opened, and keep model context scoped through threadsFor.
+export async function conversationIndex({tripId,currentId}={}) {
+  const db=await database();
+  return new Promise((resolve,reject)=>{
+    const rows=[],request=db.transaction(STORE).objectStore(STORE).openCursor();
+    request.onsuccess=()=>{
+      const cursor=request.result;
+      if(!cursor){resolve(rows.sort((a,b)=>b.updated-a.updated));return;}
+      const t=cursor.value;
+      if(t.tripId&&(!tripId||tripId===t.tripId)&&Array.isArray(t.messages)&&
+          (!t.openedByBrowsing||t.id===currentId||t.messages.length||t.draft?.trim())){
+        rows.push({id:t.id,tripId:t.tripId,city:t.city,tripTitle:t.tripTitle,tripDate:t.tripDate,scope:t.scope,updated:t.updated||0,
+          label:!t.messages.length&&t.draft?.trim()?'草稿 · '+t.draft.trim().slice(0,48):t.title||'旅行对话'});
+      }
+      cursor.continue();
+    };
+    request.onerror=()=>reject(request.error);
+  });
+}
+export async function readConversation(id) {
+  const db=await database();
+  return new Promise((resolve,reject)=>{
+    const request=db.transaction(STORE).objectStore(STORE).get(id);
+    request.onsuccess=()=>resolve(Array.isArray(request.result?.messages)?request.result:null);
+    request.onerror=()=>reject(request.error);
+  });
+}
 export function newThread(context,scope) {
-  return {id:newId(),tripId:context.trip.id,city:context.trip.city,party:context.trip.party,title:'新的旅行问题',scope:scope||{type:'day',day:context.day},messages:[],events:[],draft:'',updated:Date.now(),memory:{revision:0,items:[],tombstones:[]},status:'idle'};
+  return {id:newId(),tripId:context.trip.id,city:context.trip.city,party:context.trip.party,tripTitle:context.trip.title,tripDate:context.trip.days?.[0]?.date,title:'新的旅行问题',scope:scope||{type:'day',day:context.day},messages:[],events:[],draft:'',updated:Date.now(),memory:{revision:0,items:[],tombstones:[]},status:'idle'};
 }
 export function matchesScope(scope,thread) {
   if(scope.type==='global')return true;
@@ -179,7 +208,11 @@ export function memoryContext(thread) {
 }
 export async function deleteThread(id) {
   const db=await database();
-  return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(Error('对话未能删除'));});
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);
+    if(id.startsWith('legacy-'))store.put({id,removedLegacy:true});else store.delete(id);
+    tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(Error('对话未能删除'));
+  });
 }
 export async function migrateOldThreads(storage=localStorage) {
   let old;try{old=JSON.parse(storage.getItem('manxing-place-conversations-v1')||'[]');}catch{return;}

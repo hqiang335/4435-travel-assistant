@@ -1,4 +1,16 @@
 ## ADDED Requirements
+### Requirement: Enter the workspace and remove a stop directly
+系统 SHALL 在首次入口直接提供创建旅行的主操作，并在今日页和地图的可编辑站点上提供可撤回的移除操作。
+#### Scenario: First visit
+- **WHEN** 本机尚无行程或对话
+- **THEN** 首屏提供品牌、简洁标题和创建入口；无长期偏好或历史控件
+#### Scenario: Remove a stop
+- **WHEN** 用户从站点卡移除可编辑安排
+- **THEN** 时间线与地图同步、附近的区域子项和已记支出保留；支持刷新读回、撤销和重做
+#### Scenario: Responsive cards and controls
+- **WHEN** 站点没有照片或照片加载失败，或桌面按钮贴到窗口边缘
+- **THEN** 占位符在正方形内居中，旅行助手标签保持单行，紧凑工具栏保留可操作的间距
+
 ### Requirement: Optional daily ending time
 系统 SHALL 默认不设置每日结束时间，允许用户后续指定或清除各日结束时间，保留旧有明确数值，所有排程路径遵守相同约束。
 #### Scenario: Add without a deadline

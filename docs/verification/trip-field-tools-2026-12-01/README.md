@@ -15,6 +15,6 @@
 | 地图行程栏 | 桌面常驻，手机可收起、半展开或展开。点击标记名称可选中左栏对应站，选左栏可高亮标记。模拟地点和路线配额耗尽后，三站仍按已保存的顺序显示，可切日和打开详情。[桌面断额截图](desktop-map-quota.png) · [手机行程栏](mobile-map-itinerary.png) |
 | 预算与账本 | 设置个人总预算 2,000 元、每餐人均上限 80 元后可刷新读回。两人分摊 38.01 元分别为 19.01 和 19.00 元。移动旅行日期后消费仍在原日，确认删除后刷新可读回，撤销可恢复。[费用页](desktop-budget.png) |
 | GPS 与附近推荐 | Chrome 模拟设备定位后完成坐标转换。将起点从成都手动改到杭州，新结果使用杭州，旧卡仍指向成都。点名草堂附近时使用草堂坐标。精确起点和路线只保存在当前页面内存中，刷新可重新查路。真实手机的系统授权和 GPS 精度待测。[附近结果截图](desktop-nearby.png) |
-| 逐小时天气 | 今日、地图和助手支持按日期和地点查看逐小时预报。受控回包覆盖预报时段和降水概率缺失。4176 的真实天气请求返回 `503 WEATHER_UNCONFIGURED`。和风项目的 API Host 和服务端签名凭据就绪后可核验真实天气。[小时天气回放](desktop-hourly-weather.png) · [缺少配置时的手机界面](mobile-weather-unconfigured.png) · [和风身份认证](https://dev.qweather.com/docs/configuration/authentication/) |
+| 逐小时天气 | 今日、地图和助手支持按日期和地点查看逐小时预报。初次接入时，受控回包覆盖小时预报及降水概率缺失，4176 当时返回 `503 WEATHER_UNCONFIGURED`。12 月 1 日上午配置服务端 API Key 后，成都、青羊区和杜甫草堂的真实预报均已读回。[真实天气验收](../workspace-polish-2026-12-01/checks.json) · [小时天气回放](desktop-hourly-weather.png) · [缺少配置时的手机界面](mobile-weather-unconfigured.png) |
 
 浏览器回归覆盖了 1440、1280、390、320 像素宽度。562 项自动化测试通过，构建、TypeScript 及 OpenSpec 严格校验通过。整库 ESLint 与融合前标签逐文件对比，均为原有的 86 个错误和 26 个警告。[浏览器检查记录](results.json) · [OpenSpec 变更](../../../openspec/changes/integrate-trip-field-tools/proposal.md) · [项目执行清单](https://app.notion.com/p/4179b3ed3a15814886b1d9070805ad13)

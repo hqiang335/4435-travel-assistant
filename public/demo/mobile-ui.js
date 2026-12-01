@@ -54,6 +54,8 @@ export function cardHTML(a, i, ctx, compact = false) {
   const active = a.id === (compact ? ctx.selected : ctx.expandedStop);
   const expanded = !compact && active;
   const editable = !a.done && !a.locked && !ctx.readonly;
+  const removable = editable && !a.day_pinned;
+  const remove = removable ? button('remove-stop','移除'+p.name,icon('trash'),'remove-stop',a.id,'title="从当天行程移除"') : '';
   const address = p.address || p.area;
   const name = esc(p.name);
   const canReturn = editable && visitShelf(ctx.state,a) && !ctx.rows.some(r=>r.parent_activity_id===a.id);
@@ -74,7 +76,7 @@ export function cardHTML(a, i, ctx, compact = false) {
           'stop-pick', a.id, compact ? `aria-pressed="${active}"` : `aria-expanded="${expanded}"`)}
         ${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}
       </div>
-      <div class="stop-time">${timeButton(a, ctx)}${commitmentButton(a,ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : a.locked ? '<span class="tag locked">固定安排'+(a.arrival_buffer?' · 提前 '+a.arrival_buffer+' 分钟到':'')+'</span>' : a.day_pinned?'<span class="tag locked">固定日期</span>':a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}${compact ? '' : expenseBadge(a, ctx)}</div>
+      <div class="stop-time">${timeButton(a, ctx)}${commitmentButton(a,ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : a.locked ? '<span class="tag locked">固定安排'+(a.arrival_buffer?' · 提前 '+a.arrival_buffer+' 分钟到':'')+'</span>' : a.day_pinned?'<span class="tag locked">固定日期</span>':a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}${compact ? '' : expenseBadge(a, ctx)}${remove}</div>
       ${(a.breaks||[]).map(slot=>'<div class="meal-break">'+icon(slot.meal==='rest'?'clock':'meal')+'<span>'+esc(mealBreakLabel(slot,time))+'</span></div>').join('')}
       ${a.locked&&(a.conflict||a.uncertain)?'<small class="booking-conflict">'+(a.conflict?'按当前路线赶不上，预计 '+time(a.arrival)+' 到，须在 '+time(a.fixed-(a.arrival_buffer||0))+' 前到。':'到达时间待核对，已保留预约时段。')+'</small>':''}
       ${expanded ? `<div class="stop-actions">
@@ -163,7 +165,7 @@ function today(ctx) {
   const placing = ctx.shelves?.placement();
   const summary = ctx.rows.length > 1 ? '<div class="plan-bottom">' + range({start:ctx.rows[0].start,end:ctx.rows.at(-1).departure}) + '</div>' : '';
   return `<section class="today-page" data-scroll="main" aria-label="行程工作台" data-placing="${!!placing}">
-    <div class="page-heading"><div><span class="eyebrow">YOUR CITY, YOUR PACE</span><h1>今天，不赶路<span class="title-dot">.</span></h1></div>${historyActions(ctx)}</div>
+    <div class="page-heading"><h1>今日行程</h1>${historyActions(ctx)}</div>
     ${daysHTML(ctx.state, ctx.day, ctx.readonly)}${dayShelves(ctx)}
     <div class="section-heading"><h2>当天安排 <span>${stopCount(ctx)}</span></h2><div class="day-actions">${refresh}${button('day-times','每日时间',icon('clock'),'icon-btn small-icon','',ctx.readonly?'disabled':'')}${optimizeButton(ctx)}${button('mobile','添加地点',icon('plus')+' 加地点','text-btn','places')}</div></div>
     ${status}${placing ? '<div class="placement-hint" role="status">选择「'+esc(ctx.place(placing.id).name)+'」的位置'+button('shelf-cancel','取消排入','取消','text-btn')+'</div>' : ''}
@@ -219,7 +221,7 @@ function places(ctx) {
     ctx.searchStatus === 'empty' ? '试试地点全名、街道名或另一个关键词。' :
     ctx.searchStatus === 'idle' ? '搜索后可以查看详情、收藏或排入行程。' : '';
   const added = ctx.addedPlace;
-  return `<section class="places-page" data-scroll="main"><div class="page-heading"><div><span class="eyebrow">SAVE FIRST, PLAN LATER</span><h1>想去的地方<span class="title-dot">.</span></h1></div></div>
+  return `<section class="places-page" data-scroll="main"><div class="page-heading"><h1>想去的地方</h1></div>
     <p class="page-description place-search-city">在 <strong>${esc(ctx.state.city)}</strong> 找地点 · 收藏后可排进某一天</p>
     <form id="search-form" class="real-search"><label class="search-box">${icon('search')}<input id="search" name="query" type="search" placeholder="找景点、茶馆或街区" aria-label="搜索真实地点" maxlength="80" value="${esc(ctx.searchQuery)}" required></label><button class="primary" type="submit">搜索</button></form>
     <div class="filter-tabs place-tabs">${button('places-filter', '全部地点', '全部地点', ctx.placesFilter === 'all' ? 'active' : '', 'all')}${button('places-filter', '我的收藏', icon('heart') + ' 我的收藏', ctx.placesFilter === 'saved' ? 'active' : '', 'saved')}</div>
@@ -289,7 +291,7 @@ function costPage(ctx) {
   const budget = Math.round(state.budget * 100);
   const unassigned = records.filter(r => r.mine === null).length;
   const c = costs(state), expected = c.estimated + c.transport;
-  return `<section class="cost-page" data-scroll="main"><div class="page-heading"><div><span class="eyebrow">KNOW WHAT YOU SPEND</span><h1>花得明白<span class="title-dot">.</span></h1></div>${!readonly ? button('budget', '编辑每人预算', icon('edit'), 'icon-btn') : ''}</div>
+  return `<section class="cost-page" data-scroll="main"><div class="page-heading"><h1>旅行费用</h1>${!readonly ? button('budget', '编辑每人预算', icon('edit'), 'icon-btn') : ''}</div>
     <article class="budget-hero paid-summary"><span>我的实付 · 个人预算</span><strong><span class="personal-spent">${money(spent)}</span><small> / ${money(budget)}</small></strong>${budgetProgress(spent, budget)}</article>
     ${state.meal_budget_per_person!=null?'<p class="meal-budget-note">餐饮参考上限 · 每人每餐 ¥'+formatYuan(state.meal_budget_per_person)+'</p>':''}
     <div class="section-heading"><h2>实付记录</h2>${readonly ? '' : button('expense', '记一笔支出', icon('plus') + ' 记一笔', 'text-btn')}</div>

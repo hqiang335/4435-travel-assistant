@@ -66,9 +66,44 @@ test('invalid requests, cross-origin requests, missing credentials and provider 
   const r=await s(req(),env,async()=>new Response('private upstream token',{status:401}),now);
   assert.equal(r.status,503);assert.ok(!(await r.text()).includes('private upstream token'));
 });
+test('API Key works for both city lookup and hourly weather without JWT, only in the provider header',async()=>{
+  const key='test-weather-credential', paths=[];
+  const response=await createWeatherService()(req(),{QWEATHER_API_HOST:env.QWEATHER_API_HOST,QWEATHER_API_KEY:key},async (url,opts)=>{
+    const endpoint=new URL(url);
+    assert.equal(endpoint.hostname,env.QWEATHER_API_HOST);
+    assert.equal(new Headers(opts.headers).get('x-qw-api-key'),key);
+    assert.equal(new Headers(opts.headers).has('Authorization'),false);
+    assert.ok(!url.includes(key));assert.equal(opts.redirect,'manual');
+    paths.push(endpoint.pathname);
+    return endpoint.pathname.includes('lookup')?Response.json({code:'200',location:[{name:'南沙区',adm2:'广州',lat:'22.79',lon:'113.54'}]}):Response.json(raw);
+  },now);
+  assert.equal(response.status,200);
+  assert.deepEqual(paths,['/geo/v2/city/lookup','/weather/v1/hourly/22.79/113.54']);
+  assert.ok(!(await response.text()).includes(key));
+});
 test('rate budget resets after its minute rather than blocking later sessions',async()=>{
   const s=createWeatherService();for(let i=0;i<30;i++)assert.equal((await s(req(),env,upstream(),now)).status,200);
   assert.equal((await s(req(),env,upstream(),now)).status,429);assert.equal((await s(req(),env,upstream(),now+61000)).status,200);
+});
+test('a restricted GeoAPI can use a verified AMap administrative centre without sharing the weather credential',async()=>{
+  const valid={city:'广州市',district:'南沙区',level:'区县',location:'113.54,22.79'};
+  for(const candidate of [valid,{...valid,city:'深圳市'},{...valid,district:'南沙县'},{...valid,location:',22.79'}]){
+    const paths=[];
+    const response=await createWeatherService()(req(),{...env,QWEATHER_API_KEY:'weather-only'},async(url,opts)=>{
+      const u=new URL(url);paths.push(u.pathname);
+      if(u.pathname.includes('lookup'))return Response.json({error:{title:'Security Restriction'}},{status:403});
+      if(u.hostname==='restapi.amap.com'){
+        assert.equal(new Headers(opts.headers).has('X-QW-Api-Key'),false);
+        assert.equal(u.searchParams.get('key'),'test-only');
+        return Response.json({status:'1',geocodes:[candidate]});
+      }
+      assert.equal(new Headers(opts.headers).get('X-QW-Api-Key'),'weather-only');
+      return Response.json(raw);
+    },now);
+    const data=await response.json();
+    if(candidate===valid){assert.equal(data.location.geocoder,'高德地图');assert.equal(data.location.scope,'district');assert.equal(data.hours.length,24);}
+    else {assert.equal(response.status,422);assert.ok(!paths.some(p=>p.includes('hourly')));}
+  }
 });
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
 test('changing day ignores late responses; cancel also prevents stale completion from replacing status',async()=>{

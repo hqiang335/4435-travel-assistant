@@ -160,7 +160,7 @@ export function revealSourceRecord(button) {
   // scrollIntoView also scrolls overflow:hidden ancestors, which can hide the
   // fixed drawer header/composer after opening a long source. Move only the
   // message viewport, and reveal the source's heading instead of its full text.
-  const pane=target.closest('.chat-scroll');
+  const pane=target.closest('.chat-scroll,.dialog-body');
   if(pane){
     const bounds=pane.getBoundingClientRect(),heading=(target.querySelector('summary')||target).getBoundingClientRect();
     if(heading.top<bounds.top+8||heading.bottom>bounds.bottom-8)pane.scrollTop+=heading.top-bounds.top-8;
