@@ -77,7 +77,7 @@ export function cardHTML(a, i, ctx, compact = false) {
         ${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}
       </div>
       <div class="stop-time">${timeButton(a, ctx)}${commitmentButton(a,ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : a.locked ? '<span class="tag locked">固定安排'+(a.arrival_buffer?' · 提前 '+a.arrival_buffer+' 分钟到':'')+'</span>' : a.day_pinned?'<span class="tag locked">固定日期</span>':a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}${compact ? '' : expenseBadge(a, ctx)}${remove}</div>
-      ${(a.breaks||[]).map(slot=>'<div class="meal-break">'+icon(slot.meal==='rest'?'clock':'meal')+'<span>'+esc(mealBreakLabel(slot,time))+'</span></div>').join('')}
+      ${(a.breaks||[]).filter(slot=>slot.meal==='rest').map(slot=>'<div class="meal-break">'+icon('clock')+'<span>'+esc(mealBreakLabel(slot,time))+'</span></div>').join('')}
       ${a.locked&&(a.conflict||a.uncertain)?'<small class="booking-conflict">'+(a.conflict?'按当前路线赶不上，预计 '+time(a.arrival)+' 到，须在 '+time(a.fixed-(a.arrival_buffer||0))+' 前到。':'到达时间待核对，已保留预约时段。')+'</small>':''}
       ${expanded ? `<div class="stop-actions">
         ${editable && !a.visit_kind ? button('extend', '调整后续安排', icon('plus') + ' 调整后续', 'primary stop-extend', a.id) :
@@ -87,6 +87,12 @@ export function cardHTML(a, i, ctx, compact = false) {
       </div>` : ''}
     </div>
   </article>`;
+}
+export function reservedMealCards(activity,ctx){
+  return (activity.breaks||[]).filter(slot=>Object.hasOwn(mealNames,slot.meal)).map(slot=>{
+    const editable=!ctx.readonly&&!activity.done&&!activity.locked&&activity.planned_start==null;
+    return `<article class="reserved-meal-card" data-reserved-meal="${slot.meal}" data-meal-host="${esc(activity.id)}"><span class="reserved-meal-symbol" aria-hidden="true">${icon('meal')}</span><div><strong>${mealNames[slot.meal]}空档</strong><span>${esc(slot.start==null?'时间待定':time(slot.start)+'–'+time(slot.end))} · ${slot.minutes} 分钟</span><small>餐馆待定${slot.budget_per_person?' · 每人 ≤ ¥'+slot.budget_per_person:''}</small></div>${editable?button('edit-meal','调整'+mealNames[slot.meal]+'空档',icon('edit'),'icon-btn',activity.id,'data-meal="'+slot.meal+'"'):''}</article>`;
+  }).join('');
 }
 const transportOptions = [
   ['auto', '自动选择', 'sparkle'],
@@ -132,7 +138,7 @@ function timeline(ctx, compact = false) {
     if (group.length > 2) for (const child of group.slice(1)) if (movableUnit([child])) movable.add(child.id);
   }
   const view = { ...ctx, labels: activityLabels(ctx.rows.filter(a=>!a.hotel_boundary)), movable };
-  const rowHTML = activity => transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact);
+  const rowHTML = activity => transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact)+reservedMealCards(activity,view);
   return `<div class="timeline" data-scroll="timeline">${groups.map(([parent, ...children]) => {
     if(parent.hotel_boundary){
       const leaving=parent.hotel_boundary==='departure', label=leaving?'从昨晚的酒店出发':'回到今晚的酒店';

@@ -1,5 +1,6 @@
 import {newId} from './id.js';
 import {effectivePreferences,preferenceScope,preferenceText,retirePreference,writePreference} from './preference-records.js';
+import {manualPreferenceKeys} from './preference-categories.js';
 import {notifyWorkspaceWrite,scopedKey,workspaceAccount} from './workspace-context.js';
 const DB='manxing-assistant-v1', STORE='threads', PROFILE='__preference_profile__';
 const connections=new Map();
@@ -179,7 +180,7 @@ export async function preferenceSettings(trip,scope,edit){
           if(!['global','trip'].includes(destination)||destination==='trip'&&!trip?.id)throw Error('请选择有效行程');
           const target=old&&!old.needs_scope&&destination===scope?old.scope:destination==='global'?{type:'global'}:{type:'trip',trip_id:trip.id};
           const keepType=old&&preferenceText(old)===edit.text;
-          writePreference(memory,{scope:target,text:edit.text,key:keepType?old.key:'preference',value:keepType?old.value:edit.text,
+          writePreference(memory,{scope:target,text:edit.text,key:keepType?old.key:manualPreferenceKeys.has(edit.key)?edit.key:'preference',value:keepType?old.value:edit.value??edit.text,
             source:newId(),origin:'manual',amount_scope:keepType?old.amount_scope:undefined},old);
         }
         mergeProfile(profile,memory);store.put(profile);

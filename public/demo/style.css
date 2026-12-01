@@ -772,6 +772,25 @@ body :focus-visible {outline:2px solid #407759;outline-offset:3px;}
 .meal-break { display:flex; align-items:center; gap:.4rem; margin:.45rem 0 .1rem; font-size:.8rem; color:var(--ink,#244b3c); }
 .meal-break svg { width:1rem; height:1rem; }
 .proposal-stops .proposal-meal-break { margin-top:.25rem; font-weight:600; }
+.reserved-meal-card {display:flex;align-items:center;gap:12px;margin:8px 0 12px 44px;padding:14px 16px;border:1px solid #dcc7b5;border-left:3px solid #a85b37;border-radius:12px;background:#fffaf2;color:var(--ink);}
+.reserved-meal-card>div {flex:1;min-width:0;display:grid;gap:4px;}
+.reserved-meal-card strong {font-size:15px;}
+.reserved-meal-card span:not(.reserved-meal-symbol) {font-size:13px;}
+.reserved-meal-card small {font-size:12px;color:var(--muted);}
+.reserved-meal-symbol {color:#a85b37;display:flex;}
+.reserved-meal-symbol svg {width:24px;height:24px;}
+.reserved-meal-card .icon-btn {min-width:44px;min-height:44px;flex:none;}
+.proposal-stops .proposal-reserved-meal {background:#fffaf2;border-left:2px solid #a85b37;margin:8px 0;padding:10px 10px 10px 34px;color:var(--ink);}
+.proposal-reserved-meal .proposal-stop-label {color:#a85b37;}
+.preference-categories {margin:0 0 14px;padding:0;border:0;min-width:0;}
+.preference-categories legend {font-size:13px;color:var(--muted);margin-bottom:8px;}
+.preference-category-tabs,.preference-quick-options {display:flex;gap:6px;flex-wrap:wrap;}
+.preference-categories button {min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);}
+.preference-category-tabs button[aria-pressed=true] {background:var(--primary-soft);border-color:var(--primary);}
+.preference-quick-options {margin-top:8px;}
+.preference-quick-options button {font-size:13px;border-style:dashed;}
+.reserved-meal-feedback {color:#94472c;}
+@media(max-width:600px){.reserved-meal-card{margin-left:32px;padding:12px;gap:8px;}}
 
 .location-panel [hidden] {display:none!important;}
 .location-panel .navigation-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}

@@ -28,6 +28,7 @@ import { updateThread, conversationIndex, readConversation, migrateOldThreads, d
 import {historyListHTML, showConversationPreview} from './chat-history.js';
 import { assertCurrentProposal } from './conversation-proposal.js';
 import {openPreferenceEditor} from './preference-editor.js';
+import {openReservedMealEditor} from './reserved-meal-editor.js';
 import {findParentActivity,insertActivity,hierarchyErrors,arrangeGroups,sortUnits,reorderActivity,moveGroupToDay,canChangeDay} from './trip-groups.js';
 import { placeContentHTML, mountPlaceAssistant, closePlaceChat, resumePlaceChat, enrichSelectedCard } from './place-details.js';
 let routeStatus = '', routeRevision = '', routeController = null, checkingChange = false, proposalSequence = 0;
@@ -736,6 +737,7 @@ if (document.querySelector('.travel-chat') && ['tab','day','new'].includes(actio
     return;
 } if (action === 'day-times') dayTimeForm();
 if (action === 'trip-dates') tripDatesForm();
+if (action === 'edit-meal') openReservedMealEditor({id,meal:el.dataset.meal,getTrip:()=>state,readonly,modal,commit,close,toast,time});
 if (action === 'trip-requirements' || action === 'travel-preferences') await showPreferences(action==='travel-preferences'?'global':'trip');
 if (action === 'clear-day-end') { const field = $('#day-times-form [name="end-' + id + '"]'); if(field) { field.value = ''; field.dataset.midnight = 'false'; } }
 if (action === 'places-filter') { placesFilter = id; render(); }

@@ -232,7 +232,14 @@ export function renderBlocks(message) {
     else if(block.type==='route')html+=routeCard(block,message.id,index);
     else if(block.type==='proposal') {
       const p=block.proposal;
-      const rows=items=>{const labels=activityLabels(items.filter(a=>!a.hotel_boundary));return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+(a.hotel_boundary?'宿':e(labels.get(a.id)))+'</span>'+e(a.name)+(a.hotel_boundary?' · '+(a.hotel_boundary==='departure'?'出发':'到店'):a.locked?' · 已锁定':a.day_pinned?' · 固定日期':'')+' <small>'+e(a.time)+'</small>'+(a.leg?'<small>'+e(a.leg.label)+' · '+(a.leg.minutes==null?'耗时待定':e(a.leg.minutes)+' 分钟')+'</small>':'')+(a.breaks||[]).map(b=>'<small class="proposal-meal-break">'+e(mealBreakLabel(b,clockTime))+'</small>').join('')+'</li>').join('');};
+      const rows=items=>{
+        const labels=activityLabels(items.filter(a=>!a.hotel_boundary));
+        return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+(a.hotel_boundary?'宿':e(labels.get(a.id)))+'</span>'+e(a.name)+
+          (a.hotel_boundary?' · '+(a.hotel_boundary==='departure'?'出发':'到店'):a.locked?' · 已锁定':a.day_pinned?' · 固定日期':'')+' <small>'+e(a.time)+'</small>'+
+          (a.leg?'<small>'+e(a.leg.label)+' · '+(a.leg.minutes==null?'耗时待定':e(a.leg.minutes)+' 分钟')+'</small>':'')+
+          (a.breaks||[]).filter(b=>b.meal==='rest').map(b=>'<small class="proposal-meal-break">'+e(mealBreakLabel(b,clockTime))+'</small>').join('')+'</li>'+
+          (a.breaks||[]).filter(b=>b.meal!=='rest').map(b=>'<li class="proposal-reserved-meal"><span class="proposal-stop-label">餐</span><strong>'+e(mealBreakLabel(b,clockTime))+'</strong><small>餐馆待定</small></li>').join('')).join('');
+      };
       const estimates=p.policy?.updates||[];
       const durations=estimates.length?'<details class="guide-durations"><summary>游览时长依据 · '+estimates.length+' 站</summary><ul>'+estimates.map(u=>{
         const row=p.after.find(a=>a.id===u.id),old=p.before.find(a=>a.id===u.id);
