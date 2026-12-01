@@ -196,6 +196,8 @@ export function renderBlocks(message) {
   const allPlaces=(message.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
   const mapped=new Set(allPlaces.map(p=>p.provider_id)).size;
   let html='';
+  const draft=message.blocks?.find(b=>b.type==='itinerary_draft');
+  if(draft)html+='<div class="assistant-venue-source"><span>DAY '+e(draft.day)+' · 行程草案</span><small>供讨论，尚未排入行程</small></div>';
   const guide=message.blocks?.find(b=>b.type==='guide_source');
   if(message.blocks?.some(b=>b.type==='guide_followup_source'))html+='<div class="assistant-venue-source"><span>旅行助手 · 依据上轮攻略</span></div>';
   if(guide){

@@ -1,0 +1,231 @@
+{
+  "reference_pr": "https://github.com/hqiang335/4435-travel-assistant/pull/50",
+  "reference_sha": "d53ee22a450426f22f6ae251c51002980f4a484f",
+  "receiving_baseline": "ff581b174a2bab77d06457bc2f33d953ced5b70b",
+  "unit": {
+    "tests": 667,
+    "pass": 665,
+    "fail": 0,
+    "skipped": 2
+  },
+  "browser_checks": {
+    "preferences": 18,
+    "lifecycle": 24,
+    "storage": 7,
+    "draft": 5
+  },
+  "live_model_fixed_evidence": [
+    {
+      "scenario": "candidate-brief",
+      "index": 0,
+      "passed": true,
+      "elapsed_ms": 2192,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "useful_followup": true,
+        "no_unrequested_preview": true
+      }
+    },
+    {
+      "scenario": "candidate-brief",
+      "index": 1,
+      "passed": true,
+      "elapsed_ms": 28137,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "preview": true,
+        "three_visits": true
+      }
+    },
+    {
+      "scenario": "candidate-dining",
+      "index": 0,
+      "passed": true,
+      "elapsed_ms": 14302,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "both_selectable_cards": true
+      }
+    },
+    {
+      "scenario": "candidate-dining",
+      "index": 1,
+      "passed": true,
+      "elapsed_ms": 8289,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "preview": true,
+        "both_restaurants": true,
+        "all_visits_retained": true
+      }
+    },
+    {
+      "scenario": "candidate-rain",
+      "index": 0,
+      "passed": true,
+      "elapsed_ms": 16690,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "preview": true,
+        "fixed_preserved": true,
+        "two_indoor": true
+      }
+    },
+    {
+      "scenario": "candidate-revision",
+      "index": 0,
+      "passed": true,
+      "elapsed_ms": 3833,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "preview": true,
+        "durations": true
+      }
+    },
+    {
+      "scenario": "candidate-revision",
+      "index": 1,
+      "passed": true,
+      "elapsed_ms": 684,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "read_preserves_preview": true
+      }
+    },
+    {
+      "scenario": "candidate-revision",
+      "index": 2,
+      "passed": true,
+      "elapsed_ms": 3912,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "preview": true,
+        "cumulative_durations": true
+      }
+    },
+    {
+      "scenario": "candidate-draft",
+      "index": 0,
+      "passed": true,
+      "elapsed_ms": 1886,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "useful_followup": true,
+        "no_unrequested_preview": true
+      }
+    },
+    {
+      "scenario": "candidate-draft",
+      "index": 1,
+      "passed": true,
+      "elapsed_ms": 24124,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "discussion_draft": true,
+        "no_formal_preview": true,
+        "formal_trip_unchanged": true,
+        "draft_has_schedule": true,
+        "draft_has_lunch": true,
+        "usable_cards": true
+      }
+    },
+    {
+      "scenario": "candidate-draft",
+      "index": 2,
+      "passed": true,
+      "elapsed_ms": 9129,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "discussion_draft": true,
+        "no_formal_preview": true,
+        "formal_trip_unchanged": true,
+        "draft_has_schedule": true,
+        "draft_has_lunch": true,
+        "usable_cards": true
+      }
+    },
+    {
+      "scenario": "candidate-draft",
+      "index": 3,
+      "passed": true,
+      "elapsed_ms": 8536,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "preview": true,
+        "three_visits": true,
+        "lunch_reserved": true
+      }
+    },
+    {
+      "scenario": "candidate-addition",
+      "index": 0,
+      "passed": true,
+      "elapsed_ms": 5974,
+      "checks": {
+        "reply_ok": true,
+        "no_unrelated_two_date_requirement": true,
+        "no_implicit_accept": true,
+        "preview": true,
+        "keeps_three_hours": true,
+        "both_additions": true,
+        "keeps_others": true
+      }
+    }
+  ],
+  "live_services": {
+    "flyai_amap": "real public hotel recommendation mapped to B0FFG78ZHD; recommendation before map; no radius search",
+    "meituan": "upstream returned busy text twice; live restaurant mapping not verified; alias recovery covered by controlled tests"
+  },
+  "validation": {
+    "typecheck": "passed",
+    "modified_files_eslint": "passed",
+    "production_build": "passed",
+    "openspec_strict": "passed",
+    "diff_check": "passed"
+  },
+  "production_deployed": false,
+  "preview": "http://127.0.0.1:48622",
+  "source_sha256": {
+    "lib/jchen-dialogue.mjs": "7efb5bfa08f94e93c28e205c34966dfd2ae24b3318285d6688d66fe0089559a3",
+    "lib/place-name-resolution.mjs": "86f11efb5a901c6f9181182ff5423c979e5ecf7a2d8256db082981fa0ec1d41d",
+    "lib/travel-assistant.mjs": "2544953705e1cf2df17ab8894ea0ab12519d3f7442558c90d1ad92b6d38f555b",
+    "lib/conversation-tools.mjs": "55f6afb23f5d2d4cc84c53e3a154435fb6dd9ad5c37d5342412ab14bf5dea1fc",
+    "lib/agent-runtime.mjs": "9fd831e323a904b4ac4286d682c2613aeb74a99c6e6544902d33adad51dedefb",
+    "lib/agent-skills.mjs": "9bfd0ba6276c4d71a40e2e4531714c681036b777b8c8225e9d8ef01e45659dcf",
+    "lib/assistant-research.mjs": "9a4a2ef16e29310242a381c952b86855b955d6cfe82c7919272a4785606551ef",
+    "lib/research-evidence.mjs": "e8ec82f6abcd5d383d0d14d083421471a640ca40d6de41b95888f54432c872cd",
+    "lib/location-service.mjs": "ebe7be6f68b829694fe1eaec14411ff1bb41f8989db2a010cc4f5cc837674fb5",
+    "lib/trip-field-tools.mjs": "cf7fbfaa5131efb7246fa862e01a8d07297229d3b5616b799ceec7c7974631bc",
+    "lib/venue-recommendations.mjs": "af07470dbda13f967d4d5cab3c6df2e9324fc739acb114f2d053dcb0af4445b1",
+    "public/demo/preference-form.js": "8b3b93b345d275843f3d8bb2c44cb282f10ecd3a685d194a4ee8bb0b3478eb44",
+    "public/demo/preference-editor.js": "c2d0047e972ddc2c458f058111dbcdc813167807d7ebc279089f8c82613347dc",
+    "public/demo/assistant-memory.js": "2e9eb6db02bdc448eed4d84cc9d0e0635b680b0bde9cd8c305a453dabce29ac9",
+    "public/demo/assistant-blocks.js": "45466655d7ef4265d429f27f41bf8082edac37fb38876896fa36f3dd48d17298",
+    "public/demo/today-theme.css": "f306545b4763e50343004009d34871592f54a9e65dcc1da0e8d293a3d9d059bd",
+    "public/sw.js": "55cddc30b80dee70fa8f412593901e1f16340759df9e5f0d41d3f2a1615b9a9e"
+  }
+}

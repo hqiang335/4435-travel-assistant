@@ -164,3 +164,27 @@ for(const outcome of ['two in second search','same one twice','one different sho
     }
   });
 }
+
+test('empty full-title and brand reads can recover a punctuation-free merchant query without dropping the source name',async()=>{
+  const sourceName='青禾·湖滨小馆（西湖店）',mapName='青禾湖滨小馆(西湖店)',queries=[],order=[];
+  const run={signal:new AbortController().signal,trace:[],usage:{supplier_calls:0},setRoute(){},report(){},publish(){},
+    tool:(_n,_a,work)=>work(),model:async(role,ctx)=>{
+      assert.equal(role,'supplier_venues');return {keep:ctx.lines.map(([id])=>id),venues:[{name:sourceName,brand:'青禾',address:'湖滨路18号'}]};
+    }};
+  const result=await answerVenueRecommendations({...task,entity:anchor},'meituan',{AMAP_WEB_SERVICE_KEY:'fixture',MEITUAN_DEVELOPER_TOKEN:'fixture'},{
+    run,supplierQuery:async()=>{order.push('supplier');return {provider:'meituan',tool:'consult',ok:true,status:'ok',content:{text:sourceName+'\n地址：湖滨路18号'},sources:[]};},
+    providerFetch:async url=>{const u=new URL(url),query=u.searchParams.get('keywords');order.push('map');queries.push(query);
+      assert.ok(!u.pathname.endsWith('/around'));
+      return Response.json({status:'1',pois:query==='青禾 湖滨小馆(西湖店)'?[{...first,name:mapName}]:[]});}
+  });
+  assert.equal(order[0],'supplier');
+  assert.ok(queries.includes('青禾 湖滨小馆(西湖店)'),JSON.stringify({queries,result}));
+  assert.equal(result.blocks.find(b=>b.type==='places').places[0].supplier_name,sourceName);
+  assert.equal(result.blocks.find(b=>b.type==='places').places[0].provider_id,first.id);
+  assert.ok(result.answer.includes(sourceName));
+});
+
+test('a supplier busy message is an unavailable service, not a failed venue-name lookup',async()=>{
+  const {result,queries}=await replay({text:'很抱歉～小团现在有点忙不过来了，可以先告诉我你的需求，一有空马上回复您',rows:[]});
+  assert.match(result.answer,/暂时繁忙/);assert.equal(result.blocks[0].reason,'upstream_busy');assert.equal(queries.length,0);
+});

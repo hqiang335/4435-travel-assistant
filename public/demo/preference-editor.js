@@ -1,67 +1,71 @@
 import {esc,icon} from './ui-controls.js';
 import {preferenceSettings} from './assistant-memory.js';
 import {preferenceLabels} from './preference-records.js';
-import {preferenceCategories} from './preference-categories.js';
+import {preferenceChoices,normalizePreferenceForm,projectPreferenceForm,preferenceSnapshot} from './preference-form.js';
 
 export async function openPreferenceEditor({trip,account=false,initial='trip',modal,onChange}){
-  modal('旅行偏好','<section class="preference-editor" aria-label="偏好设置"></section>');
-  const panel=document.querySelector('#modal .preference-editor');
-  let scope=initial,rows=[],editing=null,removing=null,reading=0,saving=false;
-  let category=null,draftText='',quickValue,entryKey;
-  const regions=trip?['trip','global']:['global'];
+  modal('旅行偏好','<section class="preference-editor" aria-label="偏好设置"></section>',
+    '<button type="button" class="secondary" data-pref-clear>清空选项</button><button type="submit" form="rich-preference-form" class="primary">保存偏好</button>');
+  const dialog=document.querySelector('#modal'),panel=dialog.querySelector('.preference-editor');
+  const regions=trip?['trip','global']:['global'],drafts=new Map();
+  let scope=regions.includes(initial)?initial:regions[0],reading=0,saving=false,extraEditing=null;
+  const current=()=>drafts.get(scope);
+  function custom(field,active){return '<label class="field" data-custom="'+field+'" '+(active?'':'hidden')+'>其他（最多500字）<textarea name="custom_'+field+'" maxlength="500" rows="2" '+(active?'':'disabled')+'>'+esc(current().values['custom_'+field])+'</textarea></label>';}
+  function checks(field,title){const value=current().values;return '<fieldset><legend>'+title+'</legend><div class="preference-checks">'+preferenceChoices[field].map(v=>
+    '<label><input type="checkbox" name="'+field+'" value="'+esc(v)+'" '+(value[field].includes(v)?'checked':'')+'>'+esc(v)+'</label>').join('')+
+    '<label><input type="checkbox" data-other="'+field+'" '+(value['custom_'+field]?'checked':'')+'>其他</label></div>'+custom(field,!!value['custom_'+field])+'</fieldset>';}
+  function select(field,title){const value=current().values;return '<label class="field">'+title+'<select name="'+field+'" data-other-select="'+field+'">'+preferenceChoices[field].map(v=>'<option '+(value[field]===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+custom(field,value[field]==='其他');}
   function render(feedback=''){
-    const label=preferenceLabels[scope],hint=scope==='global'?(account?'保存到账号，之后每趟旅行都能用。':'保存在这个浏览器，之后每趟旅行都能用。'):'仅用于「'+trip.title+'」，同一行程的新对话也能用。';
-    panel.innerHTML='<nav class="preference-tabs" aria-label="偏好范围">'+regions.map(s=>
-      '<button type="button" data-pref-scope="'+s+'" aria-pressed="'+(scope===s)+'">'+preferenceLabels[s]+'</button>').join('')+'</nav>'+
-      '<p class="preference-hint">'+esc(hint)+'</p><ul class="preference-list">'+rows.map(r=>{
-        const sub=[r.needs_scope?'待确认适用范围':'',r.scope.type==='day'?'DAY '+r.scope.day:r.scope.type==='city'?r.scope.city:r.scope.type==='place'?'指定地点':'',r.origin==='manual'?'手动添加':'来自对话'].filter(Boolean).join(' · ');
-        const actions=removing===r.id?'<button type="button" data-pref-remove="'+esc(r.id)+'">确认删除</button><button type="button" data-pref-cancel>取消</button>':
-          '<button type="button" aria-label="编辑'+esc(r.text)+'" data-pref-edit="'+esc(r.id)+'">'+icon('edit')+'</button><button type="button" aria-label="删除'+esc(r.text)+'" data-pref-delete="'+esc(r.id)+'">'+icon('trash')+'</button>';
-        return '<li><div><strong>'+esc(r.text)+'</strong><small>'+esc(sub)+'</small></div><div class="preference-actions">'+actions+'</div></li>';
-      }).join('')+'</ul>'+(!rows.length?'<p class="preference-empty">还没有保存的'+label+'。</p>':'')+
-      '<form class="preference-form"><fieldset class="preference-categories"><legend>从一个类别开始，也可以直接填写</legend><div class="preference-category-tabs">'+preferenceCategories.map(c=>'<button type="button" data-pref-category="'+c.id+'" aria-pressed="'+(category===c.id)+'">'+c.label+'</button>').join('')+'</div>'+
-      (category?'<div class="preference-quick-options">'+preferenceCategories.find(c=>c.id===category).options.map(([label],i)=>'<button type="button" data-pref-option="'+i+'">'+esc(label)+'</button>').join('')+'</div>':'')+'</fieldset><label class="field">'+(editing?'修改这条偏好':'添加一条')+'<textarea name="preference" rows="2" maxlength="240" required placeholder="'+(scope==='global'?'例如，旅行时喜欢坐公共交通':'例如，这次带爸妈，每天下午留时间休息')+'">'+esc(draftText)+'</textarea></label>'+
-      (editing&&trip?'<label class="preference-destination">适用范围 <select name="destination">'+regions.map(s=>'<option value="'+s+'" '+(s===scope?'selected':'')+'>'+preferenceLabels[s]+'</option>').join('')+'</select></label>':'')+
-      '<div class="preference-submit">'+(editing?'<button type="button" class="text-btn" data-pref-cancel>取消修改</button>':'')+'<button type="submit" class="primary">'+(editing?'保存修改':'添加')+'</button></div></form><p role="status" class="preference-feedback">'+esc(feedback)+'</p>';
+    const data=current(),values=data.values,extra=projectPreferenceForm(data.rows).extra;
+    panel.innerHTML='<nav class="preference-tabs" aria-label="偏好范围">'+regions.map(s=>'<button type="button" data-pref-scope="'+s+'" aria-pressed="'+(scope===s)+'">'+preferenceLabels[s]+'</button>').join('')+'</nav>'+
+      '<p class="preference-hint">全部可选。'+(scope==='trip'?'用于「'+esc(trip.title)+'」的推荐。':account?'保存到账号，之后每趟旅行都能用。':'保存在这个浏览器，之后每趟旅行都能用。')+'保存偏好不会修改行程或账目。</p>'+
+      '<form id="rich-preference-form" class="preference-form">'+checks('interests','想看的景点类型')+checks('tastes','餐饮口味')+checks('avoids','忌口／排除')+select('spending','消费偏好')+
+      '<label class="field">餐饮人均上限（元／餐，可选）<input name="dining_budget" type="number" min="1" max="10000" step="1" placeholder="留空" value="'+(values.dining_budget??'')+'"></label>'+select('pace','游览节奏')+
+      '<label class="field">其他偏好<textarea name="notes" maxlength="500" rows="3" placeholder="例如：偏爱有地方特色的建筑；少去网红打卡点">'+esc(values.notes)+'</textarea></label></form>'+
+      (extra.length?'<details class="preference-extra"><summary>其他已保存的要求（'+extra.length+'）</summary><ul class="preference-list">'+extra.map(row=>'<li><div><strong>'+esc(row.text)+'</strong><small>'+esc(row.scope.type==='day'?'DAY '+row.scope.day:row.scope.type==='place'?'指定地点':'其他要求')+'</small></div><div class="preference-actions"><button type="button" aria-label="编辑'+esc(row.text)+'" data-pref-edit="'+esc(row.id)+'">'+icon('edit')+'</button><button type="button" aria-label="删除'+esc(row.text)+'" data-pref-delete="'+esc(row.id)+'">'+icon('trash')+'</button></div></li>').join('')+'</ul></details>':'')+
+      (extraEditing?'<form class="preference-extra-form"><label class="field">修改这条要求<textarea name="preference" rows="2" maxlength="240" required>'+esc(extraEditing.text)+'</textarea></label><div class="preference-submit"><button type="button" class="secondary" data-pref-cancel>取消修改</button><button type="submit" class="primary">保存这条要求</button></div></form>':'')+
+      '<p role="status" class="preference-feedback">'+esc(feedback)+'</p>';
   }
-  async function load(message=''){
-    const token=++reading;
+  function capture(){
+    const form=panel.querySelector('#rich-preference-form');if(!form||!current())return;
+    const data=new FormData(form);current().values=Object.fromEntries([...['interests','tastes','avoids'].map(k=>[k,data.getAll(k)]),
+      ...['spending','pace','dining_budget','notes',...['interests','tastes','avoids','spending','pace'].map(k=>'custom_'+k)].map(k=>[k,data.get(k)])]);
+  }
+  async function load(){const token=++reading;try{
+    if(!drafts.has(scope)){const rows=await preferenceSettings(trip,scope);if(token!==reading||!panel.isConnected)return;drafts.set(scope,{rows,values:projectPreferenceForm(rows).values});}
+    render();
+  }catch(error){panel.textContent=error.message;}}
+  async function save(edit){
+    if(saving)return;saving=true;
+    const data=current(),unsaved=structuredClone(data.values);let committed=false;
+    dialog.querySelectorAll('button:not([data-action="close-modal"])').forEach(b=>b.disabled=true);
+    panel.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=true);
     try{
-      const result=await preferenceSettings(trip,scope);
-      if(token!==reading||!panel.isConnected)return;
-      rows=result;render(message);
-    }catch(err){if(token===reading)panel.textContent=err.message;}
+      data.rows=await preferenceSettings(trip,scope,edit);committed=true;
+      data.values=edit.action==='save_form'?projectPreferenceForm(data.rows).values:unsaved;extraEditing=null;
+      await onChange?.();render('已保存到'+preferenceLabels[scope]+'。');
+    }catch(error){render(committed?'偏好已保存，界面刷新失败，请重新打开。':error.message);}
+    finally{saving=false;dialog.querySelectorAll('button').forEach(b=>b.disabled=false);}
   }
-  async function change(edit,dest){
-    if(saving)return;
-    saving=true;
-    try{
-      await preferenceSettings(trip,scope,edit);
-      await onChange?.();
-      scope=dest||scope;editing=null;removing=null;draftText='';category=null;quickValue=undefined;entryKey=undefined;
-      await load(edit.action==='forget'?'已删除。':'已保存到'+preferenceLabels[scope]+'。');
-      panel.querySelector('textarea')?.focus({preventScroll:true});
-    }catch(err){const status=panel.querySelector('[role=status]');if(status)status.textContent=err.message;}
-    finally{saving=false;}
-  }
+  panel.addEventListener('change',ev=>{
+    const key=ev.target.dataset.other||ev.target.dataset.otherSelect;
+    if(key){const active=ev.target.matches('select')?ev.target.value==='其他':ev.target.checked,field=panel.querySelector('[data-custom="'+key+'"]');field.hidden=!active;field.querySelector('textarea').disabled=!active;}
+    capture();panel.querySelector('[role=status]').textContent='有未保存的修改。';
+  });
+  panel.addEventListener('input',()=>{capture();panel.querySelector('[role=status]').textContent='有未保存的修改。';});
   panel.addEventListener('click',async ev=>{
-    const btn=ev.target.closest('button');if(!btn||saving)return;
-    const {prefScope,prefEdit,prefDelete,prefRemove,prefCategory,prefOption}=btn.dataset;
-    if(prefCategory){category=prefCategory;render();return;}
-    if(prefOption!==undefined&&category){const c=preferenceCategories.find(c=>c.id===category),choice=c?.options[Number(prefOption)];if(choice){draftText=c.label+'：'+choice[0];quickValue=choice[1];entryKey=c.key;render();panel.querySelector('textarea').focus();}return;}
-    if(prefScope){scope=prefScope;editing=null;removing=null;draftText='';category=null;quickValue=undefined;entryKey=undefined;await load();return;}
-    if(prefRemove){const item=rows.find(r=>r.id===prefRemove);if(item)await change({action:'forget',id:item.id,revision:item.revision});return;}
-    if(prefEdit||prefDelete||btn.hasAttribute('data-pref-cancel')){
-      editing=prefEdit?rows.find(r=>r.id===prefEdit):null;removing=prefDelete||null;draftText=editing?.text||'';category=null;quickValue=undefined;entryKey=undefined;render();
-      if(editing)panel.querySelector('textarea').focus();
-      else if(removing)panel.querySelector('[data-pref-remove]').focus();else panel.querySelector('textarea').focus();
-    }
+    const btn=ev.target.closest('button');if(!btn||saving)return;capture();
+    if(btn.dataset.prefScope){scope=btn.dataset.prefScope;extraEditing=null;await load();return;}
+    const id=btn.dataset.prefEdit||btn.dataset.prefDelete,row=current().rows.find(r=>r.id===id);
+    if(btn.dataset.prefDelete&&row){await save({action:'forget',id:row.id,revision:row.revision});return;}
+    if(btn.dataset.prefEdit&&row){extraEditing=row;render();panel.querySelector('.preference-extra-form textarea').focus();}
+    if(btn.hasAttribute('data-pref-cancel')){extraEditing=null;render();}
   });
-  panel.addEventListener('input',ev=>{if(ev.target.name==='preference'){draftText=ev.target.value;quickValue=undefined;entryKey=preferenceCategories.find(c=>c.id===category)?.key;}});
   panel.addEventListener('submit',ev=>{
-    ev.preventDefault();
-    const fields=new FormData(ev.target),destination=fields.get('destination')||scope;
-    void change({action:'save',id:editing?.id,revision:editing?.revision,text:String(fields.get('preference')).trim(),key:entryKey,value:quickValue,destination},destination);
+    ev.preventDefault();ev.stopPropagation();if(saving)return;
+    if(ev.target.matches('.preference-extra-form')){void save({action:'save',id:extraEditing.id,revision:extraEditing.revision,text:String(new FormData(ev.target).get('preference')).trim()});return;}
+    capture();void save({action:'save_form',values:current().values,base:preferenceSnapshot(current().rows)});
   });
+  dialog.querySelector('[data-pref-clear]').addEventListener('click',()=>{if(saving||!current())return;current().values=normalizePreferenceForm();extraEditing=null;render('选项已清空，点击“保存偏好”后生效。');});
   await load();
 }

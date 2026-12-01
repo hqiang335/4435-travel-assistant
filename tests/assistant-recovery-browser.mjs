@@ -19,9 +19,10 @@ let slowOnce=true;
 const options={providerFetch:fixtureMap(),modelFetch:async(_url,{body})=>{
   const {messages,tools}=JSON.parse(body),role=Object.keys(skills).find(k=>skills[k]===messages[0].content);
   const question=JSON.parse(messages[1].content).question||'';
-  if(role==='turn_outcome'&&question.includes('慢速测试')&&slowOnce){slowOnce=false;await new Promise(resolve=>setTimeout(resolve,1800));}
+  if(role==='jchen_conversation'&&question.includes('慢速测试')&&slowOnce){slowOnce=false;await new Promise(resolve=>setTimeout(resolve,1800));}
   let message;
-  if(tools)message={tool_calls:[{id:crypto.randomUUID(),type:'function',function:{name:question.includes('取消')?'cancel_draft':'preview_changes',arguments:JSON.stringify(question.includes('取消')?{deliver:true}:{day:1,changes:[{action:'update',activity_id:'park',minutes:question.includes('50')?50:45}],deliver:true})}}]};
+  if(tools&&messages.some(m=>m.role==='tool'))message={tool_calls:[{id:crypto.randomUUID(),type:'function',function:{name:'finish',arguments:JSON.stringify({})}}]};
+  else if(tools)message={tool_calls:[{id:crypto.randomUUID(),type:'function',function:{name:question.includes('取消')?'cancel_draft':'preview_changes',arguments:JSON.stringify(question.includes('取消')?{deliver:true}:{day:1,changes:[{action:'update',activity_id:'park',minutes:question.includes('50')?50:45}],deliver:true})}}]};
   else{
     const value={turn_outcome:{outcome:question.includes('取消')?'other':'change',authority:1,day:1},reviewer:{pass:true,issues:[]},travel_preferences:{mode:'answer',operations:[]},meal_edit_scope:{reserve:[],select:[]}}[role];
     assert.ok(value,'Unexpected role '+role);message={content:JSON.stringify(value)};
@@ -57,13 +58,13 @@ try{
   check(await page.locator('.today-page .reserved-meal-card').count()===2,'今日独立显示午餐和晚餐空档');
   check(await page.locator('.today-page [data-card] .meal-break').count()===0,'用餐空档不再写在景点卡内部');
   await page.locator('[data-action="trip-requirements"]').click();
-  await page.getByRole('button',{name:'兴趣',exact:true}).click();await page.getByRole('button',{name:'人文历史',exact:true}).click();
+  await page.locator('[name=interests][value=历史文化]').check();
   let prefs=await page.evaluate(async trip=>(await import('/demo/assistant-memory.js')).preferenceSettings(trip,'trip'),trip);
   check(prefs.length===0,'选择偏好标签尚未保存，等待用户明确添加');
-  await page.locator('.preference-form button[type=submit]').click();
+  await page.locator('button[form=rich-preference-form][type=submit]').click();
   await page.locator('.preference-feedback').filter({hasText:'已保存'}).waitFor();
   prefs=await page.evaluate(async trip=>(await import('/demo/assistant-memory.js')).preferenceSettings(trip,'trip'),trip);
-  check(prefs.some(p=>p.key==='interest'&&p.value==='人文历史'&&p.scope.trip_id===trip.id),'分类偏好按本次作用域持久化');
+  check(prefs.some(p=>p.key==='interest'&&p.value.includes('历史文化')&&p.scope.trip_id===trip.id),'分组偏好按本次作用域持久化');
   await page.screenshot({path:join(out,'preferences.png')});
   await page.locator('#modal [data-action=close]').first().click();
   await page.locator('.today-page [data-reserved-meal=lunch] [data-action=edit-meal]').click();

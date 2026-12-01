@@ -20,7 +20,9 @@ function harness({route,trip=conversationTrip(),specialists={},supplierQuery,env
   const thread={id:crypto.randomUUID(),tripId:trip.id,messages:[],memory,status:'idle'};
   const environment={PROPOSAL_SIGNING_KEY:'local fixture signature',AMAP_WEB_SERVICE_KEY:'fixture',DEEPSEEK_API_KEY:'fixture',...env};
   const map=[],events=[],models=[];
-  const options={providerFetch:fixtureMap(map),supplierQuery,modelFetch:async(_url,{body})=>{
+  // Keep classifier-specific fixtures on the explicit compatibility route; the
+  // default jchen path has separate model-loop and browser lifecycle coverage.
+  const options={dialogueStrategy:'legacy',providerFetch:fixtureMap(map),supplierQuery,modelFetch:async(_url,{body})=>{
     const {messages,tools}=JSON.parse(body),role=Object.keys(skills).find(k=>skills[k]===messages[0].content);
     const context=JSON.parse(messages[1].content);
     let answer;

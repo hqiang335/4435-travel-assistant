@@ -24,7 +24,7 @@ const diningVisits=[
 ];
 function tripFor(id){
   const trip=createTrip({city:'成都',startDate:'2026-12-01',endDate:id==='reschedule'?'2026-12-02':'2026-12-01',title:'隔离助手验收'});
-  if(id==='brief')return trip;
+  if(['brief','draft'].includes(id))return trip;
   for(const p of records.slice(0,3)){const ref=placeReference({provider_id:p.id,name:p.name,typecode:p.typecode,city:'成都'});trip.place_refs[ref.id]=ref;}
   trip.activities=Object.values(trip.place_refs).map((p,i)=>({id:['park','lanes','museum'][i],place:p.id,day:1,duration:i===1?180:60,duration_source:'manual',travel_mode:'walking',route_choice:0}));
   if(id==='addition')trip.activities=trip.activities.slice(0,2);
@@ -39,6 +39,7 @@ function tripFor(id){
   return trip;
 }
 export const recoveryCases={
+  draft:['帮我规划成都一天的行程','喜欢历史文化、建筑和特色街区，节奏轻松一点。你来选三站，先给我行程草案，不要排进正式行程。','午餐先留一小时，具体餐馆以后再选。请在刚才草案上调整，仍然只讨论草案。','把刚才草案排进这一天，保留三站和午餐空档，给我正式预览。'],
   brief:['帮我做旅游攻略','想看人文历史、吃当地特色，不想太赶。按你的判断选三站，九点开始，午餐留一个小时，餐馆先不定，给我完整预览。'],
   revision:['把今天第一站改成45分钟，第二站改成90分钟，第三站保留原样，先给我预览。','先只告诉我正式行程第一站现在还是多久，不要改草案。','在刚才草案上把第二站改成75分钟，其他修改保留。'],
   dining:['请核对宽席·我家小院(熊猫基地店)和陈有才江湖菜·自贡头牌火爆菜(太古里店)的位置，先不改行程。','午餐选宽席、晚餐选陈有才，填入这两餐空档，原景点都保留，给我联合预览。'],
@@ -53,7 +54,9 @@ const selectedCases=(process.env.CASES||Object.keys(recoveryCases).join(',')).sp
 function checks(id,input,result,index){
   const p=result.blocks?.find(b=>b.type==='proposal')?.proposal;
   const checks={reply_ok:result.ok===true,no_unrelated_two_date_requirement:!result.answer?.includes('至少两个已有日期'),no_implicit_accept:!result.accept_preview};
-  if(id==='brief'&&index===0){checks.useful_followup=/[？?]|更想|偏好|兴趣|节奏|选择/.test(result.answer||'');checks.no_unrequested_preview=!p;}
+  if(['brief','draft'].includes(id)&&index===0){checks.useful_followup=/[？?]|更想|偏好|兴趣|节奏|选择/.test(result.answer||'');checks.no_unrequested_preview=!p;}
+  if(id==='draft'&&[1,2].includes(index)){checks.discussion_draft=result.discussion_draft===true||result.blocks?.some(b=>b.type==='itinerary_draft');checks.no_formal_preview=!p;checks.formal_trip_unchanged=input.trip.activities.length===0;checks.draft_has_schedule=(result.answer.match(/\d{1,2}[:：]\d{2}/g)||[]).length>=4;checks.draft_has_lunch=/午餐|午间/.test(result.answer);checks.usable_cards=result.blocks.filter(b=>b.type==='places').flatMap(b=>b.places).length>=2;}
+  if(id==='draft'&&index===3){checks.preview=!!p;checks.three_visits=p?.next.activities.filter(a=>a.visit_kind!=='meal').length===3;checks.lunch_reserved=p?.next.activities.some(a=>a.meal_breaks?.some(b=>b.meal==='lunch'));}
   if(id==='brief'&&index===1){checks.preview=!!p;checks.three_visits=p?.next.activities.filter(a=>a.visit_kind!=='meal').length===3;}
   if(id==='revision'&&index===0){checks.preview=!!p;checks.durations=JSON.stringify(p?.next.activities.map(a=>a.duration))===JSON.stringify([45,90,60]);}
   if(id==='revision'&&index===1){checks.read_preserves_preview=!p&&(result.conversation_state?.pending?.proposal_id||result.conversation_state?.pending_change?.proposal_id)===(input.conversation_state?.pending?.proposal_id||input.conversation_state?.pending_change?.proposal_id);}
@@ -68,12 +71,13 @@ function checks(id,input,result,index){
 async function runVersion(version){
   const root=versions[version];if(!root)throw Error('Unknown version '+version);
   const {handleTravelAssistantRequest}=await import(pathToFileURL(join(root,'lib/travel-assistant.mjs')));
-  const sourceFiles=['lib/agent-skills.mjs','lib/agent-runtime.mjs','lib/conversation-agent.mjs','lib/conversation-tools.mjs','lib/local-adjustment.mjs','lib/edit-goals.mjs','lib/travel-assistant.mjs','lib/turn-outcome.mjs','lib/preference-start-time.mjs'];
+  const sourceFiles=['lib/jchen-dialogue.mjs','lib/place-name-resolution.mjs','lib/trip-field-tools.mjs','lib/venue-map-identity.mjs','lib/venue-recommendations.mjs','lib/agent-skills.mjs','lib/agent-runtime.mjs','lib/conversation-agent.mjs','lib/conversation-tools.mjs','lib/local-adjustment.mjs','lib/edit-goals.mjs','lib/travel-assistant.mjs','lib/turn-outcome.mjs','lib/preference-start-time.mjs'];
   const source_manifest=Object.fromEntries(await Promise.all(sourceFiles.map(async name=>[name,await readFile(join(root,name)).then(content=>createHash('sha256').update(content).digest('hex')).catch(()=>null)])));
   for(const id of selectedCases){
     const trip=tripFor(id),memory={history:[],items:[],summary:[],revision:0};
     const env={DEEPSEEK_API_KEY:process.env.DEEPSEEK_API_KEY,DEEPSEEK_BASE_URL:process.env.DEEPSEEK_BASE_URL,DEEPSEEK_MODEL:process.env.DEEPSEEK_MODEL,
       DEEPSEEK_REASONING_EFFORT:process.env.DEEPSEEK_REASONING_EFFORT,PROPOSAL_SIGNING_KEY:'isolated-recovery-evaluation',AMAP_WEB_SERVICE_KEY:'replay-only'};
+    if(process.env.FIXED_SUPPLIERS==='1')Object.assign(env,{FLYAI_BRIDGE_URL:'https://fixed-supplier.invalid',FLYAI_BRIDGE_TOKEN:'synthetic-fixture-token'});
     let state,session;const turns=[];
     for(const [index,question] of recoveryCases[id].entries()){
       const at=Date.now(),maps=[],rawModel=[];
@@ -94,7 +98,7 @@ async function runVersion(version){
           modelFetch:async(url,options)=>{const body=JSON.parse(options.body);rawModel.push({role:body.messages[0]?.content?.slice(0,50),model:body.model});return fetch(url,options);},
           providerFetch,webFetch:async()=>{throw Error('Public web disabled in fixed evidence evaluation');},
           supplierQuery:async q=>({provider:q.provider,tool:'consult',ok:true,status:'ok',queried_at:new Date().toISOString(),request_id:'replay-'+q.provider,
-            content:{text:'固定回放资料：人民公园可安排散步与休息；宽窄巷子适合看传统街巷；成都博物馆、四川美术馆和四川科技馆为室内场馆。此段只用于隔离测试，不提供真实开放或价格承诺。'},sources:[],metrics:{requests:1}})
+            content:{text:process.env.FIXED_SUPPLIERS==='1'?'**人民公园**\n适合散步与休息。\n\n**宽窄巷子景区**\n适合看传统街巷与建筑。\n\n**成都博物馆**\n可了解成都历史，是室内场馆。\n\n**四川美术馆**\n可参观艺术展览。':'固定回放资料：人民公园可安排散步与休息；宽窄巷子适合看传统街巷；成都博物馆、四川美术馆和四川科技馆为室内场馆。此段只用于隔离测试，不提供真实开放或价格承诺。'},sources:[],metrics:{requests:1}})
         });
         const text=await response.text();let result;
         if(response.headers.get('Content-Type')?.includes('ndjson')){

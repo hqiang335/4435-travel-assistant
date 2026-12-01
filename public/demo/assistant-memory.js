@@ -1,6 +1,7 @@
 import {newId} from './id.js';
 import {effectivePreferences,preferenceScope,preferenceText,retirePreference,writePreference} from './preference-records.js';
 import {manualPreferenceKeys} from './preference-categories.js';
+import {applyPreferenceForm} from './preference-form.js';
 import {notifyWorkspaceWrite,scopedKey,workspaceAccount} from './workspace-context.js';
 const DB='manxing-assistant-v1', STORE='threads', PROFILE='__preference_profile__';
 const connections=new Map();
@@ -172,7 +173,10 @@ export async function preferenceSettings(trip,scope,edit){
         const memory=structuredClone(profile);
         const old=edit.id?memory.items.find(i=>i.id===edit.id&&forEditor(i,trip,scope)):null;
         if(edit.id&&(!old||old.revision!==edit.revision))throw Error('这条偏好已在另一处修改，请重新打开');
-        if(edit.action==='forget'){
+        if(edit.action==='save_form'){
+          applyPreferenceForm(memory,{rows:memory.items.filter(i=>forEditor(i,trip,scope)),raw:edit.values,base:edit.base,
+            scope:scope==='global'?{type:'global'}:{type:'trip',trip_id:trip.id}});
+        }else if(edit.action==='forget'){
           if(!old)throw Error('找不到要删除的条目');
           retirePreference(memory,old,'forgotten');
         }else{
