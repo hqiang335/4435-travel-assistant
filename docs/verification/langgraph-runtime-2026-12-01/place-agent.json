@@ -1,0 +1,86 @@
+[
+  {
+    "version": "candidate",
+    "configuration": "suppliers",
+    "question": "这个景点在高德登记的地址是什么？",
+    "place": {
+      "id": "B001C7YCM4",
+      "name": "宽窄巷子景区"
+    },
+    "sourceIds": [
+      "amap-place",
+      "record-flyai-rhsesq",
+      "record-meituan-hy3ty9"
+    ],
+    "modelCalls": 1,
+    "groundedAddress": true,
+    "passed": true,
+    "ms": 22431
+  },
+  {
+    "version": "candidate",
+    "configuration": "model_and_map",
+    "question": "这个景点在高德登记的地址是什么？",
+    "place": {
+      "id": "B001C7YCM4",
+      "name": "宽窄巷子景区"
+    },
+    "sourceIds": [
+      "amap-place"
+    ],
+    "modelCalls": 2,
+    "groundedAddress": true,
+    "tools": [
+      {
+        "name": "get_place_details",
+        "status": "ok",
+        "milliseconds": 359
+      }
+    ],
+    "mutatesTrip": false,
+    "passed": true,
+    "ms": 2006
+  },
+  {
+    "version": "baseline",
+    "configuration": "suppliers",
+    "question": "这个景点在高德登记的地址是什么？",
+    "place": {
+      "id": "B001C7YCM4",
+      "name": "宽窄巷子景区"
+    },
+    "sourceIds": [
+      "amap-place",
+      "record-flyai-1i8b47j",
+      "record-meituan-7jvwzw"
+    ],
+    "modelCalls": 1,
+    "groundedAddress": true,
+    "passed": true,
+    "ms": 22131
+  },
+  {
+    "version": "baseline",
+    "configuration": "model_and_map",
+    "question": "这个景点在高德登记的地址是什么？",
+    "place": {
+      "id": "B001C7YCM4",
+      "name": "宽窄巷子景区"
+    },
+    "sourceIds": [
+      "amap-place"
+    ],
+    "modelCalls": 2,
+    "groundedAddress": true,
+    "tools": [
+      {
+        "name": "get_place_details",
+        "status": "ok",
+        "milliseconds": 207
+      }
+    ],
+    "mutatesTrip": false,
+    "passed": true,
+    "ms": 2817
+  }
+]

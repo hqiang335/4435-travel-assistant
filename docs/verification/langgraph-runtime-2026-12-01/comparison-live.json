@@ -1,0 +1,882 @@
+{
+  "method": "同一行程，同一问题，逐题交替两版执行顺序，ms 为端到端耗时。每轮每个版本每题一次。",
+  "rounds": [
+    [
+      {
+        "case": "show",
+        "question": "这一站爷爷想坐着听戏。里面哪家能看一整场，路过看和进去坐各怎么收费？",
+        "version": "baseline",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 19036,
+        "nodes": [],
+        "ms": 19075,
+        "passed": true
+      },
+      {
+        "case": "show",
+        "question": "这一站爷爷想坐着听戏。里面哪家能看一整场，路过看和进去坐各怎么收费？",
+        "version": "candidate",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 16419,
+        "nodes": [
+          "context",
+          "intent",
+          "choose_action",
+          "normalize",
+          "resolve_visit"
+        ],
+        "ms": 16436,
+        "passed": true
+      },
+      {
+        "case": "paced",
+        "question": "陪爸妈逛这三站，想走得轻松一些。中午在景点边上挑个餐馆，留出午饭和歇脚时间。下午在园里留一段能坐下歇会儿的时间，帮我更新行程。",
+        "version": "candidate",
+        "kind": "paced_day",
+        "strategy": "paced_day",
+        "authors": [],
+        "blocks": [
+          "proposal",
+          "supplier_advice"
+        ],
+        "starts": [
+          540
+        ],
+        "stops": [
+          {
+            "id": "panda",
+            "minutes": 120,
+            "meal": null
+          },
+          {
+            "id": "local-lunch-1",
+            "minutes": 75,
+            "meal": "lunch"
+          },
+          {
+            "id": "cottage",
+            "minutes": 90,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [
+          {
+            "kind": "rest",
+            "minutes": 30
+          }
+        ],
+        "model_calls": 4,
+        "tool_calls": 16,
+        "first_content_ms": 17958,
+        "nodes": [
+          "context",
+          "intent",
+          "pace_day"
+        ],
+        "ms": 17976,
+        "passed": true
+      },
+      {
+        "case": "paced",
+        "question": "陪爸妈逛这三站，想走得轻松一些。中午在景点边上挑个餐馆，留出午饭和歇脚时间。下午在园里留一段能坐下歇会儿的时间，帮我更新行程。",
+        "version": "baseline",
+        "kind": "paced_day",
+        "strategy": "paced_day",
+        "authors": [],
+        "blocks": [
+          "proposal",
+          "supplier_advice"
+        ],
+        "starts": [
+          540
+        ],
+        "stops": [
+          {
+            "id": "panda",
+            "minutes": 120,
+            "meal": null
+          },
+          {
+            "id": "local-lunch-1",
+            "minutes": 75,
+            "meal": "lunch"
+          },
+          {
+            "id": "cottage",
+            "minutes": 90,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [
+          {
+            "kind": "rest",
+            "minutes": 30
+          }
+        ],
+        "model_calls": 5,
+        "tool_calls": 17,
+        "first_content_ms": 20134,
+        "nodes": [],
+        "ms": 20150,
+        "passed": true
+      },
+      {
+        "case": "advice",
+        "question": "先别动行程，只想看看这站里面值得停下来慢逛的地方，带长辈怎么走省力？",
+        "version": "baseline",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 15767,
+        "nodes": [],
+        "ms": 15774,
+        "passed": true
+      },
+      {
+        "case": "advice",
+        "question": "先别动行程，只想看看这站里面值得停下来慢逛的地方，带长辈怎么走省力？",
+        "version": "candidate",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 16330,
+        "nodes": [
+          "context",
+          "intent",
+          "choose_action",
+          "normalize",
+          "resolve_visit"
+        ],
+        "ms": 16350,
+        "passed": true
+      },
+      {
+        "case": "departure",
+        "question": "第一天照常，第二天出门改到上午十点，帮我把这个时间排进去。",
+        "version": "candidate",
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [
+          "proposal"
+        ],
+        "starts": [
+          540,
+          600
+        ],
+        "stops": [
+          {
+            "id": "park",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "museum",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 0,
+        "first_content_ms": 1355,
+        "nodes": [
+          "context",
+          "intent",
+          "choose_action",
+          "conversation"
+        ],
+        "ms": 1361,
+        "passed": true
+      },
+      {
+        "case": "departure",
+        "question": "第一天照常，第二天出门改到上午十点，帮我把这个时间排进去。",
+        "version": "baseline",
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [
+          "proposal"
+        ],
+        "starts": [
+          540,
+          600
+        ],
+        "stops": [
+          {
+            "id": "park",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "museum",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 0,
+        "first_content_ms": 1459,
+        "nodes": [],
+        "ms": 1471,
+        "passed": true
+      }
+    ],
+    [
+      {
+        "case": "show",
+        "question": "这一站爷爷想坐着听戏。里面哪家能看一整场，路过看和进去坐各怎么收费？",
+        "version": "baseline",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 17633,
+        "nodes": [],
+        "ms": 17692,
+        "passed": true
+      },
+      {
+        "case": "show",
+        "question": "这一站爷爷想坐着听戏。里面哪家能看一整场，路过看和进去坐各怎么收费？",
+        "version": "candidate",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 16516,
+        "nodes": [
+          "context",
+          "intent",
+          "choose_action",
+          "normalize",
+          "resolve_visit"
+        ],
+        "ms": 16548,
+        "passed": true
+      },
+      {
+        "case": "paced",
+        "question": "陪爸妈逛这三站，想走得轻松一些。中午在景点边上挑个餐馆，留出午饭和歇脚时间。下午在园里留一段能坐下歇会儿的时间，帮我更新行程。",
+        "version": "candidate",
+        "kind": "paced_day",
+        "strategy": "paced_day",
+        "authors": [],
+        "blocks": [
+          "proposal",
+          "supplier_advice"
+        ],
+        "starts": [
+          540
+        ],
+        "stops": [
+          {
+            "id": "panda",
+            "minutes": 150,
+            "meal": null
+          },
+          {
+            "id": "local-lunch-1",
+            "minutes": 75,
+            "meal": "lunch"
+          },
+          {
+            "id": "cottage",
+            "minutes": 90,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [
+          {
+            "kind": "rest",
+            "minutes": 30
+          }
+        ],
+        "model_calls": 4,
+        "tool_calls": 16,
+        "first_content_ms": 18972,
+        "nodes": [
+          "context",
+          "intent",
+          "pace_day"
+        ],
+        "ms": 18998,
+        "passed": true
+      },
+      {
+        "case": "paced",
+        "question": "陪爸妈逛这三站，想走得轻松一些。中午在景点边上挑个餐馆，留出午饭和歇脚时间。下午在园里留一段能坐下歇会儿的时间，帮我更新行程。",
+        "version": "baseline",
+        "kind": "paced_day",
+        "strategy": "paced_day",
+        "authors": [],
+        "blocks": [
+          "proposal",
+          "supplier_advice"
+        ],
+        "starts": [
+          540
+        ],
+        "stops": [
+          {
+            "id": "panda",
+            "minutes": 150,
+            "meal": null
+          },
+          {
+            "id": "local-lunch-1",
+            "minutes": 75,
+            "meal": "lunch"
+          },
+          {
+            "id": "cottage",
+            "minutes": 120,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 90,
+            "meal": null
+          }
+        ],
+        "rests": [
+          {
+            "kind": "rest",
+            "minutes": 30
+          }
+        ],
+        "model_calls": 4,
+        "tool_calls": 16,
+        "first_content_ms": 20032,
+        "nodes": [],
+        "ms": 20076,
+        "passed": true
+      },
+      {
+        "case": "advice",
+        "question": "先别动行程，只想看看这站里面值得停下来慢逛的地方，带长辈怎么走省力？",
+        "version": "baseline",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 19869,
+        "nodes": [],
+        "ms": 19876,
+        "passed": true
+      },
+      {
+        "case": "advice",
+        "question": "先别动行程，只想看看这站里面值得停下来慢逛的地方，带长辈怎么走省力？",
+        "version": "candidate",
+        "kind": "read",
+        "strategy": "domain",
+        "authors": [],
+        "blocks": [
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 6,
+        "tool_calls": 2,
+        "first_content_ms": 50288,
+        "nodes": [
+          "context",
+          "intent",
+          "choose_action",
+          "conversation",
+          "context",
+          "intent",
+          "choose_action",
+          "normalize",
+          "resolve_visit",
+          "visit_services",
+          "resolve_place",
+          "place_answer"
+        ],
+        "ms": 50304,
+        "passed": true
+      },
+      {
+        "case": "departure",
+        "question": "第一天照常，第二天出门改到上午十点，帮我把这个时间排进去。",
+        "version": "candidate",
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [
+          "proposal"
+        ],
+        "starts": [
+          540,
+          600
+        ],
+        "stops": [
+          {
+            "id": "park",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "museum",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 0,
+        "first_content_ms": 1591,
+        "nodes": [
+          "context",
+          "intent",
+          "choose_action",
+          "conversation"
+        ],
+        "ms": 1602,
+        "passed": true
+      },
+      {
+        "case": "departure",
+        "question": "第一天照常，第二天出门改到上午十点，帮我把这个时间排进去。",
+        "version": "baseline",
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [
+          "proposal"
+        ],
+        "starts": [
+          540,
+          600
+        ],
+        "stops": [
+          {
+            "id": "park",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "museum",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 0,
+        "first_content_ms": 1408,
+        "nodes": [],
+        "ms": 1449,
+        "passed": true
+      }
+    ],
+    [
+      {
+        "case": "show",
+        "question": "这一站爷爷想坐着听戏。里面哪家能看一整场，路过看和进去坐各怎么收费？",
+        "version": "baseline",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 19634,
+        "nodes": [],
+        "ms": 19706,
+        "passed": true
+      },
+      {
+        "case": "show",
+        "question": "这一站爷爷想坐着听戏。里面哪家能看一整场，路过看和进去坐各怎么收费？",
+        "version": "candidate",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 22361,
+        "nodes": [
+          "context",
+          "intent",
+          "choose_action",
+          "normalize",
+          "resolve_visit"
+        ],
+        "ms": 22375,
+        "passed": true
+      },
+      {
+        "case": "paced",
+        "question": "陪爸妈逛这三站，想走得轻松一些。中午在景点边上挑个餐馆，留出午饭和歇脚时间。下午在园里留一段能坐下歇会儿的时间，帮我更新行程。",
+        "version": "candidate",
+        "kind": "paced_day",
+        "strategy": "paced_day",
+        "authors": [],
+        "blocks": [
+          "proposal",
+          "supplier_advice"
+        ],
+        "starts": [
+          540
+        ],
+        "stops": [
+          {
+            "id": "panda",
+            "minutes": 165,
+            "meal": null
+          },
+          {
+            "id": "local-lunch-1",
+            "minutes": 75,
+            "meal": "lunch"
+          },
+          {
+            "id": "cottage",
+            "minutes": 90,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [
+          {
+            "kind": "rest",
+            "minutes": 30
+          }
+        ],
+        "model_calls": 5,
+        "tool_calls": 16,
+        "first_content_ms": 21376,
+        "nodes": [
+          "context",
+          "intent",
+          "pace_day"
+        ],
+        "ms": 21384,
+        "passed": true
+      },
+      {
+        "case": "paced",
+        "question": "陪爸妈逛这三站，想走得轻松一些。中午在景点边上挑个餐馆，留出午饭和歇脚时间。下午在园里留一段能坐下歇会儿的时间，帮我更新行程。",
+        "version": "baseline",
+        "kind": "paced_day",
+        "strategy": "paced_day",
+        "authors": [],
+        "blocks": [
+          "proposal",
+          "supplier_advice"
+        ],
+        "starts": [
+          540
+        ],
+        "stops": [
+          {
+            "id": "panda",
+            "minutes": 120,
+            "meal": null
+          },
+          {
+            "id": "local-lunch-1",
+            "minutes": 75,
+            "meal": "lunch"
+          },
+          {
+            "id": "cottage",
+            "minutes": 90,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [
+          {
+            "kind": "rest",
+            "minutes": 30
+          }
+        ],
+        "model_calls": 5,
+        "tool_calls": 18,
+        "first_content_ms": 21943,
+        "nodes": [],
+        "ms": 21967,
+        "passed": true
+      },
+      {
+        "case": "advice",
+        "question": "先别动行程，只想看看这站里面值得停下来慢逛的地方，带长辈怎么走省力？",
+        "version": "baseline",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 18927,
+        "nodes": [],
+        "ms": 18933,
+        "passed": true
+      },
+      {
+        "case": "advice",
+        "question": "先别动行程，只想看看这站里面值得停下来慢逛的地方，带长辈怎么走省力？",
+        "version": "candidate",
+        "kind": "guide",
+        "strategy": "expert_guide",
+        "authors": [
+          "flyai"
+        ],
+        "blocks": [
+          "guide_source",
+          "supplier_advice"
+        ],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "first_content_ms": 16829,
+        "nodes": [
+          "context",
+          "intent",
+          "choose_action",
+          "normalize",
+          "resolve_visit"
+        ],
+        "ms": 16842,
+        "passed": true
+      },
+      {
+        "case": "departure",
+        "question": "第一天照常，第二天出门改到上午十点，帮我把这个时间排进去。",
+        "version": "candidate",
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [
+          "proposal"
+        ],
+        "starts": [
+          540,
+          600
+        ],
+        "stops": [
+          {
+            "id": "park",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "museum",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 0,
+        "first_content_ms": 1610,
+        "nodes": [
+          "context",
+          "intent",
+          "choose_action",
+          "conversation"
+        ],
+        "ms": 1618,
+        "passed": true
+      },
+      {
+        "case": "departure",
+        "question": "第一天照常，第二天出门改到上午十点，帮我把这个时间排进去。",
+        "version": "baseline",
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [
+          "proposal"
+        ],
+        "starts": [
+          540,
+          600
+        ],
+        "stops": [
+          {
+            "id": "park",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "museum",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 0,
+        "first_content_ms": 2391,
+        "nodes": [],
+        "ms": 2402,
+        "passed": true
+      }
+    ]
+  ]
+}

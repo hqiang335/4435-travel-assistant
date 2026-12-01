@@ -2,9 +2,9 @@
 
 面向中国大陆自由行的地图与 AI 行程工作台。选好城市、日期和同行人数后，可以边看地图边问攻略，比较安排，再把想去的地方排进行程。
 
-## 当前版本 · 2026 年 12 月 1 日收尾前基线
+## 当前版本 · LangGraph 迁移分支
 
-这是团队在本机 **4176** 验证后用于收尾讨论的版本。GitHub 分支为 `release/2026-12-01-4176`，固定标签为 **`manxing-4176-2026-12-01`**。[GitHub 版本页](https://github.com/hqiang335/4435-travel-assistant/releases/tag/manxing-4176-2026-12-01) · [本地运行](#本地运行)
+本分支为 `feature/langgraph-agent-runtime`。旅行助手通过 LangChain 调用模型与工具，由 LangGraph 管理咨询、攻略、选店、排程及复核。原版 4176 的固定标签为 `manxing-4176-2026-12-01`，提交为 `5b6465f`。[架构图与迁移验收](docs/verification/langgraph-runtime-2026-12-01/README.md) · [GitHub 版本页](https://github.com/hqiang335/4435-travel-assistant/releases/tag/manxing-4176-2026-12-01) · [本地运行](#本地运行)
 
 | 在这个版本里可以做什么 | 验证记录 |
 | --- | --- |
@@ -116,13 +116,13 @@
 建议使用 Node.js 24 LTS。首次获取 12 月 1 日的收尾前版本，可直接克隆对应分支。
 
 ```sh
-git clone --branch release/2026-12-01-4176 https://github.com/hqiang335/4435-travel-assistant.git
+git clone --branch feature/langgraph-agent-runtime https://github.com/hqiang335/4435-travel-assistant.git
 cd 4435-travel-assistant
 npm run install:ci
 cp .env.example .env.local
 ```
 
-已有干净工作区可先执行 `git fetch origin --tags`，再执行 `git switch release/2026-12-01-4176`。要精确复现这次验收，可用 `git switch --detach manxing-4176-2026-12-01`。服务凭据填写在本机的 `.env.local`。[配置示例](.env.example)
+已有干净工作区可先执行 `git fetch origin --tags`，再执行 `git switch feature/langgraph-agent-runtime`。要对照已发布的 4176，可用 `git switch --detach manxing-4176-2026-12-01`。服务凭据填写在本机的 `.env.local`。[配置示例](.env.example)
 
 | 能力 | 配置 |
 | --- | --- |
@@ -135,10 +135,10 @@ cp .env.example .env.local
 只有高德 Web JS Key 用于浏览器底图；其余敏感凭据留在服务端。缺少模型或供应商配置会限制对应能力，不会自动使用他人的配置。线上环境需独立配置，本机文件不会自动上传。
 
 ```sh
-node scripts/preview-local.mjs --port 4176
+node scripts/preview-local.mjs --port 4196
 ```
 
-打开终端输出的 <http://127.0.0.1:4176>，保持进程运行。修改后端后重新启动。行程保存在当前浏览器中。`npm run dev` 是标准开发命令，上面的兼容预览调用相同的业务处理函数。
+打开终端输出的 <http://127.0.0.1:4196>，保持进程运行。修改后端后重新启动。行程保存在当前浏览器中。`npm run dev` 是标准开发命令，上面的兼容预览调用相同的业务处理函数。
 
 真机同 Wi-Fi 预览：`node scripts/preview-local.mjs --host 0.0.0.0 --port 4186`，手机打开终端打印的 LAN 地址。手机中的 `127.0.0.1` 指手机自身。
 
@@ -154,7 +154,7 @@ npm run build
 
 浏览器脚本需另有 Chrome 和 Playwright；可用 `PLAYWRIGHT_MODULE_PATH` 指向安装的 Playwright 入口文件。`tests/response-stream-browser.mjs` 使用受控流；`tests/response-live-ui.mjs --live`、`scripts/verify-response-live.mjs --live` 会访问真实接口并消耗配额，输出请使用新目录，保留原验收记录。
 
-要复验改期与拖动，先按上文启动预览，然后在另一终端运行 `DEMO_URL=http://127.0.0.1:4176 node tests/itinerary-manual-edit-browser.mjs`。如果 Chrome 安装在自定义位置，可通过 `CHROME_PATH` 指定可执行文件。
+要复验改期与拖动，先按上文启动预览，然后在另一终端运行 `DEMO_URL=http://127.0.0.1:4196 node tests/itinerary-manual-edit-browser.mjs`。如果 Chrome 安装在自定义位置，可通过 `CHROME_PATH` 指定可执行文件。
 
 | 资料 | 用途 |
 | --- | --- |

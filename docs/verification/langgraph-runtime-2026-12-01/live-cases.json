@@ -1,0 +1,1080 @@
+{
+  "date": "2026-12-01",
+  "method": "同一批真实接口测试。每题重新创建测试行程，各次结果分开计数。临时时段为测试行程日期。",
+  "iterations": [
+    {
+      "run": "4188-live",
+      "description": "首轮迁移实测",
+      "passed": 15,
+      "total": 17,
+      "failures": [
+        {
+          "id": "shows",
+          "error": "Expected values to be strictly equal:\n\n'other' !== 'guide'\n"
+        },
+        {
+          "id": "dining",
+          "error": "Expected values to be strictly equal:\n\n1 !== 2\n",
+          "mapVenues": [
+            {
+              "name": "杜食驿(杜甫草堂店)",
+              "referencePerPerson": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "final-live",
+      "description": "上下文与攻略路由调整中",
+      "passed": 14,
+      "total": 17,
+      "failures": [
+        {
+          "id": "advice",
+          "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'read'\n"
+        },
+        {
+          "id": "dining",
+          "error": "Expected values to be strictly equal:\n\n1 !== 2\n",
+          "mapVenues": [
+            {
+              "name": "杜食驿(杜甫草堂店)",
+              "referencePerPerson": 45
+            }
+          ]
+        },
+        {
+          "id": "suzhou",
+          "error": "The expression evaluated to a falsy value:\n\n  assert.ok(result.routing.authors.includes('flyai'))\n"
+        }
+      ]
+    },
+    {
+      "run": "release-live",
+      "description": "供给恢复与选店迭代中",
+      "passed": 15,
+      "total": 17,
+      "failures": [
+        {
+          "id": "guide",
+          "error": "The expression evaluated to a falsy value:\n\n  assert.ok(result.routing.authors.includes('flyai'))\n"
+        },
+        {
+          "id": "dining",
+          "error": "The expression evaluated to a falsy value:\n\n  assert.ok(types.includes('venue_source')&&types.includes('places'))\n",
+          "mapVenues": []
+        }
+      ]
+    },
+    {
+      "run": "accepted-live",
+      "description": "门店范围修复后，整句菜系约束修复前",
+      "passed": 13,
+      "total": 17,
+      "failures": [
+        {
+          "id": "budgetPace",
+          "error": "The expression evaluated to a falsy value:\n\n  assert.ok(lunch)\n"
+        },
+        {
+          "id": "advice",
+          "error": "The operation was aborted due to timeout"
+        },
+        {
+          "id": "replace",
+          "error": "The operation was aborted due to timeout"
+        },
+        {
+          "id": "rain",
+          "error": "The operation was aborted due to timeout"
+        }
+      ]
+    },
+    {
+      "run": "shipped-live",
+      "description": "两题并发，首批两题触发超时",
+      "passed": 15,
+      "total": 17,
+      "failures": [
+        {
+          "id": "budgetPace",
+          "error": "这次查询超时，已显示内容和取得的资料保留。可以重试继续。\n\n'error' !== 'result'\n"
+        },
+        {
+          "id": "dining",
+          "error": "这次查询超时，已显示内容和取得的资料保留。可以重试继续。\n\n'error' !== 'result'\n"
+        }
+      ]
+    },
+    {
+      "run": "serial-live",
+      "description": "逐题执行，保留原来的十七个严格断言",
+      "passed": 17,
+      "total": 17,
+      "failures": []
+    },
+    {
+      "run": "delivery-live",
+      "description": "加入跨次补查保留已定位门店后，逐题执行同一十七个严格断言",
+      "passed": 17,
+      "total": 17,
+      "failures": []
+    }
+  ],
+  "separateRetries": [
+    {
+      "id": "budgetPace",
+      "question": "带父母把这三站安排得轻松点，中午选步行近的人均120元以内的川菜馆，饭后歇歇，下午在园里留一处休息，排进今天的行程。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 32,
+      "blocks": [
+        "proposal",
+        "supplier_advice"
+      ],
+      "durationEvidence": [
+        {
+          "id": "panda",
+          "minutes": 120,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "cottage",
+          "minutes": 90,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "lanes",
+          "minutes": 60,
+          "source": "guide-flyai"
+        }
+      ],
+      "stops": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 120
+        },
+        {
+          "name": "陈麻婆豆腐(旗舰店)",
+          "day": 1,
+          "minutes": 75,
+          "mealBudget": 120
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 90
+        },
+        {
+          "name": "宽窄巷子景区",
+          "day": 1,
+          "minutes": 60
+        }
+      ],
+      "timetable": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "time": "09:00–11:00"
+        },
+        {
+          "name": "陈麻婆豆腐(旗舰店)",
+          "time": "11:43–12:58"
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "time": "13:09–15:09",
+          "breaks": [
+            {
+              "meal": "rest",
+              "minutes": 30,
+              "earliest": 780,
+              "start": 834,
+              "end": 864
+            }
+          ]
+        },
+        {
+          "name": "宽窄巷子景区",
+          "time": "15:29–16:29"
+        }
+      ],
+      "outcome": "paced_day",
+      "providers": [
+        {
+          "source": "meituan",
+          "status": "ok"
+        },
+        {
+          "source": "flyai",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "dining",
+      "question": "想在杜甫草堂附近吃一顿人均120元内的川菜，推荐两家就好，先不改行程。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": false,
+      "seconds": 33,
+      "blocks": [
+        "venue_source",
+        "places"
+      ],
+      "coverage": [
+        {
+          "stage": "venue_lookup_coverage",
+          "requested": 2,
+          "located": 1,
+          "scope": "nearby",
+          "retry": true
+        },
+        {
+          "stage": "venue_coverage",
+          "requested": 2,
+          "first": 1,
+          "alternative": 1
+        }
+      ],
+      "mapVenues": [
+        {
+          "name": "杜食驿(杜甫草堂店)",
+          "referencePerPerson": 45
+        }
+      ],
+      "outcome": "read",
+      "providers": [
+        {
+          "source": "meituan",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        }
+      ],
+      "error": "Expected values to be strictly equal:\n\n1 !== 2\n"
+    }
+  ],
+  "serialRoundOne": [
+    {
+      "id": "show",
+      "passed": true,
+      "seconds": 25
+    },
+    {
+      "id": "guide",
+      "passed": true,
+      "seconds": 17
+    },
+    {
+      "id": "shows",
+      "passed": true,
+      "seconds": 20
+    },
+    {
+      "id": "originalReword",
+      "passed": true,
+      "seconds": 29
+    },
+    {
+      "id": "panda",
+      "passed": true,
+      "seconds": 25
+    },
+    {
+      "id": "senior",
+      "passed": true,
+      "seconds": 25
+    },
+    {
+      "id": "slower",
+      "passed": true,
+      "seconds": 31
+    },
+    {
+      "id": "budgetPace",
+      "passed": true,
+      "seconds": 31
+    },
+    {
+      "id": "reserve",
+      "passed": true,
+      "seconds": 17
+    },
+    {
+      "id": "advice",
+      "passed": true,
+      "seconds": 30
+    },
+    {
+      "id": "dining",
+      "passed": true,
+      "seconds": 32
+    },
+    {
+      "id": "tickets",
+      "passed": true,
+      "seconds": 35
+    },
+    {
+      "id": "replace",
+      "passed": true,
+      "seconds": 7
+    },
+    {
+      "id": "rain",
+      "passed": true,
+      "seconds": 6
+    },
+    {
+      "id": "multi",
+      "passed": true,
+      "seconds": 5
+    },
+    {
+      "id": "guangzhou",
+      "passed": true,
+      "seconds": 26
+    },
+    {
+      "id": "suzhou",
+      "passed": true,
+      "seconds": 18
+    }
+  ],
+  "lastSerialRound": [
+    {
+      "id": "show",
+      "question": "宽窄巷子里 有什么表演可以看，要买票吗",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 18,
+      "blocks": [
+        "guide_source",
+        "supplier_advice"
+      ],
+      "authors": [
+        "flyai"
+      ],
+      "outcome": "guide",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "question": "详细旅游攻略和注意事项",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 37,
+      "blocks": [
+        "guide_source",
+        "supplier_advice"
+      ],
+      "authors": [
+        "flyai"
+      ],
+      "outcome": "guide",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "unavailable"
+        },
+        {
+          "source": "flyai",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shows",
+      "question": "想带爸妈坐着看川剧，这一站去哪家合适？街上看和进场的收费有什么区别？",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 14,
+      "blocks": [
+        "guide_source",
+        "supplier_advice"
+      ],
+      "authors": [
+        "flyai"
+      ],
+      "outcome": "guide",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "originalReword",
+      "question": "推荐宽窄巷子可以看表演地方的旅游攻略",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 19,
+      "blocks": [
+        "guide_source",
+        "supplier_advice"
+      ],
+      "authors": [
+        "flyai"
+      ],
+      "outcome": "guide",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "panda",
+      "question": "门票信息以及攻略",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 23,
+      "blocks": [
+        "guide_source",
+        "supplier_advice"
+      ],
+      "authors": [
+        "flyai"
+      ],
+      "outcome": "guide",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "senior",
+      "question": "同行有老人，希望能把行程安排的轻松一些，不要太急，午餐留出休息时间并安排好距离景点近的餐馆，下午想逛累了在景区里找个茶馆之类的可以坐着休息的地方，帮我更新行程",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 25,
+      "blocks": [
+        "proposal",
+        "supplier_advice"
+      ],
+      "durationEvidence": [
+        {
+          "id": "panda",
+          "minutes": 150,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "cottage",
+          "minutes": 90,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "lanes",
+          "minutes": 60,
+          "source": "guide-flyai"
+        }
+      ],
+      "stops": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 150
+        },
+        {
+          "name": "成都大熊猫基地熊猫全景餐厅",
+          "day": 1,
+          "minutes": 75
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 90
+        },
+        {
+          "name": "宽窄巷子景区",
+          "day": 1,
+          "minutes": 60
+        }
+      ],
+      "timetable": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "time": "09:00–11:30"
+        },
+        {
+          "name": "成都大熊猫基地熊猫全景餐厅",
+          "time": "11:34–12:49"
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "time": "13:34–15:34",
+          "breaks": [
+            {
+              "meal": "rest",
+              "minutes": 30,
+              "earliest": 780,
+              "start": 859,
+              "end": 889
+            }
+          ]
+        },
+        {
+          "name": "宽窄巷子景区",
+          "time": "15:52–16:52"
+        }
+      ],
+      "outcome": "paced_day",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "slower",
+      "question": "爸妈不想赶路。把今天这三站的时间重新排一下，中午选家顺路的店慢慢吃，下午园子里留一段坐下来喝茶的时间。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 23,
+      "blocks": [
+        "proposal",
+        "supplier_advice"
+      ],
+      "durationEvidence": [
+        {
+          "id": "panda",
+          "minutes": 150,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "cottage",
+          "minutes": 90,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "lanes",
+          "minutes": 60,
+          "source": "guide-flyai"
+        }
+      ],
+      "stops": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 150
+        },
+        {
+          "name": "成都大熊猫基地熊猫全景餐厅",
+          "day": 1,
+          "minutes": 75
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 90
+        },
+        {
+          "name": "宽窄巷子景区",
+          "day": 1,
+          "minutes": 60
+        }
+      ],
+      "timetable": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "time": "09:00–11:30"
+        },
+        {
+          "name": "成都大熊猫基地熊猫全景餐厅",
+          "time": "11:34–12:49"
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "time": "13:33–15:33",
+          "breaks": [
+            {
+              "meal": "rest",
+              "minutes": 30,
+              "earliest": 780,
+              "start": 858,
+              "end": 888
+            }
+          ]
+        },
+        {
+          "name": "宽窄巷子景区",
+          "time": "15:51–16:51"
+        }
+      ],
+      "outcome": "paced_day",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "budgetPace",
+      "question": "带父母把这三站安排得轻松点，中午选步行近的人均120元以内的川菜馆，饭后歇歇，下午在园里留一处休息，排进今天的行程。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 31,
+      "blocks": [
+        "proposal",
+        "supplier_advice"
+      ],
+      "durationEvidence": [
+        {
+          "id": "panda",
+          "minutes": 150,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "cottage",
+          "minutes": 90,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "lanes",
+          "minutes": 60,
+          "source": "guide-flyai"
+        }
+      ],
+      "stops": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 150
+        },
+        {
+          "name": "陈麻婆豆腐(旗舰店)",
+          "day": 1,
+          "minutes": 75,
+          "mealBudget": 120
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 90
+        },
+        {
+          "name": "宽窄巷子景区",
+          "day": 1,
+          "minutes": 60
+        }
+      ],
+      "timetable": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "time": "09:00–11:30"
+        },
+        {
+          "name": "陈麻婆豆腐(旗舰店)",
+          "time": "12:14–13:29"
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "time": "13:40–15:40",
+          "breaks": [
+            {
+              "meal": "rest",
+              "minutes": 30,
+              "earliest": 780,
+              "start": 865,
+              "end": 895
+            }
+          ]
+        },
+        {
+          "name": "宽窄巷子景区",
+          "time": "16:00–17:00"
+        }
+      ],
+      "outcome": "paced_day",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "reserve",
+      "question": "带长辈走这三站，请把今天排得松一点。中午只留吃饭和坐一会儿的时间，店我们自己挑。下午在游览途中再留一次休息，帮我把这些排进行程。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 16,
+      "blocks": [
+        "proposal",
+        "supplier_advice"
+      ],
+      "durationEvidence": [
+        {
+          "id": "panda",
+          "minutes": 120,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "cottage",
+          "minutes": 90,
+          "source": "guide-flyai"
+        },
+        {
+          "id": "lanes",
+          "minutes": 60,
+          "source": "guide-flyai"
+        }
+      ],
+      "stops": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 120
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 90
+        },
+        {
+          "name": "宽窄巷子景区",
+          "day": 1,
+          "minutes": 60
+        }
+      ],
+      "timetable": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "time": "09:00–11:00",
+          "breaks": [
+            {
+              "meal": "lunch",
+              "minutes": 75,
+              "earliest": 690,
+              "start": 690,
+              "end": 765
+            }
+          ]
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "time": "13:28–15:28",
+          "breaks": [
+            {
+              "meal": "rest",
+              "minutes": 30,
+              "earliest": 780,
+              "start": 853,
+              "end": 883
+            }
+          ]
+        },
+        {
+          "name": "宽窄巷子景区",
+          "time": "15:46–16:46"
+        }
+      ],
+      "outcome": "paced_day",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "advice",
+      "question": "跟老人走这三站，有哪些能坐着歇脚的地方？只给建议，先不要动行程。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 59,
+      "blocks": [
+        "venue_source",
+        "venue_source",
+        "venue_source",
+        "places"
+      ],
+      "outcome": "read",
+      "providers": [
+        {
+          "source": "meituan",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "dining",
+      "question": "想在杜甫草堂附近吃一顿人均120元内的川菜，推荐两家就好，先不改行程。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 29,
+      "blocks": [
+        "venue_source",
+        "places"
+      ],
+      "coverage": [
+        {
+          "stage": "venue_lookup_coverage",
+          "requested": 2,
+          "located": 1,
+          "scope": "nearby",
+          "retry": true
+        },
+        {
+          "stage": "venue_coverage",
+          "requested": 2,
+          "first": 1,
+          "alternative": 2
+        }
+      ],
+      "mapVenues": [
+        {
+          "name": "杜食驿(杜甫草堂店)",
+          "referencePerPerson": 45
+        },
+        {
+          "name": "随和家宴·传家川菜(杜甫草堂青羊宫店)",
+          "referencePerPerson": 98
+        }
+      ],
+      "outcome": "read",
+      "providers": [
+        {
+          "source": "meituan",
+          "status": "ok"
+        },
+        {
+          "source": "meituan",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tickets",
+      "question": "12月1日成都大熊猫繁育研究基地成人普通门票多少钱？只查门票。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 16,
+      "blocks": [],
+      "outcome": "read",
+      "providers": []
+    },
+    {
+      "id": "replace",
+      "question": "临时有事，取消今天最后一站宽窄巷子，其他安排保留，帮我改一下。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 6,
+      "blocks": [
+        "proposal"
+      ],
+      "stops": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 60
+        }
+      ],
+      "timetable": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "time": "09:00–10:00"
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "time": "10:43–11:43"
+        }
+      ],
+      "outcome": "change",
+      "providers": []
+    },
+    {
+      "id": "rain",
+      "question": "外面开始下雨了，把今天最后一站宽窄巷子取消，前面两站照旧。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 9,
+      "blocks": [
+        "proposal"
+      ],
+      "stops": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 60
+        }
+      ],
+      "timetable": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "time": "09:00–10:00"
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "time": "10:43–11:43"
+        }
+      ],
+      "outcome": "change",
+      "providers": []
+    },
+    {
+      "id": "multi",
+      "question": "请帮我把已有三站分成两天，第一天熊猫基地，第二天草堂和宽窄巷子。保留现有时长，不增删景点，给我可接受的两日行程方案。",
+      "city": "成都",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 5,
+      "blocks": [
+        "proposal"
+      ],
+      "stops": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "day": 2,
+          "minutes": 60
+        },
+        {
+          "name": "宽窄巷子景区",
+          "day": 2,
+          "minutes": 60
+        }
+      ],
+      "timetable": [
+        {
+          "name": "成都大熊猫繁育研究基地",
+          "time": "09:00–10:00"
+        },
+        {
+          "name": "成都杜甫草堂博物馆",
+          "time": "09:00–10:00"
+        },
+        {
+          "name": "宽窄巷子景区",
+          "time": "10:19–11:19"
+        }
+      ],
+      "outcome": "change",
+      "providers": []
+    },
+    {
+      "id": "guangzhou",
+      "question": "在广州永庆坊带长辈看粤剧，可以去哪里坐着看？路过看与买演出票有什么区别？",
+      "city": "广州",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 28,
+      "blocks": [
+        "guide_source",
+        "supplier_advice"
+      ],
+      "authors": [
+        "flyai"
+      ],
+      "outcome": "guide",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "suzhou",
+      "question": "第一次逛苏州拙政园，几处最值得停？带长辈不想赶，需要留意什么？只想听游览建议。",
+      "city": "苏州",
+      "date": "2026-12-01",
+      "passed": true,
+      "seconds": 17,
+      "blocks": [
+        "guide_source",
+        "supplier_advice"
+      ],
+      "authors": [
+        "flyai"
+      ],
+      "outcome": "guide",
+      "providers": [
+        {
+          "source": "flyai",
+          "status": "ok"
+        }
+      ]
+    }
+  ]
+}
