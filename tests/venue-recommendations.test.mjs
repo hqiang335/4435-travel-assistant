@@ -129,20 +129,23 @@ test('only admitted lines can become visible text, mapped candidates or streamed
   }
 });
 
-for(const [label,recover] of [['available',true],['still missing',false]]){
-  test('an explicit two-restaurant request preserves the budget and confirmed outlets · '+label,async()=>{
+for(const outcome of ['two in second search','same one twice','one different shop each time']){
+  const twoInSecond=outcome==='two in second search',complementary=outcome==='one different shop each time';
+  test('an explicit two-restaurant request preserves the budget and confirmed outlets · '+outcome,async()=>{
     const supplierNames=['湖边小馆','新街饭屋','暂无线索'];
     const calls=[],published=[],trace=[];
     const run={signal:new AbortController().signal,started:Date.now(),usage:{model_calls:0,supplier_calls:0},limits:{models:14},
       setRoute(){},report(){},trace,publish:event=>published.push(event),tool:(_name,_input,work)=>work(),
       model:async(role,input)=>{assert.equal(role,'supplier_venues');return {keep:input.lines.map(([id])=>id),
         venues:input.lines.map(([,name])=>({name}))};}};
-    const countFromCoordinator=recover?{}:{requested_count:2};
+    const countFromCoordinator=twoInSecond?{}:{requested_count:2};
     const result=await answerVenueRecommendations({...task,...countFromCoordinator,question:'推荐两家附近的人均一百以内的餐馆',budget:100},
       'meituan',{AMAP_WEB_SERVICE_KEY:'fixture'},{run,supplierProviders:['meituan'],
         supplierQuery:async query=>{
           calls.push(query.question);
-          const text=[supplierNames[0],calls.length===2&&recover?supplierNames[1]:supplierNames[2]].join('\n');
+          const names=calls.length===2&&complementary?[supplierNames[1],supplierNames[2]]:
+            [supplierNames[0],calls.length===2&&twoInSecond?supplierNames[1]:supplierNames[2]];
+          const text=names.map(name=>complementary?'['+name+'](https://www.meituan.com/'+supplierNames.indexOf(name)+')':name).join('\n');
           return {ok:true,status:'ok',provider:'meituan',tool:'consult',content:{text},sources:[],metrics:{requests:1}};
         },
         providerFetch:async raw=>{
@@ -152,8 +155,12 @@ for(const [label,recover] of [['available',true],['still missing',false]]){
         }});
     const cards=result.blocks.find(b=>b.type==='places').places;
     assert.equal(calls.length,2);assert.match(calls[1],/暂无线索/);
-    assert.deepEqual(cards.map(p=>p.name),supplierNames.slice(0,recover?2:1));
+    assert.deepEqual(cards.map(p=>p.name),supplierNames.slice(0,twoInSecond||complementary?2:1));
     assert.ok(cards.every(p=>p.average_spend<=100));assert.equal(published.filter(e=>e.complete).length,1);
-    assert.deepEqual(trace.find(e=>e.stage==='venue_coverage'),{stage:'venue_coverage',requested:2,first:1,alternative:recover?2:1});
+    assert.deepEqual(trace.find(e=>e.stage==='venue_coverage'),{stage:'venue_coverage',requested:2,first:1,alternative:twoInSecond?2:1,...(complementary&&{combined:2})});
+    if(complementary){
+      for(const [index,name] of supplierNames.slice(0,2).entries())assert.ok(result.answer.includes('['+name+'](https://www.meituan.com/'+index+')'));
+      assert.doesNotMatch(result.answer,/暂无线索/);assert.equal(result.sources.length,2);assert.equal(result.supplier_results.length,2);
+    }
   });
 }
