@@ -46,3 +46,20 @@ The assistant MUST first research recommendations and then locate their names on
 #### Scenario: Ambiguity or unresolved recommendation
 - **WHEN** multiple branches remain plausible or no reliable pin is found
 - **THEN** the recommendation remains visible with the matching issue and concrete alternatives; a different branch is not silently substituted
+
+### Requirement: Grounded multi-turn delivery
+The main model MUST own the delivered discussion plan. Every answer and supplier request SHALL distinguish the saved Trip, unaccepted proposals and historical suggestions. Selected recommendations SHALL be the only map cards delivered. Source markers SHALL reference real sources and source panels SHALL identify excerpts versus complete platform responses.
+
+#### Scenario: Current schedule differs from a previous draft
+- **WHEN** two saved morning visits differ from an earlier afternoon suggestion and the traveler asks about the selected place
+- **THEN** the current saved times and durations are used by the assistant and research tools
+- **AND** a request for food nearby uses that place as the anchor without claiming it is the traveler's GPS position
+
+#### Scenario: Alternative groups and meal coverage
+- **WHEN** a traveler asks to arrange one of two alternative afternoon groups after a panda visit, with an evening stop
+- **THEN** the model selects a group under delegation or asks for the unresolved choice, and never schedules both by default
+- **AND** the full-day plan includes lunch and dinner slots or explains the agreed exception before offering acceptance
+
+#### Scenario: Complete source viewing
+- **WHEN** the user expands a platform source
+- **THEN** the full returned text retains its structure, is distinguished from the admitted excerpt, and no internal citation placeholders appear in the answer

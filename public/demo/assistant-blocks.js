@@ -143,9 +143,11 @@ function supplierAdvice(block) {
   const queried=Number.isNaN(date.getTime())?'':date.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
   // Preserve permitted links in the admitted excerpt and in older saved answers.
   const links=(block.sources||[]).filter(source=>safeUrl(source.url));
-  const text=String(block.text||'');
+  const text=String(block.full_text||block.text||'');
   if(!text)return '';
-  return `<details class="assistant-supplier"${block.record_id?` data-source-record-detail="${e(block.record_id)}" tabindex="-1"`:''}><summary>查看${label}提供的建议</summary><p class="assistant-supplier-meta">${label}${block.reviewed_excerpt?'原文摘录':'原文'}${queried?' · 查询于 '+e(queried):''}</p><div class="assistant-supplier-text">${safeMarkdown(text)}</div>${links.length?'<div class="assistant-supplier-links">'+links.map(source=>`<a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.label||source.title||'查看来源')} ↗</a>`).join('')+'</div>':''}</details>`;
+  const excerpt=block.full_text&&block.text&&block.text!==block.full_text?'<details><summary>本次采用的资料摘录</summary>'+safeMarkdown(block.text)+'</details>':'';
+  const description=block.full_text?'平台完整返回 · 生成建议':block.reviewed_excerpt?'本次采用的资料摘录':'平台返回';
+  return `<details class="assistant-supplier"${block.record_id?` data-source-record-detail="${e(block.record_id)}" tabindex="-1"`:''}><summary>查看${label}提供的建议</summary><p class="assistant-supplier-meta">${label} · ${description}${queried?' · 查询于 '+e(queried):''}</p><div class="assistant-supplier-text">${safeMarkdown(text)}</div>${excerpt}${links.length?'<div class="assistant-supplier-links">'+links.map(source=>`<a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.label||source.title||'查看来源')} ↗</a>`).join('')+'</div>':''}</details>`;
 }
 // Keep references scoped to their own message, including reopened history.
 // Supplier record citations are local evidence, never an invented web URL.
