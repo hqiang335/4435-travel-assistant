@@ -1,0 +1,56 @@
+{
+  "share_page": "https://www.modelscope.cn/studios/hqiang335/manxing-travel?mode=full",
+  "studio_source": "152bbb58dcb9f5081fac75cb0ecc6a69f6dbe98c",
+  "application_source": "7d6ada4868e6c87af6919b16d9e1e5f37aed22c2",
+  "browser": "158.0.8127.37",
+  "browser_proxy": false,
+  "tests_on": {
+    "initial": "2026-12-01T10:39:25.378Z",
+    "restored": "2026-12-01T10:41:41.686Z"
+  },
+  "initial": [
+    "anonymous official sharing page in desktop and mobile contexts",
+    "email-password sign-up with HTTPS at independent site",
+    "trip created in the desktop UI and read back from the account database",
+    "same account, second browser reads trip and adds an expense; first browser shows it automatically",
+    "reload retains the saved Guangzhou itinerary"
+  ],
+  "restored": [
+    "after live container replacement a new email session restores trip and expense"
+  ],
+  "runtime_before": "2026-12-01T10:37:28.000Z",
+  "runtime_after": "2026-12-01T10:41:08.000Z",
+  "providers": {
+    "amap": {
+      "http": 200,
+      "count": 10,
+      "first": "宽窄巷子景区",
+      "code": null
+    },
+    "qweather": {
+      "http": 200,
+      "date": "2026-12-02",
+      "hours": 24,
+      "status": "ok",
+      "code": null,
+      "source": "和风天气"
+    }
+  },
+  "guide": {
+    "model": "deepseek-flash",
+    "http": 200,
+    "seconds": 23.6,
+    "status": "ok",
+    "provider": "flyai",
+    "sources": 1
+  },
+  "local_places": {
+    "model": "deepseek-flash",
+    "http": 200,
+    "seconds": 31.0,
+    "sources": 3,
+    "vendors": [
+      "美团"
+    ]
+  }
+}

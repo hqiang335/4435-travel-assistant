@@ -24,6 +24,27 @@ async function register(db, name) {
 function trip(city) { return createTrip({city,startDate:'2026-12-02',endDate:'2026-12-02'}); }
 const update = (db, identity, n, changes) => request(db,'workspace',{method:'PUT',identity,body:{baseRevision:n,changes}});
 
+test('Studio email sessions survive the embedded page and expire in the same cookie partition', async t => {
+  const db = openAccountDatabase(':memory:');
+  t.after(() => db.close());
+  const origin = 'https://travel-example.ms.show';
+  const body = {email:'studio@example.test',password:'test-studio-password'};
+  const signup = await request(db,'register',{method:'POST',origin,headers:{origin},body});
+  assert.equal(signup.status,200);
+  const header = signup.headers.get('set-cookie');
+  assert.match(header,/^__Host-manxing_studio_session=/);
+  for (const flag of ['Path=/','HttpOnly','Secure','SameSite=None','Partitioned']) assert.ok(header.split('; ').includes(flag));
+  const identity = {cookie:header.split(';')[0]};
+  const session = await (await request(db,'session',{origin,identity})).json();
+  assert.equal(session.user.name,body.email);
+  const logout = await request(db,'logout',{method:'POST',origin,headers:{origin},identity,body:{}});
+  assert.match(logout.headers.get('set-cookie'),/Partitioned; Max-Age=0/);
+  assert.equal((await (await request(db,'session',{origin,identity})).json()).user,null);
+  const standalone = await request(db,'login',{method:'POST',origin:'https://travel.example.test',body});
+  assert.match(standalone.headers.get('set-cookie'),/^manxing_local_session=.*SameSite=Lax; Secure/);
+  assert.doesNotMatch(standalone.headers.get('set-cookie'),/Partitioned/);
+});
+
 test('guest, authenticated local sessions and origin protections have independent boundaries', async t => {
   const db=openAccountDatabase(':memory:'); t.after(()=>db.close());
   assert.deepEqual(await (await request(db,'session')).json(),{mode:'local',user:null,storage:'ready'});

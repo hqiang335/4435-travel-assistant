@@ -1,4 +1,5 @@
 import {esc} from './ui-controls.js';
+import {isModelScopeApp} from './studio-hosting.js';
 
 const identityKey = 'manxing-last-account-v1';
 const empty = {mode: 'unavailable', user: null};
@@ -78,7 +79,7 @@ export function accountControls(session, workspace, {modal, toast}) {
       modal('账号连接', '<div class="account-panel"><p>暂时无法连接账号服务。恢复连接后可以登录。</p><button class="secondary" data-account-retry>重试连接</button></div>');
       return;
     }
-    if (window.self !== window.top) {
+    if (window.self !== window.top && !isModelScopeApp(window.location)) {
       modal('登录慢行', '<div class="account-panel"><a class="primary" href="/?account=login" target="_blank" rel="noopener">在独立页面登录</a></div>');
       return;
     }
@@ -109,8 +110,15 @@ export function accountControls(session, workspace, {modal, toast}) {
     if (submit.disabled) return;
     submit.disabled = true;
     try {
-      const data = await post(form.dataset.mode, Object.fromEntries(new FormData(form)));
-      remember(data);
+      const mode = form.dataset.mode;
+      const data = await post(mode, Object.fromEntries(new FormData(form)));
+      const confirmed = await loadAccountSession();
+      if (!data.user?.id || confirmed.disconnected || confirmed.user?.id !== data.user.id) {
+        if (mode === 'register') show('login');
+        const reason = confirmed.disconnected ? '暂时无法确认登录状态，请恢复连接再登录。' : '浏览器未能保留登录状态，请允许此站点使用 Cookie 后重新登录。';
+        feedback((mode === 'register' ? '账号已创建。' : '') + reason);
+        return;
+      }
       location.reload();
     } catch (error) { feedback(error.message); submit.disabled = false; }
   });

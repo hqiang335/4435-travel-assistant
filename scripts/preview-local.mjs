@@ -2,6 +2,7 @@ import { handleWeatherRequest } from '../lib/weather-service.mjs';
 import { handleAccountRequest, WORKSPACE_BODY_LIMIT } from '../lib/account-workspace.mjs';
 import { openAccountDatabase } from './local-account-db.mjs';
 import { localAccountAuth } from './local-account-auth.mjs';
+import { isModelScopeApp, studioFramePolicy } from '../public/demo/studio-hosting.js';
 import { handleLocationRequest } from '../lib/location-service.mjs';
 import http from 'node:http';
 import { Readable } from 'node:stream';
@@ -61,6 +62,7 @@ http.createServer(async (req, res) => {
   const origin = publicOrigin?.origin || new URL(`http://${req.headers.host || `127.0.0.1:${port}`}`).origin;
   const url = new URL(req.url, origin);
   if (url.origin !== origin) { res.writeHead(400); res.end('Invalid request target'); return; }
+  if (isModelScopeApp(url)) res.setHeader('Content-Security-Policy', studioFramePolicy);
   const chunks = []; let size = 0;
   const limit = url.pathname === '/api/account/workspace' ? WORKSPACE_BODY_LIMIT : 128000;
   if (req.method !== 'GET' && req.method !== 'HEAD') for await (const chunk of req) { size += chunk.length; if (size > limit) { res.writeHead(413); res.end('Request too large'); return; } chunks.push(chunk); }

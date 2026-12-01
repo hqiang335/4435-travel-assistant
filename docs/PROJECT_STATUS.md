@@ -1,9 +1,10 @@
 # 慢行 · 版本与验收索引
 
-[产品入口、配置与工作原理](../README.md) · [线上演示站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [GitHub 构建与测试](https://github.com/hqiang335/4435-travel-assistant/actions/workflows/ci.yml)
+[产品入口、配置与工作原理](../README.md) · [线上邮箱版](https://www.modelscope.cn/studios/hqiang335/manxing-travel?mode=full) · [原 Sites 演示站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [GitHub 构建与测试](https://github.com/hqiang335/4435-travel-assistant/actions/workflows/ci.yml)
 
 | 版本 | 能从这个版本查到什么 |
 | --- | --- |
+| 12 月 1 日 · 魔搭独立邮箱站 | 同学可在网页内用邮箱注册和登录。两个独立 Chrome 会话分别创建行程和记账，另一端自动显示变动。另实测了高德、和风、飞猪、美团和 DeepSeek。[线上验收](verification/modelscope-release-2026-12-01/README.md) |
 | 12 月 1 日最终版 · [PR #51](https://github.com/hqiang335/4435-travel-assistant/pull/51) · [固定标签](https://github.com/hqiang335/4435-travel-assistant/tree/manxing-final-2026-12-01) | 行程工作台、LangGraph 旅行助手和个人账号工作区。本地整库回归 626/626、两轮 Chrome 同步实测各 9/9，另验证本地 Worker 与 D1 数据读写。本地演示、线上数据范围与配置见[根 README](../README.md)。[账号同步验收](verification/account-sync-2026-12-01/README.md) · [账号与持久化规格](../openspec/changes/account-workspace-sync/specs/account-workspace/spec.md) |
 | 12 月 1 日 · [原站 Sites v29](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) | 浏览器可见 ChatGPT 登录入口，会话接口已连上 D1，游客访问私有数据会收到登录提示。线上和风查询返回 12 月 2 日广州番禺的 24 个小时。线上两台设备用同一已登录账号的双向写入仍待核验。 |
 | 12 月 1 日 · 4196 课堂快照 | LangChain 和 LangGraph 接管旅行问答与排程。对照 4176 运行自动化、固定回包、三城真实问答、浏览器接受与撤回。该快照仍由当前浏览器保存个人数据。[快照分支](https://github.com/hqiang335/4435-travel-assistant/tree/snapshot/2026-12-01-langgraph-4196) · [图与验收报告](verification/langgraph-runtime-2026-12-01/README.md) |
