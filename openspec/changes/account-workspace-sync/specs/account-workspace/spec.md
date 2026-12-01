@@ -18,6 +18,10 @@ The standalone workspace SHALL accept an email address and password without redi
 - **WHEN** a visitor creates an email account and signs in from another browser on the same HTTPS origin
 - **THEN** both sessions access the same durable workspace using that email and password, including after a service restart.
 
+#### Scenario: The public Studio opens the workspace in a frame
+- **WHEN** a signed-out visitor opens the official ModelScope full-screen share page and chooses to sign in
+- **THEN** the workspace accepts the email and password inside that page and confirms the server session before showing the account as signed in.
+
 #### Scenario: Existing accounts and email normalization
 - **WHEN** an email differs only by case, a traveler signs in with an existing local username, or an external identity has the same email
 - **THEN** the system recognizes the original standalone login without creating duplicates and maintains ownership boundaries between deployments and identity providers.

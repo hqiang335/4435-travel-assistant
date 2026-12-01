@@ -1,13 +1,25 @@
 import {randomBytes, randomUUID, createHash, scrypt, timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 import {accountJson, accountResponse} from '../lib/account-workspace.mjs';
+import {isModelScopeApp} from '../public/demo/studio-hosting.js';
 
 const derive = promisify(scrypt);
 const age = 60 * 60 * 24 * 30;
-const cookieName = 'manxing_local_session';
 const digest = value => createHash('sha256').update(value).digest('hex');
-const tokenIn = request => (request.headers.get('cookie') || '').split(';').map(s => s.trim()).find(s => s.startsWith(cookieName + '='))?.slice(cookieName.length + 1);
-const cookie = (request, token, maxAge) => cookieName + '=' + token + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=' + maxAge + (new URL(request.url).protocol === 'https:' ? '; Secure' : '');
+function sessionCookie(url) {
+  if (isModelScopeApp(url)) {
+    return {name:'__Host-manxing_studio_session', attributes:'SameSite=None; Secure; Partitioned'};
+  }
+  return {name:'manxing_local_session', attributes:url.protocol === 'https:' ? 'SameSite=Lax; Secure' : 'SameSite=Lax'};
+}
+function tokenIn(request) {
+  const prefix = sessionCookie(new URL(request.url)).name + '=';
+  return (request.headers.get('cookie') || '').split(';').map(s => s.trim()).find(s => s.startsWith(prefix))?.slice(prefix.length);
+}
+function cookie(request, token, maxAge) {
+  const {name, attributes} = sessionCookie(new URL(request.url));
+  return name + '=' + token + '; Path=/; HttpOnly; ' + attributes + '; Max-Age=' + maxAge;
+}
 
 function isEmail(name) {
   const parts = name.split('@');
