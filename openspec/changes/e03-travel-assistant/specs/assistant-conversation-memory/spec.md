@@ -37,3 +37,21 @@
 #### Scenario: Rich answer
 - **WHEN** 助手返回候选、乘车步骤或调整建议
 - **THEN** 先回答用户决策，展示少量有差异的建议与动作，无裸 Markdown、无依据的排名或伪造检查记录
+
+### Requirement: Reviewed explanations of itinerary changes
+系统 SHALL 对照正式行程、已审预览和资料复核主模型撰写的综合说明。
+
+#### Scenario: Explain a checked day or compare restaurants without saving
+- **WHEN** 主模型将行程预览、沿途餐馆或交通资料合成一段说明
+- **THEN** 正文按正式行程、含最后餐段的整日时长和审过的资料复核。仅比较门店时将候选写成备选，营业时间须有相应分店依据。复核失败时仍可展示已核算的预览和已审资料。
+
+### Requirement: Itinerary topic navigation
+系统 SHALL 按实际行程的日期与站点列出讨论对象，支持在每个对象下恢复或创建独立对话。
+
+#### Scenario: Switch conversations by itinerary stop
+- **WHEN** 用户展开「正在讨论」，选择另一天的景点，然后切回原景点
+- **THEN** 目录显示整段旅行、每一天和当天各站。选择后打开该站最近的对话，首次访问可直接提问。已有消息、草稿和待接受方案随各自对话恢复。两天安排同一地点时，提问使用选中那次游览的日期
+
+#### Scenario: Start another conversation about the same visit
+- **WHEN** 用户已经选中某站，点击「新对话」，然后从历史打开原对话
+- **THEN** 新会话使用同一个讨论对象，旧会话的消息与草稿仍能读回。打开目录、切换或新建会话均从本地读取，搜索其他地点只在用户提交搜索时请求地点服务

@@ -10,6 +10,16 @@ export function placeExpenses(trip, placeId, date) {
   return (trip.expenses || []).filter(expense => expense.place_id === placeId && (!date || expense.date === date));
 }
 
+export function removeExpense(trip, id, kind = 'expense') {
+  if (kind === 'legacy') {
+    const index = Number(id);
+    if (!Number.isInteger(index) || index < 0 || index >= trip.paid.length) throw Error('这笔记录已不存在，请重新打开账单。');
+    return { ...trip, paid: trip.paid.filter((_, i) => i !== index) };
+  }
+  if (!(trip.expenses || []).some(e => e.id === id)) throw Error('这笔记录已不存在，请重新打开账单。');
+  return { ...trip, expenses: trip.expenses.filter(e => e.id !== id) };
+}
+
 function isSplit(split) {
   const people = split?.participants;
   if (!Array.isArray(people) || !people.length || people.length > 20 ||

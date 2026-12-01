@@ -1,0 +1,380 @@
+[
+  {
+    "case": "beijing",
+    "question": "票价信息",
+    "date": "2026-12-01",
+    "scope": "颐和园",
+    "text": "颐和园票价\n\n门票：20元/张；该网页列示的参考价；淡季:11月1日-3月31日。[6]\n入园公告 · 儿童免票：免费；旅游平台页面展示；5、6周岁(含6周岁)以下或身高1.2米(含1.2米)以下的儿童凭有效证件实行免票。[4]\n入园公告 · 军人免票：免费；旅游平台页面展示；7、军人或武警官兵(含退休、残疾军人)凭有效证件免费入园。[4]\n入园公告 · 残疾人免票：免费；旅游平台页面展示；8、残疾人持残疾证免费入园。[4]",
+    "links": [
+      {
+        "title": "查看依据 6：导览_颐和园官网_颐和园官网",
+        "href": "https://www.summerpalace.net.cn/visit.html"
+      },
+      {
+        "title": "查看依据 4：颐和园门票,颐和园门票预订,颐和园门票价格,去哪儿网门票",
+        "href": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around"
+      },
+      {
+        "title": "查看依据 4：颐和园门票,颐和园门票预订,颐和园门票价格,去哪儿网门票",
+        "href": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around"
+      },
+      {
+        "title": "查看依据 4：颐和园门票,颐和园门票预订,颐和园门票价格,去哪儿网门票",
+        "href": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "已收到，正在查看相关资料",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 7 篇地点原文"
+    ],
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_hit_tokens": 0,
+      "model_calls": 0,
+      "tool_calls": 4,
+      "provider_calls": 0,
+      "web_calls": 4,
+      "supplier_calls": 0
+    },
+    "route": "standard:selected_place",
+    "trace": [
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "颐和园 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/weekend/productdetail.htm?productId=141240593",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/product/showProductFeature.htm?productId=2771696127",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_4268080051.html",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+        "status": "ok",
+        "body_chars": 3830,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 6
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=10204",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "颐和园 门票价格 票务服务 淡旺季 票价公示 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.summerpalace.net.cn/visit.html",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://summerpalace.net.cn/home.html",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://s.visitbeijing.com.cn/index.php/attraction/101407",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://zyk.bjhd.gov.cn/kjhd/whhd/bwg/202603/t20260326_4809803_hd.shtml",
+        "status": "ok",
+        "body_chars": 304,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://zyk.bjhd.gov.cn/kjhd/whhd/bwg/202603/t20260326_4809803_hd.shtml",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "no_applicable_evidence",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_calendar",
+        "url": "https://touch.piao.qunar.com/touch/detail_4268080051.html",
+        "entity": "颐和园",
+        "status": "browser_unavailable",
+        "received_rows": 0
+      }
+    ],
+    "error": null,
+    "destinations": [
+      {
+        "href": "https://www.summerpalace.net.cn/visit.html",
+        "destination": "https://www.summerpalace.net.cn/visit.html",
+        "title": "导览_颐和园官网_颐和园官网"
+      },
+      {
+        "href": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+        "destination": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+        "title": "颐和园门票,颐和园门票预订,颐和园门票价格,去哪儿网门票"
+      }
+    ],
+    "clicked": {
+      "href": "https://www.summerpalace.net.cn/visit.html",
+      "destination": "https://www.summerpalace.net.cn/visit.html",
+      "title": "导览_颐和园官网_颐和园官网"
+    }
+  },
+  {
+    "case": "beijing",
+    "question": "12月1日联票多少钱？包括什么？",
+    "date": "2026-12-01",
+    "scope": "颐和园",
+    "text": "",
+    "links": [],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 8 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件",
+      "正在完成关键条件核对"
+    ],
+    "diagnostics": {
+      "stage": "answer_review",
+      "reason": "REVIEW_NEW_FACT",
+      "version": "answer-evidence-review/2.0.0"
+    },
+    "usage": {
+      "input_tokens": 13738,
+      "output_tokens": 1143,
+      "cache_hit_tokens": 6144,
+      "model_calls": 4,
+      "tool_calls": 4,
+      "provider_calls": 0,
+      "web_calls": 4,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "颐和园 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_4268080051.html",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 8
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/weekend/productdetail.htm?productId=141240593",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=10204",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/product/showProductFeature.htm?productId=2771696127",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 1
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+        "status": "ok",
+        "body_chars": 3830,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://piao.qunar.com/ticket/detail.htm?id=10204&in_track=travel_around",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 6
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "颐和园 联票 票价 包含景点 淡季 票价公示 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://summerpalace.net.cn/home.html",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 2
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.summerpalace.net.cn/visit.html",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 2
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.summerpalace.net.cn/?sa=X&ved=2ahUKEwih-o3w8uGXAxXrOAYAHWozKL8QyK4DegQIAxAn",
+        "entity": "颐和园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 2
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://s.visitbeijing.com.cn/index.php/attraction/101407",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://jr.visitbeijing.com.cn/attraction/15",
+        "status": "ok",
+        "body_chars": 2693,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://jr.visitbeijing.com.cn/attraction/15",
+        "entity": "颐和园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_calendar",
+        "url": "https://touch.piao.qunar.com/touch/detail_4268080051.html",
+        "entity": "颐和园",
+        "status": "browser_unavailable",
+        "received_rows": 0
+      }
+    ],
+    "error": "WRITER_REVIEW_FAILED",
+    "destinations": []
+  }
+]

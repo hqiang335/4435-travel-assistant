@@ -12,13 +12,14 @@ const env = {FLYAI_API_KEY: 'test-flyai-provider-secret', FLYAI_BRIDGE_TOKEN: 't
 const request = {provider: 'flyai', tool: 'consult', city: '成都', query: '有什么值得逛的地方？'};
 const envelope = {version: 1, request_id: 'test-request-1', request};
 
-async function invoke(handler, {body = envelope, method = 'POST', url = '/v1/flyai/query', token = env.FLYAI_BRIDGE_TOKEN, raw = false} = {}) {
+async function invoke(handler, {body = envelope, method = 'POST', url = '/v1/flyai/query', token = env.FLYAI_BRIDGE_TOKEN, raw = false, disconnect} = {}) {
   const req = new PassThrough();
   Object.assign(req, {method, url, headers: {'content-type': 'application/json', authorization: 'Bearer ' + token}});
   if (!raw) req.body = body;
   const res = new EventEmitter();
   Object.assign(res, {headers: {}, writableEnded: false, destroyed: false, setHeader(key, val) { this.headers[key] = val; }, end(value) { this.body = JSON.parse(value); this.writableEnded = true; }});
   const pending = handler(req, res);
+  disconnect?.addEventListener('abort', () => { res.destroyed = true; res.emit('close'); }, {once: true});
   if (raw) req.end(JSON.stringify(body));
   await pending;
   return res;
@@ -65,13 +66,30 @@ test('bridge preserves long Chinese history for parsed and streamed bodies and e
 
 test('bridge concurrency is bounded and a completed request releases its slot', async () => {
   let release;
-  const handler = createFlyaiBridgeHandler({env, maxConcurrent: 1, execute: () => new Promise(resolve => { release = resolve; })});
+  const handler = createFlyaiBridgeHandler({env, maxConcurrent: 1, maxQueued: 0, execute: () => new Promise(resolve => { release = resolve; })});
   const first = invoke(handler);
   await new Promise(resolve => setImmediate(resolve));
   const second = await invoke(handler);
   assert.equal(second.statusCode, 429);
   release({ok: true, raw_response: {status: 0, data: 'ready'}});
   assert.equal((await first).statusCode, 200);
+});
+
+test('brief concurrent guides wait their turn, and a cancelled or expired wait never calls the supplier', async () => {
+  const entered=[], release=[];
+  const handler=createFlyaiBridgeHandler({env,maxConcurrent:1,maxQueued:2,queueWaitMs:80,
+    execute:input=>{entered.push(input.query);return new Promise(resolve=>release.push(()=>resolve({ok:true,raw_response:{status:0}})));}});
+  const send=(query,disconnect)=>invoke(handler,{body:{...envelope,request:{...request,query}},disconnect});
+  const tick=()=>new Promise(resolve=>setImmediate(resolve));
+  const cancel=new AbortController();
+  const first=send('第一个'),aborted=send('取消的问题',cancel.signal),queued=send('排队的问题');
+  await tick();assert.deepEqual(entered,['第一个']);
+  assert.equal((await send('超出队列')).statusCode,429);
+  cancel.abort();await aborted;
+  const expired=send('等候超时');release.shift()();await first;await tick();
+  assert.deepEqual(entered,['第一个','排队的问题']);
+  assert.equal((await expired).statusCode,429);release.shift()();assert.equal((await queued).statusCode,200);
+  assert.deepEqual(entered,['第一个','排队的问题']);
 });
 
 test('missing credentials and CLI integrity mismatch stop before spawning', async () => {

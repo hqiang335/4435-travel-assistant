@@ -13,7 +13,7 @@ for(const [width,height,scenario] of [[390,750,'new'],[320,568,'expanded'],[390,
  const wait=async fn=>{for(let i=0;i<250;i++){if(fn())return;await new Promise(r=>setTimeout(r,80));}throw Error('waiting for UI');};
  const realFetch=window.fetch;
  window.fetch=(url,options)=>{const u=new URL(String(url),location.href);if(u.pathname==='/api/places/detail')return Promise.resolve(new Response(JSON.stringify({ok:true,place:records[u.searchParams.get('id')]}),{headers:{'Content-Type':'application/json'}}));return realFetch(url,options);};
- await wait(()=>document.querySelector('[data-action="reset"]'));document.querySelector('[data-action="reset"]').click();document.querySelector('[data-action="confirm-reset"]').click();
+ await wait(()=>document.querySelector('[data-action="new"]'));document.querySelector('[data-action="new"]').click();document.querySelector('#new-trip-form [name=city]').value='成都';document.querySelector('[form="new-trip-form"]').click();
  await wait(()=>document.querySelector('.app-shell'));await wait(()=>!document.querySelector('.assistant-bubble').hidden);
  document.querySelector('.assistant-bubble').click();await wait(()=>document.querySelector('.chat-compose input'));
  const input=document.querySelector('.chat-compose input');input.value='鹤鸣茶社之后怎么走';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();

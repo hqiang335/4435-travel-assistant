@@ -1,0 +1,187 @@
+{
+  "rubric_sha256": "ae18c642baf97ed3f71c95f9fb6dc940f4f9fcfa496f856c13dc3ac95b004ead",
+  "run_sha256": "b787c462baa1996c3bfd09547f9c63299be6caf32904a87e725d810401770591",
+  "scope": "archived page and final catalog outcome; not selected day ticket, GUI or independent held-out evaluation",
+  "counts": {
+    "added": 4,
+    "removed": 0,
+    "kept": 36
+  },
+  "distinct_added_reference_facts": 3,
+  "wrong_new_prices": 0,
+  "new_false_date_or_sale_assertions": 0,
+  "sites": {
+    "disney-ticket": {
+      "venue": "上海迪士尼乐园",
+      "before": 8,
+      "rules_only": 8,
+      "hybrid": 8,
+      "unchanged": 8,
+      "added": [],
+      "added_distinct_observation": null,
+      "changed_documents": []
+    },
+    "hongshan-ticket": {
+      "venue": "红山森林动物园",
+      "before": 2,
+      "rules_only": 2,
+      "hybrid": 4,
+      "unchanged": 2,
+      "added": [
+        {
+          "original_candidate": "call-3-1",
+          "amount": 70,
+          "unit": "人次",
+          "product": "园区门票",
+          "price_kind": "reported_reference",
+          "conditions": "10月18日起",
+          "quote": "10月18日起园区门票将执行70元/人次",
+          "currency": "CNY",
+          "attribution": "随着新展区开放，10月18日起园区门票将执行70元/人次，年卡120元/人次（依据《市发改委关于重新核定红山森林动物园景区门票价格有关事项的通知》宁发改价费字〔2023〕18号）",
+          "score": "合格媒体参考。同一文号的同一价格出现于两家报道；园区门票与景区门票不能计为两个票种。"
+        },
+        {
+          "original_candidate": "call-3-3",
+          "amount": 70,
+          "unit": "人次",
+          "product": "景区门票",
+          "price_kind": "reported_reference",
+          "conditions": "自2025年10月18日起",
+          "quote": "景区门票价格将调整为70元/人次",
+          "currency": "CNY",
+          "attribution": "根据《市发改委关于重新核定红山森林动物园景区门票价格有关事项的通知》（宁发改价费字〔2023〕18号），自2025年10月18日起，景区门票价格将调整为70元/人次，年卡价格定为120元/人次",
+          "score": "合格媒体参考。同一文号的同一价格出现于两家报道；园区门票与景区门票不能计为两个票种。"
+        }
+      ],
+      "added_distinct_observation": "普通首道票，2025年10月18日起70元/人次（媒体转述）",
+      "changed_documents": [
+        [
+          "call-3-1",
+          1,
+          0
+        ],
+        [
+          "call-3-3",
+          1,
+          0
+        ]
+      ]
+    },
+    "summer-palace-ticket": {
+      "venue": "颐和园",
+      "before": 0,
+      "rules_only": 1,
+      "hybrid": 1,
+      "unchanged": 0,
+      "added": [
+        {
+          "original_candidate": "call-3-3",
+          "amount": 20,
+          "unit": "张",
+          "product": "门票",
+          "price_kind": "source_reference",
+          "conditions": "淡季:11月1日-3月31日",
+          "quote": "淡季：11月1日-3月31日\n门票：20元/张",
+          "currency": "CNY",
+          "attribution": null,
+          "score": "合格季节公示。访问日在淡季，别季30元、联票50/60、游船或押金未冒充首道票。"
+        }
+      ],
+      "added_distinct_observation": "11月1日至3月31日淡季门票20元/张（静态公示）",
+      "changed_documents": [
+        [
+          "call-3-3",
+          1,
+          0
+        ],
+        [
+          "call-3-5",
+          1,
+          0
+        ]
+      ]
+    },
+    "suzhou-museum-ticket": {
+      "venue": "苏州博物馆(本馆)",
+      "before": 0,
+      "rules_only": 0,
+      "hybrid": 1,
+      "unchanged": 0,
+      "added": [
+        {
+          "original_candidate": "call-3-4",
+          "amount": 0,
+          "unit": null,
+          "product": "เข้าชมฟรี",
+          "price_kind": "source_reference",
+          "conditions": "",
+          "quote": "เข้าชมฟรี",
+          "currency": null,
+          "attribution": null,
+          "score": "合格平台免费入场参考。台面地址204 Northeast Street与本馆东北街204号相符。免费已按中文“普通入场”展示，币种留空，保留泰文原句；未证明有预约名额。"
+        }
+      ],
+      "added_distinct_observation": "携程景点页称免费参观（渠道资料）",
+      "changed_documents": [
+        [
+          "call-3-4",
+          1,
+          0
+        ]
+      ]
+    },
+    "xiaohe-ticket": {
+      "venue": "小河历史文化街区",
+      "before": 1,
+      "rules_only": 1,
+      "hybrid": 1,
+      "unchanged": 1,
+      "added": [],
+      "added_distinct_observation": null,
+      "changed_documents": []
+    },
+    "chimelong-ticket": {
+      "venue": "广州长隆旅游度假区",
+      "before": 25,
+      "rules_only": 25,
+      "hybrid": 25,
+      "unchanged": 25,
+      "added": [],
+      "added_distinct_observation": null,
+      "changed_documents": []
+    }
+  },
+  "verified_omission_examples": [
+    {
+      "site": "disney-ticket",
+      "ids": [
+        "call-2-3"
+      ],
+      "reference": "2日儿童票923.06元起，可追溯到两日儿童联票项目，目录仅保留同价老人票，两个受众不等价。"
+    },
+    {
+      "site": "disney-ticket",
+      "ids": [
+        "call-2-5"
+      ],
+      "reference": "当次片段中1日儿童票（身高1–1.4米）463.70元起；另一片段的282.53元起不代表这个来源版本。这些都是未选日的平台展示价。"
+    },
+    {
+      "site": "hongshan-ticket",
+      "ids": [
+        "call-3-1",
+        "call-3-3"
+      ],
+      "reference": "具名调价报道同时称6岁以下或1.4米以下儿童等免费，系优惠资格参考。两条新增70元的普通票记录均未记下这项资格。"
+    },
+    {
+      "site": "chimelong-ticket",
+      "ids": [
+        "call-3-4",
+        "call-4-1"
+      ],
+      "reference": "永安野生动物世界单日家庭票1大1小HKD565起，仅限海外游客及中国亲友，非即时确认，不可退改；这是相同网页的搜索与读取，仅作对应渠道条件性参考。"
+    }
+  ],
+  "omission_scope": "至少6份响应，3家景区。这是能够在同一原始票价信息问题下核对的下限，非完整召回率；不同天数、受众或资格不能作为指定日库存。"
+}

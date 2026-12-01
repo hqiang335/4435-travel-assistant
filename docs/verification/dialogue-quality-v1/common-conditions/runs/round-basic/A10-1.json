@@ -1,0 +1,662 @@
+{
+  "case": "A10",
+  "sent": "2026-11-28T14:41:15.630Z",
+  "settled": "2026-11-28T14:41:30.223Z",
+  "elapsed_ms": 13969,
+  "task": {
+    "walk": null,
+    "spending": null,
+    "admission_group": null,
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "上海",
+    "answer_kind": "recommendations",
+    "topics": [
+      "下雨天室内去处"
+    ],
+    "requested_count": 1,
+    "intent": "discover",
+    "day": 1,
+    "anchor": null,
+    "kinds": [
+      "visit"
+    ],
+    "scope": "city",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "如果去上海那天下雨，推荐一个室内去处。"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 186,
+    "gaps": [],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0iq9id-oqn40-official-1",
+        "label": "上海自然博物馆 · 参观咨询",
+        "provider": "场所官方",
+        "url": "https://www.snhm.org.cn/cgfw/cgzx.htm",
+        "checked_at": "2026-11-28T14:41:26.019Z",
+        "published_at": null,
+        "entity_name": "上海自然博物馆",
+        "entity_bound": true,
+        "publisher_type": "official",
+        "publisher_verified": true,
+        "source_kind": "official_document",
+        "retrieval_kind": "html",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "excluded_blocks": 0,
+          "price_kind": "published",
+          "availability": "not_checked",
+          "image_attempted": false,
+          "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+        },
+        "research_subject": "上海自然博物馆"
+      },
+      {
+        "id": "web-mx0iq9id-oqn40-official-3",
+        "label": "上海自然博物馆 · 临时展览",
+        "provider": "场所官方",
+        "url": "https://www.snhm.org.cn/lzdy/lzIndex.htm",
+        "checked_at": "2026-11-28T14:41:26.196Z",
+        "published_at": null,
+        "entity_name": "上海自然博物馆",
+        "entity_bound": true,
+        "publisher_type": "official",
+        "publisher_verified": true,
+        "source_kind": "official_document",
+        "retrieval_kind": "fetch",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "excluded_blocks": 0,
+          "price_kind": "published",
+          "availability": "not_checked",
+          "image_attempted": false,
+          "limits": "来源读取及结构检查；不等于价格、余位或图中文字的独立核验"
+        },
+        "research_subject": "上海自然博物馆"
+      },
+      {
+        "id": "web-mx0iq9id-oqn40-web-1",
+        "label": "上海自然博物馆闭馆时间调整及延时开放公告",
+        "provider": "export.shobserver.com",
+        "url": "https://export.shobserver.com/sgh/detail?id=1704597",
+        "checked_at": "2026-11-28T14:41:26.307Z",
+        "published_at": "2026-02-03T16:00:00+00:00",
+        "entity_name": "上海自然博物馆",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "fetch",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        },
+        "research_subject": "上海自然博物馆"
+      },
+      {
+        "id": "web-mx0iq9id-oqn40-web-2",
+        "label": "上海自然博物馆",
+        "provider": "snhm.org.cn",
+        "url": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+        "checked_at": "2026-11-28T14:41:26.313Z",
+        "published_at": null,
+        "entity_name": "上海自然博物馆",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "fetch",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        },
+        "research_subject": "上海自然博物馆"
+      }
+    ],
+    "research_reason": "venue_verification",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "presentation": "venue_choice",
+    "model_calls": 1,
+    "composition_calls": 1,
+    "calls": [
+      {
+        "role": "researcher",
+        "presentation": "venue_choice",
+        "model_calls": 1,
+        "composition_calls": 1
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 1,
+      "milliseconds": 301,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 2,
+      "milliseconds": 7750,
+      "status": "ok",
+      "providers": [
+        "flyai"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 7752,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 8689,
+      "milliseconds": 647,
+      "status": "ok",
+      "reason": "venue_verification",
+      "topics": [
+        "activities",
+        "opening"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 12272,
+      "milliseconds": 10,
+      "status": "ok"
+    },
+    {
+      "phase": "candidate_binding",
+      "start_ms": 12282,
+      "milliseconds": 111,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 12393,
+      "milliseconds": 9,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 12402,
+      "milliseconds": 595,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "poi-B00155FXB3",
+      "label": "外滩 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B00155FXB3&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B00155MF55",
+      "label": "上海豫园 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B00155MF55&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B00150F6D6",
+      "label": "东方明珠广播电视塔 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B00150F6D6&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B00156NVZG",
+      "label": "上海自然博物馆 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B00156NVZG&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0GKOS77AU",
+      "label": "上海四行仓库抗战纪念馆 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0GKOS77AU&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B00155FHOA",
+      "label": "上海城隍庙 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B00155FHOA&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "record-flyai-xxzm3r",
+      "label": "飞猪生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "web-mx0iq9id-oqn40-official-1",
+      "label": "上海自然博物馆 · 参观咨询",
+      "url": "https://www.snhm.org.cn/cgfw/cgzx.htm",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0iq9id-oqn40-official-3",
+      "label": "上海自然博物馆 · 临时展览",
+      "url": "https://www.snhm.org.cn/lzdy/lzIndex.htm",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0iq9id-oqn40-web-1",
+      "label": "上海自然博物馆闭馆时间调整及延时开放公告",
+      "url": "https://export.shobserver.com/sgh/detail?id=1704597",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0iq9id-oqn40-web-2",
+      "label": "上海自然博物馆",
+      "url": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+      "kind": "web_passage"
+    },
+    {
+      "id": "guide-E4B88AE6B5B7E58D9AE789A9E9A686E4B89CE9A686-mx0iqa0d-official-1",
+      "label": "上海博物馆东馆 · 东馆参观服务",
+      "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+      "kind": "web_passage"
+    },
+    {
+      "id": "guide-E4B88AE6B5B7E58D9AE789A9E9A686E4B89CE9A686-mx0iqa0d-official-2",
+      "label": "上海博物馆东馆 · 东馆陈列介绍",
+      "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004625",
+      "kind": "web_passage"
+    },
+    {
+      "id": "guide-E4B88AE6B5B7E58D9AE789A9E9A686E4BABAE6B091E5B9BFE59CBAE9A686-mx0iqa0f-official-1",
+      "label": "上海博物馆人民广场馆 · 人民广场馆参观服务",
+      "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+    }
+  ],
+  "question": "如果去上海那天下雨，推荐一个室内去处。",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "上海之旅",
+  "text": "推荐上海博物馆人民广场馆。下雨天可进馆参观“世界树之巅：美洲古代文明大展”这一室内展览。[14]\n\n9:00-17:00,15:00后停止入场。除国定节假日外,周一闭馆。[14]",
+  "links": [
+    {
+      "title": "查看依据 14：上海博物馆人民广场馆 · 人民广场馆参观服务",
+      "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+    },
+    {
+      "title": "查看依据 14：上海博物馆人民广场馆 · 人民广场馆参观服务",
+      "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在查找合适地点",
+    "已找到 25 个同城候选",
+    "正在核对具体场馆的开放与展览",
+    "正在读取官网相关栏目",
+    "已读 4 篇地点原文",
+    "正在读取官网相关栏目",
+    "正在读取官网相关栏目"
+  ],
+  "suppliers": [
+    {
+      "provider": "flyai",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "required_topics": [
+      "recommendations"
+    ],
+    "initial_providers": [
+      "flyai"
+    ],
+    "secondary_provider": "meituan",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": null,
+      "reason": "no_complementary_content_gap",
+      "topics": [],
+      "status": "not_needed"
+    }
+  },
+  "gaps": [],
+  "blocks": [
+    {
+      "type": "supplier_advice",
+      "provider": "flyai"
+    }
+  ],
+  "usage": {
+    "input_tokens": 6126,
+    "output_tokens": 280,
+    "cache_hit_tokens": 2688,
+    "model_calls": 3,
+    "tool_calls": 11,
+    "provider_calls": 2,
+    "web_calls": 10,
+    "supplier_calls": 1
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 967,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2590,
+        "completion_tokens": 143,
+        "total_tokens": 2733,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 542
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "discover",
+      "scope": "city",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": null,
+      "kinds": [
+        "visit"
+      ],
+      "requested_count": 1,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "supplier_flyai",
+      "input": {
+        "city": "上海",
+        "scope": "city",
+        "topics": [
+          "下雨天室内去处"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 7750
+    },
+    {
+      "role": "research_editor",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 934,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 1885,
+        "completion_tokens": 93,
+        "total_tokens": 1978,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 1373
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "coverage_review",
+      "action": "search",
+      "reason": "2026-12-01为周二，候选材料称当天开放，但上海自然博物馆官方开放信息含“周二不开放”，需核实该日期是否正常开放及预约要求",
+      "query": "上海自然博物馆 开放时间 周二 闭馆 预约 公告"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "www.snhm.org.cn"
+      },
+      "status": "ok",
+      "milliseconds": 209
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 316
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "上海市 上海自然博物馆 上海自然博物馆 开放时间 周二 闭馆 预约 公告 官网",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 102
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 174
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://tw.trip.com/moments/detail/shanghai-2-150059778/",
+      "action": "discard",
+      "reason": "user_generated"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://tw.trip.com/moments/detail/shanghai-2-150177197/",
+      "action": "discard",
+      "reason": "user_generated"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 100
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://export.shobserver.com/sgh/detail?id=1704597",
+      "status": "ok",
+      "body_chars": 524,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://export.shobserver.com/sgh/detail?id=1704597",
+      "entity": "上海自然博物馆",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 6
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 106
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+      "status": "ok",
+      "body_chars": 2080,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.snhm.org.cn/cgfw/zqyy.htm",
+      "entity": "上海自然博物馆",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 14
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.snhm.org.cn/cgfw/cgzx.htm",
+      "entity": "上海自然博物馆",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 14
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "www.shanghaimuseum.net"
+      },
+      "status": "ok",
+      "milliseconds": 184
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "www.shanghaimuseum.net"
+      },
+      "status": "ok",
+      "milliseconds": 187
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "official_page",
+      "status": "read",
+      "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+      "entity": "上海博物馆人民广场馆"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "official_page",
+      "status": "read",
+      "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+      "entity": "上海博物馆东馆"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "www.shanghaimuseum.net"
+      },
+      "status": "ok",
+      "milliseconds": 265
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "official_page",
+      "status": "read",
+      "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004625",
+      "entity": "上海博物馆东馆"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "unavailable",
+      "milliseconds": 2636
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "official_page",
+      "status": "unavailable",
+      "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/frontend/pg/display/index",
+      "entity": "上海博物馆东馆"
+    },
+    {
+      "role": "venue_choice",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 592,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 1651,
+        "completion_tokens": 44,
+        "total_tokens": 1695,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1523
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+      "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+      "title": "上海博物馆"
+    }
+  ],
+  "clicked": {
+    "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+    "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+    "title": "上海博物馆"
+  }
+}

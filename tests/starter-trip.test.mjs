@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createChengduStarter,chengduStops} from '../public/demo/starter-trip.js';
+import {createChengduStarter,chengduStops} from './fixtures/chengdu-starter.mjs';
 import {isTrip} from '../public/demo/trip.js';
 const records=JSON.parse(fs.readFileSync(new URL('../docs/verification/mobile-workspace/responsive/places.json',import.meta.url)));
 const getPlace=async(city,id)=>({place:structuredClone(records[id])});

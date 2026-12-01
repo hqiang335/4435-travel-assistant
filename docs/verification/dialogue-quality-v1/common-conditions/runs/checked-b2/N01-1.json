@@ -1,0 +1,249 @@
+{
+  "case": "N01",
+  "sent": "2026-11-28T14:37:41.845Z",
+  "settled": "2026-11-28T14:37:48.076Z",
+  "elapsed_ms": 5524,
+  "task": {
+    "walk": {
+      "type": "entrance",
+      "gates": [
+        "颐和园东宫门",
+        "颐和园新建宫门",
+        "颐和园北宫门"
+      ],
+      "stops": []
+    },
+    "spending": null,
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "北京",
+    "topics": [
+      "从西苑地铁站到颐和园少走路应走哪个门",
+      "最简单路线"
+    ],
+    "requested_count": null,
+    "intent": "navigate",
+    "day": 1,
+    "anchor": null,
+    "kinds": [],
+    "scope": "nearby",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": "西苑地铁站",
+    "destination": "颐和园",
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "从西苑地铁站出发去颐和园，带老人不想多走，应走到哪个门，并给一条最简单的路线"
+  },
+  "research": null,
+  "sources": [
+    {
+      "id": "walk-poi-B0FFF3EOGB",
+      "label": "颐和园-东门检票处 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0FFF3EOGB&src=manxing&callnative=0"
+    },
+    {
+      "id": "walk-route",
+      "label": "到园门的步行路线 · 高德",
+      "url": "https://uri.amap.com/navigation?from=116.290908%2C39.998258%2C%E8%A5%BF%E8%8B%91%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to=116.281197%2C39.998063%2C%E9%A2%90%E5%92%8C%E5%9B%AD-%E4%B8%9C%E9%97%A8%E6%A3%80%E7%A5%A8%E5%A4%84&mode=walk&src=manxing&coordinate=gaode&callnative=0"
+    }
+  ],
+  "question": "从西苑地铁站出发去颐和园，带老人不想多走，走到哪个门？给我一条最简单的路线。",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "颐和园",
+  "text": "从西苑(地铁站)出发，建议走颐和园-东门检票处。高德步行路线约 896 米、12 分钟。[1]\n\n沿颐和园路辅路、同庆街、宫门前街走，终点已设在这个门口。[2]",
+  "links": [
+    {
+      "title": "查看依据 1：颐和园-东门检票处 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B0FFF3EOGB&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 2：到园门的步行路线 · 高德",
+      "href": "https://uri.amap.com/navigation?from=116.290908%2C39.998258%2C%E8%A5%BF%E8%8B%91%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to=116.281197%2C39.998063%2C%E9%A2%90%E5%92%8C%E5%9B%AD-%E4%B8%9C%E9%97%A8%E6%A3%80%E7%A5%A8%E5%A4%84&mode=walk&src=manxing&coordinate=gaode&callnative=0"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排"
+  ],
+  "blocks": [
+    {
+      "type": "route"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3034,
+    "output_tokens": 225,
+    "cache_hit_tokens": 2304,
+    "model_calls": 2,
+    "tool_calls": 8,
+    "provider_calls": 8,
+    "web_calls": 0,
+    "supplier_calls": 0
+  },
+  "route": "standard:verified_walk",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 1628,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2651,
+        "completion_tokens": 216,
+        "total_tokens": 2867,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 475
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "navigate",
+      "scope": "nearby",
+      "origin": "西苑地铁站",
+      "destination": "颐和园",
+      "mode": "walking",
+      "anchor": null,
+      "kinds": [],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "get_place_details",
+      "input": {
+        "city": "北京",
+        "provider_id": "B000A7O1CU"
+      },
+      "status": "ok",
+      "milliseconds": 133
+    },
+    {
+      "tool": "resolve_places",
+      "input": {
+        "city": "北京",
+        "text": "西苑地铁站"
+      },
+      "status": "ok",
+      "milliseconds": 152
+    },
+    {
+      "role": "place_resolver",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 298,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 9,
+        "total_tokens": 392,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 255
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "tool": "resolve_places",
+      "input": {
+        "city": "北京",
+        "text": "颐和园东宫门"
+      },
+      "status": "ok",
+      "milliseconds": 378
+    },
+    {
+      "tool": "resolve_places",
+      "input": {
+        "city": "北京",
+        "text": "颐和园新建宫门"
+      },
+      "status": "ok",
+      "milliseconds": 710
+    },
+    {
+      "tool": "resolve_places",
+      "input": {
+        "city": "北京",
+        "text": "颐和园北宫门"
+      },
+      "status": "ok",
+      "milliseconds": 715
+    },
+    {
+      "tool": "resolve_places",
+      "input": {
+        "city": "北京",
+        "text": "颐和园入口"
+      },
+      "status": "ok",
+      "milliseconds": 727
+    },
+    {
+      "tool": "get_routes",
+      "input": {
+        "city": "北京",
+        "city_code": "010",
+        "origin": "116.290908,39.998258",
+        "destination": "116.281197,39.998063",
+        "coordinate_system": "GCJ-02",
+        "mode": "walking",
+        "departure_at": "2026-12-01T09:00:00+08:00"
+      },
+      "status": "ok",
+      "milliseconds": 97
+    },
+    {
+      "tool": "get_routes",
+      "input": {
+        "city": "北京",
+        "city_code": "010",
+        "origin": "116.290908,39.998258",
+        "destination": "116.273806,40.002431",
+        "coordinate_system": "GCJ-02",
+        "mode": "walking",
+        "departure_at": "2026-12-01T09:00:00+08:00"
+      },
+      "status": "ok",
+      "milliseconds": 681
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B0FFF3EOGB&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B0FFF3EOGB/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    },
+    {
+      "href": "https://uri.amap.com/navigation?from=116.290908%2C39.998258%2C%E8%A5%BF%E8%8B%91%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to=116.281197%2C39.998063%2C%E9%A2%90%E5%92%8C%E5%9B%AD-%E4%B8%9C%E9%97%A8%E6%A3%80%E7%A5%A8%E5%A4%84&mode=walk&src=manxing&coordinate=gaode&callnative=0",
+      "destination": "https://ditu.amap.com/dir?type=walk&from%5Blnglat%5D=116.290908%2C39.998258&from%5Bname%5D=%E8%A5%BF%E8%8B%91%28%E5%9C%B0%E9%93%81%E7%AB%99%29&to%5Blnglat%5D=116.281197%2C39.998063&to%5Bname%5D=%E9%A2%90%E5%92%8C%E5%9B%AD-%E4%B8%9C%E9%97%A8%E6%A3%80%E7%A5%A8%E5%A4%84&src=manxing&callnative=0&innersrc=uriapi",
+      "title": "\n        高德地图\n    "
+    }
+  ],
+  "clicked": {
+    "href": "https://uri.amap.com/poidetail?poiid=B0FFF3EOGB&src=manxing&callnative=0",
+    "destination": "https://ditu.amap.com/detail/B0FFF3EOGB/?src=manxing&callnative=0&innersrc=uriapi",
+    "title": "验证码拦截"
+  }
+}

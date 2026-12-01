@@ -5,6 +5,7 @@ import { clone, schedule, validate } from '../public/demo/core.js';
 import { rememberPlace } from '../public/demo/places-client.js';
 import { clearRouteCache, rememberRoute, fetchRoute } from '../public/demo/route-cache.js';
 import { ensureRoutes } from '../public/demo/routing.js';
+import {withAcceptedTimetable} from '../public/demo/accepted-timetable.js';
 function trip() {
   clearRouteCache();
   const s = createTrip({ city: '杭州', startDate: '2026-11-06', endDate: '2026-11-06', dayEnd: 1440 });
@@ -16,6 +17,24 @@ function trip() {
   return s;
 }
 function result(minutes = 20) { return { ok: true, status: 'ok', alternatives: [{ minutes, mode: 'transit', polylines: [], fare: null }], source: { expires_at: new Date(Date.now() + 300000).toISOString() } }; }
+test('accepted transfer allowances survive reload and changing traffic while live validation and subsequent edits use current routes',async()=>{
+  const s=trip();
+  s.activities[2].locked=true;s.activities[2].fixed=700;
+  await ensureRoutes(s,{loadRoute:async q=>rememberRoute(q,result(20))});
+  const first=schedule(s,1);
+  const accepted=withAcceptedTimetable(s,first.map(a=>({...a,leg:a.leg&&{mode:a.leg.resolved_mode,minutes:a.leg.minutes}})),[1]);
+  const restored=JSON.parse(JSON.stringify(accepted));
+  assert.doesNotMatch(JSON.stringify(restored.accepted_timetables),/polylines|coordinates|expires_at/);
+  clearRouteCache();
+  assert.deepEqual(schedule(restored,1).map(r=>r.start),first.map(r=>r.start));
+  await ensureRoutes(restored,{loadRoute:async q=>rememberRoute(q,result(27))});
+  const rows=schedule(restored,1);
+  assert.deepEqual(rows.map(r=>r.start),[540,620,700,780]);
+  assert.equal(rows[1].leg.minutes,27);assert.equal(rows[1].leg.planned.minutes,20);
+  assert.ok(rows[2].conflict);assert.ok(validate(restored,restored).some(e=>e.includes('晚于固定时间')));
+  restored.activities[0].duration=75;
+  assert.equal(schedule(restored,1)[1].leg.planned,undefined);
+});
 test('sequential route requests use computed finish times; duration edit only refetches affected transit legs', async () => {
   const s = trip(), calls = [];
   const loadRoute = async q => { if (q) { const { cachedRoute } = await import('../public/demo/route-cache.js'); if (!cachedRoute(q)) { calls.push(q); rememberRoute(q, result()); } } };

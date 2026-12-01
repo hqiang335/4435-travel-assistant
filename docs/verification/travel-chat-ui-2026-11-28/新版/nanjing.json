@@ -1,0 +1,243 @@
+[
+  {
+    "case": "nanjing",
+    "question": "我只去一次，一个成人的普通门票多少钱？",
+    "date": "2026-12-01",
+    "scope": "红山森林动物园",
+    "text": "红山森林动物园票价（旅游平台页面展示）\n\n门票成人票-08:30-12:29场【08:30-12:29场】：70元。[1]",
+    "links": [
+      {
+        "title": "查看依据 1：红山森林动物园门票成人票-08:30-12:29场【08:30-12:29场】",
+        "href": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 5 篇地点原文"
+    ],
+    "usage": {
+      "input_tokens": 3335,
+      "output_tokens": 426,
+      "cache_hit_tokens": 2688,
+      "model_calls": 2,
+      "tool_calls": 5,
+      "provider_calls": 0,
+      "web_calls": 5,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "红山森林动物园 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676",
+        "entity": "红山森林动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 5
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=186897",
+        "entity": "红山森林动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=186897",
+        "entity": "红山森林动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=186897",
+        "entity": "红山森林动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 4
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_404704522.html",
+        "entity": "红山森林动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 4
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "红山森林动物园 成人普通门票 价格 票价公示 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://baike.baidu.com/item/%e5%8d%97%e4%ba%ac%e7%ba%a2%e5%b1%b1%e6%a3%ae%e6%9e%97%e5%8a%a8%e7%89%a9%e5%9b%ad/0?fromModule=lemma_inlink&bst=1795102612.9a310e9dddc53842",
+        "action": "discard",
+        "reason": "reference_or_social"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://m.sohu.com/a/935784175_539687/?pvid=000115_3w_a&scm=10001.325_13-325_13.0.0.5_32",
+        "entity": "红山森林动物园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://js.ifeng.com/c/8mieTO13oJR",
+        "entity": "红山森林动物园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.toutiao.com/zixun/7551663972311779370/",
+        "entity": "红山森林动物园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://finance.sina.cn/2025-10-18/detail-infuihxk7502991.d.html?cre=tianyi&mod=wlocal&r=0&tj=cxvertical_wlocal&tr=1047",
+        "status": "ok",
+        "body_chars": 516,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://finance.sina.cn/2025-10-18/detail-infuihxk7502991.d.html?cre=tianyi&mod=wlocal&r=0&tj=cxvertical_wlocal&tr=1047",
+        "entity": "红山森林动物园",
+        "action": "discard",
+        "reason": "unattributed_publisher",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "红山森林动物园 门票 成人票 联票 价格 参观指南 site:gov.cn",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202504/t20250421_5131843.html",
+        "entity": "红山森林动物园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://jsgzw.jiangsu.gov.cn/art/2025/4/25/art_63902_11552076.html",
+        "status": "ok",
+        "body_chars": 588,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://jsgzw.jiangsu.gov.cn/art/2025/4/25/art_63902_11552076.html",
+        "entity": "红山森林动物园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://sw.nanjing.gov.cn/ywdd/yqjj/202504/t20250421_5131847.html",
+        "entity": "红山森林动物园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_context",
+        "url": "https://m.sohu.com/a/935784175_539687/?pvid=000115_3w_a&scm=10001.325_13-325_13.0.0.5_32",
+        "reason": "attributed_price_notice",
+        "status": "ok"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_context",
+        "url": "https://js.ifeng.com/c/8mieTO13oJR",
+        "reason": "attributed_price_notice",
+        "status": "ok"
+      }
+    ],
+    "error": null,
+    "destinations": [
+      {
+        "href": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676",
+        "destination": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676",
+        "title": "门票-产品详情"
+      }
+    ],
+    "clicked": {
+      "href": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676",
+      "destination": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=700423676",
+      "title": "门票-产品详情"
+    }
+  }
+]

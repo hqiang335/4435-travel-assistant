@@ -1,0 +1,4010 @@
+{
+  "case": "H01",
+  "sent": "2026-11-28T14:30:30.312Z",
+  "settled": "2026-11-28T14:30:47.971Z",
+  "elapsed_ms": 17155,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "成都",
+    "answer_kind": "recommendations",
+    "topics": [
+      "附近酒店推荐",
+      "每晚350元以内",
+      "两人一间"
+    ],
+    "requested_count": 2,
+    "intent": "discover",
+    "day": 1,
+    "anchor": "成都欢乐谷",
+    "kinds": [
+      "hotel"
+    ],
+    "scope": "nearby",
+    "keyword": "",
+    "budget": 350,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "12月1日入住、12月2日退房，两个人一间，每晚350元以内，成都欢乐谷附近哪两家酒店值得看？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 201,
+    "gaps": [],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0ickzv-8zh0q-1",
+        "label": "扉宿ホテル（成都歡樂谷金府地下鉄駅） - 扉宿ホテル（成都歡樂谷金府地下鉄駅）(扉宿酒店(成都欢乐谷金府地铁站店))",
+        "provider": "Trip.com",
+        "url": "https://jp.trip.com/hotels/chengdu-hotel-detail-110377155/su-hotel-chengdu-happy-valley-jinfu-subway-station#1",
+        "published_at": null,
+        "checked_at": "2026-11-28T14:30:47.729Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "扉宿酒店(成都欢乐谷金府地铁站店)"
+      },
+      {
+        "id": "web-mx0ickzv-8zh0q-2",
+        "label": "扉宿酒店（成都欢乐谷金府地铁站店） - 扉宿酒店（成都欢乐谷金府地铁站店）",
+        "provider": "Trip.com",
+        "url": "https://tw.trip.com/hotels/chengdu-hotel-detail-110377155/feisu-hotel#1",
+        "published_at": null,
+        "checked_at": "2026-11-28T14:30:47.729Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "扉宿酒店(成都欢乐谷金府地铁站店)"
+      },
+      {
+        "id": "web-mx0ickzv-8zh0q-3",
+        "label": "扉宿酒店(成都欢乐谷金府地铁站店) - 成都",
+        "provider": "携程酒店",
+        "url": "https://hotels.ctrip.com/hotels/110377155.html?allianceid=12710&sid=353961&ouid=&StartDate=2026-11-11&DepDate=2026-11-12#1",
+        "published_at": null,
+        "checked_at": "2026-11-28T14:30:47.730Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "扉宿酒店(成都欢乐谷金府地铁站店)"
+      }
+    ],
+    "research_reason": "content_gap",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "presentation": "dated_hotel_offers",
+    "priced_offers": 11,
+    "model_calls": 0,
+    "composition_calls": 0,
+    "calls": [
+      {
+        "role": "researcher",
+        "presentation": "dated_hotel_offers",
+        "priced_offers": 11,
+        "model_calls": 0,
+        "composition_calls": 0
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 1,
+      "milliseconds": 200,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 1,
+      "milliseconds": 2313,
+      "status": "ok",
+      "providers": [
+        "flyai"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 2315,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "complementary_supplier",
+      "start_ms": 2316,
+      "milliseconds": 13446,
+      "status": "ok",
+      "provider": "meituan",
+      "reason": "missing_applicable_content"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 15762,
+      "milliseconds": 3,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 15765,
+      "milliseconds": 360,
+      "status": "ok",
+      "reason": "content_gap",
+      "topics": [
+        "features"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 16127,
+      "milliseconds": 4,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 16132,
+      "milliseconds": 1,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "成都欢乐谷 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B001C80821&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0JU55G398",
+      "label": "扉宿酒店(成都欢乐谷金府地铁站店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0JU55G398&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B001C8P58T",
+      "label": "金湖精品酒店(成都欢乐谷金府地铁站店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B001C8P58T&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0I69S4EAW",
+      "label": "成都初云心宿(欢乐谷天府艺术公园店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0I69S4EAW&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0H0XS4ZVV",
+      "label": "凯里亚德酒店(成都华侨城欢乐谷地铁站店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0H0XS4ZVV&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0I1PUTDIA",
+      "label": "尖峰·奢电竞酒店(成都华侨城欢乐谷店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0I1PUTDIA&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B0JUHSPHYF",
+      "label": "万信至格酒店(成都欢乐谷金府地铁站店) · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B0JUHSPHYF&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-1",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0euMNa",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-3",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0wKnsg",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-5",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0y3fOe",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-7",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2Q5qWu",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-9",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1K4cdK",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-11",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F49MSMf",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-13",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1iwoOR",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-15",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2O7sxE",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-17",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3a4Irb",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-19",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F1zcTtk",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-21",
+      "label": "router.feizhu.com",
+      "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0T596Q",
+      "kind": "supplier_link"
+    },
+    {
+      "id": "record-meituan-xliooa",
+      "label": "美团生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "web-mx0ickzv-8zh0q-1",
+      "label": "扉宿ホテル（成都歡樂谷金府地下鉄駅） - 扉宿ホテル（成都歡樂谷金府地下鉄駅）(扉宿酒店(成都欢乐谷金府地铁站店))",
+      "url": "https://jp.trip.com/hotels/chengdu-hotel-detail-110377155/su-hotel-chengdu-happy-valley-jinfu-subway-station#1",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ickzv-8zh0q-2",
+      "label": "扉宿酒店（成都欢乐谷金府地铁站店） - 扉宿酒店（成都欢乐谷金府地铁站店）",
+      "url": "https://tw.trip.com/hotels/chengdu-hotel-detail-110377155/feisu-hotel#1",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ickzv-8zh0q-3",
+      "label": "扉宿酒店(成都欢乐谷金府地铁站店) - 成都",
+      "url": "https://hotels.ctrip.com/hotels/110377155.html?allianceid=12710&sid=353961&ouid=&StartDate=2026-11-11&DepDate=2026-11-12#1",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "12月1日入住、12月2日退房，两个人一间，每晚350元以内，附近哪两家值得看？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-02",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "成都欢乐谷",
+  "text": "2026-12-01 入住、2026-12-02 退房，飞猪显示以下报价：\n\n成都宜家喜酒店 ¥71，金府路777号。[18]\n成都泛月酒店(欢乐谷店) ¥78，金府路668号金府财富中心11楼 ，近长和路。[15]\n\n下单前再看房型、早餐和取消条件。",
+  "links": [
+    {
+      "title": "查看依据 18：router.feizhu.com",
+      "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0T596Q"
+    },
+    {
+      "title": "查看依据 15：router.feizhu.com",
+      "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2O7sxE"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在查找合适地点",
+    "找到 25 个符合条件的地点",
+    "正在查找合适地点",
+    "正在查找相关游玩资料",
+    "已读 3 篇地点原文"
+  ],
+  "suppliers": [
+    {
+      "provider": "flyai",
+      "tool": "hotel",
+      "item_count": 11,
+      "status": "ok",
+      "requests": 1
+    },
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "lodging",
+    "required_topics": [
+      "features"
+    ],
+    "initial_providers": [
+      "flyai"
+    ],
+    "secondary_provider": "meituan",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": "meituan",
+      "reason": "missing_applicable_content",
+      "topics": [
+        "features"
+      ],
+      "status": "queried",
+      "added_claims": 3
+    }
+  },
+  "gaps": [],
+  "blocks": [
+    {
+      "type": "supplier_advice",
+      "provider": "flyai"
+    },
+    {
+      "type": "supplier_advice",
+      "provider": "meituan"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2674,
+    "output_tokens": 152,
+    "cache_hit_tokens": 1536,
+    "model_calls": 1,
+    "tool_calls": 4,
+    "provider_calls": 2,
+    "web_calls": 1,
+    "supplier_calls": 2
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 874,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2674,
+        "completion_tokens": 152,
+        "total_tokens": 2826,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 1138
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "discover",
+      "scope": "nearby",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "成都欢乐谷",
+      "kinds": [
+        "hotel"
+      ],
+      "requested_count": 2,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "get_place_details",
+      "input": {
+        "city": "成都",
+        "provider_id": "B001C80821"
+      },
+      "status": "ok",
+      "milliseconds": 144
+    },
+    {
+      "tool": "supplier_flyai",
+      "input": {
+        "city": "成都",
+        "scope": "nearby",
+        "topics": [
+          "附近酒店推荐",
+          "每晚350元以内",
+          "两人一间"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 2312
+    },
+    {
+      "tool": "supplier_meituan",
+      "input": {
+        "city": "成都",
+        "scope": "nearby",
+        "topics": [
+          "features"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 13446
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 336
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "成都市 扉宿酒店(成都欢乐谷金府地铁站店) 12月1日入住、12月2日退房，两个人一间，每晚350元以内，附近哪两家值得看？",
+      "status": "ok",
+      "count_returned": 5
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0T596Q",
+      "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D8d31fcec4748d3428e023cd915324df5___null___bba3387d31565eff41c3efc066105e04___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D50950555%2526checkIn%253D2026-12-01%2526checkOut%253D2026-12-02%2526ttid%253D201300%252540travel_h5_3.1.0%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.hotel.10%2526_pk%253Dhotel_50950555%2526_output_charset%253Dutf8&uuid=8d31fcec4748d3428e023cd915324df5",
+      "title": "登录"
+    },
+    {
+      "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2O7sxE",
+      "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D1f2c1a587e31140afe2c527ea2dd7b56___null___c4afcc9b255f2185bd59c846b6bd114d___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D53975040%2526checkIn%253D2026-12-01%2526checkOut%253D2026-12-02%2526ttid%253D201300%252540travel_h5_3.1.0%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.hotel.7%2526_pk%253Dhotel_53975040&uuid=1f2c1a587e31140afe2c527ea2dd7b56",
+      "title": "登录"
+    }
+  ],
+  "clicked": {
+    "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0T596Q",
+    "destination": "https://login.taobao.com/havanaone/login/login.htm?bizName=taobao&redirectURL=https%3a%2f%2fhotel.fliggy.com:443/hotel_detail2.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3D8d31fcec4748d3428e023cd915324df5___null___bba3387d31565eff41c3efc066105e04___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06c82860b6d91189a8880f8c477f7d7bfaf6b9a1e51ef07d0d3f60852ccc085702d4d71fe9f1bd4540a9d55e0ef69c598f2ccb99ba2b1f28d8c64830ce2247889f6ac1e831a9ef85db8015b94b5774f06628573efd9da76ac422830f9dd5d51430dc02fb475bee17b76a84b4d28bb0e32859ecfa26f441571ef212c35a64e4d3f7b4afd0aace1f6042b70f3b6fa1f35353daea5af6941754eac772f9a656d63aa998a9cf03e03002be0dab1fe0ca8036500424c26ff253bb5859d0a5992a3ce6da0%26x5referer%3Dhttp%253A%252F%252Fhotel.fliggy.com%252Fhotel_detail2.htm%253F_use_stream%253D1%2526_use_three_part_stream%253D1%2526fli_newpage%253D1%2526shid%253D50950555%2526checkIn%253D2026-12-01%2526checkOut%253D2026-12-02%2526ttid%253D201300%252540travel_h5_3.1.0%2526fpt%253Dai2c%2528sk.clawhub%2529%2526spm%253D181.45774641.hotel.10%2526_pk%253Dhotel_50950555%2526_output_charset%253Dutf8&uuid=8d31fcec4748d3428e023cd915324df5",
+    "title": "登录"
+  },
+  "server_evidence": {
+    "question": "12月1日入住、12月2日退房，两个人一间，每晚350元以内，附近哪两家值得看？",
+    "city": "成都",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:30:30.585Z",
+    "web": [
+      {
+        "trace": [],
+        "errors": [],
+        "sources": [
+          {
+            "id": "web-mx0ickzv-8zh0q-1",
+            "label": "扉宿ホテル（成都歡樂谷金府地下鉄駅） - 扉宿ホテル（成都歡樂谷金府地下鉄駅）(扉宿酒店(成都欢乐谷金府地铁站店))",
+            "provider": "Trip.com",
+            "url": "https://jp.trip.com/hotels/chengdu-hotel-detail-110377155/su-hotel-chengdu-happy-valley-jinfu-subway-station#1",
+            "published_at": null,
+            "checked_at": "2026-11-28T14:30:47.729Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "扉宿酒店(成都欢乐谷金府地铁站店)"
+          },
+          {
+            "id": "web-mx0ickzv-8zh0q-2",
+            "label": "扉宿酒店（成都欢乐谷金府地铁站店） - 扉宿酒店（成都欢乐谷金府地铁站店）",
+            "provider": "Trip.com",
+            "url": "https://tw.trip.com/hotels/chengdu-hotel-detail-110377155/feisu-hotel#1",
+            "published_at": null,
+            "checked_at": "2026-11-28T14:30:47.729Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "扉宿酒店(成都欢乐谷金府地铁站店)"
+          },
+          {
+            "id": "web-mx0ickzv-8zh0q-3",
+            "label": "扉宿酒店(成都欢乐谷金府地铁站店) - 成都",
+            "provider": "携程酒店",
+            "url": "https://hotels.ctrip.com/hotels/110377155.html?allianceid=12710&sid=353961&ouid=&StartDate=2026-11-11&DepDate=2026-11-12#1",
+            "published_at": null,
+            "checked_at": "2026-11-28T14:30:47.730Z",
+            "retrieval_kind": "read_content",
+            "publisher_type": "unverified",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "verification_status": "unverified",
+            "entity_name": "扉宿酒店(成都欢乐谷金府地铁站店)"
+          }
+        ],
+        "articles": [
+          {
+            "id": "web-mx0ickzv-8zh0q-1",
+            "url": "https://jp.trip.com/hotels/chengdu-hotel-detail-110377155/su-hotel-chengdu-happy-valley-jinfu-subway-station#1",
+            "passage": "扉宿ホテル(成都歡樂谷金府地下鉄駅)(扉宿酒店(成都欢乐谷金府地铁站店))\n\n11月18日(水)\n\n11月19日(木)\n\n1泊\n\n## 2026年11月\n\n日 | 月 | 火 | 水 | 木 | 金 | 土 \n---|---|---|---|---|---|---\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n114,708\n\n124,024\n\n134,024\n\n145,909\n\n154,018\n\n164,012\n\n174,012\n\n184,006\n\n194,006\n\n204,006\n\n214,006\n\n224,006\n\n234,006\n\n244,006\n\n254,006\n\n264,006\n\n274,006\n\n284,006\n\n294,006\n\n304,006\n\n## 2026年12月\n\n日 | 月 | 火 | 水 | 木 | 金 | 土 \n---|---|---|---|---|---|---\n\n14,244\n\n24,244\n\n34,704\n\n45,178\n\n55,178\n\n64,244\n\n74,244\n\n84,244\n\n94,244\n\n104,244\n\n114,244\n\n124,244\n\n134,244\n\n144,244\n\n154,244\n\n164,244\n\n174,244\n\n184,244\n\n194,244\n\n204,244\n\n214,704\n\n224,704\n\n234,704\n\n244,704\n\n254,704\n\n264,704\n\n274,704\n\n284,704\n\n294,704\n\n304,704\n\n314,704\n\nカーソルを合わせると祝日が表示されます\n\n11月18日(水) – 11月19日(木)(1 泊)\n\nすべての日時は現地時間での表示です\n\n1室, 大人 "
+          },
+          {
+            "id": "web-mx0ickzv-8zh0q-2",
+            "url": "https://tw.trip.com/hotels/chengdu-hotel-detail-110377155/feisu-hotel#1",
+            "passage": "扉宿酒店(成都欢乐谷金府地铁站店)\n\n1晚\n\n房間及房客\n\n1 房, 2位成人, 0位兒童\n\n位於成都的所有住宿\n\n# 扉宿酒店(成都欢乐谷金府地铁站店)\n\n開業時間:2023\n\n成都, 金牛區, 金府路593號\n\n在地圖上顯示\n\n飯店位於成都市金牛區金府路593號金府銀座8棟,出大廳門即達地鐵6號線金府站A1口,交通便捷。步行可到達成都華僑城歡樂谷、茶文化主題公園,金牛公園和飛躍地中海,水上摩天輪,打車起步價即可。毗鄰金府機電城和萬貫機電城兩大五金交易市場,周邊緊鄰金牛區凱德廣場,金牛區省人民醫院,金牛區政務服務中心,金府燈具城,西南交大。飯店有地下停車位,設有自助早餐廳,健身房,洗衣房,會議室等滿足您的多方需求。房間配置65寸液晶電視,WIFI覆蓋高速無線網絡,智能送貨機器人,24小時速熱熱水,高品質親膚棉品,智能客控系統等個性化服務設施,注重品質和服務的我們,是您體驗成都文化,旅遊,休閒,美食的理想之選。飯店設計清新,以標準化的產品,友善真誠的服務迎接每一個賓客的到來。顯示更多\n\n買貴退差價\n\n最新預訂:4 分鐘前\n\n4.8/5滿意·卓越服務\n\n房子很乾凈,定的大床房,免費給我升級了親子間。住了兩晚還多送了一次早餐,附近找不到打印店,前台小姐姐還幫我打印了孩子的作業。房子很大,裏面有小度智能,很方便。從地鐵金府站A1出來就是,很方便出行。\n\n飯店設施\n\n健身房公共停車位免費茶室餐廳會議室多功能廳行李寄存免費晨喚服務24小時櫃檯服務公共空間 Wi-Fi免費\n\n所有設施\n\n飯店周邊\n\n捷運:金府\n\n(<100公尺)\n\n捷運:星河\n\n(1.2公里)\n\n機場:雙流國際機場\n\n(27.8公里)\n\n地圖\n\n## 房型\n\n## 房客評論\n\n## 政策\n\n## 服務"
+          },
+          {
+            "id": "web-mx0ickzv-8zh0q-3",
+            "url": "https://hotels.ctrip.com/hotels/110377155.html?allianceid=12710&sid=353961&ouid=&StartDate=2026-11-11&DepDate=2026-11-12#1",
+            "passage": "成都\n\n11月15日(周日)\n\n11月16日(周一)\n\n1晚\n\n1间, 2成人, 0儿童\n\n# 扉宿酒店(成都欢乐谷金府地铁站店)\n\n## 概览\n\n## 房间\n\n## 点评\n\n## 服务及设施\n\n## 政策\n\n这次入住扉宿酒店整体体验很棒!酒店环境舒适,位置特别占优势,地铁就在门口,出行游玩非常方便,省去很多赶路的麻烦。房间里设施设备齐全,日常所需全都有,使用起来顺手。房间卫生做得很到位,打扫得干干净净,没有异味。最满意的就是隔音效果,房间很安静,走廊的动静基本听不到,可以安心休息。整体性价比很高,不管是出差还是旅游入住都很合适。前台接待也很顺畅,入住体验舒心。有出行需求的朋友可以放心选择,下次过来还会考虑这家酒店!\n\n过来机电城这边办事,临时预订了扉宿欢乐谷金府地铁站店。酒店大堂大气敞亮,整体干净通透,工作人员待人热情周到。早餐品类很丰富,热菜、炒饭、炒面样样齐全,还有面包、蛋糕、牛奶、酸奶等多种选择。店里还提供的金桂杞菊茶,温润养生,很适合我这种老年人在外想喝杯热茶的。房间的隔音效果也好,入住安静不嘈杂,休息质量很不错。全屋智能操控,开灯、拉窗帘语音就能控制,住起来方便省心。整体体验超出预期,性价比很高,以后来附近办事还优先选择这家。\n\n附近\n\n在地图上查看\n\n酒店设施\n\n所有设施\n\n1晚\n\n1间, 2成人, 0儿童\n\n热门提及住客印象\n\n真实住客点评\n\nM539828****\n\n2026年8月30日\n\n跟闺蜜专程过来欢乐谷打卡,扉宿这家店真心住得很舒服!出门就是金府地铁站,一站直达欢乐谷,晚上看完夜景慢悠悠坐地铁回来,不用在路边排队等车。开车过来也很省心,酒店有免费停车位。前台小姐姐态度超好,办入住送了水果茶,还有可爱的熊猫小配饰,刚好拿来拍照。房间是全屋智能,张嘴就能控制窗帘灯光,屋里打扫得干干净净。早餐菜品很丰富,中西都有,还能现煮面条、米"
+          }
+        ]
+      }
+    ],
+    "events": [],
+    "primary": {
+      "kept": [
+        {
+          "entity": "成都欢乐谷",
+          "field": "name",
+          "value": "成都欢乐谷",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "category",
+          "value": "体育休闲服务;休闲场所;游乐场",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "address",
+          "value": "西华街道西华大道16号",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "opening_hours",
+          "value": "10:00-22:00 10:00-22:00",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "phone",
+          "value": "028-61898118",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "name",
+          "value": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "category",
+          "value": "住宿服务;住宿服务相关;住宿服务相关",
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "address",
+          "value": "金府路593号金府银座8栋B栋(金府地铁站A1口旁)",
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "phone",
+          "value": "19182186627",
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "name",
+          "value": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;五星级宾馆",
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "address",
+          "value": "金府路593号华智环球1层(金府地铁站A2口旁)",
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "phone",
+          "value": "028-86799767",
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "name",
+          "value": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "category",
+          "value": "住宿服务;住宿服务相关;住宿服务相关",
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "address",
+          "value": "华丰路217号A座1806",
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "rating",
+          "value": 4.6,
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "phone",
+          "value": "15882495906;18884566219",
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "name",
+          "value": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "address",
+          "value": "西华大道16号华侨城公园广场内(东侧)",
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "rating",
+          "value": 4.6,
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "phone",
+          "value": "028-65353888",
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "name",
+          "value": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "address",
+          "value": "西华大道16号华侨城公园广场内(东侧)",
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "rating",
+          "value": 4.6,
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "phone",
+          "value": "18011375435",
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "name",
+          "value": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "category",
+          "value": "住宿服务;住宿服务相关;住宿服务相关",
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "address",
+          "value": "金府路593号(金府地铁站A2口旁)",
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "phone",
+          "value": "028-81656888",
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "麗枫酒店(成都欢乐谷金府地铁站店)",
+          "field": "hotel_offer",
+          "value": "麗枫酒店(成都欢乐谷金府地铁站店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥177，金牛区金府路555号金府星座10栋",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-1"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 0
+          }
+        },
+        {
+          "entity": "成都金湖精品酒店(欢乐谷店)",
+          "field": "hotel_offer",
+          "value": "成都金湖精品酒店(欢乐谷店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥127，金府路593号金府银座8栋B座1层（距地铁六号线金府站A1、A2口20米，龙欣盛世酒店同栋）",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-3"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 1
+          }
+        },
+        {
+          "entity": "北山下智慧酒店(欢乐谷金府地铁站店)",
+          "field": "hotel_offer",
+          "value": "北山下智慧酒店(欢乐谷金府地铁站店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥90，长青路88号金美国际1栋1单元10楼",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-5"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 2
+          }
+        },
+        {
+          "entity": "嘉泰酒店",
+          "field": "hotel_offer",
+          "value": "嘉泰酒店，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥132，成都金牛区金府路88号万通金融广场1幢1单元1楼",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-7"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 3
+          }
+        },
+        {
+          "entity": "君璟阁酒店(成都欢乐谷店)",
+          "field": "hotel_offer",
+          "value": "君璟阁酒店(成都欢乐谷店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥112，成都金牛区金府路699号2栋14层1号",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-9"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 4
+          }
+        },
+        {
+          "entity": "栖沐酒店（成都欢乐谷金府地铁站店）",
+          "field": "hotel_offer",
+          "value": "栖沐酒店（成都欢乐谷金府地铁站店），2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥106，金牛区长青路88号1栋1单元",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-11"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 5
+          }
+        },
+        {
+          "entity": "成都初云心宿（欢乐谷天府艺术公园店）",
+          "field": "hotel_offer",
+          "value": "成都初云心宿（欢乐谷天府艺术公园店），2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥225，华丰路217号2栋1单元18楼6号",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-13"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 6
+          }
+        },
+        {
+          "entity": "成都泛月酒店(欢乐谷店)",
+          "field": "hotel_offer",
+          "value": "成都泛月酒店(欢乐谷店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥78，金府路668号金府财富中心11楼 ，近长和路。",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-15"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 7
+          }
+        },
+        {
+          "entity": "凡米民宿",
+          "field": "hotel_offer",
+          "value": "凡米民宿，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥155，成都金牛区金府路593号万贯金府星座10栋1单元6层",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-17"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 8
+          }
+        },
+        {
+          "entity": "成都和睦优享民宿(成都欢乐谷店)",
+          "field": "hotel_offer",
+          "value": "成都和睦优享民宿(成都欢乐谷店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥258，四川成都金牛金桔花园二期-北苑1栋3单元620",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-19"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 9
+          }
+        },
+        {
+          "entity": "成都宜家喜酒店",
+          "field": "hotel_offer",
+          "value": "成都宜家喜酒店，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥71，金府路777号",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-21"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 10
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "成都欢乐谷",
+          "field": "name",
+          "value": "成都欢乐谷",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "category",
+          "value": "体育休闲服务;休闲场所;游乐场",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "address",
+          "value": "西华街道西华大道16号",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "opening_hours",
+          "value": "10:00-22:00 10:00-22:00",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "opening_hours"
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "phone",
+          "value": "028-61898118",
+          "source_ids": [
+            "amap-place"
+          ],
+          "raw_ref": {
+            "collection": "place",
+            "index": -1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "name",
+          "value": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "category",
+          "value": "住宿服务;住宿服务相关;住宿服务相关",
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "address",
+          "value": "金府路593号金府银座8栋B栋(金府地铁站A1口旁)",
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "field": "phone",
+          "value": "19182186627",
+          "source_ids": [
+            "poi-B0JU55G398"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 0,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "name",
+          "value": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;五星级宾馆",
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "address",
+          "value": "金府路593号华智环球1层(金府地铁站A2口旁)",
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "rating",
+          "value": 4.8,
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "金湖精品酒店(成都欢乐谷金府地铁站店)",
+          "field": "phone",
+          "value": "028-86799767",
+          "source_ids": [
+            "poi-B001C8P58T"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 1,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "name",
+          "value": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "category",
+          "value": "住宿服务;住宿服务相关;住宿服务相关",
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "address",
+          "value": "华丰路217号A座1806",
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "rating",
+          "value": 4.6,
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "成都初云心宿(欢乐谷天府艺术公园店)",
+          "field": "phone",
+          "value": "15882495906;18884566219",
+          "source_ids": [
+            "poi-B0I69S4EAW"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 2,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "name",
+          "value": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "address",
+          "value": "西华大道16号华侨城公园广场内(东侧)",
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "rating",
+          "value": 4.6,
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "凯里亚德酒店(成都华侨城欢乐谷地铁站店)",
+          "field": "phone",
+          "value": "028-65353888",
+          "source_ids": [
+            "poi-B0H0XS4ZVV"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 3,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "name",
+          "value": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "category",
+          "value": "住宿服务;宾馆酒店;宾馆酒店",
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "address",
+          "value": "西华大道16号华侨城公园广场内(东侧)",
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "rating",
+          "value": 4.6,
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "尖峰·奢电竞酒店(成都华侨城欢乐谷店)",
+          "field": "phone",
+          "value": "18011375435",
+          "source_ids": [
+            "poi-B0I1PUTDIA"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 4,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "name",
+          "value": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "name"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "category",
+          "value": "住宿服务;住宿服务相关;住宿服务相关",
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "category"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "address",
+          "value": "金府路593号(金府地铁站A2口旁)",
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "address"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "rating",
+          "value": 4.7,
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "rating"
+          }
+        },
+        {
+          "entity": "万信至格酒店(成都欢乐谷金府地铁站店)",
+          "field": "phone",
+          "value": "028-81656888",
+          "source_ids": [
+            "poi-B0JUHSPHYF"
+          ],
+          "raw_ref": {
+            "collection": "candidates",
+            "index": 5,
+            "field": "phone"
+          }
+        },
+        {
+          "entity": "麗枫酒店(成都欢乐谷金府地铁站店)",
+          "field": "hotel_offer",
+          "value": "麗枫酒店(成都欢乐谷金府地铁站店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥177，金牛区金府路555号金府星座10栋",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-1"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 0
+          }
+        },
+        {
+          "entity": "成都金湖精品酒店(欢乐谷店)",
+          "field": "hotel_offer",
+          "value": "成都金湖精品酒店(欢乐谷店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥127，金府路593号金府银座8栋B座1层（距地铁六号线金府站A1、A2口20米，龙欣盛世酒店同栋）",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-3"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 1
+          }
+        },
+        {
+          "entity": "北山下智慧酒店(欢乐谷金府地铁站店)",
+          "field": "hotel_offer",
+          "value": "北山下智慧酒店(欢乐谷金府地铁站店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥90，长青路88号金美国际1栋1单元10楼",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-5"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 2
+          }
+        },
+        {
+          "entity": "嘉泰酒店",
+          "field": "hotel_offer",
+          "value": "嘉泰酒店，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥132，成都金牛区金府路88号万通金融广场1幢1单元1楼",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-7"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 3
+          }
+        },
+        {
+          "entity": "君璟阁酒店(成都欢乐谷店)",
+          "field": "hotel_offer",
+          "value": "君璟阁酒店(成都欢乐谷店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥112，成都金牛区金府路699号2栋14层1号",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-9"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 4
+          }
+        },
+        {
+          "entity": "栖沐酒店（成都欢乐谷金府地铁站店）",
+          "field": "hotel_offer",
+          "value": "栖沐酒店（成都欢乐谷金府地铁站店），2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥106，金牛区长青路88号1栋1单元",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-11"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 5
+          }
+        },
+        {
+          "entity": "成都初云心宿（欢乐谷天府艺术公园店）",
+          "field": "hotel_offer",
+          "value": "成都初云心宿（欢乐谷天府艺术公园店），2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥225，华丰路217号2栋1单元18楼6号",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-13"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 6
+          }
+        },
+        {
+          "entity": "成都泛月酒店(欢乐谷店)",
+          "field": "hotel_offer",
+          "value": "成都泛月酒店(欢乐谷店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥78，金府路668号金府财富中心11楼 ，近长和路。",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-15"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 7
+          }
+        },
+        {
+          "entity": "凡米民宿",
+          "field": "hotel_offer",
+          "value": "凡米民宿，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥155，成都金牛区金府路593号万贯金府星座10栋1单元6层",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-17"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 8
+          }
+        },
+        {
+          "entity": "成都和睦优享民宿(成都欢乐谷店)",
+          "field": "hotel_offer",
+          "value": "成都和睦优享民宿(成都欢乐谷店)，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥258，四川成都金牛金桔花园二期-北苑1栋3单元620",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-19"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 9
+          }
+        },
+        {
+          "entity": "成都宜家喜酒店",
+          "field": "hotel_offer",
+          "value": "成都宜家喜酒店，2026-12-01 入住、2026-12-02 退房，平台展示报价 ¥71，金府路777号",
+          "source_ids": [
+            "supplier-flyai-0d9a9295-fa94-41ad-9afb-ce55a4d1ac6b-21"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 0,
+            "item_index": 10
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "客房配备智能客控与大尺寸电视，整体环境温馨舒适，4.8分的高评分与完善的洗衣房、健身房设施，让双人出游省心又惬意。",
+          "source_ids": [
+            "record-meituan-xliooa"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 356,
+            "end": 425
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "酒店紧邻金府地铁站，出站步行仅百余米，周边还有金牛凯德等商圈，餐饮购物极为便利。",
+          "source_ids": [
+            "record-meituan-xliooa"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 653,
+            "end": 697
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房间主打全屋智能语音控制与高清投屏，更有机器人无接触送物服务，4.9分的超高口碑搭配舒适床品，是追求科技感与高品质睡眠的绝佳选择。",
+          "source_ids": [
+            "record-meituan-xliooa"
+          ],
+          "raw_ref": {
+            "collection": "supplier_results",
+            "index": 1,
+            "field": "content.text",
+            "start": 697,
+            "end": 778
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "扉宿ホテル(成都歡樂谷金府地下鉄駅)(扉宿酒店(成都欢乐谷金府地铁站店))",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 0,
+            "end": 37
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "11月18日(水)",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 39,
+            "end": 48
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "11月19日(木)",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 50,
+            "end": 59
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "1泊",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 61,
+            "end": 63
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "2026年11月",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 65,
+            "end": 76
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "日 | 月 | 火 | 水 | 木 | 金 | 土",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 78,
+            "end": 104
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "1",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 134,
+            "end": 135
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "2",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 137,
+            "end": 138
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "3",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 140,
+            "end": 141
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "4",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 143,
+            "end": 144
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "5",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 146,
+            "end": 147
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "6",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 149,
+            "end": 150
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "7",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 152,
+            "end": 153
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "8",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 155,
+            "end": 156
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "9",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 158,
+            "end": 159
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "10",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 161,
+            "end": 163
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "114,708",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 165,
+            "end": 172
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "124,024",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 174,
+            "end": 181
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "134,024",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 183,
+            "end": 190
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "145,909",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 192,
+            "end": 199
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "154,018",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 201,
+            "end": 208
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "164,012",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 210,
+            "end": 217
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "174,012",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 219,
+            "end": 226
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "184,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 228,
+            "end": 235
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "194,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 237,
+            "end": 244
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "204,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 246,
+            "end": 253
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "214,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 255,
+            "end": 262
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "224,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 264,
+            "end": 271
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "234,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 273,
+            "end": 280
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "244,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 282,
+            "end": 289
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "254,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 291,
+            "end": 298
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "264,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 300,
+            "end": 307
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "274,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 309,
+            "end": 316
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "284,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 318,
+            "end": 325
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "294,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 327,
+            "end": 334
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "304,006",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 336,
+            "end": 343
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "2026年12月",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 345,
+            "end": 356
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "14,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 414,
+            "end": 420
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "24,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 422,
+            "end": 428
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "34,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 430,
+            "end": 436
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "45,178",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 438,
+            "end": 444
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "55,178",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 446,
+            "end": 452
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "64,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 454,
+            "end": 460
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "74,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 462,
+            "end": 468
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "84,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 470,
+            "end": 476
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "94,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 478,
+            "end": 484
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "104,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 486,
+            "end": 493
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "114,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 495,
+            "end": 502
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "124,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 504,
+            "end": 511
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "134,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 513,
+            "end": 520
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "144,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 522,
+            "end": 529
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "154,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 531,
+            "end": 538
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "164,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 540,
+            "end": 547
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "174,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 549,
+            "end": 556
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "184,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 558,
+            "end": 565
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "194,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 567,
+            "end": 574
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "204,244",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 576,
+            "end": 583
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "214,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 585,
+            "end": 592
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "224,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 594,
+            "end": 601
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "234,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 603,
+            "end": 610
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "244,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 612,
+            "end": 619
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "254,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 621,
+            "end": 628
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "264,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 630,
+            "end": 637
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "274,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 639,
+            "end": 646
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "284,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 648,
+            "end": 655
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "294,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 657,
+            "end": 664
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "304,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 666,
+            "end": 673
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "314,704",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 675,
+            "end": 682
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "カーソルを合わせると祝日が表示されます",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 684,
+            "end": 703
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "11月18日(水) – 11月19日(木)(1 泊)",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 705,
+            "end": 731
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "すべての日時は現地時間での表示です",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 733,
+            "end": 750
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "1室, 大人",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "passage",
+            "start": 752,
+            "end": 759
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "扉宿酒店(成都欢乐谷金府地铁站店)",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2",
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 0,
+            "end": 17
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "1晚",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2",
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 19,
+            "end": 21
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房間及房客",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 23,
+            "end": 28
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "1 房, 2位成人, 0位兒童",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 30,
+            "end": 45
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "位於成都的所有住宿",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 47,
+            "end": 56
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "開業時間:2023",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 79,
+            "end": 88
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "成都, 金牛區, 金府路593號",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 90,
+            "end": 106
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "在地圖上顯示",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 108,
+            "end": 114
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "飯店位於成都市金牛區金府路593號金府銀座8棟,出大廳門即達地鐵6號線金府站A1口,交通便捷。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 116,
+            "end": 163
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "步行可到達成都華僑城歡樂谷、茶文化主題公園,金牛公園和飛躍地中海,水上摩天輪,打車起步價即可。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 163,
+            "end": 210
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "毗鄰金府機電城和萬貫機電城兩大五金交易市場,周邊緊鄰金牛區凱德廣場,金牛區省人民醫院,金牛區政務服務中心,金府燈具城,西南交大。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 210,
+            "end": 274
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "飯店有地下停車位,設有自助早餐廳,健身房,洗衣房,會議室等滿足您的多方需求。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 274,
+            "end": 312
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房間配置65寸液晶電視,WIFI覆蓋高速無線網絡,智能送貨機器人,24小時速熱熱水,高品質親膚棉品,智能客控系統等個性化服務設施,注重品質和服務的我們,是您體驗成都文化,旅遊,休閒,美食的理想之選。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 312,
+            "end": 411
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "飯店設計清新,以標準化的產品,友善真誠的服務迎接每一個賓客的到來。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 411,
+            "end": 444
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "顯示更多",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 444,
+            "end": 448
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "買貴退差價",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 450,
+            "end": 455
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "最新預訂:4 分鐘前",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 457,
+            "end": 467
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "4.8/5滿意·卓越服務",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 469,
+            "end": 481
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房子很乾凈,定的大床房,免費給我升級了親子間。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 483,
+            "end": 506
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "住了兩晚還多送了一次早餐,附近找不到打印店,前台小姐姐還幫我打印了孩子的作業。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 506,
+            "end": 545
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房子很大,裏面有小度智能,很方便。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 545,
+            "end": 562
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "從地鐵金府站A1出來就是,很方便出行。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 562,
+            "end": 581
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "飯店設施",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 583,
+            "end": 587
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "健身房公共停車位免費茶室餐廳會議室多功能廳行李寄存免費晨喚服務24小時櫃檯服務公共空間 Wi-Fi免費",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 589,
+            "end": 640
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "所有設施",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 642,
+            "end": 646
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "飯店周邊",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 648,
+            "end": 652
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "捷運:金府",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 654,
+            "end": 659
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "(<100公尺)",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 661,
+            "end": 669
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "捷運:星河",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 671,
+            "end": 676
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "(1.2公里)",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 678,
+            "end": 685
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "機場:雙流國際機場",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 687,
+            "end": 696
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "(27.8公里)",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 698,
+            "end": 706
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "地圖",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 708,
+            "end": 710
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房型",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 712,
+            "end": 717
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房客評論",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 719,
+            "end": 726
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "政策",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2",
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 728,
+            "end": 733
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "服務",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "passage",
+            "start": 735,
+            "end": 740
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "成都",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 0,
+            "end": 2
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "11月15日(周日)",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 4,
+            "end": 14
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "11月16日(周一)",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 16,
+            "end": 26
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "1间, 2成人, 0儿童",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 32,
+            "end": 44
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "概览",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 67,
+            "end": 72
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房间",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 74,
+            "end": 79
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "点评",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 81,
+            "end": 86
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "服务及设施",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 88,
+            "end": 96
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "这次入住扉宿酒店整体体验很棒!酒店环境舒适,位置特别占优势,地铁就在门口,出行游玩非常方便,省去很多赶路的麻烦。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 105,
+            "end": 161
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房间里设施设备齐全,日常所需全都有,使用起来顺手。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 161,
+            "end": 186
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房间卫生做得很到位,打扫得干干净净,没有异味。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 186,
+            "end": 209
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "最满意的就是隔音效果,房间很安静,走廊的动静基本听不到,可以安心休息。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 209,
+            "end": 244
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "整体性价比很高,不管是出差还是旅游入住都很合适。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 244,
+            "end": 268
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "前台接待也很顺畅,入住体验舒心。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 268,
+            "end": 284
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "有出行需求的朋友可以放心选择,下次过来还会考虑这家酒店!",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 284,
+            "end": 312
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "过来机电城这边办事,临时预订了扉宿欢乐谷金府地铁站店。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 314,
+            "end": 341
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "酒店大堂大气敞亮,整体干净通透,工作人员待人热情周到。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 341,
+            "end": 368
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "早餐品类很丰富,热菜、炒饭、炒面样样齐全,还有面包、蛋糕、牛奶、酸奶等多种选择。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 368,
+            "end": 408
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "店里还提供的金桂杞菊茶,温润养生,很适合我这种老年人在外想喝杯热茶的。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 408,
+            "end": 443
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房间的隔音效果也好,入住安静不嘈杂,休息质量很不错。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 443,
+            "end": 469
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "全屋智能操控,开灯、拉窗帘语音就能控制,住起来方便省心。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 469,
+            "end": 497
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "整体体验超出预期,性价比很高,以后来附近办事还优先选择这家。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 497,
+            "end": 527
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "附近",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 529,
+            "end": 531
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "在地图上查看",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 533,
+            "end": 539
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "酒店设施",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 541,
+            "end": 545
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "所有设施",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 547,
+            "end": 551
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "热门提及住客印象",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 571,
+            "end": 579
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "真实住客点评",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 581,
+            "end": 587
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "M539828",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 589,
+            "end": 600
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "2026年8月30日",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 602,
+            "end": 612
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "跟闺蜜专程过来欢乐谷打卡,扉宿这家店真心住得很舒服!出门就是金府地铁站,一站直达欢乐谷,晚上看完夜景慢悠悠坐地铁回来,不用在路边排队等车。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 614,
+            "end": 683
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "开车过来也很省心,酒店有免费停车位。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 683,
+            "end": 701
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "前台小姐姐态度超好,办入住送了水果茶,还有可爱的熊猫小配饰,刚好拿来拍照。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 701,
+            "end": 738
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "房间是全屋智能,张嘴就能控制窗帘灯光,屋里打扫得干干净净。",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 738,
+            "end": 767
+          }
+        },
+        {
+          "entity": "成都欢乐谷",
+          "field": "statement",
+          "value": "早餐菜品很丰富,中西都有,还能现煮面条、米",
+          "source_ids": [
+            "web-mx0ickzv-8zh0q-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "passage",
+            "start": 767,
+            "end": 788
+          }
+        }
+      ],
+      "dropped": []
+    }
+  }
+}

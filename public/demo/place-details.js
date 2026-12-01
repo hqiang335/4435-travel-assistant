@@ -1,3 +1,4 @@
+import {detailHeaders,fetchPlace} from './places-client.js';
 import { icon } from './mobile-ui.js';
 import { newId } from './id.js';
 import { renderBlocks, revealSourceRecord } from './assistant-blocks.js';
@@ -48,9 +49,16 @@ export function placeContentHTML(record, date = '') {
 // Enrich only a chosen place. Provider records, photos and research cards live in this session.
 export async function enrichSelectedCard(record, root) {
   if (!root || record.content.summary) return;
+  // The same interactive detail read also serves the optional preview. A search
+  // card may render before it finishes; never launch a competing detail lookup.
+  if(!detailHeaders(record.city,record.provider_id)['X-Place-Receipt']){
+    try{await fetchPlace(record.city,record.provider_id,undefined,{priority:'interactive'});}
+    catch{return;}
+    if(!root.isConnected)return;
+  }
   const key = placeKey(record);
   if (!guides.has(key)) {
-    const request = fetch('/api/places/ask',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',
+    const request = fetch('/api/places/ask',{method:'POST',headers:{...detailHeaders(record.city,record.provider_id),'Content-Type':'application/json'},cache:'no-store',
       body:JSON.stringify({city:record.city,provider_id:record.provider_id,question:'写一句地点简介。先搜索同城同分店可读的原文。从报道里选一个典型体验、招牌菜或具体看点，紧跟引用。只写这个细节，省略营业时间、人均、评级和地址。'})})
       .then(async r=>r.ok?await r.json():null).catch(()=>null);
     guides.set(key,request);
@@ -176,7 +184,7 @@ function showChat(ctx,thread,question) {
     if(!retry){if(!thread.messages.length)thread.title=q.slice(0,36);thread.messages.push({role:'user',content:q});}
     save(thread);controller=new AbortController();render();
     try{
-      const response=await fetch('/api/places/ask',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/x-ndjson'},cache:'no-store',signal:controller.signal,
+      const response=await fetch('/api/places/ask',{method:'POST',headers:{...detailHeaders(ctx.city,thread.place.id),'Content-Type':'application/json',Accept:'application/x-ndjson'},cache:'no-store',signal:controller.signal,
         body:JSON.stringify({city:ctx.city,provider_id:thread.place.id,visit_date:thread.date||null,question:q,history:historyMessages})});
       const result=await receive(response,label=>{
         if(disposed)return;

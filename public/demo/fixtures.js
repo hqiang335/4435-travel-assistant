@@ -18,17 +18,6 @@ for (const p of places) {
 }
 // Durations below are authored synthetic test inputs, never real routing results.
 export const matrix = { 'tea:park': 20, 'park:coffee': 10, 'coffee:lunch': 15, 'lunch:museum': 15, 'museum:hotel': 25, 'park:lunch': 20, 'park:book': 25, 'book:lunch': 20, 'kuan:daci': 35, 'daci:station': 45 };
-export function samplePlaces(city) {
-    return [
-        ['park', '城市公园', '公园', 60],
-        ['tea', '街角茶馆', '茶馆', 45],
-        ['museum', '市民展馆', '景点', 90],
-        ['lunch', '午餐地点', '餐饮', 60],
-    ].map(([id, name, kind, duration]) => ({
-        id: 'sample-' + id, name: name + '（示例）', kind, duration, cost: null, city,
-        area: city + ' · 示例地点，非真实地址', provider: 'fixture', providerId: null, coordinateSystem: 'GCJ-02',
-    }));
-}
 export function legacyInitial(empty = false) {
     return { schema: 1, version: 1, title: '在成都，慢一点', party: 2, budget: 600, day: 1, favorites: ['kuan', 'daci', 'book'], activities: empty ? [] : [
             { id: 'a1', place: 'tea', day: 1, duration: 45, start: 540, done: true },

@@ -1,0 +1,183 @@
+{
+  "method": "同进程交替，两个版本各自预热两次后分别测量二十次。每次断言规范化交付物和调用次数相等。",
+  "afterBuild": {
+    "clarify": {
+      "baseline": {
+        "n": 20,
+        "median_ms": 0.54,
+        "p95_ms": 0.85
+      },
+      "candidate": {
+        "n": 20,
+        "median_ms": 2.22,
+        "p95_ms": 3.56
+      },
+      "output": {
+        "kind": null,
+        "strategy": null,
+        "authors": [],
+        "blocks": [],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 1,
+        "tool_calls": 0,
+        "answer": "从哪里出发？"
+      }
+    },
+    "change_departure": {
+      "baseline": {
+        "n": 20,
+        "median_ms": 1.92,
+        "p95_ms": 3.34
+      },
+      "candidate": {
+        "n": 20,
+        "median_ms": 4.14,
+        "p95_ms": 5.41
+      },
+      "output": {
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [
+          "proposal"
+        ],
+        "starts": [
+          600,
+          540
+        ],
+        "stops": [
+          {
+            "id": "park",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 3,
+        "answer": "第 1 天的出发时间从 09:00 调到 10:00。接受后保存到行程。"
+      }
+    },
+    "fixed_conflict": {
+      "baseline": {
+        "n": 20,
+        "median_ms": 1.43,
+        "p95_ms": 2.57
+      },
+      "candidate": {
+        "n": 20,
+        "median_ms": 3.34,
+        "p95_ms": 4.55
+      },
+      "output": {
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 1,
+        "tool_calls": 3,
+        "answer": "人民公园 赶不上固定时间。活动超出当天可用时段。可以继续调整这份草案。"
+      }
+    }
+  },
+  "duringBuildAndTests": {
+    "clarify": {
+      "baseline": {
+        "n": 20,
+        "median_ms": 0.65,
+        "p95_ms": 1.56
+      },
+      "candidate": {
+        "n": 20,
+        "median_ms": 3.57,
+        "p95_ms": 16.56
+      },
+      "output": {
+        "kind": null,
+        "strategy": null,
+        "authors": [],
+        "blocks": [],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 1,
+        "tool_calls": 0,
+        "answer": "从哪里出发？"
+      }
+    },
+    "change_departure": {
+      "baseline": {
+        "n": 20,
+        "median_ms": 5,
+        "p95_ms": 12.05
+      },
+      "candidate": {
+        "n": 20,
+        "median_ms": 10.75,
+        "p95_ms": 28.33
+      },
+      "output": {
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [
+          "proposal"
+        ],
+        "starts": [
+          600,
+          540
+        ],
+        "stops": [
+          {
+            "id": "park",
+            "minutes": 60,
+            "meal": null
+          },
+          {
+            "id": "lanes",
+            "minutes": 60,
+            "meal": null
+          }
+        ],
+        "rests": [],
+        "model_calls": 2,
+        "tool_calls": 3,
+        "answer": "第 1 天的出发时间从 09:00 调到 10:00。接受后保存到行程。"
+      }
+    },
+    "fixed_conflict": {
+      "baseline": {
+        "n": 20,
+        "median_ms": 1.83,
+        "p95_ms": 4.39
+      },
+      "candidate": {
+        "n": 20,
+        "median_ms": 4.75,
+        "p95_ms": 15
+      },
+      "output": {
+        "kind": "change",
+        "strategy": null,
+        "authors": [],
+        "blocks": [],
+        "starts": null,
+        "stops": [],
+        "rests": [],
+        "model_calls": 1,
+        "tool_calls": 3,
+        "answer": "人民公园 赶不上固定时间。活动超出当天可用时段。可以继续调整这份草案。"
+      }
+    }
+  }
+}

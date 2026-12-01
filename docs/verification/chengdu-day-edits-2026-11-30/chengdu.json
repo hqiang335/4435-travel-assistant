@@ -1,0 +1,537 @@
+{
+  "group": "chengdu",
+  "checked_at": "2026-11-30T15:26:52.793Z",
+  "preference_modes": [
+    {
+      "q": "这几个景点安排在一天，每个地方大概游玩时间怎么安排，午饭和晚饭留出空档，想吃地道川菜，每顿人均预算120元以内。帮我安排行程",
+      "mode": "answer",
+      "operations": 2
+    },
+    {
+      "q": "帮我更新行程卡",
+      "mode": "answer",
+      "operations": 0
+    },
+    {
+      "q": "沿用刚才每顿人均120元内的要求，请帮我查草堂附近适合午饭、宽窄巷子附近适合晚饭的地道川菜馆。先比较门店，不改行程。",
+      "mode": "answer",
+      "operations": 0
+    },
+    {
+      "q": "改成“熊猫基地 → 草堂 → 宽窄巷子”，午饭野屋呱煮·野趣川菜(杜甫草堂店)",
+      "mode": "answer",
+      "operations": 0
+    }
+  ],
+  "model": "deepseek-flash",
+  "map": "synthetic, zero external calls",
+  "suppliers": "synthetic professional responses",
+  "turns": [
+    {
+      "question": "这几个景点安排在一天，每个地方大概游玩时间怎么安排，午饭和晚饭留出空档，想吃地道川菜，每顿人均预算120元以内。帮我安排行程",
+      "elapsed_ms": 19064,
+      "answer": "已按“一天走完三个景点、每处按游览内容估时、午餐晚餐各留空档”排好，预览里是核算后的实际时刻：\n\n- 09:00–11:30 成都大熊猫繁育研究基地，150 分钟。园区大、看点分散，从入园到主要场馆按 2.5 小时估；上午入园、放第一站，之后向西面另两处移动。\n- 11:30–12:30 午餐空档，60 分钟，人均上限 120 元（在大熊猫基地附近原地用餐核算）。\n- 13:09–14:39 杜甫草堂博物馆，90 分钟。从基地打车／驾车约 39 分钟；草堂是园林+展馆，按 1.5 小时走主线和茅屋区比较从容。\n- 14:55–16:25 宽窄巷子，90 分钟。从草堂过来约 16 分钟；逛街加喝茶、拍照按 1.5 小时估。\n- 17:30–18:45 晚餐空档，75 分钟，人均上限 120 元（在宽窄巷子一带用餐核算）。\n\n预览里交通约 78 → 55 分钟，节省约 23 分钟；晚餐空档排在宽窄巷子之后。\n\n餐馆方面：目前资料里提到的川菜是 **院8里少城记忆老川菜(宽窄巷子店)**，参考人均 80 元，在宽窄巷子附近；是否营业、是否合适仍需你确认，确认后我会选店，并按门店位置重新计算接驳和餐段。午餐在熊猫基地附近暂时没有查到符合“地道川菜、人均 120 以内”的可采用门店，空档先留着时间；如果愿意，午餐可以改成先乘车回市区、在宽窄巷子一带吃（这样午晚餐会重算，午餐会明显推迟到 13 点后），或者我在市区另找午餐店。\n\n需要我把这份预览保存到行程卡吗？如果要选院8里或其他店做晚餐，说一声我就把门店填进 17:30 的空档并重算一遍。",
+      "strategy": "specialist",
+      "tools": [
+        {
+          "tool": "read_trip",
+          "step": 1,
+          "status": "ok"
+        },
+        {
+          "tool": "preview_changes",
+          "step": 2,
+          "status": "ok"
+        },
+        {
+          "tool": "consult_travel",
+          "step": 3,
+          "status": "ok"
+        },
+        {
+          "tool": "consult_travel",
+          "step": 3,
+          "status": "ok"
+        },
+        {
+          "tool": "finish",
+          "step": 4,
+          "status": "ok"
+        }
+      ],
+      "specialist": [
+        "meituan",
+        "meituan"
+      ],
+      "simulated_map_reads": 12,
+      "blocks": [
+        "proposal",
+        "venue_source",
+        "venue_source",
+        "places"
+      ],
+      "state": "preview",
+      "review": [
+        {
+          "stage": "supplier_venue_review",
+          "provider": "meituan",
+          "status": "reviewed",
+          "read": 5,
+          "kept": []
+        },
+        {
+          "stage": "supplier_venue_review",
+          "provider": "meituan",
+          "status": "reviewed",
+          "read": 5,
+          "kept": [
+            4
+          ]
+        }
+      ],
+      "summary_review": "ok",
+      "candidates": [
+        "BTESTYU02"
+      ],
+      "proposed": [
+        {
+          "id": "panda",
+          "place": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 150
+        },
+        {
+          "id": "cottage",
+          "place": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 90
+        },
+        {
+          "id": "lanes",
+          "place": "宽窄巷子景区",
+          "day": 1,
+          "minutes": 90
+        }
+      ]
+    },
+    {
+      "question": "帮我更新行程卡",
+      "elapsed_ms": 2341,
+      "answer": "正在核对并保存刚才的方案。",
+      "tools": [
+        {
+          "tool": "accept_preview",
+          "step": 1,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 0,
+      "blocks": [],
+      "state": "preview",
+      "accept_preview": "f88c3b8f-bc8d-4d91-956a-d95b9fc76335",
+      "review": [],
+      "candidates": [
+        "BTESTYU02"
+      ]
+    },
+    {
+      "question": "沿用刚才每顿人均120元内的要求，请帮我查草堂附近适合午饭、宽窄巷子附近适合晚饭的地道川菜馆。先比较门店，不改行程。",
+      "elapsed_ms": 9593,
+      "answer": "按“每顿人均 120 元以内、地道川菜”查了两处附近的门店，先只看比较，行程没有改动：\n\n**1. 草堂附近 · 适合午饭**\n- **野屋呱煮·野趣川菜（杜甫草堂店）**：中餐/四川菜，参考人均约 **97 元**，在草堂附近，是查询结果中符合川菜+预算的候选之一。\n- 注意：你的正式行程里没有预留午餐餐段，两餐安排都需要另排；本回答只做门店比较，不改行程，也没有核算到店时刻。若想把午饭安排到草堂附近，需要调整当天顺序并重算时间。\n\n**2. 宽窄巷子附近 · 适合晚饭**\n- **院8里少城记忆老川菜（宽窄巷子店）**：中餐/四川菜，参考人均约 **80 元**，在宽窄巷子附近，价格比预算上限留有余量，位置与现有 17:30–18:45 的晚餐空档对得上。\n- 这家是本次查询结果中宽窄巷子附近的川菜候选，参考人均在预算内；两顿相比，晚饭这家位置与宽窄巷子游览衔接更直接。\n\n**简单取舍**：两家的参考人均都在 120 元内；晚饭可选院8里，位置在宽窄巷子附近，与景区游览衔接更直接；午饭若选野屋呱煮，需要把用餐安排在草堂参观前后并重排当天顺序，否则可维持熊猫基地附近解决午饭。营业状态和排队情况资料里没有核实，出发前建议先确认。\n\n要选哪家填进对应餐段，或想把午饭改到草堂、重排顺序，说一声我再出预览并重算交通与餐点时刻。",
+      "strategy": "specialist",
+      "tools": [
+        {
+          "tool": "consult_travel",
+          "step": 1,
+          "status": "ok"
+        },
+        {
+          "tool": "consult_travel",
+          "step": 1,
+          "status": "ok"
+        },
+        {
+          "tool": "finish",
+          "step": 2,
+          "status": "ok"
+        }
+      ],
+      "specialist": [
+        "meituan",
+        "meituan"
+      ],
+      "simulated_map_reads": 1,
+      "blocks": [
+        "venue_source",
+        "places",
+        "venue_source",
+        "places"
+      ],
+      "state": "accepted",
+      "review": [
+        {
+          "stage": "supplier_venue_review",
+          "provider": "meituan",
+          "status": "reviewed",
+          "read": 5,
+          "kept": [
+            3,
+            4
+          ]
+        },
+        {
+          "stage": "supplier_venue_review",
+          "provider": "meituan",
+          "status": "reviewed",
+          "read": 5,
+          "kept": [
+            4
+          ]
+        }
+      ],
+      "summary_review": "ok",
+      "candidates": [
+        "BTESTYE01",
+        "BTESTYU02"
+      ]
+    },
+    {
+      "question": "改成“熊猫基地 → 草堂 → 宽窄巷子”，午饭野屋呱煮·野趣川菜(杜甫草堂店)",
+      "elapsed_ms": 11754,
+      "answer": "下面按“熊猫基地 → 草堂 → 宽窄巷子”的顺序给出本轮预览（待接受）：新增午饭野屋呱煮·野趣川菜(杜甫草堂店)，下面是预览中的核算时刻：\n\n- 09:00–11:30 成都大熊猫繁育研究基地，150 分钟。\n- 11:30–12:09 打车／驾车约 39 分钟向西到草堂。\n- 12:09–13:39 杜甫草堂博物馆，90 分钟。看园林和茅屋区，节奏从容。\n- 13:45–14:45 午饭：野屋呱煮·野趣川菜（杜甫草堂店），60 分钟，参考人均约 97 元；预算未核实。草堂到这里步行约 6 分钟，出馆就能吃，不用再挪车。\n- 15:01–16:31 宽窄巷子景区，90 分钟，从餐馆打车／驾车约 16 分钟。\n- 17:30–18:45 晚餐空档，75 分钟，人均上限 120 元，仍在宽窄巷子一带（院8里少城记忆老川菜参考人均约 80 元，尚未选店）。该空档为规划预留，并非门店营业时间。\n\n需要说明：把午饭放到草堂之后，午餐就变成 13:45 开始，比常见午餐时间晚一些，这是为了先玩熊猫基地再顺路吃饭的代价；好处是全天只往西单向移动，不再折返。预览中交通总量从约 55 分钟变为约 61 分钟，只多 6 分钟；这一新增方案尚未保存。\n\n要保存到行程卡就说“确认保存”；想把晚餐也定成院8里，或觉得午饭太晚、想调早，我再改一版。",
+      "tools": [
+        {
+          "tool": "find_place",
+          "step": 1,
+          "status": "ok"
+        },
+        {
+          "tool": "preview_changes",
+          "step": 2,
+          "status": "conflict",
+          "reason": "排序请使用这些原站的活动 ID 各一次：panda、cottage、lanes。预留餐段可省略，新增地点用其 key。若只改停留和餐段，请传 order: [] 保持原顺序。"
+        },
+        {
+          "tool": "preview_changes",
+          "step": 3,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 9,
+      "blocks": [
+        "proposal"
+      ],
+      "state": "preview",
+      "review": [],
+      "summary_review": "ok",
+      "candidates": [
+        "BTESTYE01",
+        "BTESTYU02"
+      ],
+      "proposed": [
+        {
+          "id": "panda",
+          "place": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 150
+        },
+        {
+          "id": "cottage",
+          "place": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 90
+        },
+        {
+          "id": "local-yewugua",
+          "place": "野屋呱煮·野趣川菜(杜甫草堂店)",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "id": "lanes",
+          "place": "宽窄巷子景区",
+          "day": 1,
+          "minutes": 90
+        }
+      ]
+    }
+  ],
+  "replayed_queries": [
+    {
+      "provider": "meituan",
+      "question": "成都大熊猫繁育研究基地附近适合午餐的地道川菜馆，两人，人均120元以内，请给出分店与参考价",
+      "entity": "成都大熊猫繁育研究基地",
+      "budget": 120
+    },
+    {
+      "provider": "meituan",
+      "question": "成都宽窄巷子附近适合晚餐的地道川菜馆，两人，人均120元以内，请给出分店与参考价",
+      "entity": "宽窄巷子景区",
+      "budget": 120
+    },
+    {
+      "provider": "meituan",
+      "question": "成都杜甫草堂博物馆附近适合午餐的地道川菜馆，2人，人均120元以内，请给出具体分店、参考人均价和距草堂的顺路程度",
+      "entity": "成都杜甫草堂博物馆",
+      "budget": null
+    },
+    {
+      "provider": "meituan",
+      "question": "成都宽窄巷子附近适合晚餐的地道川菜馆，2人，人均120元以内，请给出具体分店、参考人均价和距宽窄巷子的距离",
+      "entity": "宽窄巷子景区",
+      "budget": null
+    }
+  ],
+  "replayed_traffic_delay_minutes": 7,
+  "readback": {
+    "first": [
+      {
+        "id": "panda",
+        "day": 1,
+        "place": "amap-B001C7WE5S",
+        "name": "成都大熊猫繁育研究基地",
+        "start": 540,
+        "end": 690,
+        "departure": 750,
+        "breaks": [
+          {
+            "meal": "lunch",
+            "budget_per_person": 120,
+            "minutes": 60,
+            "earliest": 690,
+            "start": 690,
+            "end": 750
+          }
+        ],
+        "duration": 150,
+        "time": "09:00–11:30",
+        "leg": null
+      },
+      {
+        "id": "cottage",
+        "day": 1,
+        "place": "amap-B001C06EMZ",
+        "name": "成都杜甫草堂博物馆",
+        "start": 789,
+        "end": 879,
+        "departure": 879,
+        "duration": 90,
+        "time": "13:09–14:39",
+        "leg": {
+          "from_id": "panda",
+          "from": "成都大熊猫繁育研究基地",
+          "mode": "driving",
+          "label": "打车／驾车",
+          "minutes": 39,
+          "note": "",
+          "choice": 0,
+          "compared": [
+            {
+              "mode": "transit",
+              "label": "公共交通",
+              "minutes": null,
+              "status": "no_route"
+            },
+            {
+              "mode": "driving",
+              "label": "打车／驾车",
+              "minutes": 39,
+              "status": "ok"
+            }
+          ],
+          "lines": []
+        }
+      },
+      {
+        "id": "lanes",
+        "day": 1,
+        "place": "amap-B001C7YCM4",
+        "name": "宽窄巷子景区",
+        "start": 895,
+        "end": 985,
+        "departure": 1125,
+        "breaks": [
+          {
+            "meal": "dinner",
+            "budget_per_person": 120,
+            "minutes": 75,
+            "earliest": 1050,
+            "start": 1050,
+            "end": 1125
+          }
+        ],
+        "duration": 90,
+        "time": "14:55–16:25",
+        "leg": {
+          "from_id": "cottage",
+          "from": "成都杜甫草堂博物馆",
+          "mode": "driving",
+          "label": "打车／驾车",
+          "minutes": 16,
+          "note": "",
+          "choice": 0,
+          "compared": [
+            {
+              "mode": "transit",
+              "label": "公共交通",
+              "minutes": null,
+              "status": "no_route"
+            },
+            {
+              "mode": "driving",
+              "label": "打车／驾车",
+              "minutes": 16,
+              "status": "ok"
+            }
+          ],
+          "lines": []
+        }
+      }
+    ],
+    "combined": [
+      {
+        "id": "panda",
+        "day": 1,
+        "place": "amap-B001C7WE5S",
+        "name": "成都大熊猫繁育研究基地",
+        "start": 540,
+        "end": 690,
+        "departure": 690,
+        "duration": 150,
+        "time": "09:00–11:30",
+        "leg": null
+      },
+      {
+        "id": "cottage",
+        "day": 1,
+        "place": "amap-B001C06EMZ",
+        "name": "成都杜甫草堂博物馆",
+        "start": 729,
+        "end": 819,
+        "departure": 819,
+        "duration": 90,
+        "time": "12:09–13:39",
+        "leg": {
+          "from_id": "panda",
+          "from": "成都大熊猫繁育研究基地",
+          "mode": "driving",
+          "label": "打车／驾车",
+          "minutes": 39,
+          "note": "",
+          "choice": 0,
+          "compared": [
+            {
+              "mode": "transit",
+              "label": "公共交通",
+              "minutes": null,
+              "status": "no_route"
+            },
+            {
+              "mode": "driving",
+              "label": "打车／驾车",
+              "minutes": 39,
+              "status": "ok"
+            }
+          ],
+          "lines": []
+        }
+      },
+      {
+        "id": "local-yewugua",
+        "day": 1,
+        "place": "amap-BTESTYE01",
+        "name": "野屋呱煮·野趣川菜(杜甫草堂店)",
+        "start": 825,
+        "end": 885,
+        "departure": 885,
+        "duration": 60,
+        "time": "13:45–14:45",
+        "leg": {
+          "from_id": "cottage",
+          "from": "成都杜甫草堂博物馆",
+          "mode": "walking",
+          "label": "步行",
+          "minutes": 6,
+          "note": "",
+          "choice": 0,
+          "compared": [
+            {
+              "mode": "walking",
+              "label": "步行",
+              "minutes": 6,
+              "status": "ok"
+            }
+          ],
+          "lines": []
+        }
+      },
+      {
+        "id": "lanes",
+        "day": 1,
+        "place": "amap-B001C7YCM4",
+        "name": "宽窄巷子景区",
+        "start": 901,
+        "end": 991,
+        "departure": 1125,
+        "breaks": [
+          {
+            "meal": "dinner",
+            "budget_per_person": 120,
+            "minutes": 75,
+            "earliest": 1050,
+            "start": 1050,
+            "end": 1125
+          }
+        ],
+        "duration": 90,
+        "time": "15:01–16:31",
+        "leg": {
+          "from_id": "local-yewugua",
+          "from": "野屋呱煮·野趣川菜(杜甫草堂店)",
+          "mode": "driving",
+          "label": "打车／驾车",
+          "minutes": 16,
+          "note": "",
+          "choice": 0,
+          "compared": [
+            {
+              "mode": "transit",
+              "label": "公共交通",
+              "minutes": null,
+              "status": "no_route"
+            },
+            {
+              "mode": "driving",
+              "label": "打车／驾车",
+              "minutes": 16,
+              "status": "ok"
+            }
+          ],
+          "lines": []
+        }
+      }
+    ],
+    "initial": 1,
+    "saved": 2,
+    "reloaded": 3,
+    "map": [
+      "panda",
+      "cottage",
+      "local-yewugua",
+      "lanes"
+    ],
+    "after_undo": 4,
+    "visibleBreaks": [
+      "晚餐空档 · 17:30–18:45 · 75 分钟 · 每人 ≤ ¥120"
+    ],
+    "cardTimes": [
+      "09:00–11:30",
+      "12:09–13:39",
+      "13:45–14:45",
+      "15:01–16:31"
+    ]
+  },
+  "passed": true
+}

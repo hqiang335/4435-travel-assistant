@@ -1,0 +1,700 @@
+{
+  "C01": [
+    {
+      "case": "C01",
+      "question": "从成都东站到春熙路，坐地铁怎么走？",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "成都之旅",
+      "text": "从成都东客站(地铁站)到春熙路(地铁站)约 16 分钟。\n在成都东客站上车，地铁2号线(龙泉驿--犀浦)，往犀浦方向，到春熙路下车\n乘车段无需换乘。",
+      "links": [],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "已核对起终点与路线"
+      ],
+      "blocks": [
+        {
+          "type": "route"
+        }
+      ],
+      "usage": {
+        "input_tokens": 3886,
+        "output_tokens": 162,
+        "cache_hit_tokens": 3072,
+        "model_calls": 3,
+        "tool_calls": 3,
+        "provider_calls": 3,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "route": "standard:navigation",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 963,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2019,
+            "completion_tokens": 144,
+            "total_tokens": 2163,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 483
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "navigate",
+          "scope": "nearby",
+          "origin": "成都东站",
+          "destination": "春熙路",
+          "mode": "subway",
+          "anchor": null,
+          "kinds": [],
+          "requested_count": null,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "成都",
+            "text": "成都东站"
+          },
+          "status": "ok",
+          "milliseconds": 207
+        },
+        {
+          "role": "place_resolver",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 359,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 808,
+            "completion_tokens": 9,
+            "total_tokens": 817,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 168
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "成都",
+            "text": "春熙路"
+          },
+          "status": "ok",
+          "milliseconds": 344
+        },
+        {
+          "role": "place_resolver",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 449,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1059,
+            "completion_tokens": 9,
+            "total_tokens": 1068,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 163
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "tool": "get_routes",
+          "input": {
+            "city": "成都",
+            "city_code": "028",
+            "origin": "104.140357,30.629330",
+            "destination": "104.080019,30.653389",
+            "coordinate_system": "GCJ-02",
+            "mode": "subway",
+            "departure_at": "2026-12-01T09:00:00+08:00"
+          },
+          "status": "ok",
+          "milliseconds": 211
+        }
+      ],
+      "error": null,
+      "destinations": []
+    },
+    {
+      "case": "C01",
+      "question": "到了那儿再挑一家附近能吃川菜的，午饭就在那儿解决。",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "成都之旅",
+      "text": "午饭想就近吃川菜，可参考陶德砂锅（太古里店）。它位于香槟广场2层，从春熙路地铁站E2口步行约80米，位置对逛完街直接吃饭比较顺。高德地点字段显示人均约64元、评分4.7（[4]）；人均只是平台参考，不是实际消费保证，当天菜单和是否供应川菜需到店确认。\n\n如果更想走路少一点，可参考骆老妈蹄花总店·正宗川菜（香槟广场店），地址显示在香槟广场二楼，人均约38元，更偏实惠解决午饭（[3]）；店名含“川菜”不代表当前菜单，菜式和是否营业建议到店或电话确认。\n\n两家都在春熙路步行街周边，到店前可电话确认当天午市是否营业、是否需要等位。[4][3]",
+      "links": [
+        {
+          "title": "查看依据 4：陶德砂锅(太古里店) · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0JGJDXEYC&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 3：骆老妈蹄花总店·正宗川菜(香槟广场店) · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0K69DJVHG&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 4：陶德砂锅(太古里店) · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0JGJDXEYC&src=manxing&callnative=0"
+        },
+        {
+          "title": "查看依据 3：骆老妈蹄花总店·正宗川菜(香槟广场店) · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0K69DJVHG&src=manxing&callnative=0"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在查找合适餐厅",
+        "找到 25 个符合条件的地点",
+        "正在整理与你的问题相关的答案",
+        "正在核对价格、规则或关键条件"
+      ],
+      "suppliers": [
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "food",
+        "required_topics": [
+          "recommendations"
+        ],
+        "initial_providers": [
+          "meituan"
+        ],
+        "secondary_provider": "flyai",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "gaps": [],
+      "blocks": [
+        {
+          "type": "places",
+          "places": [
+            "陶德砂锅(太古里店)"
+          ]
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "meituan"
+        }
+      ],
+      "usage": {
+        "input_tokens": 14105,
+        "output_tokens": 1177,
+        "cache_hit_tokens": 8576,
+        "model_calls": 5,
+        "tool_calls": 3,
+        "provider_calls": 3,
+        "web_calls": 0,
+        "supplier_calls": 1
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 830,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2308,
+            "completion_tokens": 149,
+            "total_tokens": 2457,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 772
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "discover",
+          "scope": "nearby",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": "春熙路",
+          "kinds": [
+            "restaurant"
+          ],
+          "requested_count": 1,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "成都",
+            "text": "春熙路"
+          },
+          "status": "ok",
+          "milliseconds": 228
+        },
+        {
+          "role": "place_resolver",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 534,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1158,
+            "completion_tokens": 12,
+            "total_tokens": 1170,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 134
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "成都",
+            "provider_id": "B001C8RQLM"
+          },
+          "status": "ok",
+          "milliseconds": 120
+        },
+        {
+          "tool": "supplier_meituan",
+          "input": {
+            "city": "成都",
+            "scope": "nearby",
+            "topics": [
+              "春熙路附近川菜馆推荐"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 11032
+        },
+        {
+          "role": "research_editor",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 1002,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1944,
+            "completion_tokens": 5,
+            "total_tokens": 1949,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 1560
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 2277,
+          "first_token_ms": 113,
+          "usage": {
+            "prompt_tokens": 5993,
+            "completion_tokens": 386,
+            "total_tokens": 6379,
+            "prompt_tokens_details": {
+              "cached_tokens": 3584
+            },
+            "prompt_cache_hit_tokens": 3584,
+            "prompt_cache_miss_tokens": 2409
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher_review",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 2526,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2702,
+            "completion_tokens": 625,
+            "total_tokens": 3327,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 654
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B0JGJDXEYC&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B0JGJDXEYC/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        },
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B0K69DJVHG&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B0K69DJVHG/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        }
+      ],
+      "clicked": {
+        "href": "https://uri.amap.com/poidetail?poiid=B0JGJDXEYC&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B0JGJDXEYC/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截"
+      }
+    }
+  ],
+  "V01": [
+    {
+      "case": "V01",
+      "question": "12月1日想去上海博物馆人民广场馆看中国古代青铜器常设展，应该去这个馆还是东馆？",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "上海之旅",
+      "text": "上海博物馆东馆可看你问的展览，但要换一个开放日。人民广场馆在大展期间不再展出其他展览，中国古代青铜器常设展需前往东馆参观。[2]\n\n2026-12-01（周二）按馆方常规安排闭馆。[3]",
+      "links": [
+        {
+          "title": "查看依据 2：上海博物馆人民广场馆 · 人民广场馆参观服务",
+          "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west"
+        },
+        {
+          "title": "查看依据 3：上海博物馆东馆 · 东馆参观服务",
+          "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在核对门店与景点资料",
+        "正在核对门店与景点资料",
+        "正在核对具体场馆的开放与展览",
+        "正在读取官网相关栏目",
+        "已读 1 篇地点原文",
+        "正在读取官网相关栏目"
+      ],
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "error",
+          "code": "rate_limited",
+          "requests": 1
+        },
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "attraction",
+        "required_topics": [
+          "opening",
+          "itinerary"
+        ],
+        "initial_providers": [
+          "flyai"
+        ],
+        "secondary_provider": "meituan",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": "meituan",
+          "reason": "missing_applicable_content",
+          "topics": [
+            "itinerary"
+          ],
+          "status": "queried",
+          "added_claims": 6
+        }
+      },
+      "gaps": [
+        {
+          "topic": "itinerary",
+          "kind": "content",
+          "reason": "no_applicable_material"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "meituan"
+        }
+      ],
+      "usage": {
+        "input_tokens": 4005,
+        "output_tokens": 369,
+        "cache_hit_tokens": 1920,
+        "model_calls": 3,
+        "tool_calls": 8,
+        "provider_calls": 1,
+        "web_calls": 5,
+        "supplier_calls": 2
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 1294,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2046,
+            "completion_tokens": 247,
+            "total_tokens": 2293,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 510
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "place",
+          "scope": "city",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": "上海博物馆人民广场馆",
+          "kinds": [
+            "visit"
+          ],
+          "requested_count": null,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "上海",
+            "text": "上海博物馆人民广场馆"
+          },
+          "status": "ok",
+          "milliseconds": 192
+        },
+        {
+          "tool": "supplier_flyai",
+          "input": {
+            "city": "上海",
+            "scope": "place",
+            "topics": [
+              "中国古代青铜器常设展所在馆（人民广场馆还是东馆）",
+              "上海博物馆人民广场馆与东馆的展陈分工",
+              "2026年12月1日参观该展的可行性"
+            ]
+          },
+          "status": "unavailable",
+          "milliseconds": 5
+        },
+        {
+          "tool": "supplier_meituan",
+          "input": {
+            "city": "上海",
+            "scope": "place",
+            "topics": [
+              "itinerary"
+            ]
+          },
+          "status": "ok",
+          "milliseconds": 15248
+        },
+        {
+          "role": "research_editor",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 878,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 794,
+            "completion_tokens": 78,
+            "total_tokens": 872,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 538
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "coverage_review",
+          "action": "search",
+          "reason": "2026年12月1日是周二，需核实人民广场馆当天是否开放及中国古代青铜器常设展是否在该馆展出",
+          "query": "上海博物馆人民广场馆 周二 开放 青铜器常设展"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "ok",
+          "milliseconds": 373
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "search",
+          "query": "上海 上海博物馆人民广场馆 上海博物馆人民广场馆 周二 开放 青铜器常设展 官网",
+          "status": "ok",
+          "count_returned": 5,
+          "truncated": null
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "www.shanghaimuseum.net"
+          },
+          "status": "ok",
+          "milliseconds": 440
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "www.shanghaimuseum.net"
+          },
+          "status": "ok",
+          "milliseconds": 433
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "www.shanghaimuseum.net"
+          },
+          "status": "ok",
+          "milliseconds": 540
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "official_page",
+          "status": "read",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "entity": "上海博物馆东馆"
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "official_page",
+          "status": "read",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00004625",
+          "entity": "上海博物馆东馆"
+        },
+        {
+          "tool": "research_web",
+          "input": {
+            "host": "api.deepseek.com"
+          },
+          "status": "unavailable",
+          "milliseconds": 3152
+        },
+        {
+          "phase": "web_evidence",
+          "operation": "official_page",
+          "status": "unavailable",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/frontend/pg/display/index",
+          "entity": "上海博物馆东馆"
+        },
+        {
+          "role": "venue_choice",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 1082,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1165,
+            "completion_tokens": 44,
+            "total_tokens": 1209,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1037
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+          "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+          "title": "上海博物馆"
+        },
+        {
+          "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "title": "上海博物馆"
+        }
+      ],
+      "clicked": {
+        "href": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "destination": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+        "title": "上海博物馆"
+      }
+    }
+  ]
+}

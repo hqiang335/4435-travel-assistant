@@ -40,10 +40,10 @@ test('HTTP boundary rejects cross-origin and rate-limits before additional model
 test('cancelling the response stream aborts in-flight provider/model work',async()=>{
  const trip=createTrip({city:'成都',startDate:'2026-11-14',endDate:'2026-11-14'});
  const body={question:'推荐附近的茶馆',trip,day:1,scope:{type:'day',day:1},memory:{revision:0,items:[],summary:[],history:[]}};
- let modelSignal;const options={modelFetch:async(url,{signal})=>{modelSignal=signal;return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));}};
+ const started=Promise.withResolvers();let modelSignal;const options={modelFetch:async(url,{signal})=>{modelSignal=signal;started.resolve();return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));}};
  const request=new Request('http://localhost/api/assistant',{method:'POST',headers:{Accept:'application/x-ndjson','CF-Connecting-IP':'stream-cancel-test'},body:JSON.stringify(body)});
  const response=await handleTravelAssistantRequest(request,{DEEPSEEK_API_KEY:'unit-key'},options),reader=response.body.getReader();
- await reader.read();assert.ok(modelSignal);await reader.cancel();assert.equal(modelSignal.aborted,true);
+ await reader.read();await started.promise;assert.ok(modelSignal);await reader.cancel();assert.equal(modelSignal.aborted,true);
 });
 for(const stream of [false,true])test('review diagnostics expose only approved fields in '+(stream?'NDJSON':'JSON')+' failures',async()=>{
  const trip=createTrip({city:'成都',startDate:'2026-11-14',endDate:'2026-11-14'}),secret='unit-private-completion';

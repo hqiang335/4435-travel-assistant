@@ -1,0 +1,770 @@
+[
+  {
+    "case": "O02",
+    "sent": "2026-11-29T06:57:22.577Z",
+    "settled": "2026-11-29T06:59:30.376Z",
+    "elapsed_ms": 127271,
+    "task": {
+      "response_focus": "other",
+      "walk": null,
+      "spending": null,
+      "admission_group": null,
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "上海",
+      "answer_kind": "brief",
+      "topics": [
+        "随身小包行李清单",
+        "半天正式会议着装",
+        "步行日装备",
+        "12到20度阵雨天气穿搭",
+        "可舍弃物品"
+      ],
+      "requested_count": null,
+      "intent": "draft",
+      "day": 1,
+      "anchor": null,
+      "kinds": [],
+      "scope": "city",
+      "keyword": "",
+      "budget": null,
+      "exclude_terms": [],
+      "change_choices": false,
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "operation": "reorder",
+      "target": null,
+      "new_place": null,
+      "first_stop": null,
+      "minutes": null,
+      "clarification": null,
+      "resolved_question": "只有一个随身小包，行程包含半天正式会议和另一天较多步行，天气12到20度、可能有阵雨，最多推荐五样值得装的东西，并说明可以舍弃什么。"
+    },
+    "evidence": {
+      "version": "research-evidence/1.4.0",
+      "claims": 112,
+      "gaps": [
+        {
+          "topic": "itinerary",
+          "kind": "content",
+          "reason": "no_applicable_material",
+          "claim_ids": []
+        }
+      ],
+      "excluded_count": 0
+    },
+    "research": {
+      "sources": [
+        {
+          "id": "web-mx1hnx7a-cc78e-1",
+          "label": "明天要下点“开水”了？",
+          "provider": "Shobserver",
+          "url": "https://export.shobserver.com/sgh/detail?id=1748284",
+          "published_at": "2026-05-10T16:00:00+00:00",
+          "checked_at": "2026-11-29T06:59:23.351Z",
+          "retrieval_kind": "read_content",
+          "publisher_type": "unverified",
+          "publisher_verified": false,
+          "source_kind": "web_passage",
+          "verification_status": "unverified",
+          "entity_name": "上海"
+        }
+      ],
+      "research_reason": "content_gap",
+      "errors": []
+    },
+    "writer": {
+      "role": "researcher",
+      "requested_model": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "model_calls": 2,
+      "composition_calls": 1,
+      "draft_cache_hit": false,
+      "syntax_repaired": false,
+      "usage": {
+        "prompt_tokens": 4982,
+        "completion_tokens": 468,
+        "total_tokens": 5450,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 2806
+      },
+      "milliseconds": 6760,
+      "composition_milliseconds": 4489,
+      "review": {
+        "version": "answer-evidence-review/2.0.0",
+        "needed": true,
+        "reasons": [
+          "venue_attribution",
+          "missing_citations"
+        ],
+        "model_calls": 1,
+        "milliseconds": 695,
+        "reviewed_paragraphs": 4,
+        "total_paragraphs": 4,
+        "edited_paragraphs": 0,
+        "syntax_repaired": false,
+        "contact_corrections": 0,
+        "validation_failures": [],
+        "usage": {
+          "prompt_tokens": 2732,
+          "completion_tokens": 47,
+          "total_tokens": 2779,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 1836
+        }
+      },
+      "official_checks": [],
+      "material_selection": {
+        "total": 95,
+        "selected": 0,
+        "irrelevant": 60,
+        "expired": 0
+      },
+      "skill_version": "travel-skills/1.12.0",
+      "calls": [
+        {
+          "role": "researcher",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "model_calls": 2,
+          "composition_calls": 1,
+          "draft_cache_hit": false,
+          "syntax_repaired": false,
+          "usage": {
+            "prompt_tokens": 4982,
+            "completion_tokens": 468,
+            "total_tokens": 5450,
+            "prompt_tokens_details": {
+              "cached_tokens": 2176
+            },
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 2806
+          },
+          "milliseconds": 6760,
+          "composition_milliseconds": 4489,
+          "review": {
+            "version": "answer-evidence-review/2.0.0",
+            "needed": true,
+            "reasons": [
+              "venue_attribution",
+              "missing_citations"
+            ],
+            "model_calls": 1,
+            "milliseconds": 695,
+            "reviewed_paragraphs": 4,
+            "total_paragraphs": 4,
+            "edited_paragraphs": 0,
+            "syntax_repaired": false,
+            "contact_corrections": 0,
+            "validation_failures": [],
+            "usage": {
+              "prompt_tokens": 2732,
+              "completion_tokens": 47,
+              "total_tokens": 2779,
+              "prompt_tokens_details": {
+                "cached_tokens": 896
+              },
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 1836
+            }
+          },
+          "official_checks": [],
+          "material_selection": {
+            "total": 95,
+            "selected": 0,
+            "irrelevant": 60,
+            "expired": 0
+          },
+          "skill_version": "travel-skills/1.12.0"
+        }
+      ]
+    },
+    "phases": [
+      {
+        "phase": "base_evidence",
+        "start_ms": 1,
+        "milliseconds": 311,
+        "status": "ok"
+      },
+      {
+        "phase": "primary_suppliers",
+        "start_ms": 2,
+        "milliseconds": 8300,
+        "status": "ok",
+        "providers": [
+          "flyai"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 8303,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "complementary_supplier",
+        "start_ms": 8305,
+        "milliseconds": 110009,
+        "status": "ok",
+        "provider": "meituan",
+        "reason": "missing_applicable_content"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 118314,
+        "milliseconds": 3,
+        "status": "ok"
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 118743,
+        "milliseconds": 386,
+        "status": "ok",
+        "reason": "content_gap",
+        "topics": [
+          "itinerary"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 119131,
+        "milliseconds": 5,
+        "status": "ok"
+      },
+      {
+        "phase": "candidate_binding",
+        "start_ms": 119136,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 119136,
+        "milliseconds": 3,
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 119140,
+        "milliseconds": 6761,
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "id": "poi-B00155FXB3",
+        "label": "外滩 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00155FXB3&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B00155MF55",
+        "label": "上海豫园 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00155MF55&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B00150F6D6",
+        "label": "东方明珠广播电视塔 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00150F6D6&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B00156NVZG",
+        "label": "上海自然博物馆 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00156NVZG&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B0GKOS77AU",
+        "label": "上海四行仓库抗战纪念馆 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B0GKOS77AU&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "poi-B00155FHOA",
+        "label": "上海城隍庙 · 高德地图",
+        "url": "https://uri.amap.com/poidetail?poiid=B00155FHOA&src=manxing&callnative=0",
+        "kind": "platform_fields"
+      },
+      {
+        "id": "web-mx1hnx7a-cc78e-1",
+        "label": "明天要下点“开水”了？",
+        "url": "https://export.shobserver.com/sgh/detail?id=1748284",
+        "kind": "web_passage"
+      }
+    ],
+    "question": "只有一个随身小包，还要参加半天正式会议，另外一天走路会多。已知预报12到20度、可能有阵雨。最多给我五样值得装的东西，可以舍弃什么？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "上海之旅",
+    "text": "上午　1. 轻薄可折叠的防水外套或带帽防风衣：白天走路挡风、挡阵雨，进会场脱掉也不占手里；天冷时当外层。\n\n午间　在上午的游览点附近吃饭、坐一会儿，再去下午那一站。\n\n下午　4. 一双走路不累的平底鞋或备用薄袜：下雨天鞋袜容易湿，走多的那天这比多带一件衣服更影响体验；鞋直接穿在脚上，包里只放薄袜。\n\n晚上可选　3. 折叠伞：阵雨最稳的兜底，比雨衣好在会议前后都能用；如果外套本身防水且带帽，两件选一件即可。",
+    "links": [],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在查找合适地点",
+      "已找到 25 个同城候选",
+      "正在查找合适地点",
+      "正在查找相关游玩资料",
+      "已读 1 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "suppliers": [
+      {
+        "provider": "flyai",
+        "tool": "consult",
+        "item_count": 0,
+        "status": "ok",
+        "requests": 1
+      },
+      {
+        "provider": "meituan",
+        "tool": "consult",
+        "item_count": 0,
+        "status": "error",
+        "code": "timeout",
+        "requests": 1
+      }
+    ],
+    "routing": {
+      "version": "supplier-routing/2.1.1",
+      "strategy": "domain",
+      "domain": "attraction",
+      "required_topics": [
+        "itinerary"
+      ],
+      "initial_providers": [
+        "flyai"
+      ],
+      "secondary_provider": "meituan",
+      "available_providers": [
+        "meituan",
+        "flyai"
+      ],
+      "evidence_mode": "live",
+      "supplement": {
+        "provider": "meituan",
+        "reason": "missing_applicable_content",
+        "topics": [
+          "itinerary"
+        ],
+        "status": "queried",
+        "added_claims": 0
+      }
+    },
+    "gaps": [
+      {
+        "topic": "itinerary",
+        "kind": "content",
+        "reason": "no_applicable_material"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "provider": "flyai"
+      }
+    ],
+    "usage": {
+      "input_tokens": 13013,
+      "output_tokens": 768,
+      "cache_hit_tokens": 6016,
+      "model_calls": 6,
+      "tool_calls": 3,
+      "provider_calls": 1,
+      "web_calls": 1,
+      "supplier_calls": 2
+    },
+    "route": "research:itinerary_draft",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 1365,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2920,
+          "completion_tokens": 222,
+          "total_tokens": 3142,
+          "prompt_tokens_details": {
+            "cached_tokens": 2432
+          },
+          "prompt_cache_hit_tokens": 2432,
+          "prompt_cache_miss_tokens": 488
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "draft",
+        "scope": "city",
+        "origin": null,
+        "destination": null,
+        "mode": "walking",
+        "anchor": null,
+        "kinds": [],
+        "requested_count": null,
+        "single_adult_admission": false
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/place/text",
+        "params": {
+          "city_limit": "true",
+          "keywords": "景点",
+          "page_num": "1",
+          "page_size": "25",
+          "region": "上海",
+          "show_fields": "business,children,indoor,navi,photos",
+          "types": "110000|140000"
+        },
+        "attempt": 1
+      },
+      {
+        "stage": "map_read",
+        "state": "upstream_result",
+        "path": "/v5/place/text",
+        "params": {
+          "city_limit": "true",
+          "keywords": "景点",
+          "page_num": "1",
+          "page_size": "25",
+          "region": "上海",
+          "show_fields": "business,children,indoor,navi,photos",
+          "types": "110000|140000"
+        },
+        "attempt": 1,
+        "infocode": "10000"
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "上海",
+          "scope": "city",
+          "topics": [
+            "随身小包行李清单",
+            "半天正式会议着装",
+            "步行日装备",
+            "12到20度阵雨天气穿搭",
+            "可舍弃物品",
+            "itinerary"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 8300
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "上海",
+          "scope": "city",
+          "topics": [
+            "itinerary"
+          ]
+        },
+        "status": "unavailable",
+        "milliseconds": 110009
+      },
+      {
+        "phase": "complementary_supplier",
+        "start_ms": 8305,
+        "milliseconds": 110009,
+        "status": "ok",
+        "provider": "meituan",
+        "reason": "missing_applicable_content"
+      },
+      {
+        "role": "research_editor",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 426,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1371,
+          "completion_tokens": 5,
+          "total_tokens": 1376,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 859
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 348
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "上海 上海 只有一个随身小包，还要参加半天正式会议，另外一天走路会多。已知预报12到20度、可能有阵雨。最多给我五样值得装的东西，可以舍弃什么？",
+        "status": "ok",
+        "count_returned": 5
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 4486,
+        "first_token_ms": 97,
+        "usage": {
+          "prompt_tokens": 4982,
+          "completion_tokens": 468,
+          "total_tokens": 5450,
+          "prompt_tokens_details": {
+            "cached_tokens": 2176
+          },
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 2806
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 693,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2732,
+          "completion_tokens": 47,
+          "total_tokens": 2779,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 1836
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "itinerary_layout",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 617,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 210,
+          "completion_tokens": 5,
+          "total_tokens": 215,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 210
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "itinerary_outline",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.12.0",
+        "milliseconds": 956,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 798,
+          "completion_tokens": 21,
+          "total_tokens": 819,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 798
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "itinerary_selected_rows",
+        "available": 11,
+        "offered": {
+          "morning": 2,
+          "lunch": null,
+          "afternoon": 5,
+          "evening": 4
+        },
+        "periods": [
+          "上午",
+          "下午",
+          "晚上可选"
+        ]
+      },
+      {
+        "stage": "itinerary_outline",
+        "places": []
+      }
+    ],
+    "error": null,
+    "ui_map": [],
+    "destinations": [
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00155FXB3&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00155FXB3/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:59:31.989Z",
+        "visible_head": "亲，滑动下方滑块，我们马上回来哦\n\n点我反馈 >\n\n© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 71,
+        "omitted_chars": 0,
+        "viewport_image": "O02-1-link-1.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00155MF55&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00155MF55/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:59:32.827Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "O02-1-link-2.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00150F6D6&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00150F6D6/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:59:33.396Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "O02-1-link-3.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00156NVZG&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00156NVZG/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:59:34.000Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "O02-1-link-4.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B0GKOS77AU&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B0GKOS77AU/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:59:34.697Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "O02-1-link-5.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://uri.amap.com/poidetail?poiid=B00155FHOA&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B00155FHOA/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截",
+        "captured_at": "2026-11-29T06:59:35.330Z",
+        "visible_head": "© 1999-2026 Alibaba.com. All rights reserved.",
+        "visible_tail": "",
+        "visible_length": 45,
+        "omitted_chars": 0,
+        "viewport_image": "O02-1-link-6.jpg"
+      },
+      {
+        "origin": "sources",
+        "href": "https://export.shobserver.com/sgh/detail?id=1748284",
+        "destination": "https://export.shobserver.com/sgh/detail?id=1748284",
+        "title": "明天要下点“开水”了？_上观新闻",
+        "captured_at": "2026-11-29T06:59:36.586Z",
+        "visible_head": "2026-11-29星期日 \n查看新版>> 登录 注册\n首页\n视频\n国际\n政情\n经济\n文化\n副刊\n民生\n区情\n评论\n思想\n深度\n科创\n教卫\n体育\n社会\n长三角\n要闻\n国内\n天下\n视觉\n文学报\n品牌\n新民汇\n世赛\n党建\n专题\n直播\n上观号\n电子报\n我的位置： 上观号 > > 文章详情\n明天要下点“开水”了？\n转自： 2026-05-11 22:08:08\n\n今日天气\n\n申城今天晴到多云，蓝天白云很出片，早晨全市最低气温就不低，普遍在15~20℃之间。\n\n吹的是4~5级的东南风，沿江沿海地区升温相对慢一些，西部郊区升温却是一点不含糊，全市最高气温普遍在26~31℃之间。户外体感又热又晒。\n\n明日天气\n\n今天半夜到明天早晨沿江沿海地区有雾，早间出行注意安全。明天白天多云到阴为主，局部地区有短时小雨。\n\n气温依旧高位运行，全天在20~31℃之间。昼夜温差超10℃，注意及时调整着装。东南风3~4级，沿江沿海地区4~5级。\n\n相对湿度90%~35%，火险等级气象指数：4级，易燃。\n\n天气趋势\n\n周三延续晴好天气，预计最高气温仍可达31℃。14~19日将有持续的东南大风影响，最高气温下滑至27~29℃之间，最低气温则稳定在20~21℃。\n\n虽然东南风作用下，较难出现高温，但是本周气温整体上了一个台阶，入夏的可能性又增加了。\n\n记者 / 邵林峰 瞿煌俊\n\n编辑 / 宗哲麟\n\n图片 / 邵林峰 瞿煌俊\n\n资料 / 上海天气发布\n\n转载请注明来自上海黄浦官方微信\n\nJOIN US ",
+        "visible_tail": "",
+        "visible_length": 641,
+        "omitted_chars": 0,
+        "viewport_image": "O02-1-link-7.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [],
+    "visible_link_groups": [
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00155FXB3&src=manxing&callnative=0",
+        "title": "[1] 外滩 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00155MF55&src=manxing&callnative=0",
+        "title": "[2] 上海豫园 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00150F6D6&src=manxing&callnative=0",
+        "title": "[3] 东方明珠广播电视塔 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00156NVZG&src=manxing&callnative=0",
+        "title": "[4] 上海自然博物馆 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B0GKOS77AU&src=manxing&callnative=0",
+        "title": "[5] 上海四行仓库抗战纪念馆 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://uri.amap.com/poidetail?poiid=B00155FHOA&src=manxing&callnative=0",
+        "title": "[6] 上海城隍庙 · 高德地图",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "https://export.shobserver.com/sgh/detail?id=1748284",
+        "title": "[7] 明天要下点“开水”了？",
+        "origin": "sources",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "sources",
+      "href": "https://uri.amap.com/poidetail?poiid=B00155FXB3&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B00155FXB3/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截",
+      "captured_at": "2026-11-29T06:59:31.989Z",
+      "visible_head": "亲，滑动下方滑块，我们马上回来哦\n\n点我反馈 >\n\n© 1999-2026 Alibaba.com. All rights reserved.",
+      "visible_tail": "",
+      "visible_length": 71,
+      "omitted_chars": 0,
+      "viewport_image": "O02-1-link-1.jpg"
+    }
+  }
+]

@@ -1,0 +1,214 @@
+[
+  {
+    "case": "holdout2",
+    "question": "12月1日只进公园和想看祈年殿，买的票有什么区别、各多少钱？",
+    "date": "2026-12-01",
+    "scope": "天坛公园",
+    "text": "",
+    "links": [],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 3 篇地点原文",
+      "正在整理与你的问题相关的答案"
+    ],
+    "usage": {
+      "input_tokens": 76117,
+      "output_tokens": 897,
+      "cache_hit_tokens": 3456,
+      "model_calls": 3,
+      "tool_calls": 5,
+      "provider_calls": 0,
+      "web_calls": 5,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "天坛公园 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_1053903287.html",
+        "entity": "天坛公园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 17
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://touch.piao.qunar.com/touch/detail_1053903287.html",
+        "status": "ok",
+        "body_chars": 2121,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_1053903287.html",
+        "entity": "天坛公园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 9
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail_1053903287.html",
+        "entity": "天坛公园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 14
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "天坛公园 公园门票 祈年殿 票种 价格 实名预约 参观须知 指定日期 实名预约 参观须知 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://tw.trip.com/moments/detail/beijing-1-149952944/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://jp.trip.com/moments/detail/beijing-1-150811116/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://jp.trip.com/moments/poi-double-ring-wanshou-pavilion-13853732/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.sina.cn/gc/article/nizyzmp9126945.html",
+        "entity": "天坛公园",
+        "action": "discard",
+        "reason": "different_product",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "天坛公园 公园门票 祈年殿 票种 价格 参观门票 免费 收费标准",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://tw.trip.com/moments/detail/beijing-1-149952944/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://jp.trip.com/moments/detail/beijing-1-150811116/",
+        "action": "discard",
+        "reason": "user_generated"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.kkday.com/zh-cn/product/270901?srsltid=AfmBOoqruzcwuS0AoKf8mDuLhc3ujauXPrZZVYb1p9qByDChAglX_frX",
+        "entity": "天坛公园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 5
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://s.visitbeijing.com.cn/index.php/attraction/101409",
+        "status": "ok",
+        "body_chars": 6333,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://s.visitbeijing.com.cn/index.php/attraction/101409",
+        "entity": "天坛公园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 4
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://korean.beijing.gov.cn/specials/strollthroughbeijing/ajourneyalongthecentralaxis/202611/t20261116_4948015.html",
+        "entity": "天坛公园",
+        "action": "discard",
+        "reason": "entity_unbound",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_calendar",
+        "url": "https://touch.piao.qunar.com/touch/detail_1053903287.html",
+        "entity": "天坛公园",
+        "status": "browser_unavailable",
+        "received_rows": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_context",
+        "url": "https://s.visitbeijing.com.cn/index.php/attraction/101409",
+        "reason": "attributed_price_notice",
+        "status": "ok"
+      }
+    ],
+    "error": "WRITER_TRANSPORT",
+    "destinations": []
+  }
+]

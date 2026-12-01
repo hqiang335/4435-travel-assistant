@@ -1,0 +1,94 @@
+{
+  "group": "joint",
+  "checked_at": "2026-11-30T15:27:40.050Z",
+  "preference_modes": [
+    {
+      "q": "请把第1天改成熊猫基地、草堂、宽窄巷子的顺序，草堂停留90分钟。草堂之后新增午饭，吃野屋呱煮·野趣川菜（杜甫草堂店），留60分钟，每餐人均上限120元。三处景点都保留，其他停留不改，一次给我预览。",
+      "mode": "answer",
+      "operations": 1
+    }
+  ],
+  "model": "deepseek-flash",
+  "map": "synthetic, zero external calls",
+  "suppliers": "synthetic professional responses",
+  "turns": [
+    {
+      "question": "请把第1天改成熊猫基地、草堂、宽窄巷子的顺序，草堂停留90分钟。草堂之后新增午饭，吃野屋呱煮·野趣川菜（杜甫草堂店），留60分钟，每餐人均上限120元。三处景点都保留，其他停留不改，一次给我预览。",
+      "elapsed_ms": 4634,
+      "answer": "第 1 天的调整已核算。你可以继续改其中一站，或接受下面的方案。",
+      "tools": [
+        {
+          "tool": "read_trip",
+          "step": 1,
+          "status": "ok"
+        },
+        {
+          "tool": "find_place",
+          "step": 1,
+          "status": "ok"
+        },
+        {
+          "tool": "preview_changes",
+          "step": 2,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 14,
+      "blocks": [
+        "proposal"
+      ],
+      "state": "preview",
+      "review": [],
+      "candidates": [],
+      "proposed": [
+        {
+          "id": "panda",
+          "place": "成都大熊猫繁育研究基地",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "id": "cottage",
+          "place": "成都杜甫草堂博物馆",
+          "day": 1,
+          "minutes": 90
+        },
+        {
+          "id": "local-yewu-lunch",
+          "place": "野屋呱煮·野趣川菜(杜甫草堂店)",
+          "day": 1,
+          "minutes": 60
+        },
+        {
+          "id": "lanes",
+          "place": "宽窄巷子景区",
+          "day": 1,
+          "minutes": 60
+        }
+      ]
+    }
+  ],
+  "readback": {
+    "before": [
+      "cottage",
+      "panda",
+      "lanes"
+    ],
+    "after": [
+      "panda",
+      "cottage",
+      "local-yewu-lunch",
+      "lanes"
+    ],
+    "initial": 1,
+    "saved": 2,
+    "minutes": [
+      60,
+      90,
+      60,
+      60
+    ]
+  },
+  "passed": true
+}

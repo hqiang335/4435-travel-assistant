@@ -10,11 +10,20 @@ export async function checkDialog({scenario}) {
     click('[data-action="new"]');await wait(()=>document.querySelector('#new-trip-form'));
     if(scenario==='expanded')click('.trip-time-settings summary');
   }else{
-    click('[data-action="reset"]');
-    if(scenario!=='notice'){
-      click('[data-action="confirm-reset"]');await wait(()=>!document.querySelector('#modal').open&&!document.querySelector('.trip-welcome'));
+    const {createTrip,placeReference}=await import('/demo/trip.js');
+    const {writeSavedTrip,LIBRARY_KEY}=await import('/demo/trip-store.js');
+    const trip=createTrip({city:'成都',startDate:'2026-12-01',endDate:'2026-12-01'});
+    const place=placeReference({provider_id:'B001C7X8QA',name:'人民公园'},'成都');
+    trip.place_refs[place.id]=place;trip.activities=[{id:'park-visit',place:place.id,day:1,duration:60}];
+    writeSavedTrip(localStorage,trip,null);
+    window.dispatchEvent(new StorageEvent('storage',{key:LIBRARY_KEY,newValue:localStorage.getItem(LIBRARY_KEY)}));
+    await wait(()=>document.querySelector('.app-shell'));
+    if(scenario==='notice'){
+      click('[data-action="trips"]');click('[data-remove-trip]');
+    }else{
+      click('.bottom-nav [data-id="plan"]');
       if(scenario==='time'){click('.bottom-nav [data-id="plan"]');await wait(()=>document.querySelector('[data-action="edit-time"]'));click('[data-action="edit-time"]');}
-      if(scenario==='expense'){click('[data-action="detail"]');await wait(()=>document.querySelector('#modal [data-action="expense"]'));click('#modal [data-action="expense"]');}
+      if(scenario==='expense'){click('.bottom-nav [data-id="cost"]');click('[data-action="expense"]');}
       if(scenario==='more')click('[data-action="more"]');
     }
   }

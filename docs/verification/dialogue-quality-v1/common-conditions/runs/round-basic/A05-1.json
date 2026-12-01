@@ -1,0 +1,360 @@
+{
+  "case": "A05",
+  "sent": "2026-11-28T14:40:29.599Z",
+  "settled": "2026-11-28T14:40:42.788Z",
+  "elapsed_ms": 12667,
+  "task": {
+    "walk": null,
+    "spending": null,
+    "admission_group": null,
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "成都",
+    "answer_kind": "recommendations",
+    "topics": [],
+    "requested_count": 1,
+    "intent": "discover",
+    "day": 1,
+    "anchor": "春熙路",
+    "kinds": [
+      "restaurant"
+    ],
+    "scope": "nearby",
+    "keyword": "川菜",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "中午想在成都春熙路附近吃川菜，推荐一家就好。"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 109,
+    "gaps": [],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0ipbku-9g3qh-1",
+        "label": "慕名而來的。。。確實好吃！！\\|Trip.com Chengdu travel guide",
+        "provider": "Trip.com Indonesia",
+        "url": "https://id.trip.com/moments/detail/chengdu-104-145076450",
+        "published_at": "2026-05-02T16:00:00+00:00",
+        "checked_at": "2026-11-28T14:40:41.996Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "春熙路"
+      },
+      {
+        "id": "web-mx0ipbku-9g3qh-2",
+        "label": "锦庐厚味香辣菜",
+        "provider": "百度百科",
+        "url": "https://baike.baidu.com/item/%E9%94%A6%E5%BA%90%E5%8E%9A%E5%91%B3%E9%A6%99%E8%BE%A3%E8%8F%9C/14240410?bst=1792989540.af754dc7a8df2b5b",
+        "published_at": "2026-07-28T16:00:00+00:00",
+        "checked_at": "2026-11-28T14:40:41.997Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "春熙路"
+      },
+      {
+        "id": "web-mx0ipbku-9g3qh-3",
+        "label": "饕林餐厅(春熙路店)",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/food/chengdu104/16580692.html#comment",
+        "published_at": null,
+        "checked_at": "2026-11-28T14:40:41.999Z",
+        "retrieval_kind": "read_content",
+        "publisher_type": "unverified",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "verification_status": "unverified",
+        "entity_name": "春熙路"
+      }
+    ],
+    "research_reason": "traveller_question_gap",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "presentation": "dining_choice",
+    "model_calls": 1,
+    "composition_calls": 1,
+    "calls": [
+      {
+        "role": "researcher",
+        "presentation": "dining_choice",
+        "model_calls": 1,
+        "composition_calls": 1
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 2,
+      "status": "ok"
+    },
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 0,
+      "milliseconds": 9786,
+      "status": "ok",
+      "providers": [
+        "meituan"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 9787,
+      "milliseconds": 2,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 10810,
+      "milliseconds": 305,
+      "status": "ok",
+      "reason": "traveller_question_gap",
+      "topics": [
+        "recommendations"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 11116,
+      "milliseconds": 6,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 11122,
+      "milliseconds": 534,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "record-meituan-1l0ind7",
+      "label": "美团生成资料",
+      "url": null,
+      "kind": "supplier_record"
+    },
+    {
+      "id": "web-mx0ipbku-9g3qh-1",
+      "label": "慕名而來的。。。確實好吃！！\\|Trip.com Chengdu travel guide",
+      "url": "https://id.trip.com/moments/detail/chengdu-104-145076450",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ipbku-9g3qh-2",
+      "label": "锦庐厚味香辣菜",
+      "url": "https://baike.baidu.com/item/%E9%94%A6%E5%BA%90%E5%8E%9A%E5%91%B3%E9%A6%99%E8%BE%A3%E8%8F%9C/14240410?bst=1792989540.af754dc7a8df2b5b",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0ipbku-9g3qh-3",
+      "label": "饕林餐厅(春熙路店)",
+      "url": "https://you.ctrip.com/food/chengdu104/16580692.html#comment",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "中午想在成都春熙路附近吃川菜，推荐一家就好。",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "成都之旅",
+  "text": "推荐餐厅位置。[1]\n\n主打匠心川菜。[1]",
+  "links": [],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在查找合适餐厅",
+    "正在查找相关游玩资料",
+    "已读 3 篇地点原文"
+  ],
+  "suppliers": [
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "food",
+    "required_topics": [
+      "recommendations"
+    ],
+    "initial_providers": [
+      "meituan"
+    ],
+    "secondary_provider": "flyai",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": null,
+      "reason": "no_complementary_content_gap",
+      "topics": [],
+      "status": "not_needed"
+    }
+  },
+  "gaps": [],
+  "blocks": [
+    {
+      "type": "supplier_advice",
+      "provider": "meituan"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3632,
+    "output_tokens": 238,
+    "cache_hit_tokens": 2304,
+    "model_calls": 3,
+    "tool_calls": 3,
+    "provider_calls": 1,
+    "web_calls": 1,
+    "supplier_calls": 1
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 915,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2590,
+        "completion_tokens": 147,
+        "total_tokens": 2737,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 542
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "discover",
+      "scope": "nearby",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "春熙路",
+      "kinds": [
+        "restaurant"
+      ],
+      "requested_count": 1,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "resolve_places",
+      "input": {
+        "city": "成都",
+        "text": "春熙路"
+      },
+      "status": "unavailable",
+      "milliseconds": 93
+    },
+    {
+      "tool": "supplier_meituan",
+      "input": {
+        "city": "成都",
+        "scope": "nearby",
+        "topics": []
+      },
+      "status": "ok",
+      "milliseconds": 9785
+    },
+    {
+      "role": "research_editor",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 1019,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 69,
+        "total_tokens": 684,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 359
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "coverage_review",
+      "action": "search",
+      "reason": "材料仅描述特色川菜餐厅的环境、评分和设施，未提供餐厅具体名称或春熙路附近的位置信息，无法确认是否在旅客要求范围内",
+      "query": "春熙路 川菜 餐厅 推荐"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 294
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "成都 春熙路 春熙路 川菜 餐厅 推荐",
+      "status": "ok",
+      "count_returned": 5
+    },
+    {
+      "role": "dining_choice",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 532,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 427,
+        "completion_tokens": 22,
+        "total_tokens": 449,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 427
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": []
+}

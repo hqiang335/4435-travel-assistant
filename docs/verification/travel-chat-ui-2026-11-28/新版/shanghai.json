@@ -1,0 +1,281 @@
+[
+  {
+    "case": "shanghai",
+    "question": "12月3日去上海野生动物园，一个成人的日场门票多少钱？现在能订吗？请附来源。",
+    "date": "2026-12-03",
+    "scope": "上海野生动物园",
+    "text": "成人单日门票公布价为190元/人，该新票务方案自2026年3月1日起实行，适用于2026年12月3日；需注意这是公布价，尚未确认12月3日当天能否预订及当日实际售价/余位。[6][7]\n\n12月3日能否订到：现有资料未显示当天余票或可订状态，需在购票页选择该日期确认。[1]",
+    "links": [
+      {
+        "title": "查看依据 6：上海野生动物园",
+        "href": "https://www.swap-shendi.com/index.do?newsDetail=&id=5017"
+      },
+      {
+        "title": "查看依据 7：新闻列表",
+        "href": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=8fc657d1203e4e618a5f4c8c73ba43ab"
+      },
+      {
+        "title": "查看依据 1：[上海野生动物园-大门票]提前订大门票 官方自营",
+        "href": "https://traveldetail.fliggy.com/item.htm?id=544592246299&_projVer=2.0.9&_fli_webview=true&_use_stream=1&hybrid=true&_fli_online=true&disableNav=YES&titleBarHidden=2&pc=1"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在读取旅游平台的景点与票务页面",
+      "平台资料不足，正在补查场馆栏目与相关公告",
+      "已读 10 篇地点原文",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "usage": {
+      "input_tokens": 32613,
+      "output_tokens": 804,
+      "cache_hit_tokens": 3840,
+      "model_calls": 3,
+      "tool_calls": 6,
+      "provider_calls": 0,
+      "web_calls": 6,
+      "supplier_calls": 0
+    },
+    "route": "coordinator",
+    "trace": [
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "上海野生动物园 成人门票 预订 site:www.klook.cn/zh-CN/activity/",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "上海野生动物园 2026-12-03 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://traveldetail.fliggy.com/item.htm?id=544592246299&_projVer=2.0.9&_fli_webview=true&_use_stream=1&hybrid=true&_fli_online=true&disableNav=YES&titleBarHidden=2&pc=1",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 8
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=15477",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 8
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=15477",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 16
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=2261429611",
+        "status": "ok",
+        "body_chars": 718,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=2261429611",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://touch.piao.qunar.com/touch/detail.htm?id=15477",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 13
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "search",
+        "query": "上海野生动物园 成人日场门票 价格 日场 预订 余票 票价公示 官网",
+        "status": "ok",
+        "count_returned": 5,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": null,
+        "action": "discard",
+        "reason": "invalid_url"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://m.tuniu.com/menpiao/1740858",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 23
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.swap-shendi.com/index.do?newsDetail=&id=4821",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 11
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.swap-shendi.com/index.do?newsDetail=&id=5017",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 13
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=8fc657d1203e4e618a5f4c8c73ba43ab",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 22
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.klook.cn/zh-CN/activity/160797-one-day-tour-of-shanghai-wild-animal-park/",
+        "action": "discard",
+        "reason": "different_product"
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.klook.cn/zh-CN/activity/130477-shanghai-incredible-sports-block-tickets/",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 9
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://www.klook.cn/zh-CN/activity/29808-shanghai-wild-animal-park-ticket/",
+        "status": "ok",
+        "body_chars": 3177,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.klook.cn/zh-CN/activity/29808-shanghai-wild-animal-park-ticket/",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 2
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.klook.cn/zh-CN/activity/135289-moganshan-road-tian-an-thousand-trees-suzhou-creek-cruise/",
+        "entity": "上海野生动物园",
+        "action": "discard",
+        "reason": "different_product",
+        "body_clipped": false,
+        "output_blocks": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "fetch",
+        "url": "https://www.klook.cn/zh-CN/activity/193283-shanghai-wild-animal-park-full-day-private-tour-with-tickets/",
+        "status": "ok",
+        "body_chars": 223,
+        "truncated": null
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "candidate_decision",
+        "url": "https://www.klook.cn/zh-CN/activity/193283-shanghai-wild-animal-park-full-day-private-tour-with-tickets/",
+        "entity": "上海野生动物园",
+        "action": "retain",
+        "reason": "accepted",
+        "body_clipped": false,
+        "output_blocks": 3
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_calendar",
+        "url": "https://www.klook.cn/zh-CN/activity/130477-shanghai-incredible-sports-block-tickets/",
+        "entity": "上海野生动物园",
+        "status": "browser_unavailable",
+        "received_rows": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_calendar",
+        "url": "https://www.klook.cn/zh-CN/activity/29808-shanghai-wild-animal-park-ticket/",
+        "entity": "上海野生动物园",
+        "status": "browser_unavailable",
+        "received_rows": 0
+      },
+      {
+        "phase": "web_evidence",
+        "operation": "ticket_gap",
+        "reason": "interactive_calendar_unverified"
+      }
+    ],
+    "error": null,
+    "destinations": [
+      {
+        "href": "https://www.swap-shendi.com/index.do?newsDetail=&id=5017",
+        "destination": "https://www.swap-shendi.com/index.do?newsDetail=&id=5017",
+        "title": "403"
+      },
+      {
+        "href": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=8fc657d1203e4e618a5f4c8c73ba43ab",
+        "destination": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=8fc657d1203e4e618a5f4c8c73ba43ab",
+        "title": "新闻列表"
+      },
+      {
+        "href": "https://traveldetail.fliggy.com/item.htm?id=544592246299&_projVer=2.0.9&_fli_webview=true&_use_stream=1&hybrid=true&_fli_online=true&disableNav=YES&titleBarHidden=2&pc=1",
+        "destination": "https://traveldetail.fliggy.com/item.htm?id=544592246299&_projVer=2.0.9&_fli_webview=true&_use_stream=1&hybrid=true&_fli_online=true&disableNav=YES&titleBarHidden=2&pc=1",
+        "title": "商品详情"
+      }
+    ],
+    "clicked": {
+      "href": "https://www.swap-shendi.com/index.do?newsDetail=&id=5017",
+      "destination": "https://www.swap-shendi.com/index.do?newsDetail=&id=5017",
+      "title": "403"
+    }
+  }
+]

@@ -17,12 +17,12 @@ function trip() {
   return s;
 }
 const query = { city: '杭州', city_code: '0571', mode: 'auto', origin: '120.1,30.2', destination: '120.2,30.3', coordinate_system: 'GCJ-02', departure_at: '2026-11-06T10:00:00+08:00' };
-test('default or legacy auto makes one walking query without mode comparisons; manual modes are honored', async () => {
-  for (const mode of ['auto', 'walking', 'transit', 'driving']) {
+test('automatic mode is sent to the shared route service and manual modes use their own cached query', async () => {
+  for (const mode of ['auto', 'walking', 'cycling', 'transit', 'driving']) {
     clearRouteCache(); const calls = [];
-    const r = await fetchRoute({ ...query, mode }, async url => { const requested = new URL(url, 'https://test').searchParams.get('mode'); calls.push(requested); return Response.json(result(requested, 80)); });
-    assert.equal(r.alternatives[0].mode, mode === 'auto' ? 'walking' : mode);
-    assert.deepEqual(calls, [mode === 'auto' ? 'walking' : mode]);
+    const r = await fetchRoute({ ...query, mode }, async url => { const requested = new URL(url, 'https://test').searchParams.get('mode'); calls.push(requested); return Response.json(result(requested==='auto'?'driving':requested, 80)); });
+    assert.equal(r.alternatives[0].mode, mode === 'auto' ? 'driving' : mode);
+    assert.deepEqual(calls, [mode]);
     await fetchRoute({ ...query, mode }, () => { throw Error('cached'); });
     assert.equal(calls.length, 1);
   }
@@ -72,6 +72,9 @@ test('navigation has named endpoints, correct mode, coordinates and native hando
   assert.equal(desktop.searchParams.get('from'), '120.101406,30.240826,灵隐寺'); assert.equal(desktop.searchParams.get('to'), '120.150000,30.230000,西园茶馆');
   assert.equal(desktop.searchParams.get('mode'), 'car'); assert.equal(desktop.searchParams.get('callnative'), '0');
   const phone = new URL(navigationUrl(from, to, 'subway', true)); assert.equal(phone.searchParams.get('mode'), 'bus'); assert.equal(phone.searchParams.get('callnative'), '1');
+  const bicycle = new URL(navigationUrl(from, to, 'cycling', true));
+  assert.equal(bicycle.searchParams.get('mode'), 'ride');
+  assert.equal(bicycle.searchParams.get('callnative'), '1');
   assert.equal(navigationUrl(from, {}, 'walking'), null);
 });
 test('a failed POI lookup retains the actionable error, which clears on recovery', async () => {

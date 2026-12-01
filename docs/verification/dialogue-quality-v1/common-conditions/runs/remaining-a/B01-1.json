@@ -1,0 +1,1016 @@
+{
+  "case": "B01",
+  "sent": "2026-11-28T14:30:51.962Z",
+  "settled": "2026-11-28T14:31:03.843Z",
+  "elapsed_ms": 11258,
+  "task": {
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [
+      {
+        "topic": "ticket",
+        "entity": "南京博物院",
+        "terms": "无障碍入口 轮椅租借 参观须知"
+      }
+    ],
+    "city": "南京",
+    "answer_kind": "policy",
+    "topics": [
+      "轮椅租借地点",
+      "无障碍入口",
+      "轮椅借不到时的备选方案"
+    ],
+    "requested_count": null,
+    "intent": "place",
+    "day": 1,
+    "anchor": "南京博物院",
+    "kinds": [],
+    "scope": "inside",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "南京博物院12月1日老人轮椅从哪里进、去哪里借？现场没借到怎么办？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 8,
+    "gaps": [
+      {
+        "topic": "ticket",
+        "kind": "basis",
+        "reason": "direct_current_evidence_not_verified",
+        "claim_ids": [
+          "claim-rf22m7",
+          "claim-19cm375",
+          "claim-183oeey",
+          "claim-13eikvs",
+          "claim-kc05iv",
+          "claim-2q2s4s",
+          "claim-19bldiw",
+          "claim-15dcefs"
+        ]
+      }
+    ],
+    "excluded_count": 0
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "web-mx0icpnd-7zc8o-web-1",
+        "label": "南京博物院 - 预订",
+        "provider": "携程",
+        "url": "https://you.ctrip.com/sight/nanjing9/19519.html?renderPlatform=",
+        "checked_at": "2026-11-28T14:30:53.876Z",
+        "published_at": null,
+        "entity_name": "南京博物院",
+        "entity_bound": true,
+        "publisher_type": "travel_platform",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "platform_display",
+          "availability": "not_checked",
+          "source_class": "travel_platform"
+        }
+      },
+      {
+        "id": "web-mx0icpnd-7zc8o-web-2",
+        "label": "南京博物院扩建后正式开放 “一院六馆”免费参观 - 文博资讯",
+        "provider": "wwj.ly.gov.cn",
+        "url": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488",
+        "checked_at": "2026-11-28T14:31:00.872Z",
+        "published_at": "2013-11-06T16:00:00+00:00",
+        "entity_name": "南京博物院",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        }
+      },
+      {
+        "id": "web-mx0icpnd-7zc8o-web-3",
+        "label": "绍兴e价通",
+        "provider": "jgjg.sx.gov.cn",
+        "url": "https://jgjg.sx.gov.cn/ly_prices.aspx?id=18132",
+        "checked_at": "2026-11-28T14:31:00.872Z",
+        "published_at": null,
+        "entity_name": "南京博物院",
+        "entity_bound": true,
+        "publisher_type": "web_publisher",
+        "publisher_verified": false,
+        "source_kind": "web_passage",
+        "retrieval_kind": "read_content",
+        "verification_status": "unverified",
+        "read_checks": {
+          "visit_date": "2026-12-01",
+          "price_kind": "published",
+          "availability": "not_checked",
+          "source_class": "web_publisher"
+        }
+      }
+    ],
+    "research_reason": "official_facts",
+    "errors": []
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 4883,
+      "completion_tokens": 210,
+      "total_tokens": 5093,
+      "prompt_tokens_details": {
+        "cached_tokens": 2176
+      },
+      "prompt_cache_hit_tokens": 2176,
+      "prompt_cache_miss_tokens": 2707
+    },
+    "milliseconds": 2617,
+    "composition_milliseconds": 1869,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 747,
+      "reviewed_paragraphs": 1,
+      "total_paragraphs": 1,
+      "edited_paragraphs": 0,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 1825,
+        "completion_tokens": 40,
+        "total_tokens": 1865,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 1057
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 8,
+      "selected": 8,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.8.1",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 4883,
+          "completion_tokens": 210,
+          "total_tokens": 5093,
+          "prompt_tokens_details": {
+            "cached_tokens": 2176
+          },
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 2707
+        },
+        "milliseconds": 2617,
+        "composition_milliseconds": 1869,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 747,
+          "reviewed_paragraphs": 1,
+          "total_paragraphs": 1,
+          "edited_paragraphs": 0,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 1825,
+            "completion_tokens": 40,
+            "total_tokens": 1865,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1057
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 8,
+          "selected": 8,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.8.1"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 0,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 0,
+      "milliseconds": 7474,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 7474,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 7476,
+      "milliseconds": 2618,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "web-mx0icpnd-7zc8o-web-1",
+      "label": "南京博物院 - 预订",
+      "url": "https://you.ctrip.com/sight/nanjing9/19519.html?renderPlatform=",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0icpnd-7zc8o-web-2",
+      "label": "南京博物院扩建后正式开放 “一院六馆”免费参观 - 文博资讯",
+      "url": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx0icpnd-7zc8o-web-3",
+      "label": "绍兴e价通",
+      "url": "https://jgjg.sx.gov.cn/ly_prices.aspx?id=18132",
+      "kind": "web_passage"
+    }
+  ],
+  "question": "家里老人需要借轮椅。12月1日从哪里进、去哪里借？现场没借到怎么办？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "南京博物院",
+  "text": "目前我尚未核实：12月1日（周二）南京博物院从哪个入口进场、馆内哪里能借轮椅，以及借不到时馆内有什么应急替代办法。现有资料只说南京博物院“一院六馆”免费参观[2]，未涉及轮椅租借和无障碍入口；建议出发前直接打电话向南京博物院服务台确认：轮椅是在入口服务台还是游客中心借、是否需要押金或证件、数量是否有限。若到馆后没借到，最稳妥的做法是立即向场内服务台求助，请工作人员协助协调，不要自行改变参观区域或走未确认的无障碍通道。",
+  "links": [
+    {
+      "title": "查看依据 2：南京博物院扩建后正式开放 “一院六馆”免费参观 - 文博资讯",
+      "href": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在读取旅游平台的景点与票务页面",
+    "平台资料不足，正在补查场馆栏目与相关公告",
+    "已读 3 篇地点原文",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件"
+  ],
+  "suppliers": [],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "official_facts": true,
+    "required_topics": [
+      "ticket"
+    ],
+    "initial_providers": [],
+    "secondary_provider": null,
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": null,
+      "reason": "no_complementary_provider",
+      "topics": [],
+      "status": "not_needed"
+    }
+  },
+  "gaps": [
+    {
+      "topic": "ticket",
+      "kind": "basis",
+      "reason": "direct_current_evidence_not_verified"
+    }
+  ],
+  "blocks": [],
+  "usage": {
+    "input_tokens": 8777,
+    "output_tokens": 416,
+    "cache_hit_tokens": 4480,
+    "model_calls": 3,
+    "tool_calls": 5,
+    "provider_calls": 0,
+    "web_calls": 5,
+    "supplier_calls": 0
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1163,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2069,
+        "completion_tokens": 166,
+        "total_tokens": 2235,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 533
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "place",
+      "scope": "inside",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "南京博物院",
+      "kinds": [],
+      "requested_count": null,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 458
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "南京博物院 2026-12-01 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": null,
+      "action": "discard",
+      "reason": "invalid_url"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": null,
+      "action": "discard",
+      "reason": "invalid_url"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://you.ctrip.com/sight/nanjing9/19519.html?renderPlatform=",
+      "entity": "南京博物院",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 6
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 228
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://piao.qunar.com/ticket/detail_11289.html",
+      "status": "ok",
+      "body_chars": 746,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://piao.qunar.com/ticket/detail_11289.html",
+      "entity": "南京博物院",
+      "action": "discard",
+      "reason": "no_applicable_evidence",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://piao.qunar.com/ticket/detaillight_11289.html",
+      "entity": "南京博物院",
+      "action": "discard",
+      "reason": "no_applicable_evidence",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 310
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "南京博物院 无障碍入口 轮椅租借 参观须知 票价公示 官网",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": null,
+      "action": "discard",
+      "reason": "invalid_url"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": null,
+      "action": "discard",
+      "reason": "invalid_url"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5Mzk1NzQxNQ%3D%3D&mid=2656088120&idx=1&sn=a8143a6b3adf60eb76a8282a89a62fb7&poc_token=HABOBWujKD06bJfsPKgv6DrMWlB67XsdFOA1XNKV",
+      "entity": "南京博物院",
+      "action": "discard",
+      "reason": "unattributed_publisher",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "failed",
+      "milliseconds": 6003
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch",
+      "url": "https://geteasyroll.com/zh/places/nanjing-nanjingbowuyuan",
+      "status": "failed"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "fetch_fallback",
+      "url": "https://geteasyroll.com/zh/places/nanjing-nanjingbowuyuan",
+      "entity": "南京博物院",
+      "reason": "The operation was aborted due to timeout"
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://geteasyroll.com/zh/places/nanjing-nanjingbowuyuan",
+      "entity": "南京博物院",
+      "action": "discard",
+      "reason": "unattributed_publisher",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzA5Mzk1NzQxNQ%3D%3D&mid=2656104479&idx=1&sn=bf37929dbe33ac0313bfaf356af63779&poc_token=HJcM_mqj_I-rWv84FFomi29Ujp7I6zVPzZLFYOKH",
+      "entity": "南京博物院",
+      "action": "discard",
+      "reason": "unattributed_publisher",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 396
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "南京博物院 普通门票 成人全票 儿童 学生 老人 门票价格 授权购票渠道 site:gov.cn",
+      "status": "ok",
+      "count_returned": 5,
+      "truncated": null
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488",
+      "entity": "南京博物院",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 1
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://jgjg.sx.gov.cn/ly_prices.aspx?id=18132",
+      "entity": "南京博物院",
+      "action": "retain",
+      "reason": "accepted",
+      "body_clipped": false,
+      "output_blocks": 1
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://wlt.jiangsu.gov.cn/module/download/downfile.jsp?classid=0&filename=b6edb1eebfbe4330ac2a47acf56be8d4.pdf",
+      "entity": "南京博物院",
+      "action": "discard",
+      "reason": "no_applicable_evidence",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202409/t20240929_4776047.html",
+      "entity": "南京博物院",
+      "action": "discard",
+      "reason": "entity_unbound",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "candidate_decision",
+      "url": "https://zfw.liaocheng.gov.cn/channel_t_283_16525/doc_66cd261b050516030a0d6a59.html",
+      "entity": "南京博物院",
+      "action": "discard",
+      "reason": "resale_or_news",
+      "body_clipped": false,
+      "output_blocks": 0
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "ticket_calendar",
+      "url": "https://piao.qunar.com/ticket/detail_11289.html",
+      "entity": "南京博物院",
+      "reason": "reader_not_configured",
+      "status": "unavailable",
+      "received_rows": 0
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 1868,
+      "first_token_ms": 262,
+      "usage": {
+        "prompt_tokens": 4883,
+        "completion_tokens": 210,
+        "total_tokens": 5093,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 2707
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.8.1",
+      "milliseconds": 747,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 1825,
+        "completion_tokens": 40,
+        "total_tokens": 1865,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 1057
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488",
+      "destination": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488",
+      "title": "404 Not Found"
+    }
+  ],
+  "clicked": {
+    "href": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488",
+    "destination": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488",
+    "title": "404 Not Found"
+  },
+  "server_evidence": {
+    "question": "家里老人需要借轮椅。12月1日从哪里进、去哪里借？现场没借到怎么办？",
+    "city": "南京",
+    "visit": "2026-12-01",
+    "time": "2026-11-28T14:30:52.237Z",
+    "web": [
+      {
+        "trace": [],
+        "errors": [],
+        "sources": [
+          {
+            "id": "web-mx0icpnd-7zc8o-web-1",
+            "label": "南京博物院 - 预订",
+            "provider": "携程",
+            "url": "https://you.ctrip.com/sight/nanjing9/19519.html?renderPlatform=",
+            "checked_at": "2026-11-28T14:30:53.876Z",
+            "published_at": null,
+            "entity_name": "南京博物院",
+            "entity_bound": true,
+            "publisher_type": "travel_platform",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "read_content",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "platform_display",
+              "availability": "not_checked",
+              "source_class": "travel_platform"
+            }
+          },
+          {
+            "id": "web-mx0icpnd-7zc8o-web-2",
+            "label": "南京博物院扩建后正式开放 “一院六馆”免费参观 - 文博资讯",
+            "provider": "wwj.ly.gov.cn",
+            "url": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488",
+            "checked_at": "2026-11-28T14:31:00.872Z",
+            "published_at": "2013-11-06T16:00:00+00:00",
+            "entity_name": "南京博物院",
+            "entity_bound": true,
+            "publisher_type": "web_publisher",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "read_content",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "published",
+              "availability": "not_checked",
+              "source_class": "web_publisher"
+            }
+          },
+          {
+            "id": "web-mx0icpnd-7zc8o-web-3",
+            "label": "绍兴e价通",
+            "provider": "jgjg.sx.gov.cn",
+            "url": "https://jgjg.sx.gov.cn/ly_prices.aspx?id=18132",
+            "checked_at": "2026-11-28T14:31:00.872Z",
+            "published_at": null,
+            "entity_name": "南京博物院",
+            "entity_bound": true,
+            "publisher_type": "web_publisher",
+            "publisher_verified": false,
+            "source_kind": "web_passage",
+            "retrieval_kind": "read_content",
+            "verification_status": "unverified",
+            "read_checks": {
+              "visit_date": "2026-12-01",
+              "price_kind": "published",
+              "availability": "not_checked",
+              "source_class": "web_publisher"
+            }
+          }
+        ],
+        "articles": [
+          {
+            "id": "web-mx0icpnd-7zc8o-web-1",
+            "url": "https://you.ctrip.com/sight/nanjing9/19519.html?renderPlatform=",
+            "passage": "南京博物院\n- [21分钟前] 签售会手** 发表了江苏资讯 富阳遛娃|赴一场银杏与晒秋的秋日之约\n- [33分钟前] 想笑 发表了江苏资讯 祝福亲爱的侄女幸福满满。\n- [35分钟前] YoYo** 发表了江苏资讯 位置特别好~在新街口很方便~27楼以下不停,电梯很快~房间提供微波炉很方便~还挺干净~房东小姐姐人很\n- [39分钟前] 吴姐姐的** 发表了江苏资讯 南京六朝博物馆必看文物✨\n- [40分钟前] 南京驿主** 发表了江苏资讯 南京学生党聚会宝藏店!影音主题房性价比超高🍿\n\n- [47分钟前] 南京驿主** 发表了江苏资讯 江北浦口出差|驿主题商圈内,办公省心💼\n- [49分钟前] 南京驿主** 发表了江苏资讯 浦口闺蜜小聚!驿主题主题房拍照巨出片✨\n- [58分钟前] 一程风物** 发表了江苏资讯 带娃见世面就冲这4城🔥课本里的中国全活了!\n- [1小时前] YoYo** 发表了江苏资讯 南京室内美甲新发现✨\n- [1小时前] 梦露夫人 发表了江苏资讯 江苏省最美书店-“先锋书店”\n- [1小时前] YoYo** 发表了江苏资讯 #刘雨昕仙那度2.0巡回演唱会南京场\n- [1小时前] 猫咪宝宝** 发表了江苏资讯 七点前的栖霞山,红墙没人,红叶谷没人,连卖糖葫芦的老爷爷都还\n\n- [1小时前] 悦途旅行** 发表了江苏资讯 南京涵碧楼|被竹林紫藤花海包围的秘境酒店🌿\n- [1小时前] 寂寞的恋** 发表了江苏资讯 南京颐和路citywalk路线👇\n\n- [1小时前] 爱旅行的** 发表了江苏资讯 🌿江苏亲子游|四大宝藏遛娃圣地!好玩不累、寓教于乐✨\n- [1小时前] 谷春先 发表了江苏资讯 山野板扎新出的!!替你们试过了(真好吃)\n\n- [1小时前] 青澜含涛 发表了江苏资讯 栖霞山保姆攻略|金陵赏枫天花板,古寺石刻登山省钱避坑指南\n- [1小时前] 烛影Iv** 发表了江苏资讯 牛首山佛顶寺必打卡✨\n- [1小时前] 下个镜头** 发表了江苏资讯 南京秋天最美街道🍂\n- [1小时前] YoYo** 发表了江苏资讯 浮桥必打卡酒店-珍珠voco 酒店\n- [2小时前] 妮妮同学** 发表了江苏资讯 别直奔故宫!塞北这座明代王府,夜景打铁花太惊艳\n\n- [2小时前] 月光魅影 发表了江苏资讯 南京栖霞山|秋日五彩斑斓,轻松徒步赏秋首选",
+            "evidence_blocks": [
+              {
+                "text": "- [21分钟前] 签售会手** 发表了江苏资讯 富阳遛娃|赴一场银杏与晒秋的秋日之约\n- [33分钟前] 想笑 发表了江苏资讯 祝福亲爱的侄女幸福满满。\n- [35分钟前] YoYo** 发表了江苏资讯 位置特别好~在新街口很方便~27楼以下不停,电梯很快~房间提供微波炉很方便~还挺干净~房东小姐姐人很\n- [39分钟前] 吴姐姐的** 发表了江苏资讯 南京六朝博物馆必看文物✨\n- [40分钟前] 南京驿主** 发表了江苏资讯 南京学生党聚会宝藏店!影音主题房性价比超高🍿",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "- [47分钟前] 南京驿主** 发表了江苏资讯 江北浦口出差|驿主题商圈内,办公省心💼\n- [49分钟前] 南京驿主** 发表了江苏资讯 浦口闺蜜小聚!驿主题主题房拍照巨出片✨\n- [58分钟前] 一程风物** 发表了江苏资讯 带娃见世面就冲这4城🔥课本里的中国全活了!\n- [1小时前] YoYo** 发表了江苏资讯 南京室内美甲新发现✨\n- [1小时前] 梦露夫人 发表了江苏资讯 江苏省最美书店-“先锋书店”\n- [1小时前] YoYo** 发表了江苏资讯 #刘雨昕仙那度2.0巡回演唱会南京场\n- [1小时前] 猫咪宝宝** 发表了江苏资讯 七点前的栖霞山,红墙没人,红叶谷没人,连卖糖葫芦的老爷爷都还",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "- [1小时前] 悦途旅行** 发表了江苏资讯 南京涵碧楼|被竹林紫藤花海包围的秘境酒店🌿\n- [1小时前] 寂寞的恋** 发表了江苏资讯 南京颐和路citywalk路线👇",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "- [1小时前] 爱旅行的** 发表了江苏资讯 🌿江苏亲子游|四大宝藏遛娃圣地!好玩不累、寓教于乐✨\n- [1小时前] 谷春先 发表了江苏资讯 山野板扎新出的!!替你们试过了(真好吃)",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "- [1小时前] 青澜含涛 发表了江苏资讯 栖霞山保姆攻略|金陵赏枫天花板,古寺石刻登山省钱避坑指南\n- [1小时前] 烛影Iv** 发表了江苏资讯 牛首山佛顶寺必打卡✨\n- [1小时前] 下个镜头** 发表了江苏资讯 南京秋天最美街道🍂\n- [1小时前] YoYo** 发表了江苏资讯 浮桥必打卡酒店-珍珠voco 酒店\n- [2小时前] 妮妮同学** 发表了江苏资讯 别直奔故宫!塞北这座明代王府,夜景打铁花太惊艳",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              },
+              {
+                "text": "- [2小时前] 月光魅影 发表了江苏资讯 南京栖霞山|秋日五彩斑斓,轻松徒步赏秋首选",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "table_row",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              }
+            ]
+          },
+          {
+            "id": "web-mx0icpnd-7zc8o-web-2",
+            "url": "https://wwj.ly.gov.cn/do/bencandy.php?fid=125&id=2488",
+            "passage": "南京博物院\n南京博物院扩建后正式开放 “一院六馆”免费参观",
+            "evidence_blocks": [
+              {
+                "text": "南京博物院扩建后正式开放 “一院六馆”免费参观",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "marketplace_section": "",
+                "source_quote": "南京博物院扩建后正式开放 “一院六馆”免费参观",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": []
+              }
+            ]
+          },
+          {
+            "id": "web-mx0icpnd-7zc8o-web-3",
+            "url": "https://jgjg.sx.gov.cn/ly_prices.aspx?id=18132",
+            "passage": "南京博物院\n温馨提示：南京博物院已实行实名制预约购票，需游客自行预约，团队中只要有1人未预约到或闭馆时，则整团免费升级为【阅江楼】价值40元/位。",
+            "evidence_blocks": [
+              {
+                "text": "温馨提示：南京博物院已实行实名制预约购票，需游客自行预约，团队中只要有1人未预约到或闭馆时，则整团免费升级为【阅江楼】价值40元/位。",
+                "topics": [
+                  "ticket"
+                ],
+                "format": "paragraph",
+                "marketplace_section": "",
+                "source_quote": "温馨提示：南京博物院已实行实名制预约购票，需游客自行预约，团队中只要有1人未预约到或闭馆时，则整团免费升级为【阅江楼】价值40元/位。",
+                "date_check": {
+                  "status": "unknown",
+                  "ranges": []
+                },
+                "ticket_facts": [
+                  {
+                    "amount": 40,
+                    "currency": "CNY",
+                    "quote": "温馨提示：南京博物院已实行实名制预约购票，需游客自行预约，团队中只要有1人未预约到或闭馆时，则整团免费升级为【阅江楼】价值40元/位。",
+                    "audience": [
+                      "团队"
+                    ],
+                    "session": "unspecified",
+                    "price_kind": "published",
+                    "availability": "not_checked"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [],
+    "primary": {
+      "kept": [],
+      "dropped": []
+    },
+    "final": {
+      "kept": [
+        {
+          "entity": "南京博物院",
+          "field": "statement",
+          "value": "- [21分钟前] 签售会手** 发表了江苏资讯 富阳遛娃|赴一场银杏与晒秋的秋日之约\n- [33分钟前] 想笑 发表了江苏资讯 祝福亲爱的侄女幸福满满。\n- [35分钟前] YoYo** 发表了江苏资讯 位置特别好~在新街口很方便~27楼以下不停,电梯很快~房间提供微波炉很方便~还挺干净~房东小姐姐人很\n- [39分钟前] 吴姐姐的** 发表了江苏资讯 南京六朝博物馆必看文物✨\n- [40分钟前] 南京驿主** 发表了江苏资讯 南京学生党聚会宝藏店!影音主题房性价比超高🍿",
+          "source_ids": [
+            "web-mx0icpnd-7zc8o-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "南京博物院",
+          "field": "statement",
+          "value": "- [47分钟前] 南京驿主** 发表了江苏资讯 江北浦口出差|驿主题商圈内,办公省心💼\n- [49分钟前] 南京驿主** 发表了江苏资讯 浦口闺蜜小聚!驿主题主题房拍照巨出片✨\n- [58分钟前] 一程风物** 发表了江苏资讯 带娃见世面就冲这4城🔥课本里的中国全活了!\n- [1小时前] YoYo** 发表了江苏资讯 南京室内美甲新发现✨\n- [1小时前] 梦露夫人 发表了江苏资讯 江苏省最美书店-“先锋书店”\n- [1小时前] YoYo** 发表了江苏资讯 #刘雨昕仙那度2.0巡回演唱会南京场\n- [1小时前] 猫咪宝宝** 发表了江苏资讯 七点前的栖霞山,红墙没人,红叶谷没人,连卖糖葫芦的老爷爷都还",
+          "source_ids": [
+            "web-mx0icpnd-7zc8o-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 1
+          }
+        },
+        {
+          "entity": "南京博物院",
+          "field": "statement",
+          "value": "- [1小时前] 悦途旅行** 发表了江苏资讯 南京涵碧楼|被竹林紫藤花海包围的秘境酒店🌿\n- [1小时前] 寂寞的恋** 发表了江苏资讯 南京颐和路citywalk路线👇",
+          "source_ids": [
+            "web-mx0icpnd-7zc8o-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 2
+          }
+        },
+        {
+          "entity": "南京博物院",
+          "field": "statement",
+          "value": "- [1小时前] 爱旅行的** 发表了江苏资讯 🌿江苏亲子游|四大宝藏遛娃圣地!好玩不累、寓教于乐✨\n- [1小时前] 谷春先 发表了江苏资讯 山野板扎新出的!!替你们试过了(真好吃)",
+          "source_ids": [
+            "web-mx0icpnd-7zc8o-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 3
+          }
+        },
+        {
+          "entity": "南京博物院",
+          "field": "statement",
+          "value": "- [1小时前] 青澜含涛 发表了江苏资讯 栖霞山保姆攻略|金陵赏枫天花板,古寺石刻登山省钱避坑指南\n- [1小时前] 烛影Iv** 发表了江苏资讯 牛首山佛顶寺必打卡✨\n- [1小时前] 下个镜头** 发表了江苏资讯 南京秋天最美街道🍂\n- [1小时前] YoYo** 发表了江苏资讯 浮桥必打卡酒店-珍珠voco 酒店\n- [2小时前] 妮妮同学** 发表了江苏资讯 别直奔故宫!塞北这座明代王府,夜景打铁花太惊艳",
+          "source_ids": [
+            "web-mx0icpnd-7zc8o-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 4
+          }
+        },
+        {
+          "entity": "南京博物院",
+          "field": "statement",
+          "value": "- [2小时前] 月光魅影 发表了江苏资讯 南京栖霞山|秋日五彩斑斓,轻松徒步赏秋首选",
+          "source_ids": [
+            "web-mx0icpnd-7zc8o-web-1"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 0,
+            "field": "evidence_blocks",
+            "block": 5
+          }
+        },
+        {
+          "entity": "南京博物院",
+          "field": "statement",
+          "value": "南京博物院扩建后正式开放 “一院六馆”免费参观",
+          "source_ids": [
+            "web-mx0icpnd-7zc8o-web-2"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 1,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        },
+        {
+          "entity": "南京博物院",
+          "field": "statement",
+          "value": "温馨提示：南京博物院已实行实名制预约购票，需游客自行预约，团队中只要有1人未预约到或闭馆时，则整团免费升级为【阅江楼】价值40元/位。",
+          "source_ids": [
+            "web-mx0icpnd-7zc8o-web-3"
+          ],
+          "raw_ref": {
+            "collection": "articles",
+            "index": 2,
+            "field": "evidence_blocks",
+            "block": 0
+          }
+        }
+      ],
+      "dropped": []
+    },
+    "catalog": null
+  }
+}

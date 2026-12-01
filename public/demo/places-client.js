@@ -4,6 +4,10 @@ export const placeFailure = id => failures.get(id);
 export function rememberPlace(record) { records.set(`amap-${record.provider_id}`, record); failures.delete(`amap-${record.provider_id}`); return record; }
 let nextRequest = 0, queueTimer = null;
 const requestQueue = [], detailCache = new Map(), pendingDetails = new Map();
+export function detailHeaders(city,id) {
+  const entry=detailCache.get((city||'').replace(/市$/,'')+'|'+id);
+  return entry?.result.place_receipt && Date.now()-entry.at<60000 ? {'X-Place-Receipt':entry.result.place_receipt} : {};
+}
 function pumpQueue() {
   clearTimeout(queueTimer); queueTimer = null;
   if (!requestQueue.length) return;
@@ -43,13 +47,13 @@ async function call(path, params, signal, priority = 'normal') {
     signal?.throwIfAborted();
     const response = await fetch(`${path}?${new URLSearchParams(params)}`, { cache: 'no-store', signal });
     const data = await response.json().catch(() => null);
-    if (response.status === 429 && data?.retry_after_seconds === 1 && attempt === 0) { await pause(1000, signal); continue; }
+    if (response.status === 429 && data?.retry_after_seconds === 1 && !data.upstream_retry_complete && attempt === 0) { await pause(1000, signal); continue; }
     if (!response.ok || !data?.ok) throw Error(data?.message || '地点服务暂时不可用，请稍后重试');
     return data;
   }
 }
-export async function searchPlaces(city, query, signal) {
-  const result = await call('/api/places/search', { city, q: query }, signal);
+export async function searchPlaces(city, query, signal, kind) {
+  const result = await call('/api/places/search', { city, q: query, ...(kind?{kind}:{}) }, signal);
   if (!Array.isArray(result.candidates)) throw Error('地点结果无法读取，请重新查询');
   result.candidates.forEach(rememberPlace);
   return result;

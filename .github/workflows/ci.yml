@@ -21,7 +21,11 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm run install:ci
-      - name: Run unit tests
+      - name: Install locked bridge dependencies
+        run: npm ci --prefix services/flyai-bridge
+      - name: Test the application and bridge
         run: npm test
       - name: Build
         run: npm run build
+      - name: Verify local Workers D1
+        run: node --import ./scripts/sites-env.mjs scripts/verify-account-d1.mjs

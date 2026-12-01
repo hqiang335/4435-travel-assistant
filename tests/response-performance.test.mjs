@@ -40,8 +40,8 @@ test('evidence condition changes and realtime availability force fresh retrieval
 });
 
 test('only simple bound-place questions bypass coordination; compound constraints keep original planner',()=>{
- for(const question of ['门票多少钱','大概逛多久？','有讲解或导览吗？','电话是多少','介绍一下'])assert.ok(selectedQuestionPlan(inputFor(question)),question);
- for(const question of ['门票多少钱，帮我删掉下午的行程','两个人不吃辣怎么安排','南京博物馆几点开门','有讲解和接送还要酒店吗'])assert.equal(selectedQuestionPlan(inputFor(question)),null,question);
+ for(const question of ['门票多少钱','大概逛多久？','有讲解或导览吗？','电话是多少'])assert.ok(selectedQuestionPlan(inputFor(question)),question);
+ for(const question of ['介绍一下','长隆有什么玩的','有几个园区','门票多少钱，帮我删掉下午的行程','两个人不吃辣怎么安排','南京博物馆几点开门','有讲解和接送还要酒店吗'])assert.equal(selectedQuestionPlan(inputFor(question)),null,question);
  assert.equal(selectedQuestionPlan({...inputFor('门票多少钱'),scope:{type:'trip'}}),null);
  assert.equal(contextualReply({...inputFor('刚才说的第二家店叫什么？'),recent_places:[{name:'甲'},{name:'乙'}]}).answer,'刚才第二家是 **乙**。');
  assert.equal(presentationRequest('把上面的回答整理成表格'),'format');assert.equal(presentationRequest('把上面的回答整理成表格，再查明天的票价'),null);
@@ -79,14 +79,14 @@ test('related questions reuse raw supplier evidence but changed travel date inva
  const changed=structuredClone(input);changed.trip.days[0].date='2026-11-22';await answerTravelQuestion(changed,configured,options);assert.equal(suppliers,2);
 });
 
-test('review retry reuses retained evidence and complete draft without reissuing writer or supplier calls',async()=>{
- const input=inputFor('门票多少钱'),cache=openEvidenceSession({tripId:input.trip.id,conversationId:'resume'});let models=0,suppliers=0,reviews=0;
- const options={evidenceSession:cache,supplierProviders:['flyai'],supplierQuery:async()=>{suppliers++;return {ok:true,status:'ok',provider:'flyai',request_id:'retry',queried_at:new Date().toISOString(),content:{text:'测试博物馆常设展免费，特展票价需要查官方售票渠道。'},sources:[],items:[],metrics:{requests:1}};},allowWebResearch:false,providerFetch:async()=>Response.json({status:'1',pois:[fakePlace]}),
+test('review retry reuses retained official research and complete draft without reissuing writer or retrieval calls',async()=>{
+ const input=inputFor('门票多少钱'),cache=openEvidenceSession({tripId:input.trip.id,conversationId:'resume'});let models=0,suppliers=0,reviews=0,webCalls=0;
+ const options={evidenceSession:cache,supplierProviders:['flyai'],supplierQuery:async()=>{suppliers++;throw Error('ticket research must not query suppliers');},webFetch:async()=>{webCalls++;return Response.json({results:[{url:'https://museum.example/guide',title:'测试博物馆门票',content:'测试博物馆常设展免费，特展票价需要查官方售票渠道。'}]});},providerFetch:async()=>Response.json({status:'1',pois:[fakePlace]}),
   modelFetch:async(_url,request)=>{models++;const prompt=JSON.parse(JSON.parse(request.body).messages[1].content);return model({answer:'常设展免费，特展票价尚未确认。['+prompt.sources[0].id+']'});},
   answerReviewer:async answer=>{if(++reviews===1)throw Object.assign(Error('temporary review timeout'),{code:'WRITER_REVIEW_FAILED'});return {answer,trace:{model_calls:1}};}};
  const configured={...env,FLYAI_BRIDGE_URL:'https://bridge.example',FLYAI_BRIDGE_TOKEN:'unit'};
  await assert.rejects(answerTravelQuestion(input,configured,options),{code:'WRITER_REVIEW_FAILED'});
- const recovered=await answerTravelQuestion(input,configured,options);assert.equal(models,1);assert.equal(suppliers,1);assert.equal(reviews,2);assert.equal(recovered.writer_trace.draft_cache_hit,true);
+ const recovered=await answerTravelQuestion(input,configured,options);assert.equal(models,1);assert.equal(suppliers,0);assert.equal(webCalls,2);assert.equal(reviews,2);assert.equal(recovered.writer_trace.draft_cache_hit,true);
 });
 
 test('context pruning removes expired exhibition clutter while retaining user constraints and original evidence',()=>{

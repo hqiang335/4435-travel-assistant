@@ -1,0 +1,55 @@
+{
+  "mode": "Chrome with local provider fixtures, no external services",
+  "screens": [
+    {
+      "name": "desktop-map-quota",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      }
+    },
+    {
+      "name": "desktop-hourly-weather",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      }
+    },
+    {
+      "name": "desktop-budget",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      }
+    },
+    {
+      "name": "mobile-map-itinerary",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "mobile-weather-unconfigured",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "desktop-nearby",
+      "viewport": {
+        "width": 1280,
+        "height": 840
+      }
+    }
+  ],
+  "checks": [
+    "Saved three stops, selected detail, day switch and return with POI and route quota denied",
+    "City hourly forecast with date switch and provider attribution",
+    "Budget and per-meal cap, 38.01 split 19.01/19.00, original date after shifting trip, confirmed deletion, reload and undo",
+    "390px mobile collapsed/half/expanded itinerary, permission denial, weather unconfigured, 320px map controls",
+    "Selecting a map marker selects the same saved stop in the sidebar; selecting a sidebar stop highlights its marker",
+    "Browser geolocation → conversion → nearby, manual map click in second city, original route still selects first point, reload removes precise geometry; official itinerary intact"
+  ]
+}

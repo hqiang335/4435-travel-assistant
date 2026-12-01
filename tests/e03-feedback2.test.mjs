@@ -6,7 +6,8 @@ import {containmentEvidence} from '../public/demo/place-containment.js';
 import {findParentActivity,insertActivity} from '../public/demo/trip-groups.js';
 import {resolveRequestedPlace,requestedPlaceName} from '../lib/place-identity.mjs';
 import {planTripChange,validateChanges,acceptTripProposal} from '../lib/trip-planner.mjs';
-import {extractConstraints} from '../public/demo/assistant-memory.js';
+import {newThread,memoryContext} from '../public/demo/assistant-memory.js';
+import {applyPreferenceTurn} from '../public/demo/preference-records.js';
 const places=JSON.parse(await readFile('docs/verification/e03/feedback2/places.json','utf8'));
 const evidence=JSON.parse(await readFile('docs/verification/e03/feedback2/containment-results.json','utf8'));
 const env={AMAP_WEB_SERVICE_KEY:'feedback2-unit-key'},records=Object.fromEntries(Object.values(places).map(p=>['amap-'+p.provider_id,p]));
@@ -54,7 +55,10 @@ test('first stop is a hard requirement for every candidate and acceptance, inclu
  trip.activities[0]={...trip.activities[0],locked:true,fixed:540};r=await planTripChange(input,{day:1,operation:'reorder',first_stop:'人民公园'},env,run(),deps);assert.equal(r.blocks.length,0);assert.match(r.answer,/固定/);
 });
 test('reordering a previously flat bookstore groups it under Taikoo Li and preserves the remembered first stop',async()=>{
- const trip=tripFor(['B0FFF6X49V','B001C7X8QA','B0FFGHAK5B']),memory=extractConstraints({id:'source',content:'第一站改成人民公园'},{type:'day',trip_id:trip.id,day:1});
+ const trip=tripFor(['B0FFF6X49V','B001C7X8QA','B0FFGHAK5B']),thread=newThread({trip,day:1}),msg={id:'source',role:'user',content:'第一站改成人民公园'};
+ thread.messages.push(msg);
+ applyPreferenceTurn(thread,msg,{mode:'manage',operations:[{action:'save',scope:'trip',day:1,key:'first_stop',value:'人民公园',text:msg.content,quote:msg.content}]});
+ const memory=memoryContext(thread).items;
  assert.equal(memory[0].value,'人民公园');assert.equal(memory[0].scope.day,1);
  const input={question:'再优化一下，保留前面的要求',trip,day:1,memory:{revision:1,items:memory}};
  const runtime=run();runtime.model=async(role,data)=>role==='reviewer'?{pass:true,issues:[]}:{order:['a1','a0','a2']};

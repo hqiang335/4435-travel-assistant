@@ -20,6 +20,60 @@ export function animateSheet(previous, element) {
   if (Math.abs(delta) > 2) element.animate([{ transform: `translateY(${delta}px)` }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.16,1,.3,1)' });
 }
 
+export function installChatResize(panel, content) {
+  const key='manxing-chat-width', grip=document.createElement('div');
+  grip.className='chat-resize';grip.tabIndex=0;
+  grip.setAttribute('role','separator');grip.setAttribute('aria-orientation','vertical');
+  grip.setAttribute('aria-label','调整旅行助手宽度');grip.setAttribute('aria-controls',content.id);
+  grip.setAttribute('aria-description','左方向键加宽，右方向键收窄，双击恢复默认宽度。');
+  grip.title='拖动调宽 · 双击复位';
+  panel.prepend(grip);
+  let preferred=null,gesture=null;
+  try{const saved=Number(localStorage.getItem(key));if(Number.isFinite(saved)&&saved>0)preferred=saved;}catch{/* Optional preference. */}
+  function sync(width=preferred){
+    if(!isDesktop()){gesture=null;panel.classList.remove('resizing');panel.style.removeProperty('--reader-width');return;}
+    const min=360,max=Math.min(840,innerWidth-424),normal=Math.round(Math.max(390,Math.min(innerWidth*.34,460)));
+    const actual=Math.max(min,Math.min(width??normal,max));
+    panel.style.setProperty('--reader-width',actual+'px');
+    for(const [name,value] of Object.entries({min,max,now:actual}))grip.setAttribute('aria-value'+name,String(value));
+    grip.setAttribute('aria-valuetext',actual+' 像素');
+  }
+  function persist(width){
+    preferred=width;
+    try{if(width===null)localStorage.removeItem(key);else localStorage.setItem(key,String(width));}catch{/* Keep this session's width. */}
+    sync();
+  }
+  function finish(event,commit){
+    if(!gesture||event.pointerId!==gesture.id)return;
+    const moved=gesture.moved;gesture=null;panel.classList.remove('resizing');
+    if(grip.hasPointerCapture(event.pointerId))grip.releasePointerCapture(event.pointerId);
+    if(commit&&moved)persist(Number(grip.getAttribute('aria-valuenow')));else sync();
+  }
+  grip.addEventListener('pointerdown',event=>{
+    if(event.button!==0||!isDesktop()||gesture)return;
+    gesture={id:event.pointerId,x:event.clientX,width:panel.offsetWidth,moved:false};
+    grip.focus({preventScroll:true});grip.setPointerCapture(event.pointerId);
+    panel.classList.add('resizing');
+  });
+  grip.addEventListener('pointermove',event=>{
+    if(!gesture||gesture.id!==event.pointerId)return;
+    gesture.moved ||= event.clientX!==gesture.x;
+    sync(gesture.width+gesture.x-event.clientX);
+  });
+  grip.addEventListener('pointerup',e=>finish(e,true));
+  grip.addEventListener('pointercancel',e=>finish(e,false));
+  grip.addEventListener('lostpointercapture',e=>finish(e,false));
+  grip.addEventListener('dblclick',()=>persist(null));
+  grip.addEventListener('keydown',event=>{
+    const step=event.shiftKey?64:24;
+    const targets={ArrowLeft:panel.offsetWidth+step,ArrowRight:panel.offsetWidth-step,Home:360,End:Number(grip.getAttribute('aria-valuemax'))};
+    if(!Object.hasOwn(targets,event.key))return;
+    event.preventDefault();sync(targets[event.key]);persist(Number(grip.getAttribute('aria-valuenow')));
+  });
+  sync();
+  return ()=>sync(gesture?Number(grip.getAttribute('aria-valuenow')):preferred);
+}
+
 export function installDraggableLauncher(button) {
   const key = 'manxing-assistant-position-v1';
   let saved = null, gesture = null, frame = 0, suppressClick = false;

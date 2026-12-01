@@ -1,0 +1,126 @@
+[
+  {
+    "case": "M03",
+    "sent": "2026-11-29T07:48:51.621Z",
+    "settled": "2026-11-29T07:48:53.392Z",
+    "elapsed_ms": 1267,
+    "task": {
+      "visitor": null,
+      "response_focus": "other",
+      "spending": {
+        "total": {
+          "value": 1200,
+          "quote": "总共1200元"
+        },
+        "deductions": [
+          {
+            "value": 200,
+            "quote": "先留200元应急"
+          },
+          {
+            "value": 480,
+            "quote": "已付往返车票480元"
+          },
+          {
+            "value": 320,
+            "quote": "住宿320元"
+          }
+        ],
+        "per_person": true,
+        "per_day": true,
+        "people": {
+          "value": 2,
+          "quote": "两个人"
+        },
+        "days": {
+          "value": 2,
+          "quote": "两天"
+        }
+      },
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "南京",
+      "topics": [],
+      "intent": "calculate",
+      "day": 1,
+      "kinds": [
+        "visit"
+      ],
+      "scope": "nearby",
+      "keyword": "",
+      "exclude_terms": [],
+      "change_choices": false,
+      "mode": "walking",
+      "operation": "reorder",
+      "clarification": null,
+      "resolved_question": "周末两个人总共1200元，先留200元应急，已付往返车票480元、住宿320元，剩下吃饭和市内交通每天每人能花多少？两天均摊。"
+    },
+    "research": null,
+    "sources": [],
+    "question": "周末两个人总共1200元，先留200元应急。已付往返车票480元、住宿320元。剩下吃饭和市内交通每天每人能花多少？两天均摊。",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-02",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "南京之旅",
+    "text": "每人每天可用 50 元。可支配金额为 1200 − 200 − 480 − 320 = 200 元。 共按2人、2天分摊。",
+    "links": [],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排"
+    ],
+    "blocks": [],
+    "usage": {
+      "input_tokens": 3439,
+      "output_tokens": 167,
+      "cache_hit_tokens": 2944,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "provider_calls": 0,
+      "web_calls": 0,
+      "supplier_calls": 0
+    },
+    "route": "standard:budget",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 1263,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3439,
+          "completion_tokens": 167,
+          "total_tokens": 3606,
+          "prompt_tokens_details": {
+            "cached_tokens": 2944
+          },
+          "prompt_cache_hit_tokens": 2944,
+          "prompt_cache_miss_tokens": 495
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "calculate",
+        "scope": "nearby",
+        "mode": "walking",
+        "kinds": [
+          "visit"
+        ],
+        "single_adult_admission": false
+      }
+    ],
+    "error": null,
+    "ui_map": [],
+    "destinations": [],
+    "links_complete": true,
+    "provider_citations": [],
+    "visible_link_groups": []
+  }
+]

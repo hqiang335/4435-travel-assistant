@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-17T17:59:56.944Z",
+  "passed": true,
+  "evidence_mode": "actual_workerd_synthetic_transport",
+  "external_requests": 0,
+  "checks": [
+    "HTML parsing",
+    "JPEG decode",
+    "PNG crop/decompression",
+    "SHA256",
+    "two images in one request",
+    "no credentials on public reads",
+    "price evidence"
+  ],
+  "calls": [
+    {
+      "url": "https://cd.happyvalley.cn/ticket.aspx?t=75",
+      "redirect": "manual",
+      "auth": false
+    },
+    {
+      "url": "https://cd.happyvalley.cn/Uploadfiles/Picture/2026-10-12/202610121414406195.jpg",
+      "redirect": "manual",
+      "auth": false
+    },
+    {
+      "url": "https://api.deepseek.com/chat/completions",
+      "redirect": "manual",
+      "auth": true,
+      "image_count": 2
+    }
+  ]
+}

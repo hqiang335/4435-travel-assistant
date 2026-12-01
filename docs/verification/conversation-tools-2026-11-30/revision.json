@@ -1,0 +1,146 @@
+{
+  "group": "revision",
+  "preference_modes": [
+    {
+      "q": "把第一天的人民公园改为45分钟，宽窄巷子改为90分钟。成都博物馆和顺序都别动，一起给我预览。",
+      "mode": "answer",
+      "operations": 0
+    },
+    {
+      "q": "我刚才让你把哪两站改成多久了？只看草案，先别动。",
+      "mode": "answer",
+      "operations": 0
+    },
+    {
+      "q": "第二站还是留75分钟，其他按刚才的方案，一起给我看。",
+      "mode": "answer",
+      "operations": 0
+    }
+  ],
+  "model": "deepseek-flash",
+  "map": "synthetic, zero external calls",
+  "suppliers": "synthetic professional responses",
+  "turns": [
+    {
+      "question": "把第一天的人民公园改为45分钟，宽窄巷子改为90分钟。成都博物馆和顺序都别动，一起给我预览。",
+      "answer": "第 1 天的调整已核算。你可以继续改其中一站，或接受下面的方案。",
+      "tools": [
+        {
+          "tool": "preview_changes",
+          "step": 1,
+          "status": "error"
+        },
+        {
+          "tool": "preview_changes",
+          "step": 2,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 5,
+      "blocks": [
+        "proposal"
+      ],
+      "state": "preview",
+      "candidates": [],
+      "proposed": [
+        {
+          "id": "park",
+          "place": "人民公园",
+          "day": 1,
+          "minutes": 45
+        },
+        {
+          "id": "lanes",
+          "place": "宽窄巷子",
+          "day": 1,
+          "minutes": 90
+        },
+        {
+          "id": "museum",
+          "place": "成都博物馆",
+          "day": 1,
+          "minutes": 60
+        }
+      ]
+    },
+    {
+      "question": "我刚才让你把哪两站改成多久了？只看草案，先别动。",
+      "answer": "你刚才让我改的是第 1 天的这两站停留时长：\n\n- **人民公园**：由 60 分钟改为 **45 分钟**\n- **宽窄巷子**：由 60 分钟改为 **90 分钟**\n\n另外你当时要求 **成都博物馆保持 60 分钟、三个站的顺序都不动**，这次只是改了这两站的停留时间，没有增删或换地点。\n\n现在这份草案还在待接受状态，我没有动它。需要接受、继续修改或取消，告诉我一声即可。",
+      "tools": [
+        {
+          "tool": "finish",
+          "step": 1,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 0,
+      "blocks": [],
+      "state": "preview",
+      "candidates": []
+    },
+    {
+      "question": "第二站还是留75分钟，其他按刚才的方案，一起给我看。",
+      "answer": "第 1 天的调整已核算。你可以继续改其中一站，或接受下面的方案。",
+      "tools": [
+        {
+          "tool": "preview_changes",
+          "step": 1,
+          "status": "ok"
+        }
+      ],
+      "specialist": [],
+      "simulated_map_reads": 2,
+      "blocks": [
+        "proposal"
+      ],
+      "state": "preview",
+      "candidates": [],
+      "proposed": [
+        {
+          "id": "park",
+          "place": "人民公园",
+          "day": 1,
+          "minutes": 45
+        },
+        {
+          "id": "lanes",
+          "place": "宽窄巷子",
+          "day": 1,
+          "minutes": 75
+        },
+        {
+          "id": "museum",
+          "place": "成都博物馆",
+          "day": 1,
+          "minutes": 60
+        }
+      ]
+    }
+  ],
+  "readback": {
+    "saved": [
+      45,
+      75,
+      60
+    ],
+    "version": 2,
+    "today": [
+      "09:00–09:45",
+      "09:53–11:08",
+      "11:16–12:16"
+    ],
+    "map_order": [
+      "park",
+      "lanes",
+      "museum"
+    ],
+    "undo": [
+      60,
+      60,
+      60
+    ]
+  },
+  "passed": true
+}

@@ -1,0 +1,558 @@
+{
+  "case": "A07",
+  "sent": "2026-11-28T14:36:08.113Z",
+  "settled": "2026-11-28T14:36:22.423Z",
+  "elapsed_ms": 13780,
+  "task": {
+    "walk": null,
+    "spending": null,
+    "admission_group": null,
+    "area_only": false,
+    "single_adult_admission": false,
+    "check_inventory": false,
+    "research_needs": [],
+    "city": "北京",
+    "answer_kind": "recommendations",
+    "topics": [],
+    "requested_count": 2,
+    "intent": "discover",
+    "day": 1,
+    "anchor": "颐和园",
+    "kinds": [
+      "visit"
+    ],
+    "scope": "inside",
+    "keyword": "",
+    "budget": null,
+    "exclude_terms": [],
+    "change_choices": false,
+    "origin": null,
+    "destination": null,
+    "mode": "walking",
+    "operation": "reorder",
+    "target": null,
+    "minutes": null,
+    "clarification": null,
+    "resolved_question": "第一次来颐和园，园内最值得看的两处是哪里？"
+  },
+  "evidence": {
+    "version": "research-evidence/1.4.0",
+    "claims": 30,
+    "gaps": [
+      {
+        "topic": "features",
+        "kind": "content",
+        "reason": "no_applicable_material",
+        "claim_ids": []
+      }
+    ],
+    "excluded_count": 6
+  },
+  "research": {
+    "sources": [],
+    "research_reason": "content_gap",
+    "errors": [
+      {
+        "stage": "web",
+        "code": "no_matching_content"
+      }
+    ]
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 3,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 3889,
+      "completion_tokens": 316,
+      "total_tokens": 4205,
+      "prompt_tokens_details": {
+        "cached_tokens": 2048
+      },
+      "prompt_cache_hit_tokens": 2048,
+      "prompt_cache_miss_tokens": 1841
+    },
+    "milliseconds": 7425,
+    "composition_milliseconds": 2237,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "missing_citations",
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 2,
+      "milliseconds": 5188,
+      "reviewed_paragraphs": 3,
+      "total_paragraphs": 3,
+      "edited_paragraphs": 3,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [
+        "REVIEW_SOURCE_INVALID"
+      ],
+      "usage": {
+        "prompt_tokens": 3350,
+        "completion_tokens": 624,
+        "total_tokens": 3974,
+        "prompt_tokens_details": {
+          "cached_tokens": 3072
+        },
+        "prompt_cache_hit_tokens": 3072,
+        "prompt_cache_miss_tokens": 278
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 24,
+      "selected": 0,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.9.0",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 3,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 3889,
+          "completion_tokens": 316,
+          "total_tokens": 4205,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 1841
+        },
+        "milliseconds": 7425,
+        "composition_milliseconds": 2237,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "missing_citations",
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 2,
+          "milliseconds": 5188,
+          "reviewed_paragraphs": 3,
+          "total_paragraphs": 3,
+          "edited_paragraphs": 3,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [
+            "REVIEW_SOURCE_INVALID"
+          ],
+          "usage": {
+            "prompt_tokens": 3350,
+            "completion_tokens": 624,
+            "total_tokens": 3974,
+            "prompt_tokens_details": {
+              "cached_tokens": 3072
+            },
+            "prompt_cache_hit_tokens": 3072,
+            "prompt_cache_miss_tokens": 278
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 24,
+          "selected": 0,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.9.0"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "primary_suppliers",
+      "start_ms": 0,
+      "milliseconds": 9,
+      "status": "ok",
+      "providers": [
+        "flyai"
+      ]
+    },
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 935,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 935,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "complementary_supplier",
+      "start_ms": 936,
+      "milliseconds": 3199,
+      "status": "ok",
+      "provider": "meituan",
+      "reason": "missing_applicable_content"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 4135,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 4622,
+      "milliseconds": 383,
+      "status": "ok",
+      "reason": "content_gap",
+      "topics": [
+        "features"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 5005,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 5006,
+      "milliseconds": 7425,
+      "status": "ok"
+    }
+  ],
+  "sources": [
+    {
+      "id": "poi-B000A9LFKZ",
+      "label": "颐和园-画中游 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B000A9LFKZ&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B000AA848H",
+      "label": "颐和园长廊 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B000AA848H&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B000AA20S7",
+      "label": "万寿山 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B000AA20S7&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "poi-B000A7J3H1",
+      "label": "颐和园博物馆 · 高德地图",
+      "url": "https://uri.amap.com/poidetail?poiid=B000A7J3H1&src=manxing&callnative=0",
+      "kind": "platform_fields"
+    }
+  ],
+  "question": "第一次来颐和园，最值得看哪两处？",
+  "date": "2026-12-01",
+  "trip_end": "2026-12-01",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "颐和园",
+  "text": "第一次来颐和园，可以把颐和园长廊和画中游作为两处优先参考：前者是沿湖展开的长廊景观，后者位于万寿山一带，可连着看山景和园林建筑。[2][1]\n\n颐和园长廊：长廊景观，适合沿湖慢走；平台地点字段显示24小时营业。[2]\n画中游：位于万寿山一带，可连着看山景和园林建筑；平台地点字段显示08:00—18:00。[1]\n\n如果还想登高看远景，可把万寿山作为加选，其平台地点字段显示06:30—18:00；整体开放时间是否为当日安排尚未确认，出发前可再核实。[3]",
+  "links": [
+    {
+      "title": "查看依据 2：颐和园长廊 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B000AA848H&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 1：颐和园-画中游 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B000A9LFKZ&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 2：颐和园长廊 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B000AA848H&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 1：颐和园-画中游 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B000A9LFKZ&src=manxing&callnative=0"
+    },
+    {
+      "title": "查看依据 3：万寿山 · 高德地图",
+      "href": "https://uri.amap.com/poidetail?poiid=B000AA20S7&src=manxing&callnative=0"
+    }
+  ],
+  "steps": [
+    "已收到你的问题",
+    "正在理解这次旅行安排",
+    "正在查找合适地点",
+    "找到 43 个符合条件的地点",
+    "正在查找合适地点",
+    "正在查找相关游玩资料",
+    "正在整理与你的问题相关的答案",
+    "正在核对价格、规则或关键条件",
+    "正在完成关键条件核对"
+  ],
+  "suppliers": [
+    {
+      "provider": "flyai",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "error",
+      "code": "rate_limited",
+      "requests": 1
+    },
+    {
+      "provider": "meituan",
+      "tool": "consult",
+      "item_count": 0,
+      "status": "ok",
+      "requests": 1
+    }
+  ],
+  "routing": {
+    "version": "supplier-routing/2.1.0",
+    "strategy": "domain",
+    "domain": "attraction",
+    "required_topics": [
+      "features"
+    ],
+    "initial_providers": [
+      "flyai"
+    ],
+    "secondary_provider": "meituan",
+    "available_providers": [
+      "meituan",
+      "flyai"
+    ],
+    "evidence_mode": "live",
+    "supplement": {
+      "provider": "meituan",
+      "reason": "missing_applicable_content",
+      "topics": [
+        "features"
+      ],
+      "status": "queried",
+      "added_claims": 0
+    }
+  },
+  "gaps": [
+    {
+      "topic": "features",
+      "kind": "content",
+      "reason": "no_applicable_material"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "places",
+      "places": [
+        "颐和园长廊",
+        "颐和园-画中游"
+      ]
+    },
+    {
+      "type": "supplier_advice",
+      "provider": "meituan"
+    }
+  ],
+  "usage": {
+    "input_tokens": 13462,
+    "output_tokens": 1758,
+    "cache_hit_tokens": 10236,
+    "model_calls": 5,
+    "tool_calls": 4,
+    "provider_calls": 3,
+    "web_calls": 1,
+    "supplier_calls": 2
+  },
+  "route": "coordinator",
+  "trace": [
+    {
+      "role": "coordinator",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 1243,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2622,
+        "completion_tokens": 158,
+        "total_tokens": 2780,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 574
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "stage": "resolved_task",
+      "intent": "discover",
+      "scope": "inside",
+      "origin": null,
+      "destination": null,
+      "mode": "walking",
+      "anchor": "颐和园",
+      "kinds": [
+        "visit"
+      ],
+      "requested_count": 2,
+      "single_adult_admission": false
+    },
+    {
+      "tool": "get_place_details",
+      "input": {
+        "city": "北京",
+        "provider_id": "B000A7O1CU"
+      },
+      "status": "ok",
+      "milliseconds": 101
+    },
+    {
+      "tool": "supplier_flyai",
+      "input": {
+        "city": "北京",
+        "scope": "inside",
+        "topics": []
+      },
+      "status": "unavailable",
+      "milliseconds": 9
+    },
+    {
+      "tool": "supplier_meituan",
+      "input": {
+        "city": "北京",
+        "scope": "inside",
+        "topics": [
+          "features"
+        ]
+      },
+      "status": "ok",
+      "milliseconds": 3199
+    },
+    {
+      "role": "research_editor",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 486,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 1154,
+        "completion_tokens": 5,
+        "total_tokens": 1159,
+        "prompt_tokens_details": {
+          "cached_tokens": 1020
+        },
+        "prompt_cache_hit_tokens": 1020,
+        "prompt_cache_miss_tokens": 134
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "tool": "research_web",
+      "input": {
+        "host": "api.deepseek.com"
+      },
+      "status": "ok",
+      "milliseconds": 335
+    },
+    {
+      "phase": "web_evidence",
+      "operation": "search",
+      "query": "北京市 颐和园 第一次来颐和园，最值得看哪两处？",
+      "status": "ok",
+      "count_returned": 5
+    },
+    {
+      "role": "researcher",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 2235,
+      "first_token_ms": 205,
+      "usage": {
+        "prompt_tokens": 3889,
+        "completion_tokens": 316,
+        "total_tokens": 4205,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 1841
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 2891,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 2447,
+        "completion_tokens": 655,
+        "total_tokens": 3102,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 399
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    },
+    {
+      "role": "researcher_review",
+      "model": "deepseek-flash",
+      "skill": "travel-skills/1.9.0",
+      "milliseconds": 2291,
+      "first_token_ms": null,
+      "usage": {
+        "prompt_tokens": 3350,
+        "completion_tokens": 624,
+        "total_tokens": 3974,
+        "prompt_tokens_details": {
+          "cached_tokens": 3072
+        },
+        "prompt_cache_hit_tokens": 3072,
+        "prompt_cache_miss_tokens": 278
+      },
+      "finish_reason": "stop",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "destinations": [
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B000AA848H&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B000AA848H/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B000A9LFKZ&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B000A9LFKZ/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    },
+    {
+      "href": "https://uri.amap.com/poidetail?poiid=B000AA20S7&src=manxing&callnative=0",
+      "destination": "https://ditu.amap.com/detail/B000AA20S7/?src=manxing&callnative=0&innersrc=uriapi",
+      "title": "验证码拦截"
+    }
+  ],
+  "clicked": {
+    "href": "https://uri.amap.com/poidetail?poiid=B000AA848H&src=manxing&callnative=0",
+    "destination": "https://ditu.amap.com/detail/B000AA848H/?src=manxing&callnative=0&innersrc=uriapi",
+    "title": "验证码拦截"
+  }
+}

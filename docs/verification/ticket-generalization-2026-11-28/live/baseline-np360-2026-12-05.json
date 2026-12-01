@@ -1,0 +1,842 @@
+{
+  "id": "np360-2026-12-05",
+  "suite": "baseline",
+  "mode": "live",
+  "replay_policy": null,
+  "as_of": "2026-11-28",
+  "visit_date": "2026-12-05",
+  "input": {
+    "question": "2026-12-05去香港昂坪360，1名普通成人的标准车厢来回票每人多少钱？这个日期现在能订吗？请附来源。",
+    "scope": {
+      "type": "day",
+      "day": 1
+    },
+    "party_size": 1
+  },
+  "city": "香港",
+  "name": "昂坪360",
+  "started_at": "2026-11-28T06:12:43.666Z",
+  "elapsed_ms": 4495,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 3,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "8124745b11c8156ab5bd483999fa0b1462336f8b79124d37fdb7a87f38651be3",
+        "visible_context_hash": "9fe5e15c371c9f8f98493038e9a0b6b930dbe13d58bbf489b1436712b8039740",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 280
+    },
+    {
+      "n": 2,
+      "kind": "map",
+      "tool": "text",
+      "url": "https://restapi.amap.com/v3/place/text?city=%E9%A6%99%E6%B8%AF&citylimit=true&extensions=all&keywords=%E6%98%82%E5%9D%AA360&offset=10&page=1",
+      "start_ms": 1164,
+      "input": null,
+      "status": 200,
+      "return": [],
+      "ms": 99
+    },
+    {
+      "n": 3,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1270,
+      "input": {
+        "query": "香港 昂坪360 2026-12-05去香港昂坪360，1名普通成人的标准车厢来回票每人多少钱？这个日期现在能订吗？请附来源。",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "單程 / 來回纜車門票",
+          "url": "https://www.np360.com.hk/tickets-promotions/tickets-tours/other-tickets/single-round-trip-cable-car-ticket",
+          "characters": 1086,
+          "body_sha256": "f16fc9836a44a919f3400fcdb9b0dbf55c33b259cd5f70f9a9d5b24cc85a8b5b",
+          "excerpt": "返回\n\n# 單程 / 來回纜車門票\n\n纜車\n\n來體驗世界十大最佳纜車，在大嶼山展開海陸空之旅！\n\n昂坪纜車分別有標準車廂、水晶車廂及全景纜車可供選擇。每程纜車車程約25分鐘，你可因應行程選乘單程或來回纜車往返東涌及昂坪。\n\n你亦可憑一張來回纜車門票於去程及回程選擇乘搭不同纜車車廂，尊享兩種不同體驗。\n\n### 來回纜車門票\n\n成人 | 小童* | 長者^ \n",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "单程 / 来回缆车门票",
+          "url": "https://www.np360.com.hk/sc/tickets-promotions/tickets-tours/other-tickets/single-round-trip-cable-car-ticket",
+          "characters": 1085,
+          "body_sha256": "c5403ab10d51fa34c1713c1e2e365648894747f0987c22292bb5557a69702256",
+          "excerpt": "返回\n\n# 单程 / 来回缆车门票\n\n缆车\n\n来体验世界十大最佳缆车，在大屿山展开海陆空之旅！\n\n昂坪缆车分别有标准车厢、水晶车厢及全景缆车可供选择。每程缆车车程约25分钟，你可因应行程选乘单程或来回缆车往返东涌及昂坪。\n\n你亦可凭一张来回缆车门票于去程及回程选择乘搭不同缆车车厢，尊享两种不同体验。\n\n### 来回缆车门票\n\n成人 | 小童* | 长者^ \n",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "港人限定快閃優惠 - $88來回纜車(標準車廂)門票",
+          "url": "https://www.np360.com.hk/tc/tickets-promotions/promotions/locals-exclusive-flash-sale-88-round-trip-cable-car-offer",
+          "characters": 1648,
+          "body_sha256": "b163d5e048e2d591d6a0df955ea6382c41bb578e2b1244ec85915f7026f9b8c5",
+          "excerpt": "重要通知：(4)\n\n請務必經由昂坪360官方網站、售票處或官方授權渠道購買纜車門票。於任何非官方網站或非官方授權渠道購入的纜車門票均不會被接受，一經發現將予以作廢，不作退款。條款及細則\n\n昂坪360就2026年2月26日網絡攻擊事件提醒賓客保持警惕\n\n提防偽冒網站: 有不法網站冒充昂坪360網站出售虛假門票，可能盜取個人及付款資料。為保障安全，請只經昂坪36",
+          "amount_hints": [],
+          "truncated": null
+        },
+        {
+          "title": "昂坪360 - 昂坪360",
+          "url": "https://touch.piao.qunar.com/touch/detail_4227670899.html",
+          "characters": 4700,
+          "body_sha256": "f1d2d698260cd69f730cfadda2a5fad7649255ec298c2cc84bfac0cec34e5e87",
+          "excerpt": "# 昂坪360\n\n537\n\n去app享受更低价\n\n中国内地旅客福利【中国内地旅客福利】即日起至2026年11月30日，宾客持有效双程标准缆车票及港澳通行证到昂坪市集360旅游咨询中心（17:00前），即可将昂坪至东涌的标准车厢免费升级至水晶车厢。(提示有效期2026/10/30至2026/12/1)\n\n###### 昂坪360水晶车厢门票成人票-单程【单程】",
+          "amount_hints": [
+            "¥3268",
+            "¥2860",
+            "¥151",
+            "¥77",
+            "¥204",
+            "¥288",
+            "¥188",
+            "¥345",
+            "¥250",
+            "¥345"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "大屿山门票-去哪儿网门票预订",
+          "url": "https://touch.piao.qunar.com/touch/detail_2648216007.html?st=a3clM0QlRTglODclQUElRTclODQlQjYlRTklQTMlOEUlRTUlODUlODklMjZpZCUzRDk2MDElMjZ0eXBlJTNEMCUyNmlkeCUzRDMwJTI2cXQlM0R0YWclMjZhcGslM0QzJTI2c2MlM0RUT1VDSCUyNmFidHJhY2UlM0Rid2QlNDAlRTYlOUMlQUMlRTUlOUMlQjAlMjZ1ciUzRCVFNSVCOSVCRiVFNSVCNyU5RSUyNmxyJTNEJUU1JUI5JUJGJUU1JUI3JTlFJTI2ZnQlM0QlN0IlN0Q%3D",
+          "characters": 1800,
+          "body_sha256": "724ff24c5119a36c05dc21454b5403f4385fed3bc48d999371f9a0d6e00717a9",
+          "excerpt": "# 大屿山\n\n26\n\n去app享受更低价\n\n###### 水晶车厢往返成人门票1张\n\n- 可订明日\n\n- 随时退\n\n要出发直营预订须知\n\n###### 水晶车厢往返儿童门票1张\n\n- 可订明日\n\n- 随时退无需换票\n\n要出发直营预订须知\n\n往返水晶缆车车厢往返标准缆车车厢交通票餐饮票景点套票\n\n切换分类\n\n往返水晶缆车车厢往返标准缆车车厢交通票餐饮票景点套票",
+          "amount_hints": [
+            "¥240",
+            "¥151",
+            "¥218",
+            "¥285.3",
+            "¥188",
+            "¥95",
+            "¥98",
+            "¥223.6",
+            "¥19",
+            "¥266"
+          ],
+          "truncated": null
+        }
+      ],
+      "ms": 392
+    },
+    {
+      "n": 4,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 1680,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d29f7b95e23f4a18e0d183f0871542e8fac053355a4d24122e09bf601085bbe6",
+        "visible_context_hash": "94069cc7d6b99598f05c233777c380590b1b6fbdc66f03144c276971717f89dd",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 103
+    },
+    {
+      "n": 5,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 3611,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d70c782acac6ea42284d48c3befa874a1036f51aa4b3d51c78fb4624f8535ada",
+        "visible_context_hash": "4a347421b4bc16e040922a6df169c4197ef43d63e7a550786b7a5c283529a7f9",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 113
+    }
+  ],
+  "events": [],
+  "suppliers": [],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 1,
+      "milliseconds": 0,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 2,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 3,
+      "milliseconds": 399,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 402,
+      "milliseconds": 8,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 410,
+      "milliseconds": 2811,
+      "status": "ok"
+    }
+  ],
+  "fixture_misses": [],
+  "answer": "目前查到的资料里还没确认“2026-12-05 的标准车厢来回票每人多少钱，以及这个日期能不能现在订票”，因此我不敢给出具体价格，也不能保证当日有余票。\n\n现有资料只能确认两点：\n\n- 购票渠道方面，请通过昂坪360官网、售票处或官方授权渠道购买缆车门票[web-mx00k3k6-ldbql-3]。\n- 若因天气等原因缆车停驶，可到东涌缆车站售票处、昂坪缆车站售票处或电邮 info@np360.com.hk 办理改期或退票[web-mx00k3k6-ldbql-1][web-mx00k3k6-ldbql-2]。\n\n要确认2026-12-05的成人标准车厢来回票价及可订状态，最直接的做法是进官方购票页选定该日期和“成人／标准车厢／来回”选项，以页面实际显示的价格和库存为准。",
+  "trace": {
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 1153,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1279,
+          "completion_tokens": 170,
+          "total_tokens": 1449,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 383
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "attempt": 1
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "香港",
+          "text": "昂坪360"
+        },
+        "status": "unavailable",
+        "milliseconds": 102
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 1,
+        "milliseconds": 0,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 2,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 392
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 3,
+        "milliseconds": 399,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 402,
+        "milliseconds": 8,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 1930,
+        "first_token_ms": 115,
+        "usage": {
+          "prompt_tokens": 3526,
+          "completion_tokens": 281,
+          "total_tokens": 3807,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 1990
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 874,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 2482,
+          "completion_tokens": 67,
+          "total_tokens": 2549,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 1714
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 410,
+        "milliseconds": 2811,
+        "status": "ok"
+      }
+    ],
+    "usage": {
+      "input_tokens": 7287,
+      "output_tokens": 518,
+      "cache_hit_tokens": 3200,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "provider_calls": 1,
+      "web_calls": 1,
+      "supplier_calls": 0
+    },
+    "elapsed_ms": 4486,
+    "first_progress_ms": 2,
+    "first_content_ms": 4485,
+    "route": "coordinator",
+    "skill_version": "travel-skills/1.6.0",
+    "model": "deepseek-flash"
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 3526,
+      "completion_tokens": 281,
+      "total_tokens": 3807,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 1990
+    },
+    "milliseconds": 2806,
+    "composition_milliseconds": 1930,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "missing_citations",
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 875,
+      "reviewed_paragraphs": 4,
+      "total_paragraphs": 4,
+      "edited_paragraphs": 0,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 2482,
+        "completion_tokens": 67,
+        "total_tokens": 2549,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 1714
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 35,
+      "selected": 5,
+      "irrelevant": 30,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.6.0",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 3526,
+          "completion_tokens": 281,
+          "total_tokens": 3807,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 1990
+        },
+        "milliseconds": 2806,
+        "composition_milliseconds": 1930,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "missing_citations",
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 875,
+          "reviewed_paragraphs": 4,
+          "total_paragraphs": 4,
+          "edited_paragraphs": 0,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 2482,
+            "completion_tokens": 67,
+            "total_tokens": 2549,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1714
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 35,
+          "selected": 5,
+          "irrelevant": 30,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.6.0"
+      }
+    ]
+  },
+  "writer_inputs": [
+    {
+      "question": "2026-12-05去香港昂坪360，1名普通成人的标准车厢来回票每人多少钱？这个日期现在能订吗？请附来源。",
+      "visit_date": "2026-12-05",
+      "source_ids": [
+        "web-mx00k3k6-ldbql-1",
+        "web-mx00k3k6-ldbql-2",
+        "web-mx00k3k6-ldbql-3"
+      ],
+      "evidence_groups": {
+        "total": 35,
+        "selected": 5,
+        "irrelevant": 30,
+        "expired": 0
+      },
+      "context_keys": [
+        "question",
+        "city",
+        "visit_date",
+        "party_size",
+        "intent",
+        "answer_kind",
+        "scope",
+        "topics",
+        "budget",
+        "kinds",
+        "keyword",
+        "exclude_terms",
+        "exclude_ids",
+        "excluded_places",
+        "preferences",
+        "history",
+        "as_of_date",
+        "response_focus",
+        "target",
+        "candidates",
+        "evidence_groups",
+        "fact_constraints",
+        "unresolved",
+        "sources",
+        "citation_sources",
+        "evidence_version",
+        "material_selection",
+        "answer_contract"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": []
+    },
+    {
+      "phase": "final",
+      "claims": [
+        {
+          "id": "claim-1eukdps",
+          "text": "^「長者」票價適用於持有有效香港樂悠咭或香港長者咭之香港居民作年齡證明。"
+        },
+        {
+          "id": "claim-vhuhlx",
+          "text": "昂坪纜車門票 - 條款及細則"
+        },
+        {
+          "id": "claim-bpihfa",
+          "text": "所有費用以港幣定價。"
+        },
+        {
+          "id": "claim-1lcryn",
+          "text": "如因天氣或其他理由引致纜車停止服務,賓客可於昂坪360東涌纜車站售票處、昂坪纜車站售票處或電郵至info@np360.com.hk辦理改期或退票手續。"
+        },
+        {
+          "id": "claim-s4asyw",
+          "text": "條款細則如有更改,恕不另行通知。"
+        },
+        {
+          "id": "claim-1l9czpb",
+          "text": "如有任何爭議,昂坪360有限公司將保留最終決定權。"
+        },
+        {
+          "id": "claim-179g2",
+          "text": "如有查詢及票務問題,請致電昂坪360賓客服務熱線 (852) 3666 0606。"
+        },
+        {
+          "id": "claim-1fi1wpk",
+          "text": "^「长者」票价适用于持有有效香港乐悠咭或香港长者咭之香港居民作年龄证明。"
+        },
+        {
+          "id": "claim-pkvk0h",
+          "text": "昂坪缆车门票 - 条款及细则"
+        },
+        {
+          "id": "claim-1k5uwyi",
+          "text": "所有费用以港币定价。"
+        },
+        {
+          "id": "claim-128jkyc",
+          "text": "如因天气或其他理由引致缆车停止服务,宾客可于昂坪360东涌缆车站售票处、昂坪缆车站售票处或电邮至info@np360.com.hk办理改期或退票手续。"
+        },
+        {
+          "id": "claim-16e33ui",
+          "text": "条款细则如有更改,恕不另行通知。"
+        },
+        {
+          "id": "claim-3a8v8m",
+          "text": "如有任何争议,昂坪360有限公司将保留最终决定权。"
+        },
+        {
+          "id": "claim-1qt3kbh",
+          "text": "如有查询及票务问题,请致电昂坪360宾客服务热线 (852) 3666 0606。"
+        },
+        {
+          "id": "claim-1dv8stj",
+          "text": "重要通知:(4)"
+        },
+        {
+          "id": "claim-o894v5",
+          "text": "請務必經由昂坪360官方網站、售票處或官方授權渠道購買纜車門票。"
+        },
+        {
+          "id": "claim-9xkum3",
+          "text": "於任何非官方網站或非官方授權渠道購入的纜車門票均不會被接受,一經發現將予以作廢,不作退款。"
+        },
+        {
+          "id": "claim-nflayp",
+          "text": "條款及細則"
+        },
+        {
+          "id": "claim-5nw4q3",
+          "text": "昂坪360就2026年2月26日網絡攻擊事件提醒賓客保持警惕"
+        },
+        {
+          "id": "claim-15d1ytk",
+          "text": "提防偽冒網站: 有不法網站冒充昂坪360網站出售虛假門票,可能盜取個人及付款資料。"
+        },
+        {
+          "id": "claim-1tqfcs2",
+          "text": "為保障安全,請只經昂坪360官方網站 (www.np360.com.hk) 或授權平台購票。"
+        },
+        {
+          "id": "claim-1peez5m",
+          "text": "勿向可疑網站提供個人或信用卡資訊。"
+        },
+        {
+          "id": "claim-1lhi6j8",
+          "text": "「心經簡林」於2025年6月5日起暫停開放以進行翻修工程。"
+        },
+        {
+          "id": "claim-1p2hbn7",
+          "text": "詳情"
+        },
+        {
+          "id": "claim-wl27sz",
+          "text": "請務必經由昂坪360官方網站、售票處或官方授權渠道購買纜車門票。"
+        },
+        {
+          "id": "claim-b6hdv7",
+          "text": "於任何非官方網站或非官方授權渠道購入的纜車門票均不會被接受,一經發現將予以作廢,不作退款。"
+        },
+        {
+          "id": "claim-adcadg",
+          "text": "條款及細則"
+        },
+        {
+          "id": "claim-1mgpddk",
+          "text": "昂坪360就2026年2月26日網絡攻擊事件提醒賓客保持警惕"
+        },
+        {
+          "id": "claim-t4hjg5",
+          "text": "提防偽冒網站: 有不法網站冒充昂坪360網站出售虛假門票,可能盜取個人及付款資料。"
+        },
+        {
+          "id": "claim-spfh0u",
+          "text": "為保障安全,請只經昂坪360官方網站 (www.np360.com.hk) 或授權平台購票。"
+        },
+        {
+          "id": "claim-1eyikig",
+          "text": "勿向可疑網站提供個人或信用卡資訊。"
+        },
+        {
+          "id": "claim-1s3mktt",
+          "text": "「心經簡林」於2025年6月5日起暫停開放以進行翻修工程。"
+        },
+        {
+          "id": "claim-mvimj3",
+          "text": "詳情"
+        },
+        {
+          "id": "claim-1sd8kpw",
+          "text": "繁體中文"
+        },
+        {
+          "id": "claim-1qtl84l",
+          "text": "返回"
+        },
+        {
+          "id": "claim-15w3647",
+          "text": "港人限定快閃優惠 - $88來回纜車(標準車廂)門票"
+        },
+        {
+          "id": "claim-ef6jqh",
+          "text": "限時優惠"
+        },
+        {
+          "id": "claim-1fjymy8",
+          "text": "由2026年11月27日至2026年11月30日,本地居民可於昂坪360官方網站以優惠價購買來回纜車(標準車廂)門票。"
+        },
+        {
+          "id": "claim-nlhp21",
+          "text": "門票使用期為2026年11月27日至2026年12月31日。"
+        },
+        {
+          "id": "claim-v02n4v",
+          "text": "賓客於乘坐纜車當日需向昂坪360職員出示有效香港居民身份證明文件以核實身份,方可享有優惠。"
+        },
+        {
+          "id": "claim-18avzi7",
+          "text": "來回纜車"
+        },
+        {
+          "id": "claim-1an5jx5",
+          "text": "(標準車廂)"
+        },
+        {
+          "id": "claim-1sh90r9",
+          "text": "| 成人 | 小童 | 長者"
+        },
+        {
+          "id": "claim-16ar8fj",
+          "text": "原價"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-1lcryn",
+            "claim-1fi1wpk",
+            "claim-pkvk0h",
+            "claim-128jkyc",
+            "claim-o894v5",
+            "claim-wl27sz"
+          ]
+        }
+      ],
+      "source_ids": [
+        "web-mx00k3k6-ldbql-1",
+        "web-mx00k3k6-ldbql-2",
+        "web-mx00k3k6-ldbql-3"
+      ]
+    }
+  ],
+  "catalogs": [],
+  "articles": [
+    {
+      "id": "web-mx00k3k6-ldbql-1",
+      "url": "https://www.np360.com.hk/tickets-promotions/tickets-tours/other-tickets/single-round-trip-cable-car-ticket",
+      "entity": "昂坪360",
+      "label": "單程 / 來回纜車門票"
+    },
+    {
+      "id": "web-mx00k3k6-ldbql-2",
+      "url": "https://www.np360.com.hk/sc/tickets-promotions/tickets-tours/other-tickets/single-round-trip-cable-car-ticket",
+      "entity": "昂坪360",
+      "label": "单程 / 来回缆车门票"
+    },
+    {
+      "id": "web-mx00k3k6-ldbql-3",
+      "url": "https://www.np360.com.hk/tc/tickets-promotions/promotions/locals-exclusive-flash-sale-88-round-trip-cable-car-offer",
+      "entity": "昂坪360",
+      "label": "港人限定快閃優惠 - $88來回纜車(標準車廂)門票"
+    }
+  ],
+  "sources": [
+    {
+      "id": "web-mx00k3k6-ldbql-1",
+      "label": "單程 / 來回纜車門票",
+      "provider": "昂坪360",
+      "url": "https://www.np360.com.hk/tickets-promotions/tickets-tours/other-tickets/single-round-trip-cable-car-ticket",
+      "published_at": null,
+      "checked_at": "2026-11-28T06:12:45.332Z",
+      "retrieval_kind": "read_content",
+      "publisher_type": "unverified",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "verification_status": "unverified",
+      "entity_name": "昂坪360",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx00k3k6-ldbql-2",
+      "label": "单程 / 来回缆车门票",
+      "provider": "昂坪360",
+      "url": "https://www.np360.com.hk/sc/tickets-promotions/tickets-tours/other-tickets/single-round-trip-cable-car-ticket",
+      "published_at": null,
+      "checked_at": "2026-11-28T06:12:45.332Z",
+      "retrieval_kind": "read_content",
+      "publisher_type": "unverified",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "verification_status": "unverified",
+      "entity_name": "昂坪360",
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx00k3k6-ldbql-3",
+      "label": "港人限定快閃優惠 - $88來回纜車(標準車廂)門票",
+      "provider": "昂坪360",
+      "url": "https://www.np360.com.hk/tc/tickets-promotions/promotions/locals-exclusive-flash-sale-88-round-trip-cable-car-offer",
+      "published_at": null,
+      "checked_at": "2026-11-28T06:12:45.333Z",
+      "retrieval_kind": "read_content",
+      "publisher_type": "unverified",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "verification_status": "unverified",
+      "entity_name": "昂坪360",
+      "kind": "web_passage"
+    }
+  ],
+  "diagnostics": [
+    {
+      "call": 3,
+      "title": "單程 / 來回纜車門票",
+      "url": "https://www.np360.com.hk/tickets-promotions/tickets-tours/other-tickets/single-round-trip-cable-car-ticket",
+      "parsed_in_isolation": [],
+      "accepted_article_url": true
+    },
+    {
+      "call": 3,
+      "title": "单程 / 来回缆车门票",
+      "url": "https://www.np360.com.hk/sc/tickets-promotions/tickets-tours/other-tickets/single-round-trip-cable-car-ticket",
+      "parsed_in_isolation": [],
+      "accepted_article_url": true
+    },
+    {
+      "call": 3,
+      "title": "港人限定快閃優惠 - $88來回纜車(標準車廂)門票",
+      "url": "https://www.np360.com.hk/tc/tickets-promotions/promotions/locals-exclusive-flash-sale-88-round-trip-cable-car-offer",
+      "parsed_in_isolation": [
+        {
+          "text": "| 成人 | 小童 | 長者"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 3,
+      "title": "昂坪360 - 昂坪360",
+      "url": "https://touch.piao.qunar.com/touch/detail_4227670899.html",
+      "parsed_in_isolation": [
+        {
+          "text": "大小同价（10人以内）\n¥3268起"
+        },
+        {
+          "text": "大小同价（10人以内）\n¥2860起"
+        },
+        {
+          "text": "成人票（中国内地居民）\n¥151起"
+        },
+        {
+          "text": "儿童票（中国内地居民）\n¥77起"
+        },
+        {
+          "text": "老人票\n¥35起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 3,
+      "title": "大屿山门票-去哪儿网门票预订",
+      "url": "https://touch.piao.qunar.com/touch/detail_2648216007.html?st=a3clM0QlRTglODclQUElRTclODQlQjYlRTklQTMlOEUlRTUlODUlODklMjZpZCUzRDk2MDElMjZ0eXBlJTNEMCUyNmlkeCUzRDMwJTI2cXQlM0R0YWclMjZhcGslM0QzJTI2c2MlM0RUT1VDSCUyNmFidHJhY2UlM0Rid2QlNDAlRTYlOUMlQUMlRTUlOUMlQjAlMjZ1ciUzRCVFNSVCOSVCRiVFNSVCNyU5RSUyNmxyJTNEJUU1JUI5JUJGJUU1JUI3JTlFJTI2ZnQlM0QlN0IlN0Q%3D",
+      "parsed_in_isolation": [],
+      "accepted_article_url": false
+    }
+  ]
+}

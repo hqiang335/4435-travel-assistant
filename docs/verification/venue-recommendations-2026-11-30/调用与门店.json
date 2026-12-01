@@ -1,0 +1,748 @@
+{
+  "before": [
+    {
+      "question": "想住在熊猫基地附近方便第一天启程，推荐住宿酒店",
+      "route": "coordinator",
+      "error": null,
+      "answerStart": "住在熊猫基地附近确实适合第一天早起入园，但目前只有高德的地名、地址和评分，没有房价与入住评价，所以我先按位置帮你缩小到基地周边的民宿片区，房价要你选定日期后向店家确认。\n\n熊猫小憩栖梦民宿（熊猫基地店",
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "error",
+          "code": "rate_limited",
+          "requests": 1
+        },
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "mapCalls": [
+        {
+          "path": "/v5/place/around",
+          "params": {
+            "location": "104.138176,30.740573",
+            "page_num": "1",
+            "page_size": "25",
+            "radius": "1600",
+            "show_fields": "business,children,indoor,navi,photos",
+            "sortrule": "weight",
+            "types": "100000"
+          }
+        }
+      ]
+    },
+    {
+      "question": "酒店预算每晚500以内",
+      "route": "coordinator",
+      "error": "WRITER_REVIEW_FAILED",
+      "answerStart": "",
+      "suppliers": null,
+      "mapCalls": []
+    },
+    {
+      "question": "周围有什么好吃的餐馆",
+      "route": "coordinator",
+      "error": null,
+      "answerStart": "逛完熊猫基地想就近吃饭，可优先参考有地图定位的周边餐馆。给两个人推荐这几家，按口味和场景选：[2]\n\n想吃川菜、适合坐下来慢慢吃：可参考香林居酒楼，平台人均约76元，地址在熊猫大道1333号附1号[2",
+      "suppliers": [
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "mapCalls": [
+        {
+          "path": "/v5/place/around",
+          "params": {
+            "location": "104.138176,30.740573",
+            "page_num": "1",
+            "page_size": "25",
+            "radius": "1600",
+            "show_fields": "business,children,indoor,navi,photos",
+            "sortrule": "weight",
+            "types": "050100|050200|050300"
+          }
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "question": "想住在熊猫基地附近方便第一天启程，推荐住宿酒店",
+      "provider": "flyai",
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "status": "ok",
+          "tool": "consult"
+        }
+      ],
+      "budget": null,
+      "names": [
+        "成都保利公园皇冠假日酒店（熊猫基地店）",
+        "熊一猫困了酒店（成都熊猫基地店）",
+        "成都熊猫小栖2民宿（成都大熊猫繁育研究基地店）",
+        "梵拉图·栗子酒店（熊猫基地店）",
+        "铂领荟酒店（成都熊猫基地店）"
+      ],
+      "places": [
+        {
+          "supplier": "成都保利公园皇冠假日酒店（熊猫基地店）",
+          "amap": "成都保利公园皇冠假日酒店",
+          "id": "B001C80MIP",
+          "address": "蜀龙大道1980号保利公园198",
+          "alias": {
+            "basis": "street_address",
+            "anchor": "成都大熊猫繁育研究基地",
+            "distance_m": 1468,
+            "address_gap_m": null
+          }
+        },
+        {
+          "supplier": "梵拉图·栗子酒店（熊猫基地店）",
+          "amap": "梵拉图·栗子酒店(成都熊猫基地店)",
+          "id": "B0ID6GUTW1",
+          "address": "熊猫大道1116号"
+        }
+      ],
+      "mapCalls": [
+        {
+          "path": "/v3/place/text",
+          "terms": "成都保利公园皇冠假日酒店（熊猫基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "保利公园皇冠假日酒店"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "熊一猫困了酒店（成都熊猫基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "熊一猫困了酒店"
+        },
+        {
+          "path": "/v3/geocode/geo",
+          "address": "成华区斧头山一巷19号"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "成都熊猫小栖2民宿（成都大熊猫繁育研究基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "熊猫小栖2民宿"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "梵拉图·栗子酒店（熊猫基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "铂领荟酒店（成都熊猫基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "铂领荟酒店"
+        },
+        {
+          "path": "/v3/geocode/geo",
+          "address": "金牛区天回路170号"
+        }
+      ],
+      "models": [
+        {
+          "role": "coordinator",
+          "status": "ok"
+        },
+        {
+          "role": "supplier_venues",
+          "status": "ok"
+        },
+        {
+          "role": "venue_aliases",
+          "status": "ok"
+        }
+      ],
+      "pinIds": [
+        "B001C80MIP",
+        "B0ID6GUTW1"
+      ],
+      "webCalls": 0,
+      "verifiedRenderedLinks": 5,
+      "visibleAnswerStart": "基于飞猪搜索结果，成都大熊猫繁育研究基地（成华区熊猫大道1375号）周边有大量住宿可选。你没有给出每晚预算，因此以下不设房价上限；平台也没有提供具体房型、入住日期的报价与房态，所以无法给出实际房价，请在应用内查看实时价格。\n\n## 精选推荐\n\n**[成都保利公园皇冠假日酒店（熊猫基地店）](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter"
+    },
+    {
+      "question": "酒店预算每晚500以内",
+      "provider": "flyai",
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "status": "ok",
+          "tool": "consult"
+        }
+      ],
+      "budget": 500,
+      "names": [
+        "BOYE柏野酒店(成都熊猫基地店)",
+        "竹雅云栖酒店（成都熊猫基地店）",
+        "熊一猫困了酒店(成都熊猫基地店)",
+        "观云台酒店(熊猫基地店)",
+        "梵拉图·栗子酒店(熊猫基地店)"
+      ],
+      "places": [
+        {
+          "supplier": "BOYE柏野酒店(成都熊猫基地店)",
+          "amap": "BOYE柏野酒店(成都熊猫基地店)",
+          "id": "B0KB9H90ZS",
+          "address": "一里塘2期1栋45楼"
+        },
+        {
+          "supplier": "竹雅云栖酒店（成都熊猫基地店）",
+          "amap": "竹雅云栖酒店(成都熊猫基地店)",
+          "id": "B0JKR6SDDM",
+          "address": "斧头山路187号",
+          "alias": {
+            "basis": "street_address"
+          }
+        },
+        {
+          "supplier": "观云台酒店(熊猫基地店)",
+          "amap": "观云台酒店(成都熊猫基地店)",
+          "id": "B0K3UZKHL8",
+          "address": "蜀龙大道南段1688号3栋4层"
+        },
+        {
+          "supplier": "梵拉图·栗子酒店(熊猫基地店)",
+          "amap": "梵拉图·栗子酒店(成都熊猫基地店)",
+          "id": "B0ID6GUTW1",
+          "address": "熊猫大道1116号"
+        }
+      ],
+      "mapCalls": [
+        {
+          "path": "/v3/place/text",
+          "terms": "BOYE柏野酒店(成都熊猫基地店)"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "竹雅云栖酒店（成都熊猫基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "熊一猫困了酒店(成都熊猫基地店)"
+        },
+        {
+          "path": "/v3/geocode/geo",
+          "address": "成华区斧头山一巷19号"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "观云台酒店(熊猫基地店)"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "梵拉图·栗子酒店(熊猫基地店)"
+        }
+      ],
+      "models": [
+        {
+          "role": "coordinator",
+          "status": "ok"
+        },
+        {
+          "role": "supplier_venues",
+          "status": "ok"
+        }
+      ],
+      "pinIds": [
+        "B0KB9H90ZS",
+        "B0JKR6SDDM",
+        "B0K3UZKHL8",
+        "B0ID6GUTW1"
+      ],
+      "savedAfterReload": true,
+      "webCalls": 0,
+      "verifiedRenderedLinks": 5,
+      "visibleAnswerStart": "基于飞猪搜索结果，成都大熊猫繁育研究基地（熊猫基地）附近有 5 家住宿距离较近、档次适合 500 元/晚以内预算。**需要说明：平台未提供具体日期和房型的实时房价与房态，以下价格区间无法核实，请以实际查询为准。**\n\n## 精选推荐\n\n**[BOYE柏野酒店(成都熊猫基地店)](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizh"
+    },
+    {
+      "question": "周围有什么好吃的餐馆",
+      "provider": "meituan",
+      "suppliers": [
+        {
+          "provider": "meituan",
+          "status": "ok",
+          "tool": "consult"
+        }
+      ],
+      "budget": null,
+      "names": [
+        "凤棱柴火鸡（熊猫基地店）",
+        "宽席·我家小院（熊猫基地店）",
+        "贝香·鱼火锅（熊猫基地店）",
+        "玛歌庄园火锅（五龙山店）"
+      ],
+      "places": [
+        {
+          "supplier": "凤棱柴火鸡（熊猫基地店）",
+          "amap": "凤棱柴火鸡(成都总店)",
+          "id": "B0K67CAE7R",
+          "address": "银杏园路与皇恩寺路交叉口东南200米",
+          "alias": {
+            "basis": "reported_distance",
+            "anchor": "成都大熊猫繁育研究基地",
+            "distance_m": 1505,
+            "address_gap_m": null
+          }
+        },
+        {
+          "supplier": "宽席·我家小院（熊猫基地店）",
+          "amap": "宽席·我家小院(熊猫基地店)",
+          "id": "B0FFGFUS4S",
+          "address": "三河街道蜀龙大道南段2289号宽席我家小院"
+        },
+        {
+          "supplier": "贝香·鱼火锅（熊猫基地店）",
+          "amap": "贝香·鱼火锅(新都店)",
+          "id": "B0I0AUAIN5",
+          "address": "蜀龙大道南段2253号",
+          "alias": {
+            "basis": "reported_distance",
+            "anchor": "成都大熊猫繁育研究基地",
+            "distance_m": 1795,
+            "address_gap_m": null
+          }
+        },
+        {
+          "supplier": "玛歌庄园火锅（五龙山店）",
+          "amap": "玛歌庄园火锅(五龙山店)",
+          "id": "B0FFIAT67G",
+          "address": "三河街道叠秀路1676号"
+        }
+      ],
+      "mapCalls": [
+        {
+          "path": "/v3/place/text",
+          "terms": "凤棱柴火鸡（熊猫基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "凤棱柴火鸡"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "宽席·我家小院（熊猫基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "贝香·鱼火锅（熊猫基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "贝香·鱼火锅"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "玛歌庄园火锅（五龙山店）"
+        }
+      ],
+      "models": [
+        {
+          "role": "coordinator",
+          "status": "ok"
+        },
+        {
+          "role": "supplier_venues",
+          "status": "ok"
+        },
+        {
+          "role": "venue_aliases",
+          "status": "ok"
+        }
+      ],
+      "pinIds": [
+        "B0K67CAE7R",
+        "B0FFGFUS4S",
+        "B0I0AUAIN5",
+        "B0FFIAT67G"
+      ],
+      "savedAfterReload": true,
+      "webCalls": 0,
+      "verifiedRenderedLinks": 4,
+      "visibleAnswerStart": "小团为你整理了**成都大熊猫繁育研究基地**周边几家口碑出色、各具特色的**高分餐馆**，涵盖地道川菜、特色柴火鸡与风味火锅，方便你在游览大熊猫后大快朵颐～😊\n\n## 一、地道川味与特色柴火鸡\n\n[**凤棱柴火鸡（熊猫基地店）**](http://dpurl.cn/erNDUsYz)\n这家店距离基地仅**1.5公里**，主打**本地鸡窝火锅与柴火鸡**，评分高达**4.8分**。餐厅拥有**庭院式就餐环境**，菜品分"
+    },
+    {
+      "question": "想在熊猫基地附近吃柴火鸡，优先推荐凤棱柴火鸡。它离基地大约几公里？给我具体门店和地图位置。",
+      "provider": "meituan",
+      "suppliers": [
+        {
+          "provider": "meituan",
+          "status": "ok",
+          "tool": "consult"
+        }
+      ],
+      "budget": null,
+      "names": [
+        "凤棱柴火鸡（熊猫基地店）"
+      ],
+      "places": [
+        {
+          "supplier": "凤棱柴火鸡（熊猫基地店）",
+          "amap": "凤棱柴火鸡(成都总店)",
+          "id": "B0K67CAE7R",
+          "address": "银杏园路与皇恩寺路交叉口东南200米",
+          "alias": {
+            "basis": "geocoded_address",
+            "anchor": "成都大熊猫繁育研究基地",
+            "distance_m": 1505,
+            "address_gap_m": 78
+          }
+        }
+      ],
+      "mapCalls": [
+        {
+          "path": "/v3/place/text",
+          "terms": "凤棱柴火鸡（熊猫基地店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "凤棱柴火鸡"
+        },
+        {
+          "path": "/v3/geocode/geo",
+          "address": "成都市金牛区熊猫基地严家祠路160号"
+        }
+      ],
+      "models": [
+        {
+          "role": "coordinator",
+          "status": "ok"
+        },
+        {
+          "role": "supplier_venues",
+          "status": "ok"
+        },
+        {
+          "role": "venue_aliases",
+          "status": "ok"
+        }
+      ],
+      "pinIds": [
+        "B0K67CAE7R"
+      ],
+      "savedAfterReload": true,
+      "webCalls": 0,
+      "verifiedRenderedLinks": 1,
+      "visibleAnswerStart": "小团为你查好啦！**凤棱柴火鸡（熊猫基地店）**距离**成都大熊猫繁育研究基地**驾车约**4.0公里**，车程大约**11分钟**，位置非常便利，看完大熊猫后去吃顿热腾腾的柴火鸡非常合适～😊\n\n[**凤棱柴火鸡（熊猫基地店）**](http://dpurl.cn/SPmq9rnz)\n**门店地址**：成都市金牛区熊猫基地严家祠路160号\n**距离与交通**：距离成都大熊猫繁育研究基地约**4.0公里**，驾车约**"
+    },
+    {
+      "question": "在南京南站下车，第二天一早再坐高铁。推荐两家适合早出发的酒店。",
+      "provider": "flyai",
+      "suppliers": [
+        {
+          "provider": "flyai",
+          "status": "ok",
+          "tool": "consult"
+        }
+      ],
+      "budget": null,
+      "names": [
+        "宜必思尚品南京南站北广场酒店",
+        "南京南站逸扉酒店"
+      ],
+      "places": [
+        {
+          "supplier": "宜必思尚品南京南站北广场酒店",
+          "amap": "宜必思尚品酒店(南京南站地铁站店)",
+          "id": "B0FFJCK1WF",
+          "address": "六朝路1号金轮星轮方1-6层",
+          "alias": {
+            "basis": "street_address",
+            "anchor": "南京南站",
+            "distance_m": 372,
+            "address_gap_m": null
+          }
+        },
+        {
+          "supplier": "南京南站逸扉酒店",
+          "amap": "南京南站逸扉酒店",
+          "id": "B0G14ACXZL",
+          "address": "金兰路1号(南京南站地铁站13号口步行480米)"
+        }
+      ],
+      "mapCalls": [
+        {
+          "path": "/v3/place/text",
+          "terms": "宜必思尚品南京南站北广场酒店"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "宜必思尚品"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "南京南站"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "南京南站逸扉酒店"
+        }
+      ],
+      "models": [
+        {
+          "role": "coordinator",
+          "status": "ok"
+        },
+        {
+          "role": "supplier_venues",
+          "status": "ok"
+        },
+        {
+          "role": "venue_aliases",
+          "status": "ok"
+        }
+      ],
+      "pinIds": [
+        "B0FFJCK1WF",
+        "B0G14ACXZL"
+      ],
+      "webCalls": 0,
+      "verifiedRenderedLinks": 2,
+      "visibleAnswerStart": "基于飞猪搜索结果，为你挑出两家步行可达南京南站、最贴合“第二天一早赶高铁”的两家门店。\n\n**[宜必思尚品南京南站北广场酒店](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F0HOdlW)**\n- **位置**：南京市雨花台区六朝路1号，位于南京南站北广场售票处对面约100米，出站步行约2分钟（11"
+    },
+    {
+      "question": "如果在夫子庙吃晚饭呢？想试南京菜，推荐两家。",
+      "provider": "meituan",
+      "suppliers": [
+        {
+          "provider": "meituan",
+          "status": "ok",
+          "tool": "consult"
+        }
+      ],
+      "budget": null,
+      "names": [
+        "门东·老谢家 - 南京菜（夫子庙店）",
+        "金陵家宴·金陵春·南京菜（夫子庙店）"
+      ],
+      "places": [
+        {
+          "supplier": "门东·老谢家 - 南京菜（夫子庙店）",
+          "amap": "老门东老谢家南京菜(夫子庙店)",
+          "id": "B0LDZDN8L5",
+          "address": "来燕路1号曙光天地118-118室",
+          "alias": {
+            "basis": "location_name",
+            "anchor": "夫子庙",
+            "distance_m": 425,
+            "address_gap_m": null
+          }
+        },
+        {
+          "supplier": "金陵家宴·金陵春·南京菜（夫子庙店）",
+          "amap": "金陵家宴·金陵春.南京菜(夫子庙店)",
+          "id": "B0LG7SWIX3",
+          "address": "大石坝街79号"
+        }
+      ],
+      "mapCalls": [
+        {
+          "path": "/v3/place/text",
+          "terms": "门东·老谢家 - 南京菜（夫子庙店）"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "门东·老谢家"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "夫子庙"
+        },
+        {
+          "path": "/v3/place/text",
+          "terms": "金陵家宴·金陵春·南京菜（夫子庙店）"
+        }
+      ],
+      "models": [
+        {
+          "role": "coordinator",
+          "status": "ok"
+        },
+        {
+          "role": "supplier_venues",
+          "status": "ok"
+        },
+        {
+          "role": "venue_aliases",
+          "status": "ok"
+        }
+      ],
+      "pinIds": [
+        "B0LDZDN8L5",
+        "B0LG7SWIX3"
+      ],
+      "savedAfterReload": true,
+      "webCalls": 0,
+      "verifiedRenderedLinks": 2,
+      "visibleAnswerStart": "在**夫子庙**逛完秦淮风光带后吃晚饭，想品尝地道的**南京菜**，小团为你精选了两家口碑极佳、各具特色的金陵风味餐厅，距离夫子庙核心景区均在步行范围内，方便你边赏夜景边品尝金陵美味～😊\n\n## 一、老门东旁·地道金陵风味\n\n[**门东·老谢家 - 南京菜（夫子庙店）**](http://dpurl.cn/9DVj0o6z)\n这家餐厅位于夫子庙来燕路曙光天地，**距离夫子庙秦淮风光带游客中心仅约600米**，步行即可"
+    }
+  ],
+  "replays": [
+    {
+      "method": "recorded supplier text, live model and AMap",
+      "question": "周围有什么好吃的餐馆",
+      "anchor": "成都大熊猫繁育研究基地",
+      "answerUnchanged": true,
+      "cards": [
+        {
+          "supplier": "凤棱柴火鸡（熊猫基地店）",
+          "map": "凤棱柴火鸡(成都总店)",
+          "id": "B0K67CAE7R",
+          "address": "银杏园路与皇恩寺路交叉口东南200米",
+          "basis": "reported_distance",
+          "distance": 1505
+        },
+        {
+          "supplier": "宽席·我家小院（熊猫基地店）",
+          "map": "宽席·我家小院(熊猫基地店)",
+          "id": "B0FFGFUS4S",
+          "address": "三河街道蜀龙大道南段2289号宽席我家小院"
+        },
+        {
+          "supplier": "唐记老味川菜馆（熊猫基地店）",
+          "map": "唐记老味川菜馆",
+          "id": "B0JDBMGYCS",
+          "address": "熊猫大道1126号",
+          "basis": "location_name",
+          "distance": 2144
+        },
+        {
+          "supplier": "玛歌庄园火锅（五龙山店）",
+          "map": "玛歌庄园火锅(五龙山店)",
+          "id": "B0FFIAT67G",
+          "address": "三河街道叠秀路1676号"
+        }
+      ],
+      "decisions": [
+        {
+          "stage": "venue_alias_decision",
+          "supplier": "凤棱柴火鸡（熊猫基地店）",
+          "map": "凤棱柴火鸡(成都总店)",
+          "id": "B0K67CAE7R",
+          "basis": "reported_distance",
+          "distance_m": 1505,
+          "address_gap_m": null,
+          "accepted": true
+        },
+        {
+          "stage": "venue_alias_decision",
+          "supplier": "唐记老味川菜馆（熊猫基地店）",
+          "map": "唐记老味川菜馆",
+          "id": "B0JDBMGYCS",
+          "basis": "location_name",
+          "distance_m": 2144,
+          "address_gap_m": null,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "method": "recorded supplier text, live model and AMap",
+      "question": "想在熊猫基地附近吃柴火鸡，优先推荐凤棱柴火鸡，给我具体门店和地图位置。",
+      "anchor": "成都大熊猫繁育研究基地",
+      "answerUnchanged": true,
+      "cards": [
+        {
+          "supplier": "凤棱柴火鸡（熊猫基地店）",
+          "map": "凤棱柴火鸡(成都总店)",
+          "id": "B0K67CAE7R",
+          "address": "银杏园路与皇恩寺路交叉口东南200米",
+          "basis": "unique_near_anchor",
+          "distance": 1505
+        },
+        {
+          "supplier": "客家小院柴火鸡",
+          "map": "客家小院柴火鸡",
+          "id": "B0IATSM2DQ",
+          "address": "熊猫大道1333号雅风堂乌木艺术馆旁"
+        },
+        {
+          "supplier": "北湖野肆·柴火鸡·露营烤肉（北湖公园店）",
+          "map": "北湖野肆·柴火鸡·烤肉·下午茶(北湖公园店)",
+          "id": "B0J175JSX5",
+          "address": "湖景一路北湖生态公园萤火竹舍隔壁(北湖书院西35米)",
+          "basis": "location_name",
+          "distance": 3176
+        }
+      ],
+      "decisions": [
+        {
+          "stage": "venue_alias_decision",
+          "supplier": "凤棱柴火鸡（熊猫基地店）",
+          "map": "凤棱柴火鸡(成都总店)",
+          "id": "B0K67CAE7R",
+          "basis": "unique_near_anchor",
+          "distance_m": 1505,
+          "address_gap_m": null,
+          "accepted": true
+        },
+        {
+          "stage": "venue_alias_decision",
+          "supplier": "北湖野肆·柴火鸡·露营烤肉（北湖公园店）",
+          "map": "北湖野肆·柴火鸡·烤肉·下午茶(北湖公园店)",
+          "id": "B0J175JSX5",
+          "basis": "location_name",
+          "distance_m": 3176,
+          "address_gap_m": null,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "method": "recorded supplier text, live model and AMap",
+      "question": "在南京南站下车，第二天一早再坐高铁。推荐两家适合早出发的酒店。",
+      "anchor": "南京南站",
+      "answerUnchanged": true,
+      "cards": [
+        {
+          "supplier": "桔子南京南站南广场站前中心酒店",
+          "map": "桔子酒店(南京南站地铁站店)",
+          "id": "B0KKRZ0000",
+          "address": "江南路9号南京南站南广场负一楼",
+          "basis": "street_address",
+          "distance": 290
+        },
+        {
+          "supplier": "全季南京南站北广场酒店",
+          "map": "全季酒店(南京南站北广场店)",
+          "id": "B0K1O7YEF5",
+          "address": "玉兰路99号明发商业广场1幢1楼",
+          "basis": "street_address"
+        }
+      ],
+      "decisions": [
+        {
+          "stage": "venue_alias_decision",
+          "supplier": "桔子南京南站南广场站前中心酒店",
+          "map": "桔子酒店(南京南站地铁站店)",
+          "id": "B0KKRZ0000",
+          "basis": "street_address",
+          "distance_m": 290,
+          "address_gap_m": null,
+          "accepted": true
+        }
+      ]
+    }
+  ]
+}

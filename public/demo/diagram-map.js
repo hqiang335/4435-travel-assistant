@@ -1,5 +1,6 @@
 // UI-only coordinates. This view does not provide geographic positions or routing.
-import {activityLabels} from './trip-groups.js';
+import {dayMapPlaces} from './day-shortlists.js';
+import {itineraryPin,clearPinCaption,separatePins,pinLeader} from './itinerary-map-pin.js';
 const chengdu = {
   tea: [8, 30], park: [24, 73], coffee: [41, 32], lunch: [59, 74],
   museum: [75, 27], hotel: [94, 62], kuan: [13, 29], daci: [56, 72],
@@ -21,15 +22,18 @@ const artwork = `<svg class="diagram-art" viewBox="0 0 1100 850" preserveAspectR
 export function createDiagramCamera() {
   return { zoom: 1, center: [50, 50], showPosition: false };
 }
-function layout(view) {
-  const { rows, routeSource, city } = view;
-  const ids = rows.map(row => row.place);
+function diagramItems(view) {
+  return dayMapPlaces(view).filter(m=>m.visits.length||!m.place.providerId||m.place.location);
+}
+function layout(view, items) {
+  const {routeSource, city}=view;
+  const ids=items.map(m=>m.id);
   if (routeSource === 'fixture' && city === '成都' && new Set(ids).size === ids.length &&
       ids.every(id => Object.hasOwn(chengdu, id))) return ids.map(id => chengdu[id]);
   // Other cities and repeated locations get a neutral, day-specific diagram.
-  const columns = Math.min(5, Math.max(2, Math.ceil(Math.sqrt(rows.length * 1.6))));
-  const lines = Math.max(1, Math.ceil(rows.length / columns));
-  return rows.map((_, i) => {
+  const columns = Math.min(5, Math.max(2, Math.ceil(Math.sqrt(items.length * 1.6))));
+  const lines = Math.max(1, Math.ceil(items.length / columns));
+  return items.map((_, i) => {
     const row = Math.floor(i / columns), column = i % columns;
     const col = row % 2 ? columns - column - 1 : column;
     return [9 + col * 82 / (columns - 1), lines === 1 ? (col % 2 ? 65 : 36) : 12 + row * 76 / (lines - 1)];
@@ -44,9 +48,10 @@ export function changeDiagramCamera(camera, type) {
   return { ...camera, zoom: Math.max(.7, Math.min(2, camera.zoom + (type === 'in' ? .2 : -.2))) };
 }
 export function keepDiagramSelectionVisible(camera, view) {
-  const i = view.rows.findIndex(row => row.id === view.selected);
+  const items=diagramItems(view);
+  const i=items.findIndex(m=>m.visits.some(a=>a.id===view.selected));
   if (i < 0) return camera;
-  const point = layout(view)[i], [x, y] = project(point, camera);
+  const point = layout(view,items)[i], [x, y] = project(point, camera);
   return x < 0 || x > 100 || y < 0 || y > 100 ? { ...camera, center: point } : camera;
 }
 export function renderDiagram(host, view, camera, pick) {
@@ -58,34 +63,29 @@ export function renderDiagram(host, view, camera, pick) {
   layer.firstElementChild.style.transform = `translate(${(50 - camera.center[0]) * .45}%, ${(50 - camera.center[1]) * .45}%) scale(${Math.max(1, camera.zoom)})`;
   const stage = document.createElement('div');
   stage.className = 'diagram-points';
-  const pts = layout(view).map(point => project(point, camera));
+  const items=diagramItems(view);
+  layer.append(stage);host.replaceChildren(layer);
+  const pts = layout(view,items).map(point => project(point, camera));
   const line = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   line.setAttribute('viewBox', '0 0 100 100');
   line.setAttribute('preserveAspectRatio', 'none');
   line.setAttribute('aria-hidden', 'true');
   const path = document.createElementNS(line.namespaceURI, 'polyline');
-  path.setAttribute('points', pts.map(pt => pt.join(',')).join(' '));
+  const byVisit=new Map(items.flatMap((m,i)=>m.visits.map(a=>[a.id,pts[i]])));
+  path.setAttribute('points',view.rows.map(a=>byVisit.get(a.id)).filter(Boolean).map(pt=>pt.join(',')).join(' '));
   path.setAttribute('vector-effect', 'non-scaling-stroke');
   line.append(path);
   stage.append(line);
-  const refs = new Map(view.places.map(place => [place.id, place]));
-  view.rows.forEach((row, i) => {
-    const [x, y] = pts[i], name = refs.get(row.place)?.name || '行程地点';
-    if (x < 0 || x > 100 || y < 0 || y > 100) return;
-    const pin = document.createElement('button');
-    pin.type = 'button';
-    pin.className = 'diagram-pin' + (row.id === view.selected ? ' active' : '');
-    pin.dataset.activity = row.id;
-    pin.style.left = x + '%';
-    pin.style.top = y + '%';
-    pin.setAttribute('aria-label', `地图地点 ${activityLabels(view.rows).get(row.id)} ${name}`);
-    pin.setAttribute('aria-pressed', String(row.id === view.selected));
-    const number = document.createElement('span');
-    number.textContent = activityLabels(view.rows).get(row.id);
-    pin.append(number);
-    pin.addEventListener('click', () => pick?.(row.id));
+  const shifts=separatePins(pts.map(([x,y])=>[x*stage.clientWidth/100,y*stage.clientHeight/100]));
+  items.forEach((item,i)=>{
+    const [x,y]=pts[i];
+    if(x<0||x>100||y<0||y>100)return;
+    const pin=itineraryPin(item,view.selected,pick,true,view.onCandidate);
+    const [dx,dy]=shifts[i];
+    pin.style.left='calc('+x+'% + '+dx+'px)';pin.style.top='calc('+y+'% + '+dy+'px)';pinLeader(pin,dx,dy);
     stage.append(pin);
   });
+  layer.addEventListener('click',clearPinCaption);
   if (camera.showPosition) {
     const [x, y] = project(demoPosition, camera);
     if (x >= 0 && x <= 100 && y >= 0 && y <= 100) {
@@ -97,6 +97,4 @@ export function renderDiagram(host, view, camera, pick) {
       stage.append(marker);
     }
   }
-  layer.append(stage);
-  host.replaceChildren(layer);
 }

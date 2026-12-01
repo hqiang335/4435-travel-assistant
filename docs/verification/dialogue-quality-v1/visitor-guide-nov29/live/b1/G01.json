@@ -1,0 +1,707 @@
+[
+  {
+    "case": "G01",
+    "sent": "2026-11-29T07:37:56.115Z",
+    "settled": "2026-11-29T07:38:17.021Z",
+    "elapsed_ms": 20373,
+    "task": {
+      "visitor": {
+        "kind": "guide",
+        "search": [
+          "颐和园 半天 精华路线",
+          "颐和园 省力 游览攻略"
+        ],
+        "requirements": [
+          "半天游览",
+          "父亲走半小时就想歇会儿",
+          "只看最值得的两处",
+          "省力路线"
+        ],
+        "place": "颐和园",
+        "local_details": true
+      },
+      "response_focus": "other",
+      "area_only": false,
+      "single_adult_admission": false,
+      "check_inventory": false,
+      "research_needs": [],
+      "city": "北京",
+      "topics": [
+        "最值得看的两处",
+        "省力游览路线",
+        "休息点安排"
+      ],
+      "intent": "place",
+      "day": 1,
+      "kinds": [
+        "visit"
+      ],
+      "scope": "nearby",
+      "keyword": "",
+      "exclude_terms": [],
+      "change_choices": false,
+      "mode": "walking",
+      "operation": "reorder",
+      "resolved_question": "带爸爸半天游览颐和园，他走半小时就想歇会儿，只想看最值得的两处，怎么走省力？"
+    },
+    "evidence": {
+      "claims": 5,
+      "excluded_count": 3
+    },
+    "research": null,
+    "writer": {
+      "presentation": "guide"
+    },
+    "sources": [
+      {
+        "id": "web-3",
+        "label": "颐和园这么玩，精华全拿下",
+        "url": "https://tuyou.people.com.cn/tytx/wenben?aid=2086353",
+        "kind": "search"
+      },
+      {
+        "id": "record-flyai-198l8k7",
+        "label": "飞猪旅行建议",
+        "url": null,
+        "kind": "supplier_record"
+      }
+    ],
+    "question": "带爸爸逛半天，他走半小时就想歇会儿。只想看最值得的两处，怎么走省力？",
+    "date": "2026-12-01",
+    "trip_end": "2026-12-01",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scope": "颐和园",
+    "text": "半天、走半小时就想歇，最稳的走法是把长廊和佛香阁串成一条线，但从东宫门进、只走到排云门附近看山门，不登阁；这比从新建宫门坐船穿湖更少换乘步行，也更好随时折返。[2]\n\n长廊：边走边歇的主线　从东宫门入园直奔长廊东端，走一段看一段廊顶彩画，累了在廊下长椅坐。它是园里最适合“走半小时歇一会儿”的平缓段，不必走完728米，到拍够看够就往回。[2][1]\n佛香阁：山下远观，不勉强登　长廊西端到排云门附近就能仰望佛香阁和万寿山前景；登阁要上台阶，对走半小时就想歇的长辈不划算。建议在排云殿前平台拍照后原路折返，把“登顶俯瞰”留给下次。[2]\n\n省力提醒　全程原路走长廊回东宫门，不绕昆明湖、不爬后山；雨天廊内地面也可能湿滑，穿防滑鞋，长椅是否空着要看现场。[2]",
+    "links": [
+      {
+        "title": "查看依据 1：颐和园这么玩，精华全拿下",
+        "href": "https://tuyou.people.com.cn/tytx/wenben?aid=2086353"
+      }
+    ],
+    "steps": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在找场馆介绍、游玩攻略和实地体验",
+      "正在核对门店与景点资料",
+      "正在核对门店与景点资料",
+      "正在挑适合你的看点与玩法"
+    ],
+    "suppliers": [
+      {
+        "provider": "meituan",
+        "tool": "consult",
+        "status": "ok",
+        "requests": 1
+      },
+      {
+        "provider": "flyai",
+        "tool": "consult",
+        "status": "ok",
+        "requests": 1
+      }
+    ],
+    "routing": {
+      "domain": "guide",
+      "required_topics": [
+        "半天游览",
+        "父亲走半小时就想歇会儿",
+        "只看最值得的两处",
+        "省力路线"
+      ]
+    },
+    "blocks": [
+      {
+        "type": "supplier_advice",
+        "provider": "meituan"
+      },
+      {
+        "type": "supplier_advice",
+        "provider": "flyai"
+      }
+    ],
+    "usage": {
+      "input_tokens": 15453,
+      "output_tokens": 981,
+      "cache_hit_tokens": 4352,
+      "model_calls": 4,
+      "tool_calls": 7,
+      "provider_calls": 0,
+      "web_calls": 5,
+      "supplier_calls": 2
+    },
+    "route": "visitor:guide",
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 985,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 3419,
+          "completion_tokens": 139,
+          "total_tokens": 3558,
+          "prompt_tokens_details": {
+            "cached_tokens": 2816
+          },
+          "prompt_cache_hit_tokens": 2816,
+          "prompt_cache_miss_tokens": 603
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "resolved_task",
+        "intent": "place",
+        "scope": "nearby",
+        "mode": "walking",
+        "kinds": [
+          "visit"
+        ],
+        "single_adult_admission": false
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 418
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 428
+      },
+      {
+        "stage": "visitor_search",
+        "query": "北京 颐和园 颐和园 半天 精华路线 官方网站 景区介绍 特色 看点 游览导览",
+        "results": [
+          {
+            "id": "web-1",
+            "title": "2026德和園 | 北京景點指南與旅客實拍 | Trip Moments - 頤和園絕美攻略",
+            "url": "https://tw.trip.com/moments/poi-deheyuan-24331389/",
+            "chars": 3022
+          },
+          {
+            "id": "web-2",
+            "title": "北京旅行｜解锁颐和园懒人玩法",
+            "url": "https://www.visitbeijing.com.cn/article/4MCCJkuZA8d?device=amp&device=amp",
+            "chars": 980
+          },
+          {
+            "id": "web-3",
+            "title": "颐和园这么玩，精华全拿下",
+            "url": "https://tuyou.people.com.cn/tytx/wenben?aid=2086353",
+            "chars": 1435
+          },
+          {
+            "id": "web-4",
+            "title": "2026 北京樂齡旅遊推薦| Trip Moments - 皇家園林頤和園怎麼遊玩",
+            "url": "https://tw.trip.com/moments/theme/destination-beijing-1-senior-tours-1002790/",
+            "chars": 4342
+          },
+          {
+            "id": "web-5",
+            "title": "暑韵海淀 五景漫行",
+            "url": "https://www.visitbeijing.com.cn/article/4NqyCLAotYy?device=amp&device=amp",
+            "chars": 3353
+          },
+          {
+            "id": "web-6",
+            "title": "2026頤和園-東宮門 | 北京景點指南與旅客實拍 | Trip Moments - 來北京別再走馬看花逛頤和園了❗️ 超大皇家園林自己亂逛真的太浪費😭 一半人潮打卡、一半人文底蘊,不懂歷史只看風景,",
+            "url": "https://tw.trip.com/moments/poi-the-summer-palace-east-palace-gate-31675193/",
+            "chars": 3317
+          }
+        ]
+      },
+      {
+        "stage": "visitor_search",
+        "query": "北京 颐和园 颐和园 省力 游览攻略 第一次去 游玩攻略 游记 体验 路线",
+        "results": [
+          {
+            "id": "web-7",
+            "title": "頤和園跟著課本解鎖皇家園林實景｜Trip.com 北京",
+            "url": "https://tw.trip.com/moments/detail/beijing-1-153765851/",
+            "chars": 1120
+          },
+          {
+            "id": "web-8",
+            "title": "頤和園｜懶人必備攻略不費腿打卡皇家園林精華｜Trip.com 北京",
+            "url": "https://tw.trip.com/moments/detail/beijing-1-146851188/",
+            "chars": 1271
+          },
+          {
+            "id": "web-9",
+            "title": "【頤和園懶人暴走指南】皇家園林正確打開方式！｜Trip.com 北京",
+            "url": "https://hk.trip.com/moments/detail/beijing-1-130639146/",
+            "chars": 1875
+          },
+          {
+            "id": "web-10",
+            "title": "五天四夜北京奇迹之旅：揭秘颐和园的隐藏宝藏！ - 五天四夜北京奇迹之旅：揭秘颐和园的隐藏宝藏！",
+            "url": "https://www.163.com/dy/article/KOFHT51C0556KQAT.html?referFrom=",
+            "chars": 2419
+          },
+          {
+            "id": "web-11",
+            "title": "N刷颐和园吐血整理，... - 饭小薯的「此刻」",
+            "url": "https://live.16fan.com/info/611053.html",
+            "chars": 894
+          },
+          {
+            "id": "web-12",
+            "title": "颐和园省力路线，新手直接抄作业 - 今日头条",
+            "url": "https://m.toutiao.com/article/7666712253979083306/?wid=1790022977033&upstream_biz=toutiao_pc",
+            "chars": 1284
+          }
+        ]
+      },
+      {
+        "role": "visitor_sources",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 3054,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 4033,
+          "completion_tokens": 459,
+          "total_tokens": 4492,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 3905
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "visitor_selection",
+        "selected": [
+          {
+            "id": "web-2",
+            "title": "北京旅行｜解锁颐和园懒人玩法",
+            "reason": "北京旅游网发布的懒人玩法，给出2.5-3小时省力路线并对入口与体力取舍有明确建议，适合带老人半日游。"
+          },
+          {
+            "id": "web-3",
+            "title": "颐和园这么玩，精华全拿下",
+            "reason": "人民网游客频道提供半日精华路线与联票/购票提示，点明佛香阁需联票，可与官方文旅路线互相印证取舍。"
+          },
+          {
+            "id": "web-11",
+            "title": "N刷颐和园吐血整理，... - 饭小薯的「此刻」",
+            "reason": "个人游记但明确含“老人小孩路线图”和避坑经验，对走半小时就歇的需求有针对性，可参考体验型取舍。"
+          }
+        ],
+        "discarded": [
+          {
+            "id": "web-1",
+            "title": "2026德和園 | 北京景點指南與旅客實拍 | Trip Moments - 頤和園絕美攻略",
+            "reason": "Trip.com游客实拍攻略，北宫门进直接爬台阶上佛香阁，对腿脚不便老人不省力，且内容偏打卡。"
+          },
+          {
+            "id": "web-4",
+            "title": "2026 北京樂齡旅遊推薦| Trip Moments - 皇家園林頤和園怎麼遊玩",
+            "reason": "乐龄主题聚合页，颐和园信息零散且含其他寺庙内容，路线与老人休憩安排不足。"
+          },
+          {
+            "id": "web-5",
+            "title": "暑韵海淀 五景漫行",
+            "reason": "海淀五景漫行，颐和园仅为其中一景，路线偏后山秘境与长线，不符合半天省力看两处。"
+          },
+          {
+            "id": "web-6",
+            "title": "2026頤和園-東宮門 | 北京景點指南與旅客實拍 | Trip Moments - 來北京別再走馬看花逛頤和園了❗️ 超大皇家園林自己亂逛真的太浪費😭 一半人潮打卡、一半人文底蘊,不懂歷史只看風景,",
+            "reason": "东宫门景点聚合与避暑杂谈，无具体省力路线与老人休憩取舍。"
+          },
+          {
+            "id": "web-7",
+            "title": "頤和園跟著課本解鎖皇家園林實景｜Trip.com 北京",
+            "reason": "个人课本同款打卡，仅提省力路线一句，细节不足且偏打卡拍照。"
+          },
+          {
+            "id": "web-8",
+            "title": "頤和園｜懶人必備攻略不費腿打卡皇家園林精華｜Trip.com 北京",
+            "reason": "个人懒人攻略偏赏秋与拍照，未针对老人频繁休憩给出可操作走法。"
+          },
+          {
+            "id": "web-9",
+            "title": "【頤和園懶人暴走指南】皇家園林正確打開方式！｜Trip.com 北京",
+            "reason": "标题“懒人暴走”与老人省力需求相悖，内容偏拍照机位。"
+          },
+          {
+            "id": "web-10",
+            "title": "五天四夜北京奇迹之旅：揭秘颐和园的隐藏宝藏！ - 五天四夜北京奇迹之旅：揭秘颐和园的隐藏宝藏！",
+            "reason": "商业自媒体五天四夜行程，颐和园部分含夜游等非官方内容，实用性弱。"
+          },
+          {
+            "id": "web-12",
+            "title": "颐和园省力路线，新手直接抄作业 - 今日头条",
+            "reason": "头条个人攻略称无需预约且全程4小时5公里，对老人偏累，信息也待核实。"
+          }
+        ]
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 332
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-2",
+        "url": "https://www.visitbeijing.com.cn/article/4MCCJkuZA8d?device=amp&device=amp",
+        "title": "北京旅行｜解锁颐和园懒人玩法",
+        "source": "page",
+        "original_chars": 980,
+        "selected_chars": 980,
+        "index_chars": 980,
+        "compressed": false,
+        "decision": "保留相关段落",
+        "excerpt": "# 北京旅行｜解锁颐和园懒人玩法\n\n比你想象中还要大的颐和园，做好攻略，至少让你少走一万步的冤枉路！按照推荐的这个路线走，不仅能逛完颐和园所有必打卡地，还能节省体力接着逛北京！\n\n颐和园，坐落在北京西郊，是清朝时期的皇家园林。它汲取江南园林的设计手法而建，是一座大型山水园林。颐和园以昆明湖、万寿山为基址，以杭州西湖为蓝本，保存着众多的宫殿、园林建筑和文物古迹。\n\n园内亭台楼阁、廊桥水榭、假山怪石等景观错落有致。著名的景点包括万寿山、昆明湖、佛香阁、长廊、十七孔桥、石舫等。这些建筑和景观不仅展现了中国古代园林艺术的高超水准，也蕴含着丰富的历史文化内涵。颐和园是中国古典园林的杰作，被列为世界文化遗产，吸引着无数游客前来观赏游览，感受其独特的魅力和深厚的文化底蕴。\n\n用时：2.5—3 小时（半天逛完主要景点）\n\n门票：提前网上预约，门票 30R，学生价 15R\n\n路线推荐：\n\n北京地铁 4 号线北宫门站—入园—苏州街—石舫—画中游—佛香阁—长廊—德和园—颐和园博物馆—十七孔桥—新建宫门（出）\n\n必打卡地：\n\n苏州街沉浸式体验皇家街市，是一条模仿江南水乡街市建造的宫廷商肆。\n\n画中游必必必打卡地！经过 9 年的修缮才对外开放，绝对不能错过的盛景！据说是乾隆把梦中的亭台楼阁画了下来，命内务府根据他的设计完成，来此一游四舍五入等于走进乾隆的梦境！\n\n石舫中式的船体融合西式的风格，传统与西洋艺术的结合，拍照非常出片。\n\n佛香阁颐和园的标志性建筑之一，登到塔顶可以俯瞰全景（温馨提示：赶时间的朋友们可以酌情选择是否登顶，因为需要花费一定的时间）\n\n长廊🎞主要特点是每个廊柱都绘制了不同的画作，全长 700 多米，非常适合拍摄短视频。\n\n德和园这里是慈禧太后观看京剧表演的地方，十分壮观。由此可见皇家娱乐设备的宏伟！\n\n十七孔桥颐和园最经典的打卡地！特别是在日落时分，夕阳穿过桥洞，美轮美奂！\n\n为能让网友分享自己美好旅途，记录旅途美好回忆，北京旅游网特面向全球网友公开征集文旅类稿件。范围涵括吃喝玩乐游购娱展演等属于文旅范畴的内容均可，形式图文、视频均可。\n\n稿件必须原创。稿件一经采用，即有机会获得景区门票、精美礼品，更有机会参与北京旅游网年终盛典活动。\n\n投稿邮箱：tougao@visitbeijing.com.cn\n\n咨询QQ：490768046\n检索索引另载：# 北京旅行｜解锁颐和园懒人玩法\n比你想象中还要大的颐和园，做好攻略，至少让你少走一万步的冤枉路！\n按照推荐的这个路线走，不仅能逛完颐和园所有必打卡地，还能节省体力接着逛北京！\n颐和园，坐落在北京西郊，是清朝时期的皇家园林。\n它汲取江南园林的设计手法而建，是一座大型山水园林。\n颐和园以昆明湖、万寿山为基址，以杭州西湖为蓝本，保存着众多的宫殿、园林建筑和文物古迹。\n园内亭台楼阁、廊桥水榭、假山怪石等景观错落有致。\n著名的景点包括万寿山、昆明湖、佛香阁、长廊、十七孔桥、石舫等。\n这些建筑和景观不仅展现了中国古代园林艺术的高超水准，也蕴含着丰富的历史文化内涵。\n颐和园是中国古典园林的杰作，被列为世界文化遗产，吸引着无数游客前来观赏游览，感受其独特的魅力和深厚的文化底蕴。\n用时：2.5—3 小时（半天逛完主要景点）\n路线推荐：\n北京地铁 4 号线北宫门站—入园—苏州街—石舫—画中游—佛香阁—长廊—德和园—颐和园博物馆—十七孔桥—新建宫门（出）\n必打卡地：\n佛香阁颐和园的标志性建筑之一，登到塔顶可以俯瞰全景（温馨提示：赶时间的朋友们可以酌情选择是否登顶，因为需要花费一定的时间）\n德和园这里是慈禧太后观看京剧表演的地方，十分壮观。\n十七孔桥颐和园最经典的打卡地！"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "unavailable",
+        "milliseconds": 1077
+      },
+      {
+        "stage": "visitor_web",
+        "operation": "fetch",
+        "url": "https://live.16fan.com/info/611053.html",
+        "status": "unavailable",
+        "code": "HTTP_404"
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-11",
+        "url": "https://live.16fan.com/info/611053.html",
+        "title": "N刷颐和园吐血整理，... - 饭小薯的「此刻」",
+        "source": "search",
+        "original_chars": 894,
+        "selected_chars": 894,
+        "index_chars": 894,
+        "compressed": false,
+        "decision": "保留相关段落",
+        "excerpt": "- 饭小薯 2025-09-29 16:09 ️颐和园吐血整理全景/精华/打卡路线图N刷颐和园吐血整理，内含全景路线图，精华路线图，快速打卡路线图以及老人小孩路线图\n㊙️带孩子建议报个半日研学营，能学到很多东西\n📸10个隐藏拍照机位｜刷爆朋友圈\n1.画中游平台：站在二楼拍佛香阁+昆明湖，古风感拉满\n2.长廊尽头转角：拍长廊延伸感，避开人群\n3.四大部洲台阶：从上往下拍，红墙金顶超出片\n4.西堤玉带桥：低角度拍桥洞+湖水，像在西湖\n5.清晏舫船头：拍夕阳落在船身，逆光用反光板\n6.乐寿堂玉兰树：玉兰+古建筑，春天必拍\n7.十七孔桥东侧：日落时拍“金光穿洞”，11月中下旬最佳\n8.昆明湖东岸：拍十七孔桥全景，加个小船当点缀\n9.苏州街水边：拍江南水乡既视感，早上人少无反光\n10.智慧海侧面：拍无梁殿全景，避开正面人群\n⚠️10个避坑指南｜少花冤枉钱\n1.别买门口“低价导游”：大多是野导，乱收费还讲错历史，官方公众号有免费语音导览\n2.园内小吃别乱买：烤肠15元/根，建议自带面包和水，东宫门附近有便利店\n3.游船别跟风坐：大船60元/人，小船100元/人，旺季排队1小时，想省时间选电瓶车\n4.别穿高跟鞋！园区超大会走断腿，穿舒适运动鞋\n5.别错过“数字颐和园”APP：AR看古建筑原貌，免费还好玩\n6.旺季别从东宫门进：8点后人挤人，北宫门/新建宫门人少\n7.园中园别重复进：联票当天有效，出去就不能再进\n8.别在十七孔桥买纪念品：同款在外面便宜一半，质量还更好\n9.别忽略谐趣园：“园中之园”人少景美，适合拍江南风\n10.闭园前别逗留：旺季20点闭园，19:30开始清场，别耽误返程\n💡游玩小贴士\n•最佳时间：4-5月（赏花）、9-10月（秋景）、11月中下旬（金光穿洞），避开暑期（人超多）\n•穿搭建议：古风裙（拍建筑超配）、浅色上衣（拍花好看）、外套（早晚温差大）\n•周边衔接：从东宫门出可去北大/清华，北宫门出可去圆明园，西门出可去香山\n\n提交反馈\n\n联系方式（选填）:\n\n用微信扫描此二维码即可联系16番\n\n在微信中搜索“baume002”也可找到我们\n\n微信反馈"
+      },
+      {
+        "tool": "supplier_flyai",
+        "input": {
+          "city": "北京",
+          "scope": "place",
+          "topics": [
+            "guide"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 7892
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "failed",
+        "milliseconds": 10004
+      },
+      {
+        "stage": "visitor_web",
+        "operation": "fetch",
+        "url": "https://tuyou.people.com.cn/tytx/wenben?aid=2086353",
+        "status": "unavailable",
+        "code": "The operation was aborted due to timeout"
+      },
+      {
+        "stage": "visitor_read",
+        "id": "web-3",
+        "url": "https://tuyou.people.com.cn/tytx/wenben?aid=2086353",
+        "title": "颐和园这么玩，精华全拿下",
+        "source": "search",
+        "original_chars": 1435,
+        "selected_chars": 1435,
+        "index_chars": 1435,
+        "compressed": false,
+        "decision": "保留相关段落",
+        "excerpt": "颐和园这么玩，精华全拿下\n\n颐和园位于北京西北郊，占地约3平方公里，是中国现存规模最大、保存最完整的皇家园林，1998年被列入世界文化遗产。 全园以万寿山和昆明湖为主体，山水相依，布局精妙。最具代表性的景观包括：长达728米的长廊，梁枋上绘有14000余幅彩画，讲述着《西游记》《三国演义》等经典故事；耸立山巅的佛香阁，是俯瞰全园的最佳观景点；仿江南水乡而建的苏州街，再现了市井繁华；以及十七孔桥、石舫、谐趣园等各具特色的建筑。 颐和园最大的特色在于“借景”——将西山的峰峦、玉泉山的塔影巧妙纳入园中，突破了园林自身的边界。其造园艺术融合了北方山水的雄浑与江南水乡的灵秀，集中体现了中国古代园林艺术的最高成就。 如今的颐和园既是游客感受皇家气韵的胜地，也是市民休闲漫步的日常公园。四季皆宜：春有桃花、夏有荷、秋有红叶、冬有雪，各具风韵。 一、基本信息 门票：旺季（4-10月）大门票30元，联票60元（含佛香阁、德和园等）；淡季大门票20元，联票50元。建议提前在“颐和园”公众号实名购票。 开放时间：旺季6:00-20:00（19:00停止入园）；淡季6:30-19:00（18:00停止入园）。 交通：地铁4号线最方便，北宫门站D口出（步行5分钟到北门），或西苑站C2口出（步行10分钟到东门）。 二、推荐路线（半日精华版） 路线：北宫门进→苏州街（可选）→长廊→排云殿/佛香阁→石舫→昆明湖游船（可选）→十七孔桥→新建宫门出。 第一站：长廊（约30分钟） 全长728米，横梁上有14000多幅彩绘，讲的是《西游记》《三国演义》等故事。走在里面不晒不淋雨，是园里最舒服的地方。 第二站：佛香阁（约40分钟，需联票） 颐和园的标志性建筑，在万寿山上。爬上去有点累，但登顶后俯瞰昆明湖全景，风景绝对值回票价。 第三站：石舫（约15分钟） 从佛香阁下来往西走就看到它了。这是园中唯一带西洋风格的建筑，像个大大的石船停在湖边，拍照很出片。 第四站：昆明湖游船（可选，约1小时） 如果天气好，可以在湖边租条脚踏船或电动船，从水上看佛香阁，角度完全不同。夏季荷花开了更美。 第五站：十七孔桥（约20分钟） 从石舫沿湖往南走，就能看到这座有544只石狮子的长桥。冬至前后下午3-4点，阳光穿过桥洞会形成“金光穿洞”奇观，不过平时看也很壮观。 从新建宫门出园，打车或坐公交到地铁站回市区。\n\n2026年5月4日，颐和园游人如织。\n\n2026年5月19日，颐和园，十七孔桥晚霞。\n\n2026年5月4日，颐和园游人如织。\n\n2026年5月4日，颐和园，十七孔桥游人如织。\n\n2026年5月22日，颐和园风景如画。\n\n2026年5月22日，颐和园风景如画。\n\n2026年5月22日，颐和园，佛香阁。\n\n2026年5月25日，颐和园，十七孔桥。\n\n2026年5月19日，颐和园，远处玉泉山。\n\n2026年5月22日，颐和园，昆明湖及万寿山。\n\n2026年5月28日，颐和园风景如画。\n\n2026年5月28日，颐和园风景如画。\n\n2026年5月28日，颐和园风景如画。\n\n2026年5月28日，颐和园风景如画。\n\n2026年5月28日，颐和园，远处的玉泉山。\n\n2026年5月28日，颐和园风景如画。\n\n2026年5月28日，颐和园风景如画。\n\n声明：凡带有“人民图片”字样图片，系版权图片，受法律保护，使用（含转载）需付费，欢迎致电购买：010-65363639或021-63519288。"
+      },
+      {
+        "tool": "supplier_meituan",
+        "input": {
+          "city": "北京",
+          "scope": "place",
+          "topics": [
+            "guide"
+          ]
+        },
+        "status": "ok",
+        "milliseconds": 15922
+      },
+      {
+        "role": "visitor_answer",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 2721,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 6149,
+          "completion_tokens": 378,
+          "total_tokens": 6527,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 4997
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "visitor_editor",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.13.3",
+        "milliseconds": 731,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1852,
+          "completion_tokens": 5,
+          "total_tokens": 1857,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1596
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "stage": "visitor_advice_review",
+        "decision": "kept"
+      },
+      {
+        "stage": "visitor_answer",
+        "kind": "guide",
+        "decisions": [
+          {
+            "id": "web-2",
+            "source": "page",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "web-3",
+            "source": "search",
+            "decision": "用于正文"
+          },
+          {
+            "id": "web-11",
+            "source": "search",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "record-meituan-1cz19ak",
+            "source": "supplier",
+            "decision": "已读，未用于正文"
+          },
+          {
+            "id": "record-flyai-198l8k7",
+            "source": "supplier",
+            "decision": "用于正文"
+          }
+        ]
+      }
+    ],
+    "error": null,
+    "ui_map": [
+      {
+        "at": "2026-11-29T07:37:55.628Z",
+        "path": "/api/places/search",
+        "params": {
+          "city": "北京",
+          "q": "颐和园"
+        },
+        "status": 200,
+        "ids": [
+          "B000A7O1CU",
+          "B0M1MUED7X",
+          "B000A7J3H1",
+          "B000A96EN1",
+          "BV10000288",
+          "B0FFF3EOGB",
+          "B000A9LFT7",
+          "BV10968850",
+          "B000A9PIJY",
+          "B0H0K9QECQ"
+        ]
+      },
+      {
+        "at": "2026-11-29T07:37:56.172Z",
+        "path": "/api/places/detail",
+        "params": {
+          "city": "北京市",
+          "id": "B000A7O1CU"
+        },
+        "status": 200,
+        "ids": [
+          "B000A7O1CU"
+        ]
+      }
+    ],
+    "destinations": [
+      {
+        "origin": "body",
+        "href": "https://tuyou.people.com.cn/tytx/wenben?aid=2086353",
+        "error": "page.waitForEvent: Timeout 6000ms exceeded while waiting for event \"popup\""
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3JymjB",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=1355&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_1355&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T07:38:24.237Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "G01-1-link-2.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2KcLrQ",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=183907002&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_183907002&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T07:38:24.653Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "G01-1-link-3.jpg"
+      },
+      {
+        "origin": "supplier",
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3bgjEQ",
+        "destination": "https://market.m.taobao.com/app/trip/h5-poi-pc/pages/home/index.html?_fli_newpage=1&un_flutter=true&flutter_path=%2Fpoi_detail_page&_fli_unify=false&titleBarHidden=2&disableNav=YES&poiId=211043&fpt=ai2c(sk.clawhub)&spm=181.45774641.agentic-search.1&_pk=poi_211043&_projVer=1.0.4",
+        "title": "",
+        "captured_at": "2026-11-29T07:38:25.456Z",
+        "visible_head": "",
+        "visible_tail": "",
+        "visible_length": 0,
+        "omitted_chars": 0,
+        "viewport_image": "G01-1-link-4.jpg"
+      }
+    ],
+    "links_complete": true,
+    "provider_citations": [
+      {
+        "id": "record-flyai-198l8k7",
+        "opened": true,
+        "provider": "查看飞猪提供的建议",
+        "text": "核心思路：只走「长廊—佛香阁」这条最短精华线，全程约 1.5–2 小时，中途有大量可坐下的地方。颐和园亮点：皇家园林博物馆，昆明湖与万寿山为骨架，全园建议游玩 4 小时；但半天只挑两处，可以大幅压缩。推荐理由：长廊是全程平路、有顶遮阳、随处可坐；佛香阁是园内主体建筑，登阁可俯瞰昆明湖全景，是“最值得”的打卡点。权衡：佛香阁需登台阶，从长廊西端到佛香阁有一段上坡台阶；如果爸爸腿脚不便，可以只在排云殿前平台远观佛香阁，不必登阁。颐和园长廊亮点：全长 728 米、273 间、548 根柱子，廊内 14000 余幅彩画，是中国古建筑中最长的廊；全程有顶、平坦，廊下就是长椅。推荐理由：最适合“走半小时就想歇”的节奏：走一段、坐一段，抬头看彩画也不累。权衡：人多时廊内拥挤，建议早入园（开园 6:30/7:00 时段）错峰。佛香阁亮点：颐和园主体建筑，建在万寿山 20 米方形台基上，高 41 米、8 面 3 层 4 重檐；南对昆明湖，视野最佳。推荐理由：全园“最值得”的一处，登阁可一览昆明湖、十七孔桥、西堤全景，一阁看尽全园。权衡：需登台阶，游览建议 1 小时；开放时间 09:00–16:00，周一院落可能关闭（法定节假日除外），务必留够时间。若不想爬，可在排云殿前平台拍照后折返。省力走法建议（半天，约 2 小时）从东宫门或新建宫门入园（东宫门离长廊东端最近，少走冤枉路）。先走长廊：从东端邀月门往西，走 15–20 分钟，中途在廊下长椅歇 10 分钟。到长廊中段排云门处，看排云殿（20–30 分钟，平缓），体力允许再登佛香阁（约 30–40 分钟往返，含休息）。原路沿长廊返回东宫门出园，全程不绕湖、不爬万寿山后山。需权衡的替代方案：若爸爸完全不能爬台阶，可把佛香阁换成十七孔桥 + 南湖岛（平路，十七孔桥建议 0.5–1 小时），从新建宫门进出更近；但景观冲击力不如登阁。说明：以上信息基于飞猪搜索结果（景点简介、开放时间、游览建议时长）；具体园内路线距离、台阶数、当日人流与临时闭园情况，请以景区现场公示为准。本回复仅提供行程建议，不涉及预订与购票。"
+      }
+    ],
+    "visible_link_groups": [
+      {
+        "href": "https://tuyou.people.com.cn/tytx/wenben?aid=2086353",
+        "title": "查看依据 1：颐和园这么玩，精华全拿下",
+        "origin": "body",
+        "visible": true
+      },
+      {
+        "href": "https://tuyou.people.com.cn/tytx/wenben?aid=2086353",
+        "title": "[1] 颐和园这么玩，精华全拿下",
+        "origin": "sources",
+        "visible": true
+      },
+      {
+        "href": "http://dpurl.cn/CfDEvkjz",
+        "title": "十七孔桥",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "http://dpurl.cn/KHMMo37z",
+        "title": "北京烤鸭",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "http://dpurl.cn/Xo10x9Gz",
+        "title": "👉 省钱券包",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "http://dpurl.cn/CfDEvkjz",
+        "title": "dpurl.cn ↗",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "http://dpurl.cn/KHMMo37z",
+        "title": "dpurl.cn ↗",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "http://dpurl.cn/Xo10x9Gz",
+        "title": "dpurl.cn ↗",
+        "origin": "supplier",
+        "visible": false
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3JymjB",
+        "title": "颐和园",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2KcLrQ",
+        "title": "颐和园长廊",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3bgjEQ",
+        "title": "佛香阁",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3JymjB",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F2KcLrQ",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      },
+      {
+        "href": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F3bgjEQ",
+        "title": "router.feizhu.com ↗",
+        "origin": "supplier",
+        "visible": true
+      }
+    ],
+    "clicked": {
+      "origin": "body",
+      "href": "https://tuyou.people.com.cn/tytx/wenben?aid=2086353",
+      "error": "page.waitForEvent: Timeout 6000ms exceeded while waiting for event \"popup\""
+    }
+  }
+]

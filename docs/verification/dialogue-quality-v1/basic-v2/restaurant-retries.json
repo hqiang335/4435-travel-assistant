@@ -1,0 +1,261 @@
+[
+  {
+    "attempt": 2,
+    "record": {
+      "case": "A05",
+      "question": "中午想在成都春熙路附近吃川菜，推荐一家就好。",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "成都之旅",
+      "text": "",
+      "links": [],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_hit_tokens": 0,
+        "model_calls": 1,
+        "tool_calls": 0,
+        "provider_calls": 0,
+        "web_calls": 0,
+        "supplier_calls": 0
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "milliseconds": 175211,
+          "first_token_ms": null,
+          "status": "failed",
+          "code": "TypeError"
+        }
+      ],
+      "error": "terminated",
+      "destinations": []
+    }
+  },
+  {
+    "attempt": 3,
+    "record": {
+      "case": "A05",
+      "question": "中午想在成都春熙路附近吃川菜，推荐一家就好。",
+      "date": "2026-12-01",
+      "trip_end": "2026-12-01",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scope": "成都之旅",
+      "text": "中午在春熙路附近吃川菜，推荐回水镇·江湖川菜（春熙路泰华店）：主打地道川味、麻辣鲜香，适合想吃得有川菜风味又想感受本地人气小馆氛围的午饭。[8] 它在锦江区东大街上东大街段泰华公寓1楼122号，离春熙路步行街约600米，步行几分钟可达。[8]\n\n店内是复古庭院风格，有景观位和卡座；中午是高峰时段，建议提前在线取号，以免到店久等。[8] 如果想吃更家常、价格更低的替代，陶德砂锅（太古里店）也离春熙路地铁站很近，地址在香槟广场2层。[4]",
+      "links": [
+        {
+          "title": "查看依据 4：陶德砂锅(太古里店) · 高德地图",
+          "href": "https://uri.amap.com/poidetail?poiid=B0JGJDXEYC&src=manxing&callnative=0"
+        }
+      ],
+      "steps": [
+        "已收到你的问题",
+        "正在理解这次旅行安排",
+        "正在查找合适餐厅",
+        "找到 25 个符合条件的地点",
+        "正在整理与你的问题相关的答案"
+      ],
+      "suppliers": [
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "item_count": 0,
+          "status": "ok",
+          "requests": 1
+        }
+      ],
+      "routing": {
+        "version": "supplier-routing/2.1.0",
+        "strategy": "domain",
+        "domain": "food",
+        "required_topics": [
+          "recommendations"
+        ],
+        "initial_providers": [
+          "meituan"
+        ],
+        "secondary_provider": "flyai",
+        "available_providers": [
+          "meituan",
+          "flyai"
+        ],
+        "evidence_mode": "live",
+        "supplement": {
+          "provider": null,
+          "reason": "no_complementary_content_gap",
+          "topics": [],
+          "status": "not_needed"
+        }
+      },
+      "gaps": [],
+      "blocks": [
+        {
+          "type": "places",
+          "places": [
+            "陶德砂锅(太古里店)"
+          ]
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "meituan"
+        }
+      ],
+      "usage": {
+        "input_tokens": 10295,
+        "output_tokens": 451,
+        "cache_hit_tokens": 5248,
+        "model_calls": 4,
+        "tool_calls": 3,
+        "provider_calls": 3,
+        "web_calls": 0,
+        "supplier_calls": 1
+      },
+      "route": "coordinator",
+      "trace": [
+        {
+          "role": "coordinator",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 793,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 2025,
+            "completion_tokens": 126,
+            "total_tokens": 2151,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 489
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "stage": "resolved_task",
+          "intent": "discover",
+          "scope": "nearby",
+          "origin": null,
+          "destination": null,
+          "mode": "walking",
+          "anchor": "春熙路",
+          "kinds": [
+            "restaurant"
+          ],
+          "requested_count": 1,
+          "single_adult_admission": false
+        },
+        {
+          "tool": "resolve_places",
+          "input": {
+            "city": "成都",
+            "text": "春熙路"
+          },
+          "status": "ok",
+          "milliseconds": 231
+        },
+        {
+          "role": "place_resolver",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 402,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1061,
+            "completion_tokens": 12,
+            "total_tokens": 1073,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            },
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 165
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "tool": "get_place_details",
+          "input": {
+            "city": "成都",
+            "provider_id": "B001C8RQLM"
+          },
+          "status": "ok",
+          "milliseconds": 95
+        },
+        {
+          "tool": "supplier_meituan",
+          "input": {
+            "city": "成都",
+            "scope": "nearby",
+            "topics": []
+          },
+          "status": "ok",
+          "milliseconds": 9752
+        },
+        {
+          "role": "research_editor",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 644,
+          "first_token_ms": null,
+          "usage": {
+            "prompt_tokens": 1849,
+            "completion_tokens": 5,
+            "total_tokens": 1854,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 1465
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        },
+        {
+          "role": "researcher",
+          "model": "deepseek-flash",
+          "skill": "travel-skills/1.8.0",
+          "milliseconds": 1925,
+          "first_token_ms": 117,
+          "usage": {
+            "prompt_tokens": 5360,
+            "completion_tokens": 308,
+            "total_tokens": 5668,
+            "prompt_tokens_details": {
+              "cached_tokens": 2432
+            },
+            "prompt_cache_hit_tokens": 2432,
+            "prompt_cache_miss_tokens": 2928
+          },
+          "finish_reason": "stop",
+          "status": "ok"
+        }
+      ],
+      "error": null,
+      "destinations": [
+        {
+          "href": "https://uri.amap.com/poidetail?poiid=B0JGJDXEYC&src=manxing&callnative=0",
+          "destination": "https://ditu.amap.com/detail/B0JGJDXEYC/?src=manxing&callnative=0&innersrc=uriapi",
+          "title": "验证码拦截"
+        }
+      ],
+      "clicked": {
+        "href": "https://uri.amap.com/poidetail?poiid=B0JGJDXEYC&src=manxing&callnative=0",
+        "destination": "https://ditu.amap.com/detail/B0JGJDXEYC/?src=manxing&callnative=0&innersrc=uriapi",
+        "title": "验证码拦截"
+      }
+    }
+  }
+]

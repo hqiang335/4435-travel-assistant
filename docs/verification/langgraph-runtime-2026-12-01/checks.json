@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01",
+  "baselineCommit": "5b6465f6e642ce830e1b42a549c5bd65f6fb95b2",
+  "testedImplementation": "204297d5334f23a2a6946f6e8b04f4029e54a93f",
+  "unit": {
+    "baseline": {
+      "tests": 592,
+      "pass": 592,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "candidate": {
+      "tests": 610,
+      "pass": 610,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "productionBuild": {
+    "complete": true,
+    "localRuntime": "Cloudflare workerd"
+  },
+  "typescript": {
+    "command": "npx --no-install tsc --noEmit --incremental false",
+    "exitCode": 0
+  },
+  "lint": {
+    "command": "npm run lint",
+    "baseline": {
+      "errors": 86,
+      "warnings": 26
+    },
+    "candidate": {
+      "errors": 86,
+      "warnings": 26
+    },
+    "sameByFileSeverityRuleAndMessage": true
+  },
+  "openspecStrict": [
+    "migrate-agent-langgraph",
+    "e03-travel-assistant",
+    "supplier-first-integration"
+  ]
+}

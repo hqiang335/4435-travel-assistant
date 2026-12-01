@@ -1,0 +1,143 @@
+{
+  "measured_at": "2026-11-18",
+  "local_sample_count": 15,
+  "local_mode": "full answerTravelQuestion, real providers, two workers, one observation per case, no shared evidence_session",
+  "judgments": {
+    "partial": 3,
+    "insufficient": 4,
+    "fail": 8
+  },
+  "by_topic": {
+    "ticket": {
+      "n": 5,
+      "median_ms": 1089,
+      "min_ms": 851,
+      "max_ms": 7805,
+      "total_model_calls": 2
+    },
+    "reservation": {
+      "n": 5,
+      "median_ms": 10549,
+      "min_ms": 7943,
+      "max_ms": 16046,
+      "total_model_calls": 15
+    },
+    "activities": {
+      "n": 5,
+      "median_ms": 23175,
+      "min_ms": 17652,
+      "max_ms": 24370,
+      "total_model_calls": 15
+    }
+  },
+  "browser_sample_count": 3,
+  "browser_rows": [
+    {
+      "case_id": "disney-activities",
+      "http_status": 200,
+      "total_ms": 40566.6,
+      "first_progress_ms": 405.2,
+      "first_answer_ms": 40565.1,
+      "server_ms": 39933,
+      "evidence_cache_hits": 0,
+      "usage": {
+        "cache_hit_tokens": 3456,
+        "input_tokens": 8363,
+        "model_calls": 3,
+        "output_tokens": 1459,
+        "provider_calls": 2,
+        "supplier_calls": 1,
+        "tool_calls": 2,
+        "web_calls": 0
+      },
+      "judgment": "fail"
+    },
+    {
+      "case_id": "disney-ticket",
+      "http_status": 200,
+      "total_ms": 2932.2,
+      "first_progress_ms": 415.2,
+      "first_answer_ms": 2930.9,
+      "server_ms": 2111,
+      "evidence_cache_hits": 0,
+      "usage": {
+        "cache_hit_tokens": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0,
+        "provider_calls": 1,
+        "supplier_calls": 0,
+        "tool_calls": 3,
+        "web_calls": 2
+      },
+      "judgment": "fail"
+    },
+    {
+      "case_id": "suzhou-museum-ticket",
+      "http_status": 200,
+      "total_ms": 3795.5,
+      "first_progress_ms": 610.5,
+      "first_answer_ms": 3794,
+      "server_ms": 3273,
+      "evidence_cache_hits": 0,
+      "usage": {
+        "cache_hit_tokens": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0,
+        "provider_calls": 1,
+        "supplier_calls": 0,
+        "tool_calls": 4,
+        "web_calls": 3
+      },
+      "judgment": "fail"
+    }
+  ],
+  "bare_http_attempts": [
+    {
+      "case_id": "disney-activities",
+      "total_ms": 871,
+      "http_status": 403,
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+      },
+      "not_in_answer_latency_statistics": true
+    },
+    {
+      "case_id": "disney-ticket",
+      "total_ms": 2893,
+      "http_status": 403,
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+      },
+      "not_in_answer_latency_statistics": true
+    },
+    {
+      "case_id": "suzhou-museum-ticket",
+      "total_ms": 196,
+      "http_status": 403,
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+      },
+      "not_in_answer_latency_statistics": true
+    }
+  ],
+  "limits": [
+    "Not a population accuracy estimate or SLA.",
+    "No date-selected checkout inventory was verified.",
+    "Browser timings exclude navigation/selection/rendering; they measure browser fetch and NDJSON reception.",
+    "No additional visual recognition validation in this round."
+  ],
+  "ancillary_failures": [
+    {
+      "case_id": "xiaohe-detail",
+      "http_status": 429,
+      "code": "PROVIDER_RATE_LIMIT",
+      "phase": "post-question additional detail capture",
+      "not_in_answer_latency_statistics": true
+    }
+  ]
+}

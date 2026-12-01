@@ -1,0 +1,151 @@
+{
+  "requests": [
+    {
+      "answer": "**成都动物园票价**（旅游平台页面展示，已找到以下票种）：\n\n- **门票成人票(非中国大陆籍游客)-标准价：20元**。[web-mwl09oqa-fgfgh-web-1]\n- **成人票：20元起**。[web-mwl09oqa-fgfgh-web-2]\n- **儿童票：10元起**。[web-mwl09oqa-fgfgh-web-2]\n- **学生票：10元起**。[web-mwl09oqa-fgfgh-web-2]\n\n### 注意事项\n\n- 以上是公布或页面展示价；指定日期售价、可售票种及余票需在购票页选择日期后确认。\n- 可打开去哪儿的对应票务页面选择日期查看。[web-mwl09oqa-fgfgh-web-1]",
+      "complete": true,
+      "elapsed_ms": 3272,
+      "question": "票价信息",
+      "result_keys": [
+        "ok",
+        "answer",
+        "sources",
+        "blocks",
+        "supplier_results",
+        "research_status",
+        "routing",
+        "phase_timings",
+        "evidence_summary",
+        "writer_trace",
+        "trace",
+        "place",
+        "visit_date",
+        "articles",
+        "links",
+        "task",
+        "observability",
+        "memory_revision",
+        "evidence_session"
+      ],
+      "scope": {
+        "name": "成都动物园",
+        "place_id": "B001C8MXRO",
+        "type": "place"
+      },
+      "sources": [
+        {
+          "checked_at": "2026-11-17T18:08:06.514Z",
+          "id": "amap-place",
+          "kind": "platform_fields",
+          "label": "成都动物园 · 高德地图",
+          "provider": "amap",
+          "url": "https://uri.amap.com/poidetail?poiid=B001C8MXRO&src=manxing&callnative=0"
+        },
+        {
+          "checked_at": "2026-11-17T18:08:07.166Z",
+          "entity_bound": true,
+          "entity_name": "成都动物园",
+          "id": "web-mwl09oqa-fgfgh-web-1",
+          "kind": "web_passage",
+          "label": "成都动物园门票成人票(非中国大陆籍游客)-标准价",
+          "provider": "去哪儿",
+          "published_at": null,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "read_checks": {
+            "availability": "not_checked",
+            "price_kind": "platform_display",
+            "source_class": "travel_platform",
+            "visit_date": "2026-11-18"
+          },
+          "retrieval_kind": "read_content",
+          "source_kind": "web_passage",
+          "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=1699190010",
+          "verification_status": "unverified"
+        },
+        {
+          "checked_at": "2026-11-17T18:08:07.166Z",
+          "entity_bound": true,
+          "entity_name": "成都动物园",
+          "id": "web-mwl09oqa-fgfgh-web-2",
+          "kind": "web_passage",
+          "label": "成都动物园",
+          "provider": "去哪儿",
+          "published_at": null,
+          "publisher_type": "travel_platform",
+          "publisher_verified": false,
+          "read_checks": {
+            "availability": "not_checked",
+            "price_kind": "platform_display",
+            "source_class": "travel_platform",
+            "visit_date": "2026-11-18"
+          },
+          "retrieval_kind": "read_content",
+          "source_kind": "web_passage",
+          "url": "https://touch.piao.qunar.com/touch/detail_2449731608.html",
+          "verification_status": "unverified"
+        },
+        {
+          "checked_at": "2026-11-17T18:08:07.790Z",
+          "entity_bound": true,
+          "entity_name": "成都动物园",
+          "id": "web-mwl09oqa-fgfgh-web-3",
+          "kind": "web_passage",
+          "label": "2025成都动物园门票多少钱？（含优惠免票政策）- 成都本地宝",
+          "provider": "m.cd.bendibao.com",
+          "published_at": "2025-07-22T16:00:00+00:00",
+          "publisher_type": "web_publisher",
+          "publisher_verified": false,
+          "read_checks": {
+            "availability": "not_checked",
+            "price_kind": "published",
+            "source_class": "web_publisher",
+            "visit_date": "2026-11-18"
+          },
+          "retrieval_kind": "read_content",
+          "source_kind": "web_passage",
+          "url": "https://m.cd.bendibao.com/mip/159949.shtm",
+          "verification_status": "unverified"
+        }
+      ],
+      "started_at": "2026-11-17T18:08:05.038Z",
+      "status": 200,
+      "trace": {
+        "calls": [
+          {
+            "composition_calls": 0,
+            "composition_milliseconds": 0,
+            "milliseconds": 0,
+            "model_calls": 0,
+            "official_checks": [],
+            "presentation": "ticket_catalog",
+            "role": "researcher",
+            "skill_version": "travel-skills/1.6.0",
+            "ticket_rows": 4
+          }
+        ],
+        "composition_calls": 0,
+        "composition_milliseconds": 0,
+        "milliseconds": 0,
+        "model_calls": 0,
+        "official_checks": [],
+        "presentation": "ticket_catalog",
+        "role": "researcher",
+        "skill_version": "travel-skills/1.6.0",
+        "ticket_rows": 4
+      }
+    }
+  ],
+  "ui": {
+    "answers": [
+      {
+        "headings": [
+          "注意事项"
+        ],
+        "lists": 6,
+        "text": "成都动物园票价（旅游平台页面展示，已找到以下票种）：\n\n门票成人票(非中国大陆籍游客)-标准价：20元。[2]\n成人票：20元起。[3]\n儿童票：10元起。[3]\n学生票：10元起。[3]\n注意事项\n以上是公布或页面展示价；指定日期售价、可售票种及余票需在购票页选择日期后确认。\n可打开去哪儿的对应票务页面选择日期查看。[2]"
+      }
+    ],
+    "document_width": 390,
+    "width": 390
+  }
+}

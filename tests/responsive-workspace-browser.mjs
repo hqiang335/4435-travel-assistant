@@ -1,3 +1,4 @@
+import {openBrowserTestTrip} from './fixtures/chengdu-starter.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE_PATH||'playwright');
@@ -15,27 +16,24 @@ try{
   await p.route('**/api/places/detail?*',async route=>{const place=records[new URL(route.request().url()).searchParams.get('id')];if(place)await route.fulfill({json:{ok:true,place}});else await route.continue();});
   await p.goto(base);
   // Use this session's captured real provider records for repeated layout tests.
-  const trip=await p.evaluate(async records=>{
-   const {createChengduStarter}=await import('/demo/starter-trip.js');
-   return createChengduStarter('2026-11-20',{getPlace:async(city,id)=>({place:records[id]})});
-  },records);
-  await p.evaluate(t=>localStorage.setItem('manxing-trips-v2',JSON.stringify({schema:1,active_id:t.id,trips:{[t.id]:t},undos:{}})),trip);
-  await p.reload();await p.locator('.app-shell').waitFor();
+  await openBrowserTestTrip(p,records);await p.locator('.app-shell').waitFor();
   await p.waitForFunction(()=>document.querySelector('#map-host')?.dataset.status==='ready',{},{timeout:35000}).catch(()=>{});
   const shell=await p.locator('.app-shell').boundingBox();assert.equal(shell.width,width,'full window workspace');
-  const sidebar=await p.locator('.map-sheet').boundingBox();
-  if(width>=960){assert.equal(sidebar.width,360);assert.ok(sidebar.height>height-140);await p.locator('.optimize-day').waitFor().catch(()=>{});}
+  assert.equal(await p.locator('.map-sheet').count(),0);
+  const mapBounds=await p.locator('#map-host').boundingBox();assert.ok(mapBounds.width>=width-90);
   const bubble=p.getByRole('button',{name:'打开旅行助手',exact:true});await bubble.waitFor();
   let b=await bubble.boundingBox();inside(b,shell,'launcher inside window');
   await p.mouse.move(b.x+b.width/2,b.y+b.height/2);await p.mouse.down();await p.mouse.move(20+b.width/2,Math.min(height-130,240),{steps:8});await p.mouse.up();
   await p.waitForTimeout(200);assert.equal(await p.locator('.travel-chat').count(),0,'drag does not open chat');
   b=await bubble.boundingBox();assert.ok(b.x<=110,'launcher snaps left');
   await p.screenshot({path:`${dir}/${width}-map.png`});
-  await p.locator('.map-sheet>.sheet-selected [data-action="detail"]').click();
+  const pin=p.locator('#map-host [data-activity]:not(.category-pin)').first();
+  await pin.click();await pin.locator('.pin-caption').waitFor();await pin.click();
   await p.locator('#modal.map-guide[open]').waitFor();await p.waitForTimeout(250);
-  inside(await p.locator('#modal').boundingBox(),shell,'detail contained');
-  assert.deepEqual(await p.locator('.app-shell').boundingBox(),shell,'details leave map geometry stable');
+  const detail=await p.locator('#modal').boundingBox();
   await p.screenshot({path:`${dir}/${width}-detail.png`});
+  inside(detail,shell,'detail contained '+JSON.stringify({detail,shell}));
+  assert.deepEqual(await p.locator('.app-shell').boundingBox(),shell,'details leave map geometry stable');
   await p.locator('#modal .dialog-head [data-action="close"]').click();await p.locator('#modal').waitFor({state:'hidden'});
   await bubble.click();await p.locator('.travel-chat').waitFor();await p.waitForTimeout(250);
   const chat=await p.locator('.travel-chat').boundingBox();inside(chat,shell,'chat contained');
@@ -60,7 +58,7 @@ try{
   await p.emulateMedia({reducedMotion:'reduce'});
   await p.getByRole('button',{name:'收起旅行助手',exact:true}).click();await p.locator('.travel-chat').waitFor({state:'detached'});
   await bubble.click();await p.locator('.travel-chat').waitFor();assert.equal(await p.locator('.travel-chat').evaluate(e=>e.getAnimations().length),0,'reduced motion');
-  assert.deepEqual(errors,[]);results.push({width,height,shell,sidebar,chat,drag:true,draft:true,keyboard:width<960?'synthetic visualViewport shrink+pan':'not applicable',reducedMotion:true,errors});
+  assert.deepEqual(errors,[]);results.push({width,height,shell,mapBounds,chat,drag:true,draft:true,keyboard:width<960?'synthetic visualViewport shrink+pan':'not applicable',reducedMotion:true,errors});
   await context.close();console.log(`PASS responsive ${width}x${height}`);
  }
  fs.writeFileSync(dir+'/layout-results.json',JSON.stringify({base,physicalKeyboardVerified:false,poiSource:'captured real AMap records',results},null,2));

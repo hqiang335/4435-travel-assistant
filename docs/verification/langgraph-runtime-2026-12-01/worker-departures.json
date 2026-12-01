@@ -1,0 +1,74 @@
+[
+  {
+    "scenario": "second_day",
+    "question": "第二天想睡个懒觉，帮我把当天出门时间定在上午十点，第一天照旧。",
+    "status": 200,
+    "expected": [
+      540,
+      600
+    ],
+    "preview": [
+      540,
+      600
+    ],
+    "outcome": "change",
+    "passed": true
+  },
+  {
+    "scenario": "prior_advice",
+    "question": "好，按你刚提的出发时间改行程吧。",
+    "status": 200,
+    "expected": [
+      510,
+      540
+    ],
+    "preview": [
+      510,
+      540
+    ],
+    "outcome": "change",
+    "passed": true
+  },
+  {
+    "scenario": "relative",
+    "question": "两天的出发时间都提早半小时，帮我这么调整。",
+    "status": 200,
+    "expected": [
+      510,
+      570
+    ],
+    "preview": [
+      510,
+      570
+    ],
+    "outcome": "change",
+    "passed": true
+  },
+  {
+    "scenario": "fixed",
+    "question": "把今天的出发时间改到十点半。",
+    "status": 200,
+    "expected": null,
+    "preview": null,
+    "outcome": "change",
+    "passed": true
+  },
+  {
+    "scenario": "advice",
+    "question": "早上八点半出发合适吗？先给建议，别改我的行程。",
+    "status": 200,
+    "expected": null,
+    "preview": null,
+    "outcome": "read",
+    "passed": true
+  },
+  {
+    "scenario": "ambiguous",
+    "question": "按你说的出发时间调整吧。",
+    "status": 200,
+    "expected": null,
+    "preview": null,
+    "outcome": "other",
+    "passed": true
+  }
+]

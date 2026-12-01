@@ -1,0 +1,1093 @@
+{
+  "id": "shwild-2026-12-03",
+  "suite": "baseline",
+  "mode": "live",
+  "replay_policy": null,
+  "as_of": "2026-11-28",
+  "visit_date": "2026-12-03",
+  "input": {
+    "question": "2026-12-03去上海野生动物园，1名普通成人的日场首道门票每人多少钱？这个日期现在能订吗？请附来源。",
+    "scope": {
+      "type": "day",
+      "day": 1
+    },
+    "party_size": 1
+  },
+  "city": "上海",
+  "name": "上海野生动物园",
+  "started_at": "2026-11-28T06:02:12.713Z",
+  "elapsed_ms": 7951,
+  "calls": [
+    {
+      "n": 1,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 2,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "8124745b11c8156ab5bd483999fa0b1462336f8b79124d37fdb7a87f38651be3",
+        "visible_context_hash": "b736bae127cd95df0188d4e01c23244feab59d9b5580e7430e913ae9e3c13a9a",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 258
+    },
+    {
+      "n": 2,
+      "kind": "map",
+      "tool": "text",
+      "url": "https://restapi.amap.com/v3/place/text?city=%E4%B8%8A%E6%B5%B7&citylimit=true&extensions=all&keywords=%E4%B8%8A%E6%B5%B7%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E5%9B%AD&offset=10&page=1",
+      "start_ms": 1037,
+      "input": null,
+      "status": 200,
+      "return": [
+        {
+          "id": "B00152F15F",
+          "name": "上海野生动物园",
+          "city": "上海市",
+          "address": "南六公路178号",
+          "has_website": true
+        },
+        {
+          "id": "B0FFHN6H3Z",
+          "name": "上海野生动物园1号停车场",
+          "city": "上海市",
+          "address": "南六公路178号上海野生动物园内(西南角)",
+          "has_website": true
+        },
+        {
+          "id": "B0H045CQ2I",
+          "name": "上海野生动物园美仑酒店",
+          "city": "上海市",
+          "address": "南六公路371-373号",
+          "has_website": true
+        },
+        {
+          "id": "B0FFHJ46JX",
+          "name": "上海野生动物园-海狮表演馆",
+          "city": "上海市",
+          "address": "南六公路178号上海野生动物园(西北角)",
+          "has_website": true
+        },
+        {
+          "id": "B0HGYZW4NV",
+          "name": "上海野生动物园-鸟岛",
+          "city": "上海市",
+          "address": "宣桥镇南六公路178号上海野生动物园内",
+          "has_website": true
+        },
+        {
+          "id": "B0L05ZSVA5",
+          "name": "上海野生动物园-棕熊水世界",
+          "city": "上海市",
+          "address": "南六公路178号上海野生动物园(西南角)",
+          "has_website": true
+        },
+        {
+          "id": "B0LRVHJHZ3",
+          "name": "上海野生动物园游乐场",
+          "city": "上海市",
+          "address": "南六公路178号上海野生动物园内(南侧)",
+          "has_website": true
+        },
+        {
+          "id": "B0FFFLJ0UC",
+          "name": "上海野生动物园A1售票亭(人民西路)",
+          "city": "上海市",
+          "address": "南六公路178号上海野生动物园内(西侧)",
+          "has_website": true
+        },
+        {
+          "id": "B0FFHN6LMI",
+          "name": "上海野生动物园售票处",
+          "city": "上海市",
+          "address": "宣桥镇南六公路178号上海野生动物园内(西侧)",
+          "has_website": true
+        },
+        {
+          "id": "B0FFFLISXJ",
+          "name": "上海野生动物园游客服务中心",
+          "city": "上海市",
+          "address": "宣桥镇南六公路178号上海野生动物园内(西侧)",
+          "has_website": true
+        }
+      ],
+      "ms": 193
+    },
+    {
+      "n": 3,
+      "kind": "map",
+      "tool": "detail",
+      "url": "https://restapi.amap.com/v5/place/detail?extensions=all&id=B00152F15F&show_fields=business%2Cchildren%2Cindoor%2Cnavi%2Cphotos",
+      "start_ms": 1292,
+      "input": null,
+      "status": 200,
+      "return": [
+        {
+          "id": "B00152F15F",
+          "name": "上海野生动物园",
+          "city": "上海市",
+          "address": "南六公路178号",
+          "has_website": false
+        }
+      ],
+      "ms": 101
+    },
+    {
+      "n": 4,
+      "kind": "web",
+      "tool": "search",
+      "url": "https://api.deepseek.com/v1/tools/search",
+      "start_ms": 1398,
+      "input": {
+        "query": "上海野生动物园 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com",
+        "count": 5,
+        "need_content": true
+      },
+      "status": 200,
+      "return": [
+        {
+          "title": "上海野生动物园 - 上海野生动物园",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_value%3DTOPIC-%25E6%25B9%2596%25E5%258C%2597%25E6%259C%25A8%25E5%2585%25B0%25E5%25A4%25A9%25E6%25B1%25A0%25EF%25BC%2588KA%25E6%2599%25AF%25E5%258C%25BA%25E5%25B9%25BF%25E5%2591%258A%25E8%25B4%25B9%25E5%258B%25BF%25E5%258A%25A8%25EF%25BC%2589&id=15477",
+          "characters": 3924,
+          "body_sha256": "a48d543840fe9eb1c73a937f478c73824adb059741f744626be4aaf575f78ee8",
+          "excerpt": "# 上海野生动物园\n\n149\n\n去app享受更低价\n\n2026年3月1日起，园内摩天轮、家庭过山车、环游世界、豪华转马等原有收费游乐项目全部免费开放，游玩时听从现场工作人员指引，具体情况以现场为准。\n\n###### 上海野生动物园门票(赠车入区免费大巴+游乐畅玩)双人票-标准价\n\n- 可订明日\n\n- 随时退无需换票\n\n携程-国内预订须知\n\n###### 上海",
+          "amount_hints": [
+            "免费开放",
+            "¥299",
+            "¥169",
+            "¥299",
+            "¥271",
+            "¥197",
+            "¥88",
+            "¥221",
+            "¥126",
+            "¥223"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "[上海野生动物园-大门票]提前订大门票 官方自营",
+          "url": "https://traveldetail.fliggy.com/item.htm?_fli_online=true&_fli_webview=true&_projVer=2.0.9&_use_stream=1&disableNav=YES&hybrid=true&id=544592246299&pc=1&titleBarHidden=2",
+          "characters": 1775,
+          "body_sha256": "427f4be58f6f76e64d9d357169fb7929e514512c68ce38fd4325f542152f2b13",
+          "excerpt": "上海野生动物园景区旗舰店\n\n描述相符\n\n4.7\n\n服务态度\n\n4.7\n\n联系旺旺\n\n进入店铺\n\n消息\n\n手机购买\n\n购物车\n\n回到顶部\n\n[上海野生动物园-大门票]提前订大门票 官方自营\n\n已售 7000+\n\n近3年2273条评价\n\n评分 4.8/5.0\n\n￥\n\n165\n\n起\n\n门票种类:\n\n成人票\n\n亲子票(1大1小)\n\n家庭票(2大1小)\n\n学生票\n\n老",
+          "amount_hints": [
+            "￥\n\n165",
+            "¥165",
+            "¥165",
+            "¥165",
+            "¥165",
+            "¥165",
+            "¥165",
+            "¥165",
+            "¥165",
+            "¥165"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "上海野生动物园门票(赠车入区免费大巴)成人票-套餐1",
+          "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=351751900",
+          "characters": 943,
+          "body_sha256": "77cabbef7703dfd7121bb277b5d750e43d91f05ee8d03aae383edda018195d7a",
+          "excerpt": "# 上海野生动物园门票(赠车入区免费大巴)成人票-套餐1\n\n水域探秘\n\n15\n\n上海野生动物园门票(赠车入区免费大巴)成人票-套餐1\n\n¥ 190\n\n可订明日\n\n自营\n\n无需换票\n\n随时退\n\n12条评论\n\n### 购票须知\n\n预订说明\n\n预订时间：\n\n可订明日\n\n需要在游玩当天的10:00前预订\n\n有 效 期：\n\n游玩日期当天有效\n\n限购政策：\n\n每笔订单最",
+          "amount_hints": [
+            "¥ 190",
+            "¥190"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "上海野生动物园 - 上海野生动物园",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_value%3DPOI-15477%26from_area%3Dts_topic%26dist_city%3D%E4%B8%8A%E6%B5%B7%26from_index%3D6&id=15477",
+          "characters": 3320,
+          "body_sha256": "12a1b046c4337a86ab16cd0ab002587f4c4e66eb11377e59d08d38aaa5f34b12",
+          "excerpt": "# 上海野生动物园\n\n110\n\n去app享受更低价\n\n###### 上海野生动物园门票(赠车入区普通大巴游览)成人票(非中国大陆籍游客)-标准价\n\n- 随买随用\n\n- 随时退无需换票\n\n携程-国内预订须知\n\n门票一日游\n\n切换分类\n\n门票一日游\n\n### 门票\n\n上海野生动物园门票(赠车入区普通大巴游览)\n\n优待政策：儿童票(6周岁(含)或1.3米(含)以下",
+          "amount_hints": [
+            "¥190",
+            "¥190",
+            "¥339",
+            "¥100",
+            "¥50",
+            "¥90",
+            "¥271",
+            "¥197",
+            "¥88",
+            "¥221"
+          ],
+          "truncated": null
+        },
+        {
+          "title": "上海野生动物园 - 上海野生动物园",
+          "url": "https://touch.piao.qunar.com/touch/detail_2180662363.html",
+          "characters": 4180,
+          "body_sha256": "a3773256f4baa5f71c4c1ac12e973fffdd89600f19a38afe86f7038dc3771b0c",
+          "excerpt": "# 上海野生动物园\n\n111\n\n去app享受更低价\n\n###### 上海野生动物园门票(赠车入区普通大巴游览)成人票-标准价\n\n- 可订明日\n\n- 随时退无需换票\n\n携程-国内预订须知\n\n###### 上海野生动物园门票(赠车入区普通大巴游览)成人票(非中国大陆籍游客)-标准价\n\n- 可订明日\n\n- 随时退无需换票\n\n携程-国内预订须知\n\n门票一日游\n\n切换",
+          "amount_hints": [
+            "¥131",
+            "¥131",
+            "¥231",
+            "¥271",
+            "¥88",
+            "¥197",
+            "¥221",
+            "¥126",
+            "¥288",
+            "¥190"
+          ],
+          "truncated": null
+        }
+      ],
+      "ms": 453
+    },
+    {
+      "n": 5,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 1876,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d29f7b95e23f4a18e0d183f0871542e8fac053355a4d24122e09bf601085bbe6",
+        "visible_context_hash": "1652ccac93679afffe61835cf4febf5d1116f56e9b465bcd2c1fd1fc87af3bf3",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 213
+    },
+    {
+      "n": 6,
+      "kind": "model",
+      "tool": "completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "start_ms": 4663,
+      "input": {
+        "model": "deepseek-flash",
+        "role_prompt_hash": "d70c782acac6ea42284d48c3befa874a1036f51aa4b3d51c78fb4624f8535ada",
+        "visible_context_hash": "cfca5d86411fd6f52fbef66b7407edb0e7a0b97a951a529b9f12e79a2eee8ce3",
+        "schema": {
+          "type": "json_object"
+        }
+      },
+      "status": 200,
+      "ms": 130
+    }
+  ],
+  "events": [
+    {
+      "phase": "search",
+      "milliseconds": 453,
+      "url": null,
+      "query": "上海野生动物园 门票 site:piao.qunar.com OR site:you.ctrip.com OR site:meituan.com OR site:fliggy.com"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "base_evidence",
+      "start_ms": 0,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 1,
+      "milliseconds": 1,
+      "status": "ok"
+    },
+    {
+      "phase": "web_supplement",
+      "start_ms": 3,
+      "milliseconds": 472,
+      "status": "ok",
+      "reason": "official_facts",
+      "topics": [
+        "ticket"
+      ]
+    },
+    {
+      "phase": "evidence_selection",
+      "start_ms": 475,
+      "milliseconds": 4,
+      "status": "ok"
+    },
+    {
+      "phase": "writer",
+      "start_ms": 479,
+      "milliseconds": 6069,
+      "status": "ok"
+    }
+  ],
+  "fixture_misses": [],
+  "answer": "**2026-12-03（周四）1名普通成人的日场首道门票，目前没有查到官方公布的确定单价，也还不能确认这个日期已经开放预订。** 现有资料中可参考的成人票报价并不是这张指定日期的官方票价：第三方页面显示“成人票 ¥165 起”，但该页面展示的是旧日期价格，不能当作12月3日的实价 [web-mx006kta-647he-web-2]；另有报价“成人票 ¥298 起” [web-mx006kta-647he-web-1]，以及“门票（赠车入区免费大巴）成人票-套餐1 ¥190” [web-mx006kta-647he-web-3]，它们都是第三方平台或套餐展示，价格包含的内容和适用日期不同，不能据此直接相加或选一个当成首道门票价。目前无法确认12月3日的首道门票售价和库存。\n\n要确定票价和余量，建议直接去上海野生动物园官方售票渠道，或官方合作购票页选择2026-12-03，查看“成人票/大门票”的当日结算价和是否可以下单；只有结算页显示该日期可选并生成订单，才能确认能订。也可致电园区咨询：021-58036000 [amap-place]。",
+  "trace": {
+    "trace": [
+      {
+        "role": "coordinator",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 1031,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 1277,
+          "completion_tokens": 164,
+          "total_tokens": 1441,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 381
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "provider": "amap",
+        "path": "/v3/place/text",
+        "attempt": 1
+      },
+      {
+        "tool": "resolve_places",
+        "input": {
+          "city": "上海",
+          "text": "上海野生动物园"
+        },
+        "status": "ok",
+        "milliseconds": 256
+      },
+      {
+        "provider": "amap",
+        "path": "/v5/place/detail",
+        "attempt": 1
+      },
+      {
+        "tool": "get_place_details",
+        "input": {
+          "city": "上海",
+          "provider_id": "B00152F15F"
+        },
+        "status": "ok",
+        "milliseconds": 102
+      },
+      {
+        "phase": "base_evidence",
+        "start_ms": 0,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 1,
+        "milliseconds": 1,
+        "status": "ok"
+      },
+      {
+        "tool": "research_web",
+        "input": {
+          "host": "api.deepseek.com"
+        },
+        "status": "ok",
+        "milliseconds": 453
+      },
+      {
+        "phase": "web_supplement",
+        "start_ms": 3,
+        "milliseconds": 472,
+        "status": "ok",
+        "reason": "official_facts",
+        "topics": [
+          "ticket"
+        ]
+      },
+      {
+        "phase": "evidence_selection",
+        "start_ms": 475,
+        "milliseconds": 4,
+        "status": "ok"
+      },
+      {
+        "role": "researcher",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 2782,
+        "first_token_ms": 214,
+        "usage": {
+          "prompt_tokens": 15423,
+          "completion_tokens": 395,
+          "total_tokens": 15818,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 13887
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "role": "researcher_review",
+        "model": "deepseek-flash",
+        "skill": "travel-skills/1.6.0",
+        "milliseconds": 3276,
+        "first_token_ms": null,
+        "usage": {
+          "prompt_tokens": 14406,
+          "completion_tokens": 770,
+          "total_tokens": 15176,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "prompt_cache_hit_tokens": 512,
+          "prompt_cache_miss_tokens": 13894
+        },
+        "finish_reason": "stop",
+        "status": "ok"
+      },
+      {
+        "phase": "writer",
+        "start_ms": 479,
+        "milliseconds": 6069,
+        "status": "ok"
+      }
+    ],
+    "usage": {
+      "input_tokens": 31106,
+      "output_tokens": 1329,
+      "cache_hit_tokens": 2944,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "provider_calls": 2,
+      "web_calls": 1,
+      "supplier_calls": 0
+    },
+    "elapsed_ms": 7941,
+    "first_progress_ms": 1,
+    "first_content_ms": 7941,
+    "route": "coordinator",
+    "skill_version": "travel-skills/1.6.0",
+    "model": "deepseek-flash"
+  },
+  "writer": {
+    "role": "researcher",
+    "requested_model": "deepseek-flash",
+    "returned_model": "deepseek-flash",
+    "model_calls": 2,
+    "composition_calls": 1,
+    "draft_cache_hit": false,
+    "syntax_repaired": false,
+    "usage": {
+      "prompt_tokens": 15423,
+      "completion_tokens": 395,
+      "total_tokens": 15818,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 13887
+    },
+    "milliseconds": 6067,
+    "composition_milliseconds": 2785,
+    "review": {
+      "version": "answer-evidence-review/2.0.0",
+      "needed": true,
+      "reasons": [
+        "decision_sensitive_claims"
+      ],
+      "model_calls": 1,
+      "milliseconds": 3278,
+      "reviewed_paragraphs": 2,
+      "total_paragraphs": 2,
+      "edited_paragraphs": 2,
+      "syntax_repaired": false,
+      "contact_corrections": 0,
+      "validation_failures": [],
+      "usage": {
+        "prompt_tokens": 14406,
+        "completion_tokens": 770,
+        "total_tokens": 15176,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 13894
+      }
+    },
+    "official_checks": [],
+    "material_selection": {
+      "total": 20,
+      "selected": 14,
+      "irrelevant": 0,
+      "expired": 0
+    },
+    "skill_version": "travel-skills/1.6.0",
+    "calls": [
+      {
+        "role": "researcher",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "model_calls": 2,
+        "composition_calls": 1,
+        "draft_cache_hit": false,
+        "syntax_repaired": false,
+        "usage": {
+          "prompt_tokens": 15423,
+          "completion_tokens": 395,
+          "total_tokens": 15818,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "prompt_cache_hit_tokens": 1536,
+          "prompt_cache_miss_tokens": 13887
+        },
+        "milliseconds": 6067,
+        "composition_milliseconds": 2785,
+        "review": {
+          "version": "answer-evidence-review/2.0.0",
+          "needed": true,
+          "reasons": [
+            "decision_sensitive_claims"
+          ],
+          "model_calls": 1,
+          "milliseconds": 3278,
+          "reviewed_paragraphs": 2,
+          "total_paragraphs": 2,
+          "edited_paragraphs": 2,
+          "syntax_repaired": false,
+          "contact_corrections": 0,
+          "validation_failures": [],
+          "usage": {
+            "prompt_tokens": 14406,
+            "completion_tokens": 770,
+            "total_tokens": 15176,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 13894
+          }
+        },
+        "official_checks": [],
+        "material_selection": {
+          "total": 20,
+          "selected": 14,
+          "irrelevant": 0,
+          "expired": 0
+        },
+        "skill_version": "travel-skills/1.6.0"
+      }
+    ]
+  },
+  "writer_inputs": [
+    {
+      "question": "2026-12-03去上海野生动物园，1名普通成人的日场首道门票每人多少钱？这个日期现在能订吗？请附来源。",
+      "visit_date": "2026-12-03",
+      "source_ids": [
+        "amap-place",
+        "web-mx006kta-647he-web-1",
+        "web-mx006kta-647he-web-2",
+        "web-mx006kta-647he-web-3"
+      ],
+      "evidence_groups": {
+        "total": 20,
+        "selected": 14,
+        "irrelevant": 0,
+        "expired": 0
+      },
+      "context_keys": [
+        "question",
+        "city",
+        "visit_date",
+        "party_size",
+        "intent",
+        "answer_kind",
+        "scope",
+        "topics",
+        "budget",
+        "kinds",
+        "keyword",
+        "exclude_terms",
+        "exclude_ids",
+        "excluded_places",
+        "preferences",
+        "history",
+        "as_of_date",
+        "response_focus",
+        "target",
+        "candidates",
+        "place",
+        "evidence_groups",
+        "fact_constraints",
+        "unresolved",
+        "sources",
+        "citation_sources",
+        "evidence_version",
+        "material_selection",
+        "answer_contract"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "phase": "primary",
+      "claims": [
+        {
+          "id": "claim-15vcva5",
+          "text": "上海野生动物园"
+        },
+        {
+          "id": "claim-19bvqz",
+          "text": "风景名胜;公园广场;动物园"
+        },
+        {
+          "id": "claim-19gb3od",
+          "text": "南六公路178号"
+        },
+        {
+          "id": "claim-u30rga",
+          "text": 4.7
+        },
+        {
+          "id": "claim-15bshf0",
+          "text": "2月-6月，9月平日，10月8日-11月30日（常规）:9:00-17:00，16:00停止检票,车入区、水域探秘运行时间:9:15-16:30 ；夜公园:7-8月，9月双休日、节假日，国庆期间:9:00-21:00,19:30停止检票；车入区运行时间:9:15-20:30，水域探秘运行时间: 9:15-19:00；12月-1月:9:00-16:30，15:30停止检票；车入区、水域探秘运行时间:"
+        },
+        {
+          "id": "claim-ghmbbn",
+          "text": "021-58036000"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": []
+        }
+      ],
+      "source_ids": [
+        "amap-place"
+      ]
+    },
+    {
+      "phase": "final",
+      "claims": [
+        {
+          "id": "claim-15vcva5",
+          "text": "上海野生动物园"
+        },
+        {
+          "id": "claim-19bvqz",
+          "text": "风景名胜;公园广场;动物园"
+        },
+        {
+          "id": "claim-19gb3od",
+          "text": "南六公路178号"
+        },
+        {
+          "id": "claim-u30rga",
+          "text": 4.7
+        },
+        {
+          "id": "claim-15bshf0",
+          "text": "2月-6月，9月平日，10月8日-11月30日（常规）:9:00-17:00，16:00停止检票,车入区、水域探秘运行时间:9:15-16:30 ；夜公园:7-8月，9月双休日、节假日，国庆期间:9:00-21:00,19:30停止检票；车入区运行时间:9:15-20:30，水域探秘运行时间: 9:15-19:00；12月-1月:9:00-16:30，15:30停止检票；车入区、水域探秘运行时间:"
+        },
+        {
+          "id": "claim-ghmbbn",
+          "text": "021-58036000"
+        },
+        {
+          "id": "claim-k52m65",
+          "text": "上海野生动物园\n2026年3月1日起，园内摩天轮、家庭过山车、环游世界、豪华转马等原有收费游乐项目全部免费开放，游玩时听从现场工作人员指引，具体情况以现场为准。"
+        },
+        {
+          "id": "claim-1hazu8j",
+          "text": "大小同价\n¥100起"
+        },
+        {
+          "id": "claim-nnxnh9",
+          "text": "大小同价\n¥40起"
+        },
+        {
+          "id": "claim-ragcl6",
+          "text": "成人票\n¥298起"
+        },
+        {
+          "id": "claim-95j38t",
+          "text": "家庭票2大1小\n¥568起"
+        },
+        {
+          "id": "claim-4tqd3b",
+          "text": "2025-05-06发表 | 亲子票(1大1小)\n\n有用\n\n园内可以骑车,边骑车边逛吹着风很舒服。40一个小时。老虎餐厅可以近距离看到老虎,还可以看老虎吃食物玩水。马戏表演不错,还需要单独购票。\n\n可**"
+        },
+        {
+          "id": "claim-1sxjhoe",
+          "text": "2025-08-17发表 | 家庭票(2大1小)\n\n有用\n\n蛮不错的体验,就是天气热了点\n\n晏**"
+        },
+        {
+          "id": "claim-12p1igp",
+          "text": "2025-03-17发表 | 成人票\n\n有用\n\n很方便,也不用换票。 去的那天人流量不大,坐船或者猛兽区大巴都不用排很久的队。\n\n网**"
+        },
+        {
+          "id": "claim-1f8y5m6",
+          "text": "2025-03-15发表 | 成人票\n\n有用\n\n小熊猫也太太太可爱了,宝宝你是一个宝宝,投喂票完全值回票价,下次还来\n\n全部评价\n\n图文详情\n\n游园须知:\n\n不得携带以下物品入园:\n\n一、不得携带易燃易爆物品(如鞭炮)、枪支、仿真枪支及刀具等危险品入园。\n\n二、不得携带宠物入园,包括导盲犬。\n\n三、不得将电动残疾车、电瓶车、电动滑板车、电动轮椅、电动平衡车、自行车驶入园内(含儿童自行车),不得携带滑板(含儿童小型滑板车)、旱冰鞋等玩乐装备入园。\n\n四、不得携带相关法律禁止的物品及其他具有危险性或破坏性的物品入园。\n\n五、不得外带快餐、盒饭入园。\n\n其他注意事项以上海野生动物园现场公示为准。\n\n价格说明\n\n划线价格\n\n指商品的门市价、零售价、服务提供商指导价或该商品的曾经展示过的销售价等,并非原价,仅供参考。\n\n未划线价格\n\n指商品在飞猪上的实时售价,不因表述的差异改变性质。具体成交价格根据商品参加活动,或会员使用优惠券、积分、里程等发生变化,最终以订单结算页价格为准。\n\n商家详情页(含主图)以图片或文字形式标注的一口价、促销价、优惠价等价格可能是在使用优惠券、满减或特定优惠活动和时段等情形下的价格,具体请以结算页面的标价、优惠条件或活动规则为准。\n\n折扣\n\n指未划线价格与商品门市价、零售价、指导价等的对比。如有疑问,可在购买前联系商家咨询。\n\n此说明仅当出现价格比较时有效,具体请参见《淘宝价格发布规范》。若商家单独对划线价格、折扣进行说明的,以商家的表述为准。\n\n¥\n\n165\n\n起\n\n门票种类:\n\n成人票\n\n亲子票(1大1小)\n\n家庭票(2大1小)\n\n学生票\n\n老人票(65岁及以上)\n\n场\n\n次:\n\n不区分场次\n\n使用日期:\n\n日\n\n一\n\n二\n\n三\n\n四\n\n五\n\n六\n\n建军节\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n今天\n\n18\n\n19\n\n¥165\n\n20\n\n¥165\n\n21\n\n¥165\n\n22\n\n¥165\n\n23\n\n¥165\n\n24\n\n¥165\n\n25\n\n¥165\n\n26\n\n¥165\n\n27\n\n¥165\n\n28\n\n¥165\n\n七夕\n\n29\n\n¥165\n\n30\n\n¥165\n\n31\n\n¥165\n\n数\n\n量:\n\n1"
+        },
+        {
+          "id": "claim-1z0mp0k",
+          "text": "[上海野生动物园-大门票]提前订大门票 官方自营\n近3年2273条评价"
+        },
+        {
+          "id": "claim-cr6r83",
+          "text": "[上海野生动物园-大门票]提前订大门票 官方自营\n评分 4.8/5.0"
+        },
+        {
+          "id": "claim-19mfduz",
+          "text": "费用说明\n【费用包含】\n门票(赠车入区普通大巴)\n产品包含\n·费用包含:上海野生动物园门票(赠车入区普通大巴)\n其他说明\n·补充说明:门票赠送大巴为车入区普通大巴\n费用包含补充说明\n含车入区普通大巴,若需普通投喂车、VIP投喂车需单独购买"
+        },
+        {
+          "id": "claim-wudam2",
+          "text": "### 供应商:携程-国内\n消费者成功预订门票并按产品规则使用,出游当日无法按照原订单入园,联系供应商(或去哪儿网)后10分钟未解决,消费者可在景区购买门市价入园并保留票根,去哪儿网将双倍赔付差价。"
+        },
+        {
+          "id": "claim-1bwzfjf",
+          "text": "上海野生动物园门票(赠车入区免费大巴)成人票-套餐1\n¥ 190"
+        }
+      ],
+      "excluded": [],
+      "gaps": [
+        {
+          "topic": "ticket",
+          "kind": "basis",
+          "reason": "direct_current_evidence_not_verified",
+          "claim_ids": [
+            "claim-k52m65",
+            "claim-1hazu8j",
+            "claim-nnxnh9",
+            "claim-ragcl6",
+            "claim-95j38t",
+            "claim-4tqd3b",
+            "claim-1sxjhoe",
+            "claim-12p1igp",
+            "claim-1f8y5m6",
+            "claim-1z0mp0k",
+            "claim-cr6r83",
+            "claim-19mfduz",
+            "claim-wudam2",
+            "claim-1bwzfjf"
+          ]
+        }
+      ],
+      "source_ids": [
+        "amap-place",
+        "web-mx006kta-647he-web-1",
+        "web-mx006kta-647he-web-2",
+        "web-mx006kta-647he-web-3"
+      ]
+    }
+  ],
+  "catalogs": [],
+  "articles": [
+    {
+      "id": "web-mx006kta-647he-web-1",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=15477",
+      "entity": "上海野生动物园",
+      "label": "上海野生动物园 - 上海野生动物园",
+      "blocks": [
+        {
+          "text": "上海野生动物园\n2026年3月1日起，园内摩天轮、家庭过山车、环游世界、豪华转马等原有收费游乐项目全部免费开放，游玩时听从现场工作人员指引，具体情况以现场为准。"
+        },
+        {
+          "text": "大小同价\n¥100起"
+        },
+        {
+          "text": "大小同价\n¥40起"
+        },
+        {
+          "text": "成人票\n¥298起"
+        },
+        {
+          "text": "家庭票2大1小\n¥568起"
+        }
+      ]
+    },
+    {
+      "id": "web-mx006kta-647he-web-2",
+      "url": "https://traveldetail.fliggy.com/item.htm?_fli_online=true&_fli_webview=true&_projVer=2.0.9&_use_stream=1&disableNav=YES&hybrid=true&id=544592246299&pc=1&titleBarHidden=2",
+      "entity": "上海野生动物园",
+      "label": "[上海野生动物园-大门票]提前订大门票 官方自营",
+      "blocks": [
+        {
+          "text": "2025-05-06发表 | 亲子票(1大1小)\n\n有用\n\n园内可以骑车,边骑车边逛吹着风很舒服。40一个小时。老虎餐厅可以近距离看到老虎,还可以看老虎吃食物玩水。马戏表演不错,还需要单独购票。\n\n可**"
+        },
+        {
+          "text": "2025-08-17发表 | 家庭票(2大1小)\n\n有用\n\n蛮不错的体验,就是天气热了点\n\n晏**"
+        },
+        {
+          "text": "2025-03-17发表 | 成人票\n\n有用\n\n很方便,也不用换票。 去的那天人流量不大,坐船或者猛兽区大巴都不用排很久的队。\n\n网**"
+        },
+        {
+          "text": "2025-03-15发表 | 成人票\n\n有用\n\n小熊猫也太太太可爱了,宝宝你是一个宝宝,投喂票完全值回票价,下次还来\n\n全部评价\n\n图文详情\n\n游园须知:\n\n不得携带以下物品入园:\n\n一、不得携带易燃易爆物品(如鞭炮)、枪支、仿真枪支及刀具等危险品入园。\n\n二、不得携带宠物入园,包括导盲犬。\n\n三、不得将电动残疾车、电瓶车、电动滑板车、电动轮椅、电动平衡车、自行车驶入园内(含儿童自行车),不得携带滑板(含儿童小型滑板车)、旱冰鞋等玩乐装备入园。\n\n四、不得携带相关法律禁止的物品及其他具有危险性或破坏性的物品入园。\n\n五、不得外带快餐、盒饭入园。\n\n其他注意事项以上海野生动物园现场公示为准。\n\n价格说明\n\n划线价格\n\n指商品的门市价、零售价、服务提供商指导价或该商品的曾经展示过的销售价等,并非原价,仅供参考。\n\n未划线价格\n\n指商品在飞猪上的实时售价,不因表述的差异改变性质。具体成交价格根据商品参加活动,或会员使用优惠券、积分、里程等发生变化,最终以订单结算页价格为准。\n\n商家详情页(含主图)以图片或文字形式标注的一口价、促销价、优惠价等价格可能是在使用优惠券、满减或特定优惠活动和时段等情形下的价格,具体请以结算页面的标价、优惠条件或活动规则为准。\n\n折扣\n\n指未划线价格与商品门市价、零售价、指导价等的对比。如有疑问,可在购买前联系商家咨询。\n\n此说明仅当出现价格比较时有效,具体请参见《淘宝价格发布规范》。若商家单独对划线价格、折扣进行说明的,以商家的表述为准。\n\n¥\n\n165\n\n起\n\n门票种类:\n\n成人票\n\n亲子票(1大1小)\n\n家庭票(2大1小)\n\n学生票\n\n老人票(65岁及以上)\n\n场\n\n次:\n\n不区分场次\n\n使用日期:\n\n日\n\n一\n\n二\n\n三\n\n四\n\n五\n\n六\n\n建军节\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n今天\n\n18\n\n19\n\n¥165\n\n20\n\n¥165\n\n21\n\n¥165\n\n22\n\n¥165\n\n23\n\n¥165\n\n24\n\n¥165\n\n25\n\n¥165\n\n26\n\n¥165\n\n27\n\n¥165\n\n28\n\n¥165\n\n七夕\n\n29\n\n¥165\n\n30\n\n¥165\n\n31\n\n¥165\n\n数\n\n量:\n\n1"
+        },
+        {
+          "text": "[上海野生动物园-大门票]提前订大门票 官方自营\n近3年2273条评价"
+        },
+        {
+          "text": "[上海野生动物园-大门票]提前订大门票 官方自营\n评分 4.8/5.0"
+        }
+      ]
+    },
+    {
+      "id": "web-mx006kta-647he-web-3",
+      "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=351751900",
+      "entity": "上海野生动物园",
+      "label": "上海野生动物园门票(赠车入区免费大巴)成人票-套餐1",
+      "blocks": [
+        {
+          "text": "费用说明\n【费用包含】\n门票(赠车入区普通大巴)\n产品包含\n·费用包含:上海野生动物园门票(赠车入区普通大巴)\n其他说明\n·补充说明:门票赠送大巴为车入区普通大巴\n费用包含补充说明\n含车入区普通大巴,若需普通投喂车、VIP投喂车需单独购买"
+        },
+        {
+          "text": "### 供应商:携程-国内\n消费者成功预订门票并按产品规则使用,出游当日无法按照原订单入园,联系供应商(或去哪儿网)后10分钟未解决,消费者可在景区购买门市价入园并保留票根,去哪儿网将双倍赔付差价。"
+        },
+        {
+          "text": "上海野生动物园门票(赠车入区免费大巴)成人票-套餐1\n¥ 190"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "amap-place",
+      "label": "上海野生动物园 · 高德地图",
+      "provider": "amap",
+      "url": "https://uri.amap.com/poidetail?callnative=0&poiid=B00152F15F&src=manxing",
+      "checked_at": "2026-11-28T06:02:14.106Z",
+      "kind": "platform_fields"
+    },
+    {
+      "id": "web-mx006kta-647he-web-1",
+      "label": "上海野生动物园 - 上海野生动物园",
+      "provider": "去哪儿",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?id=15477",
+      "checked_at": "2026-11-28T06:02:14.579Z",
+      "published_at": null,
+      "entity_name": "上海野生动物园",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-12-03",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx006kta-647he-web-2",
+      "label": "[上海野生动物园-大门票]提前订大门票 官方自营",
+      "provider": "飞猪",
+      "url": "https://traveldetail.fliggy.com/item.htm?_fli_online=true&_fli_webview=true&_projVer=2.0.9&_use_stream=1&disableNav=YES&hybrid=true&id=544592246299&pc=1&titleBarHidden=2",
+      "checked_at": "2026-11-28T06:02:14.580Z",
+      "published_at": null,
+      "entity_name": "上海野生动物园",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-12-03",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    },
+    {
+      "id": "web-mx006kta-647he-web-3",
+      "label": "上海野生动物园门票(赠车入区免费大巴)成人票-套餐1",
+      "provider": "去哪儿",
+      "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=351751900",
+      "checked_at": "2026-11-28T06:02:14.581Z",
+      "published_at": null,
+      "entity_name": "上海野生动物园",
+      "entity_bound": true,
+      "publisher_type": "travel_platform",
+      "publisher_verified": false,
+      "source_kind": "web_passage",
+      "retrieval_kind": "read_content",
+      "verification_status": "unverified",
+      "read_checks": {
+        "visit_date": "2026-12-03",
+        "price_kind": "platform_display",
+        "availability": "not_checked",
+        "source_class": "travel_platform"
+      },
+      "kind": "web_passage"
+    }
+  ],
+  "diagnostics": [
+    {
+      "call": 4,
+      "title": "上海野生动物园 - 上海野生动物园",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_value%3DTOPIC-%25E6%25B9%2596%25E5%258C%2597%25E6%259C%25A8%25E5%2585%25B0%25E5%25A4%25A9%25E6%25B1%25A0%25EF%25BC%2588KA%25E6%2599%25AF%25E5%258C%25BA%25E5%25B9%25BF%25E5%2591%258A%25E8%25B4%25B9%25E5%258B%25BF%25E5%258A%25A8%25EF%25BC%2589&id=15477",
+      "parsed_in_isolation": [
+        {
+          "text": "上海野生动物园\n2026年3月1日起，园内摩天轮、家庭过山车、环游世界、豪华转马等原有收费游乐项目全部免费开放，游玩时听从现场工作人员指引，具体情况以现场为准。"
+        },
+        {
+          "text": "大小同价\n¥100起"
+        },
+        {
+          "text": "大小同价\n¥40起"
+        },
+        {
+          "text": "成人票\n¥298起"
+        },
+        {
+          "text": "家庭票2大1小\n¥568起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 4,
+      "title": "[上海野生动物园-大门票]提前订大门票 官方自营",
+      "url": "https://traveldetail.fliggy.com/item.htm?_fli_online=true&_fli_webview=true&_projVer=2.0.9&_use_stream=1&disableNav=YES&hybrid=true&id=544592246299&pc=1&titleBarHidden=2",
+      "parsed_in_isolation": [
+        {
+          "text": "2025-05-06发表 | 亲子票(1大1小)\n\n有用\n\n园内可以骑车,边骑车边逛吹着风很舒服。40一个小时。老虎餐厅可以近距离看到老虎,还可以看老虎吃食物玩水。马戏表演不错,还需要单独购票。\n\n可**"
+        },
+        {
+          "text": "2025-08-17发表 | 家庭票(2大1小)\n\n有用\n\n蛮不错的体验,就是天气热了点\n\n晏**"
+        },
+        {
+          "text": "2025-03-17发表 | 成人票\n\n有用\n\n很方便,也不用换票。 去的那天人流量不大,坐船或者猛兽区大巴都不用排很久的队。\n\n网**"
+        },
+        {
+          "text": "2025-03-15发表 | 成人票\n\n有用\n\n小熊猫也太太太可爱了,宝宝你是一个宝宝,投喂票完全值回票价,下次还来\n\n全部评价\n\n图文详情\n\n游园须知:\n\n不得携带以下物品入园:\n\n一、不得携带易燃易爆物品(如鞭炮)、枪支、仿真枪支及刀具等危险品入园。\n\n二、不得携带宠物入园,包括导盲犬。\n\n三、不得将电动残疾车、电瓶车、电动滑板车、电动轮椅、电动平衡车、自行车驶入园内(含儿童自行车),不得携带滑板(含儿童小型滑板车)、旱冰鞋等玩乐装备入园。\n\n四、不得携带相关法律禁止的物品及其他具有危险性或破坏性的物品入园。\n\n五、不得外带快餐、盒饭入园。\n\n其他注意事项以上海野生动物园现场公示为准。\n\n价格说明\n\n划线价格\n\n指商品的门市价、零售价、服务提供商指导价或该商品的曾经展示过的销售价等,并非原价,仅供参考。\n\n未划线价格\n\n指商品在飞猪上的实时售价,不因表述的差异改变性质。具体成交价格根据商品参加活动,或会员使用优惠券、积分、里程等发生变化,最终以订单结算页价格为准。\n\n商家详情页(含主图)以图片或文字形式标注的一口价、促销价、优惠价等价格可能是在使用优惠券、满减或特定优惠活动和时段等情形下的价格,具体请以结算页面的标价、优惠条件或活动规则为准。\n\n折扣\n\n指未划线价格与商品门市价、零售价、指导价等的对比。如有疑问,可在购买前联系商家咨询。\n\n此说明仅当出现价格比较时有效,具体请参见《淘宝价格发布规范》。若商家单独对划线价格、折扣进行说明的,以商家的表述为准。\n\n¥\n\n165\n\n起\n\n门票种类:\n\n成人票\n\n亲子票(1大1小)\n\n家庭票(2大1小)\n\n学生票\n\n老人票(65岁及以上)\n\n场\n\n次:\n\n不区分场次\n\n使用日期:\n\n日\n\n一\n\n二\n\n三\n\n四\n\n五\n\n六\n\n建军节\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n今天\n\n18\n\n19\n\n¥165\n\n20\n\n¥165\n\n21\n\n¥165\n\n22\n\n¥165\n\n23\n\n¥165\n\n24\n\n¥165\n\n25\n\n¥165\n\n26\n\n¥165\n\n27\n\n¥165\n\n28\n\n¥165\n\n七夕\n\n29\n\n¥165\n\n30\n\n¥165\n\n31\n\n¥165\n\n数\n\n量:\n\n1"
+        },
+        {
+          "text": "[上海野生动物园-大门票]提前订大门票 官方自营\n近3年2273条评价"
+        },
+        {
+          "text": "[上海野生动物园-大门票]提前订大门票 官方自营\n评分 4.8/5.0"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 4,
+      "title": "上海野生动物园门票(赠车入区免费大巴)成人票-套餐1",
+      "url": "https://touch.piao.qunar.com/touch/productdetail.htm?productId=351751900",
+      "parsed_in_isolation": [
+        {
+          "text": "费用说明\n【费用包含】\n门票(赠车入区普通大巴)\n产品包含\n·费用包含:上海野生动物园门票(赠车入区普通大巴)\n其他说明\n·补充说明:门票赠送大巴为车入区普通大巴\n费用包含补充说明\n含车入区普通大巴,若需普通投喂车、VIP投喂车需单独购买"
+        },
+        {
+          "text": "### 供应商:携程-国内\n消费者成功预订门票并按产品规则使用,出游当日无法按照原订单入园,联系供应商(或去哪儿网)后10分钟未解决,消费者可在景区购买门市价入园并保留票根,去哪儿网将双倍赔付差价。"
+        },
+        {
+          "text": "上海野生动物园门票(赠车入区免费大巴)成人票-套餐1\n¥ 190"
+        }
+      ],
+      "accepted_article_url": true
+    },
+    {
+      "call": 4,
+      "title": "上海野生动物园 - 上海野生动物园",
+      "url": "https://touch.piao.qunar.com/touch/detail.htm?cat=from_value%3DPOI-15477%26from_area%3Dts_topic%26dist_city%3D%E4%B8%8A%E6%B5%B7%26from_index%3D6&id=15477",
+      "parsed_in_isolation": [
+        {
+          "text": "上海野生动物园门票(赠车入区普通大巴游览)\n优待政策:儿童票(6周岁(含)或1.3米(含)以下)"
+        },
+        {
+          "text": "###### 上海野生动物园乐享VIP服务(不含门票)团队票(4人起订)-标准价\n- 可订11月13日"
+        },
+        {
+          "text": "###### 上海野生动物园乐享VIP服务(不含门票)团队票(3人起订)-标准价\n- 可订11月13日"
+        },
+        {
+          "text": "###### 上海野生动物园乐享VIP服务(不含门票)团队票(6人起订)-标准价\n- 可订11月13日"
+        },
+        {
+          "text": "###### 【官方热卖】企鹅万信酒店1晚,可选单房/上海海昌海洋公园1日门票套餐,近乐园12分钟车程\n- 21:00前可订明日"
+        },
+        {
+          "text": "成人票\n¥190起"
+        },
+        {
+          "text": "成人票（非中国大陆籍游客）\n¥190起"
+        },
+        {
+          "text": "双人票\n¥339起"
+        },
+        {
+          "text": "大小同价\n¥100起"
+        },
+        {
+          "text": "大小同价\n¥50起"
+        },
+        {
+          "text": "团队票（3人起订）\n¥2488起"
+        },
+        {
+          "text": "团队票（6人起订）\n¥2088起"
+        }
+      ],
+      "accepted_article_url": false
+    },
+    {
+      "call": 4,
+      "title": "上海野生动物园 - 上海野生动物园",
+      "url": "https://touch.piao.qunar.com/touch/detail_2180662363.html",
+      "parsed_in_isolation": [
+        {
+          "text": "门票\n优待政策:儿童票(6周岁(含)或1.3米(含)以下)"
+        },
+        {
+          "text": "###### 上海野生动物园乐享VIP服务(不含门票)团队票(4人起订)-标准价\n- 可订11月16日"
+        },
+        {
+          "text": "###### 上海野生动物园乐享VIP服务(不含门票)团队票(3人起订)-标准价\n- 可订11月16日"
+        },
+        {
+          "text": "###### 上海野生动物园乐享VIP服务(不含门票)团队票(6人起订)-标准价\n- 可订11月16日"
+        },
+        {
+          "text": "###### 【官方热卖】企鹅万信酒店1晚,可选单房/上海海昌海洋公园1日门票套餐,近乐园12分钟车程\n- 可订11月16日"
+        },
+        {
+          "text": "成人票\n¥131起"
+        },
+        {
+          "text": "成人票（非中国大陆籍游客）\n¥131起"
+        },
+        {
+          "text": "双人票\n¥231起"
+        },
+        {
+          "text": "成人票\n¥271起"
+        },
+        {
+          "text": "大小同价\n¥50起"
+        },
+        {
+          "text": "团队票（3人起订）\n¥2488起"
+        },
+        {
+          "text": "团队票（6人起订）\n¥2088起"
+        }
+      ],
+      "accepted_article_url": false
+    }
+  ]
+}

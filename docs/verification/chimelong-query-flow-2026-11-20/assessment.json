@@ -1,0 +1,155 @@
+{
+  "as_of": "2026-11-20",
+  "visit_date": "2026-11-21",
+  "implementation_commit": "9c1d4fc7c205f03cab6487e6230e7f6c47736467",
+  "last_product_commit": "ae9e8ea0cbde737fb5588cdb5e58a70f5fe9fd2e",
+  "site": {
+    "version": 28,
+    "url": "https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site"
+  },
+  "scope": "read_only_audit_no_product_changes_or_new_deployment",
+  "original_screenshot_request_log_available": false,
+  "full_assistant_runs": [
+    {
+      "id": "resort-ticket",
+      "mode": "live_local_full_assistant",
+      "total_ms": 13186,
+      "first_progress_ms": null,
+      "first_answer_ms": null,
+      "backend_ms": 13186,
+      "usage": {
+        "input_tokens": 3736,
+        "output_tokens": 520,
+        "cache_hit_tokens": 3072,
+        "model_calls": 2,
+        "tool_calls": 6,
+        "provider_calls": 1,
+        "web_calls": 5,
+        "supplier_calls": 0
+      },
+      "source_count": 1,
+      "adopted_webpages": 0,
+      "research_errors": [
+        {
+          "stage": "web",
+          "code": "no_matching_content"
+        }
+      ],
+      "ticket_rows": null,
+      "assessment": "fail_empty_web_evidence"
+    },
+    {
+      "id": "safari-ticket",
+      "mode": "live_local_full_assistant",
+      "total_ms": 1664,
+      "first_progress_ms": null,
+      "first_answer_ms": null,
+      "backend_ms": 1663,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_hit_tokens": 0,
+        "model_calls": 0,
+        "tool_calls": 3,
+        "provider_calls": 1,
+        "web_calls": 2,
+        "supplier_calls": 0
+      },
+      "source_count": 4,
+      "adopted_webpages": 3,
+      "research_errors": [],
+      "ticket_rows": 14,
+      "assessment": "fail_cross_park_prices_and_lost_date_context"
+    },
+    {
+      "id": "browser/resort-ticket",
+      "mode": "live_deployed_browser_fetch",
+      "total_ms": 10742.30000001192,
+      "first_progress_ms": 862.6999999880791,
+      "first_answer_ms": 10737.19999998808,
+      "backend_ms": 9876,
+      "usage": {
+        "cache_hit_tokens": 3072,
+        "input_tokens": 3759,
+        "model_calls": 2,
+        "output_tokens": 494,
+        "provider_calls": 1,
+        "supplier_calls": 0,
+        "tool_calls": 6,
+        "web_calls": 5
+      },
+      "source_count": 1,
+      "adopted_webpages": 0,
+      "research_errors": [
+        {
+          "code": "no_matching_content",
+          "stage": "web"
+        }
+      ],
+      "ticket_rows": null,
+      "assessment": "fail_empty_web_evidence"
+    }
+  ],
+  "findings": [
+    "network_search_executed_but_no_adopted_web_evidence_for_resort",
+    "exact_name_prefix_check_rejects_alias_and_late_body_name",
+    "search_website_not_preserved_in_detail_based_research_input",
+    "official_profile_missing_for_new_place_even_when_website_is_known",
+    "aggregate_page_park_product_ticket_date_hierarchy_lost",
+    "source_rank_and_article_count_are_not_field_level_cross_validation",
+    "progress_labels_and_sources_drawer_do_not_expose_rejected_requests"
+  ],
+  "manual_url_probes": [
+    {
+      "id": "official-ticket",
+      "mode": "manual_url_existing_fetch_api",
+      "url": "https://www.chimelong.com/gz/ticket/index.html",
+      "http_status": 200,
+      "elapsed_ms": 3658,
+      "body_characters": 9259,
+      "error": null,
+      "parser_comparison": [
+        {
+          "name": "广州长隆旅游度假区",
+          "blocks": 0
+        },
+        {
+          "name": "长隆野生动物世界",
+          "blocks": 0
+        }
+      ]
+    },
+    {
+      "id": "ctrip-safari",
+      "mode": "manual_url_existing_fetch_api",
+      "url": "https://you.ctrip.com/sight/guangzhou152/6802.html",
+      "http_status": null,
+      "elapsed_ms": 6014,
+      "body_characters": null,
+      "error": {
+        "name": "TimeoutError",
+        "message": "The operation was aborted due to timeout"
+      },
+      "parser_comparison": null
+    },
+    {
+      "id": "fliggy-happyworld",
+      "mode": "manual_url_existing_fetch_api",
+      "url": "https://traveldetail.fliggy.com/item.htm?_fli_online=true&_fli_webview=true&_projVer=2.0.12&_use_stream=1&disableNav=YES&hybrid=true&id=568918703320&pc=1&titleBarHidden=2",
+      "http_status": 200,
+      "elapsed_ms": 4622,
+      "body_characters": 942,
+      "error": null,
+      "parser_comparison": [
+        {
+          "name": "广州长隆旅游度假区",
+          "blocks": 0
+        },
+        {
+          "name": "长隆野生动物世界",
+          "blocks": 0
+        }
+      ]
+    }
+  ]
+}
