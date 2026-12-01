@@ -50,7 +50,7 @@ export function threadDocument(thread) {
     const message = pick(m,['id','role','content','partial','partial_note','accepted','invalidated','preference_response','preference_receipt']);
     if (m.scope) message.scope = pick(m.scope,scopeKeys);
     if (record(m.task)) message.task=pick(m.task,taskKeys);
-    const sources=(m.sources || []).filter(s=>typeof s.id==='string'&&publicLink(s.url)).map(s=>pick(s,['id','label','url']));
+    const sources=(m.sources || []).filter(s=>typeof s?.id==='string'&&publicLink(s.url)).map(s=>pick(s,['id','label','url']));
     if(sources.length)message.sources=sources;
     const proposals = (m.blocks || []).filter(b => b.type === 'proposal' && b.proposal?.trip_id === thread.tripId && !containsPrivateField(b.proposal));
     if (proposals.length) message.blocks = proposals.map(b => ({type:'proposal',proposal:b.proposal}));

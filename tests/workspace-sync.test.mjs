@@ -93,11 +93,13 @@ test('device coordinates, run progress, raw supplier responses and storage metad
   const t=trip(),conversation=thread(t);
   conversation.messages[0].location_action={position_route:{longitude:101}};
   conversation.messages.push({id:'m2',role:'assistant',content:'建议在宽巷子休息',blocks:[{type:'guide_source',raw_text:'受限供应商资料'}],
-    sources:[{record_id:'secret'}],observability:{private:true}});
+    task:{intent:'place',anchor:'宽窄巷子',origin:'设备原点'},sources:[{record_id:'secret'},{id:'official',label:'景区官网',url:'https://example.org/visit'},
+      {id:'private',url:'https://example.org/data?token=device-private'}],observability:{private:true}});
   conversation.events=[{lat:1}];conversation.evidence_session={private:'trace'};conversation.draft='仍在编辑的草稿';
   const doc=threadDocument(conversation);
   assert.equal(isWorkspaceDocument('thread:'+doc.id,doc),true);
-  assert.doesNotMatch(JSON.stringify(doc),/longitude|raw_text|受限供应商|trace|草稿|record_id|observability/);
+  assert.doesNotMatch(JSON.stringify(doc),/longitude|raw_text|受限供应商|trace|草稿|record_id|observability|device-private|设备原点/);
+  assert.deepEqual(doc.messages[1].task,{intent:'place',anchor:'宽窄巷子'});assert.equal(doc.messages[1].sources[0].url,'https://example.org/visit');
   const changed={...doc,messages:[...doc.messages,{id:'m3',role:'user',content:'几点出发？'}]};
   const recovered=restoreThread(changed,conversation);
   assert.equal(recovered.messages[1].blocks[0].raw_text,'受限供应商资料');
