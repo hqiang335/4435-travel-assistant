@@ -2,7 +2,7 @@
 
 慢行把旅行问答和当天的时间表放在同一个工作台。问「宽窄巷子哪里能坐着看川剧，要买票吗」，可以看到有出处的演出建议。再说「带长辈出门，帮我把午餐和下午休息排进去」，助手会给出调整前后的行程，点「接受并更新行程」后就能在地图和今日列表看到变化。
 
-[课堂演示与邮箱登录](#本地启动) · [独立站部署](#部署邮箱独立站) · [原演示站 · Sites v29](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [工作原理](#工作原理) · [数据保存与分享](#数据保存与分享) · [验证记录](#验证记录)
+[打开慢行 · 邮箱登录](https://www.modelscope.cn/studios/hqiang335/manxing-travel?mode=full) · [本地课堂演示](#本地启动) · [独立站部署](#部署邮箱独立站) · [工作原理](#工作原理) · [数据保存与分享](#数据保存与分享) · [验证记录](#验证记录)
 
 ![成都行程接受 08:30 出发后，左栏显示宽窄巷子和人民公园的时间，右侧地图显示两站与步行路线](docs/verification/langgraph-runtime-2026-12-01/departure-map.png)
 
@@ -91,8 +91,8 @@ flowchart TD
 | 使用方式 | 如何登录 | 数据写到哪里 |
 | --- | --- | --- |
 | 本地课堂演示 | 点「登录 → 创建账号」，填写邮箱和至少 10 位的密码。以后用邮箱和密码登录。已有的本机用户名可继续填在邮箱栏。 | 演示电脑的 SQLite 文件 `.data/manxing.sqlite`，可用 `MANXING_DB_PATH` 指定其他路径。 |
-| 独立邮箱站 | 两台设备打开同一个独立网址，登录同一慢行账号。使用邮箱和密码，日常登录免收验证码。 | 单实例运行 SQLite。每次保存成功前，将完整数据库写入私有持久化目录并校验，容器更换时从副本恢复。 |
-| 原 Sites v29 | 在原网址选「使用 ChatGPT 登录」。 | 该站原有的 Cloudflare D1。老账号仍可在原站读取。 |
+| 独立邮箱站 | 打开慢行后点「登录 → 创建账号」，填写自己的邮箱和至少 10 位的密码。另一台设备打开同一网址并登录即可同步。 | 单实例运行 SQLite。每次保存成功前，将完整数据库写入私有持久化目录并校验，容器更换时从副本恢复。 |
+| 原 Sites v29 | 在原站选「使用 ChatGPT 登录」。[进入原演示站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) | 该站原有的 Cloudflare D1。老账号仍可在原站读取。 |
 
 各站分别保存账号和工作区。邮箱在独立版中用作登录名，当前版本没有邮件找回密码。课堂用一台电脑也能展示同步，两个独立的浏览器环境均打开[本地服务](http://127.0.0.1:4206)。用手机演示时，电脑和手机连同一 Wi-Fi，电脑以 `--host 0.0.0.0 --port 4206` 启动，两端打开终端列出的局域网网址。
 
@@ -113,7 +113,9 @@ flowchart TD
 
 ### 部署邮箱独立站
 
-仓库根目录的 Dockerfile 提供独立的网页、账号服务和旅行助手，监听 `7860`。部署目标为魔搭 Docker 创空间，发布者使用已绑定阿里云并完成实名的账号。创建时选平台显示免费的 CPU 资源，设为**应用公开、源码受保护（Protected）**，使用单实例。访客直接打开应用提供的独立 HTTPS 网址。正式网址在发布并验证后登记。[魔搭 Docker 创空间](https://modelscope.cn/docs/studios/docker) · [官方部署流程](https://github.com/modelscope/modelscope-skills/blob/main/skills/ms-studio-deploy/references/deployment-workflow.md)
+给组员分享魔搭全屏网址。组员从页面内的「登录」进入慢行邮箱账号，地图、天气和助手共用发布者配置的服务额度。[慢行全屏分享页](https://www.modelscope.cn/studios/hqiang335/manxing-travel?mode=full)
+
+仓库根目录的 Dockerfile 打包网页、账号服务和旅行助手，监听 `7860`。本次使用魔搭 Docker 创空间的免费 CPU 单实例，配置为**应用公开、源码受保护（Protected）**。自行部署需要已绑定阿里云并完成实名的发布者账号。[魔搭 Docker 创空间](https://modelscope.cn/docs/studios/docker) · [官方部署流程](https://github.com/modelscope/modelscope-skills/blob/main/skills/ms-studio-deploy/references/deployment-workflow.md)
 
 1. 只上传当前版本的运行文件。根目录的 `.dockerignore` 定义构建范围。在 Git 中同步到创空间时，使用下方清单将运行文件导出到单独的目录，再提交到受保护的创空间。账号数据库、开发历史和课堂材料保存在原处。
 2. 把应用的直接访问地址设置为 `MANXING_PUBLIC_ORIGIN`（含 `https://`）。在创空间的 **Secrets** 中添加本页配置表中的高德、DeepSeek、美团、飞猪和和风凭据。容器自带飞猪 CLI 与票务日历浏览器；使用内置飞猪桥时设置 `FLYAI_API_KEY`、独立生成的 `FLYAI_BRIDGE_TOKEN`，将 `FLYAI_BRIDGE_URL` 留空。魔搭发布令牌只在发布者本机使用。
@@ -145,6 +147,7 @@ npm run build
 
 | 范围 | 已保存的证据 |
 | --- | --- |
+| 魔搭公开邮箱站 | 在普通网络接口、浏览器关闭代理的环境下，从公开分享页实测注册、第二会话登录、广州行程读回与账目自动同步。真实请求覆盖高德、和风、飞猪、美团和 DeepSeek。此版本本地回归 632/632。[线上验收与注册截图](docs/verification/modelscope-release-2026-12-01/README.md) |
 | 独立邮箱版 | 本地通过 631 项自动化测试。真实 Chrome 的两个独立会话通过 10 项操作检查，包含从嵌入页打开登录、双向同步、离线补传、旧游客数据导入和换号隔离。另用两个相继启动的服务进程验证 HTTPS 代理后的会话与行程恢复。[邮箱注册页面](docs/verification/email-login-2026-12-01/email-registration.png) · [浏览器结果](docs/verification/email-login-2026-12-01/browser-results.json) |
 | 独立站容器 | GitHub 的 Linux 环境实测从仓库构建 Docker 镜像。第一个容器通过邮箱注册并保存广州行程，第二个全新容器挂载同一份持久化目录后，使用原邮箱登录并读回该行程。[Linux 构建与容器替换验收](https://github.com/hqiang335/4435-travel-assistant/actions/runs/46612752812/job/142521891391) |
 | 账号与同步 | 本地 SQLite 服务使用新账号和独立浏览器测了两轮，每轮 9 项均通过。桌面原有 28.50 元，同账号的手机视口新增 18 元后，桌面自动变为 46.50 元。另核对了 08:30 行程、对话、偏好、离线补传和换账号隔离。[桌面读回截图](docs/verification/account-sync-2026-12-01/desktop-autosync.png) · [完整结果](docs/verification/account-sync-2026-12-01/browser-results.json) · [复跑命令](docs/verification/account-sync-2026-12-01/README.md) |
