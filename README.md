@@ -77,7 +77,9 @@ flowchart TD
     Accept --> Trip["今日与地图读取同一份行程"]
     Trip --> Workspace["个人工作区"]
     Answer -->|保存会话历史| Workspace
-    Workspace <-->|登录后自动同步| Store[("本地 SQLite 或线上 D1")]
+    Workspace <-->|慢行邮箱账号| SQLite[("课堂或独立站的 SQLite")]
+    SQLite -->|独立站提交后校验| Backup[("私有持久化目录 · 最近两代副本")]
+    Workspace <-->|原 Sites 账号| D1[("原站 D1")]
 ```
 
 **LangChain** 把模型消息和工具参数接到同一套接口。**LangGraph** 规定下一步要执行什么。以长辈同行的请求为例，程序会分别调查每站游玩时长、附近午餐和园内休息，把结果汇合后才排程。即使查餐馆的请求先返回，仍要等其他子任务完成。能否保存由行程版本、签名和排程校验决定。[可放大的架构图](docs/verification/langgraph-runtime-2026-12-01/architecture.svg) · [七张状态图说明](docs/verification/langgraph-runtime-2026-12-01/README.md) · [主图](lib/travel-assistant.mjs) · [慢节奏排程](lib/paced-day.mjs)
@@ -144,6 +146,7 @@ npm run build
 | 范围 | 已保存的证据 |
 | --- | --- |
 | 独立邮箱版 | 本地通过 631 项自动化测试。真实 Chrome 的两个独立会话通过 10 项操作检查，包含从嵌入页打开登录、双向同步、离线补传、旧游客数据导入和换号隔离。另用两个相继启动的服务进程验证 HTTPS 代理后的会话与行程恢复。[邮箱注册页面](docs/verification/email-login-2026-12-01/email-registration.png) · [浏览器结果](docs/verification/email-login-2026-12-01/browser-results.json) |
+| 独立站容器 | GitHub 的 Linux 环境实测从仓库构建 Docker 镜像。第一个容器通过邮箱注册并保存广州行程，第二个全新容器挂载同一份持久化目录后，使用原邮箱登录并读回该行程。[Linux 构建与容器替换验收](https://github.com/hqiang335/4435-travel-assistant/actions/runs/46612752812/job/142521891391) |
 | 账号与同步 | 本地 SQLite 服务使用新账号和独立浏览器测了两轮，每轮 9 项均通过。桌面原有 28.50 元，同账号的手机视口新增 18 元后，桌面自动变为 46.50 元。另核对了 08:30 行程、对话、偏好、离线补传和换账号隔离。[桌面读回截图](docs/verification/account-sync-2026-12-01/desktop-autosync.png) · [完整结果](docs/verification/account-sync-2026-12-01/browser-results.json) · [复跑命令](docs/verification/account-sync-2026-12-01/README.md) |
 | 原站发布验收 | Sites v29 在原网址显示「使用 ChatGPT 登录」，会话接口读到线上 D1 已就绪，游客访问个人工作区时收到登录提示。和风实际返回了 12 月 2 日广州番禺的 24 个小时预报。线上同账号两台已登录设备的写入与读回仍待真实会话核验。[原站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [发布 PR #51](https://github.com/hqiang335/4435-travel-assistant/pull/51) |
 | 攻略、选店、行程操作的真实问答 | LangGraph 课堂快照在成都、广州、苏州共 17 题，最后两轮串行各 17/17。较早的并发轮有 2 题超时，供应商补查也曾只核实 1 家店。[逐轮结果和失败记录](docs/verification/langgraph-runtime-2026-12-01/README.md#验收结果) |
