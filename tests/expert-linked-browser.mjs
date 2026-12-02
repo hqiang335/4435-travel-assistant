@@ -12,7 +12,8 @@ const report={mode:'real_browser_model_suppliers_and_fetch',mocking:false,physic
 const save=()=>writeFile(resolve(out,'results.json'),JSON.stringify(report,null,2));
 const cases=[{id:'panda',city:'成都',question:'熊猫基地门票多少钱，可以逛多久，有什么推荐路线或必看必玩项目？',followup:'如果只留两个小时，我应该保留你刚才说的哪些看点？先不改行程。'},
   {id:'happy',city:'成都',question:'成都欢乐谷票价多少，开放时间是几点到几点？'},
-  {id:'holdout',city:'广州',question:'广州长隆野生动物世界门票多少钱，有哪些必看项目，逛多久合适？'}];
+  {id:'holdout',city:'广州',question:'广州长隆野生动物世界门票多少钱，有哪些必看项目，逛多久合适？'},
+  {id:'chimelong-calendar',city:'广州',date:'2026-12-05',question:'长隆野生动物园该怎么逛比较好，12月5日门票价格是多少？',followup:'那两张成人票合计多少，按刚才的日期，先别改行程。'}];
 try{
   for(const c of cases.filter(c=>!process.env.CASES||process.env.CASES.split(',').includes(c.id))){
     const context=await browser.newContext({viewport:{width:1440,height:1000},locale:'zh-CN',timezoneId:'Asia/Shanghai',serviceWorkers:'block'}),page=await context.newPage();
@@ -33,11 +34,11 @@ try{
         };
       });
       await page.goto(base,{waitUntil:'domcontentloaded'});
-      await page.evaluate(async city=>{
+      await page.evaluate(async ({city,date})=>{
         const {createTrip}=await import('/demo/trip.js'),{writeSavedTrip}=await import('/demo/trip-store.js'),{newThread,updateThread}=await import('/demo/assistant-memory.js');
-        const trip=createTrip({city,startDate:'2026-12-03',endDate:'2026-12-03',party:2});writeSavedTrip(localStorage,trip,null);
+        const trip=createTrip({city,startDate:date,endDate:date,party:2});writeSavedTrip(localStorage,trip,null);
         const thread=newThread({trip,day:1},{type:'day',day:1});await updateThread(thread.id,()=>thread);
-      },c.city);
+      },{city:c.city,date:c.date||'2026-12-03'});
       await page.reload({waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'打开旅行助手',exact:true}).click();
       for(const [index,question] of [c.question,c.followup].filter(Boolean).entries()){
         console.log(JSON.stringify({stage:'asking',id:c.id,turn:index}));
@@ -55,11 +56,18 @@ try{
         if(index){
           const prior=response.request().postDataJSON().memory.history.filter(m=>m.role==='assistant').at(-1)?.content;
           row.full_prior_answer_transmitted=prior===row.turns[0].result.answer;assert.ok(row.full_prior_answer_transmitted);
+          if(c.id==='chimelong-calendar')assert.ok(result.answer.includes(String(row.adult_price*2)),'followup must use the actually observed adult fare and date');
         }else{
           assert.equal(result.answer_review?.complete,true,'main flow must read the integrated answer');
           assert.doesNotMatch(result.answer,/供应商(?:资料|建议|行程线索)/);
           if(c.id==='panda'){assert.match(result.answer,/55/);assert.match(result.answer,/27/);assert.match(result.answer,/产房|别墅|熊猫塔|天鹅湖|博物馆|探秘馆|熊猫场馆/);}
           if(c.id==='happy'){assert.match(result.answer,/成人/);assert.match(result.answer,/\d\d[:：]\d\d/);}
+          if(c.id==='chimelong-calendar'){
+            const statuses=result.live_lookups||[result.live_status];
+            const adult=statuses.filter(Boolean).flatMap(s=>s.price_observations||[]).find(r=>r.selected_date===c.date&&/成人票/.test(r.product||''));
+            assert.ok(adult,'expert links must yield the requested date and adult product');row.adult_price=adult.prices[0].amount;
+            assert.ok(result.answer.includes(String(row.adult_price)));assert.ok(!result.blocks?.some(b=>b.type==='proposal'));
+          }
         }
         for(const width of [1440,390]){
           await page.setViewportSize({width,height:width===390?844:1000});

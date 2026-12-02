@@ -7,7 +7,7 @@ export function breakTitle(slot) {
 
 export function validMealTimes(activity) {
   const clock = n => Number.isInteger(n) && n >= 0 && n < 1440;
-  if (activity.earliest_start !== undefined && (!clock(activity.earliest_start) || activity.visit_kind !== 'meal')) return false;
+  if (activity.earliest_start !== undefined && !clock(activity.earliest_start)) return false;
   const budget = n => n === undefined || Number.isFinite(n) && n > 0;
   if (activity.meal_period !== undefined && (activity.visit_kind !== 'meal' || !Object.hasOwn(mealNames,activity.meal_period))) return false;
   if (!budget(activity.meal_budget_per_person)) return false;
