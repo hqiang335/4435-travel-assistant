@@ -143,7 +143,9 @@ npx --no-install tsc --noEmit --incremental false
 npm run build
 ```
 
-当前完整回归 **740 项：738 通过、2 项可选检查跳过**。另以真实模型、飞猪／美团、网页和地图覆盖 **18 城市的 25 个查询场景**，重跑失败题、代表性重复及留出案例；查询有答复不代表已取得全部选日价格。真实浏览器验证还覆盖上下文改程、自主选方案、选店、自然语言接受、实际保存、刷新和撤销。截图为桌面与手机尺寸模拟。[本次稳定性与能力验收](docs/verification/generalization-2026-12-02/README.md) · [前版链接与整合验收](docs/verification/expert-linked-2026-12-02/README.md)。历史目录验收中的延迟及读取错误明确标为故障注入。[实时资料与历史验收](docs/verification/live-information-2026-12-02/README.md) · [工作台验收](docs/verification/workspace-controls-2026-12-02/README.md)
+当前完整回归 **755 项：753 通过、2 项可选检查跳过**。另以真实模型、飞猪／美团、网页和地图覆盖 **18 城市的 25 个查询场景**，重跑失败题、代表性重复及留出案例；查询有答复不代表已取得全部选日价格。真实浏览器验证还覆盖上下文改程、自主选方案、选店、自然语言接受、实际保存、刷新和撤销。截图为桌面与手机尺寸模拟。[本次稳定性与能力验收](docs/verification/generalization-2026-12-02/README.md) · [前版链接与整合验收](docs/verification/expert-linked-2026-12-02/README.md)。历史目录验收中的延迟及读取错误明确标为故障注入。[实时资料与历史验收](docs/verification/live-information-2026-12-02/README.md) · [工作台验收](docs/verification/workspace-controls-2026-12-02/README.md)
+
+本次合入 jchen 工作台修复：灰蓝地图及旧路线恢复、独立待定餐段与同餐选店补全、小时分钟停留、照片放大、费用缺项展开和预览失效。手动“排入行程”仅保留停留时间和日期。PR #58 的公开商品选日价及跨日协调改动同时保留；最新整合验收见 [发布记录](docs/verification/jchen-main-release-2026-12-02/README.md)。
 
 相关真实问答与保存证据仍保留：
 

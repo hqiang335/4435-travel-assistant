@@ -111,12 +111,12 @@ test('standalone email login normalizes addresses, keeps old owners and works be
 
 test('local SQLite migration, accounts and records survive a process reopening', async t=>{
   const dir=mkdtempSync(join(tmpdir(),'manxing-account-test-'));
-  t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const path=join(dir,'saved.sqlite'); let db=openAccountDatabase(path);
+  t.after(()=>{db.close();rmSync(dir,{recursive:true,force:true});});
   const a=await register(db,'persistent');
   const data=trip('杭州'),key='trip:'+data.id;
   await update(db,a,0,{[key]:{trip:data}});
-  db.close(); db=openAccountDatabase(path); t.after(()=>db.close());
+  db.close(); db=openAccountDatabase(path);
   assert.deepEqual((await (await request(db,'workspace',{identity:a})).json()).documents[key],{trip:data});
 });
 

@@ -192,13 +192,13 @@ test('one signed day uses sourced durations, a verified nearby lunch, an on-site
 
 test('over-budget lunch and absent duration evidence produce real time slots with honest unresolved details',async()=>{
   const {trip,answer}=await pacedFixture({budget:45,sourceAvailable:false});
-  assert.equal(trip.activities.length,3);assert.deepEqual(trip.activities.map(a=>a.duration),[60,60,65]);
-  assert.ok(trip.activities[0].meal_breaks.some(s=>s.meal==='lunch'&&s.minutes===75));assert.match(answer,/尚未取得/);
+  assert.equal(trip.activities.filter(a=>!a.pending_place).length,3);assert.deepEqual(trip.activities.filter(a=>!a.pending_place).map(a=>a.duration),[60,60,65]);
+  assert.ok(trip.activities.some(s=>s.pending_place&&s.meal_period==='lunch'&&s.duration===75));assert.match(answer,/尚未取得/);
   assert.match(answer,/没有核到满足要求的附近餐馆/);
 });
 
 test('when the traveler chooses their own lunch, no restaurant lookup or extra map pin is made',async()=>{
   const {calls,trip}=await pacedFixture({reserve:true});
   assert.ok(!calls.some(c=>c.provider==='meituan'&&c.scope==='nearby'));
-  assert.deepEqual(trip.activities.map(a=>a.id),['panda','cottage','lanes']);
+  assert.deepEqual(trip.activities.filter(a=>!a.pending_place).map(a=>a.id),['panda','cottage','lanes']);
 });

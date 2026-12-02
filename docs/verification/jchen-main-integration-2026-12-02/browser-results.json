@@ -1,0 +1,146 @@
+{
+  "browser": {
+    "attraction": {
+      "name": "青羊宫",
+      "day": 2,
+      "duration": 75,
+      "saved_by": "normal UI",
+      "verified_after_reload": true
+    },
+    "restaurant": {
+      "name": "红兴冒烤鸭(成都总店)",
+      "day": 1,
+      "duration": 45,
+      "saved_by": "normal UI",
+      "verified_after_reload": true
+    },
+    "pending_lunch": {
+      "duration": 90,
+      "setup": "测试夹具，调用现有 pendingMeal 与 TripStore 写入",
+      "unchanged_after_manual_add": true
+    },
+    "form": {
+      "fields": [
+        "duration_hours",
+        "duration_minutes",
+        "day"
+      ],
+      "unwanted_labels_present": false,
+      "desktop": {
+        "width": 1280,
+        "height": 633
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "input_height": 47,
+        "horizontal_overflow": false
+      }
+    },
+    "undo": {
+      "version": 5,
+      "verified_after_reload": true
+    },
+    "assistant_restored_after_reload": {
+      "ticket": true,
+      "scope": true
+    }
+  },
+  "assistant": {
+    "runs": [
+      {
+        "answer": "青羊宫的有效门票价格和免费政策暂未查到已确认的具体金额，飞猪、去哪儿页面也未展示可直接引用的票价或起价；请以景区售票窗口或官方渠道当天公示为准。12月5日当天是否有票也尚未核对，购票入口不代表有票。\n\n购票入口：可在青羊宫景区售票窗口现场购票，或通过飞猪等正规平台搜索“青羊宫”查看是否有可售票（以平台实际展示为准）。[record-flyai-15w5gsq]\n\n是否需要预约：青羊宫是否需要预约尚未确认，建议出发前通过景区官方渠道或购票平台核实。\n\n购票入口（请按页面核对日期、票种与余票）：\n- [青羊宫 · 去哪儿](https://touch.piao.qunar.com/touch/detail_9148.html)",
+        "complete": true,
+        "http_status": 200,
+        "progress": [
+          "已收到你的问题",
+          "正在理解这次旅行安排",
+          "正在理解这次旅行安排",
+          "正在核对门店与景点资料",
+          "正在读取飞猪等平台已提供的景点与票务链接",
+          "正在补查飞猪的相关票务信息",
+          "正在补查去哪儿的相关票务信息",
+          "正在补查缺失的场馆公告",
+          "已取得 2 份地点资料与票务入口",
+          "正在整理与你的问题相关的答案",
+          "正在核对价格、规则或关键条件"
+        ],
+        "question": "只查青羊宫的门票价格和购票入口，不改行程。"
+      },
+      {
+        "answer": "我可以帮你规划旅行、查地点和交通，或处理行程与费用。写冒泡排序程序这个问题超出了旅行助手的范围。",
+        "complete": true,
+        "http_status": 200,
+        "progress": [
+          "已收到你的问题",
+          "正在理解这次旅行安排"
+        ],
+        "question": "帮我写一个冒泡排序程序。"
+      }
+    ],
+    "trip": {
+      "activities": [
+        {
+          "day": 2,
+          "duration": 75,
+          "name": "青羊宫",
+          "pending": false
+        },
+        {
+          "day": 1,
+          "duration": 90,
+          "name": "午餐 · 餐馆待定",
+          "pending": true
+        }
+      ],
+      "version": 5
+    }
+  },
+  "live_ticket": {
+    "answer": "青羊宫的有效门票价格和免费政策暂未查到已确认的具体金额，飞猪、去哪儿页面也未展示可直接引用的票价或起价；请以景区售票窗口或官方渠道当天公示为准。12月5日当天是否有票也尚未核对，购票入口不代表有票。\n\n购票入口：可在青羊宫景区售票窗口现场购票，或通过飞猪等正规平台搜索“青羊宫”查看是否有可售票（以平台实际展示为准）。[record-flyai-15w5gsq]\n\n是否需要预约：青羊宫是否需要预约尚未确认，建议出发前通过景区官方渠道或购票平台核实。\n\n购票入口（请按页面核对日期、票种与余票）：\n- [青羊宫 · 去哪儿](https://touch.piao.qunar.com/touch/detail_9148.html)",
+    "http_status": 200,
+    "live_status": {
+      "booking_entries": [
+        {
+          "availability": "not_checked",
+          "checked_at": "2026-12-02T11:10:33.625Z",
+          "date_verified": false,
+          "entity_name": "青羊宫",
+          "label": "青羊宫 · 去哪儿",
+          "provider": "去哪儿",
+          "read_status": "page_read",
+          "requested_date": "2026-12-05",
+          "url": "https://touch.piao.qunar.com/touch/detail_9148.html"
+        }
+      ],
+      "calendar_reader": "not_configured",
+      "checked_at": "2026-12-02T11:10:39.425Z",
+      "entity": "青羊宫",
+      "missing": [
+        "ticket_price",
+        "selected_date_price"
+      ],
+      "next_action": "查询已执行，但请求仍有缺口。按原问题决定是否补查所缺字段；不要重复相同查询。保留已取得的有效资料和购票入口，分别说明公示价、展示起价与选日价；入口不证明有票。",
+      "price_observations": [],
+      "requested_date": "2026-12-05",
+      "requested_topics": [
+        "ticket"
+      ],
+      "status": "partial"
+    },
+    "progress": [
+      "已收到你的问题",
+      "正在理解这次旅行安排",
+      "正在理解这次旅行安排",
+      "正在核对门店与景点资料",
+      "正在读取飞猪等平台已提供的景点与票务链接",
+      "正在补查飞猪的相关票务信息",
+      "正在补查去哪儿的相关票务信息",
+      "正在补查缺失的场馆公告",
+      "已取得 2 份地点资料与票务入口",
+      "正在整理与你的问题相关的答案",
+      "正在核对价格、规则或关键条件"
+    ],
+    "question": "只查青羊宫的门票价格和购票入口，不改行程。"
+  }
+}

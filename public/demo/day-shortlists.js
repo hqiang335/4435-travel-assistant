@@ -1,10 +1,11 @@
+import {fillPendingMeal} from './pending-meals.js';
 import {livePlace} from './places-client.js';
 import {newId} from './id.js';
 import {activityLabels, findParentActivity} from './trip-groups.js';
 
 export const shelfNames = {stay:'住宿',meal:'餐馆'};
 export function placeShelf(place) {
-  if (!place) return null;
+  if (!place || place.provider==='pending') return null;
   if (Object.hasOwn(shelfNames,place.planning_kind)) return place.planning_kind;
   const code = String(place.typecode || place.type_code || '').slice(0,2);
   const group = String(place.category || place.kind || '').split(/[;；]/)[0];
@@ -28,7 +29,7 @@ export function dailyCandidates(trip, day, kind) {
   if (!d) return [];
   const nights = kind === 'stay' ? [d.overnight_place,trip.days[day-2]?.overnight_place] : [];
   return [...new Set([...nights,...(d.candidates?.[kind] || []),
-    ...trip.activities.filter(a=>a.day===day && visitShelf(trip,a)===kind).map(a=>a.place)].filter(Boolean))];
+    ...trip.activities.filter(a=>!a.pending_place && a.day===day && visitShelf(trip,a)===kind).map(a=>a.place)].filter(Boolean))];
 }
 export function setCandidate(trip,day,kind,id,add=true) {
   const d=trip.days[day-1];
@@ -79,6 +80,8 @@ export function addShelfVisit(trip,{day,kind,id,before='',parent='',record,recor
   if(!parent&&owner&&(previous?.id===owner.id||previous?.parent_activity_id===owner.id))parent=owner.id;
   if(kind==='stay'&&[previous,rows[index]].some(a=>a?.place===id&&visitShelf(trip,a)==='stay'))return null;
   if(kind==='meal'&&!repeat&&rows.some(a=>a.place===id&&visitShelf(trip,a)==='meal'))return null;
+  const slots=rows.filter(a=>a.pending_place&&!a.locked&&!a.done);
+  if(kind==='meal'&&!repeat&&slots.length===1){const meal=fillPendingMeal(trip,slots[0].id,id);setCandidate(trip,day,kind,id);return meal;}
   const activity={id:newId(),day,place:id,visit_kind:kind,duration:0,...(parent?{parent_activity_id:parent,travel_mode:'walking'}:{})};
   const globalIndex=rows[index]?trip.activities.indexOf(rows[index]):rows.length?trip.activities.indexOf(rows.at(-1))+1:trip.activities.length;
   trip.activities.splice(globalIndex,0,activity);
@@ -87,7 +90,7 @@ export function addShelfVisit(trip,{day,kind,id,before='',parent='',record,recor
 }
 export function returnShelfVisit(trip,id) {
   const a=trip.activities.find(a=>a.id===id),kind=a&&visitShelf(trip,a);
-  if(!a||!kind||a.done||a.locked||trip.activities.some(b=>b.parent_activity_id===id))throw Error('只能移回未固定、未完成且没有子行程的餐宿安排。');
+  if(!a||a.pending_place||!kind||a.done||a.locked||trip.activities.some(b=>b.parent_activity_id===id))throw Error('只能移回未固定、未完成且没有子行程的餐宿安排。');
   setCandidate(trip,a.day,kind,a.place);
   trip.activities.splice(trip.activities.indexOf(a),1);
 }
@@ -95,7 +98,7 @@ export function dayMapPlaces({rows,places,candidates={}}) {
   const refs=new Map(places.map(p=>[p.id,p])), labels=activityLabels(rows.filter(a=>!a.hotel_boundary)), markers=new Map();
   const add=(id,kind,a)=>{
     const p=refs.get(id);
-    if(!p)return;
+    if(!p||p.provider==='pending')return;
     const identity=p.providerId || p.provider_id || p.id;
     if(!markers.has(identity))markers.set(identity,{id,place:p,kind,visits:[],labels:[]});
     const m=markers.get(identity);

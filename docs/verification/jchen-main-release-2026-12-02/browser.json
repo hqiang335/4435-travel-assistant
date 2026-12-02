@@ -1,0 +1,149 @@
+{
+  "mode": "real_chrome_model_amap_and_tripstore",
+  "fixture": "Isolated generated Chengdu trip; two POIs and restaurant resolved through live map search; one 60-minute pending lunch inserted using the existing pendingMeal module.",
+  "preview": {
+    "activities": [
+      {
+        "day": 1,
+        "duration": 75,
+        "id": "visit-park",
+        "name": "人民公园",
+        "pending": false
+      },
+      {
+        "day": 1,
+        "duration": 60,
+        "id": "release-lunch-hold",
+        "name": "红兴冒烤鸭(成都总店)",
+        "pending": false
+      },
+      {
+        "day": 1,
+        "duration": 75,
+        "id": "visit-lanes",
+        "name": "宽窄巷子景区",
+        "pending": false
+      }
+    ],
+    "answer": "预览已经核算好了，你确认后点接受才会保存。\n\n**第 1 天（12月5日）**\n| 时间 | 安排 | 停留／衔接 |\n| --- | --- | --- |\n| 09:00–10:15 | 人民公园 | 75 分钟 |\n| 10:31–11:31 | 红兴冒烤鸭(成都总店) | 60 分钟；从上一站打车／驾车约 16 分钟 |\n| 11:52–13:07 | 宽窄巷子景区 | 75 分钟；从上一站打车／驾车约 21 分钟 |\n第一天出发时间保持 09:00 不变。两个景点的顺序和停留时间也都没动。\n\n**第 2 天（12月6日）**：出发时间 09:00 → **10:00**，其余安排不变。\n\n有一点需要你留意：\n- 午餐会落在 10:31 左右，比常规饭点早；这是按人民公园之后直接用餐形成的建议时段，餐馆实际营业情况待核实。\n- 两段交通都是打车或驾车方案，合计约 37 分钟。如果午餐、宽窄巷子这段想步行，可以再重算。\n\n接受这份预览就会写入行程；也能继续只调其中一站。",
+    "base_version": 1,
+    "days": [
+      {
+        "date": "2026-12-05",
+        "day": 1,
+        "end": 1320,
+        "start": 540
+      },
+      {
+        "date": "2026-12-06",
+        "day": 2,
+        "end": 1320,
+        "start": 600
+      }
+    ],
+    "place_cards": 0,
+    "proposal": "81687b2a-2b88-4987-87c0-dfcf363582b0",
+    "saved_version": 1
+  },
+  "accepted": {
+    "activities": [
+      {
+        "duration": 75,
+        "id": "visit-park",
+        "name": "人民公园",
+        "pending": false
+      },
+      {
+        "duration": 60,
+        "id": "release-lunch-hold",
+        "name": "红兴冒烤鸭(成都总店)",
+        "pending": false
+      },
+      {
+        "duration": 75,
+        "id": "visit-lanes",
+        "name": "宽窄巷子景区",
+        "pending": false
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-12-05",
+        "day": 1,
+        "end": 1320,
+        "start": 540
+      },
+      {
+        "date": "2026-12-06",
+        "day": 2,
+        "end": 1320,
+        "start": 600
+      }
+    ],
+    "version": 2,
+    "visible": "00–10:15\n2红兴冒烤鸭(成都总店)\n10:31–11:31\n打车／驾车 · 16 分钟\n3宽窄巷子景区\n11:52–13:07\n打车／驾车 · 21 分钟\n第 2 天 · 2026-12-06\n现在\n建议\n\n交通合计约 37 分钟\n\n驾车按查询时路况估算，打车另留接驾时间。\n\n接受后保存到当前旅行，可撤回。\n\n核算于 19:29:32 · 有效至 19:34:32（5分钟）\n\n已保存到行程重新核算\n查看查询过程\n可问的问题\n发送"
+  },
+  "accept_http": {
+    "accept_requests": [
+      {
+        "path": "/api/assistant/accept",
+        "status": 200
+      }
+    ],
+    "horizontal_overflow": false
+  },
+  "reloaded": {
+    "activities": [
+      {
+        "duration": 75,
+        "id": "visit-park",
+        "name": "人民公园",
+        "pending": false
+      },
+      {
+        "duration": 60,
+        "id": "release-lunch-hold",
+        "name": "红兴冒烤鸭(成都总店)",
+        "pending": false
+      },
+      {
+        "duration": 75,
+        "id": "visit-lanes",
+        "name": "宽窄巷子景区",
+        "pending": false
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-12-05",
+        "day": 1,
+        "end": 1320,
+        "start": 540
+      },
+      {
+        "date": "2026-12-06",
+        "day": 2,
+        "end": 1320,
+        "start": 600
+      }
+    ],
+    "version": 2
+  },
+  "undo_after_reload": {
+    "version": 3,
+    "activities": 3,
+    "pending_lunch": true,
+    "day2_start": 540
+  },
+  "manual_form": {
+    "fields": [
+      "duration_hours",
+      "duration_minutes",
+      "day"
+    ],
+    "overflow": false,
+    "unwanted": false
+  },
+  "automation_limit": "Initial accept clicks before scrolling the long mobile preview into view sent no accept request and did not save. Only the visible-button click, HTTP 200 and v2 readback are counted as successful acceptance.",
+  "physical_device": false
+}
