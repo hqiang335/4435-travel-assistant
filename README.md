@@ -1,143 +1,127 @@
 # 慢行 · 地图与 AI 旅行助手
 
-慢行把旅行问答和当天的时间表放在同一个工作台。问「宽窄巷子哪里能坐着看川剧，要买票吗」，可以看到有出处的演出建议。再说「带长辈出门，帮我把午餐和下午休息排进去」，助手会给出调整前后的行程，点「接受并更新行程」后就能在地图和今日列表看到变化。
+把旅行讨论、地图和可保存的时间表放在同一个工作台。可以先聊“在成都轻松逛一天，想看公园和老街”，再把选定草案变成可检查的行程预览。**只有接受预览后才会改动正式行程**；保存后可刷新查看，也可撤销。
 
-[打开慢行 · 邮箱登录](https://www.modelscope.cn/studios/hqiang335/manxing-travel?mode=full) · [本地课堂演示](#本地启动) · [独立站部署](#部署邮箱独立站) · [工作原理](#工作原理) · [数据保存与分享](#数据保存与分享) · [验证记录](#验证记录)
+本文描述当前仓库源码。最新整理包含对话草案与正式行程的区分、可选个人预算、精简菜单、账号同步说明和跨平台安装。历史魔搭／Sites 演示站与 GitHub 源码分别发布；本轮只更新 GitHub，不部署旧魔搭站。
 
-![成都行程接受 08:30 出发后，左栏显示宽窄巷子和人民公园的时间，右侧地图显示两站与步行路线](docs/verification/langgraph-runtime-2026-12-01/departure-map.png)
+[本地启动](#本地启动) · [怎么使用](#怎么使用) · [实际架构](#实际架构) · [数据与账号](#数据与账号) · [安装](#安装与离线使用) · [验证](#验证与开发)
 
-## 可以用它做什么
+![当前工作台：左侧当天安排，中间地图，右侧旅行助手](docs/images/current/workspace-desktop.png)
 
-| 旅行中想解决的问题 | 在慢行里怎么做 |
-| --- | --- |
-| 这个景点怎么玩、要留多久？ | 在地图选中景点，打开旅行助手。它会结合游览日期、同行需要和地点查攻略，给出具体去处、路线或注意事项。点「查看资料来源」可以追到原始网页或平台给出的建议。 |
-| 想把一天排轻松些，或者突然要改计划。 | 告诉当天助手哪些要改、哪些预约要保留。可以调整出发时间、游览时长、站序和餐歇，把几个已有景点分到不同天，或取消一站。预览会列出变化，接受后可刷新读回，也可撤回。 |
-| 附近吃哪家、两站之间怎么走？ | 按位置、菜系和人均预算找餐馆，比较附近酒店。已核对分店的推荐能定位到地图。可先存为当天备选，再排进时间表。逐段可选步行、骑行、公交地铁或驾车，并打开高德导航。 |
-| 出门时要看什么？ | 「今日」和「地图」都能打开涉及区域的逐小时天气。费用页记录实付金额、同行分摊和个人预算。每次改期、拖动或移除行程卡都会更新相关安排。 |
-| 怎么接着上次的旅行？ | 从顶部行程名称切换旅行，通过「历史」继续之前讨论的地点或日期。在欢迎页或工作台右上点「登录」，另一台设备使用同一服务地址、同一账号即可继续。 |
+## 怎么使用
 
-**同一次成都验收中的两种结果**
+1. **建一份自己的旅行。** 选择城市、起止日期和同行人数。顶部旅行名称用于切换、新建和管理；日期栏旁可改期。
+2. **先讨论，再选路线。** 打开旅行助手，按某一天、景点或整段旅行提问。“偏好”里可保存兴趣、节奏、口味与忌口。讨论草案只是建议，正式行程保持原样。
+3. **需要保存时明确提出。** 例如“按这版排进今天”或“保留下午的预约，把午餐和休息一起安排好”。助手核对真实地点与接驳，给出完整目标日的调整预览；查看变化后点“接受并更新行程”。
+4. **在页面上继续编辑。** “今日”里改停留、锁定预约、拖动顺序、撤销或重做；路段可换步行、骑行、公交地铁或驾车。“地点”搜索与收藏，“费用”记账和设置预算。住宿、餐馆可先留在当天备选。
 
-| 和长辈慢慢逛，保存后能看见午餐和休息 | 只问看演出，直接阅读带来源的攻略 |
-| --- | --- |
-| <img src="docs/verification/langgraph-runtime-2026-12-01/senior-saved.png" alt="熊猫基地安排了 150 分钟，附近午餐点和草堂的半小时休息已进入行程" width="570"> | <img src="docs/verification/langgraph-runtime-2026-12-01/mobile-guide.png" alt="手机视口中，飞猪攻略列出了宽窄巷子内两处可坐着看演出的场所" width="217"> |
+问“宽窄巷子附近哪里吃川菜”会围绕该景点找；想找自己当前位置附近的地方，再使用“找附近”并授权位置或手动选点。攻略、餐馆、酒店和天气按需查询，来源、未核实项和实际工具结果可在回答中查看。平台生成建议不等于官网公告、实时余票或下单成功。
+
+<img src="docs/images/current/discussion-mobile.png" alt="当前手机界面中的讨论草案，明确标记尚未排入正式行程" width="260"> <img src="docs/images/current/more-mobile.png" alt="精简后的更多菜单，只保留分享、备份、安装和帮助" width="260"> <img src="docs/images/current/help-mobile.png" alt="使用帮助解释讨论、预览和接受保存的步骤" width="260">
+
+“更多”只放分享快照、下载行程备份、安装与帮助。账号在顶部，日期和时间在行程页，预算在费用页；常用编辑不必再绕进菜单。
+
+### 记账与预算
+
+填入的是整笔实付，再选择分摊人。例如两人均摊 100 元，“我的实付”是 50 元。整趟个人上限与每人每餐餐标分别设置：新旅行不预填金额，留空与明确零元不同，来源不明的旧金额会提示确认。
+
+预算进度只统计已记账支出中我的份额，包含记入的交通；未知分摊单独提示。预计费用另列，超支会提醒，但不阻止保存时间合法的行程。助手不会把整趟或多人总额自行拆成餐标。[预算实现与验收](docs/verification/personal-budget-2026-12-02/README.md)
 
 ## 本地启动
 
-课堂演示建议在演示电脑运行本项目。准备 Node.js 24 和 Git，并使用有本仓库读取权限的 GitHub 账号。首次安装使用下列命令。
+建议使用 **Node.js 24**，与 GitHub CI、独立容器一致。仓库要求 Node.js ≥22.13；本地账号服务使用内置 SQLite。
 
 ```sh
 git clone https://github.com/hqiang335/4435-travel-assistant.git
 cd 4435-travel-assistant
 npm run install:ci
 npm ci --prefix services/flyai-bridge
+npm ci --prefix services/ticket-calendar
 cp .env.example .env.local
 ```
 
-按下表把需要的服务填入 `.env.local`，然后启动。已安装依赖的演示电脑只需运行下面这一条。
+在 `.env.local` 配置要使用的服务，然后启动：
 
 ```sh
 node scripts/preview-local.mjs --port 4206
 ```
 
-浏览器打开 [本机慢行](http://127.0.0.1:4206)，演示期间保持终端运行。预览服务启动时读取 `.env.local`。改了配置就重新启动。没有供应商配置时，仍可打开工作台和操作已保存的行程。演示真实地点、问答或天气时，对应接口需要联网。
+打开 [本机工作台](http://127.0.0.1:4206)。启动器会读取 `.env.local`，修改配置后需重启；保留同一网址和端口才能继续读取原浏览器的游客记录。本机默认数据库在 `.data/manxing.sqlite`，测试用 `:memory:` 数据库不会持久保存。
 
-### 按能力配置
+没有外部服务配置时仍可打开工作台、管理已有旅行和记账；真实地图、问答、路线和天气需要相应配置及网络。框架开发模式另用 `npm run dev`，生产构建用 `npm run build`；它们通过 Vinext / Vite 承载同一份界面和共享业务模块。
 
-| 要使用的能力 | 在服务端填写 |
-| --- | --- |
-| 高德地图、地点与路线 | `AMAP_JS_KEY` 和 `AMAP_SECURITY_JS_CODE` 来自同一个 Web 端（JS API）应用。地点和路线查询另外使用 Web 服务类型的 `AMAP_WEB_SERVICE_KEY`。[高德密钥说明](https://lbs.amap.com/api/webservice/guide/create-project/get-key) |
-| AI 对话与规划 | 默认使用 `DEEPSEEK_API_KEY` 和 `deepseek-flash`。也可设 `LLM_PROVIDER=qwen` 并配置 `QWEN_API_KEY`。具体模型名和兼容地址见[配置模板](.env.example)及 [DeepSeek 接入说明](https://api-docs.deepseek.com/zh-cn/)。 |
-| 确认助手的改程方案 | 在服务端设置长期固定的随机值 `PROPOSAL_SIGNING_KEY`，用它核对预览在接受前是否被改动。未单独配置时，程序使用 `AMAP_WEB_SERVICE_KEY`。[签名与校验实现](lib/trip-planner.mjs) |
-| 美团选店与旅行资料 | 填 `MEITUAN_DEVELOPER_TOKEN`。已配置的供应商按当轮问题参与查询。 |
-| 飞猪攻略与酒店 | 已有可访问的桥接服务时，填 `FLYAI_BRIDGE_URL` 和 `FLYAI_BRIDGE_TOKEN`。本地预览也可留空 URL，设置 `FLYAI_API_KEY` 和至少 24 字符的独立桥接令牌，启动时会自动连接已安装的飞猪 CLI。线上 Worker 连接独立的 Node 桥接。[桥接部署与核验](services/flyai-bridge/README.md) |
-| 和风逐小时天气 | `QWEATHER_API_HOST` 填控制台「设置」里的专属域名，`QWEATHER_API_KEY` 填同一账户的 API Key。也可选用模板里的 JWT 凭据。日期需在供应商预报范围内。[和风 API Host 说明](https://dev.qweather.com/docs/configuration/api-host/) |
+### 服务端配置
 
-只有用于绘制底图的高德 JS Key 会下发浏览器。服务端签名密钥、供应商令牌和本机数据库都留在运行环境。
+完整字段和注释以 [.env.example](.env.example) 为准，不要把真实凭据写进 README、截图或仓库。
 
-### 课堂演示可以这样走
+- **地图、地点与路线：** `AMAP_JS_KEY`、`AMAP_SECURITY_JS_CODE` 配置底图；`AMAP_WEB_SERVICE_KEY` 用于服务端地点与路线查询。精确定位按需要授权，坐标转换在 `/api/location/convert` 完成。
+- **模型：** 默认 `LLM_PROVIDER=deepseek`，使用 `DEEPSEEK_API_KEY`；源码默认模型为 `deepseek-flash`，默认关闭思考。可通过 `DEEPSEEK_MODEL`、`DEEPSEEK_BASE_URL` 调整，或切到 `qwen` 并配置 `QWEN_*`。这些是当前代码默认值，不代表调用额度或订阅授权。[配置实现](lib/assistant-model.mjs)
+- **改程签名：** 设置固定的 `PROPOSAL_SIGNING_KEY`。未单独设置时使用高德 Web 服务密钥兜底；重启时更换密钥会使旧预览失效。
+- **餐饮资料：** `MEITUAN_DEVELOPER_TOKEN`。优先查推荐资料再匹配真实分店；明确地图降级时会区分来源。
+- **飞猪资料与酒店：** 有桥接服务时配置 `FLYAI_BRIDGE_URL`、`FLYAI_BRIDGE_TOKEN`。本地也可用 `FLYAI_API_KEY` 与至少 24 字符的桥接令牌，启动器自动连接已安装的 CLI；可用 `FLYAI_CLI_PATH` 指定路径。线上 Worker 需独立 Node 桥接。[桥接说明](services/flyai-bridge/README.md)
+- **逐小时天气：** `QWEATHER_API_HOST` 和 `QWEATHER_API_KEY`，或模板中的 JWT 凭据。未来日期需落在供应商预报范围内。
+- **账号存储：** `MANXING_DB_PATH` 指定本地 SQLite 文件；独立单实例容器可使用 `MANXING_SNAPSHOT_DIR` 的私有持久化副本，二者不同时指定。公开 HTTPS 服务按需设置 `MANXING_PUBLIC_ORIGIN` 与 `MANXING_REQUIRE_HTTPS`。
 
-课前点「开始一份旅行」，选成都和出发日期。在「地点」搜索成都大熊猫繁育研究基地、杜甫草堂和宽窄巷子，从地点详情点「排入行程」，都放进第 1 天。
+模型、供应商令牌、签名和数据库均由服务端使用。浏览器按地图配置加载底图，不直接调用带服务端密钥的模型接口。
 
-1. 打开地图，展示三站的时间和交通。点宽窄巷子问「想坐着看一场川剧，去哪里、怎么收费？」。
-2. 切回当天助手，说「同行有老人，想慢慢走。午餐找景点附近的餐馆，下午在景区里留半小时歇脚，帮我更新行程」。在预览里对照三个景点的时长、午餐和休息，再接受。
-3. 刷新页面，切换「今日」和「地图」核对时间。展示同步时，先在本地服务登录，再用另一浏览器登录同一服务、打开刚才的行程。如果前两步使用了游客模式，先从账号面板点「带入本机游客数据」。
+## 实际架构
 
-## 工作原理
+### 网页、服务和存储
 
-```mermaid
-flowchart TD
-    Input["问题、当前景点或日期、已有行程"] --> Intent["LangGraph 识别这轮要交付什么"]
-    Intent -->|咨询、攻略、选店| Research["按问题查飞猪、美团、官网或高德"]
-    Research --> Answer["核对地点、日期和来源，返回答案"]
-    Intent -->|要求调整行程| Plan["规划器调查时长、餐歇和交通"]
-    Plan --> Checks["计算时间，检查固定活动与预约冲突"]
-    Checks --> Preview["展示有签名的改程预览"]
-    Preview -->|用户接受| Accept["核对版本和签名，应用整组修改"]
-    Accept --> Trip["今日与地图读取同一份行程"]
-    Trip --> Workspace["个人工作区"]
-    Answer -->|保存会话历史| Workspace
-    Workspace <-->|慢行邮箱账号| SQLite[("课堂或独立站的 SQLite")]
-    SQLite -->|独立站提交后校验| Backup[("私有持久化目录 · 最近两代副本")]
-    Workspace <-->|原 Sites 账号| D1[("原站 D1")]
-```
+![当前系统架构](docs/architecture/current/system.svg)
 
-**LangChain** 把模型消息和工具参数接到同一套接口。**LangGraph** 规定下一步要执行什么。以长辈同行的请求为例，程序会分别调查每站游玩时长、附近午餐和园内休息，把结果汇合后才排程。即使查餐馆的请求先返回，仍要等其他子任务完成。能否保存由行程版本、签名和排程校验决定。[可放大的架构图](docs/verification/langgraph-runtime-2026-12-01/architecture.svg) · [七张状态图说明](docs/verification/langgraph-runtime-2026-12-01/README.md) · [主图](lib/travel-assistant.mjs) · [慢节奏排程](lib/paced-day.mjs)
+旅行界面主体是 [public/demo](public/demo/) 的浏览器 ES modules。[app/page.tsx](app/page.tsx) 提供 React 壳并加载 `app.js`。本地 [preview-local.mjs](scripts/preview-local.mjs) 使用 Node HTTP 和 SQLite；Worker / Vinext 经 [worker/index.ts](worker/index.ts) 与 [app/api](app/api) 复用 [lib](lib/) 中的处理函数。两种运行环境共用业务代码，账号认证和数据库适配分别处理。
 
-网页通过 NDJSON 接收助手逐步传来的进度和结果，支持流式返回的上游模型使用 SSE。这里的账号同步保存用户工作区。执行到一半的模型调用在进程中断后需要重试。[网页流读取](public/demo/assistant-stream.js) · [旅行助手接口](lib/travel-assistant.mjs)
+服务返回 NDJSON 的进度、工具结果和最终回答；可流式的模型上游使用 SSE。工作区同步与问答运行分开：保存会话、偏好和 Trip 不是在云端恢复执行中的模型进程，调用中断后需重试。[流读取](public/demo/assistant-stream.js) · [同步](public/demo/workspace-sync.js)
 
-## 数据保存与分享
+### 现在的主对话怎样运行
 
-| 使用方式 | 如何登录 | 数据写到哪里 |
-| --- | --- | --- |
-| 本地课堂演示 | 点「登录 → 创建账号」，填写邮箱和至少 10 位的密码。以后用邮箱和密码登录。已有的本机用户名可继续填在邮箱栏。 | 演示电脑的 SQLite 文件 `.data/manxing.sqlite`，可用 `MANXING_DB_PATH` 指定其他路径。 |
-| 独立邮箱站 | 打开慢行后点「登录 → 创建账号」，填写自己的邮箱和至少 10 位的密码。另一台设备打开同一网址并登录即可同步。 | 单实例运行 SQLite。每次保存成功前，将完整数据库写入私有持久化目录并校验，容器更换时从副本恢复。 |
-| 原 Sites v29 | 在原站选「使用 ChatGPT 登录」。[进入原演示站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) | 该站原有的 Cloudflare D1。老账号仍可在原站读取。 |
+![主模型按需调用工具的对话循环](docs/architecture/current/conversation.svg)
 
-各站分别保存账号和工作区。邮箱在独立版中用作登录名，当前版本没有邮件找回密码。课堂用一台电脑也能展示同步，两个独立的浏览器环境均打开[本地服务](http://127.0.0.1:4206)。用手机演示时，电脑和手机连同一 Wi-Fi，电脑以 `--host 0.0.0.0 --port 4206` 启动，两端打开终端列出的局域网网址。
+当前网页使用 `conversation_protocol=1`：主模型直接读取本轮原话、选中范围、正式行程、偏好、历史、候选与待接受草案，决定回答、追问或调用工具。**当前主要路径不是每轮先做意图分类，再把用户塞进固定模板。** 旧协议和专用规划动作保留兼容路径，不代表每轮都会经过它。
 
-若要把原站某份行程带到新站，在原站复制分享链接，保留从 `#plan=` 开始的完整片段，把它接到新站首页地址后打开，再点「复制为我的行程」。分享只含行程快照。原站的对话、偏好和私人账目仍在原账号下，同名邮箱不会自动关联两个站的账号。
+[conversation-tools.mjs](lib/conversation-tools.mjs) 用 LangGraph 管理“执行工具—继续协调—结束／达到用量上限”的循环。攻略、整日草案、选店、真实地点解析、路线、天气和改程是按需工具；资料可以交回主模型综合，也可直接作为该轮交付。开放事实、地点身份、餐标和时间表分别有确定性约束与针对性的审查。原子改动、时间冲突和保留项由程序检查，模型不能用文字覆盖程序失败。
 
-原来有游客记录的设备，先在**原来的浏览器和网址**登录，再从账号面板点「带入本机游客数据」。游客原件会保留。以前若用的是本机 4176 或 4196，要沿用原协议、主机名和端口（`localhost` 和 `127.0.0.1` 各有一份浏览器存储）。先退出旧预览，用本版在原地址启动一次，登录并带入资料。此后使用同一 SQLite 数据库的本地服务就能读到。
+[travel-assistant.mjs](lib/travel-assistant.mjs) 是业务入口；[jchen-dialogue.mjs](lib/jchen-dialogue.mjs) 保存主对话策略，[agent-skills.mjs](lib/agent-skills.mjs) 保存版本化的运行规则，当前版本 `travel-skills/2.1.2-explicit-budget`。[agent-runtime.mjs](lib/agent-runtime.mjs) 计量模型、工具、供应商调用和共享时限。开发用的 [OpenSpec Skills](.agents/skills) 与旅行助手的运行规则是两套机制。
 
-另一台设备直接登录对应账号即可。打开「我的账号」能看到「待同步」或「已同步」。离线编辑会先保存在这台设备，联网后自动补传。两端同时改了同一份行程时，工作台会保留冲突副本供核对。单份行程、对话或偏好档超过 960 KiB 时，账号面板会点名提示，本机保留原件，其他资料继续同步。
+### 接受预览，才真正保存
 
-| 数据 | 保存位置与可见范围 |
-| --- | --- |
-| 游客的个人工作区 | 行程保存在当前网站的浏览器存储，对话和偏好保存在 IndexedDB。同一设备上可继续使用。清除该网站的数据会影响游客记录。 |
-| 登录后的个人工作区 | 行程、聊天中读到的对话正文，以及主动保存的偏好会自动同步到个人工作区。个人行程里的费用随行程保存。退出后回到游客工作区，设备上的账号缓存按账号分区保留，使用另一账号时打开的是该账号自己的分区。 |
-| 这台设备的临时资料 | 同步工作区时会跳过未发送的草稿、阅读位置、供应商的原始接口回包和查询记录。授权后的实时定位用于本次附近搜索和查路，精确起点只保留在当前页面内存。[同步字段](public/demo/workspace-documents.js) |
-| 只读分享和下载 | 分享链接包含生成时的行程快照，接收者可独立复制。分享时会移除实付账目和预算字段，私人对话单独保存。已经发出的快照链接无法撤回。下载的 JSON 包含所选行程及账目，不含其他行程、对话和偏好。 |
+![从建议到预览、实际保存和撤销](docs/architecture/current/acceptance.svg)
 
-**课堂备份。** 退出本地预览服务后，把整个 `.data/` 目录复制到自己的备份位置，恢复时在服务停止状态下放回原路径。自定义了 `MANXING_DB_PATH` 时，备份对应数据库及其同名 SQLite 辅助文件。数据库包含个人账号和旅行记录，请勿放进仓库或演示素材包。
+讨论草案不会修改 Trip。明确要求改程后，规划工具读取完整目标日、真实地点与接驳，保留固定预约、已完成事项和已确认的手选条件；通过检查后生成带版本、期限、偏好关联和签名的预览。
 
-### 部署邮箱独立站
+接受时，浏览器读取最新 Trip 和对话状态，请求 `/api/assistant/accept` 核对签名、版本和约束。**接口返回候选 Trip，浏览器随后才在锁保护下写入 TripStore，并读回确认。** 保存成功后，“今日”和“地图”读取同一份状态；已登录时再由工作区同步上传。重复接受、旧版本和存储失败不会伪造成功。撤销创建新的行程版本并恢复前一份状态，不丢账目。[接受与校验](lib/trip-planner.mjs) · [本机保存与历史](public/demo/trip-store.js) · [浏览器提交](public/demo/app.js)
 
-给组员分享魔搭全屏网址。组员从页面内的「登录」进入慢行邮箱账号，地图、天气和助手共用发布者配置的服务额度。[慢行全屏分享页](https://www.modelscope.cn/studios/hqiang335/manxing-travel?mode=full)
+图的可编辑源文件与代码映射见 [docs/architecture/current](docs/architecture/current/README.md)。
 
-仓库根目录的 Dockerfile 打包网页、账号服务和旅行助手，监听 `7860`。本次使用魔搭 Docker 创空间的免费 CPU 单实例，配置为**应用公开、源码受保护（Protected）**。自行部署需要已绑定阿里云并完成实名的发布者账号。[魔搭 Docker 创空间](https://modelscope.cn/docs/studios/docker) · [官方部署流程](https://github.com/modelscope/modelscope-skills/blob/main/skills/ms-studio-deploy/references/deployment-workflow.md)
+## 数据与账号
 
-1. 只上传当前版本的运行文件。根目录的 `.dockerignore` 定义构建范围。在 Git 中同步到创空间时，使用下方清单将运行文件导出到单独的目录，再提交到受保护的创空间。账号数据库、开发历史和课堂材料保存在原处。
-2. 把应用的直接访问地址设置为 `MANXING_PUBLIC_ORIGIN`（含 `https://`）。在创空间的 **Secrets** 中添加本页配置表中的高德、DeepSeek、美团、飞猪和和风凭据。容器自带飞猪 CLI 与票务日历浏览器；使用内置飞猪桥时设置 `FLYAI_API_KEY`、独立生成的 `FLYAI_BRIDGE_TOKEN`，将 `FLYAI_BRIDGE_URL` 留空。魔搭发布令牌只在发布者本机使用。
-3. 挂载可由应用用户写入的持久化目录 `/mnt/workspace`。镜像默认把已校验的最新两代副本保存到 `/mnt/workspace/manxing-account-checkpoints`。备份该目录时按私人账号资料保管。在普通本地磁盘部署可只设置 `MANXING_DB_PATH` 并清空 `MANXING_SNAPSHOT_DIR`。[魔搭的持久化目录说明](https://github.com/modelscope/ms-cookbook/blob/main/AUTH-AND-DISCUSSION.md#创空间部署)
-4. 发布后直接打开应用地址，在两个独立浏览器中注册、登录同一账号，保存并读回一份行程。替换容器后再次登录读回，最后从课堂使用的网络检查地图、助手和天气。
+<img src="docs/images/current/account-mobile.png" alt="账号页清楚显示同步状态，游客导入按需展开，没有无意义的副本确认按钮" width="260">
 
-```sh
-git archive --format=tar HEAD -- Dockerfile .dockerignore package.json package-lock.json \
-  public lib drizzle scripts/preview-local.mjs scripts/local-account-auth.mjs scripts/local-account-db.mjs \
-  scripts/account-checkpoints.mjs services/flyai-bridge/bridge.mjs services/flyai-bridge/package*.json \
-  services/ticket-calendar/reader.mjs services/ticket-calendar/public-offer.mjs services/ticket-calendar/package*.json > /tmp/manxing-studio.tar
-```
+- **游客：** 当前网址的行程在浏览器存储，对话和偏好在 IndexedDB。不同协议、主机名、端口、浏览器的资料互不相通；清除网站数据会影响这些记录。
+- **登录：** 在本地／独立 Node 版通过邮箱和密码注册或登录；当前没有邮件找回密码。同一服务网址、同一账号可继续行程、已发送对话和保存的偏好。退出后回到游客分区，换账号不会把缓存混在一起。
+- **旧游客资料：** 在原来的浏览器和网址登录，展开“我的账号 → 带入游客资料”，检查并带入。原件保留，相同资料不重复创建。设备上没有新资料时会明确提示。
+- **同步异常：** 离线修改保留在本机，联网后尝试补传；失败可在账号页重试。两端同时修改时保留云端版本和本机修改副本，行程副本在旅行列表，对话副本在助手历史。关闭提醒只关闭通知，不删除副本。
+- **分享与下载：** 只读分享去掉私人对话、个人预算、餐标和账目，接收者可独立复制；已发链接无法撤回。下载 JSON 含这份行程及账目，应自行保管，不等同于完整账号备份。
 
-### 部署到原 Sites 站
+SQLite 账号与原 Sites 的 ChatGPT 登录／D1 账号是不同运行入口，同名邮箱不会自动关联各站。原 Sites 适配仍保留在源码中，当前主界面整理没有迁移线上账号或发布站点。
 
-`.openai/hosting.json` 保留原 Sites 项目的标识，并声明 D1 绑定 `DB`。Sites 负责登录入口和托管数据库。数据库表在 `db/schema.ts` 定义，结构变更后运行 `npm run db:generate`，将生成的 SQL 与元数据一同保存在 `drizzle/`。[托管配置](.openai/hosting.json) · [数据库结构](db/schema.ts) · [迁移目录](drizzle/)
+本机数据库默认在 `.data/`。备份前先停服务，再复制数据库及同目录 SQLite 辅助文件；不要提交到仓库。使用独立容器持久化时应保留对应挂载目录，按 [持久化实现](scripts/account-checkpoints.mjs) 管理。未发送草稿、阅读位置、供应商原始回包和查询记录不作为账号同步资料；精确当前位置仅用于当前页面内存中的查询。[同步字段](public/demo/workspace-documents.js)
 
-将需要的供应商变量和签名密钥设在**原站的服务端环境**。构建 `npm run build` 会生成 `dist/server/index.js`。从目标版本向原 Sites 项目发布源码和构建物时，托管平台会应用数据库迁移并保留原网址。GitHub 合并和站点发布是两步。
+## 安装与离线使用
 
-## 验证记录
+从“更多 → 安装或添加快捷方式”查看当前设备的方式。浏览器支持原生提示时直接进入安装；取消后仍可使用网页，失败时可按手动说明继续，不会把点击按钮当作已经安装成功。
 
-在完成上面的依赖安装后，可用以下命令运行自动化测试、类型检查和生产构建。单元测试使用受控输入，复验真实问答、地图或天气需要配置相应服务。
+- **Android：** Chrome / Edge 的浏览器菜单中选择安装应用或添加到主屏幕；其他浏览器可能只提供快捷方式。
+- **iPhone / iPad：** 分享菜单中添加到主屏幕。新系统上其他支持的浏览器也可操作，没有该项时再用 Safari 打开同一网址。
+- **Windows / Mac / Linux 的 Chrome / Edge：** 使用地址栏安装图标或浏览器的安装应用菜单。
+- **Mac Safari：** 支持的版本可在“文件”中添加到程序坞；没有安装功能时可先收藏网址。
+
+不同浏览器的菜单和安装能力不同，说明页可切换查看其他设备。内嵌页面需先打开独立页面；普通 HTTP 局域网地址可能不能安装完整应用，本机 localhost 属于开发例外。安装入口不会跨网站迁移账号或数据。[MDN 安装指导](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing) · [Chrome 官方安装说明](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DDesktop)
+
+Service worker 缓存网页外壳。离线时可继续查看和编辑已经保存在当前设备的行程、记账；AI、实时地图、路线、来源读取和天气需要联网。没有缓存过的页面或资料不能保证离线可用。
+
+## 验证与开发
 
 ```sh
 npm test
@@ -145,26 +129,15 @@ npx --no-install tsc --noEmit --incremental false
 npm run build
 ```
 
-| 范围 | 已保存的证据 |
-| --- | --- |
-| 魔搭公开邮箱站 | 在普通网络接口、浏览器关闭代理的环境下，从公开分享页实测注册、第二会话登录、广州行程读回与账目自动同步。真实请求覆盖高德、和风、飞猪、美团和 DeepSeek。此版本本地回归 632/632。[线上验收与注册截图](docs/verification/modelscope-release-2026-12-01/README.md) |
-| 独立邮箱版 | 本地通过 631 项自动化测试。真实 Chrome 的两个独立会话通过 10 项操作检查，包含从嵌入页打开登录、双向同步、离线补传、旧游客数据导入和换号隔离。另用两个相继启动的服务进程验证 HTTPS 代理后的会话与行程恢复。[邮箱注册页面](docs/verification/email-login-2026-12-01/email-registration.png) · [浏览器结果](docs/verification/email-login-2026-12-01/browser-results.json) |
-| 独立站容器 | GitHub 的 Linux 环境实测从仓库构建 Docker 镜像。第一个容器通过邮箱注册并保存广州行程，第二个全新容器挂载同一份持久化目录后，使用原邮箱登录并读回该行程。[Linux 构建与容器替换验收](https://github.com/hqiang335/4435-travel-assistant/actions/runs/46612752812/job/142521891391) |
-| 账号与同步 | 本地 SQLite 服务使用新账号和独立浏览器测了两轮，每轮 9 项均通过。桌面原有 28.50 元，同账号的手机视口新增 18 元后，桌面自动变为 46.50 元。另核对了 08:30 行程、对话、偏好、离线补传和换账号隔离。[桌面读回截图](docs/verification/account-sync-2026-12-01/desktop-autosync.png) · [完整结果](docs/verification/account-sync-2026-12-01/browser-results.json) · [复跑命令](docs/verification/account-sync-2026-12-01/README.md) |
-| 原站发布验收 | Sites v29 在原网址显示「使用 ChatGPT 登录」，会话接口读到线上 D1 已就绪，游客访问个人工作区时收到登录提示。和风实际返回了 12 月 2 日广州番禺的 24 个小时预报。线上同账号两台已登录设备的写入与读回仍待真实会话核验。[原站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) · [发布 PR #51](https://github.com/hqiang335/4435-travel-assistant/pull/51) |
-| 攻略、选店、行程操作的真实问答 | LangGraph 课堂快照在成都、广州、苏州共 17 题，最后两轮串行各 17/17。较早的并发轮有 2 题超时，供应商补查也曾只核实 1 家店。[逐轮结果和失败记录](docs/verification/langgraph-runtime-2026-12-01/README.md#验收结果) |
-| 改程接受、刷新与撤回 | 在真实 Chrome 中接受了长辈改程与 08:30 出发。刷新后查看地图、列表和版本，撤回恢复原安排。报告区分了真实供应商调用、固定回包以及手机视口测试。[浏览器读回](docs/verification/langgraph-runtime-2026-12-01/browser.json) · [同题迁移对照](docs/verification/langgraph-runtime-2026-12-01/README.md#同题比较与耗时) |
-| 逐小时天气、导航和实付分摊 | 保存了广州两区的天气交互、成都的高德查询，以及定位、地图配额耗尽、预算与分摊用例。[区域天气](docs/verification/region-weather-2026-12-01/checks.json) · [地图与费用验收](docs/verification/trip-field-tools-2026-12-01/README.md) |
-| Worker 与数据库 | 本地运行生产 Worker 并应用 D1 表迁移，实测两个账号各自读写、拒绝过期版本、删除记录和未变更时的轮询。[D1 复验脚本](scripts/verify-account-d1.mjs) |
-| 完整回归 | 最终整合版在本地通过 **626/626** 项自动化测试，跳过 0 项，TypeScript 检查通过。加入账号前的 LangGraph 课堂快照为 610/610。[快照对照](docs/verification/langgraph-runtime-2026-12-01/checks.json) · [GitHub Actions](https://github.com/hqiang335/4435-travel-assistant/actions/workflows/ci.yml) |
+当前完整回归 **707 项：705 通过、2 项可选检查跳过**。单元与契约测试不等于真实供应商任务成功率。界面、账号和安装测试分别记录了真实浏览器、生成样本、模拟平台状态及未进行的实机安装；详见 [本轮工作台验收](docs/verification/workspace-controls-2026-12-02/README.md)。
 
-票价、余票、营业时间和演出排期都依赖指定日期的来源。查不到对应依据时，助手会保留待确认项。具体订票、下单和支付在供应商渠道完成。定位或查路受限时，仍可查看已经保存的安排。
+相关真实问答与保存证据仍保留：
 
-### 开发与版本
+- [讨论草案、预览、已保存状态及杭州留出](docs/verification/browser-stability-2026-12-02/README.md)
+- [个人预算、分摊、超支接受、刷新与撤销](docs/verification/personal-budget-2026-12-02/README.md)
+- [账号同步、离线补传及分区](docs/verification/account-sync-2026-12-01/README.md)
+- [供应商研究与场所攻略](docs/verification/guide-authorship-2026-11-30/README.md)
 
-| 入口 | 内容 |
-| --- | --- |
-| [旅行界面](public/demo/) · [后端入口](worker/index.ts) · [共享业务代码](lib/) | 工作台用浏览器 JavaScript 实现，由 React / Vinext 应用托管。Node 本地预览和线上 Worker 复用同一套业务处理函数。 |
-| [项目状态与版本索引](docs/PROJECT_STATUS.md) · [OpenSpec](openspec/README.md) · [开发约定](AGENTS.md) | 功能规格、版本边界和如何验收一次改动。 |
-| [最终整合分支](https://github.com/hqiang335/4435-travel-assistant/tree/release/2026-12-01-final) · [最终版标签](https://github.com/hqiang335/4435-travel-assistant/tree/manxing-final-2026-12-01) | `manxing-final-2026-12-01` 标识 GitHub 交付版本，v29 是原网址的 Sites 发布版本号。 |
-| [原版 4176 标签](https://github.com/hqiang335/4435-travel-assistant/tree/manxing-4176-2026-12-01) · [4196 课堂快照](https://github.com/hqiang335/4435-travel-assistant/tree/snapshot/2026-12-01-langgraph-4196) | 4176 保留迁移前的 Agent，4196 快照保留 LangChain / LangGraph 迁移后的浏览器存储版。端口号是当时的本机演示标识。 |
+GitHub CI 在 PR 和 main 推送时运行测试、构建、本地 D1 以及独立容器重建后的账号恢复检查。[CI 配置](.github/workflows/ci.yml) 不包含魔搭或 Sites 部署步骤。合并代码与发布网站是两步，本轮不执行生产部署。
+
+[开发约定](AGENTS.md) · [OpenSpec](openspec/README.md) · [运行模块](lib/) · [浏览器模块](public/demo/) · [历史版本与验证](docs/PROJECT_STATUS.md)

@@ -271,6 +271,41 @@ body.modal-open .assistant-bubble {display:none;}
 .dialog-body > p + p { margin-top: 12px; }
 .form-feedback { color: var(--accent); font-size: 13px; margin-top: 12px; line-height: 1.6; }
 .form-feedback:empty { display: none; }
+.workspace-tools {display:grid;}
+.workspace-tool {display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 0;text-align:left;color:var(--ink);border:0;background:transparent;}
+.workspace-tool + .workspace-tool {border-top:1px solid var(--line);}
+.workspace-tool > .icon {flex:none;width:22px;height:22px;color:var(--primary);}
+.workspace-tool > .icon:last-child {margin-left:auto;width:16px;height:16px;}
+.workspace-tool > span {min-width:0;}
+.workspace-tool strong {display:block;font-size:15px;font-weight:650;}
+.workspace-tool small {display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.55;}
+.workspace-tool:hover {color:var(--primary);background:var(--soft);}
+.workspace-help section {margin-bottom:24px;}
+.workspace-help h3 {font-size:17px;margin:0 0 18px;}
+.help-steps {padding-left:22px;margin:0 0 20px;}
+.help-steps li {padding-left:5px;margin-bottom:18px;}
+.help-steps p {margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.75;}
+.workspace-help > details,.install-guide > details {padding-block:15px;border-top:1px solid var(--line);}
+.workspace-help summary,.install-guide summary {cursor:pointer;font-weight:600;line-height:1.6;}
+.help-detail {padding-top:8px;font-size:13px;line-height:1.8;color:var(--muted);}
+.help-detail p {margin:10px 0 14px;}
+.install-guide p {font-size:14px;line-height:1.8;}
+.account-panel [hidden] {display:none!important;}
+.signed-in-account {gap:0;}
+.account-identity {padding-bottom:18px;border-bottom:1px solid var(--line);}
+.account-sync {padding:22px 0;}
+.account-panel h3 {font-size:15px;margin:0 0 8px;}
+.account-panel .account-sync p,.account-panel .account-conflict p,.account-panel .account-import p {font-size:13px;line-height:1.75;color:var(--muted);}
+.account-sync > button {margin-top:14px;}
+.account-conflict {padding:0 0 22px;}
+.account-conflict p + p {margin-top:8px;}
+.account-conflict button {margin-top:14px;}
+.account-import {padding:18px 0;border-top:1px solid var(--line);}
+.account-import summary {cursor:pointer;font-size:14px;font-weight:600;}
+.account-panel .account-import p {margin-top:12px;}
+.account-import button {margin-top:14px;}
+.account-import-result:empty {display:none;}
+.account-signout {padding-top:12px;border-top:1px solid var(--line);}
 #modal[data-panel="more"] .form-feedback { color: var(--muted); }
 .field { font-size: 13px; }
 .edit-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

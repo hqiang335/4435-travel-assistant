@@ -4,6 +4,20 @@ import {isModelScopeApp} from './studio-hosting.js';
 const identityKey = 'manxing-last-account-v1';
 const empty = {mode: 'unavailable', user: null};
 
+export function accountSyncView(status = {}) {
+  const states = {
+    synced:['已同步','行程、已发送的对话和保存的偏好已同步。另一台设备需打开同一网址，登录同一账号。'],
+    syncing:['正在同步','本机更改已保存，正在与账号交换最新资料。'],
+    pending:['等待同步','本机更改已保存，连接可用时会继续同步。'],
+    offline:['暂时离线','这台设备的修改已保留。恢复网络后会自动补传。'],
+    error:['同步未完成',status.message || '资料仍保留在这台设备，可重新同步。'],
+    conflict:['有多端修改需要核对',status.message || '两台设备同时修改了资料，已保留副本。'],
+    'signed-out':['登录已过期','这台设备的资料仍保留。重新登录后可继续同步。'],
+  };
+  const [title, detail] = states[status.state] || ['等待连接',status.message || '连接账号服务后可继续同步。'];
+  return {title,detail,conflict:status.state==='conflict',retry:['error','pending'].includes(status.state),relogin:status.state==='signed-out'};
+}
+
 function remember(session) {
   try {
     if (session.user) localStorage.setItem(identityKey, JSON.stringify({mode: session.mode, user: session.user}));
@@ -52,14 +66,19 @@ export function accountControls(session, workspace, {modal, toast}) {
   const statusText = () => session.disconnected && !workspace.status?.message ? '等待联网' : workspace.status?.message || '正在同步';
   const button = '<button type="button" class="account-entry" data-account-open></button>';
   function update() {
+    const view = accountSyncView(workspace.status);
     for (const el of document.querySelectorAll('[data-account-open]')) {
       el.textContent = visitor ? '登录' : '我的账号';
       el.title = visitor ? '登录并同步行程' : statusText();
       el.setAttribute('aria-label', visitor ? '登录账号' : '我的账号，' + statusText());
       el.dataset.sync = visitor ? 'guest' : workspace.status?.state || 'pending';
     }
-    for (const el of document.querySelectorAll('[data-account-status]')) el.textContent = statusText();
-    for (const el of document.querySelectorAll('[data-account-ack]')) el.hidden = workspace.status?.state !== 'conflict';
+    for (const el of document.querySelectorAll('[data-account-status]')) el.textContent = view.title;
+    for (const el of document.querySelectorAll('[data-account-detail]')) el.textContent = view.detail;
+    for (const el of document.querySelectorAll('[data-account-conflict]')) el.hidden = !view.conflict;
+    for (const el of document.querySelectorAll('[data-account-ack]')) el.hidden = !view.conflict;
+    for (const el of document.querySelectorAll('[data-account-sync]')) {el.hidden = !view.retry; el.disabled = el.getAttribute('aria-busy')==='true';}
+    for (const el of document.querySelectorAll('[data-account-relogin]')) el.hidden = !view.relogin;
     const dot = document.querySelector('.save-dot');
     if (!visitor && dot && !dot.classList.contains('failed')) dot.title = statusText();
   }
@@ -67,7 +86,11 @@ export function accountControls(session, workspace, {modal, toast}) {
     if (!visitor) {
       const logout = session.mode === 'sites' ? '<a class="text-btn" target="_top" data-account-logout href="/signout-with-chatgpt?return_to=%2F">退出登录</a>'
         : '<button type="button" class="text-btn" data-account-logout>退出登录</button>';
-      modal('我的账号', '<div class="account-panel"><strong class="account-name">' + esc(session.user.name) + '</strong><p class="account-status" data-account-status role="status"></p><button type="button" class="text-btn" data-account-ack hidden>已查看副本</button><div class="account-actions"><button type="button" class="secondary" data-account-import>带入本机游客数据</button>' + logout + '</div><p class="small muted">带入本机游客的行程、对话和偏好。游客原件会保留。</p></div>');
+      modal('我的账号', '<div class="account-panel signed-in-account"><div class="account-identity"><strong class="account-name">' + esc(session.user.name) + '</strong></div>' +
+        '<section class="account-sync" aria-labelledby="account-sync-title"><h3 id="account-sync-title" class="account-status" data-account-status role="status"></h3><p data-account-detail></p><button type="button" class="secondary" data-account-sync hidden>重新同步</button><button type="button" class="secondary" data-account-retry data-account-relogin hidden>重新登录</button></section>' +
+        '<section class="account-conflict" data-account-conflict hidden><h3>保留的副本在哪里？</h3><p>云端版本和这台设备的修改都已保留。行程副本在顶部旅行列表，对话副本在助手的“历史”里，名称带“本机修改副本”。</p><p>核对后可以关闭此提醒，不会删除任何副本。</p><button type="button" class="secondary" data-account-ack hidden>关闭同步提醒</button></section>' +
+        '<details class="account-import"><summary>带入游客资料</summary><p>如果你在这台浏览器未登录时已经做过行程，可把这些行程、对话和偏好带入当前账号。只检查当前网址，游客原件会保留，已带入的相同资料不会重复创建。</p><button type="button" class="secondary" data-account-import>检查并带入</button><p class="account-import-result" data-account-import-result role="status"></p></details>' +
+        '<div class="account-signout">'+logout+'</div></div>');
       update();
       return;
     }
@@ -123,7 +146,7 @@ export function accountControls(session, workspace, {modal, toast}) {
     } catch (error) { feedback(error.message); submit.disabled = false; }
   });
   document.addEventListener('click', async e => {
-    const el = e.target.closest('[data-account-open],[data-account-mode],[data-account-import],[data-account-logout],[data-account-retry],[data-account-ack]');
+    const el = e.target.closest('[data-account-open],[data-account-mode],[data-account-import],[data-account-logout],[data-account-retry],[data-account-ack],[data-account-sync]');
     if (!el) return;
     if (el.hasAttribute('data-account-open')) { show(); return; }
     if (el.dataset.accountMode) { show(el.dataset.accountMode); return; }
@@ -132,20 +155,26 @@ export function accountControls(session, workspace, {modal, toast}) {
     if (el.getAttribute('aria-busy')==='true') return;
     el.setAttribute('aria-busy','true');
     try {
+      if (el.hasAttribute('data-account-sync')) {
+        el.disabled = true; await workspace.sync(); update(); return;
+      }
       if (el.hasAttribute('data-account-ack')) {
         await workspace.acknowledgeConflicts(); update(); return;
       }
       if (el.hasAttribute('data-account-import')) {
         const result = await workspace.importGuest();
-        if (result?.ok === false) throw Error(result.message);
-        toast(result.count ? '已带入 ' + result.count + ' 份游客资料' : '游客资料已经带入，暂无新内容'); update(); return;
+        const message = (result.count ? '已带入 ' + result.count + ' 份游客资料。' : '暂无新的游客资料可带入。') +
+          (result?.ok === false ? '资料已保留在本机，恢复连接后继续同步。' : '');
+        const note = document.querySelector('#modal[open] [data-account-import-result]');
+        if (note) note.textContent = message; else toast(message);
+        update(); return;
       }
       await workspace.sync(); // Pending data stays in its owner's local partition even if this final attempt fails.
       if (session.mode === 'sites') { window.top.location.href = el.href; return; }
       await post('logout',{});
       remember(empty); location.reload();
     } catch (error) { feedback(error.message || '连接失败，请重试'); }
-    finally { el.removeAttribute('aria-busy'); }
+    finally { el.removeAttribute('aria-busy'); if(el.hasAttribute('data-account-sync'))update(); }
   });
   return {button, update, show};
 }
