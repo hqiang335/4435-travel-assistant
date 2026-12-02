@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph Browser["浏览器工作台"]
+    UI["今日 · 地图 · 地点 · 费用 · 旅行助手"]
+    Local["TripStore 与历史 · IndexedDB 对话和偏好"]
+    Sync["账号分区 · 自动同步 · 冲突副本"]
+    UI <-->|"本机读取与保存"| Local
+    Local <--> Sync
+  end
+  UI -->|"HTTP / NDJSON"| API["共享业务处理函数 · lib"]
+  Node["本地 / 独立 Node HTTP · preview-local.mjs"] --> API
+  Worker["React / Vinext + Cloudflare Worker"] --> API
+  API --> Main["主模型协调与 LangGraph 工具循环"]
+  Main -->|"模型调用"| LLM["DeepSeek / Qwen 模型 API"]
+  Main --> Tools["攻略 · 草案 · 推荐 · 路线 · 改程检查"]
+  Tools --> External["高德 · 美团 · 飞猪桥接 · 和风 · 网页来源"]
+  Sync -->|"账号工作区 API"| Accounts["认证与同步存储适配"]
+  Accounts --> SQLite["Node：SQLite · 可选私有持久化副本"]
+  Accounts --> D1["Sites：ChatGPT 登录与 D1 适配"]

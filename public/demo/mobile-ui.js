@@ -8,6 +8,7 @@ import {transportLabel} from './leg-transport.js';
 
 import {dayShelves,placeGap} from './day-shelves-ui.js';
 import {stopRole,visitShelf} from './day-shortlists.js';
+import {personalBudget} from './budget.js';
 
 import {esc,button,icon} from './ui-controls.js';
 export {esc,button,icon};
@@ -77,7 +78,7 @@ export function cardHTML(a, i, ctx, compact = false) {
         ${button('detail', `${p.name}详情`, icon('chevron'), 'icon-btn', a.id)}
       </div>
       <div class="stop-time">${timeButton(a, ctx)}${commitmentButton(a,ctx)}${a.done ? '<span class="tag neutral">已完成</span>' : a.locked ? '<span class="tag locked">固定安排'+(a.arrival_buffer?' · 提前 '+a.arrival_buffer+' 分钟到':'')+'</span>' : a.day_pinned?'<span class="tag locked">固定日期</span>':a.planned_start !== undefined ? '<span class="tag neutral">已设时间</span>' : ''}${compact ? '' : expenseBadge(a, ctx)}${remove}</div>
-      ${(a.breaks||[]).map(slot=>'<div class="meal-break">'+icon(slot.meal==='rest'?'clock':'meal')+'<span>'+esc(mealBreakLabel(slot,time))+'</span></div>').join('')}
+      ${(a.breaks||[]).filter(slot=>slot.meal==='rest').map(slot=>'<div class="meal-break">'+icon('clock')+'<span>'+esc(mealBreakLabel(slot,time))+'</span></div>').join('')}
       ${a.locked&&(a.conflict||a.uncertain)?'<small class="booking-conflict">'+(a.conflict?'按当前路线赶不上，预计 '+time(a.arrival)+' 到，须在 '+time(a.fixed-(a.arrival_buffer||0))+' 前到。':'到达时间待核对，已保留预约时段。')+'</small>':''}
       ${expanded ? `<div class="stop-actions">
         ${editable && !a.visit_kind ? button('extend', '调整后续安排', icon('plus') + ' 调整后续', 'primary stop-extend', a.id) :
@@ -87,6 +88,12 @@ export function cardHTML(a, i, ctx, compact = false) {
       </div>` : ''}
     </div>
   </article>`;
+}
+export function reservedMealCards(activity,ctx){
+  return (activity.breaks||[]).filter(slot=>Object.hasOwn(mealNames,slot.meal)).map(slot=>{
+    const editable=!ctx.readonly&&!activity.done&&!activity.locked&&activity.planned_start==null;
+    return `<article class="reserved-meal-card" data-reserved-meal="${slot.meal}" data-meal-host="${esc(activity.id)}"><span class="reserved-meal-symbol" aria-hidden="true">${icon('meal')}</span><div><strong>${mealNames[slot.meal]}空档</strong><span>${esc(slot.start==null?'时间待定':time(slot.start)+'–'+time(slot.end))} · ${slot.minutes} 分钟</span><small>餐馆待定${slot.budget_per_person?' · 每人 ≤ ¥'+slot.budget_per_person:''}</small></div>${editable?button('edit-meal','调整'+mealNames[slot.meal]+'空档',icon('edit'),'icon-btn',activity.id,'data-meal="'+slot.meal+'"'):''}</article>`;
+  }).join('');
 }
 const transportOptions = [
   ['auto', '自动选择', 'sparkle'],
@@ -132,7 +139,7 @@ function timeline(ctx, compact = false) {
     if (group.length > 2) for (const child of group.slice(1)) if (movableUnit([child])) movable.add(child.id);
   }
   const view = { ...ctx, labels: activityLabels(ctx.rows.filter(a=>!a.hotel_boundary)), movable };
-  const rowHTML = activity => transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact);
+  const rowHTML = activity => transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact)+reservedMealCards(activity,view);
   return `<div class="timeline" data-scroll="timeline">${groups.map(([parent, ...children]) => {
     if(parent.hotel_boundary){
       const leaving=parent.hotel_boundary==='departure', label=leaving?'从昨晚的酒店出发':'回到今晚的酒店';
@@ -269,7 +276,7 @@ export function placeExpenseRows(records, readonly = false) {
 }
 function budgetProgress(spent, budget) {
   const remaining = budget - spent;
-  const status = remaining > 0 ? '剩余 ' + money(remaining) : remaining < 0 ? '超出 ' + money(-remaining) : '预算已用完';
+  const status = remaining > 0 ? '剩余 ' + money(remaining) : remaining < 0 ? '超支 ' + money(-remaining) : '预算已用完';
   if (!budget) return `<p>个人预算为 ¥0${spent ? ' · ' + status : ''}</p>`;
   const percent = spent / budget * 100;
   const width = Math.min(percent, 100);
@@ -288,11 +295,14 @@ function costPage(ctx) {
   });
   const priorSpent = prior.reduce((sum, r) => sum + r.mine, 0);
   const spent = priorSpent + records.reduce((sum, r) => sum + (r.mine ?? 0), 0);
-  const budget = Math.round(state.budget * 100);
+  const budget = personalBudget(state);
+  const cap = budget.status === 'confirmed' ? Math.round(budget.amount * 100) : null;
+  const budgetNote = budget.status === 'unset' ? '预算未设置' : '旧预算 ¥'+formatYuan(budget.amount)+' · 待确认';
+  const budgetAction = readonly ? '' : button('budget', budget.status==='unset'?'设置个人预算':'确认个人预算', budget.status==='unset'?'设置预算':'确认预算', 'budget-edit');
   const unassigned = records.filter(r => r.mine === null).length;
   const c = costs(state), expected = c.estimated + c.transport;
-  return `<section class="cost-page" data-scroll="main"><div class="page-heading"><h1>旅行费用</h1>${!readonly ? button('budget', '编辑每人预算', icon('edit'), 'icon-btn') : ''}</div>
-    <article class="budget-hero paid-summary"><span>我的实付 · 个人预算</span><strong><span class="personal-spent">${money(spent)}</span><small> / ${money(budget)}</small></strong>${budgetProgress(spent, budget)}</article>
+  return `<section class="cost-page" data-scroll="main"><div class="page-heading"><h1>旅行费用</h1>${!readonly ? button('budget', '编辑旅行预算', icon('edit'), 'icon-btn') : ''}</div>
+    <article class="budget-hero paid-summary" data-budget-status="${budget.status}"><span>我的实付${cap===null?'':' · 整趟个人预算'}</span><strong><span class="personal-spent">${money(spent)}</span>${cap===null?'':'<small> / '+money(cap)+'</small>'}</strong>${cap===null?'<div class="budget-setup"><p>'+budgetNote+'</p>'+budgetAction+'</div>':budgetProgress(spent, cap)}</article>
     ${state.meal_budget_per_person!=null?'<p class="meal-budget-note">餐饮参考上限 · 每人每餐 ¥'+formatYuan(state.meal_budget_per_person)+'</p>':''}
     <div class="section-heading"><h2>实付记录</h2>${readonly ? '' : button('expense', '记一笔支出', icon('plus') + ' 记一笔', 'text-btn')}</div>
     ${unassigned ? `<p class="small muted">${unassigned} 笔旧记录的个人份额待确认，暂未计入。</p>` : ''}
@@ -305,7 +315,7 @@ function costPage(ctx) {
     })).join('')}</details>` : ''}
     <div class="estimate-panel"><div><span>已知预计 / 人</span><strong>${expected || !c.unknown ? '¥' + formatYuan(expected) : '待核验'}</strong></div><p>${c.unknown ? `另有 ${c.unknown} 项费用待核验` : '当前未发现缺失金额'}${state.route_source === 'fixture' ? ' · 成都示例估算' : ''}</p></div>
     ${c.transportItems.length?'<details class="estimate-panel"><summary>交通参考估算 / 人 · ¥'+formatYuan(c.transport)+'</summary><ul>'+c.transportItems.map(item=>'<li><span>'+esc(item.label)+' · '+esc(item.mode)+'</span><strong>¥'+formatYuan(item.amount)+'</strong></li>').join('')+'</ul></details>':''}
-    <p class="notice">预算进度按我的实付份额计算。预计费用单独用于行程规划。</p></section>`;
+    <p class="notice">实付合计为已记账支出中我的份额。预算覆盖整趟旅行；预计费用单独用于行程规划，超预算仍可保存行程。</p></section>`;
 }
 function mapPage(ctx) {
   const a = ctx.rows.find(x=>x.id===ctx.selected), p = a && ctx.place(a.place);

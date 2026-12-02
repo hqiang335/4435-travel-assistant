@@ -271,6 +271,41 @@ body.modal-open .assistant-bubble {display:none;}
 .dialog-body > p + p { margin-top: 12px; }
 .form-feedback { color: var(--accent); font-size: 13px; margin-top: 12px; line-height: 1.6; }
 .form-feedback:empty { display: none; }
+.workspace-tools {display:grid;}
+.workspace-tool {display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 0;text-align:left;color:var(--ink);border:0;background:transparent;}
+.workspace-tool + .workspace-tool {border-top:1px solid var(--line);}
+.workspace-tool > .icon {flex:none;width:22px;height:22px;color:var(--primary);}
+.workspace-tool > .icon:last-child {margin-left:auto;width:16px;height:16px;}
+.workspace-tool > span {min-width:0;}
+.workspace-tool strong {display:block;font-size:15px;font-weight:650;}
+.workspace-tool small {display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.55;}
+.workspace-tool:hover {color:var(--primary);background:var(--soft);}
+.workspace-help section {margin-bottom:24px;}
+.workspace-help h3 {font-size:17px;margin:0 0 18px;}
+.help-steps {padding-left:22px;margin:0 0 20px;}
+.help-steps li {padding-left:5px;margin-bottom:18px;}
+.help-steps p {margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.75;}
+.workspace-help > details,.install-guide > details {padding-block:15px;border-top:1px solid var(--line);}
+.workspace-help summary,.install-guide summary {cursor:pointer;font-weight:600;line-height:1.6;}
+.help-detail {padding-top:8px;font-size:13px;line-height:1.8;color:var(--muted);}
+.help-detail p {margin:10px 0 14px;}
+.install-guide p {font-size:14px;line-height:1.8;}
+.account-panel [hidden] {display:none!important;}
+.signed-in-account {gap:0;}
+.account-identity {padding-bottom:18px;border-bottom:1px solid var(--line);}
+.account-sync {padding:22px 0;}
+.account-panel h3 {font-size:15px;margin:0 0 8px;}
+.account-panel .account-sync p,.account-panel .account-conflict p,.account-panel .account-import p {font-size:13px;line-height:1.75;color:var(--muted);}
+.account-sync > button {margin-top:14px;}
+.account-conflict {padding:0 0 22px;}
+.account-conflict p + p {margin-top:8px;}
+.account-conflict button {margin-top:14px;}
+.account-import {padding:18px 0;border-top:1px solid var(--line);}
+.account-import summary {cursor:pointer;font-size:14px;font-weight:600;}
+.account-panel .account-import p {margin-top:12px;}
+.account-import button {margin-top:14px;}
+.account-import-result:empty {display:none;}
+.account-signout {padding-top:12px;border-top:1px solid var(--line);}
 #modal[data-panel="more"] .form-feedback { color: var(--muted); }
 .field { font-size: 13px; }
 .edit-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -452,6 +487,10 @@ body.modal-open .assistant-bubble {display:none;}
 .paid-summary .budget-track { height: 7px; }
 .paid-summary .over-budget > span { background: #f8b499; }
 .paid-summary p { font-size: 12px; opacity: .95; }
+.budget-setup { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 16px; }
+.budget-setup p { margin:0; }
+.budget-edit { min-height:44px; padding:8px 0; color:inherit; background:transparent; border:0; text-decoration:underline; text-underline-offset:4px; font-size:13px; }
+.budget-edit:hover { text-decoration-thickness:2px; }
 .estimate-panel { margin: 12px 0 20px; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--surface); font-size: 12px; color: var(--muted); }
 .estimate-panel strong { display: block; margin-top: 4px; color: var(--ink); font-size: 17px; }
 .estimate-panel p { margin-top: 5px; line-height: 1.5; }
@@ -772,6 +811,25 @@ body :focus-visible {outline:2px solid #407759;outline-offset:3px;}
 .meal-break { display:flex; align-items:center; gap:.4rem; margin:.45rem 0 .1rem; font-size:.8rem; color:var(--ink,#244b3c); }
 .meal-break svg { width:1rem; height:1rem; }
 .proposal-stops .proposal-meal-break { margin-top:.25rem; font-weight:600; }
+.reserved-meal-card {display:flex;align-items:center;gap:12px;margin:8px 0 12px 44px;padding:14px 16px;border:1px solid #dcc7b5;border-left:3px solid #a85b37;border-radius:12px;background:#fffaf2;color:var(--ink);}
+.reserved-meal-card>div {flex:1;min-width:0;display:grid;gap:4px;}
+.reserved-meal-card strong {font-size:15px;}
+.reserved-meal-card span:not(.reserved-meal-symbol) {font-size:13px;}
+.reserved-meal-card small {font-size:12px;color:var(--muted);}
+.reserved-meal-symbol {color:#a85b37;display:flex;}
+.reserved-meal-symbol svg {width:24px;height:24px;}
+.reserved-meal-card .icon-btn {min-width:44px;min-height:44px;flex:none;}
+.proposal-stops .proposal-reserved-meal {background:#fffaf2;border-left:2px solid #a85b37;margin:8px 0;padding:10px 10px 10px 34px;color:var(--ink);}
+.proposal-reserved-meal .proposal-stop-label {color:#a85b37;}
+.preference-categories {margin:0 0 14px;padding:0;border:0;min-width:0;}
+.preference-categories legend {font-size:13px;color:var(--muted);margin-bottom:8px;}
+.preference-category-tabs,.preference-quick-options {display:flex;gap:6px;flex-wrap:wrap;}
+.preference-categories button {min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);}
+.preference-category-tabs button[aria-pressed=true] {background:var(--primary-soft);border-color:var(--primary);}
+.preference-quick-options {margin-top:8px;}
+.preference-quick-options button {font-size:13px;border-style:dashed;}
+.reserved-meal-feedback {color:#94472c;}
+@media(max-width:600px){.reserved-meal-card{margin-left:32px;padding:12px;gap:8px;}}
 
 .location-panel [hidden] {display:none!important;}
 .location-panel .navigation-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}

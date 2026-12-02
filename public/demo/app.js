@@ -16,7 +16,10 @@ import {timetableKey} from './accepted-timetable.js';
 import { mobileNavigation } from './navigation.js';
 import { shellHTML, icon, button, routeHint, placeExpenseRows, placeIdentity, placePhoto } from './mobile-ui.js';
 import { newId } from './id.js';
-import { dateRange, rescheduleTrip, tripEndDate } from './trip.js';
+import { dateRange, rescheduleTrip, tripEndDate, sharedTripSnapshot } from './trip.js';
+import {personalBudget, updateBudgets} from './budget.js';
+import {moreMenuHTML, workspaceHelpHTML} from './workspace-help.js';
+import {createAppInstaller, installationGuideHTML} from './app-install.js';
 import {createDayShelves} from './day-shelves-controller.js';
 import {dailyCandidates,placeShelf,shelfNames,stopRole} from './day-shortlists.js';
 import {installShelfDrag} from './shelf-drag.js';
@@ -28,6 +31,7 @@ import { updateThread, conversationIndex, readConversation, migrateOldThreads, d
 import {historyListHTML, showConversationPreview} from './chat-history.js';
 import { assertCurrentProposal } from './conversation-proposal.js';
 import {openPreferenceEditor} from './preference-editor.js';
+import {openReservedMealEditor} from './reserved-meal-editor.js';
 import {findParentActivity,insertActivity,hierarchyErrors,arrangeGroups,sortUnits,reorderActivity,moveGroupToDay,canChangeDay} from './trip-groups.js';
 import { placeContentHTML, mountPlaceAssistant, closePlaceChat, resumePlaceChat, enrichSelectedCard } from './place-details.js';
 let routeStatus = '', routeRevision = '', routeController = null, checkingChange = false, proposalSequence = 0;
@@ -47,10 +51,14 @@ let entryMode = null, conversionDraft = null, modalTransition = 0;
 let shelves=null, shelfDrag=null;
 let assistantUI = null, itineraryDrag = null, routeRenderDeferred = false;
 
-let state, readonly = false, tab = 'plan', selected = 'a2', day = 1, pending = null, mapFocus = false, storageOK = true, installEvent = null;
+let state, readonly = false, tab = 'plan', selected = 'a2', day = 1, pending = null, mapFocus = false, storageOK = true;
 let historyStatus = { canUndo: false, canRedo: false }, historyQueue = Promise.resolve();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const appInstaller = createAppInstaller({notify:toast,
+    showGuide:(context,error)=>modal('安装或添加快捷方式', installationGuideHTML(context,{url:new URL('/',location.href).href,error}), button('close','关闭安装说明','知道了','primary')),
+    onChange:()=>{if($('#modal')?.open&&$('#modal').dataset.panel==='more')showMore(moreMenuPosition());},
+});
 const accountSession = await loadAccountSession();
 let accountUI, workspaceReady = false;
 const workspace = openWorkspace(accountSession.user?.id || null, {
@@ -67,7 +75,7 @@ watchAccount(accountSession, () => location.reload());
 try {
     const encoded = new URLSearchParams(location.hash.slice(1)).get('plan');
     if (encoded) {
-        state = migrateTrip(JSON.parse(decodeURIComponent(escape(atob(encoded.replace(/ /g, '+'))))));
+        state = sharedTripSnapshot(migrateTrip(JSON.parse(decodeURIComponent(escape(atob(encoded.replace(/ /g, '+')))))));
         readonly = true;
     }
     else {
@@ -621,7 +629,6 @@ async function showProposal(id, minutes = 45, strategy = 'shorten') {
     pending = candidate;
     if (pending.error) { toast(pending.error); return; }
     pending.errors = validate(pending.next, state);
-    if (costs(pending.next).known > state.budget) pending.errors.push('已知费用超过预算');
     const p = pending, activity = state.activities.find(a => a.id === id), before = schedule(state, activity.day), after = schedule(p.next, activity.day);
     const diff = differences(state, p.next, activity.day), changed = diff.filter(d => d.kind !== '保留'), kept = diff.filter(d => d.kind === '保留');
     const oldCost = costs(state), newCost = costs(p.next);
@@ -658,7 +665,7 @@ function performHistory(direction, expectedVersion) {
     return historyQueue;
 }
 function help() {
-    modal('使用说明', `<ol class="small"><li>点顶部行程名称，可以按日期切换、新建或删除行程。</li><li>在「地点」搜索想去的地方，收藏后可排入当天。酒店和餐馆也能先保存为备选。</li><li>点时间可调整停留，点路段可切换交通方式或打开导航。</li></ol><p>今日页的左右箭头能撤销和恢复最近 ${HISTORY_LIMIT} 次行程编辑。游客行程保存在当前浏览器。登录后，行程、私人对话和已保存偏好会自动同步。</p>`);
+    modal('使用帮助', workspaceHelpHTML({city:state.city,historyLimit:HISTORY_LIMIT}));
 }
 async function pickManualLocation(){
     const reopen=!!document.querySelector('.travel-chat:not([inert])');
@@ -674,16 +681,11 @@ function confirmExpenseDeletion(el) {
     const record = kind === 'legacy' ? state.paid[Number(id)] : state.expenses?.find(e => e.id === id);
     if (!record) { toast('这笔记录已不存在'); return; }
     const amount = kind === 'legacy' ? record.amount : record.amount_fen / 100;
-    modal('删除消费记录？', `<p>${esc(record.name || '已付记录')} · 整笔 ¥${amount.toFixed(2)}</p><p>删除后会更新实付合计、分摊和预算进度。可以从“更多”撤回这次删除。</p>`,
+    modal('删除消费记录？', `<p>${esc(record.name || '已付记录')} · 整笔 ¥${amount.toFixed(2)}</p><p>删除后会更新实付合计、分摊和预算进度。可在“今日”标题旁撤销这次删除。</p>`,
       '<button class="secondary" data-action="close">取消</button>' + button('confirm-delete-expense', '确认删除消费记录', '删除这笔消费', 'primary', id, `data-kind="${kind}" data-trip="${esc(state.id)}" data-version="${state.version}"`));
 }
 function share() {
-    const snapshot = { ...state };
-    delete snapshot.expenses;
-    delete snapshot.expense_dates;
-    snapshot.paid=[];
-    snapshot.budget=0;
-    delete snapshot.meal_budget_per_person;
+    const snapshot = sharedTripSnapshot(state);
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(snapshot))));
     const url = location.origin + location.pathname + '#plan=' + encodeURIComponent(encoded);
     modal('分享一份只读快照', `<p>打开链接可查看此刻的行程，复制后可独立编辑。链接仅包含行程安排，实付记账和私人对话仅自己可见。</p><label class="field">快照链接<input readonly id="share-url" value="${esc(url)}"></label>`, '<button class="secondary" data-action="export">下载备份</button><button class="primary" data-action="copy-link">复制链接</button>');
@@ -729,6 +731,12 @@ if(action==='confirm-delete-expense'&&!readonly){
     return;
 }
 if(action.startsWith('shelf-')){await shelves.click(el);return;}
+if(action==='help-go'){
+    close({dismiss:true});
+    if(id==='assistant')await assistantUI?.open();
+    else {tab=id==='cost'?'cost':'places';mapFocus=false;render();}
+    return;
+}
 if(['mobile','tab','day'].includes(action))shelves.cancel(false);
 if (['tab','day','new'].includes(action) && !el.closest('#modal') && $('#modal').open && $('#modal').classList.contains('map-guide')) close({dismiss:true});
 if (document.querySelector('.travel-chat') && ['tab','day','new'].includes(action)) closePlaceChat(); if (readonly && ['batch-add', 'edit-time', 'edit', 'delete', 'add', 'extend', 'new', 'accept', 'budget', 'day-times', 'trip-dates', 'unlock', 'favorite', 'confirm-unlock', 'travel-mode', 'route-choice', 'expense'].includes(action)) {
@@ -736,6 +744,7 @@ if (document.querySelector('.travel-chat') && ['tab','day','new'].includes(actio
     return;
 } if (action === 'day-times') dayTimeForm();
 if (action === 'trip-dates') tripDatesForm();
+if (action === 'edit-meal') openReservedMealEditor({id,meal:el.dataset.meal,getTrip:()=>state,readonly,modal,commit,close,toast,time});
 if (action === 'trip-requirements' || action === 'travel-preferences') await showPreferences(action==='travel-preferences'?'global':'trip');
 if (action === 'clear-day-end') { const field = $('#day-times-form [name="end-' + id + '"]'); if(field) { field.value = ''; field.dataset.midnight = 'false'; } }
 if (action === 'places-filter') { placesFilter = id; render(); }
@@ -863,7 +872,7 @@ if (action === 'edit')
         if (await commit(p.next)) {
             pending = null;
             close();
-            toast('方案已应用，地图与时间线已同步。可在更多中撤回。');
+            toast('方案已应用，地图与时间线已同步。可在“今日”撤销。');
         }
     }
     catch (err) {
@@ -929,7 +938,8 @@ if (action === 'edit')
     modal('排入行程', `<div class="place-confirm">${placeIdentity(p)}</div><form id="add-form" data-id="${esc(id)}"><label class="field">停留时间（分钟）<input type="number" name="duration" min="15" max="1439" step="1" value="${p.duration || 60}" required></label><label class="field">选择日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${day === d.day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><p class="add-placement">${esc(placement(day))}</p></form>`, cancel + '<button class="primary" form="add-form" type="submit">确认排入</button>');
     $('#add-form [name=day]').onchange=ev=>$('#add-form .add-placement').textContent=placement(Number(ev.target.value));
 } if (action === 'budget') {
-    modal('每人预算', `<form id="budget-form"><label class="field">预算上限（元 / 人）<input name="budget" type="number" min="0" max="100000" step="0.01" value="${state.budget}" required></label><label class="field">餐饮人均上限（元 / 餐，选填）<input name="mealBudget" type="number" min="0.01" max="100000" step="0.01" value="${state.meal_budget_per_person??''}"></label><p>为这趟 ${state.days.length} 天的行程设置个人上限。费用页按你实际分摊的支出显示预算进度。</p></form>`, `<button class="primary" form="budget-form" type="submit">保存预算</button>`);
+    const budget = personalBudget(state);
+    modal('旅行预算', `<form id="budget-form">${budget.status==='legacy_unconfirmed'?'<p class="notice">旧预算 ¥'+esc(budget.amount)+' 的设置来源不明，请确认、修改或清空。确认后按已记账支出中你的份额计算，包含记入的交通费用。</p>':''}<label class="field">整趟旅行 · 我的上限（元，选填）<input name="budget" type="number" min="0" max="100000" step="0.01" value="${budget.amount??''}" aria-label="整趟旅行 · 我的上限（元，选填）" aria-describedby="personal-budget-help"><span id="personal-budget-help" class="small muted">覆盖这趟 ${state.days.length} 天的个人实付，不是每天或全体同行人的总额。留空表示未设置，填 0 表示零元上限。</span></label><label class="field">餐饮参考上限（元 / 人 / 餐，选填）<input name="mealBudget" type="number" min="0.01" max="100000" step="0.01" value="${state.meal_budget_per_person??''}" aria-label="餐饮参考上限（元 / 人 / 餐，选填）" aria-describedby="meal-budget-help"><span id="meal-budget-help" class="small muted">单独用于推荐餐馆，不会从整趟上限自动分配。留空时使用偏好中另存的餐标；那里也未设置时不预设金额。</span></label><p class="muted">实付进度按已记账支出中你的份额计算。预计费用另列；超预算会提示，仍可保存行程。</p></form>`, `<button class="primary" form="budget-form" type="submit">${budget.status==='legacy_unconfirmed'?'确认并保存':'保存预算'}</button>`);
 } if (action === 'share')
     share(); if (action === 'copy-link') {
     try {
@@ -1113,10 +1123,9 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     insertActivity(next,a,livePlace(a.place),groupingPlaces(livePlace(a.place)));
     if (await commit(next)) finishPlaceAdd([a]);
 } if (f.id === 'budget-form') {
-    const next = clone(state);
-    next.budget = +form.get('budget');
-    if(form.get('mealBudget'))next.meal_budget_per_person=Number(form.get('mealBudget'));
-    else delete next.meal_budget_per_person;
+    let next;
+    try { next = updateBudgets(state, {budget:form.get('budget'), mealBudget:form.get('mealBudget')}); }
+    catch (error) { toast(error.message); return; }
     if (await commit(next)) {
         close();
         toast('预算已更新。');
@@ -1326,21 +1335,7 @@ function moreMenuPosition() {
 function showMore(previous = null) {
     const d = $('#modal');
     delete d.dataset.panel;
-    modal('更多', `<p class="small muted">${esc(state.city)} · ${state.days.length} 天 · ${readonly ? '只读快照' : storageOK ? (accountSession.user ? esc(workspace.status.message) : '已保存到此浏览器') : '保存失败，请导出备份'}</p>
-    <div class="tools-grid">
-      ${button('travel-preferences', '长期旅游偏好', icon('heart') + ' 长期旅游偏好')}
-      ${button('trips', '我的行程', icon('list') + ' 我的行程', '', '', readonly ? 'disabled' : '')}
-      ${button('new', '新建行程', icon('plus') + ' 新建行程', '', '', readonly ? 'disabled' : '')}
-      ${button('undo', '撤回上次修改', icon('undo') + ' 撤销上一步', '', '', !historyStatus.canUndo || readonly ? 'disabled' : '')}
-      ${button('redo', '重做上次撤销', icon('redo') + ' 重做上一步', '', '', !historyStatus.canRedo || readonly ? 'disabled' : '')}
-      ${button('share', '分享只读快照', icon('arrow') + ' 分享快照')}
-      ${button('export', '导出行程备份', icon('wallet') + ' 导出备份')}
-      ${button('install', '添加到主屏幕', icon('plus') + ' 添加到主屏幕')}
-      ${button('trip-dates', '修改行程日期', icon('calendar') + ' 修改行程日期', '', '', readonly ? 'disabled' : '')}
-      ${button('day-times', '每日时间', icon('clock') + ' 每日时间', '', '', readonly ? 'disabled' : '')}
-      ${button('budget', '行程预算', icon('wallet') + ' 行程预算', '', '', readonly ? 'disabled' : '')}
-      ${button('help', '使用与数据说明', icon('info') + ' 使用说明')}
-    </div>`);
+    modal('更多', moreMenuHTML({installed:appInstaller.installed}));
     d.dataset.panel = 'more';
     if (previous) {
         d.querySelector('.dialog-body').scrollTop = previous.scrollTop;
@@ -1348,12 +1343,7 @@ function showMore(previous = null) {
         (target || d.querySelector('[data-action="close"]')).focus({ preventScroll: true });
     }
 }
-function installApp() { if (installEvent) {
-    installEvent.prompt();
-    installEvent.userChoice.finally(() => { installEvent = null; });
-    return;
-} const ios = /iPhone|iPad|iPod/.test(navigator.userAgent); modal('把慢行放到主屏幕', `<p>${ios ? '在 Safari 中打开此链接，点分享按钮，再选择“添加到主屏幕”。' : '打开浏览器菜单，选择“安装应用”或“添加到主屏幕”。若没有此项，可换用 Chrome 或系统浏览器。'}</p><p>安装后可从桌面图标进入。离线可查看已保存资料，联网后自动同步账号修改。</p>`, `<button class="primary" data-action="close">知道了</button>`); }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
+function installApp() { return appInstaller.open(); }
 window.addEventListener('online', () => { routeRevision = ''; render(); });
 window.addEventListener('offline', render);
 if ('serviceWorker' in navigator) {

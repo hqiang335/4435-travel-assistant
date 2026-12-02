@@ -1,4 +1,5 @@
 import {planningPrompts} from './planning-prompts.js';
+import {schedule} from './core.js';
 import {icon} from './mobile-ui.js';
 import {isDesktop, panelMotion, installDraggableLauncher, installChatResize} from './ui-interactions.js';
 import {newId} from './id.js';
@@ -305,6 +306,7 @@ export function installTravelAssistant(hooks) {
       const basisId=conversation?.draft?.basis_id||(conversation?.pending?.status==='preview'&&conversation.pending.operation!=='local'&&conversation.pending.proposal_id);
       const basis=basisId?(thread.messages.findLast(m=>m.planning_basis?.id===basisId)?.planning_basis||thread.messages.flatMap(m=>m.blocks||[]).find(b=>b.proposal?.id===basisId)?.proposal):undefined;
       const payload={question:q,trip:fresh.trip,day:scope.day||fresh.day,scope,memory,conversation_id:thread.id,conversation_protocol:1,conversation_state:conversation,preview_basis:basis,evidence_session:thread.evidence_session,previous:previous?.task,recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra};
+      payload.current_timetable=fresh.trip.days.flatMap(d=>schedule(fresh.trip,d.day)).map(row=>({activity_id:row.id,day:row.day,start:row.start,end:row.end,departure:row.departure}));
       const result=await requestAssistantWithLocation(payload,{signal:controller.signal,headers:detailHeaders(fresh.trip.city,scope.place_id),onEvent:async event=>{
         if(controller.signal.aborted)return;
         if(event.type==='draft'){

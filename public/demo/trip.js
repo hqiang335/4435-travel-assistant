@@ -5,6 +5,7 @@ import { isExpense } from './expenses.js';
 import {hierarchyErrors} from './trip-groups.js';
 import {placeShelf, shelfNames, validVisitDuration} from './day-shortlists.js';
 import {routeModes} from './leg-transport.js';
+import {personalBudgetScope, validBudgetFields} from './budget.js';
 
 export const clone = value => JSON.parse(JSON.stringify(value));
 const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,96}$/.test(value) && !['__proto__', 'prototype', 'constructor'].includes(value);
@@ -30,7 +31,7 @@ export function createTrip({ city, startDate, endDate, party = 2, title, dayStar
     schema: 2, id: newId(), version: 1,
     city: typeof city === 'string' ? city.trim() : city, timezone: 'Asia/Shanghai', currency: 'CNY',
     title: title || `${city} · ${dates.length}天行程`, party,
-    budget: 600, budget_scope: 'per_person_excluding_intercity', day: 1,
+    budget: null, budget_scope: personalBudgetScope, day: 1,
     days: dates.map((date, i) => ({ day: i + 1, date, start: i === 0 ? firstDayStart : dayStart, end: i === dates.length - 1 ? lastDayEnd : dayEnd })),
     place_refs: {}, favorites: [], activities: [], paid: [], expenses: [],
     route_source: 'amap', date_source: 'user_confirmed',
@@ -92,9 +93,20 @@ export function migrateTrip(input) {
   return trip;
 }
 export function initial(empty = false) { return migrateTrip(legacyInitial(empty)); }
+export function sharedTripSnapshot(trip) {
+  const snapshot = clone(trip);
+  delete snapshot.expenses;
+  delete snapshot.expense_dates;
+  snapshot.paid = [];
+  snapshot.budget = null;
+  snapshot.budget_scope = personalBudgetScope;
+  delete snapshot.budget_source;
+  delete snapshot.meal_budget_per_person;
+  return snapshot;
+}
 export function isTrip(s) {
   if (s?.meal_budget_per_person !== undefined && (!Number.isFinite(s.meal_budget_per_person) || s.meal_budget_per_person <= 0 || s.meal_budget_per_person > 100000)) return false;
-  if (!s || s.schema !== 2 || !identifier(s.id) || !Number.isInteger(s.version) || s.version < 1 || !plainText(s.title) || !plainText(s.city, 30) || s.timezone !== 'Asia/Shanghai' || s.currency !== 'CNY' || !Number.isInteger(s.party) || s.party < 1 || s.party > 20 || !finite(s.budget) || s.budget < 0) return false;
+  if (!s || s.schema !== 2 || !identifier(s.id) || !Number.isInteger(s.version) || s.version < 1 || !plainText(s.title) || !plainText(s.city, 30) || s.timezone !== 'Asia/Shanghai' || s.currency !== 'CNY' || !Number.isInteger(s.party) || s.party < 1 || s.party > 20 || !validBudgetFields(s)) return false;
   if (!Array.isArray(s.days) || !s.days.length || s.days.length > 14 || s.days.some((d, i) => d?.day !== i + 1 || !validDate(d.date) || !minute(d.start) || d.start === 1440 || (d.end !== null && (!minute(d.end) || d.start >= d.end)) || (i > 0 && Date.parse(d.date) - Date.parse(s.days[i - 1].date) !== 86400000))) return false;
   if (!s.place_refs || Array.isArray(s.place_refs) || typeof s.place_refs !== 'object' || Object.keys(s.place_refs).length > 200) return false;
   for (const [id, p] of Object.entries(s.place_refs)) {

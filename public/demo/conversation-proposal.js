@@ -22,6 +22,7 @@ export function recordConversationState(thread,state){
   if(pending&&['preview','conflict','awaiting_place','cancelled','stale'].includes(pending.status)){
     for(const message of thread.messages){
       const p=message.blocks?.find(b=>b.type==='proposal')?.proposal;
+      if(p?.id===pending.proposal_id&&pending.status==='preview'&&message.invalidated==='已有后续调整')delete message.invalidated;
       if(p&&!message.accepted&&!message.invalidated&&p.id!==pending.proposal_id)
         message.invalidated=pending.status==='cancelled'?'已取消这份预览':'已有后续调整';
     }

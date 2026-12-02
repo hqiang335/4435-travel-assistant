@@ -1,0 +1,17 @@
+flowchart TD
+  Input["本轮原话 + 范围 + 正式行程 + 偏好 + 历史 + 待接受状态"]
+  Input --> Model["主模型直接决定下一步 · protocol 1 / jchen 策略"]
+  Model -->|"条件不足"| Ask["一至两个影响取舍的问题"]
+  Model -->|"已有资料足够"| Reply["综合回答或讨论草案 · 不写正式行程"]
+  Model -->|"需要资料或实际改程"| Call["受限函数调用"]
+  Call --> Research["consult_travel / create_itinerary_draft / find_place"]
+  Call --> Field["位置 · 天气 · 路线 · 当前 Trip / 完整偏好"]
+  Call --> Plan["preview_changes / plan_itinerary"]
+  Research --> Results["来源、真实身份、未核实项与工具状态"]
+  Field --> Results
+  Plan --> Results
+  Results -->|"继续协调 · 共用时限与调用额度"| Model
+  Results -->|"指定直接交付"| Review["相关事实、地点、约束或草案审查"]
+  Reply --> Review
+  Review --> Output["NDJSON 最终回答、卡片或可接受预览"]
+  Call -->|"达到用量或时限"| Limit["明确中止或保留可用结果 · 不假报成功"]

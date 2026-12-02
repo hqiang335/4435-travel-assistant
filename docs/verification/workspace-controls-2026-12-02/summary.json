@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "change": "clarify-workspace-controls",
+  "integration_base": "0ed1c6f1d88140e910bd2148df77ff44c7a2d33c",
+  "environment": {
+    "preview": "127.0.0.1:48624",
+    "database": ":memory:",
+    "accounts": "random generated example.test accounts",
+    "screenshots": "unmodified Chrome captures; desktop 1920x1080; mobile 390x844",
+    "precise_device_location": false
+  },
+  "checks": {
+    "focused": {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0
+    },
+    "full": {
+      "tests": 707,
+      "passed": 705,
+      "skipped": 2,
+      "failed": 0
+    },
+    "typescript": "passed",
+    "build": "passed",
+    "eslint": {
+      "errors": 0,
+      "preexisting_app_warnings": 4
+    },
+    "strict_openspec": "passed",
+    "more_actions": [
+      "share",
+      "export",
+      "install",
+      "help"
+    ],
+    "account_synced_conflict_display": "none",
+    "help_to_assistant": {
+      "modal_open": false,
+      "input_available": true
+    },
+    "help_to_cost": {
+      "modal_open": false,
+      "screen": "cost"
+    },
+    "guest_import": {
+      "source_preserved": true,
+      "deduplicated": true
+    },
+    "offline_conflict": {
+      "first_budget": 500,
+      "second_budget": 700,
+      "copy_preserved": true,
+      "dismissed_without_deletion": true,
+      "cloud_revision": 3
+    },
+    "real_assistant": {
+      "status": 200,
+      "model_ms": 26039,
+      "draft_only": true,
+      "formal_version_before": 4,
+      "formal_version_after": 4,
+      "activities": 3,
+      "budget": null
+    },
+    "installation": {
+      "real_browser": "Chrome in same-origin iframe; manual guide and standalone link",
+      "simulated": "native events, UA, insecure and installed states",
+      "os_install_performed": false
+    }
+  },
+  "limits": [
+    "Sync error/retry UI used controlled component state, not real server failure.",
+    "Initial network route did not intercept service worker; it is excluded as error coverage.",
+    "No device OS installation was performed.",
+    "No ModelScope or Sites deployment."
+  ],
+  "screenshots": [
+    "../../images/current/workspace-desktop.png",
+    "../../images/current/discussion-mobile.png",
+    "../../images/current/more-mobile.png",
+    "../../images/current/help-mobile.png",
+    "../../images/current/account-mobile.png",
+    "../../images/current/install-mobile.png",
+    "../../images/current/account-conflict-desktop.png"
+  ],
+  "sha256": {
+    "public/demo/account-ui.js": "a68469b5eafebeeea081da28af37f8385c92c0ec09524c5ed9f5bedaeafe772d",
+    "public/demo/app.js": "203caeb05bf4ea4b2fd4780b17bd4896aed7adad85dd940cbd385c5cdf572151",
+    "public/demo/app-install.js": "3a053b69464cf9f7c75095f112d7ee33f1547b99c6da74b945658a0e7b14f504",
+    "public/demo/workspace-help.js": "6ba10dfbde8f156f2723dde33ca18d88a834971a205aeed991639fcdd26f032a",
+    "public/demo/style.css": "cc09a5265775edaa978a4743c9e51e2e177ba3da32824258a4f15d9d10969a34",
+    "public/sw.js": "fa53bcce3761ecaf6f033e0c08d20be80636c8784f97862b794a51f60949dddb",
+    "tests/workspace-controls.test.mjs": "30981f9dc500caf38fa48f2eb21b78a8ceeab62c1834e23e6226ca75c9cc700e",
+    "docs/architecture/current/system.mmd": "7338bc88daa7b60ca57d531a649fd81de83a214cfd6cdce64724ea639f485397",
+    "docs/architecture/current/conversation.mmd": "46c9b28d3ddb4ec7c37204d43b134613a04d948dac738495bb52202fa2647d07",
+    "docs/architecture/current/acceptance.mmd": "bd47813077bed61684897d321739753595b6db054f7fbc523085d69b3b377d19"
+  }
+}
