@@ -14,7 +14,7 @@ import {requestAssistantWithLocation} from './location-request.js';
 import {currentLocation} from './current-location.js';
 import {openLocationPanel} from './location-panel.js';
 import {privateLocationBlocks,locationRoute} from './location-routes.js';
-import {proposalControl,recordConversationState} from './conversation-proposal.js';
+import {proposalControl,proposalTiming,recordConversationState} from './conversation-proposal.js';
 import {applyPreferenceTurn,preferenceAnswer,preferenceScope,preferenceText} from './preference-records.js';
 export function installTravelAssistant(hooks) {
   const bubble=document.createElement('button');bubble.type='button';bubble.className='assistant-bubble';bubble.setAttribute('aria-label','打开旅行助手');bubble.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3c1 5.5 3.5 8 9 9-5.5 1-8 3.5-9 9-1-5.5-3.5-8-9-9 5.5-1 8-3.5 9-9Z"/></svg><span class="launcher-label">旅行助手</span>';document.body.append(bubble);
@@ -76,6 +76,8 @@ export function installTravelAssistant(hooks) {
       if(!proposal)continue;
       const control=proposalControl(thread,hooks.getContext().trip,proposal,{busy:busy||saving});
       button.disabled=control.disabled;button.textContent=control.label;
+      const recalc=drawer.querySelector('[data-assistant-recalculate="'+CSS.escape(id)+'"]');if(recalc)recalc.disabled=control.disabled;
+      const label=drawer.querySelector('[data-proposal-status="'+CSS.escape(id)+'"]');if(label)label.textContent=proposalTiming(proposal);
       if(!control.disabled&&!control.refresh)expires=Math.min(expires,proposal.expires_at);
     }
     if(Number.isFinite(expires))expiryTimer=setTimeout(reflectAcceptedProposals,Math.max(1,expires-Date.now()+1));
@@ -375,17 +377,17 @@ export function installTravelAssistant(hooks) {
       }
     }
   }
-  async function applyPreview(proposalId,{button,receipt=false}={}) {
+  async function applyPreview(proposalId,{button,receipt=false,forceRefresh=false}={}) {
     const matches=block=>block.type==='proposal'&&block.proposal.id===proposalId;
     const m=thread.messages.find(m=>m.blocks?.some(matches)),proposal=m?.blocks.find(matches)?.proposal;
     if(!proposal)throw Error('当前预览已无法读取，请重新生成。');
     const control=proposalControl(thread,hooks.getContext().trip,proposal,{busy:busy&&!receipt});
     if(control.disabled){if(receipt)throw Error(control.label);reflectAcceptedProposals();return;}
-    if(control.refresh){
+    if(control.refresh||forceRefresh){
       if(receipt)throw Error('这份预览已过期，请在卡片上重新核算后再接受。');
       const index=thread.messages.indexOf(m),original=thread.messages.slice(0,index).findLast(x=>x.role==='user');
       void ask(proposal.operation==='local'?'重新核算刚才这份草案，保留所有已讨论的修改。':original?.content||'请重新核算刚才的方案。',
-        false,proposal.operation==='local'?{refresh_proposal:proposal.id}:{},false);return;
+        false,{refresh_proposal:proposal.id},false);return;
     }
     saving=true;syncNavigation();if(button){button.disabled=true;button.textContent='正在保存…';}
     try{
@@ -518,6 +520,7 @@ export function installTravelAssistant(hooks) {
           if(b.dataset.assistantAdd){close();await hooks.addPlace(id,()=>open());return;}
           close();await hooks.showPlace(id,()=>open());return;
         }
+        if(b.dataset.assistantRecalculate){await applyPreview(b.dataset.assistantRecalculate,{button:b,forceRefresh:true});return;}
         if(b.dataset.assistantAccept)await applyPreview(b.dataset.assistantAccept,{button:b});
       }catch(err){error=err instanceof TypeError?'这一步未完成，请重新打开对话后再试':err.message;render();}
     });

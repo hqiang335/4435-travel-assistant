@@ -1,3 +1,4 @@
+import {proposalTiming} from './conversation-proposal.js';
 import {locationRoute} from './location-routes.js';
 import {mealBreakLabel} from './meal-breaks.js';
 import {time as clockTime} from './core.js';
@@ -108,7 +109,7 @@ function placeCard(p) {
     metrics.push(p.walking_minutes!=null?'步行约 '+p.walking_minutes+' 分钟':'步行时间待核实');
     if(['restaurant','food','cafe','tea'].includes(p.kind)&&p.average_spend==null)metrics.push('人均价格待核实');
   }
-  const photos=(p.photos||[]).filter(x=>safeUrl(x.url)).slice(0,2);
+  const gallery=(p.photos||[]).filter(x=>safeUrl(x.url)),photos=gallery.slice(0,2);
   const alias=p.venue_alias;
   const distance=alias?.distance_m!=null&&alias.anchor?'距'+alias.anchor+'约 '+(alias.distance_m/1000).toFixed(1)+' 公里（直线）':'';
   const where=alias?.basis==='geocoded_address'?['距平台门牌定位约 '+(Math.round(alias.address_gap_m/10)*10||1)+' 米',distance].filter(Boolean).join('，'):
@@ -120,7 +121,7 @@ function placeCard(p) {
     ${p.reason?'<p>'+e(p.reason)+'</p>':''}${p.address?'<p class="assistant-address">'+e(p.address)+'</p>':''}
     ${p.tags&&!p.supplier_name?'<p class="assistant-special"><b>'+(['restaurant','food'].includes(p.kind)?'菜品线索':'地点标签')+'</b> '+e(p.tags.split(/[;,，、]/).slice(0,5).join(' · '))+'</p>':''}
     ${!p.supplier_name&&(p.opening_today||p.opening_hours)?'<p class="assistant-hours">'+(p.opening_today?'今日 ':'营业 ')+e(p.opening_today||p.opening_hours)+'</p>':''}
-    ${photos.length?'<div class="assistant-photos">'+photos.map(x=>`<img src="${e(x.url)}" alt="${e(p.name)}照片" referrerpolicy="no-referrer">`).join('')+'</div>':''}
+    ${photos.length?'<div class="assistant-photos">'+photos.map((x,i)=>`<button type="button" class="photo-open" data-photo-gallery="${e(JSON.stringify(gallery))}" data-photo-index="${i}" aria-label="查看${e(p.name)}照片"><img src="${e(x.url)}" alt="${e(p.name)}照片" referrerpolicy="no-referrer"></button>`).join('')+'</div>':''}
     <div class="assistant-card-actions"><button data-assistant-map="${e(p.provider_id)}">看地图 ↗</button><button data-assistant-route="${e(p.provider_id)}">怎么去</button><button data-assistant-add="${e(p.provider_id)}">排入行程</button>${shelf?'<button data-assistant-shelf="'+e(p.provider_id)+'" data-kind="'+shelf+'">存入'+shelfNames[shelf]+'备选</button>':''}</div></section>`;
 }
 function overnightChoices(block,offered,accepted){
@@ -263,7 +264,7 @@ export function renderBlocks(message) {
         return '<li><strong>'+e(leg.from)+' → '+e(name)+'</strong><span>'+e(leg.label)+'约 '+e(leg.minutes)+' 分钟'+(leg.lines.length?' · '+e(leg.lines.join(' → ')):'')+'</span>'+(detail?'<small>'+e(detail)+'</small>':'')+'</li>';
       }).join('')+'</ol>':impact+comparison(p.before,p.after);
       const driving=legs.some(a=>a.leg.mode==='driving'||a.leg.compared.some(c=>c.mode==='driving'&&c.minutes!=null));
-      html+=`<section class="assistant-proposal"><h3>${multi?'多日调整预览':'DAY '+e(p.day)+' · '+(transport?'交通安排':'调整预览')}</h3><p>${e(p.summary)}</p>${content}${durations}<p class="assistant-metrics">${e(p.comparison)}</p>${driving?'<small>驾车按查询时路况估算，打车另留接驾时间。</small>':''}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled data-previously-accepted':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button></section>`;
+      html+=`<section class="assistant-proposal"><h3>${multi?'多日调整预览':'DAY '+e(p.day)+' · '+(transport?'交通安排':'调整预览')}</h3><p>${e(p.summary)}</p>${content}${durations}<p class="assistant-metrics">${e(p.comparison)}</p>${driving?'<small>驾车按查询时路况估算，打车另留接驾时间。</small>':''}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><p class="small" data-proposal-status="${e(p.id)}">${e(proposalTiming(p))}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled data-previously-accepted':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button><button class="secondary" data-assistant-recalculate="${e(p.id)}">重新核算</button></section>`;
     }
   }
   if(!message.blocks?.length&&message.recommendations?.length) html+=message.recommendations.map(placeCard).join('');

@@ -1,3 +1,4 @@
+import {detachLegacyMeals} from './pending-meals.js';
 import { clone, isTrip, migrateTrip } from './trip.js';
 export const LIBRARY_KEY = 'manxing-trips-v2';
 export const LEGACY_KEY = 'manxing-prototype-v1';
@@ -10,6 +11,13 @@ function read(storage) {
   if (data?.schema !== 1 || !dictionary(data.trips) || !dictionary(data.undos) ||
       !Object.entries(data.trips).every(([id, trip]) => id === trip?.id && isTrip(trip)) ||
       (data.active_id !== null && !Object.hasOwn(data.trips, data.active_id))) throw Error('保存资料无法读取，请先导出备份再处理');
+  let migrated=false;
+  for(const [id,t] of Object.entries(data.trips)){const next=detachLegacyMeals(t);if(next!==t){
+      const history=historyFor(data,t),convert=stack=>{let cursor=t;const result=[];for(const step of stack.slice().reverse()){const prior=restore(cursor,step,step.version);result.unshift(stepBetween(detachLegacyMeals(cursor),detachLegacyMeals(prior)));cursor=prior;}return result;};
+      data.histories??={};data.histories[id]={expected:next.version,past:convert(history.past),future:convert(history.future)};delete data.undos[id];
+      data.trips[id]=next;migrated=true;
+    }}
+  if(migrated)storage.setItem(LIBRARY_KEY,JSON.stringify(data));
   return data;
 }
 export function openLibrary(storage) {

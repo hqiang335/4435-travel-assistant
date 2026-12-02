@@ -343,7 +343,7 @@ export async function attachMap(host, data, pick) {
         const active = view || data;
         const centers = { '成都': [104.065, 30.657], '杭州': [120.155, 30.274], '南京': [118.797, 32.06] };
         lastTrip = active.tripId;
-        map = new AMap.Map(canvas, { viewMode: '2D', zoom: centers[active.city] ? 12 : 4, center: centers[active.city] || [104, 35], resizeEnable: true, showIndoorMap: false, isHotspot:true });
+        map = new AMap.Map(canvas, { viewMode: '2D', zoom: centers[active.city] ? 12 : 4, center: centers[active.city] || [104, 35], resizeEnable: true, showIndoorMap: false, mapStyle:'amap://styles/whitesmoke', isHotspot:true });
         map.on?.('dragstart',()=>currentLocation.unfollow());
         let lastHotspot = 0;
         const hotspot = e => {

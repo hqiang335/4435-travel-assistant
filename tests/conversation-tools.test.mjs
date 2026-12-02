@@ -1,3 +1,5 @@
+import {pendingMeal} from '../public/demo/pending-meals.js';
+import {placeReference} from '../public/demo/trip.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {handleTravelAssistantRequest} from '../lib/travel-assistant.mjs';
@@ -168,18 +170,18 @@ test('a compound day edit survives confirmation, replaces only the selected meal
     {action:'reserve',meal:'dinner',after_activity_id:'lanes',minutes:60,not_before:'18:00'}]};
   const draft=mergeLocalDraft(null,adjustment,original);
   const preview=constructLocalTrip(original,draft,{},120),saved={...structuredClone(preview),version:original.version+1};
-  assert.deepEqual(saved.activities.map(a=>a.id),ids);assert.equal(saved.activities[0].duration_source,'suggested');
-  assert.deepEqual(visitTiming(saved.activities[1],600),{start:600,end:660,departure:765,breaks:[
-    {meal:'lunch',budget_per_person:120,minutes:45,earliest:720,start:720,end:765}]});
+  assert.deepEqual(saved.activities.filter(a=>!a.pending_place).map(a=>a.id),ids);assert.equal(saved.activities[0].duration_source,'suggested');
+  assert.deepEqual(visitTiming(saved.activities[1],600),{start:600,end:660,departure:660,breaks:[]});
+  assert.equal(saved.activities.find(a=>a.pending_place&&a.meal_period==='lunch').duration,45);
   const shop={provider_id:records[3].id,name:records[3].name,city:'成都',location:{longitude:104,latitude:31},typecode:'050100',average_spend:97};
   const add={day:1,order:['park','museum','lanes'],changes:[{action:'add',meal:'lunch',key:'meal-shop',new_place_id:shop.provider_id,after_activity_id:'museum'}]};
   const combined=mergeLocalDraft(null,add,saved),make=(p,edit=combined)=>constructLocalTrip(saved,edit,{[shop.provider_id]:p});
   for(const price of [null,121])assert.throws(()=>make({...shop,average_spend:price}),/每餐 120/);
   const next=make(shop);
-  assert.deepEqual(next.activities.map(a=>a.id),['park','museum','local-meal-shop','lanes']);
+  assert.deepEqual(next.activities.map(a=>a.id),['park','museum','local-lunch','lanes','local-dinner']);
   assert.equal(next.activities[2].duration,45);assert.equal(next.activities[2].meal_budget_per_person,120);
   assert.equal(next.activities[2].earliest_start,720);assert.equal(next.activities[2].meal_period,'lunch');assert.equal(next.activities[1].duration,90);
-  assert.deepEqual(next.activities.flatMap(a=>a.meal_breaks||[]),saved.activities[2].meal_breaks);
+  assert.deepEqual(next.activities.find(a=>a.meal_period==='dinner'),saved.activities.find(a=>a.meal_period==='dinner'));
   const table=trip=>trip.activities.map(a=>({...a,name:trip.place_refs[a.place].name}));
   const moved=describeImpacts(saved,next,table(saved),table(next),combined).direct.filter(row=>row.changes.includes('调整站序'));
   assert.deepEqual(moved.map(row=>row.id),['museum','park']);
@@ -203,7 +205,7 @@ test('a timeline can include reserved meals alongside places and an explicit emp
   const invalid=draft(['park','unknown','lanes']);
   assert.throws(()=>constructLocalTrip(trip,invalid),/活动 ID/);
   const repaired=mergeLocalDraft(invalid,{day:1,changes:[],order:[]},trip);
-  assert.deepEqual(constructLocalTrip(trip,repaired).activities.map(a=>a.id),trip.activities.map(a=>a.id));
+  assert.deepEqual(constructLocalTrip(trip,repaired).activities.filter(a=>!a.pending_place).map(a=>a.id),trip.activities.map(a=>a.id));
 });
 
 test('an optimizer result issued earlier in the same tool turn can be the authenticated basis of a local edit',async()=>{
@@ -275,7 +277,7 @@ test('the final explanation is reviewed against saved visits and the span includ
   const good='晚餐从18点起预留，预览接受后写入。';
   const h=harness({specialists:{conversation_summary_review:({official,day_spans,lines,evidence})=>{
     assert.equal(official.length,3);assert.ok(official.every(a=>!a.meals_after?.length));
-    const dinner=evidence[0].proposal.timetable.flatMap(r=>r.breaks||[]).find(b=>b.meal==='dinner');
+    const dinner=evidence[0].proposal.timetable.find(b=>b.meal_period==='dinner');
     assert.equal(day_spans[1].end,dinner.end);assert.equal(day_spans[1].total_minutes,dinner.end-540);
     assert.equal(lines[0][1],bad);return {edits:[{line:1,text:good}]};
   }},route:(_ctx,msgs)=>msgs.some(m=>m.role==='tool')?call('finish',{message:bad+'\n07:12–08:46 去吃晚餐。'}):call('preview_changes',{day:1,
@@ -397,8 +399,8 @@ for(const supplierRecognized of [true,false])test('a restaurant lookup cannot en
     return call('preview_changes',{day:1,changes:[{action:'update',activity_id:'park',minutes:75},{action:'reserve',meal:'lunch',after_activity_id:'park',minutes:45}],deliver:true});
   }});
   const result=await h.turn(question);
-  assert.equal(proposal(result).next.activities.find(a=>a.id==='park').meal_breaks[0].minutes,45);
-  assert.equal(proposal(result).next.activities.length,3);
+  assert.equal(proposal(result).next.activities.find(a=>a.pending_place&&a.meal_period==='lunch').duration,45);
+  assert.equal(proposal(result).next.activities.filter(a=>!a.pending_place).length,3);
   assert.ok(result.blocks.some(b=>b.type==='venue_source'&&b.supporting));
   assert.doesNotMatch(JSON.stringify([result.answer,...h.events.filter(e=>e.type==='answer')]),/锦里|优惠券|已经排好了。/);
 });
@@ -445,8 +447,8 @@ test('user meal permissions catch a missing dinner break and a dinner venue infe
   const normalized=mergeLocalDraft(null,suggested,trip);
   await confirmMealChanges(trip,normalized,suggested,input,run,cache);
   const reserved=constructLocalTrip(trip,normalized);
-  assert.deepEqual(reserved.activities.map(a=>a.place),trip.activities.map(a=>a.place));
-  assert.equal(reserved.activities[0].meal_breaks[0].minutes,50);
+  assert.deepEqual(reserved.activities.filter(a=>!a.pending_place).map(a=>a.place),trip.activities.map(a=>a.place));
+  assert.equal(reserved.activities.find(a=>a.pending_place&&a.meal_period==='lunch').duration,50);
   assert.equal(normalized.changes[0].new_place_id,undefined);
   trip.activities[0].duration_source='default';
   const request={...input,question:'帮我安排各站游玩时长和两顿饭。'};
@@ -497,9 +499,9 @@ test('a simple optimizer cannot pass off a reorder as a complete request to rese
       {action:'reserve',meal:'dinner',after_activity_id:'museum',minutes:60}],deliver:true});
   }});
   const result=await h.turn('重新安排这三站，午饭和晚饭都留空。');
-  assert.deepEqual(proposal(result).after.flatMap(a=>a.breaks||[]).map(b=>b.meal),['lunch','dinner']);
+  assert.deepEqual(proposal(result).after.filter(a=>a.pending_place).map(a=>a.meal_period),['lunch','dinner']);
   for(const row of proposal(result).after)assert.ok(result.answer.includes(row.time+' '+row.name));
-  assert.match(result.answer,/午餐空档/);assert.match(result.answer,/晚餐空档/);
+  assert.match(result.answer,/午餐.*餐馆待定/);assert.match(result.answer,/晚餐.*餐馆待定/);
 });
 
 test('cancel, conflict, stale manual edits and context isolation never silently restore inactive proposals',async()=>{
@@ -637,4 +639,11 @@ test('a contradictory keep list is returned to the main model for correction bef
   const r=await h.turn('两站改时长，位置不动');
   assert.deepEqual(proposal(r).next.activities.map(a=>a.duration),[45,90,60]);
   assert.deepEqual(r.observability.trace.filter(t=>t.stage==='conversation_tool').map(t=>t.status),['error','ok']);
+});
+
+test('a restaurant already known only as a saved place fills the lunch while preserving all other stops',async()=>{
+ const trip=conversationTrip();trip.activities.splice(1,0,pendingMeal(trip,{id:'held-lunch',day:1,meal:'lunch',minutes:60}));
+ const shop=records[3];const ref=placeReference({provider_id:shop.id,name:shop.name,city:'成都',typecode:shop.typecode});trip.place_refs[ref.id]=ref;
+ const h=harness({trip,route:()=>call('preview_changes',{day:1,keep_activity_ids:trip.activities.map(a=>a.id),changes:[{action:'add',key:'selected',new_place_id:shop.id,before_activity_id:'lanes',minutes:60}],deliver:true})});
+ const result=await h.turn('我要去成都小院，放在宽窄巷子之前，一小时，给我预览。'),p=proposal(result);assert.ok(p,result.answer);assert.equal(p.next.activities.filter(a=>a.visit_kind==='meal').length,1);assert.equal(p.next.activities.find(a=>a.id==='held-lunch').place,ref.id);assert.ok(!p.next.activities.some(a=>a.pending_place));
 });

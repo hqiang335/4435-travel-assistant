@@ -34,3 +34,9 @@ export function assertCurrentProposal(thread,trip,proposal){
   const control=proposalControl(thread,trip,proposal);
   if(control.disabled||control.refresh)throw Error(control.label);
 }
+
+export function proposalTiming(proposal,now=Date.now()){
+  if(!proposal.expires_at)return '接受后保存到当前旅行，可撤回。';
+  const stamp=t=>new Date(t).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+  return '核算于 '+stamp(proposal.expires_at-300000)+(now>=proposal.expires_at?' · 已过期，草案保留，请更新核算':' · 有效至 '+stamp(proposal.expires_at)+'（5分钟）');
+}

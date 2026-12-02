@@ -21,7 +21,7 @@ export function illustration(place) {
 const art = (p, size = 58) => {
   if(!p?.providerId&&!p?.provider_id)return `<img src="${illustration(p)}" alt="${esc(p?.name)}插画占位" width="${size}" height="${size}">`;
   const photo=p.photos?.find(item=>/^https:\/\//i.test(item?.url));
-  return `<span class="place-thumbnail" style="--thumb-size:${size}px">${icon('map')}${photo?`<img data-place-thumbnail src="${esc(photo.url)}" alt="${esc(p.name)}" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`;
+  return `<span class="place-thumbnail" style="--thumb-size:${size}px">${icon('map')}${photo?`<img data-photo-gallery="${esc(JSON.stringify(p.photos.filter(x=>/^https:\/\//i.test(x.url))))}" data-photo-index="0" data-place-thumbnail src="${esc(photo.url)}" alt="${esc(p.name)}" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`;
 };
 export const range = a => a.start == null ? '时间待定' : a.end == null ? time(a.start)+' 起' : a.end===a.start ? time(a.start) : `${time(a.start)}–${time(a.end)}`;
 function dateEditButton(readonly) {
@@ -32,7 +32,7 @@ export function daysHTML(state, day, readonly = false) {
 }
 function timeButton(a, ctx) {
   const editable = !ctx.readonly && !a.done && !a.locked;
-  if(a.visit_kind){
+  if(a.visit_kind&&!a.pending_place){
     const label=a.visit_kind==='stay'?(a.start==null?'时间待定':time(a.start)):range(a);
     return editable?button('shelf-edit','编辑'+ctx.place(a.place).name+'安排',esc(label)+icon('edit'),'time-range',a.id):'<span class="time-range">'+esc(label)+'</span>';
   }
@@ -59,7 +59,7 @@ export function cardHTML(a, i, ctx, compact = false) {
   const remove = removable ? button('remove-stop','移除'+p.name,icon('trash'),'remove-stop',a.id,'title="从当天行程移除"') : '';
   const address = p.address || p.area;
   const name = esc(p.name);
-  const canReturn = editable && visitShelf(ctx.state,a) && !ctx.rows.some(r=>r.parent_activity_id===a.id);
+  const canReturn = editable && !a.pending_place && visitShelf(ctx.state,a) && !ctx.rows.some(r=>r.parent_activity_id===a.id);
   const canReorder = !ctx.readonly && (ctx.movable?.has(a.id) || canReturn);
   const placeholder=a.duration_source==='default'||a.duration_source==null&&a.duration===60;
   const durationLabel=(a.duration_source==='guide'?'预计 ':a.duration_source==='suggested'?'建议 ':placeholder&&!a.locked&&!a.day_pinned&&a.planned_start==null?'暂按 ':'')+a.duration+' 分钟';
@@ -84,7 +84,7 @@ export function cardHTML(a, i, ctx, compact = false) {
         ${editable && !a.visit_kind ? button('extend', '调整后续安排', icon('plus') + ' 调整后续', 'primary stop-extend', a.id) :
           button(a.locked && !ctx.readonly ? 'unlock' : 'detail', '查看安排', '查看安排', 'secondary stop-extend', a.id)}
         ${button('mobile', '在地图上查看', icon('map') + ' 地图', 'text-btn', 'map')}
-        ${editable ? `<span class="stop-edit">${button(a.visit_kind?'shelf-edit':'edit', `编辑${p.name}`, icon('edit') + ' 编辑', 'text-btn', a.id)}</span>` : ''}
+        ${editable ? `<span class="stop-edit">${button(a.pending_place?'edit-time':a.visit_kind?'shelf-edit':'edit', `编辑${p.name}`, icon('edit') + ' 编辑', 'text-btn', a.id)}</span>` : ''}
       </div>` : ''}
     </div>
   </article>`;
@@ -106,6 +106,7 @@ const transportOptions = [
 export function transportHTML(a, ctx) {
   const leg = a.leg;
   if (!leg) return '';
+  if (leg.status === 'awaiting_place')return '<div class="leg transport"><p>餐馆待定，选店后核验接驳</p>'+button('mobile','选择餐馆','选择餐馆','text-btn','places')+'</div>';
   if (leg.status === 'sample') return `<div class="leg transport" data-leg="${esc(a.id)}"><span class="fixture-leg">${icon('walk')} 交通待核验 <small>示例地点</small></span></div>`;
   const fixture = ctx.state.route_source === 'fixture';
   const mode = leg.resolved_mode;
@@ -130,7 +131,7 @@ export function transportHTML(a, ctx) {
   } else if (nav) {
     directions = `<a class="directions" href="${esc(nav)}" target="_blank" rel="noopener noreferrer" aria-label="去高德导航到${esc(ctx.place(a.place).name)}">导航 ${icon('arrow')}</a>`;
   }
-  return `<div class="leg transport" data-leg="${esc(a.id)}"><div class="transport-line">${menu}${directions}</div>${!fixture && leg.minutes == null && leg.status !== 'pending' ? button('route-help', '查看交通问题并重试', '查看原因与重试', 'route-help text-btn', a.id) : ''}</div>`;
+  return `<div class="leg transport" data-leg="${esc(a.id)}"><div class="transport-line">${menu}${directions}</div>${leg.stale?'<p class="route-stale">'+(leg.refresh_failed?'更新失败，保留上次成功路线':'上次成功路线已过期，正在更新')+'；耗时待重新核验。'+button('routes-retry','重试交通更新','重试','text-btn')+'</p>':''}${!fixture && leg.minutes == null && leg.status !== 'pending' ? button('route-help', '查看交通问题并重试', '查看原因与重试', 'route-help text-btn', a.id) : ''}</div>`;
 }
 function timeline(ctx, compact = false) {
   const groups = activityGroups(ctx.rows), movable = new Set();
@@ -195,8 +196,8 @@ export function placePhoto(p, record, pendingLabel) {
   const photo = record?.photos?.find(item => /^https:\/\//i.test(item?.url));
   if (!photo) return `<div class="place-photo-empty">${icon('map')} <span>${esc(record ? '高德本次未返回照片' : pendingLabel)}</span></div>`;
   return `<figure class="detail-image">
-    <img class="detail-hero" data-place-photo src="${esc(photo.url)}" alt="${esc(photo.title || p.name + '地点照片')}" decoding="async" referrerpolicy="no-referrer">
-    <figcaption>照片 · 高德地图</figcaption>
+    <button type="button" class="photo-open" data-photo-gallery="${esc(JSON.stringify(record.photos.filter(x=>/^https:\/\//i.test(x.url))))}" aria-label="查看${esc(p.name)}照片"><img class="detail-hero" data-place-photo src="${esc(photo.url)}" alt="${esc(photo.title || p.name + '地点照片')}" decoding="async" referrerpolicy="no-referrer">
+    </button><figcaption>照片 · 高德地图 · 点击放大</figcaption>
     <div class="place-photo-empty" data-photo-fallback hidden>${icon('map')} <span>照片暂时加载失败</span></div>
   </figure>`;
 }
@@ -313,7 +314,7 @@ function costPage(ctx) {
       remove: readonly ? '' : button('delete-expense','删除原有消费记录：'+(entry.name||'已付记录'),'删除记录','text-btn expense-delete',String(i),'data-kind="legacy"'),
       mine, details: entry.scope === 'group' ? expenseDetails('按 ' + state.party + ' 人分摊', amount) : '',
     })).join('')}</details>` : ''}
-    <div class="estimate-panel"><div><span>已知预计 / 人</span><strong>${expected || !c.unknown ? '¥' + formatYuan(expected) : '待核验'}</strong></div><p>${c.unknown ? `另有 ${c.unknown} 项费用待核验` : '当前未发现缺失金额'}${state.route_source === 'fixture' ? ' · 成都示例估算' : ''}</p></div>
+    <div class="estimate-panel"><div><span>已知预计 / 人</span><strong>${expected || !c.unknown ? '¥' + formatYuan(expected) : '待核验'}</strong></div>${c.unknown?'<details class="unknown-costs"><summary>另有 '+c.unknown+' 项费用待核验</summary><p>以下参考价格缺失，不代表未记账；实付记录仍单独保留。</p><ul>'+c.unknownItems.map(item=>'<li><div><strong>第 '+item.day+' 天 · '+esc(item.name)+'</strong><small>'+esc(item.reason)+'</small></div>'+button('place-info','查看'+item.name,'查看地点','text-btn',item.place)+(readonly?'':button('expense','为'+item.name+'记账','记一笔','text-btn',item.place,'data-activity="'+esc(item.id)+'"'))+'</li>').join('')+'</ul></details>':'<p>当前未发现缺失金额</p>'}</div>
     ${c.transportItems.length?'<details class="estimate-panel"><summary>交通参考估算 / 人 · ¥'+formatYuan(c.transport)+'</summary><ul>'+c.transportItems.map(item=>'<li><span>'+esc(item.label)+' · '+esc(item.mode)+'</span><strong>¥'+formatYuan(item.amount)+'</strong></li>').join('')+'</ul></details>':''}
     <p class="notice">实付合计为已记账支出中我的份额。预算覆盖整趟旅行；预计费用单独用于行程规划，超预算仍可保存行程。</p></section>`;
 }
@@ -325,7 +326,7 @@ function mapPage(ctx) {
   const dateButtons = ctx.state.days.map(d => button('day', `第${d.day}天`, `DAY ${d.day}<small>${esc(d.date.slice(5).replace('-', '.'))}</small>`, d.day === ctx.day ? 'active' : '', String(d.day), `aria-pressed="${d.day === ctx.day}"`)).join('');
   return `<section class="map-page" data-sheet="${ctx.sheet}" aria-label="行程地图">
     <div class="map-canvas" id="map-host"><div class="map-loading">正在打开地图…</div></div>
-    <div class="map-top"><span class="map-weather-slot" data-weather-slot></span><div class="map-date" role="group" aria-label="地图日期">${dateButtons}</div>${dateEditButton(ctx.readonly)}</div>
+    <div class="map-top"><span class="map-weather-slot" data-weather-slot></span><div class="map-date" role="group" aria-label="地图日期">${dateButtons}</div></div>
     <div class="map-controls" role="group" aria-label="地图工具">
       ${button('zoom', '缩小地图', icon('minus'), 'icon-btn', 'out', 'title="缩小地图"')}
       ${button('zoom', '放大地图', icon('plus'), 'icon-btn', 'in', 'title="放大地图"')}
