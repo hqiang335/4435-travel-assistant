@@ -8,6 +8,7 @@ import {transportLabel} from './leg-transport.js';
 
 import {dayShelves,placeGap} from './day-shelves-ui.js';
 import {stopRole,visitShelf} from './day-shortlists.js';
+import {personalBudget} from './budget.js';
 
 import {esc,button,icon} from './ui-controls.js';
 export {esc,button,icon};
@@ -275,7 +276,7 @@ export function placeExpenseRows(records, readonly = false) {
 }
 function budgetProgress(spent, budget) {
   const remaining = budget - spent;
-  const status = remaining > 0 ? '剩余 ' + money(remaining) : remaining < 0 ? '超出 ' + money(-remaining) : '预算已用完';
+  const status = remaining > 0 ? '剩余 ' + money(remaining) : remaining < 0 ? '超支 ' + money(-remaining) : '预算已用完';
   if (!budget) return `<p>个人预算为 ¥0${spent ? ' · ' + status : ''}</p>`;
   const percent = spent / budget * 100;
   const width = Math.min(percent, 100);
@@ -294,11 +295,14 @@ function costPage(ctx) {
   });
   const priorSpent = prior.reduce((sum, r) => sum + r.mine, 0);
   const spent = priorSpent + records.reduce((sum, r) => sum + (r.mine ?? 0), 0);
-  const budget = Math.round(state.budget * 100);
+  const budget = personalBudget(state);
+  const cap = budget.status === 'confirmed' ? Math.round(budget.amount * 100) : null;
+  const budgetNote = budget.status === 'unset' ? '预算未设置' : '旧预算 ¥'+formatYuan(budget.amount)+' · 待确认';
+  const budgetAction = readonly ? '' : button('budget', budget.status==='unset'?'设置个人预算':'确认个人预算', budget.status==='unset'?'设置预算':'确认预算', 'budget-edit');
   const unassigned = records.filter(r => r.mine === null).length;
   const c = costs(state), expected = c.estimated + c.transport;
-  return `<section class="cost-page" data-scroll="main"><div class="page-heading"><h1>旅行费用</h1>${!readonly ? button('budget', '编辑每人预算', icon('edit'), 'icon-btn') : ''}</div>
-    <article class="budget-hero paid-summary"><span>我的实付 · 个人预算</span><strong><span class="personal-spent">${money(spent)}</span><small> / ${money(budget)}</small></strong>${budgetProgress(spent, budget)}</article>
+  return `<section class="cost-page" data-scroll="main"><div class="page-heading"><h1>旅行费用</h1>${!readonly ? button('budget', '编辑旅行预算', icon('edit'), 'icon-btn') : ''}</div>
+    <article class="budget-hero paid-summary" data-budget-status="${budget.status}"><span>我的实付${cap===null?'':' · 整趟个人预算'}</span><strong><span class="personal-spent">${money(spent)}</span>${cap===null?'':'<small> / '+money(cap)+'</small>'}</strong>${cap===null?'<div class="budget-setup"><p>'+budgetNote+'</p>'+budgetAction+'</div>':budgetProgress(spent, cap)}</article>
     ${state.meal_budget_per_person!=null?'<p class="meal-budget-note">餐饮参考上限 · 每人每餐 ¥'+formatYuan(state.meal_budget_per_person)+'</p>':''}
     <div class="section-heading"><h2>实付记录</h2>${readonly ? '' : button('expense', '记一笔支出', icon('plus') + ' 记一笔', 'text-btn')}</div>
     ${unassigned ? `<p class="small muted">${unassigned} 笔旧记录的个人份额待确认，暂未计入。</p>` : ''}
@@ -311,7 +315,7 @@ function costPage(ctx) {
     })).join('')}</details>` : ''}
     <div class="estimate-panel"><div><span>已知预计 / 人</span><strong>${expected || !c.unknown ? '¥' + formatYuan(expected) : '待核验'}</strong></div><p>${c.unknown ? `另有 ${c.unknown} 项费用待核验` : '当前未发现缺失金额'}${state.route_source === 'fixture' ? ' · 成都示例估算' : ''}</p></div>
     ${c.transportItems.length?'<details class="estimate-panel"><summary>交通参考估算 / 人 · ¥'+formatYuan(c.transport)+'</summary><ul>'+c.transportItems.map(item=>'<li><span>'+esc(item.label)+' · '+esc(item.mode)+'</span><strong>¥'+formatYuan(item.amount)+'</strong></li>').join('')+'</ul></details>':''}
-    <p class="notice">预算进度按我的实付份额计算。预计费用单独用于行程规划。</p></section>`;
+    <p class="notice">实付合计为已记账支出中我的份额。预算覆盖整趟旅行；预计费用单独用于行程规划，超预算仍可保存行程。</p></section>`;
 }
 function mapPage(ctx) {
   const a = ctx.rows.find(x=>x.id===ctx.selected), p = a && ctx.place(a.place);

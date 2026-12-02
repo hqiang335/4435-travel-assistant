@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-02",
+  "base_head": "b3868242616c33d9a3c1f6ebfb41b06bf7f53e95",
+  "jchen_reference": "d53ee22a450426f22f6ae251c51002980f4a484f",
+  "runtime": "travel-skills/2.1.2-explicit-budget",
+  "tests": {
+    "total": 702,
+    "pass": 700,
+    "skipped": 2,
+    "failed": 0,
+    "focused": 61
+  },
+  "checks": {
+    "lint_errors": 0,
+    "preexisting_lint_warnings": 4,
+    "typecheck": true,
+    "build": true,
+    "strict_openspec": true
+  },
+  "browser": {
+    "data": "generated isolated guest QA; public real POI identities",
+    "mocked_network": false,
+    "viewports": [
+      [
+        1280,
+        633
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        1440,
+        1000
+      ]
+    ],
+    "split": {
+      "total": 100,
+      "people": 2,
+      "mine": 50,
+      "cap": 1000,
+      "remaining": 950
+    },
+    "overrun": {
+      "cap": 20,
+      "mine": 50,
+      "excess": 30
+    },
+    "legacy": {
+      "retained": 600,
+      "status": "legacy_unconfirmed",
+      "confirmed_same_amount": true
+    },
+    "null_distinct_from_zero": true,
+    "acceptance": {
+      "versions": [
+        8,
+        9,
+        9,
+        10
+      ],
+      "duration_minutes": [
+        180,
+        225,
+        225,
+        180
+      ],
+      "fixed_and_expenses_preserved": true
+    },
+    "share_private_fields_removed": true
+  },
+  "real_api": {
+    "hangzhou_unknown_budget": {
+      "status": 200,
+      "ms": 36679,
+      "version": 1,
+      "formal_stops": 0,
+      "budget": null
+    },
+    "chengdu_independent_meal_cap": {
+      "status": 200,
+      "ms": 16114,
+      "trip_cap": 1000,
+      "meal_cap": 100,
+      "actual_query_cap": 100,
+      "formal_version": 11,
+      "example_prices": [
+        82,
+        80
+      ]
+    }
+  },
+  "sources": [
+    {
+      "path": "public/demo/budget.js",
+      "sha256": "59f4512e7848b54893fc51e029676feb2c3a4e88a6a96de05f4010e265cc65bf"
+    },
+    {
+      "path": "public/demo/trip.js",
+      "sha256": "74f9627ae5aa473bd91ff819043e71f74d92e1fd080daae3a9391911157cacd4"
+    },
+    {
+      "path": "public/demo/app.js",
+      "sha256": "ceab2d0cb6c47baf75dbbc624b94ab836c710005749c516569415b074148b4eb"
+    },
+    {
+      "path": "public/demo/core.js",
+      "sha256": "f1d17d7b05add6d85763b80f0bc6ac8bd3895e3074a1e58423658c3aba9c54b4"
+    },
+    {
+      "path": "public/demo/mobile-ui.js",
+      "sha256": "33034f7e86cfe9902aecdaa0068c02f9cc37245aae5a24fce7ca816a2055e3e0"
+    },
+    {
+      "path": "public/demo/style.css",
+      "sha256": "b6a69707f5dc1a0cab450daa3c4f1dbf9c3aba81ca418bbb50a8b422a3870a34"
+    },
+    {
+      "path": "public/sw.js",
+      "sha256": "b4581d7ee3ab3f6ac8de7961e2d0ecae1ff5c26fab506423f980b218103bbbba"
+    },
+    {
+      "path": "lib/travel-assistant.mjs",
+      "sha256": "ec4f3dde9e68cb98217da66528dd4a6a9fea07943cd8e147dbfb4a3d19c5cb12"
+    },
+    {
+      "path": "lib/jchen-dialogue.mjs",
+      "sha256": "59feb8e4b013ac80a92fdd8453ee164d0a0e63efbb25a9fe8414f265ec878ed8"
+    },
+    {
+      "path": "lib/agent-skills.mjs",
+      "sha256": "74b1c761416989dba11f7649b5af8ef8693830b3df0dfb23152a64a0d3b32163"
+    },
+    {
+      "path": "tests/personal-budget.test.mjs",
+      "sha256": "f009e15bbca55749a7b8739dde29e886290919c5a051fed7bf213ad7fffba3a0"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-check-unknown-budget-final.json",
+      "sha256": "73bbf855908a204abb7c578f9e362430fe2a8b6ba7770095c1493824060de261"
+    },
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-check-unknown-budget-progress.json",
+      "sha256": "eb61dab8a9114d4bb2b5a50a84674bb09feca2674a26de806eca917ed61960c5"
+    },
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-ui-accepted-reloaded.json",
+      "sha256": "7b6f03a427e70ef3ca7dadaad1c7ca56507d7b4f79b53a6fbdaaa190c10fadc7"
+    },
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-ui-accepted-undone.json",
+      "sha256": "544b8ad2483c5f069f1050f50b4f16708f6b7c79983c1d79377ba92b6ebfb118"
+    },
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-ui-cleared.json",
+      "sha256": "530809a4674e1a83c62ee30d344977e519de2159e8ae6e0ca9a9bbbc17aa27f3"
+    },
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-ui-dining-progress.json",
+      "sha256": "00e920314e8c3aa9c014c5ded78f15d285180c65e7da574df2b2f7e2010fc925"
+    },
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-ui-legacy-confirmed.json",
+      "sha256": "66dfc8780d41db2b8e68f6325a3a8298aac95dda8408b35d435076dcd32fe908"
+    },
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-ui-legacy.json",
+      "sha256": "ef00178202ec01930cfbccdabe2c25ffa8198ea6c77d80e4570e6499eb3bddf7"
+    },
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-ui-overrun-accepted.json",
+      "sha256": "c9ee7eadabd2c7a16fe30cb384de86c1d835b8469d206aa6f7992f362d518d59"
+    },
+    {
+      "path": "evidence/assistant-recovery/budget-2026-12-02/budget-ui-overrun-preview.json",
+      "sha256": "3986cbbd448820855d4f6404186a6c0e81647e01ca50661cbd4904b9b0df94ec"
+    }
+  ],
+  "scope_limits": [
+    "Local verification only; no production deployment",
+    "No independent user acceptance",
+    "Supplier prices and opening facts are reference information"
+  ]
+}

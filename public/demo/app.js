@@ -16,7 +16,8 @@ import {timetableKey} from './accepted-timetable.js';
 import { mobileNavigation } from './navigation.js';
 import { shellHTML, icon, button, routeHint, placeExpenseRows, placeIdentity, placePhoto } from './mobile-ui.js';
 import { newId } from './id.js';
-import { dateRange, rescheduleTrip, tripEndDate } from './trip.js';
+import { dateRange, rescheduleTrip, tripEndDate, sharedTripSnapshot } from './trip.js';
+import {personalBudget, updateBudgets} from './budget.js';
 import {createDayShelves} from './day-shelves-controller.js';
 import {dailyCandidates,placeShelf,shelfNames,stopRole} from './day-shortlists.js';
 import {installShelfDrag} from './shelf-drag.js';
@@ -68,7 +69,7 @@ watchAccount(accountSession, () => location.reload());
 try {
     const encoded = new URLSearchParams(location.hash.slice(1)).get('plan');
     if (encoded) {
-        state = migrateTrip(JSON.parse(decodeURIComponent(escape(atob(encoded.replace(/ /g, '+'))))));
+        state = sharedTripSnapshot(migrateTrip(JSON.parse(decodeURIComponent(escape(atob(encoded.replace(/ /g, '+')))))));
         readonly = true;
     }
     else {
@@ -622,7 +623,6 @@ async function showProposal(id, minutes = 45, strategy = 'shorten') {
     pending = candidate;
     if (pending.error) { toast(pending.error); return; }
     pending.errors = validate(pending.next, state);
-    if (costs(pending.next).known > state.budget) pending.errors.push('已知费用超过预算');
     const p = pending, activity = state.activities.find(a => a.id === id), before = schedule(state, activity.day), after = schedule(p.next, activity.day);
     const diff = differences(state, p.next, activity.day), changed = diff.filter(d => d.kind !== '保留'), kept = diff.filter(d => d.kind === '保留');
     const oldCost = costs(state), newCost = costs(p.next);
@@ -679,12 +679,7 @@ function confirmExpenseDeletion(el) {
       '<button class="secondary" data-action="close">取消</button>' + button('confirm-delete-expense', '确认删除消费记录', '删除这笔消费', 'primary', id, `data-kind="${kind}" data-trip="${esc(state.id)}" data-version="${state.version}"`));
 }
 function share() {
-    const snapshot = { ...state };
-    delete snapshot.expenses;
-    delete snapshot.expense_dates;
-    snapshot.paid=[];
-    snapshot.budget=0;
-    delete snapshot.meal_budget_per_person;
+    const snapshot = sharedTripSnapshot(state);
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(snapshot))));
     const url = location.origin + location.pathname + '#plan=' + encodeURIComponent(encoded);
     modal('分享一份只读快照', `<p>打开链接可查看此刻的行程，复制后可独立编辑。链接仅包含行程安排，实付记账和私人对话仅自己可见。</p><label class="field">快照链接<input readonly id="share-url" value="${esc(url)}"></label>`, '<button class="secondary" data-action="export">下载备份</button><button class="primary" data-action="copy-link">复制链接</button>');
@@ -931,7 +926,8 @@ if (action === 'edit')
     modal('排入行程', `<div class="place-confirm">${placeIdentity(p)}</div><form id="add-form" data-id="${esc(id)}"><label class="field">停留时间（分钟）<input type="number" name="duration" min="15" max="1439" step="1" value="${p.duration || 60}" required></label><label class="field">选择日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${day === d.day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><p class="add-placement">${esc(placement(day))}</p></form>`, cancel + '<button class="primary" form="add-form" type="submit">确认排入</button>');
     $('#add-form [name=day]').onchange=ev=>$('#add-form .add-placement').textContent=placement(Number(ev.target.value));
 } if (action === 'budget') {
-    modal('每人预算', `<form id="budget-form"><label class="field">预算上限（元 / 人）<input name="budget" type="number" min="0" max="100000" step="0.01" value="${state.budget}" required></label><label class="field">餐饮人均上限（元 / 餐，选填）<input name="mealBudget" type="number" min="0.01" max="100000" step="0.01" value="${state.meal_budget_per_person??''}"></label><p>为这趟 ${state.days.length} 天的行程设置个人上限。费用页按你实际分摊的支出显示预算进度。</p></form>`, `<button class="primary" form="budget-form" type="submit">保存预算</button>`);
+    const budget = personalBudget(state);
+    modal('旅行预算', `<form id="budget-form">${budget.status==='legacy_unconfirmed'?'<p class="notice">旧预算 ¥'+esc(budget.amount)+' 的设置来源不明，请确认、修改或清空。确认后按已记账支出中你的份额计算，包含记入的交通费用。</p>':''}<label class="field">整趟旅行 · 我的上限（元，选填）<input name="budget" type="number" min="0" max="100000" step="0.01" value="${budget.amount??''}" aria-label="整趟旅行 · 我的上限（元，选填）" aria-describedby="personal-budget-help"><span id="personal-budget-help" class="small muted">覆盖这趟 ${state.days.length} 天的个人实付，不是每天或全体同行人的总额。留空表示未设置，填 0 表示零元上限。</span></label><label class="field">餐饮参考上限（元 / 人 / 餐，选填）<input name="mealBudget" type="number" min="0.01" max="100000" step="0.01" value="${state.meal_budget_per_person??''}" aria-label="餐饮参考上限（元 / 人 / 餐，选填）" aria-describedby="meal-budget-help"><span id="meal-budget-help" class="small muted">单独用于推荐餐馆，不会从整趟上限自动分配。留空时使用偏好中另存的餐标；那里也未设置时不预设金额。</span></label><p class="muted">实付进度按已记账支出中你的份额计算。预计费用另列；超预算会提示，仍可保存行程。</p></form>`, `<button class="primary" form="budget-form" type="submit">${budget.status==='legacy_unconfirmed'?'确认并保存':'保存预算'}</button>`);
 } if (action === 'share')
     share(); if (action === 'copy-link') {
     try {
@@ -1115,10 +1111,9 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     insertActivity(next,a,livePlace(a.place),groupingPlaces(livePlace(a.place)));
     if (await commit(next)) finishPlaceAdd([a]);
 } if (f.id === 'budget-form') {
-    const next = clone(state);
-    next.budget = +form.get('budget');
-    if(form.get('mealBudget'))next.meal_budget_per_person=Number(form.get('mealBudget'));
-    else delete next.meal_budget_per_person;
+    let next;
+    try { next = updateBudgets(state, {budget:form.get('budget'), mealBudget:form.get('mealBudget')}); }
+    catch (error) { toast(error.message); return; }
     if (await commit(next)) {
         close();
         toast('预算已更新。');

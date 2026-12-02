@@ -31,7 +31,7 @@ test('personal vicinity binds each route to its origin even in another city, enf
   assert.equal(route.blocks[0].to.name,'杭州家常菜馆');
   const blocked=await call({nearby_query:query,location_context:a},{providerFetch:mapFixture([],{quota:true})});
   assert.match(blocked.answer,/额度/);assert.deepEqual(blocked.blocks,[]);
-  assert.equal(trip.budget,600);assert.deepEqual(trip.expenses,[]);
+  assert.equal(trip.budget,null);assert.deepEqual(trip.expenses,[]);
 });
 test('independent chat requests send only location availability, then reuse the same turn when a tool requests a point',async()=>{
   const point=fieldPosition(),seen=[];
