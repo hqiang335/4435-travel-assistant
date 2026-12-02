@@ -34,3 +34,6 @@
 #58新增公开飞猪商品SKU／日期价格及跨日、最早游览时间和待定选店上下文修复。两个冲突在meal_edit_scope提示词及confirmMealChanges上下文：保留jchen独立餐段与额外一餐授权判断，同时保留#58待接受餐段和已知候选字段。不重新设计查票机制。
 
 沿用原Sites项目appgprj_6ae4419c52ac8191b6c4bab6f8d9ddfa、原域名、public权限和D1 DB，保留现有密钥，魔搭不发布。按完整工程检查、浏览器保存读回、GitHub CI与合并、源文件哈希／构建／本地D1核验及原生发布步骤交付。
+
+## 追加魔搭发布授权（2026-12-02）
+用户在main合并及Sites发布准备期间明确追加发布魔搭；这取代之前魔搭不发布的阶段限制。沿用现有hqiang335/manxing-travel创空间、免费2核8GB硬件、受保护源码、原公开应用入口及/mnt/workspace/manxing-account-checkpoints目录，环境配置和密钥保持。以已合入main的运行源码做哈希导出、非强制Git推送与官方部署调用，等待新实例Running并核对公网静态文件及匿名账号边界。

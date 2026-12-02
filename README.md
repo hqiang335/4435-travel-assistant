@@ -2,7 +2,7 @@
 
 把旅行讨论、地图和可保存的时间表放在同一个工作台。可以先聊“在成都轻松逛一天，想看公园和老街”，再把选定草案变成可检查的行程预览。**只有接受预览后才会改动正式行程**；保存后可刷新查看，也可撤销。
 
-本文描述当前仓库源码。当前版本包含讨论草案与正式行程的区分、可选个人预算、跨平台安装、专家链接驱动的信息补查和跨行程历史目录。GitHub 与 [Sites 演示站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) 分别发布；旧魔搭站保持原版本。
+本文描述当前仓库源码。当前版本包含讨论草案与正式行程的区分、可选个人预算、跨平台安装、专家链接驱动的信息补查和跨行程历史目录。GitHub 与 [Sites 演示站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site)、[魔搭邮箱站](https://www.modelscope.cn/studios/hqiang335/manxing-travel?mode=full) 分别发布；线上版本以各自发布记录为准。
 
 [本地启动](#本地启动) · [怎么使用](#怎么使用) · [实际架构](#实际架构) · [数据与账号](#数据与账号) · [安装](#安装与离线使用) · [验证](#验证与开发)
 
@@ -154,6 +154,6 @@ npm run build
 - [账号同步、离线补传及分区](docs/verification/account-sync-2026-12-01/README.md)
 - [供应商研究与场所攻略](docs/verification/guide-authorship-2026-11-30/README.md)
 
-GitHub CI 在 PR 和 main 推送时运行测试、构建、本地 D1 以及独立容器重建后的账号恢复检查。[CI 配置](.github/workflows/ci.yml) 不包含魔搭或 Sites 部署步骤。合并与发布是两步，Sites 使用对应源码单独打包发布；魔搭保持原部署。
+GitHub CI 在 PR 和 main 推送时运行测试、构建、本地 D1 以及独立容器重建后的账号恢复检查。[CI 配置](.github/workflows/ci.yml) 不包含魔搭或 Sites 部署步骤。合并与发布是两步。Sites 使用对应源码单独打包发布；魔搭从已合入 main 的运行文件更新原创空间，保留原账号检查点目录和现有环境配置。
 
 [开发约定](AGENTS.md) · [OpenSpec](openspec/README.md) · [运行模块](lib/) · [浏览器模块](public/demo/) · [历史版本与验证](docs/PROJECT_STATUS.md)
