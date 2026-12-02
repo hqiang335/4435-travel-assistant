@@ -18,6 +18,16 @@ const museum={name:'四川博物院',city:'成都',provider_id:'B001C7Y7I2'};
 const happy={name:'成都欢乐谷',city:'成都',provider_id:'B001C80821'};
 const env={DEEPSEEK_API_KEY:'test-key'},visit_date='2026-11-18';
 
+test('an official summer night event retains its date scope and never becomes ordinary winter admission',async()=>{
+  const content=fixture('suzhou-night.txt'),blocks=officialTextBlocks(content,['ticket','opening','reservation'],'2026-12-03',{reference:'2026-12-02'});
+  const price=blocks.find(b=>b.ticket_facts.some(f=>f.amount===348));assert.ok(price);assert.equal(price.date_check.status,'outside');
+  const place={name:'苏州博物馆本馆',city:'苏州'},url='https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml';
+  const directory=[{...place,aliases:[],roots:['https://wglj.suzhou.gov.cn/'],columns:[{url,topics:['ticket'],label:'夜间活动'}]}];
+  const run=day=>readOfficialEvidence(place,'普通门票多少钱',env,{officialDirectory:directory,visit_date:day,as_of_date:'2026-12-02',webFetch:async()=>Response.json({title:place.name,content})});
+  for(const day of ['2026-08-01','2026-12-03'])assert.ok(!(await run(day)).articles.some(a=>a.evidence_blocks.some(b=>b.ticket_facts.some(f=>f.amount===348))));
+  const summer=officialTextBlocks(content,['ticket'],'2026-08-01',{reference:'2026-12-02'}).find(b=>b.ticket_facts.some(f=>f.amount===348));assert.equal(summer.date_check.status,'applicable');
+});
+
 test('official directory binds city, identity, URL prefix and other venue independently of footer',()=>{
   const p=officialProfile(panda);
   assert.equal(officialProfile({...happy,city:'深圳'}),null);

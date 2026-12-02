@@ -1,0 +1,997 @@
+{
+  "mode": "real_browser_model_map_suppliers_and_tripstore",
+  "mocking": false,
+  "physical_device": false,
+  "note": "The verified-round context-edit failure was a covered undo-button harness step. Its saved-readback assertions passed; final-validation repeats it with correct page navigation and passes actual undo/redo.",
+  "cases": [
+    {
+      "phase": "verified-round",
+      "id": "context-edit",
+      "status": "failed",
+      "checks": [
+        "contextual ordinal and cross-day edit",
+        "natural-language acceptance actually saved",
+        "saved trip survives reload"
+      ],
+      "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '撤回上次修改', exact: true })\u001b[22m\n\n    at undoRedo (/Users/q/Desktop/26秋/AI交互式系统/旅游Agent/manxing-assistant-recovery/tests/travel-agency-browser.mjs:65:63)\n    at async file:///Users/q/Desktop/26%E7%A7%8B/AI%E4%BA%A4%E4%BA%92%E5%BC%8F%E7%B3%BB%E7%BB%9F/%E6%97%85%E6%B8%B8Agent/manxing-assistant-recovery/tests/travel-agency-browser.mjs:76:163",
+      "turns": [
+        {
+          "question": "把第一天第二站停留改成90分钟，其他景点和顺序照旧；第二天改成上午十点出发，第一天出发时间不变。帮我一起改好。",
+          "elapsed_ms": 15537,
+          "http_status": 200,
+          "answer": "已一起核算好，方案已更新为待接受的预览，你确认后点接受即可保存。\n\n**第一天（12月3日，出发时间不变 09:00）**\n| 时间 | 安排 | 停留／衔接 |\n| --- | --- | --- |\n| 09:00–11:00 | 人民公园 | 120 分钟 |\n| 11:11–12:41 | 宽窄巷子景区 | 90 分钟；从上一站打车／驾车约 11 分钟 |\n| 13:02–14:32 | 成都杜甫草堂博物馆 | 90 分钟；从上一站打车／驾车约 21 分钟 |\n**第二天（12月4日）**\n- 出发时间：09:00 改为 10:00。\n- 第二天目前还没有已保存的景点站点，因此这次只改了整体的出发时刻；后续添了景点，再按 10:00 往后顺接。\n\n两天的景点和顺序都保持原样，只调整了第一天的停留时长和第二天的出发时间。确认无误就点接受，正式行程会按此更新。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 120,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都杜甫草堂博物馆"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 120,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都杜甫草堂博物馆"
+              }
+            ],
+            "accepted_proposals": null
+          }
+        },
+        {
+          "question": "就按刚才这个方案保存，帮我更新行程卡。",
+          "elapsed_ms": 2061,
+          "http_status": 200,
+          "answer": "正在核对并保存刚才的方案。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 120,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都杜甫草堂博物馆"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 2,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都杜甫草堂博物馆"
+              }
+            ],
+            "accepted_proposals": [
+              "dcf0cf24-4612-491c-a7b6-2e450f6256d8"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "verified-round",
+      "id": "delegated-choice",
+      "status": "passed",
+      "checks": [
+        "agent chooses one alternative and coordinates time plus meal",
+        "natural-language acceptance actually saved",
+        "saved trip survives reload",
+        "followup preserves selected morning and replaces referenced afternoon"
+      ],
+      "failure": null,
+      "turns": [
+        {
+          "question": "人民公园加宽窄巷子，或者武侯祠加锦里，只留其中一组，由你替我选，不要再问兴趣。下午16:30以后去太古里，中午留60分钟吃饭，先别找餐厅。各站时长按你判断，帮我排成可接受的调整并解释取舍。",
+          "elapsed_ms": 21279,
+          "http_status": 200,
+          "answer": "我建议把**人民公园 + 宽窄巷子**这一组留作候选，并在方案里去掉武侯祠和锦里；这只是待接受的调整建议，还没有写进行程卡。\n\n**为什么这样选：** 两组时长相近，但武侯祠和锦里在城南，和市中心的宽窄巷子、太古里方向相反。保留市中心这组可把上午集中在一片区域，减少折返；这是根据两组地点方向的取舍，具体车程要等接驳重算后才能确认。\n\n**待接受预览：第 1 天**\n| 时间 | 安排 | 停留／衔接 |\n| --- | --- | --- |\n| 09:00–10:00 | 人民公园 | 60 分钟 |\n| 10:12–11:42 | 宽窄巷子景区 | 90 分钟；从上一站打车／驾车约 12 分钟 |\n| 12:00–13:00 | 午餐空档 | 60 分钟 |\n| 16:30–18:00 | 成都太古里 | 90 分钟；从上一站打车／驾车约 24 分钟 |\n**几点说明：**\n\n- 太古里安排在 16:30 以后；90 分钟是我按你“时长我来定”给出的建议停留，不是景区规定的开放或闭馆信息。\n- 这段空档没有硬塞景点，是按行程节奏取舍：宽窄巷子到太古里约 24 分钟，若再加一站会更紧；这只是建议，未保存。\n- 午餐目前只有 60 分钟空档，还没有门店；等你选定餐厅后，需从餐厅位置重新核算到太古里的接驳，届时时段可能前后移动。\n\n这个改动目前是待接受的预览，你接受之后才会写进行程卡；如果你想换回武侯祠那一组，或调整停留时长，也可以直接告诉我。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 90,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都武侯祠博物馆"
+              },
+              {
+                "id": "stop-3",
+                "day": 1,
+                "duration": 90,
+                "name": "锦里"
+              },
+              {
+                "id": "stop-4",
+                "day": 1,
+                "duration": 90,
+                "name": "成都太古里"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 90,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都武侯祠博物馆"
+              },
+              {
+                "id": "stop-3",
+                "day": 1,
+                "duration": 90,
+                "name": "锦里"
+              },
+              {
+                "id": "stop-4",
+                "day": 1,
+                "duration": 90,
+                "name": "成都太古里"
+              }
+            ],
+            "accepted_proposals": null
+          }
+        },
+        {
+          "question": "就按刚才这个方案保存，帮我更新行程卡。",
+          "elapsed_ms": 1754,
+          "http_status": 200,
+          "answer": "正在核对并保存刚才的方案。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 90,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都武侯祠博物馆"
+              },
+              {
+                "id": "stop-3",
+                "day": 1,
+                "duration": 90,
+                "name": "锦里"
+              },
+              {
+                "id": "stop-4",
+                "day": 1,
+                "duration": 90,
+                "name": "成都太古里"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 2,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 60,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "meal_breaks": [
+                  {
+                    "meal": "lunch",
+                    "minutes": 60,
+                    "earliest": 720
+                  }
+                ],
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-4",
+                "day": 1,
+                "duration": 90,
+                "earliest_start": 990,
+                "name": "成都太古里"
+              }
+            ],
+            "accepted_proposals": [
+              "8a90435e-f98c-4cd3-a8e1-348308f76fcd"
+            ]
+          }
+        },
+        {
+          "question": "把下午那一站换成成都博物馆，上午保留你选的那组，午餐时长照旧，其他不要动。先给更新后的预览。",
+          "elapsed_ms": 13994,
+          "http_status": 200,
+          "answer": "下午那一站可按你的要求把成都太古里替换为**成都博物馆**，上午人民公园＋宽窄巷子这一组和 60 分钟午餐空档都保留。下面是更新后的待接受预览：\n\n**第 1 天**\n| 时间 | 安排 | 停留／衔接 |\n| --- | --- | --- |\n| 09:00–10:00 | 人民公园 | 60 分钟 |\n| 10:13–11:43 | 宽窄巷子景区 | 90 分钟；从上一站打车／驾车约 13 分钟 |\n| 12:00–13:00 | 午餐空档 | 60 分钟 |\n| 16:30–18:00 | 成都博物馆 | 90 分钟；从上一站打车／驾车约 12 分钟 |\n**本次变化说明：**\n- 本次预览只建议把下午站点由成都太古里改为成都博物馆，站序、停留时长（90 分钟）和其它站尽量不动；尚未保存。\n- 宽窄巷子到成都博物馆的交通资料给出的时长为约 12 分钟；这并不等于整体比其他方案节省 12 分钟，具体车程仍需以实际路线为准。\n- 人民公园到宽窄巷子的衔接按现有正式行程显示为 10:00 出发、约 10:13 抵达；宽窄巷子结束时刻为 11:43，午餐 12:00 开始、13:00 结束，时长仍是 60 分钟。\n- 成都博物馆的开放时间、票种场次、停止入园时间和是否需预约均待核实；若你希望我查一下再决定，说一声即可。\n\n这仍是待接受的预览，你点接受后才会写进行程卡。",
+          "before": {
+            "version": 2,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 60,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "meal_breaks": [
+                  {
+                    "meal": "lunch",
+                    "minutes": 60,
+                    "earliest": 720
+                  }
+                ],
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-4",
+                "day": 1,
+                "duration": 90,
+                "earliest_start": 990,
+                "name": "成都太古里"
+              }
+            ],
+            "accepted_proposals": [
+              "8a90435e-f98c-4cd3-a8e1-348308f76fcd"
+            ]
+          },
+          "after": {
+            "version": 2,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 60,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "meal_breaks": [
+                  {
+                    "meal": "lunch",
+                    "minutes": 60,
+                    "earliest": 720
+                  }
+                ],
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-4",
+                "day": 1,
+                "duration": 90,
+                "earliest_start": 990,
+                "name": "成都太古里"
+              }
+            ],
+            "accepted_proposals": [
+              "8a90435e-f98c-4cd3-a8e1-348308f76fcd"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "verified-round",
+      "id": "mixed-dining-edit",
+      "status": "passed",
+      "checks": [
+        "guide context plus meal and restaurant coordination",
+        "agent selects a real candidate and carries the meal slot",
+        "natural-language acceptance actually saved",
+        "saved trip survives reload"
+      ],
+      "failure": null,
+      "turns": [
+        {
+          "question": "柳浪闻莺有什么看点，按两小时怎么轻松逛？只给攻略，先不改行程。",
+          "elapsed_ms": 21318,
+          "http_status": 200,
+          "answer": "## 柳浪闻莺两小时轻松逛攻略\n\n**[杭州西湖风景名胜区-柳浪闻莺](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F06iG7a)**\n- **亮点**：西湖十景之一，位于西湖东南岸，约17公顷，以柳树景观为核心，种有醉柳、狮柳等特色树种，并搭配紫楠、雪松等名木；园内有闻莺馆、百鸟天堂，以及康熙御题景亭碑等遗迹。南宋时此处是御花园“聚景园”。\n- **推荐理由**：免费开放、地势平坦、沿湖绿道好走，适合“慢慢走、随时坐”的轻松节奏。\n- **权衡**：平台建议用时为0.5–1小时；两小时属于宽裕逛法，节奏可以放慢，但要接受看点密度不算高。12月柳色不如春夏，鸟鸣也少，重点应放在湖景与人文小景上。\n\n### 两小时建议顺序（同一条可走路线，约1.6–2公里）\n\n| 顺序 | 停留点 | 建议时长 | 看什么 |\n|---|---|---|---|\n\n**时间分配说明**：以上合计约120分钟，与行程中已排的 09:00–11:00 两小时一致；各段时长为建议值，可按体力现场压缩或延长。\n\n### 实际注意事项\n\n- **交通**：公交 102、12、12路区间等至“清波门”站下车步行即到；地铁可到吴山广场（7号线，距园约0.3公里）或定安路（1号线，约0.8公里）。\n- **12月3日**：杭州冬季湿冷，湖边风大，建议加防风外套；上午9点光线柔和，适合拍湖景，但柳色偏枯，看点重心放在人文小景与湖面。\n- **轻松逛法**：全程基本平路，园内多长椅与亭子，不必赶点；两小时只走南线一段，不建议再向北延伸至学士公园、涌金门，以免超时。\n- **用餐**：本次不设用餐预算上限；园内及南山路一带餐饮以现场为准，未提供具体报价。\n\n**说明**：以上基于飞猪搜索结果整理，营业时间、票价与实时余量请以现场或另行核对为准；本回答仅为攻略建议，不含预订与下单。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "杭州西湖风景名胜区-柳浪闻莺"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "清河坊历史文化特色街区"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "杭州西湖风景名胜区-柳浪闻莺"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "清河坊历史文化特色街区"
+              }
+            ],
+            "accepted_proposals": null
+          }
+        },
+        {
+          "question": "按刚才说的轻松走法，把第一站停留改成90分钟，第二站保留；午餐留60分钟，给我找第二站附近两家人均100元以内的浙菜馆，不吃动物内脏。餐馆先留备选，不写进活动，帮我把时长和午餐空档一起排好。",
+          "elapsed_ms": 25888,
+          "http_status": 200,
+          "answer": "## 第 1 天 · 调整后的时间表（待接受预览）\n| 时间 | 安排 | 停留／衔接 |\n| --- | --- | --- |\n| 09:00–10:30 | 杭州西湖风景名胜区-柳浪闻莺 | 90 分钟 |\n| 10:41–12:11 | 清河坊历史文化特色街区 | 90 分钟；从上一站打车／驾车约 11 分钟 |\n| 12:11–13:11 | 午餐空档 | 60 分钟 |\n- **主动修改**：第一站停留 120→90 分钟；第二站停留 90 分钟保持不变，只在它后面加了午餐空档。\n- 餐馆按你的要求只作备选，不写进活动；接受这份预览后保存的是停留时长与餐段，不含具体门店。\n\n## 第二站附近的两家浙菜备选（人均 100 元以内）\n\n- **[新周记·巷子里的江南味(鼓楼店)](https://uri.amap.com/poidetail?poiid=B0FFF4XZMX&src=manxing&callnative=0)**：参考人均约 81 元，位于十五奎巷 2-3 号（近鼓楼城门），属于第二站周边、不在街区内部；菜名有龙井虾仁、西湖牛肉羹、桂花糯米藕、油爆虾、手撕包心菜等。\n- **[西月楼·杭帮菜(河坊街店)](https://uri.amap.com/poidetail?poiid=B023B01A33&src=manxing&callnative=0)**：参考人均约 50 元，就在清河坊历史文化特色街区内，逛完第二站后顺路用餐更方便；可见西湖醋鱼、东坡肉、宋嫂鱼羹、龙井虾仁等杭帮菜方向。\n\n两家参考人均都在 100 元以内；西月楼离街区最近，新周记要往鼓楼方向走一小段。\n\n**关于不吃内脏**：两家候选菜名资料里没有把脆皮大肠等内脏菜列作主推，但菜名列表不等于完整菜单。点单时直接说明“不吃动物内脏”，再优先问龙井虾仁、西湖醋鱼、宋嫂鱼羹、糯米藕、青菜豆腐这类菜；不要默认所有杭帮菜馆都完全不使用内脏或共用处理方式。附近杭小厨的资料里出现了脆皮大肠，按你的条件不如这两家稳妥。\n\n午餐 12:11 开始时两家都在营业时段内；西月楼就在街区内，新周记从街区往鼓楼方向走一小段。选定哪家告诉我，我可以把它填进这 60 分钟空档，并按实际位置重算接驳。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "杭州西湖风景名胜区-柳浪闻莺"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "清河坊历史文化特色街区"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "杭州西湖风景名胜区-柳浪闻莺"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "清河坊历史文化特色街区"
+              }
+            ],
+            "accepted_proposals": null
+          }
+        },
+        {
+          "question": "这两家里由你替我选一家更顺路的，安排进刚才的午餐空档，不用再问我口味。",
+          "elapsed_ms": 14172,
+          "http_status": 200,
+          "answer": "## 建议选择：西月楼·杭帮菜(河坊街店)\n\n两家都在第二站附近，步行差距很小，从距离上看西月楼更顺路：\n| 时间 | 安排 | 停留／衔接 |\n| --- | --- | --- |\n| 09:00–10:30 | 杭州西湖风景名胜区-柳浪闻莺 | 90 分钟 |\n| 10:41–12:11 | 清河坊历史文化特色街区 | 90 分钟；从上一站打车／驾车约 11 分钟 |\n| 12:15–13:15 | 西月楼·杭帮菜(河坊街店) | 60 分钟；从上一站步行约 4 分钟 |\n资料提到西月楼在街区里（高银街 129 号；具体地址和营业状态待核实），逛完第二站走过去更近；参考人均也更低一档，但是否能控制在 100 元以内，需以门店当天菜单为准。\n\n## 第 1 天 · 含午餐建议的预览（待接受，尚未排入正式行程）\n\n| 时间 | 安排 | 停留／衔接 |\n| --- | --- | --- |\n| 09:00–10:30 | 杭州西湖风景名胜区-柳浪闻莺 | 90 分钟 |\n| 10:41–12:11 | 清河坊历史文化特色街区 | 90 分钟；从上一站打车／驾车约 11 分钟 |\n| 12:15–13:15 | 西月楼·杭帮菜(河坊街店) 午餐（建议） | 60 分钟；从街区步行约 4 分钟 |\n\n- **预览中的调整**：柳浪闻莺停留 120 → 90 分钟；原本空着的午餐时段建议填入西月楼，60 分钟、步行接驳。\n- **预览中的后续时刻**：如果接受，因为从街区步行过去约 4 分钟，午餐可从 12:11 顺延到 12:15 开始、13:15 结束；其他站的时刻不会改动。\n- 点单时可主动说明不吃动物内脏，并请店员确认菜品实际食材；菜单及分店供应情况以门店当天为准。\n\n这份预览尚未保存；接受后才会把 90 分钟的第一站和这家餐馆的午餐段加入行程。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "杭州西湖风景名胜区-柳浪闻莺"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "清河坊历史文化特色街区"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "杭州西湖风景名胜区-柳浪闻莺"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "清河坊历史文化特色街区"
+              }
+            ],
+            "accepted_proposals": null
+          }
+        },
+        {
+          "question": "就按刚才这个方案保存，帮我更新行程卡。",
+          "elapsed_ms": 2264,
+          "http_status": 200,
+          "answer": "正在核对并保存刚才的方案。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "杭州西湖风景名胜区-柳浪闻莺"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "清河坊历史文化特色街区"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 2,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 90,
+                "name": "杭州西湖风景名胜区-柳浪闻莺"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "清河坊历史文化特色街区"
+              },
+              {
+                "id": "local-lunch",
+                "day": 1,
+                "duration": 60,
+                "earliest_start": 690,
+                "meal_period": "lunch",
+                "name": "西月楼·杭帮菜(河坊街店)"
+              }
+            ],
+            "accepted_proposals": [
+              "65c1091e-7a0c-4068-a934-f52cdec1aa5e"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "final-validation",
+      "id": "context-edit",
+      "status": "passed",
+      "checks": [
+        "contextual ordinal and cross-day edit",
+        "natural-language acceptance actually saved",
+        "saved trip survives reload",
+        "saved edit supports actual UI undo and redo"
+      ],
+      "failure": null,
+      "turns": [
+        {
+          "question": "把第一天第二站停留改成90分钟，其他景点和顺序照旧；第二天改成上午十点出发，第一天出发时间不变。帮我一起改好。",
+          "elapsed_ms": 10813,
+          "http_status": 200,
+          "answer": "两处都一起改好了，下面是核算后的方案（待你接受后才会写入行程）：\n\n**第一天（2026-12-03，出发时间不变，仍 09:00）**\n| 时间 | 安排 | 停留／衔接 |\n| --- | --- | --- |\n| 09:00–11:00 | 人民公园 | 120 分钟 |\n| 11:11–12:41 | 宽窄巷子景区 | 90 分钟；从上一站打车／驾车约 11 分钟 |\n| 13:01–14:31 | 成都杜甫草堂博物馆 | 90 分钟；从上一站打车／驾车约 20 分钟 |\n**第二天（2026-12-04）**：出发时间 09:00 → **10:00**，其余安排不变。\n\n- 拟调整：宽窄巷子停留 120→90 分钟；第二天出发 09:00→10:00（均为待接受预览，尚未保存）。\n- 随之变化的时刻：宽窄巷子与杜甫草堂的到达、离开时间随预览方案相应变化，属于同一组调整连带重算。\n- 第一天出发仍为 09:00，未受影响。\n- 当天交通合计约 31 分钟。\n\n以上为待你接受的预览，接受后才会保存；若还想调整某站顺序或时长，告诉我即可。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 120,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都杜甫草堂博物馆"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 120,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都杜甫草堂博物馆"
+              }
+            ],
+            "accepted_proposals": null
+          }
+        },
+        {
+          "question": "就按刚才这个方案保存，帮我更新行程卡。",
+          "elapsed_ms": 2076,
+          "http_status": 200,
+          "answer": "正在核对并保存刚才的方案。",
+          "before": {
+            "version": 1,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 540,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 120,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都杜甫草堂博物馆"
+              }
+            ],
+            "accepted_proposals": null
+          },
+          "after": {
+            "version": 2,
+            "days": [
+              {
+                "day": 1,
+                "date": "2026-12-03",
+                "start": 540,
+                "end": 1320
+              },
+              {
+                "day": 2,
+                "date": "2026-12-04",
+                "start": 600,
+                "end": 1320
+              }
+            ],
+            "activities": [
+              {
+                "id": "stop-0",
+                "day": 1,
+                "duration": 120,
+                "name": "人民公园"
+              },
+              {
+                "id": "stop-1",
+                "day": 1,
+                "duration": 90,
+                "name": "宽窄巷子景区"
+              },
+              {
+                "id": "stop-2",
+                "day": 1,
+                "duration": 90,
+                "name": "成都杜甫草堂博物馆"
+              }
+            ],
+            "accepted_proposals": [
+              "70d5d5c2-10ec-4afc-8f4f-c276684b46bf"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "calendar-lazy-sku",
+    "problem": "PC reader missed visible date pricing",
+    "fix": "Read same-item public SKU dimensions, date ranges and integer-cent prices; preserve inventory limits.",
+    "regression": "tests/fliggy-product-page.test.mjs",
+    "real_proof": [
+      "product-calendars.json",
+      "worker.json",
+      "browser.json"
+    ]
+  },
+  {
+    "id": "input-amplification",
+    "problem": "Universal baseline exceeded model token budget when the full quote was copied for each amount.",
+    "fix": "Remove repeated source_quote from compact main observations; retain full archived source and answer.",
+    "before": "queries.json baseline/universal",
+    "after": "queries.json repeat-final/universal"
+  },
+  {
+    "id": "official-date-product-scope",
+    "problem": "Suzhou summer night-event 348 yuan appeared as winter museum admission.",
+    "fix": "Inherit original-line date scope before extraction and check official fare product identity.",
+    "before": "queries.json candidate-final/suzhou-museum",
+    "after": "queries.json release-check/suzhou-museum",
+    "regression": "tests/official-place-evidence.test.mjs"
+  },
+  {
+    "id": "non-admission-amounts",
+    "problem": "Compensation 500, purchased-ticket review 1200 and unscoped extras could reach writer observations.",
+    "fix": "Reject guarantee/review amounts and validate bound product amount rows before writing; retain same-parent multi-hall bundles.",
+    "before": [
+      "queries.json final-holdout/qingdao-ocean",
+      "queries.json release-check/chimelong-guide",
+      "queries.json release-check/xiamen-garden"
+    ],
+    "after": "queries.json final-source-check",
+    "regression": "tests/fliggy-product-page.test.mjs"
+  },
+  {
+    "id": "relative-date",
+    "problem": "Tomorrow could be computed from itinerary day instead of the current clock.",
+    "fix": "Pass current Shanghai date and requested trip date separately into main agent and review.",
+    "real_proof": "queries.json repeat-final/disney"
+  },
+  {
+    "id": "supplier-outage",
+    "problem": "Final-source-check Guangzhou and Qingdao encountered FlyAI unavailable/timeout responses; no returned FlyAI product lead was available.",
+    "status": "external_dependency_limit",
+    "countercheck": "During the same round the anonymous product interface returned Guangzhou and Suzhou date prices. These partial answers are retained and not counted as successful price retrieval.",
+    "repeat": "Serial retry also remained partial after two supplier unavailable responses; a later successful guide arrived after most research time had been spent. No successful price retrieval claimed."
+  }
+]
