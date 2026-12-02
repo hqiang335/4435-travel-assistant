@@ -34,3 +34,7 @@
 ## 后续合并
 
 后续查票工作完成后，将对应 main／查票分支合入本整合分支，重点复验共有的 `lib/agent-skills.mjs`、`lib/conversation-tools.mjs`、`lib/jchen-dialogue.mjs` 与 `public/demo/travel-chat.js`。本分支保留双方提交历史，避免用旧版文件整体覆盖查票更新。
+
+## GitHub 与团队交接
+
+代码合并提交：`b5da730707370731e4d9d55e7180b6e13fcee1e0`，父提交为main `93d8b2f9ca805b3491611f597ce9a596c5d09e68` 和jchen `9ee0933152b857bce8841521fa88f1916e074ae2`。已推送独立分支并用GitHub ls-remote读回相同提交；同期main仍为93d8b2f。E03与执行清单两页已追加本轮范围、实际验收、查票partial边界及分支交接，原内容保留。未合并main或部署网站。
