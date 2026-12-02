@@ -11,10 +11,10 @@ test('a mixed marketplace minimum stays with the SKU that actually lists that am
  const sku=(name,price)=>'<div class="mp-ticket-item"><h6 class="mp-ticket-title">'+name+'</h6><span class="mp-ticket-sale">¥'+price+'</span></div>';
  const html='<title>滨湖公园门票-去哪儿网</title><div class="mp-ticket-shelf"><div class="mp-ticket-list"><h5 class="mp-ticket-type-name">成人票</h5><span class="mp-ticket-type-price">¥23.8起</span>'+sku('滨湖公园门票+讲解','23.8')+sku('滨湖公园单人门票',30)+'</div></div>';
  const doc=qunarGroupDocument(html);
- assert.match(doc.content,/公园门票\+讲解/);assert.doesNotMatch(doc.content,/单人门票/);
+ assert.match(doc.content,/公园门票\+讲解/);assert.match(doc.content,/单人门票/);assert.match(doc.content,/¥30起/);
  assert.equal(isQunarTicketPage('https://example.org/touch/detail_5.html'),false);
  const url='https://touch.piao.qunar.com/touch/detail_5000.html';
- assert.equal(attractionBlocks({...doc,url},{name:'滨湖公园',city:'杭州'},['ticket'],'2026-12-01',{question:'普通门票'}).filter(b=>b.ticket_facts?.length).length,0);
+ assert.equal(attractionBlocks({...doc,url},{name:'滨湖公园',city:'杭州'},['ticket'],'2026-12-01',{question:'普通门票'}).filter(b=>b.ticket_facts?.length).map(b=>b.ticket_facts[0].amount).join(','),'30');
 });
 
 test('published tariff clauses outrank prose duplicates and carry the authorized channel',()=>{

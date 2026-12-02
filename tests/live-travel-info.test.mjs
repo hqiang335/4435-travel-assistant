@@ -10,7 +10,7 @@ import {skills} from '../lib/agent-skills.mjs';
 
 const date='2026-12-03',entity='海湾野生动物世界';
 const message=(name,args)=>({role:'assistant',tool_calls:[{id:crypto.randomUUID(),type:'function',function:{name,arguments:JSON.stringify(args)}}]});
-const booking={label:entity+' · 携程',url:'https://you.ctrip.com/ticket/alpha.html',entity_name:entity,read_status:'interactive_or_blocked'};
+const booking={label:entity+' · 飞猪',url:'https://traveldetail.fliggy.com/item.htm?id=12345',entity_name:entity,read_status:'interactive_or_blocked'};
 const input=()=>({trip:conversationTrip(),day:1,scope:{type:'day',day:1},question:'帮我查海湾野生动物世界明天票价，以及这个园怎么玩',memory:{revision:0,items:[],history:[],summary:[]},conversation_protocol:1});
 
 test('live tool exposes a small model contract and keeps explicit identity, city, date and partial objective',async()=>{
@@ -32,7 +32,7 @@ test('live tool exposes a small model contract and keeps explicit identity, city
       }
       return {issues:[],unsupported:[]};
     }}});
-  assert.match(result.answer,/https:\/\/you.ctrip.com\/ticket\/alpha.html/);assert.deepEqual(data.trip,before);
+  assert.match(result.answer,/https:\/\/traveldetail.fliggy.com\/item.htm/);assert.deepEqual(data.trip,before);
 });
 
 test('delegated live lookup bypasses guide reclassification even when another place is selected',async()=>{
@@ -63,7 +63,7 @@ test('one failed platform does not erase a dynamic booking entrance or mark it a
       if(request.query?.includes('site:piao.qunar.com'))throw Error('fixture platform timeout');
       return Response.json(request.query?{results:[{title:entity+'门票预订',url:booking.url,content:entity+'\n请选择游玩日期，正在加载。'}]}:{title:entity+'门票预订',content:entity+'\n请选择游玩日期，正在加载。'});
     }});
-  assert.ok(queries.some(q=>q.includes('site:piao.qunar.com')));assert.ok(queries.some(q=>q.includes('site:you.ctrip.com')));
+  assert.ok(queries.some(q=>q.includes('site:piao.qunar.com')));assert.ok(queries.some(q=>q.includes('site:fliggy.com')));
   assert.ok(bookingEntries(articles).some(e=>e.url===booking.url));
   assert.equal(articles.flatMap(a=>a.evidence_blocks).length,0);
   const status=liveEvidenceStatus({topics:['ticket'],visit_date:date,check_inventory:true},articles);
@@ -107,6 +107,6 @@ test('an unrelated platform tour cannot borrow a ticket entrance identity from n
     {liveLookup:true,visit_date:date,researchTopics:['ticket'],officialFallback:async()=>({articles:[]}),webFetch:async()=>Response.json({results:[
       {title:'地道美食美酒夜游',url:'https://www.klook.cn/zh-CN/activity/999-food-tour/',content:entity+'附近也有其他推荐活动。请选择游玩日期。'}]})});
   assert.equal(bookingEntries(articles).length,0);
-  assert.equal(bookingEntries([{booking_entry:booking},{booking_entry:{...booking,url:booking.url+'?utm_source=qa'}}]).length,1);
-  assert.equal(withBookingEntries('[携程]('+booking.url+')',[{...booking,url:booking.url+'?utm_source=qa'}]),'[携程]('+booking.url+')');
+  assert.equal(bookingEntries([{booking_entry:booking},{booking_entry:{...booking,url:booking.url+'&utm_source=qa'}}]).length,1);
+  assert.equal(withBookingEntries('[携程]('+booking.url+')',[{...booking,url:booking.url+'&utm_source=qa'}]),'[携程]('+booking.url+')');
 });

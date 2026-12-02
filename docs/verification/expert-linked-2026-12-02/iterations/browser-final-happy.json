@@ -1,0 +1,968 @@
+{
+  "mode": "real_browser_model_suppliers_and_fetch",
+  "mocking": false,
+  "physical_device": false,
+  "base": "http://127.0.0.1:48625",
+  "cases": [
+    {
+      "id": "happy",
+      "city": "成都",
+      "question": "成都欢乐谷票价多少，开放时间是几点到几点？",
+      "errors": [],
+      "turns": [
+        {
+          "question": "成都欢乐谷票价多少，开放时间是几点到几点？",
+          "elapsed_ms": 14227,
+          "status": 200,
+          "result": {
+            "ok": true,
+            "answer": "**成都欢乐谷票价**（旅游平台页面展示）\n\n- **成人票：229元起**。[web-mx5wp6mc-t36bf-web-1]\n- **儿童票：119元起**。[web-mx5wp6mc-t36bf-web-1]\n- **学生票：189元起**。[web-mx5wp6mc-t36bf-web-1]\n\n到飞猪查看票种和日期。[web-mx5wp6mc-t36bf-web-1]\n\n**开放时间**：页面当前显示“今日开放 10:00-18:00”。[web-mx5wp6mc-t36bf-web-1]\n\n以上为本次读取的页面展示信息，尚未取得 2026-12-03 选日后的售价及当天独立开放日历；下单时核对日期、票种和场次。\n\n票务与购票入口（按页面核对日期、票种与余票）：\n- [成都欢乐谷 · 飞猪](https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418)",
+            "sources": [
+              {
+                "id": "record-flyai-17q5bl4",
+                "record_id": "record-flyai-17q5bl4",
+                "kind": "supplier_record",
+                "provider": "flyai",
+                "label": "飞猪生成资料",
+                "url": null,
+                "checked_at": "2026-12-02T09:11:12.855Z",
+                "verified": false
+              },
+              {
+                "id": "web-mx5wp6mc-t36bf-web-1",
+                "label": "成都欢乐谷 · 飞猪票务",
+                "provider": "飞猪",
+                "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                "checked_at": "2026-12-02T09:11:21.425Z",
+                "published_at": null,
+                "entity_name": "成都欢乐谷",
+                "entity_bound": true,
+                "publisher_type": "travel_platform",
+                "publisher_verified": false,
+                "source_kind": "web_passage",
+                "retrieval_kind": "fetch",
+                "verification_status": "unverified",
+                "lead_url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F28bw6h",
+                "read_checks": {
+                  "visit_date": "2026-12-03",
+                  "price_kind": "platform_display",
+                  "availability": "not_checked",
+                  "source_class": "travel_platform",
+                  "input_chars": 1052,
+                  "body_clipped": false,
+                  "truncated": null
+                },
+                "booking_entry": {
+                  "label": "成都欢乐谷 · 飞猪",
+                  "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                  "entity_name": "成都欢乐谷",
+                  "provider": "飞猪",
+                  "checked_at": "2026-12-02T09:11:21.424Z",
+                  "read_status": "page_read",
+                  "requested_date": "2026-12-03",
+                  "date_verified": false,
+                  "availability": "not_checked"
+                }
+              }
+            ],
+            "booking_entries": [
+              {
+                "label": "成都欢乐谷 · 飞猪",
+                "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                "entity_name": "成都欢乐谷",
+                "provider": "飞猪",
+                "checked_at": "2026-12-02T09:11:21.424Z",
+                "read_status": "page_read",
+                "requested_date": "2026-12-03",
+                "date_verified": false,
+                "availability": "not_checked"
+              }
+            ],
+            "live_status": {
+              "status": "partial",
+              "entity": "成都欢乐谷",
+              "requested_topics": [
+                "ticket",
+                "opening"
+              ],
+              "requested_date": "2026-12-03",
+              "checked_at": "2026-12-02T09:11:21.439Z",
+              "price_observations": [
+                {
+                  "entity": "成都欢乐谷",
+                  "product": "成人票",
+                  "selected_date": null,
+                  "price_kinds": [
+                    "from_price"
+                  ],
+                  "prices": [
+                    {
+                      "amount": 229,
+                      "currency": "CNY",
+                      "quote": "¥229起"
+                    }
+                  ],
+                  "conditions": null,
+                  "source_id": "web-mx5wp6mc-t36bf-web-1",
+                  "source_class": "travel_platform",
+                  "publisher_verified": false,
+                  "retrieval_kind": "fetch"
+                },
+                {
+                  "entity": "成都欢乐谷",
+                  "product": "儿童票",
+                  "selected_date": null,
+                  "price_kinds": [
+                    "from_price"
+                  ],
+                  "prices": [
+                    {
+                      "amount": 119,
+                      "currency": "CNY",
+                      "quote": "¥119起"
+                    }
+                  ],
+                  "conditions": null,
+                  "source_id": "web-mx5wp6mc-t36bf-web-1",
+                  "source_class": "travel_platform",
+                  "publisher_verified": false,
+                  "retrieval_kind": "fetch"
+                },
+                {
+                  "entity": "成都欢乐谷",
+                  "product": "学生票",
+                  "selected_date": null,
+                  "price_kinds": [
+                    "from_price"
+                  ],
+                  "prices": [
+                    {
+                      "amount": 189,
+                      "currency": "CNY",
+                      "quote": "¥189起"
+                    }
+                  ],
+                  "conditions": null,
+                  "source_id": "web-mx5wp6mc-t36bf-web-1",
+                  "source_class": "travel_platform",
+                  "publisher_verified": false,
+                  "retrieval_kind": "fetch"
+                }
+              ],
+              "missing": [
+                "selected_date_price",
+                "opening_for_date"
+              ],
+              "calendar_reader": "not_configured",
+              "booking_entries": [
+                {
+                  "label": "成都欢乐谷 · 飞猪",
+                  "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                  "entity_name": "成都欢乐谷",
+                  "provider": "飞猪",
+                  "checked_at": "2026-12-02T09:11:21.424Z",
+                  "read_status": "page_read",
+                  "requested_date": "2026-12-03",
+                  "date_verified": false,
+                  "availability": "not_checked"
+                }
+              ],
+              "next_action": "查询已执行，但请求仍有缺口。按原问题决定是否补查所缺字段；不要重复相同查询。保留已取得的有效资料和购票入口，分别说明公示价、展示起价与选日价；入口不证明有票。"
+            },
+            "blocks": [
+              {
+                "type": "supplier_advice",
+                "id": "record-flyai-17q5bl4",
+                "record_id": "record-flyai-17q5bl4",
+                "provider": "flyai",
+                "queried_at": "2026-12-02T09:11:12.855Z",
+                "text": "- **开放时间**：11/13–12/21 期间为 **10:00–18:00**；最晚入园时间为 17:00（12 月 3 日在此区间内，适用该时段）",
+                "full_text": "基于飞猪搜索结果，成都欢乐谷的信息如下：\n\n**[成都欢乐谷](https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F28bw6h)**\n- **开放时间**：11/13–12/21 期间为 **10:00–18:00**；最晚入园时间为 17:00（12 月 3 日在此区间内，适用该时段）\n- **票价**：飞猪该景点详情中**未提供票价数据**，无法给出准确价格，建议以景区官网（cd.happyvalley.cn）或购票页面当日公示为准\n- **地址**：四川省成都市金牛区西华大道16号\n- **交通**：地铁6号线西华大道站 D 口出（约 0.6 km）；公交 48 路、119 路、715A 路可达\n- **游玩建议**：建议游玩时长约 1 天；需实名入园；园区含七大主题区、130 余项体验项目\n\n**提示**：12 月 3 日 18:00 闭园，若计划当天深度游玩，建议上午开园（10:00）即入园；以上仅为信息查询，未进行任何预订或支付。",
+                "sources": [],
+                "reviewed_excerpt": true
+              }
+            ],
+            "supplier_results": [
+              {
+                "provider": "flyai",
+                "tool": "consult",
+                "status": "ok",
+                "item_count": 0,
+                "error": null,
+                "metrics": {
+                  "elapsed_ms": 7909,
+                  "requests": 1
+                },
+                "request_id": "648fa289-a6c6-451f-843a-27e5230d6265"
+              }
+            ],
+            "research_status": {
+              "articles": [
+                {
+                  "id": "web-mx5wp6mc-t36bf-web-1",
+                  "label": "成都欢乐谷 · 飞猪票务",
+                  "provider": "飞猪",
+                  "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                  "checked_at": "2026-12-02T09:11:21.425Z",
+                  "published_at": null,
+                  "entity_name": "成都欢乐谷",
+                  "entity_bound": true,
+                  "passage": "成都欢乐谷\n# 成都欢乐谷\n开放时间(页面当前显示,未选择出行日期):今日开放 10:00-18:00\n\n成都欢乐谷\n公告: 【欢乐光年临时封停】 成都欢乐谷 亲爱的游客朋友: 很高兴与您相遇在成都欢乐谷。 亲爱的游客朋友: 很高兴与您相遇在成都欢乐谷。 为给您带来更震撼、更好的游玩体验,2025年10月14日成都欢乐谷正在全力推进欢乐光年升级改造工程,深海探奇、飞越西部、哥伦布大探险、X战车、冲浪者等项目暂停开放。由此给您带来的不便,我们深表歉意。 此刻的暂别,是为了更盛大的相见。升级改造后,将为您呈现包括飞行影院、家庭过山车、W型过山车等在内的多项全新游乐设备和潮酷文化演艺,一个融合更多欢笑与尖叫的奇妙新世界月精彩绽放,敬请期待! 公告: 【欢乐光年临时封停】 亲爱的游客朋友: 很高兴与您相遇在成都欢乐谷。 为给您带来更震撼、更好的游玩体验,2025年10月14日成都欢乐谷正在全力推进欢乐光年升级改造工程,深海探奇、飞越西部、哥伦布大探险、X战车、冲浪者等项目暂停开放。由此给您带来的不便,我们深表歉意。 此刻的暂别,是为了更盛大的相见。升级改造后,将为您呈现包括飞行影院、家庭过山车、W型过山车等在内的多项全新游乐设备和潮酷文化演艺,一个融合更多欢笑与尖叫的奇妙新世界月精彩绽放,敬请期待! 公告: 【欢乐光年临时封停】 为给您带来更震撼、更好的游玩体验,2025年10月14日成都欢乐谷正在全力推进欢乐光年升级改造工程,深海探奇、飞越西部、哥伦布大探险、X战车、冲浪者等项目暂停开放。由此给您带来的不便,我们深表歉意。 此刻的暂别,是为了更盛大的相见。 升级改造后,将为您呈现包括飞行影院、家庭过山车、W型过山车等在内的多项全新游乐设备和潮酷文化演艺,一个融合更多欢笑与尖叫的奇妙新世界月精彩绽放,敬请期待!\n\n¥229起\n\n¥119起\n\n¥189起",
+                  "evidence_blocks": [
+                    {
+                      "text": "# 成都欢乐谷\n开放时间(页面当前显示,未选择出行日期):今日开放 10:00-18:00",
+                      "topics": [
+                        "opening"
+                      ],
+                      "format": "paragraph",
+                      "date_check": {
+                        "status": "unknown",
+                        "ranges": []
+                      },
+                      "ticket_facts": []
+                    },
+                    {
+                      "text": "成都欢乐谷\n公告: 【欢乐光年临时封停】 成都欢乐谷 亲爱的游客朋友: 很高兴与您相遇在成都欢乐谷。 亲爱的游客朋友: 很高兴与您相遇在成都欢乐谷。 为给您带来更震撼、更好的游玩体验,2025年10月14日成都欢乐谷正在全力推进欢乐光年升级改造工程,深海探奇、飞越西部、哥伦布大探险、X战车、冲浪者等项目暂停开放。由此给您带来的不便,我们深表歉意。 此刻的暂别,是为了更盛大的相见。升级改造后,将为您呈现包括飞行影院、家庭过山车、W型过山车等在内的多项全新游乐设备和潮酷文化演艺,一个融合更多欢笑与尖叫的奇妙新世界月精彩绽放,敬请期待! 公告: 【欢乐光年临时封停】 亲爱的游客朋友: 很高兴与您相遇在成都欢乐谷。 为给您带来更震撼、更好的游玩体验,2025年10月14日成都欢乐谷正在全力推进欢乐光年升级改造工程,深海探奇、飞越西部、哥伦布大探险、X战车、冲浪者等项目暂停开放。由此给您带来的不便,我们深表歉意。 此刻的暂别,是为了更盛大的相见。升级改造后,将为您呈现包括飞行影院、家庭过山车、W型过山车等在内的多项全新游乐设备和潮酷文化演艺,一个融合更多欢笑与尖叫的奇妙新世界月精彩绽放,敬请期待! 公告: 【欢乐光年临时封停】 为给您带来更震撼、更好的游玩体验,2025年10月14日成都欢乐谷正在全力推进欢乐光年升级改造工程,深海探奇、飞越西部、哥伦布大探险、X战车、冲浪者等项目暂停开放。由此给您带来的不便,我们深表歉意。 此刻的暂别,是为了更盛大的相见。 升级改造后,将为您呈现包括飞行影院、家庭过山车、W型过山车等在内的多项全新游乐设备和潮酷文化演艺,一个融合更多欢笑与尖叫的奇妙新世界月精彩绽放,敬请期待!",
+                      "topics": [
+                        "opening",
+                        "activities"
+                      ],
+                      "format": "paragraph",
+                      "date_check": {
+                        "status": "unknown",
+                        "ranges": []
+                      },
+                      "ticket_facts": []
+                    },
+                    {
+                      "text": "¥229起",
+                      "topics": [
+                        "ticket"
+                      ],
+                      "format": "paragraph",
+                      "product_name": "成人票",
+                      "marketplace_section": "门票",
+                      "source_quote": "门票 · 成人票 · ¥229起",
+                      "currency": "CNY",
+                      "date_check": {
+                        "status": "unknown",
+                        "ranges": []
+                      },
+                      "ticket_facts": [
+                        {
+                          "amount": 229,
+                          "currency": "CNY",
+                          "quote": "¥229起",
+                          "audience": [],
+                          "session": "unspecified",
+                          "price_kind": "from_price",
+                          "availability": "not_checked"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "¥119起",
+                      "topics": [
+                        "ticket"
+                      ],
+                      "format": "paragraph",
+                      "product_name": "儿童票",
+                      "marketplace_section": "门票",
+                      "source_quote": "门票 · 儿童票 · ¥119起",
+                      "currency": "CNY",
+                      "date_check": {
+                        "status": "unknown",
+                        "ranges": []
+                      },
+                      "ticket_facts": [
+                        {
+                          "amount": 119,
+                          "currency": "CNY",
+                          "quote": "¥119起",
+                          "audience": [],
+                          "session": "unspecified",
+                          "price_kind": "from_price",
+                          "availability": "not_checked"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "¥189起",
+                      "topics": [
+                        "ticket"
+                      ],
+                      "format": "paragraph",
+                      "product_name": "学生票",
+                      "marketplace_section": "门票",
+                      "source_quote": "门票 · 学生票 · ¥189起",
+                      "currency": "CNY",
+                      "date_check": {
+                        "status": "unknown",
+                        "ranges": []
+                      },
+                      "ticket_facts": [
+                        {
+                          "amount": 189,
+                          "currency": "CNY",
+                          "quote": "¥189起",
+                          "audience": [],
+                          "session": "unspecified",
+                          "price_kind": "from_price",
+                          "availability": "not_checked"
+                        }
+                      ]
+                    }
+                  ],
+                  "publisher_type": "travel_platform",
+                  "publisher_verified": false,
+                  "source_kind": "web_passage",
+                  "retrieval_kind": "fetch",
+                  "verification_status": "unverified",
+                  "lead_url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F28bw6h",
+                  "read_checks": {
+                    "visit_date": "2026-12-03",
+                    "price_kind": "platform_display",
+                    "availability": "not_checked",
+                    "source_class": "travel_platform",
+                    "input_chars": 1052,
+                    "body_clipped": false,
+                    "truncated": null
+                  },
+                  "booking_entry": {
+                    "label": "成都欢乐谷 · 飞猪",
+                    "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                    "entity_name": "成都欢乐谷",
+                    "provider": "飞猪",
+                    "checked_at": "2026-12-02T09:11:21.424Z",
+                    "read_status": "page_read",
+                    "requested_date": "2026-12-03",
+                    "date_verified": false,
+                    "availability": "not_checked"
+                  }
+                }
+              ],
+              "sources": [
+                {
+                  "id": "web-mx5wp6mc-t36bf-web-1",
+                  "label": "成都欢乐谷 · 飞猪票务",
+                  "provider": "飞猪",
+                  "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                  "checked_at": "2026-12-02T09:11:21.425Z",
+                  "published_at": null,
+                  "entity_name": "成都欢乐谷",
+                  "entity_bound": true,
+                  "publisher_type": "travel_platform",
+                  "publisher_verified": false,
+                  "source_kind": "web_passage",
+                  "retrieval_kind": "fetch",
+                  "verification_status": "unverified",
+                  "lead_url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F28bw6h",
+                  "read_checks": {
+                    "visit_date": "2026-12-03",
+                    "price_kind": "platform_display",
+                    "availability": "not_checked",
+                    "source_class": "travel_platform",
+                    "input_chars": 1052,
+                    "body_clipped": false,
+                    "truncated": null
+                  },
+                  "booking_entry": {
+                    "label": "成都欢乐谷 · 飞猪",
+                    "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                    "entity_name": "成都欢乐谷",
+                    "provider": "飞猪",
+                    "checked_at": "2026-12-02T09:11:21.424Z",
+                    "read_status": "page_read",
+                    "requested_date": "2026-12-03",
+                    "date_verified": false,
+                    "availability": "not_checked"
+                  }
+                }
+              ],
+              "research_reason": "official_facts",
+              "errors": []
+            },
+            "routing": {
+              "version": "supplier-routing/2.1.1",
+              "strategy": "domain",
+              "domain": "attraction",
+              "official_facts": true,
+              "required_topics": [
+                "ticket",
+                "opening"
+              ],
+              "initial_providers": [
+                "flyai"
+              ],
+              "secondary_provider": null,
+              "available_providers": [
+                "meituan",
+                "flyai"
+              ],
+              "evidence_mode": "live",
+              "supplement": {
+                "provider": null,
+                "reason": "no_complementary_provider",
+                "topics": [],
+                "status": "not_needed"
+              }
+            },
+            "phase_timings": [
+              {
+                "phase": "base_evidence",
+                "start_ms": 2,
+                "milliseconds": 3,
+                "status": "ok"
+              },
+              {
+                "phase": "primary_suppliers",
+                "start_ms": 3,
+                "milliseconds": 7910,
+                "status": "ok",
+                "providers": [
+                  "flyai"
+                ]
+              },
+              {
+                "phase": "evidence_selection",
+                "start_ms": 7913,
+                "milliseconds": 5,
+                "status": "ok"
+              },
+              {
+                "phase": "web_supplement",
+                "start_ms": 7920,
+                "milliseconds": 656,
+                "status": "ok",
+                "reason": "official_facts",
+                "topics": [
+                  "ticket",
+                  "opening"
+                ]
+              },
+              {
+                "phase": "evidence_selection",
+                "start_ms": 8576,
+                "milliseconds": 2,
+                "status": "ok"
+              },
+              {
+                "phase": "writer",
+                "start_ms": 8579,
+                "milliseconds": 8,
+                "status": "ok"
+              }
+            ],
+            "evidence_summary": {
+              "version": "research-evidence/1.4.0",
+              "claims": 9,
+              "gaps": [
+                {
+                  "topic": "ticket",
+                  "kind": "basis",
+                  "reason": "direct_current_evidence_not_verified",
+                  "claim_ids": [
+                    "claim-1mdaz2y",
+                    "claim-y5dv0j",
+                    "claim-1q0mt69"
+                  ]
+                },
+                {
+                  "topic": "opening",
+                  "kind": "basis",
+                  "reason": "direct_current_evidence_not_verified",
+                  "claim_ids": [
+                    "claim-1ng3oxh",
+                    "claim-sgtm18",
+                    "claim-wtkm1e"
+                  ]
+                }
+              ],
+              "excluded_count": 0
+            },
+            "writer_trace": {
+              "role": "researcher",
+              "presentation": "linked_page_fields",
+              "ticket_rows": 3,
+              "model_calls": 0,
+              "composition_calls": 0,
+              "calls": [
+                {
+                  "role": "researcher",
+                  "presentation": "linked_page_fields",
+                  "ticket_rows": 3,
+                  "model_calls": 0,
+                  "composition_calls": 0
+                }
+              ]
+            },
+            "trace": {
+              "role": "researcher",
+              "presentation": "linked_page_fields",
+              "ticket_rows": 3,
+              "model_calls": 0,
+              "composition_calls": 0,
+              "calls": [
+                {
+                  "role": "researcher",
+                  "presentation": "linked_page_fields",
+                  "ticket_rows": 3,
+                  "model_calls": 0,
+                  "composition_calls": 0
+                }
+              ]
+            },
+            "place": null,
+            "visit_date": "2026-12-03",
+            "articles": [
+              {
+                "id": "web-mx5wp6mc-t36bf-web-1",
+                "label": "成都欢乐谷 · 飞猪票务",
+                "provider": "飞猪",
+                "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                "checked_at": "2026-12-02T09:11:21.425Z",
+                "published_at": null,
+                "entity_name": "成都欢乐谷",
+                "entity_bound": true,
+                "publisher_type": "travel_platform",
+                "publisher_verified": false,
+                "source_kind": "web_passage",
+                "retrieval_kind": "fetch",
+                "verification_status": "unverified",
+                "lead_url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F28bw6h",
+                "read_checks": {
+                  "visit_date": "2026-12-03",
+                  "price_kind": "platform_display",
+                  "availability": "not_checked",
+                  "source_class": "travel_platform",
+                  "input_chars": 1052,
+                  "body_clipped": false,
+                  "truncated": null
+                },
+                "booking_entry": {
+                  "label": "成都欢乐谷 · 飞猪",
+                  "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                  "entity_name": "成都欢乐谷",
+                  "provider": "飞猪",
+                  "checked_at": "2026-12-02T09:11:21.424Z",
+                  "read_status": "page_read",
+                  "requested_date": "2026-12-03",
+                  "date_verified": false,
+                  "availability": "not_checked"
+                }
+              }
+            ],
+            "links": [],
+            "task": {
+              "area_only": false,
+              "single_adult_admission": false,
+              "check_inventory": false,
+              "research_needs": [
+                {
+                  "topic": "ticket",
+                  "entity": "成都欢乐谷",
+                  "terms": "成都欢乐谷票价多少，开放时间是几点到几点？"
+                },
+                {
+                  "topic": "opening",
+                  "entity": "成都欢乐谷",
+                  "terms": "成都欢乐谷票价多少，开放时间是几点到几点？"
+                }
+              ],
+              "city": "成都",
+              "answer_kind": "policy",
+              "topics": [
+                "ticket",
+                "opening"
+              ],
+              "intent": "place",
+              "day": 1,
+              "anchor": "成都欢乐谷",
+              "kinds": [
+                "visit"
+              ],
+              "scope": "nearby",
+              "keyword": "",
+              "exclude_terms": [],
+              "change_choices": false,
+              "mode": "auto",
+              "operation": "reorder"
+            },
+            "answer_review": {
+              "status": "reviewed",
+              "input_chars": 439,
+              "complete": true
+            },
+            "conversation_state": {
+              "trip_id": "af004ef2-0619-414b-8cc7-b009d818770e",
+              "entities": [],
+              "candidate_names": [],
+              "candidate_order": [],
+              "last_place_id": null,
+              "pending": null,
+              "draft": null
+            },
+            "observability": {
+              "trace": [
+                {
+                  "stage": "agent_graph",
+                  "graph": "travel",
+                  "node": "context"
+                },
+                {
+                  "stage": "agent_graph",
+                  "graph": "travel",
+                  "node": "conversation"
+                },
+                {
+                  "role": "jchen_conversation",
+                  "model": "deepseek-flash",
+                  "skill": "travel-skills/2.2.0-expert-links",
+                  "milliseconds": 1092,
+                  "first_token_ms": null,
+                  "usage": {
+                    "prompt_tokens": 9701,
+                    "completion_tokens": 127,
+                    "total_tokens": 9828,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 5760
+                    },
+                    "prompt_cache_hit_tokens": 5760,
+                    "prompt_cache_miss_tokens": 3941
+                  },
+                  "finish_reason": "tool_calls",
+                  "status": "ok"
+                },
+                {
+                  "stage": "agent_graph",
+                  "graph": "travel",
+                  "node": "context"
+                },
+                {
+                  "stage": "agent_graph",
+                  "graph": "travel",
+                  "node": "intent"
+                },
+                {
+                  "stage": "agent_graph",
+                  "graph": "travel",
+                  "node": "choose_action"
+                },
+                {
+                  "stage": "agent_graph",
+                  "graph": "travel",
+                  "node": "normalize"
+                },
+                {
+                  "stage": "resolved_task",
+                  "intent": "place",
+                  "operation": "reorder",
+                  "scope": "nearby",
+                  "mode": "auto",
+                  "anchor": "成都欢乐谷",
+                  "kinds": [
+                    "visit"
+                  ],
+                  "single_adult_admission": false
+                },
+                {
+                  "stage": "agent_graph",
+                  "graph": "travel",
+                  "node": "resolve_visit"
+                },
+                {
+                  "role": "admission_party",
+                  "model": "deepseek-flash",
+                  "skill": "travel-skills/2.2.0-expert-links",
+                  "milliseconds": 508,
+                  "first_token_ms": null,
+                  "usage": {
+                    "prompt_tokens": 200,
+                    "completion_tokens": 13,
+                    "total_tokens": 213,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0
+                    },
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 200
+                  },
+                  "finish_reason": "stop",
+                  "status": "ok"
+                },
+                {
+                  "stage": "agent_graph",
+                  "graph": "travel",
+                  "node": "visit_services"
+                },
+                {
+                  "stage": "agent_graph",
+                  "graph": "travel",
+                  "node": "resolve_place"
+                },
+                {
+                  "stage": "ticket_scope",
+                  "entity": "成都欢乐谷",
+                  "visit_date": "2026-12-03",
+                  "date_source": "itinerary",
+                  "as_of_date": "2026-12-02",
+                  "map": "deferred"
+                },
+                {
+                  "phase": "base_evidence",
+                  "start_ms": 2,
+                  "milliseconds": 3,
+                  "status": "ok"
+                },
+                {
+                  "tool": "supplier_flyai",
+                  "input": {
+                    "city": "成都",
+                    "scope": "place",
+                    "topics": [
+                      "ticket",
+                      "opening"
+                    ],
+                    "subject": "成都欢乐谷",
+                    "question": "成都欢乐谷票价多少，开放时间是几点到几点？"
+                  },
+                  "status": "ok",
+                  "milliseconds": 7910
+                },
+                {
+                  "phase": "primary_suppliers",
+                  "start_ms": 3,
+                  "milliseconds": 7910,
+                  "status": "ok",
+                  "providers": [
+                    "flyai"
+                  ]
+                },
+                {
+                  "phase": "evidence_selection",
+                  "start_ms": 7913,
+                  "milliseconds": 5,
+                  "status": "ok"
+                },
+                {
+                  "phase": "web_evidence",
+                  "operation": "expert_links"
+                },
+                {
+                  "tool": "research_web",
+                  "input": {
+                    "host": "router.feizhu.com"
+                  },
+                  "status": "unavailable",
+                  "milliseconds": 284
+                },
+                {
+                  "phase": "web_evidence",
+                  "operation": "expert_link_redirect",
+                  "url": "https://router.feizhu.com/multi/webview?url=https%3A%2F%2Frouter.feizhu.com%2Fws%2F28bw6h",
+                  "status": "followed"
+                },
+                {
+                  "tool": "research_web",
+                  "input": {
+                    "host": "api.deepseek.com"
+                  },
+                  "status": "ok",
+                  "milliseconds": 341
+                },
+                {
+                  "phase": "web_evidence",
+                  "operation": "fetch",
+                  "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                  "status": "ok",
+                  "body_chars": 2658,
+                  "truncated": null
+                },
+                {
+                  "phase": "web_evidence",
+                  "operation": "candidate_decision",
+                  "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                  "entity": "成都欢乐谷",
+                  "action": "retain",
+                  "reason": "accepted",
+                  "body_clipped": false,
+                  "output_blocks": 5
+                },
+                {
+                  "phase": "web_evidence",
+                  "operation": "ticket_calendar",
+                  "url": "https://market.m.taobao.com/app/trip/rx-trip-ticket-pc/pages/detail?poiId=35069418",
+                  "entity": "成都欢乐谷",
+                  "reason": "reader_not_configured",
+                  "status": "unavailable",
+                  "received_rows": 0
+                },
+                {
+                  "phase": "web_evidence",
+                  "operation": "ticket_gap",
+                  "reason": "interactive_calendar_unverified"
+                },
+                {
+                  "phase": "web_supplement",
+                  "start_ms": 7920,
+                  "milliseconds": 656,
+                  "status": "ok",
+                  "reason": "official_facts",
+                  "topics": [
+                    "ticket",
+                    "opening"
+                  ]
+                },
+                {
+                  "phase": "evidence_selection",
+                  "start_ms": 8576,
+                  "milliseconds": 2,
+                  "status": "ok"
+                },
+                {
+                  "phase": "writer",
+                  "start_ms": 8579,
+                  "milliseconds": 8,
+                  "status": "ok"
+                },
+                {
+                  "stage": "live_information",
+                  "status": "partial",
+                  "missing": [
+                    "selected_date_price",
+                    "opening_for_date"
+                  ],
+                  "calendar_reader": "not_configured",
+                  "visit_date": "2026-12-03",
+                  "booking_entries": 1
+                },
+                {
+                  "stage": "conversation_tool",
+                  "tool": "get_live_travel_info",
+                  "step": 1,
+                  "status": "ok",
+                  "terminal": false
+                },
+                {
+                  "role": "jchen_conversation",
+                  "model": "deepseek-flash",
+                  "skill": "travel-skills/2.2.0-expert-links",
+                  "milliseconds": 1650,
+                  "first_token_ms": null,
+                  "usage": {
+                    "prompt_tokens": 11287,
+                    "completion_tokens": 199,
+                    "total_tokens": 11486,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 9728
+                    },
+                    "prompt_cache_hit_tokens": 9728,
+                    "prompt_cache_miss_tokens": 1559
+                  },
+                  "finish_reason": "stop",
+                  "status": "ok"
+                },
+                {
+                  "role": "answer_integration",
+                  "model": "deepseek-flash",
+                  "skill": "travel-skills/2.2.0-expert-links",
+                  "milliseconds": 980,
+                  "first_token_ms": null,
+                  "usage": {
+                    "prompt_tokens": 3049,
+                    "completion_tokens": 64,
+                    "total_tokens": 3113,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 384
+                    },
+                    "prompt_cache_hit_tokens": 384,
+                    "prompt_cache_miss_tokens": 2665
+                  },
+                  "finish_reason": "stop",
+                  "status": "ok"
+                },
+                {
+                  "stage": "answer_integration",
+                  "status": "reviewed",
+                  "input_chars": 439,
+                  "output_chars": 439,
+                  "edited_lines": 0,
+                  "rejected_edits": 0,
+                  "milliseconds": 980
+                }
+              ],
+              "usage": {
+                "input_tokens": 24237,
+                "output_tokens": 403,
+                "cache_hit_tokens": 15872,
+                "model_calls": 4,
+                "tool_calls": 3,
+                "provider_calls": 0,
+                "web_calls": 2,
+                "supplier_calls": 1
+              },
+              "elapsed_ms": 12866,
+              "first_progress_ms": 14,
+              "first_content_ms": 12865,
+              "route": "coordinator",
+              "skill_version": "travel-skills/2.2.0-expert-links",
+              "model": "deepseek-flash",
+              "evidence_cache": {
+                "scope": "server_conversation",
+                "persistence": "ephemeral",
+                "session": "new_session",
+                "hits": 0,
+                "misses": 3,
+                "events": [
+                  {
+                    "kind": "answer",
+                    "status": "miss",
+                    "reason": "not_cached"
+                  },
+                  {
+                    "kind": "answer",
+                    "status": "miss",
+                    "reason": "not_cached"
+                  },
+                  {
+                    "kind": "evidence",
+                    "status": "miss",
+                    "reason": "fresh_lookup_required"
+                  }
+                ]
+              }
+            },
+            "memory_revision": 0,
+            "evidence_session": "041f76ba-e3f1-4eb7-ba18-42e996db4eca"
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "file": "happy-0-1440.png",
+          "metrics": {
+            "viewport": 1440,
+            "document": 1440,
+            "chat": 460,
+            "client": 460,
+            "compose": 988,
+            "height": 1000
+          }
+        },
+        {
+          "file": "happy-0-390.png",
+          "metrics": {
+            "viewport": 390,
+            "document": 390,
+            "chat": 390,
+            "client": 390,
+            "compose": 844,
+            "height": 844
+          }
+        }
+      ],
+      "reload_preserved": true,
+      "status": "passed"
+    }
+  ],
+  "status": "passed"
+}

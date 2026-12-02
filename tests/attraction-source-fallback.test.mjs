@@ -20,7 +20,7 @@ test('thin nonempty search body triggers Fetch; website is optional, package and
     ]});
     return Response.json({title:'成都动物园',content:'# 成都动物园\n\n### 门票\n\n##### 成人票\n\n¥20起\n\n##### 儿童票\n\n¥10起\n\n## 游客点评\n\n成人票1元'});
   }});
-  assert.equal(calls.filter(c=>c.url.endsWith('/search')).length,2);
+  assert.equal(calls.filter(c=>c.url.endsWith('/search')).length,1);
   assert.equal(calls.filter(c=>c.url.endsWith('/fetch')).length,1);
   assert.equal(articles[0].publisher_type,'travel_platform');assert.equal(articles[0].publisher_verified,false);
   const input={place,question:'票价信息',articles,visit_date:date,party_size:2};
@@ -75,7 +75,7 @@ test('usable platform data comes before a configured official site without anoth
   const articles=await researchAttractionWeb(place,'票价信息',env,{officialFallback:()=>{throw Error('official read should not run');},webFetch:async(url,opts)=>{
     calls.push({url,body:JSON.parse(opts.body)});return Response.json({results:[{title:place.name,url:'https://piao.qunar.com/touch/detail_9616.html',content:place.name+'\n\n门票价格\n\n成人票：20元/人'}]});
   }});
-  assert.equal(calls.length,1);assert.match(calls[0].body.query,/site:piao.qunar.com/);assert.equal(articles[0].publisher_type,'travel_platform');
+  assert.equal(calls.length,1);assert.match(calls[0].body.query,/site:fliggy.com/);assert.equal(articles[0].publisher_type,'travel_platform');
 });
 test('platform subcategories cannot reclassify a VR exhibition or tour as ordinary admission',()=>{
   const frozen=JSON.parse(fs.readFileSync(new URL('../docs/verification/attraction-source-fallback/new-museum.json',import.meta.url)));
@@ -92,7 +92,7 @@ test('an adult amount cannot hide an advertised child or student ticket without 
       {title:place.name+'学生票',url:'https://piao.qunar.com/touch/productdetail.htm?productId=2',content:'# '+place.name+'学生票\n\n限全日制学生；价格请选日期'},
     ]});
   }});
-  assert.equal(supplements,1);assert.equal(searches,2);
+  assert.equal(supplements,1);assert.equal(searches,1);
   const catalog=buildTicketCatalog({place,question:'票价信息',visit_date:date,articles});
   assert.deepEqual(catalog.entries.map(e=>e.amount),[20,10]);
 });

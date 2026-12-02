@@ -211,7 +211,7 @@ export function memoryContext(thread) {
   return {revision:thread.memory.revision,items:active,summary_state:summaryState(thread),
     // Source-bearing extractive summary: assistant proposals never become accepted trip facts.
     summary:source.slice(0,-6).slice(-30).map(m=>({source_id:m.id,scope:m.scope,text:m.content.slice(0,300)})),
-    history:recent.filter(m=>!forgotten.has(m.id)).slice(-12).map(m=>({role:m.role,content:m.content.slice(0,2000),scope:m.scope}))};
+    history:recent.filter(m=>!forgotten.has(m.id)).slice(-12).map(m=>({role:m.role,content:m.content,scope:m.scope}))};
 }
 export async function deleteThread(id) {
   const account=workspaceAccount(),db=await database(account);
