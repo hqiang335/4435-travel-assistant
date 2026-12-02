@@ -1,0 +1,13 @@
+# 高德 MCP 配置型 bundle —— 设计脚手架（未安装）
+# 复用 Codex 已配置的 @amap/amap-maps-mcp-server；凭据用 Loader !!js 引用，不写进文件。
+- insert:
+    - id: amap-maps
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: amap
+        transport: stdio
+        command: npx
+        args: ["-y", "@amap/amap-maps-mcp-server"]
+        env:
+          AMAP_MAPS_API_KEY: !!js "env.AMAP_MAPS_API_KEY"
+        failOnStartupError: true

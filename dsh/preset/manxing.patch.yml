@@ -1,0 +1,46 @@
+# 慢行 Agent preset —— 设计脚手架（未安装）
+# 依据 compositions 文档格式；`tool-manxing` / `skill-manxing` 两个 row 需自定义插件，
+# 安装前按 docs/dsh-architecture.md §7 核对 dsh-tools / dsh-skill 的注册 API。
+- insert:
+    - id: preset-manxing
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: manxing
+        name: 慢行旅行助手
+        description: 地图 + AI 旅行助手：票价核验、攻略、行程改程。
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是"慢行"旅行助手。区分讨论草案与正式行程，只有接受预览才改行程。
+                票价分五类：起价/公示价/选日价/库存/结算价；没查到 ≠ 未公布。
+                混合题拆成票务/攻略/核验子任务并行，交付前按交付审阅准则去重并保留全部步骤。
+          # TODO: 自定义结构化工具插件（query_ticket_price / query_guide / propose / accept ...）
+          - id: tool-manxing
+            name: '@local/manxing-tools'          # 待实现，见 §7
+          # TODO: 领域 Skills（dsh-skill-filesystem 指向 dsh/skills/）
+          - id: skill-manxing
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              path: !!js dshHomePath('skills/manxing')   # 待核对路径语义
+          # 高德 MCP（配置型 bundle，见 dsh/mcp/amap-maps/）
+          - id: mcp-amap
+            name: '@deepseek-ai/dsh-mcp-client'
+            config:
+              serverName: amap
+              transport: stdio
+              command: npx
+              args: ["-y", "@amap/amap-maps-mcp-server"]
+              env:
+                AMAP_MAPS_API_KEY: !!js "env.AMAP_MAPS_API_KEY"   # 待核对 !!js 引用语法
+              failOnStartupError: true
+          # 小红书 MCP（本地二进制，机器相关路径，待接）
+          - id: mcp-xiaohongshu
+            name: '@deepseek-ai/dsh-mcp-client'
+            config:
+              serverName: xiaohongshu
+              transport: stdio
+              command: /Users/q/.codex/mcp/xiaohongshu/xiaohongshu-mcp-darwin-arm64
+              failOnStartupError: true
