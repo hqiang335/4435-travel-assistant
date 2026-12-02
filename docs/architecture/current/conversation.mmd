@@ -4,7 +4,8 @@ flowchart TD
   Main -->|"其他旅行任务"| Other["草案 · 地点 · 路线 · 天气 · 改程预览"]
   Read --> Expert["飞猪处理旅游攻略 · 美团处理餐饮"]
   Expert --> Leads["先沿专家链接读取 · 短链跳转、内嵌票务页"]
-  Leads --> Gaps["只补缺项 · 通常一至两个平台 · 已知官方公告"]
+  Leads --> Product["有商品链接：读同一商品首屏／SKU · 票种、日期区间和价格"]
+  Product --> Gaps["只补缺项 · 通常一至两个平台 · 已知官方公告"]
   Gaps --> Facts["票种与条件逐项对应 · 公示、展示和选日价分开"]
   Facts --> Results["返回完整选稿、补查结果、来源及实际工具状态"]
   Other --> Results

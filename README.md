@@ -82,15 +82,15 @@ node scripts/preview-local.mjs --port 4206
 
 [conversation-tools.mjs](lib/conversation-tools.mjs) 用 LangGraph 管理“执行工具—继续协调—结束／达到用量上限”的循环。攻略、整日草案、选店、真实地点解析、路线、天气和改程是按需工具；资料可以交回主模型综合，也可直接作为该轮交付。开放事实、地点身份、餐标和时间表分别有确定性约束与针对性的审查。原子改动、时间冲突和保留项由程序检查，模型不能用文字覆盖程序失败。
 
-这是 ReAct 风格的工具循环：模型根据工具观察继续行动或回答。ReAct 本身不保证已查到实时信息。混合“票价＋怎么玩”优先一次咨询飞猪，餐饮交给美团；保留适用攻略，再沿专家返回的同地点链接补缺项。飞猪短链接会先解析跳转，再读取 POI 页面实际内嵌的票务正文；价格、人群和套餐按商品逐项对应。通常只用一至两个旅游平台，已取得所问字段就停止扩展搜索。已知官网公告可按缺项读取。
+这是 ReAct 风格的工具循环：模型根据工具观察继续行动或回答。ReAct 本身不保证已查到实时信息。混合“票价＋怎么玩”优先一次咨询飞猪，餐饮交给美团；保留适用攻略，再沿专家返回的同地点链接补缺项。飞猪短链接先解析跳转，POI 进入实际内嵌票务页；发现对应商品链接后，读取该商品自身的公开首屏／SKU 数据，把票种、套餐、场次、日期区间和分单位金额对应起来。首屏组件失败或缺少价格时，可用 BASIC 取得 SKU 与日期，再批量读取所需 SKU 的价格。通常只用一至两个旅游平台，已取得所问字段就停止扩展搜索。已知官网公告可按缺项读取。
 
 `get_live_travel_info` 用于直接查询票价、开放等资料，接收对象、城市、日期和主题。`live_status` 区分查询执行和目标完成，记录实际金额、展示／选日类型、缺口及入口。主流程拿到完整专家选稿与补查结果，交付前通读并局部修订，保留标题、列表、表格和引用；浏览器发送后续上下文时保留实际回答全文，不再只传前 2000 字。[链接读取与整合实现](lib/fliggy-ticket-page.mjs) · [完整答案通读](lib/answer-integration.mjs)
 
-**公示价、页面展示价／起价、选日价、余票分别记录。** 攻略金额不升级为官方公布价，多日游、餐饮及其他园区不混入门票报价；单个来源失败保留其他有效资料。动态日历需要实际的服务端读取能力：Node 可通过 `PLAYWRIGHT_MODULE_PATH`（可选 `CHROMIUM_PATH`）启用隔离读取；Worker 需要运营方提供 `TICKET_CALENDAR` 服务绑定。当前 Sites 未配置这个绑定，因此不承诺能自动读取所有平台的选日价格或余票，也不会把未配置说成平台售罄。[实现](lib/live-travel-evidence.mjs) · [真实查询与历史验收](docs/verification/live-information-2026-12-02/README.md)
+**公示价、页面展示价／起价、选日价、余票分别记录。** 攻略金额不升级为官方公布价，多日游、餐饮及其他园区不混入门票报价。飞猪商品数据读取使用短暂匿名会话，不接受用户登录 Cookie；只匹配接口实际返回的日期与票种，遇到登录或验证要求即停止。接口内部数量不当作实际剩余张数，只报告页面是否显示可预订。该路径可以在 Node 和 Worker 运行，不依赖通用浏览器。其他交互日历在 Node 可通过 `PLAYWRIGHT_MODULE_PATH`（可选 `CHROMIUM_PATH`）启用隔离读取，Worker 可配置 `TICKET_CALENDAR` 服务绑定。当前 Sites 未配置这个可选绑定，不承诺覆盖所有平台的选日价格或余票。[商品读取](lib/fliggy-product-page.mjs) · [证据状态](lib/live-travel-evidence.mjs) · [本次稳定性验收](docs/verification/generalization-2026-12-02/README.md)
 
 网页读取不是自动打开 App：Fetch 会取页面正文，不能保证执行每个交互日历、登录态或验证码。读取会记录上游截断、输入长度、整块取舍及失败原因；网页原文上限 12 万字符，给写作模型的是相关完整段落。开发验收会用浏览器和截图对照实际页面，当前 Sites 的运行时没有配置通用浏览器／视觉操作服务。[本次真实网页、混合问答和界面验收](docs/verification/expert-linked-2026-12-02/README.md)
 
-<img src="docs/verification/expert-linked-2026-12-02/browser-final/panda-0-390.png" alt="沿飞猪链接取得票价并保留熊猫基地攻略" width="260"> <img src="docs/verification/expert-linked-2026-12-02/browser-final/happy-0-390.png" alt="欢乐谷票价和页面开放时间，区分展示价与选日结果" width="260"> <img src="docs/verification/expert-linked-2026-12-02/browser-final/holdout-0-390.png" alt="广州长隆留出测试，保留票种和套餐区别" width="260">
+<img src="docs/verification/generalization-2026-12-02/screenshots/chimelong-calendar-0-390.png" alt="普通提问沿飞猪链接读取12月5日分票种价格，并保留攻略" width="260"> <img src="docs/verification/generalization-2026-12-02/screenshots/chimelong-calendar-1-390.png" alt="继续理解刚才的日期和成人票，计算两人合计" width="260"> <img src="docs/verification/generalization-2026-12-02/screenshots/mixed-dining-edit-mobile.png" alt="沿用讨论上下文选择真实餐厅，接受后实际保存行程" width="260">
 
 [travel-assistant.mjs](lib/travel-assistant.mjs) 是业务入口；[jchen-dialogue.mjs](lib/jchen-dialogue.mjs) 保存主对话策略，[agent-skills.mjs](lib/agent-skills.mjs) 保存版本化的运行规则，当前版本 `travel-skills/2.2.0-expert-links`。[agent-runtime.mjs](lib/agent-runtime.mjs) 计量模型、工具、供应商调用和共享时限。开发用的 [OpenSpec Skills](.agents/skills) 与旅行助手的运行规则是两套机制。
 
@@ -143,7 +143,9 @@ npx --no-install tsc --noEmit --incremental false
 npm run build
 ```
 
-当前完整回归 **726 项：724 通过、2 项可选检查跳过**。单元与契约测试不等于真实供应商任务成功率。链接读取另有真实 Fetch、模型和 Chrome 问答，覆盖混合攻略、票务开放、异地留出、连续追问和刷新恢复；截图为桌面与手机尺寸模拟。[本次链接与整合验收](docs/verification/expert-linked-2026-12-02/README.md)。历史目录验收中的延迟及读取错误明确标为故障注入。[实时资料与历史验收](docs/verification/live-information-2026-12-02/README.md) · [工作台验收](docs/verification/workspace-controls-2026-12-02/README.md)
+当前完整回归 **755 项：753 通过、2 项可选检查跳过**。另以真实模型、飞猪／美团、网页和地图覆盖 **18 城市的 25 个查询场景**，重跑失败题、代表性重复及留出案例；查询有答复不代表已取得全部选日价格。真实浏览器验证还覆盖上下文改程、自主选方案、选店、自然语言接受、实际保存、刷新和撤销。截图为桌面与手机尺寸模拟。[本次稳定性与能力验收](docs/verification/generalization-2026-12-02/README.md) · [前版链接与整合验收](docs/verification/expert-linked-2026-12-02/README.md)。历史目录验收中的延迟及读取错误明确标为故障注入。[实时资料与历史验收](docs/verification/live-information-2026-12-02/README.md) · [工作台验收](docs/verification/workspace-controls-2026-12-02/README.md)
+
+本次合入 jchen 工作台修复：灰蓝地图及旧路线恢复、独立待定餐段与同餐选店补全、小时分钟停留、照片放大、费用缺项展开和预览失效。手动“排入行程”仅保留停留时间和日期。PR #58 的公开商品选日价及跨日协调改动同时保留；最新整合验收见 [发布记录](docs/verification/jchen-main-release-2026-12-02/README.md)。
 
 相关真实问答与保存证据仍保留：
 

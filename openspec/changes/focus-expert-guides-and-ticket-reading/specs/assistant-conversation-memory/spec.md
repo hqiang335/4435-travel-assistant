@@ -16,3 +16,14 @@
 #### Scenario: Review cannot finish
 - **WHEN** 完整综合阅读失败或请求取消
 - **THEN** 不报告已完成通读，不把未完成的整合稿或新偏好写成已确认上下文；已有来源与可读部分保持可追溯
+
+### Requirement: Research improvements preserve agent decisions and edits
+资料读取与整合 SHALL 保留主 Agent 根据原话、实际上下文和工具观察作出的选择与协调结果，不把已授权修改退化为只返回攻略、重复核验或重复确认。修改与保存沿用既有预览和接受契约；已接受结果须实际写入并读回。
+
+#### Scenario: Contextual modification after advice
+- **WHEN** 游客依据刚才的攻略要求保留某些看点、缩短停留或调整另一日，其他条件照旧
+- **THEN** 主流程解析对应地点、日序和时长，协调所需工具完成修改预览，保留未要求变化的项目，不重新询问已经明确的条件
+
+#### Scenario: Delegate a decision and accept it
+- **WHEN** 用户把备选取舍交给 Agent，随后明确接受唯一当前预览并要求更新行程
+- **THEN** Agent 给出实际选择及理由，保存动作使用该预览，刷新后地点和时刻一致；整合答案不能恢复未选择的备选或声称尚未执行已完成动作
