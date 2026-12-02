@@ -20,7 +20,7 @@ export function installTravelAssistant(hooks) {
   const bubble=document.createElement('button');bubble.type='button';bubble.className='assistant-bubble';bubble.setAttribute('aria-label','打开旅行助手');bubble.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3c1 5.5 3.5 8 9 9-5.5 1-8 3.5-9 9-1-5.5-3.5-8-9-9 5.5-1 8-3.5 9-9Z"/></svg><span class="launcher-label">旅行助手</span>';document.body.append(bubble);
   let drawer=null,thread=null,context=null,busy=false,controller=null,progress=[],error='',historyOpen=false,historyEntries=[],scroll=0,draftTimer=null,expiryTimer=null;
   let resizeChat=null;
-  let navigating=false,saving=false,navigationVersion=0;
+  let navigating=false,saving=false,navigationVersion=0,historyVersion=0,historyError='';
   const changedThreads=new Set();
   const save=async change=>{
     const id=thread.id;
@@ -87,7 +87,7 @@ export function installTravelAssistant(hooks) {
   }
   function close(){
     if(!drawer)return;
-    navigationVersion++;clearTimeout(expiryTimer);
+    navigationVersion++;historyVersion++;clearTimeout(expiryTimer);
     void saveView()?.catch(err=>hooks.toast(err.message));
     const old=drawer;drawer=null;resizeChat=null;old.inert=true;old.setAttribute('aria-hidden','true');
     return panelMotion(old,false,isDesktop()?'x':'y').then(()=>{
@@ -123,7 +123,7 @@ export function installTravelAssistant(hooks) {
       if(fresh.trip.id!==thread?.tripId)controller?.abort();
       hooks.toast('请先停止当前查询，再切换对话。');return;
     }
-    const version=++navigationVersion;
+    const version=++navigationVersion;historyVersion++;
     navigating=true;syncNavigation();
     if(!navigation.fromDrawer)hooks.prepare?.();
     try {
@@ -169,10 +169,18 @@ export function installTravelAssistant(hooks) {
   }
   function title(topic){return topic.type==='place'?topic.name:topic.type==='day'?'DAY '+topic.day+' · '+context.trip.city:context.trip.city+'之旅';}
   async function refreshHistory(){
-    const version=navigationVersion,owner=context.trip.id;
-    const entries=await conversationIndex({tripId:context.readonly?owner:undefined,currentId:thread.id});
-    if(!drawer||!historyOpen||version!==navigationVersion||hooks.getContext()?.trip.id!==owner)return;
-    historyEntries=entries;render();
+    const version=navigationVersion,request=++historyVersion,owner=context.trip.id,account=workspaceAccount();
+    const current=()=>drawer&&historyOpen&&request===historyVersion&&version===navigationVersion&&hooks.getContext()?.trip.id===owner&&workspaceAccount()===account;
+    historyError='';
+    try{
+      const entries=await conversationIndex({tripId:context.readonly?owner:undefined});
+      if(!current())return;
+      historyEntries=entries;
+    }catch{
+      if(!current())return;
+      historyError='历史记录暂时未能读取，已保存的对话仍保留。';
+    }
+    render();
   }
   function promptButtons(trip){return '<div class="planning-prompts">'+planningPrompts(trip,thread.scope).map(p=>'<button data-chat-prompt="'+e(p.question)+'"'+(p.action?' data-planning-action="'+e(p.action)+'"':'')+'>'+e(p.label)+'</button>').join('')+'</div>';}
   function render(toEnd=false) {
@@ -182,8 +190,8 @@ export function installTravelAssistant(hooks) {
     const newChat='<button type="button" class="chat-new-topic" data-chat-new title="'+e('为「'+discussionLabel(topic)+'」新建对话')+'">'+icon('plus')+'新对话</button>';
     const chips=promptButtons(current.trip);
     drawer.querySelector('.chat-layout').innerHTML=`<header class="chat-head"><button type="button" class="chat-back" aria-label="收起旅行助手" data-chat-close>‹</button><div><small>慢行 · 旅行助手${!historyOpen&&topic.type==='place'&&topic.day?' · DAY '+e(topic.day):''}</small><h2>${historyOpen?'历史对话':e(title(topic))}</h2></div><button class="assistant-history" data-chat-history aria-label="历史对话" aria-expanded="${historyOpen}" aria-controls="assistant-history-list">${historyOpen?'返回对话':'历史'}</button></header>
-      <div class="assistant-context"><label><span>正在讨论</span><select aria-label="讨论范围" data-chat-scope>${discussionOptions(topic,choices)}</select></label>${historyOpen?'':newChat}<button data-chat-memory>偏好${memories.length?' · '+memories.length:''}</button><button type="button" data-chat-nearby class="chat-nearby" aria-label="按当前位置找附近">找附近</button></div>
-      <div class="chat-scroll place-chat">${historyOpen?`<section class="assistant-history-list" id="assistant-history-list" aria-label="历史对话列表">${newChat}${historyEntries===null?'<p role="status">正在读取历史…</p>':historyListHTML(historyEntries,current.readonly?[current.trip]:hooks.savedTrips(),current.trip.id,thread.id)}</section>`:''}
+      ${historyOpen?`<div class="assistant-context assistant-history-context"><span>${current.readonly?'这份行程的对话':'所有行程的对话'}</span><span role="status">${historyEntries===null?'':historyEntries.length+' 条'}</span></div>`:`<div class="assistant-context"><label><span>正在讨论</span><select aria-label="讨论范围" data-chat-scope>${discussionOptions(topic,choices)}</select></label>${newChat}<button data-chat-memory>偏好${memories.length?' · '+memories.length:''}</button><button type="button" data-chat-nearby class="chat-nearby" aria-label="按当前位置找附近">找附近</button></div>`}
+      <div class="chat-scroll place-chat">${historyOpen?`<section class="assistant-history-list" id="assistant-history-list" aria-label="历史对话列表">${newChat}${historyError?'<p role="alert">'+e(historyError)+' <button type="button" data-chat-history-retry>重新读取</button></p>':''}${historyEntries===null?(historyError?'':'<p role="status">正在读取历史…</p>'):historyListHTML(historyEntries,current.readonly?[current.trip]:hooks.savedTrips(),current.trip.id,thread.id)}</section>`:''}
 
       ${(historyOpen?[]:thread.messages).map(m=>`<article class="place-chat-message ${m.role==='user'?'user':'assistant'}" data-message-id="${e(m.id)}">${m.role==='user'?'<p>'+e(m.content)+'</p>'+receiptNote(m):renderBlocks(m)}</article>`).join('')}
       ${!historyOpen&&!busy?(thread.messages.length?'<details class="chat-followup-prompts"><summary>可问的问题</summary>'+chips+'</details>':'<div class="assistant-welcome"><span>'+icon('sparkle')+'</span><h3>一起把这趟旅行安排好</h3>'+chips+'</div>'):''}
@@ -423,14 +431,15 @@ export function installTravelAssistant(hooks) {
         if(b.dataset.sourceRecord){revealSourceRecord(b);return;}
         if(b.hasAttribute('data-chat-close')){close();return;}
         if(b.hasAttribute('data-chat-stop')){controller?.abort();return;}
+        if(b.hasAttribute('data-chat-history-retry')){await refreshHistory();return;}
         if(b.hasAttribute('data-chat-history')){
           if(navigating||saving)return;
           const pendingView=!historyOpen?saveView():null;
-          historyEntries=null;
+          const request=++historyVersion;historyEntries=null;historyError='';
           historyOpen=!historyOpen;render();
           if(historyOpen){
             await pendingView;
-            if(drawer&&historyOpen)await refreshHistory();
+            if(drawer&&historyOpen&&request===historyVersion)await refreshHistory();
           }
           drawer?.querySelector('[data-chat-history]')?.focus({preventScroll:true});return;
         }

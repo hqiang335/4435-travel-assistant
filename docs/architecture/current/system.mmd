@@ -13,6 +13,8 @@ flowchart TB
   Main -->|"模型调用"| LLM["DeepSeek / Qwen 模型 API"]
   Main --> Tools["攻略 · 草案 · 推荐 · 路线 · 改程检查"]
   Tools --> External["高德 · 美团 · 飞猪桥接 · 和风 · 网页来源"]
+  Tools --> Live["实时资料 · 官方栏目与旅游平台商品页"]
+  Live --> Calendar["选日读取：Node 可配置浏览器／Worker 可选服务绑定"]
   Sync -->|"账号工作区 API"| Accounts["认证与同步存储适配"]
   Accounts --> SQLite["Node：SQLite · 可选私有持久化副本"]
   Accounts --> D1["Sites：ChatGPT 登录与 D1 适配"]

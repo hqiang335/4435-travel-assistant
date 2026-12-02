@@ -2,7 +2,7 @@
 
 把旅行讨论、地图和可保存的时间表放在同一个工作台。可以先聊“在成都轻松逛一天，想看公园和老街”，再把选定草案变成可检查的行程预览。**只有接受预览后才会改动正式行程**；保存后可刷新查看，也可撤销。
 
-本文描述当前仓库源码。最新整理包含对话草案与正式行程的区分、可选个人预算、精简菜单、账号同步说明和跨平台安装。历史魔搭／Sites 演示站与 GitHub 源码分别发布；本轮只更新 GitHub，不部署旧魔搭站。
+本文描述当前仓库源码。当前版本包含讨论草案与正式行程的区分、可选个人预算、跨平台安装、实时资料查询和跨行程历史目录。GitHub 与 [Sites 演示站](https://manxing-chengdu-prototype-q1030.qohn.chatgpt.site) 分别发布；旧魔搭站保持原版本。
 
 [本地启动](#本地启动) · [怎么使用](#怎么使用) · [实际架构](#实际架构) · [数据与账号](#数据与账号) · [安装](#安装与离线使用) · [验证](#验证与开发)
 
@@ -82,7 +82,11 @@ node scripts/preview-local.mjs --port 4206
 
 [conversation-tools.mjs](lib/conversation-tools.mjs) 用 LangGraph 管理“执行工具—继续协调—结束／达到用量上限”的循环。攻略、整日草案、选店、真实地点解析、路线、天气和改程是按需工具；资料可以交回主模型综合，也可直接作为该轮交付。开放事实、地点身份、餐标和时间表分别有确定性约束与针对性的审查。原子改动、时间冲突和保留项由程序检查，模型不能用文字覆盖程序失败。
 
-[travel-assistant.mjs](lib/travel-assistant.mjs) 是业务入口；[jchen-dialogue.mjs](lib/jchen-dialogue.mjs) 保存主对话策略，[agent-skills.mjs](lib/agent-skills.mjs) 保存版本化的运行规则，当前版本 `travel-skills/2.1.2-explicit-budget`。[agent-runtime.mjs](lib/agent-runtime.mjs) 计量模型、工具、供应商调用和共享时限。开发用的 [OpenSpec Skills](.agents/skills) 与旅行助手的运行规则是两套机制。
+这是 ReAct 风格的工具循环：模型根据工具观察继续行动或回答。ReAct 本身不保证已查到实时信息。`get_live_travel_info` 专门传递对象、城市、日期和主题，绕过攻略的二次分类并要求本轮取证；官方栏目与各平台独立检索，平台页面按预算读取。`live_status` 把查询执行与目标完成分开，向主模型列出缺失的选日价、场次或库存。已发现的票务入口单独保存，综合回答后仍然可打开。
+
+**公示价、页面展示价／起价、选日价、余票分别记录。** 攻略金额不升级为官方公布价，多日游、餐饮及其他园区不混入门票报价；单个来源失败保留其他有效资料。动态日历需要实际的服务端读取能力：Node 可通过 `PLAYWRIGHT_MODULE_PATH`（可选 `CHROMIUM_PATH`）启用隔离读取；Worker 需要运营方提供 `TICKET_CALENDAR` 服务绑定。当前 Sites 未配置这个绑定，因此不承诺能自动读取所有平台的选日价格或余票，也不会把未配置说成平台售罄。[实现](lib/live-travel-evidence.mjs) · [真实查询与历史验收](docs/verification/live-information-2026-12-02/README.md)
+
+[travel-assistant.mjs](lib/travel-assistant.mjs) 是业务入口；[jchen-dialogue.mjs](lib/jchen-dialogue.mjs) 保存主对话策略，[agent-skills.mjs](lib/agent-skills.mjs) 保存版本化的运行规则，当前版本 `travel-skills/2.1.3-live-evidence`。[agent-runtime.mjs](lib/agent-runtime.mjs) 计量模型、工具、供应商调用和共享时限。开发用的 [OpenSpec Skills](.agents/skills) 与旅行助手的运行规则是两套机制。
 
 ### 接受预览，才真正保存
 
@@ -104,7 +108,11 @@ node scripts/preview-local.mjs --port 4206
 - **同步异常：** 离线修改保留在本机，联网后尝试补传；失败可在账号页重试。两端同时修改时保留云端版本和本机修改副本，行程副本在旅行列表，对话副本在助手历史。关闭提醒只关闭通知，不删除副本。
 - **分享与下载：** 只读分享去掉私人对话、个人预算、餐标和账目，接收者可独立复制；已发链接无法撤回。下载 JSON 含这份行程及账目，应自行保管，不等同于完整账号备份。
 
-SQLite 账号与原 Sites 的 ChatGPT 登录／D1 账号是不同运行入口，同名邮箱不会自动关联各站。原 Sites 适配仍保留在源码中，当前主界面整理没有迁移线上账号或发布站点。
+历史默认列出当前账号所有行程中的消息、草稿和主动新建的对话，按旅行分组。仅打开助手产生的自动空白记录不显示；切换行程采用同一规则。跨行程查看保持当前行程，继续对话则回到原行程。目录使用独立读取序号，旧查询不能覆盖新结果；读取失败可重试，不会冒充空历史。
+
+<img src="docs/verification/live-information-2026-12-02/history-mobile.png" alt="跨行程历史目录，标清所有行程的对话并保留草稿" width="260">
+
+SQLite 账号与 Sites 的 ChatGPT 登录／D1 账号是不同运行入口，同名邮箱不会自动关联各站。更新源码和站点保留既有账号存储，不迁移线上个人数据。
 
 本机数据库默认在 `.data/`。备份前先停服务，再复制数据库及同目录 SQLite 辅助文件；不要提交到仓库。使用独立容器持久化时应保留对应挂载目录，按 [持久化实现](scripts/account-checkpoints.mjs) 管理。未发送草稿、阅读位置、供应商原始回包和查询记录不作为账号同步资料；精确当前位置仅用于当前页面内存中的查询。[同步字段](public/demo/workspace-documents.js)
 
@@ -129,7 +137,7 @@ npx --no-install tsc --noEmit --incremental false
 npm run build
 ```
 
-当前完整回归 **707 项：705 通过、2 项可选检查跳过**。单元与契约测试不等于真实供应商任务成功率。界面、账号和安装测试分别记录了真实浏览器、生成样本、模拟平台状态及未进行的实机安装；详见 [本轮工作台验收](docs/verification/workspace-controls-2026-12-02/README.md)。
+当前完整回归 **714 项：712 通过、2 项可选检查跳过**。单元与契约测试不等于真实供应商任务成功率。实时查询记录外部服务的实际返回；历史目录验收使用真实 Chrome、IndexedDB 和生成行程，延迟及读取错误明确标为故障注入。[实时资料与历史验收](docs/verification/live-information-2026-12-02/README.md) · [工作台验收](docs/verification/workspace-controls-2026-12-02/README.md)
 
 相关真实问答与保存证据仍保留：
 
@@ -138,6 +146,6 @@ npm run build
 - [账号同步、离线补传及分区](docs/verification/account-sync-2026-12-01/README.md)
 - [供应商研究与场所攻略](docs/verification/guide-authorship-2026-11-30/README.md)
 
-GitHub CI 在 PR 和 main 推送时运行测试、构建、本地 D1 以及独立容器重建后的账号恢复检查。[CI 配置](.github/workflows/ci.yml) 不包含魔搭或 Sites 部署步骤。合并代码与发布网站是两步，本轮不执行生产部署。
+GitHub CI 在 PR 和 main 推送时运行测试、构建、本地 D1 以及独立容器重建后的账号恢复检查。[CI 配置](.github/workflows/ci.yml) 不包含魔搭或 Sites 部署步骤。合并与发布是两步，Sites 使用对应源码单独打包发布；魔搭保持原部署。
 
 [开发约定](AGENTS.md) · [OpenSpec](openspec/README.md) · [运行模块](lib/) · [浏览器模块](public/demo/) · [历史版本与验证](docs/PROJECT_STATUS.md)
