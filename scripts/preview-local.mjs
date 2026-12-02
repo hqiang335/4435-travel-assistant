@@ -64,7 +64,7 @@ http.createServer(async (req, res) => {
   if (url.origin !== origin) { res.writeHead(400); res.end('Invalid request target'); return; }
   if (isModelScopeApp(url)) res.setHeader('Content-Security-Policy', studioFramePolicy);
   const chunks = []; let size = 0;
-  const limit = url.pathname === '/api/account/workspace' ? WORKSPACE_BODY_LIMIT : 128000;
+  const limit = url.pathname === '/api/account/workspace' ? WORKSPACE_BODY_LIMIT : url.pathname === '/api/assistant' ? 1024 * 1024 : 128000;
   if (req.method !== 'GET' && req.method !== 'HEAD') for await (const chunk of req) { size += chunk.length; if (size > limit) { res.writeHead(413); res.end('Request too large'); return; } chunks.push(chunk); }
   const controller = new AbortController();
   res.once('close', () => { if (!res.writableEnded) controller.abort(); });

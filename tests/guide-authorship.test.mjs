@@ -146,10 +146,10 @@ test('a missing initial assignment recovers two explicit subquestions by their o
   const task={...mixed,visitor:{kind:'guide'},question:'带我看看古建筑，想在河边吃鱼，明天有没有闭馆公告？'};
   const {answer,queries,web}=await exercise({task,results:{flyai:'看城门和陶器。',meituan:'去河畔食堂尝鱼汤。'},
     assign:({clauses})=>{assert.deepEqual(clauses.map(c=>c[0]),[1,2,3]);return {lead:'flyai',complement:[2,8],verify:[3]};}});
-  assert.deepEqual(queries.map(q=>q.provider),['flyai','meituan']);assert.equal(queries[0].preferences.guide.focus,'带我看看古建筑');
+  assert.deepEqual(queries.map(q=>q.provider),['flyai','meituan']);assert.equal(queries[0].preferences.guide.focus,'带我看看古建筑，明天有没有闭馆公告');
   const instructions=supplierQueryText({...queries[0],query:queries[0].question});
   assert.match(instructions,/本段范围/);assert.doesNotMatch(instructions,/\b(?:delegated|focus|previous_advice)\b/);
-  assert.equal(queries[0].question,'带我看看古建筑');assert.equal(queries[1].question,'想在河边吃鱼');
+  assert.equal(queries[0].question,'带我看看古建筑，明天有没有闭馆公告');assert.equal(queries[1].question,'想在河边吃鱼');
   assert.equal(queries[1].preferences.guide.focus,'想在河边吃鱼');assert.equal(web.filter(w=>w.query).length,1);
   assert.match(answer.answer,/陶器/);assert.match(answer.answer,/鱼汤/);assert.match(answer.answer,/2026年12月1日/);
 });

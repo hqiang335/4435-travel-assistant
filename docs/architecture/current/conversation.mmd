@@ -1,21 +1,14 @@
 flowchart TD
-  Input["本轮原话 + 范围 + 正式行程 + 偏好 + 历史 + 待接受状态"]
-  Input --> Model["主模型直接决定下一步 · protocol 1 / jchen 策略"]
-  Model -->|"条件不足"| Ask["一至两个影响取舍的问题"]
-  Model -->|"已有资料足够"| Reply["综合回答或讨论草案 · 不写正式行程"]
-  Model -->|"需要资料或实际改程"| Call["受限函数调用"]
-  Call --> Research["consult_travel / create_itinerary_draft / find_place"]
-  Call --> Live["get_live_travel_info · 对象、城市、日期、主题"]
-  Live --> Sources["本轮并行取证 · 官方栏目与平台商品页"]
-  Sources --> Gaps["公示／展示／选日价分开 · 缺口与购票入口"]
-  Gaps --> Results
-  Call --> Field["位置 · 天气 · 路线 · 当前 Trip / 完整偏好"]
-  Call --> Plan["preview_changes / plan_itinerary"]
-  Research --> Results["来源、真实身份、未核实项与工具状态"]
-  Field --> Results
-  Plan --> Results
-  Results -->|"继续协调 · 共用时限与调用额度"| Model
-  Results -->|"指定直接交付"| Review["相关事实、地点、约束或草案审查"]
-  Reply --> Review
-  Review --> Output["NDJSON 最终回答、卡片或可接受预览"]
-  Call -->|"达到用量或时限"| Limit["明确中止或保留可用结果 · 不假报成功"]
+  Input["本轮原话、范围、正式行程、偏好与历史"] --> Main["主模型决定下一步 · protocol 1 / jchen 策略"]
+  Main -->|"攻略或实时资料"| Read["consult_travel / get_live_travel_info"]
+  Main -->|"其他旅行任务"| Other["草案 · 地点 · 路线 · 天气 · 改程预览"]
+  Read --> Expert["飞猪处理旅游攻略 · 美团处理餐饮"]
+  Expert --> Leads["先沿专家链接读取 · 短链跳转、内嵌票务页"]
+  Leads --> Gaps["只补缺项 · 通常一至两个平台 · 已知官方公告"]
+  Gaps --> Facts["票种与条件逐项对应 · 公示、展示和选日价分开"]
+  Facts --> Results["返回完整选稿、补查结果、来源及实际工具状态"]
+  Other --> Results
+  Results -->|"按观察继续决策 · 共用时限与用量"| Main
+  Main -->|"已能回答或需要追问"| Review["主流程通读完整候选稿 · 局部整合与排版"]
+  Review --> Output["NDJSON 最终回答、卡片或待接受预览"]
+  Output --> History["交付全文进入当前会话 · 后续问答和操作继承"]
