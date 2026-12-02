@@ -5,6 +5,10 @@ flowchart TD
   Model -->|"已有资料足够"| Reply["综合回答或讨论草案 · 不写正式行程"]
   Model -->|"需要资料或实际改程"| Call["受限函数调用"]
   Call --> Research["consult_travel / create_itinerary_draft / find_place"]
+  Call --> Live["get_live_travel_info · 对象、城市、日期、主题"]
+  Live --> Sources["本轮并行取证 · 官方栏目与平台商品页"]
+  Sources --> Gaps["公示／展示／选日价分开 · 缺口与购票入口"]
+  Gaps --> Results
   Call --> Field["位置 · 天气 · 路线 · 当前 Trip / 完整偏好"]
   Call --> Plan["preview_changes / plan_itinerary"]
   Research --> Results["来源、真实身份、未核实项与工具状态"]

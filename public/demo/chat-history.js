@@ -9,7 +9,7 @@ export function historyListHTML(entries,trips,activeTrip,currentThread) {
     if(!groups.has(row.tripId))groups.set(row.tripId,[]);
     groups.get(row.tripId).push(row);
   }
-  if(!groups.size)return '<p class="history-empty">还没有保存的对话</p>';
+  if(!groups.size)return '<p class="history-empty">还没有保存的对话。发送消息、留下草稿或新建对话后，会显示在这里。</p>';
   return Array.from(groups,([id,rows])=>{
     const owner=owners.get(id), first=rows.find(row=>row.tripTitle)||rows[0];
     const name=owner?.title||first.tripTitle||first.city||'之前的行程';

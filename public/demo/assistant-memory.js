@@ -80,22 +80,23 @@ export async function threadsFor(tripId) {
 }
 // A history listing contains only labels and ownership. Read the actual
 // transcript when opened, and keep model context scoped through threadsFor.
-export async function conversationIndex({tripId,currentId}={}) {
+export async function conversationIndex({tripId}={}) {
   const db=await database();
   return new Promise((resolve,reject)=>{
-    const rows=[],request=db.transaction(STORE).objectStore(STORE).openCursor();
+    const rows=[],tx=db.transaction(STORE),request=tx.objectStore(STORE).openCursor();
     request.onsuccess=()=>{
       const cursor=request.result;
       if(!cursor){resolve(rows.sort((a,b)=>b.updated-a.updated));return;}
       const t=cursor.value;
       if(t.tripId&&(!tripId||tripId===t.tripId)&&Array.isArray(t.messages)&&
-          (!t.openedByBrowsing||t.id===currentId||t.messages.length||t.draft?.trim())){
+          (!t.openedByBrowsing||t.messages.length||t.draft?.trim())){
         rows.push({id:t.id,tripId:t.tripId,city:t.city,tripTitle:t.tripTitle,tripDate:t.tripDate,scope:t.scope,updated:t.updated||0,
           label:!t.messages.length&&t.draft?.trim()?'草稿 · '+t.draft.trim().slice(0,48):t.title||'旅行对话'});
       }
       cursor.continue();
     };
     request.onerror=()=>reject(request.error);
+    tx.onabort=()=>reject(tx.error||Error('历史记录读取中断，请重试。'));
   });
 }
 export async function readConversation(id) {
