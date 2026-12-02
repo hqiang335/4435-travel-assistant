@@ -1,3 +1,5 @@
+import {durationInput,readDuration} from './duration-input.js';
+import {installPhotoViewer} from './photo-viewer.js';
 import {createWeatherClient, weatherModel, weatherButton, weatherPanel} from './weather.js';
 import {openWorkspace} from './workspace-sync.js';
 import {loadAccountSession, watchAccount, accountControls} from './account-ui.js';
@@ -11,7 +13,7 @@ import { clone, place as rawPlace, time, schedule, validate, costs, proposal, ap
 import { openLibrary, listSavedTrips, readSavedTrip, readHistoryStatus, moveTripHistory, writeSavedTrip, writeSavedTripCoordinated, HISTORY_LIMIT } from './trip-store.js';
 import { placesAtPoint, searchPlaces, fetchPlace, livePlace } from './places-client.js';
 import { ensureRoutes } from './routing.js';
-import { clearRouteCache } from './route-cache.js';
+import { expireRouteCache } from './route-cache.js';
 import {timetableKey} from './accepted-timetable.js';
 import { mobileNavigation } from './navigation.js';
 import { shellHTML, icon, button, routeHint, placeExpenseRows, placeIdentity, placePhoto } from './mobile-ui.js';
@@ -554,7 +556,7 @@ async function showPlace(id, activity = null, showExpenses = false, savedDate = 
         const core = real ? placeContentHTML(record,questionDate) : `<p class="detail-address">${esc(ref?.area||p.area||state.city)}</p><small class="guide-location">${providerId?'正在读取地点资料…':'旧存档地点待核对'}</small>`;
         const backText = returnToChat ? '返回对话' : '返回';
         modal(record?.name || p.name, photo + status + core + planned + expensePanel,
-          `<button class="secondary" data-action="close">${backText}</button>${saveToShelf}${activity && !activity.done && !activity.locked && !readonly ? `<button class="primary" data-action="${activity.visit_kind?'shelf-edit':'edit'}" data-id="${esc(activity.id)}">编辑安排</button>` : !activity && !readonly ? `<button class="primary" data-action="add" data-id="${esc(id)}">排入行程</button>` : ''}`, mapFocus);
+          `<button class="secondary" data-action="close">${backText}</button>${saveToShelf}${activity && !activity.done && !activity.locked && !readonly ? `<button class="primary" data-action="${activity.pending_place?'edit-time':activity.visit_kind?'shelf-edit':'edit'}" data-id="${esc(activity.id)}">编辑安排</button>` : !activity && !readonly ? `<button class="primary" data-action="add" data-id="${esc(id)}">排入行程</button>` : ''}`, mapFocus);
         $('#modal').classList.add('guide-dialog');
         $('#modal').classList.toggle('map-guide',mapFocus);
         if (real && mapFocus && record.location) {
@@ -762,7 +764,7 @@ if (action === 'route-help') {
     const a = schedule(state, day).find(a => a.id === id);
     modal('这段交通暂未更新', `<p>${esc(a?.leg?.message || '暂时无法取得路线，可以重试或切换交通方式。')}</p>`, `<button class="secondary" data-action="close">返回</button><button class="primary" data-action="retry-route-dialog">重新查询</button>`);
 }
-if (action === 'retry-route-dialog') { close(); clearRouteCache(); routeRevision = ''; await refreshRoutes(true); }
+if (action === 'retry-route-dialog') { close(); expireRouteCache(); routeRevision = ''; await refreshRoutes(true); }
 if (action === 'time-auto') {
     const a = schedule(state, day).find(a => a.id === id);
     if (a.arrival === null) { toast('前段交通尚未确定，暂时无法跟随。'); return; }
@@ -773,7 +775,7 @@ if (action === 'time-auto') {
 if (action === 'batch-add') {
     if (!checkedPlaces.size) return;
     const choices = [...checkedPlaces].map(placeForView).filter(Boolean);
-    modal('排入某一天', `<p>核对已选的 ${choices.length} 个地点</p><ul class="place-confirm-list">${choices.map(p => '<li>' + placeIdentity(p) + '</li>').join('')}</ul><form id="batch-form"><label class="field">日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${d.day === day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><label class="field">每站停留（分钟）<input type="number" name="duration" value="60" min="15" max="1439" required></label></form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" type="submit" form="batch-form">排入行程</button>`);
+    modal('排入某一天', `<p>核对已选的 ${choices.length} 个地点</p><ul class="place-confirm-list">${choices.map(p => '<li>' + placeIdentity(p) + '</li>').join('')}</ul><form id="batch-form"><label class="field">日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${d.day === day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label>${durationInput(60)}</form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" type="submit" form="batch-form">排入行程</button>`);
 }
 if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
     const a = state.activities.find(a => a.id === id);
@@ -818,7 +820,7 @@ if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
     if (feedback) toast(feedback);
 } if (action === 'map-retry')
     retryMap(); if (action === 'routes-retry') {
-    clearRouteCache(); routeRevision = ''; await refreshRoutes(true);
+    expireRouteCache(); routeRevision = ''; await refreshRoutes(true);
 } if(action==='optimize-day'){
     void assistantUI?.open({type:'day',day},'帮我优化第'+day+'天的景点顺序，保留全部地点、停留、景区内分组和固定安排。',{planning_action:'reorder'});return;
 } if(action==='optimize-trip'){
@@ -935,7 +937,7 @@ if (action === 'edit')
     const cancel = el.closest('#modal') ? button('place-info', '返回地点详情', '返回详情', 'secondary', id) :
         '<button class="secondary" data-action="close">取消</button>';
     const placement=target=>{const parent=findParentActivity(state,livePlace(id)||p,target,groupingPlaces(livePlace(id)));return parent?'安排在 '+placeForView(parent.place).name+' 内，自动排进该区域的游览段。原游览时间保留，新增停留单独计时。':'排在当天末尾的固定事项之前，保存后可一键优化当天顺序。';};
-    modal('排入行程', `<div class="place-confirm">${placeIdentity(p)}</div><form id="add-form" data-id="${esc(id)}"><label class="field">停留时间（分钟）<input type="number" name="duration" min="15" max="1439" step="1" value="${p.duration || 60}" required></label><label class="field">选择日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${day === d.day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><p class="add-placement">${esc(placement(day))}</p></form>`, cancel + '<button class="primary" form="add-form" type="submit">确认排入</button>');
+    modal('排入行程', `<div class="place-confirm">${placeIdentity(p)}</div><form id="add-form" data-id="${esc(id)}">${durationInput(p.duration || 60)}<label class="field">选择日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${day === d.day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><p class="add-placement">${esc(placement(day))}</p></form>`, cancel + '<button class="primary" form="add-form" type="submit">确认排入</button>');
     $('#add-form [name=day]').onchange=ev=>$('#add-form .add-placement').textContent=placement(Number(ev.target.value));
 } if (action === 'budget') {
     const budget = personalBudget(state);
@@ -1080,9 +1082,10 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     return;
 } if (f.id === 'batch-form') {
     const ids = [...checkedPlaces];
-    const next = clone(state), target = Number(form.get('day')), duration = Number(form.get('duration'));
+    let duration;try{duration=readDuration(form);}catch(error){toast(error.message);return;}
+    const next = clone(state), target = Number(form.get('day'));
     if (!ids.length || ids.some(id => !ensurePlaceReference(id, next))) return;
-    const duration_source=f.elements.duration.dataset.edited?'manual':'default';
+    const duration_source='manual';
     const added = ids.map(id => ({ id: newId(), place: id, day: target, duration, duration_source }));
     for(const a of added)insertActivity(next,a,livePlace(a.place),groupingPlaces(livePlace(a.place)));
     if (await commit(next)) finishPlaceAdd(added);
@@ -1118,7 +1121,8 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     }
 } if (f.id === 'conditions-form')
     showProposal(f.dataset.id, +form.get('minutes')); if (f.id === 'add-form') {
-    const next = clone(state), d = +form.get('day'), a = { id: newId(), place: f.dataset.id, day: d, duration: +form.get('duration'), duration_source:f.elements.duration.dataset.edited?'manual':'default' };
+    let duration;try{duration=readDuration(form);}catch(error){toast(error.message);return;}
+    const next = clone(state), d = +form.get('day'), a = { id: newId(), place: f.dataset.id, day: d, duration, duration_source:'manual' };
     if (!ensurePlaceReference(a.place, next)) return;
     insertActivity(next,a,livePlace(a.place),groupingPlaces(livePlace(a.place)));
     if (await commit(next)) finishPlaceAdd([a]);
@@ -1640,3 +1644,5 @@ document.addEventListener('load',event=>{
     if(event.target.matches?.('img[data-place-thumbnail]'))event.target.dataset.loaded='';
 },true);
 document.addEventListener('error',event=>{if(event.target.matches?.('img[data-place-thumbnail]'))event.target.hidden=true;},true);
+
+installPhotoViewer();

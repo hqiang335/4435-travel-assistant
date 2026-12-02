@@ -23,7 +23,7 @@ export function place(id, state) {
 }
 export const time = n => n === null || n === undefined ? '待核验' : `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 export function schedule(state, day, {useAcceptedTimes=true}={}) {
-    let end = state.days.find(d => d.day === day)?.start ?? 540, unknown = false, uncertaintyReason = '';
+    let end = state.days.find(d => d.day === day)?.start ?? null, unknown = false, uncertaintyReason = '';
     let liveEnd=end;
     const stops=dayRouteStops(state,day);
     const transfers=useAcceptedTimes&&stops.length?acceptedTransfers(state,day,stops):null;
@@ -32,7 +32,7 @@ export function schedule(state, day, {useAcceptedTimes=true}={}) {
         const planned=transfers?.[a.id];
         if(leg&&planned&&Number.isInteger(planned.minutes)&&planned.minutes>=0&&planned.minutes<1440)leg.planned=planned;
         const minutes=leg?.planned?.minutes??leg?.minutes;
-        if (minutes === null) {
+        if (minutes === null && !a.pending_place) {
             if (!unknown) uncertaintyReason = `${place(arr[i - 1].place, state).name} → ${place(a.place, state).name} 的交通未确定`;
             unknown = true;
         }
@@ -121,13 +121,13 @@ export function validate(next, base, protect = true, bookingId) {
         // A missing journey time is unknown, but the known stops still take time.
         let earliestEnd = window.start;
         for (const a of schedule(next, d, {useAcceptedTimes:false})) {
-            const earliestArrival = earliestEnd + (a.leg?.minutes ?? 0);
-            if (a.arrival === null && a.start !== null && earliestArrival > a.start - (a.arrival_buffer || 0))
+            const earliestArrival = earliestEnd == null ? null : earliestEnd + (a.leg?.minutes ?? 0);
+            if (a.arrival === null && a.start !== null && earliestArrival != null && earliestArrival > a.start - (a.arrival_buffer || 0))
                 errors.push(`${place(a.place, next).name} 前的安排最早也要到 ${time(earliestArrival)}，晚于已设时间 ${time(a.start)}`);
-            earliestEnd = visitTiming(a,earliestArrival).departure ?? ((a.start ?? earliestArrival) + a.duration);
+            earliestEnd = visitTiming(a,earliestArrival).departure;
             if (a.conflict)
                 errors.push(`${place(a.place, next).name} 到达 ${time(a.arrival)}，晚于${a.arrival_buffer?'要求到达':a.planned_start !== undefined && !a.locked ? '你设置的' : '固定'}时间 ${time(a.start-(a.arrival_buffer||0))}`);
-            if (a.start !== null && a.start < window.start)
+            if (a.start !== null && window.start != null && a.start < window.start)
                 errors.push('活动早于当日可用时段');
             if (earliestEnd > (window.end ?? 1440))
                 errors.push(window.end === null ? '活动超出当天，请缩短停留或安排到下一天' : '活动超出当日可用时段');
@@ -135,12 +135,11 @@ export function validate(next, base, protect = true, bookingId) {
     }
     return [...new Set(errors)];
 }
-export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.amount / (c.scope === 'group' ? state.party : 1), 0); const transportItems=[]; let estimated = 0, transport = 0, unknown = 0; for (const a of state.activities) {
+export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.amount / (c.scope === 'group' ? state.party : 1), 0); const transportItems=[],unknownItems=[]; let estimated = 0, transport = 0, unknown = 0; for (const a of state.activities) {
     const p = place(a.place, state);
     if (p.kind === '酒店' || a.visit_kind==='stay')
         continue;
-    if (p.cost === null)
-        unknown++;
+    if (p.cost === null || p.cost === undefined){unknown++;unknownItems.push({id:a.id,place:a.place,day:a.day,name:p.name,reason:a.pending_place?'餐馆待定，餐费未核验':'地点参考费用未提供'});}
     else
         estimated += p.cost;
 } for (const d of dayNumbers(state))
@@ -152,10 +151,10 @@ export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.am
             const from=place(a.leg.from_place,state), to=place(a.leg.to_place,state);
             transportItems.push({label:'第 '+d+' 天 · '+from.name+' → '+to.name, mode:a.leg.mode, amount});
         }
-        else unknown++;
+        else {unknown++;unknownItems.push({id:a.id,place:a.place,day:d,name:(place(a.leg.from_place,state)?.name||'上一站')+' → '+place(a.place,state).name,reason:'交通参考费用未核验'});}
     }
     const money = n => Math.round(n * 100) / 100;
-    return { transportItems, paid: money(paid), estimated: money(estimated), transport: money(transport), known: money(paid + estimated + transport), unknown }; }
+    return { transportItems, unknownItems, paid: money(paid), estimated: money(estimated), transport: money(transport), known: money(paid + estimated + transport), unknown }; }
 export function proposal(state, id, minutes = 45, strategy = 'shorten') { const target = state.activities.find(a => a.id === id); if (!target || target.done || target.locked)
     return { error: '请选择尚未完成且未锁定的活动。' }; if (!Number.isInteger(minutes) || minutes < 5 || minutes > 1439)
     return { error: '额外停留请输入 5–1439 分钟，且须在当天可用时间内。' }; const next = clone(state); const extended=next.activities.find(a => a.id === id); extended.duration += minutes; extended.duration_source='manual'; const idx = next.activities.findIndex(a => a.id === id); const rest = next.activities.slice(idx + 1).find(a => a.day === target.day && !a.locked && !a.done && place(a.place, state).kind === '休息'); if (rest) {

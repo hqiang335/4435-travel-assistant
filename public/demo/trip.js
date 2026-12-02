@@ -1,3 +1,4 @@
+import {detachLegacyMeals} from './pending-meals.js';
 import {validMealTimes} from './meal-breaks.js';
 import { newId } from './id.js';
 import { places as fixturePlaces, legacyInitial } from './fixtures.js';
@@ -80,7 +81,7 @@ export function placeReference(record, city = record.city) {
 export function migrateTrip(input) {
   if (input?.schema === 2) {
     if (!isTrip(input)) throw Error('行程字段无效');
-    return clone(input);
+    return detachLegacyMeals(clone(input));
   }
   if (!input || input.schema !== 1 || !Array.isArray(input.activities) || !Array.isArray(input.favorites) || !Array.isArray(input.paid)) throw Error('旧行程字段无效');
   const trip = {
@@ -107,10 +108,11 @@ export function sharedTripSnapshot(trip) {
 export function isTrip(s) {
   if (s?.meal_budget_per_person !== undefined && (!Number.isFinite(s.meal_budget_per_person) || s.meal_budget_per_person <= 0 || s.meal_budget_per_person > 100000)) return false;
   if (!s || s.schema !== 2 || !identifier(s.id) || !Number.isInteger(s.version) || s.version < 1 || !plainText(s.title) || !plainText(s.city, 30) || s.timezone !== 'Asia/Shanghai' || s.currency !== 'CNY' || !Number.isInteger(s.party) || s.party < 1 || s.party > 20 || !validBudgetFields(s)) return false;
-  if (!Array.isArray(s.days) || !s.days.length || s.days.length > 14 || s.days.some((d, i) => d?.day !== i + 1 || !validDate(d.date) || !minute(d.start) || d.start === 1440 || (d.end !== null && (!minute(d.end) || d.start >= d.end)) || (i > 0 && Date.parse(d.date) - Date.parse(s.days[i - 1].date) !== 86400000))) return false;
+  if (!Array.isArray(s.days) || !s.days.length || s.days.length > 14 || s.days.some((d, i) => d?.day !== i + 1 || !validDate(d.date) || (d.start !== null && (!minute(d.start) || d.start === 1440)) || (d.end !== null && (!minute(d.end) || (d.start !== null && d.start >= d.end))) || (i > 0 && Date.parse(d.date) - Date.parse(s.days[i - 1].date) !== 86400000))) return false;
   if (!s.place_refs || Array.isArray(s.place_refs) || typeof s.place_refs !== 'object' || Object.keys(s.place_refs).length > 200) return false;
   for (const [id, p] of Object.entries(s.place_refs)) {
-    if (!identifier(id) || p?.id !== id || !plainText(p.name) || p.city !== s.city || p.coordinateSystem !== 'GCJ-02' || !['amap', 'fixture'].includes(p.provider) || (p.providerId !== null && (typeof p.providerId !== 'string' || !/^[A-Z0-9]{5,32}$/i.test(p.providerId)))) return false;
+    if (!identifier(id) || p?.id !== id || !plainText(p.name) || p.city !== s.city || p.coordinateSystem !== 'GCJ-02' || !['amap', 'fixture', 'pending'].includes(p.provider) || (p.providerId !== null && (typeof p.providerId !== 'string' || !/^[A-Z0-9]{5,32}$/i.test(p.providerId)))) return false;
+    if(p.provider==='pending'&&(p.providerId!==null||p.location!==undefined||p.longitude!==undefined||p.latitude!==undefined||p.planning_kind!=='meal'))return false;
     if (p.cost !== null && p.cost !== undefined && (!finite(p.cost) || p.cost < 0)) return false;
   }
   const owns = id => typeof id==='string' && Object.hasOwn(s.place_refs, id);
@@ -127,12 +129,13 @@ export function isTrip(s) {
   const ids = new Set();
   for (const a of s.activities) {
     if (a?.duration_source !== undefined && !['default','manual','guide','suggested'].includes(a.duration_source)) return false;
+    if(a?.pending_place!==undefined&&(a.pending_place!==true||a.visit_kind!=='meal'||s.place_refs[a.place]?.provider!=='pending'))return false;
     if(a?.slot_locked!==undefined&&(typeof a.slot_locked!=='boolean'||a.slot_locked&&!a.locked))return false;
     if(a?.appointment!==undefined&&typeof a.appointment!=='boolean')return false;
     if (a?.day_pinned!==undefined && typeof a.day_pinned!=='boolean' || a?.arrival_buffer!==undefined && (!a.locked||!Number.isInteger(a.arrival_buffer)||a.arrival_buffer<0||a.arrival_buffer>a.fixed)) return false;
     if (a?.route_from !== undefined && (!identifier(a.route_from) || a.route_from === a.id)) return false;
     if (a?.travel_mode !== undefined && a.travel_mode !== 'auto' && !routeModes.includes(a.travel_mode) || a?.route_choice !== undefined && (!Number.isInteger(a.route_choice) || a.route_choice < 0 || a.route_choice > 2) || a?.planned_start !== undefined && (!minute(a.planned_start) || a.planned_start === 1440)) return false;
-    if (!a || !validMealTimes(a) || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !validVisitDuration(a) || (a.visit_kind!==undefined&&!Object.hasOwn(shelfNames,a.visit_kind)) || (a.visit_note!==undefined&&!plainText(a.visit_note,80)) || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
+    if (!a || !validMealTimes(a) || !identifier(a.id) || ids.has(a.id) || !owns(a.place) || !Number.isInteger(a.day) || !s.days.some(d => d.day === a.day) || !validVisitDuration(a) || (a.visit_kind!==undefined&&!(a.visit_kind==='rest'&&a.planned_rest===true)&&!Object.hasOwn(shelfNames,a.visit_kind)) || (a.visit_note!==undefined&&!plainText(a.visit_note,80)) || (a.locked && (!minute(a.fixed) || a.fixed === 1440)) || (a.done && (!minute(a.start) || a.start === 1440))) return false;
     ids.add(a.id);
   }
   if(hierarchyErrors(s).length)return false;
