@@ -90,24 +90,46 @@ export function apply(ctx) {
       render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
     },
     async execute(args, exec) {
-      const question = [
-        args.venue, args.date || '', '怎么玩 有哪些看点 游览路线',
-        args.preferences || '',
-        args.party_size ? args.party_size + '人' : '',
-      ].filter(Boolean).join('，');
-      const result = await travelResearch(exec, {
-        ...common(args.venue, args.city, args.date),
-        intent: 'place', scope: 'place',
-        question,
-        required_topics: ['itinerary', 'features', 'activities'],
-        live_lookup: false,
-      });
-      return {
-        venue: args.venue, city: args.city, date: args.date || null,
-        answer: result.answer || '',
-        sources: (result.sources || []).map(s => ({ label: s.label, url: s.url })),
-        live_status: result.live_status?.status || 'none',
-      };
+      process.loadEnvFile(LIB + '/.env.local');
+      const { createRuntime } = await import(pathToFileURL(LIB + '/lib/agent-runtime.mjs').href);
+      const { expertGuide } = await import(pathToFileURL(LIB + '/lib/guide-experts.mjs').href);
+      const env = process.env;
+      const run = createRuntime(env, { signal: exec.signal });
+      try {
+        const question = [
+          args.venue, args.date || '', '怎么玩 有哪些看点 游览路线',
+          args.preferences || '',
+          args.party_size ? args.party_size + '人' : '',
+        ].filter(Boolean).join('，');
+        const task = {
+          name: args.venue, city: args.city, question,
+          visitor: {
+            kind: 'guide', focus: 'guide',
+            requirements: [args.preferences].filter(Boolean),
+            experts: null, lookup: null, search: [],
+          },
+          scheduled_visit: null,
+          visit_date: args.date || null,
+          as_of_date: new Date().toISOString().slice(0, 10),
+          history: [], preferences: [], trip_context: null,
+          requested_count: null, route_unverified: false,
+        };
+        const query = {
+          ...task, entity: { name: args.venue, city: args.city },
+          intent: 'place', scope: 'place', kinds: ['visit'],
+          topics: ['guide'], required_topics: ['guide'],
+          visit_date: args.date || null,
+        };
+        const result = await expertGuide(task, query, env, { run, supplierRequestCache: new Map(), supplierTimeoutMs: 110000 });
+        return {
+          venue: args.venue, city: args.city, date: args.date || null,
+          answer: result.answer || '',
+          sources: (result.sources || []).map(s => ({ label: s.label, url: s.url })),
+          fallback: !!result.fallback,
+        };
+      } finally {
+        run.dispose();
+      }
     },
   }));
 }
