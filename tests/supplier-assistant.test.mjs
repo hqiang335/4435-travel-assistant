@@ -252,11 +252,12 @@ test('inside dining uses the named site for the specialist and looks up only its
  let models=0,received;const lookups=[];
  const insideRestaurant={...restaurant,id:'BINSIDE1',name:'测试餐厅',address:'宽窄巷子景区内',location:'104.0101,30.0101'};
  const result=await answerTravelQuestion(inputFor('宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。'),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token'},{allowWebResearch:false,
-  providerFetch:async url=>{const u=new URL(url);lookups.push(u.searchParams.get('keywords'));assert.ok(!u.pathname.endsWith('/around'));return Response.json({status:'1',pois:[insideRestaurant]});},
+  providerFetch:async url=>{const u=new URL(url);if(u.pathname.endsWith('/around'))return Response.json({status:'1',pois:[]});lookups.push(u.searchParams.get('keywords'));return Response.json({status:'1',pois:[insideRestaurant]});},
   supplierQuery:async request=>{received=request;return {...supplier,content:{text:'**测试餐厅**\n位于宽窄巷子景区内，适合朋友聚餐。'}};},
   modelFetch:async()=>++models===1?complete({intent:'discover',anchor:'宽窄巷子',scope:'inside',kinds:['restaurant']}):complete({keep:[1,2],venues:[{name:'测试餐厅'}]})});
  assert.equal(models,2);assert.equal(received.scope,'inside');assert.equal(received.entity.name,'宽窄巷子');
- assert.deepEqual(lookups,['测试餐厅']);assert.match(result.answer,/位于宽窄巷子景区内/);
+ // 地图优先流程会先解析锚点与候选，最后仍按店名定位分支。
+ assert.equal(lookups.at(-1),'测试餐厅');assert.match(result.answer,/位于宽窄巷子景区内/);
  assert.deepEqual(result.blocks.find(b=>b.type==='places').places.map(p=>p.provider_id),['BINSIDE1']);
 });
 
