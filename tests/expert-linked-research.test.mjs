@@ -97,7 +97,7 @@ test('a static Qunar product shell falls through to rendered Fetch at the same U
   assert.deepEqual(buildTicketCatalog({...input,question:'成人票价'}).entries,[]);
 });
 
-test('unreadable expert links have a bounded two-platform fallback and report the failure',async()=>{
+test('unreadable expert links fall back across multiple platforms and report the failure',async()=>{
   const queries=[],events=[];
   await researchAttractionWeb(place,'门票价格',env,{liveLookup:true,visit_date:date,researchTopics:['ticket'],sourceLeads:[{url:inner,title:place.name}],
     onWebResearchEvent:e=>events.push(e),webFetch:async(url,options)=>{
@@ -106,7 +106,9 @@ test('unreadable expert links have a bounded two-platform fallback and report th
     },officialFallback:async()=>({articles:[]})});
   const platforms=queries.filter(q=>/site:(?:fliggy|piao\.qunar)/.test(q));
   assert.ok(platforms.some(q=>q.includes('fliggy.com')));assert.ok(platforms.some(q=>q.includes('piao.qunar.com')));
-  assert.ok(!queries.some(q=>/ctrip|klook|ly\.com|meituan/.test(q)));
+  // No platform cap: the fallback also queries Ctrip/Meituan etc. so a failed
+  // platform does not end the search (total reads stay bounded by fetchLimit).
+  assert.ok(queries.some(q=>/ctrip|meituan/.test(q)));
   assert.ok(events.some(e=>e.phase==='fetch'&&e.status==='failed'));
 });
 
