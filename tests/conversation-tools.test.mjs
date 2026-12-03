@@ -79,6 +79,17 @@ test('changing departure previews the real day window and all downstream stops b
   assert.deepEqual(readSavedTrip(storage,original.id).days,original.days);
 });
 
+test('a departure-only tool call is grounded from the traveler sentence when the classifier omits the clock',async()=>{
+  const trip=conversationTrip();
+  const h=harness({trip,specialists:{turn_outcome:()=>({outcome:'change',authority:1,day:1})},
+    route:()=>changes([],{day_starts:[{day:1,start:510}]})});
+  const result=await h.turn('把12月5日的出发时间改成早上8点半');
+  const preview=proposal(result);
+  assert.ok(preview,'需要生成可接受的出发时间预览');
+  assert.equal(preview.next.days[0].start,510);
+  assert.equal(trip.days[0].start,540);
+});
+
 test('second-day and all-day departures include empty days and preserve first-day appointments',async()=>{
   const trip=conversationTrip();Object.assign(trip.activities[0],{locked:true,fixed:570});
   const h=harness({trip,specialists:{turn_outcome:({question})=>({outcome:'change',authority:1,day:2,
