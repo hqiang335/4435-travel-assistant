@@ -937,8 +937,19 @@ if (action === 'edit')
     const cancel = el.closest('#modal') ? button('place-info', '返回地点详情', '返回详情', 'secondary', id) :
         '<button class="secondary" data-action="close">取消</button>';
     const placement=target=>{const parent=findParentActivity(state,livePlace(id)||p,target,groupingPlaces(livePlace(id)));return parent?'安排在 '+placeForView(parent.place).name+' 内，自动排进该区域的游览段。原游览时间保留，新增停留单独计时。':'排在当天末尾的固定事项之前，保存后可一键优化当天顺序。';};
-    modal('排入行程', `<div class="place-confirm">${placeIdentity(p)}</div><form id="add-form" data-id="${esc(id)}">${durationInput(p.duration || 60)}<label class="field">选择日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${day === d.day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><p class="add-placement">${esc(placement(day))}</p></form>`, cancel + '<button class="primary" form="add-form" type="submit">确认排入</button>');
-    $('#add-form [name=day]').onchange=ev=>$('#add-form .add-placement').textContent=placement(Number(ev.target.value));
+    // 设为起点：当天尚无起点时可选。起点是出发原点，不算游览点，停留时长可为 0。
+    const dayHasDeparture=d=>state.activities.some(a=>a.day===d&&a.departure===true);
+    const departureChoice=d=>dayHasDeparture(d)?'<p class="muted">当天已有起点：'+esc(placeForView(state.activities.find(a=>a.day===d&&a.departure===true).place).name)+'</p>':
+      '<label class="departure-choice"><input type="checkbox" name="departure">设为起点</label><p class="small muted">起点是当天出发原点，不作为景点、车站、餐馆或机场；停留时长可填 0 分钟。</p>';
+    modal('排入行程', `<div class="place-confirm">${placeIdentity(p)}</div><form id="add-form" data-id="${esc(id)}">${durationInput(p.duration || 60)}<label class="field">选择日期<select name="day">${state.days.map(d => `<option value="${d.day}" ${day === d.day ? 'selected' : ''}>第 ${d.day} 天 · ${esc(d.date)}</option>`).join('')}</select></label><div class="departure-option">${departureChoice(day)}</div><p class="add-placement">${esc(placement(day))}</p></form>`, cancel + '<button class="primary" form="add-form" type="submit">确认排入</button>');
+    const refreshPlacement=ev=>{const d=Number(ev.target.value);$('#add-form .add-placement').textContent=placement(d);
+      $('#add-form .departure-option').innerHTML=departureChoice(d);
+      const on=$('#add-form [name=departure]')?.checked;if(!dayHasDeparture(d)&&on)$('#add-form .add-placement').textContent='作为当天出发原点排在当天最前，不参与游玩排序与停留核算。';};
+    $('#add-form [name=day]').onchange=refreshPlacement;
+    $('#add-form [name=departure]')?.addEventListener('change',ev=>{
+      const d=Number($('#add-form [name=day]').value);
+      $('#add-form .add-placement').textContent=ev.target.checked?'作为当天出发原点排在当天最前，不参与游玩排序与停留核算。':placement(d);
+    });
 } if (action === 'budget') {
     const budget = personalBudget(state);
     modal('旅行预算', `<form id="budget-form">${budget.status==='legacy_unconfirmed'?'<p class="notice">旧预算 ¥'+esc(budget.amount)+' 的设置来源不明，请确认、修改或清空。确认后按已记账支出中你的份额计算，包含记入的交通费用。</p>':''}<label class="field">整趟旅行 · 我的上限（元，选填）<input name="budget" type="number" min="0" max="100000" step="0.01" value="${budget.amount??''}" aria-label="整趟旅行 · 我的上限（元，选填）" aria-describedby="personal-budget-help"><span id="personal-budget-help" class="small muted">覆盖这趟 ${state.days.length} 天的个人实付，不是每天或全体同行人的总额。留空表示未设置，填 0 表示零元上限。</span></label><label class="field">餐饮参考上限（元 / 人 / 餐，选填）<input name="mealBudget" type="number" min="0.01" max="100000" step="0.01" value="${state.meal_budget_per_person??''}" aria-label="餐饮参考上限（元 / 人 / 餐，选填）" aria-describedby="meal-budget-help"><span id="meal-budget-help" class="small muted">单独用于推荐餐馆，不会从整趟上限自动分配。留空时使用偏好中另存的餐标；那里也未设置时不预设金额。</span></label><p class="muted">实付进度按已记账支出中你的份额计算。预计费用另列；超预算会提示，仍可保存行程。</p></form>`, `<button class="primary" form="budget-form" type="submit">${budget.status==='legacy_unconfirmed'?'确认并保存':'保存预算'}</button>`);
@@ -1121,10 +1132,15 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     }
 } if (f.id === 'conditions-form')
     showProposal(f.dataset.id, +form.get('minutes')); if (f.id === 'add-form') {
-    let duration;try{duration=readDuration(form);}catch(error){toast(error.message);return;}
-    const next = clone(state), d = +form.get('day'), a = { id: newId(), place: f.dataset.id, day: d, duration, duration_source:'manual' };
+    const departure=form.get('departure')==='on';
+    let duration;try{duration=readDuration(form,{min:departure?0:15,label:departure?'起点停留时间':'停留时间'});}catch(error){toast(error.message);return;}
+    const next = clone(state), d = +form.get('day'), a = { id: newId(), place: f.dataset.id, day: d, duration, duration_source:'manual', ...(departure&&{departure:true}) };
     if (!ensurePlaceReference(a.place, next)) return;
-    insertActivity(next,a,livePlace(a.place),groupingPlaces(livePlace(a.place)));
+    if (departure) {
+      // 起点固定排当天最前，只是出发原点，不参与游玩排序。
+      const first = next.activities.findIndex(x => x.day === d);
+      next.activities.splice(first < 0 ? next.activities.length : first, 0, a);
+    } else insertActivity(next,a,livePlace(a.place),groupingPlaces(livePlace(a.place)));
     if (await commit(next)) finishPlaceAdd([a]);
 } if (f.id === 'budget-form') {
     let next;

@@ -129,6 +129,8 @@ export function isTrip(s) {
   const ids = new Set();
   for (const a of s.activities) {
     if (a?.duration_source !== undefined && !['default','manual','guide','suggested'].includes(a.duration_source)) return false;
+    if (a?.departure !== undefined && typeof a.departure !== 'boolean') return false;
+    if (a?.departure === true && (a.visit_kind !== undefined || a.appointment === true || a.locked || a.done)) return false;
     if(a?.pending_place!==undefined&&(a.pending_place!==true||a.visit_kind!=='meal'||s.place_refs[a.place]?.provider!=='pending'))return false;
     if(a?.slot_locked!==undefined&&(typeof a.slot_locked!=='boolean'||a.slot_locked&&!a.locked))return false;
     if(a?.appointment!==undefined&&typeof a.appointment!=='boolean')return false;

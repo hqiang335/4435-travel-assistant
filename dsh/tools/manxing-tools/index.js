@@ -196,12 +196,14 @@ export function apply(ctx) {
       try {
         const result = await answerTravelQuestion(input, env, { signal: exec.signal });
         const proposal = (result.blocks || []).find(b => b.type === 'proposal')?.proposal || null;
-        return {
+        // 工具输出必须是可无损序列化的 JSON：proposal 的 before/after 里带有
+        // undefined 字段（如 hotel_boundary、locked），直接返回会被运行时拒绝。
+        return JSON.parse(JSON.stringify({
           ok: !!result.ok,
           answer: result.answer || '',
           proposal: proposal ? { id: proposal.id, operation: proposal.operation, day: proposal.day, summary: proposal.summary, comparison: proposal.comparison, expires_at: proposal.expires_at, payload: proposal } : null,
           sources: (result.sources || []).map(s => ({ label: s.label, url: s.url })),
-        };
+        }));
       } catch (error) {
         return { ok: false, answer: '改程运行时错误：' + String(error?.message || error).slice(0, 200) };
       }

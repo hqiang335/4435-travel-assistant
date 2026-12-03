@@ -21,8 +21,9 @@ export function visitShelf(trip, activity) {
   return placeShelf(trip.place_refs[id])||placeShelf(livePlace(id));
 }
 export function validVisitDuration(a) {
-  return Number.isInteger(a.duration) && (a.appointment===true&&a.duration>=0&&a.duration<=1439 || a.duration >= 15 && a.duration <= 1439 ||
-    a.duration === 0 && Object.hasOwn(shelfNames,a.visit_kind));
+  // 起点（departure）只是出发原点：停留时长可选，允许 0 分钟。
+  return Number.isInteger(a.duration) && (a.appointment===true&&a.duration>=0&&a.duration<=1439 || a.departure===true&&a.duration>=0&&a.duration<=1439 ||
+    a.duration >= 15 && a.duration <= 1439 || a.duration === 0 && Object.hasOwn(shelfNames,a.visit_kind));
 }
 export function dailyCandidates(trip, day, kind) {
   const d = trip.days[day-1];

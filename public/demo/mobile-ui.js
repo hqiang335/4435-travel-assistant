@@ -136,11 +136,14 @@ export function transportHTML(a, ctx) {
 function timeline(ctx, compact = false) {
   const groups = activityGroups(ctx.rows), movable = new Set();
   for (const group of groups) {
-    if ((groups.length > 1 || ctx.state.days.length>1) && movableUnit(group)) movable.add(group[0].id);
-    if (group.length > 2) for (const child of group.slice(1)) if (movableUnit([child])) movable.add(child.id);
+    if ((groups.length > 1 || ctx.state.days.length>1) && movableUnit(group) && group.every(a=>a.departure!==true)) movable.add(group[0].id);
+    if (group.length > 2) for (const child of group.slice(1)) if (movableUnit([child])&&child.departure!==true) movable.add(child.id);
   }
   const view = { ...ctx, labels: activityLabels(ctx.rows.filter(a=>!a.hotel_boundary)), movable };
-  const rowHTML = activity => transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact)+reservedMealCards(activity,view);
+  const rowHTML = activity => activity.departure===true
+    ? '<div class="departure-point" data-departure="'+esc(activity.id)+'" title="当天出发原点，不算游览点">'+icon('pin')+
+      '<small>起点 · 当天出发原点'+(activity.duration?' · 停留 '+esc(activity.duration)+' 分钟':'')+'</small><strong>'+esc(ctx.place(activity.place).name)+'</strong></div>'
+    : transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact)+reservedMealCards(activity,view);
   return `<div class="timeline" data-scroll="timeline">${groups.map(([parent, ...children]) => {
     if(parent.hotel_boundary){
       const leaving=parent.hotel_boundary==='departure', label=leaving?'从昨晚的酒店出发':'回到今晚的酒店';
@@ -159,7 +162,7 @@ function optimizeButton(ctx){
   const daily=ctx.rows.length>1?button('optimize-day','一键优化当天顺序',icon('sparkle')+' 当天优化','optimize-day'):'';
   return daily+(ctx.state.days.length>1&&ctx.state.activities.length>1?button('optimize-trip','统筹多日行程',icon('calendar')+' 统筹多日','text-btn'):'');
 }
-function stopCount(ctx){const children=ctx.rows.filter(a=>a.parent_activity_id).length;return (ctx.rows.filter(a=>!a.hotel_boundary).length-children)+' 站'+(children?' · '+children+' 处区域内安排':'');}
+function stopCount(ctx){const children=ctx.rows.filter(a=>a.parent_activity_id).length;const stops=ctx.rows.filter(a=>!a.hotel_boundary&&a.departure!==true).length-children;return stops+' 站'+(children?' · '+children+' 处区域内安排':'');}
 function historyActions(ctx) {
   const control = (action, label, title, shortcuts, available) => button(action, label, icon(action), 'icon-btn', '',
     `title="${title}" aria-keyshortcuts="${shortcuts}" ${!available || ctx.readonly ? 'disabled' : ''}`);
