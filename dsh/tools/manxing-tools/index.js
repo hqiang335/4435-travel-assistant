@@ -136,8 +136,8 @@ export function apply(ctx) {
       const input = {
         trip, question: args.question, day,
         scope: { type: 'day', day },
-        conversation_id: 'dsh-' + Date.now().toString(36),
-        conversation_protocol: 1,
+        // 不绑定产品内会话：proposal 只靠签名+基线哈希+5分钟有效期校验（accept 端点）。
+        conversation_protocol: 0,
         memory: { revision: 0, items: [], history: [], summary: [] },
       };
       try {
