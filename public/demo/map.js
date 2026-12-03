@@ -59,13 +59,24 @@ export function markChatPlaces(places, origin) {
         const button = document.createElement('button');
         button.type='button';
         if(p.supplier_name){
-            const kind=p.kind==='hotel'?'stay':'meal';
+            // 地图图钉按地点的真实类别取符号，而不是"非酒店一律餐馆"：
+            // 餐馆/餐饮/茶馆/咖啡 → meal；酒店 → stay；其余（景点/场馆等）→ visit。
+            const kind=p.kind==='hotel'||p.kind==='stay'?'stay':
+              ['restaurant','food','tea','cafe','meal'].includes(p.kind)||/^05/.test(String(p.typecode||''))?'meal':
+              ['visit','scenic','museum'].includes(p.kind)||/^(?:11|12|14|16)/.test(String(p.typecode||''))?'visit':'visit';
             button.className='map-pin category-pin nearby-marker recommended-pin';
             button.dataset.kind=kind;
             button.setAttribute('aria-label','查看'+p.supplier_name);
             button.innerHTML='<span class="pin-face">'+icon(kind)+'</span>';
             if(p.supplier_rank){const number=document.createElement('b');number.className='pin-stations';number.textContent=p.supplier_rank;button.firstElementChild.append(number);}
             const caption=document.createElement('small');caption.className='venue-pin-caption';caption.textContent=p.supplier_name;button.append(caption);
+        }else if(['restaurant','food','tea','cafe','meal'].includes(p.kind)||/^05/.test(String(p.typecode||''))||p.kind==='hotel'||p.kind==='stay'||/^10/.test(String(p.typecode||''))){
+          // 草案/普通地点也按真实类别取符号：餐饮 → 餐馆图钉，酒店 → 住宿图钉。
+          const kind=p.kind==='hotel'||p.kind==='stay'||/^10/.test(String(p.typecode||''))?'stay':'meal';
+          button.className='map-pin category-pin nearby-marker';
+          button.dataset.kind=kind;
+          button.setAttribute('aria-label','查看'+p.name);
+          button.innerHTML='<span class="pin-face">'+icon(kind)+'</span>';
         }else{button.className='explore-marker nearby-marker';button.textContent=p.name;}
         button.dataset.recommendedPoi=p.provider_id;
         button.onclick = e => { e.stopPropagation();handlePinHit();view?.onPoi?.(p.provider_id); };
