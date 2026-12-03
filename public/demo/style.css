@@ -429,7 +429,8 @@ body.modal-open .assistant-bubble {display:none;}
 .map-date button { flex: 0 0 auto; min-width: 49px; min-height: 44px; font-weight: 700; padding: 3px 6px; }
 .map-date small { display: block; font-size: 10px; font-weight: 500; }
 .map-date button.active small { color: #e3eee5; }
-.map-bottom-note { bottom: calc(var(--sheet-size) + 30px); left: 12px; right: 12px; font-size: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 8px; background: var(--surface); border-radius: 9px; max-width: max-content; }
+.map-bottom-note { bottom: calc(var(--sheet-size) + 30px); left: 12px; right: auto; width: max-content; font-size: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 8px; background: var(--surface); border-radius: 9px; max-width: calc(100% - 24px); }
+.map-page[data-map-status="ready"] .map-bottom-note { display: none; }
 .map-page[data-map-status="diagram"] .map-bottom-note { bottom: calc(var(--sheet-size) + 7px); }
 .map-page:not([data-diagram-reason="error"]) [data-action="map-retry"] { display: none; }
 .map-page .amap-logo, .map-page .amap-copyright { bottom: calc(var(--sheet-size) + 6px) !important; }

@@ -2,7 +2,13 @@ import { esc, icon } from './ui-controls.js';
 const minute = t => { const d=new Date(t);return d.getUTCHours()*60+d.getUTCMinutes()+480; };
 function itineraryHours(rows) {
   const starts = new Set();
-  for (const {start, end} of rows) {
+  for (const row of rows) {
+    const {start, end} = row;
+    // Hotel endpoints are timed arrivals/departures, not overnight intervals.
+    if (row.visit_kind === 'stay' && Number.isFinite(start) && end === start && start >= 0 && start < 1440) {
+      starts.add(Math.floor(start / 60) * 60);
+      continue;
+    }
     if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) continue;
     for (let h = Math.max(0, Math.floor(start / 60) * 60); h < Math.min(end, 1440); h += 60) starts.add(h);
   }

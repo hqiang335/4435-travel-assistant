@@ -1,11 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hourSpan,summarizeWeather,weatherButton,weatherPanel,weatherModel,createWeatherClient } from '../public/demo/weather.js';
+import { hourSpan,summarizeWeather,weatherButton,weatherPanel,weatherModel,createWeatherClient,relevantHours } from '../public/demo/weather.js';
 const date='2026-11-14';
 const row=(start,end)=>({start,end});
 const hour=(h,code='100',text='晴',probability=0)=>({time:date+'T'+String(h).padStart(2,'0')+':00:00+08:00',code,text,probability,temperature_c:25,precipitation_mm:0});
 const model=rows=>({date,city:'广州',day:1,days:[{day:1,date}],target:{rows,title:'南沙区',key:'district:南沙区'},options:[]});
 const summary=(rows,hours)=>summarizeWeather(model(rows),{hours});
+
+test('zero-duration hotel endpoints highlight only their arrival or departure hour in the hotel district',()=>{
+  const rows=[{id:'visit',place:'attraction',...row(900,996)},
+    {id:'hotel',place:'hotel',visit_kind:'stay',hotel_boundary:'arrival',...row(1022,1022)}];
+  const m=weatherModel({city:'成都',days:[{day:1,date}],rows},1,'hotel',id=>({district:id==='hotel'?'锦江区':'青羊区'}));
+  assert.equal(m.target.title,'锦江区');
+  const hours=[hour(16),hour(17),hour(18)], html=weatherPanel(m,{status:'success',data:{hours}});
+  assert.match(html,/17:00–18:00 行程时段/);
+  assert.equal((html.match(/weather-hour is-planned/g)||[]).length,1);
+  assert.deepEqual(relevantHours(hours,m.target.rows),[hours[1]]);
+  for (const start of [540,1020,1439]) {
+    const endpoint={visit_kind:'stay',hotel_boundary:'departure',...row(start,start)};
+    assert.equal(relevantHours([hour(Math.floor(start/60))],[endpoint]).length,1);
+  }
+  for (const endpoint of [row(1022,1022),{visit_kind:'stay',...row(null,null)},
+    {visit_kind:'stay',...row(1440,1440)},{visit_kind:'stay',...row(-1,-1)}]) {
+    assert.deepEqual(relevantHours(hours,[endpoint]),[]);
+  }
+});
 
 test('hour spans include the last activity hour and express midnight as 24:00',()=>{
   assert.equal(hourSpan(hour(10).time),'10:00–11:00');

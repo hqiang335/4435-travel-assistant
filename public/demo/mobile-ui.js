@@ -333,7 +333,7 @@ function mapPage(ctx) {
       ${button('zoom', '行程总览', icon('overview'), 'icon-btn', 'reset', 'title="行程总览"')}
       ${button('zoom', '我的位置', icon('locate'), 'icon-btn', 'locate', 'title="我的位置" aria-pressed="false"')}
     </div>
-    <div class="map-bottom-note">${ctx.state.days[ctx.day-1]?.overnight_place||Object.values(ctx.state.days[ctx.day-1]?.candidates||{}).some(ids=>ids.length)||ctx.rows.some(a=>visitShelf(ctx.state,a))?'<span class="pin-key">虚线备选 · 实线已排</span>':''}<span id="map-status" role="status">正在打开地图</span>${button('map-retry', '重新连接地图', icon('refresh'), 'icon-btn small-icon')}</div>
+    <div class="map-bottom-note"><span id="map-status" role="status">正在打开地图</span>${button('map-retry', '重新连接地图', icon('refresh'), 'icon-btn small-icon')}</div>
     <section class="map-sheet" aria-label="地图行程面板">
       <div class="sheet-handle">
         <button type="button" class="grab-area" data-action="sheet" ${collapsed ? '' : `aria-expanded="${expanded}" aria-controls="sheet-body"`}><span class="grab" aria-hidden="true"></span><span>${sheetAction} ${icon(expanded ? 'down' : 'up')}</span></button>

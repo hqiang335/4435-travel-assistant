@@ -65,6 +65,34 @@ test('taxi group reference cost is divided among travelers', async () => {
   await ensureRoutes(s, { loadRoute: async q => rememberRoute(q, { ...result('driving', 10), alternatives: [{ mode: 'driving', minutes: 10, fare: { currency: 'CNY', amount: 30, scope: 'group', kind: 'taxi_estimate' } }] }) });
   assert.equal(costs(s).transport, 15);
 });
+test('switching a paid transfer to walking removes its estimate without adding an unknown fare or changing actual expenses', async () => {
+  const s = trip(); s.activities = s.activities.slice(0, 2);
+  s.paid = [{name:'已付交通', amount:20, scope:'group'}];
+  const paid = structuredClone(s.paid);
+  s.activities[1].travel_mode = 'driving';
+  await ensureRoutes(s, {loadRoute:async q => rememberRoute(q, {...result('driving',10), alternatives:[{mode:'driving',minutes:10,fare:{currency:'CNY',amount:30,scope:'group'}}]})});
+  assert.equal(costs(s).transport, 15);
+  for (const mode of ['walking', 'auto']) {
+    s.activities[1].travel_mode = mode;
+    // A pending manual walk is free before its route has returned, too.
+    if (mode === 'walking') assert.equal(costs(s).unknown, 2);
+    await ensureRoutes(s, {loadRoute:async q => rememberRoute(q, result('walking',18))});
+    const c = costs(s);
+    assert.equal(c.transport, 0); assert.deepEqual(c.transportItems, []);
+    assert.equal(c.unknown, 2); assert.ok(c.unknownItems.every(i => !i.name.includes(' → ')));
+    assert.equal(c.paid, 10); assert.deepEqual(s.paid, paid);
+  }
+  s.activities[1].travel_mode = 'driving';
+  assert.equal(costs(s).transport, 15);
+});
+test('missing fares for cycling, transit and driving remain unknown', async () => {
+  for (const mode of ['cycling', 'transit', 'driving']) {
+    const s = trip(); s.activities = s.activities.slice(0, 2); s.activities[1].travel_mode = mode;
+    await ensureRoutes(s, {loadRoute:async q => rememberRoute(q, result(mode,15))});
+    const c = costs(s); assert.equal(c.unknown, 3);
+    assert.equal(c.unknownItems.filter(i => i.reason === '交通参考费用未核验').length, 1);
+  }
+});
 test('navigation has named endpoints, correct mode, coordinates and native handoff only on phones', () => {
   const from = { name: '灵隐寺', location: { longitude: 120.101406, latitude: 30.240826 } };
   const to = { name: '西园茶馆', location: { longitude: 120.15, latitude: 30.23 } };

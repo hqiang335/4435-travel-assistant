@@ -144,6 +144,8 @@ export function costs(state) { const paid = state.paid.reduce((s, c) => s + c.am
         estimated += p.cost;
 } for (const d of dayNumbers(state))
     for (const a of schedule(state, d).filter(a => a.leg)) {
+        // Walking has no fare, even while its route duration is still loading.
+        if (a.leg.resolved_mode === 'walking' || a.leg.mode === '步行') continue;
         const fare=a.leg.fare;
         if (a.leg.minutes != null && fare?.currency === 'CNY' && Number.isFinite(fare.amount)) {
             const amount= fare.amount / (fare.scope === 'group' ? state.party : 1);
