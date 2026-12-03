@@ -23,6 +23,8 @@ async function replay({data=[first],text=original,rows=[venue],aliases={},failur
   const result=await answerVenueRecommendations(request,provider,{AMAP_WEB_SERVICE_KEY:'test'},{run,supplierResults:[supplier],
     providerFetch:async url=>{const u=new URL(url);
       if(u.pathname==='/v3/geocode/geo')return Response.json({status:'1',geocodes});
+      // 地图候选发现检索（地图优先主源）：固定返回无候选，聚焦测选店定位。
+      if(/\/v[35]\/place\/(?:around|text)$/.test(u.pathname)&&u.searchParams.has('location'))return Response.json({status:'1',pois:[]});
       assert.equal(u.pathname,'/v3/place/text');queries.push(u.searchParams.get('keywords'));
       if(lookupFailure)return new Response(null,{status:503});return Response.json({status:'1',pois:data});}});
   return {result,events,queries,reviews,cards:result.blocks.find(b=>b.type==='places')?.places||[]};
@@ -173,11 +175,12 @@ test('empty full-title and brand reads can recover a punctuation-free merchant q
     }};
   const result=await answerVenueRecommendations({...task,entity:anchor},'meituan',{AMAP_WEB_SERVICE_KEY:'fixture',MEITUAN_DEVELOPER_TOKEN:'fixture'},{
     run,supplierQuery:async()=>{order.push('supplier');return {provider:'meituan',tool:'consult',ok:true,status:'ok',content:{text:sourceName+'\n地址：湖滨路18号'},sources:[]};},
-    providerFetch:async url=>{const u=new URL(url),query=u.searchParams.get('keywords');order.push('map');queries.push(query);
-      assert.ok(!u.pathname.endsWith('/around'));
+    providerFetch:async url=>{const u=new URL(url),query=u.searchParams.get('keywords');
+      if(/\/v[35]\/place\/around$/.test(u.pathname)&&u.searchParams.has('location'))return Response.json({status:'1',pois:[]});
+      order.push('map');queries.push(query);
       return Response.json({status:'1',pois:query==='青禾 湖滨小馆(西湖店)'?[{...first,name:mapName}]:[]});}
   });
-  assert.equal(order[0],'supplier');
+  assert.deepEqual(order.slice(0,2),['supplier','map']); // 美团同步返回；地图发现检索随后（有内部节流延迟）
   assert.ok(queries.includes('青禾 湖滨小馆(西湖店)'),JSON.stringify({queries,result}));
   assert.equal(result.blocks.find(b=>b.type==='places').places[0].supplier_name,sourceName);
   assert.equal(result.blocks.find(b=>b.type==='places').places[0].provider_id,first.id);
