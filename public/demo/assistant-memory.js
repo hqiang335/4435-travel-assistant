@@ -211,8 +211,21 @@ export function memoryContext(thread) {
   return {revision:thread.memory.revision,items:active,summary_state:summaryState(thread),
     // Source-bearing extractive summary: assistant proposals never become accepted trip facts.
     summary:source.slice(0,-6).slice(-30).map(m=>({source_id:m.id,scope:m.scope,text:m.content.slice(0,300)})),
-    history:recent.filter(m=>!forgotten.has(m.id)).slice(-12).map(m=>({role:m.role,content:m.content,scope:m.scope}))};
+    history:historyForModel(recent.filter(m=>!forgotten.has(m.id)),thread.scope)};
 }
+export function discussionMessage(messages,scope){
+  return messages.findLast(m=>m.role==='assistant'&&!m.partial&&!m.preference_response&&
+    (!m.scope||!scope||m.scope.type===scope.type&&m.scope.day===scope.day&&m.scope.place_id===scope.place_id)&&
+    (m.blocks?.some(b=>b.type==='itinerary_draft')||/草案/u.test(m.content||'')&&/^\s*\|[^\n]+\|\s*$/mu.test(m.content||'')&&
+      !m.blocks?.some(b=>b.type==='proposal')));
+}
+function historyForModel(messages,scope){
+  const latest=messages.slice(-12);
+  const important=discussionMessage(messages,scope);
+  if(important&&!latest.includes(important))latest.splice(0,1,important);
+  return latest.map(m=>({role:m.role,content:m.content,scope:m.scope}));
+}
+
 export async function deleteThread(id) {
   const account=workspaceAccount(),db=await database(account);
   return new Promise((resolve,reject)=>{

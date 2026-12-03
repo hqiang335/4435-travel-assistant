@@ -60,7 +60,7 @@ export function threadDocument(thread) {
   const reset = thread.memory?.context_reset_index;
   if (reset) doc.contextResetIndex = reset;
   if (thread.conversation_state?.trip_id === thread.tripId && !containsPrivateField(thread.conversation_state)) {
-    doc.conversation_state = pick(thread.conversation_state,['trip_id','entities','candidate_order','candidate_names','preview_stops','last_place_id','pending','draft']);
+    doc.conversation_state = pick(thread.conversation_state,['trip_id','entities','candidate_order','candidate_names','preview_stops','discussion_plan','draft_pins','preview_pins','last_place_id','pending','draft']);
   }
   return doc;
 }

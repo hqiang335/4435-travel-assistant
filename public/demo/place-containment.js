@@ -23,13 +23,13 @@ export function containmentEvidence(child,parent,records={}){
     seen.add(current.parent_id);current=byId.get(current.parent_id);
   }
   const name=areaName(parent);
-  if(name.length<3||!/(?:公园|广场|景区|风景|商场|购物中心|步行街|古镇|校园|大学|博物馆)/.test((parent.category||'')+' '+parent.name)||distance(child,parent)>1800)return null;
+  if(name.length<3||!/(?:公园|游乐场|游乐园|主题乐园|欢乐谷|广场|景区|风景|商场|购物中心|步行街|古镇|校园|大学|博物馆)/.test((parent.category||'')+' '+parent.name)||distance(child,parent)>1800)return null;
   // Drop directions in parentheses, especially "某景区地铁站..." reference addresses.
   const address=text(child.address).replace(/[（(][^）)]*[）)]/g,'');
   const index=address.indexOf(name);if(index<0)return null;
   const suffix=address.slice(index+name.length);
   if(/^(?:附近|旁|外|对面|周边|地铁|公交|路口)/.test(suffix))return null;
   const indoor=/^(?:内|园内|景区内|商场内|[A-Z]?[-负]?\d+(?:层|楼|栋|号)|地下|地上|[东西南北](?:广场|区|座)|[一二三四五六七八九十]+(?:层|楼)|B\d)/i.test(suffix);
-  if(!indoor)return null;
+  if(!indoor&&!/^[\p{Script=Han}]{2,12}(?:主题)?区(?:内|$)/u.test(suffix))return null;
   return {basis:'explicit_site_address',score:70,parent_name:parent.name,address:child.address,path:[id(child),id(parent)]};
 }

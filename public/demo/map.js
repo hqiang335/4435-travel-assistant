@@ -3,6 +3,7 @@ import { changeDiagramCamera, createDiagramCamera, keepDiagramSelectionVisible, 
 import {dayMapPlaces} from './day-shortlists.js';
 import {itineraryPin,clearPinCaption,separatePins,pinLeader} from './itinerary-map-pin.js';
 import {icon} from './ui-controls.js';
+import {isDesktop} from './ui-interactions.js';
 
 let positionMarker=null,accuracyCircle=null,mapLocationPick=null;
 export function pickLocationOnMap(){
@@ -74,7 +75,18 @@ export function markChatPlaces(places, origin) {
         nearbyMarkers.push(m); map.add(m);
         if(p.supplier_name)venuePins.push({marker:m,pin:button,loc});
     }
-    if (nearbyMarkers.length) {map.resize?.();map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],true,view?.padding||[75,95,70,70],18);}
+    if (nearbyMarkers.length) {
+        map.resize?.();
+        const padding=[...(view?.padding||[75,95,70,70])];
+        const chat=document.querySelector('.travel-chat');
+        if(chat&&isDesktop()){
+            const bounds=canvas.getBoundingClientRect();
+            const sheet=document.querySelector('.map-sheet')?.getBoundingClientRect();
+            if(sheet)padding[2]=Math.max(padding[2],sheet.right-bounds.left+60);
+            padding[3]=Math.max(padding[3],bounds.right-chat.getBoundingClientRect().left+60);
+        }
+        map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],true,padding,18);
+    }
     spreadPinsOnMap();
 }
 export function clearFocusedMapPlace() {
