@@ -48,3 +48,40 @@ test('synchronized history keeps a draft on its day and pins the earlier complet
   assert.ok(initialConversation({trip:{id:'test-trip'},day:1,conversation_state:parsed}).discussion_plan);
   assert.equal(initialConversation({trip:{id:'test-trip'},day:2,conversation_state:parsed}).discussion_plan,undefined);
 });
+
+for(const invalid of [false,true])test('a complete user-facing table becomes a draft when its structured argument is '+(invalid?'unverified':'missing'),async()=>{
+  const {runConversation}=await import('../lib/conversation-tools.mjs');
+  const {createTrip}=await import('../public/demo/trip.js');
+  const trip=createTrip({city:'成都',startDate:'2026-12-05',endDate:'2026-12-05',party:2});
+  const input={trip,day:1,scope:{type:'day',day:1},question:'请帮我排一天的讨论草案',
+    memory:{revision:0,items:[],history:[]}};
+  const state=initialConversation(input);
+  const discussion_plan=invalid?{...seed,visits:[{...seed.visits[0],place_id:'UNKNOWN1'}]}:undefined;
+  const initial={message:{role:'assistant',tool_calls:[{id:'finish-1',type:'function',function:{name:'finish',arguments:JSON.stringify({message:answer,discussion_plan})}}]}};
+  const result=await runConversation({first:initial,input,state,context:{dialogue_policy:'jchen',trip,memory:input.memory},
+    lookup:async name=>name===park.name?{place:park}:look(name),readPlace:async id=>[park,first,second,ghost,spin].find(p=>p.provider_id===id),
+    run:{trace:[],signal:new AbortController().signal,usage:{model_calls:0,input_tokens:0,output_tokens:0},limits:{models:24,tokens:140000},
+      model:async role=>{assert.equal(role,'conversation_summary_review');return {edits:[]};}}});
+  assert.equal(result.discussion_draft,true);
+  assert.deepEqual(state.discussion_plan.visits.map(v=>v.place_id),['RIDE01','RIDE02']);
+  assert.equal(state.discussion_plan.meals[0].meal,'lunch');
+  assert.equal(state.draft_pins.length,4);
+  assert.equal(state.pending,null);
+  assert.ok(!result.blocks.some(b=>b.type==='proposal'));
+});
+
+test('a day of already chosen facilities yields a draft and locations, or a text draft during map loss',async()=>{
+  const {draftNamedVenueDay}=await import('../lib/discussion-continuity.mjs');
+  const input={question:'第一次去成都欢乐谷。帮我排一天的讨论草案，上午优先飞跃地中海和云霄飞龙，中午留一小时吃饭，下午想玩大摆锤和旋转飞椅，先别排进正式行程。',
+    day:1,trip:{days:[{day:1,start:540,end:1320}],activities:[]},memory:{items:[]}};
+  const points=[first,ride('RIDE05','云霄飞龙'),second,ride('RIDE06','旋转飞椅')];
+  const signal=new AbortController().signal;
+  const liveLocations=await draftNamedVenueDay(input,{signal,readPlace:async()=>park,
+    lookup:async name=>name===park.name?{place:park}:{candidates:points.filter(p=>p.name.startsWith(name))}});
+  assert.equal(liveLocations.places.length,4);
+  assert.equal(liveLocations.plan.meals[0].minutes,60);
+  const unavailable=await draftNamedVenueDay(input,{signal,lookup:async()=>({place:null})});
+  assert.match(unavailable.answer,/地点暂未核实/);
+  assert.deepEqual(unavailable.places,[]);
+  assert.equal(unavailable.plan,undefined);
+});
