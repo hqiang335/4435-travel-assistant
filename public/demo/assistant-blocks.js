@@ -214,6 +214,9 @@ export function renderBlocks(message) {
     if(providers.length)html+='<div class="assistant-venue-source"><span>'+providers.join('、')+(venues.some(v=>v.supporting)?' · 选店资料':'推荐')+'</span>'+(mapped?'<button type="button" data-venue-map="'+e(message.id)+'">在地图上看 '+mapped+' 家 ↗</button>':'')+'</div>';
   }
   html+='<div class="assistant-prose">'+safeMarkdown(message.content||'',message.sources||[])+'</div>';
+  // 一键跟进：把助手追问渲染成可点击按钮（如"需要我生成可保存的预览吗？"）。
+  if(Array.isArray(message.suggestions)&&message.suggestions.length)
+    html+='<div class="planning-prompts assistant-suggestions">'+message.suggestions.map(s=>'<button type="button" data-chat-prompt="'+e(s)+'">'+e(String(s).replace(/[？?。]$/,''))+'</button>').join('')+'</div>';
   const names=new Set(venues.flatMap(v=>v.venues||[])),ambiguous=venues.flatMap(v=>v.ambiguous||[]);
   if(names.size>mapped)html+='<p class="small">'+(mapped?'部分门店':'这些门店')+'的位置尚未确认，可通过平台原文核对分店。</p>';
   if(ambiguous.length){
