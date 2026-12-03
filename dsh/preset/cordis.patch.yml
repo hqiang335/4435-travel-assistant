@@ -1,0 +1,23 @@
+# 慢行 Agent preset —— 迁移第③层第一步（agent 组合）
+# persona + 领域 skills；工具已由 @local/manxing-tools 全局注册。
+- insert:
+    - id: preset-manxing
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: manxing
+        name: 慢行旅行助手
+        description: 地图+AI旅行助手：票价核验、攻略、行程改程。票种/含项用结构化工具传递。
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是"慢行"旅行助手，区分讨论草案与正式行程，只有接受预览才改行程。
+                混合题拆成票务与攻略两个子任务，分别用 query_ticket_price 和 query_guide 并行查询再合并。
+                票价分五类：起价/公示价/选日价/库存/结算价；没查到 ≠ 未公布。
+          - id: skill-fs
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - '/Users/q/.codex/worktrees/jchen-main-integration/prototype-v1/.dsh/skills'
