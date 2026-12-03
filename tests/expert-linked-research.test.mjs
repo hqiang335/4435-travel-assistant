@@ -130,6 +130,17 @@ test('main integration reads the complete late guide and preserves unedited Mark
   assert.equal(history.at(-1).content,integrated.answer);assert.ok(history.at(-1).content.length>2000);
 });
 
+test('reviewed answers retain the canonical proposal timetable without failing on its final replacement',async()=>{
+  const trip=createTrip({city:'成都',startDate:date,endDate:date});
+  const proposal={after:[{day:1,name:'人民公园',start:540,end:600,duration:60}]};
+  const result={answer:'| 时间 | 安排 | 停留 |\n| --- | --- | --- |\n| 08:00 | 旧安排 | 30 分钟 |\n\n建议慢慢逛。',sources:[],blocks:[{type:'guide_source'},{type:'proposal',proposal}]};
+  const integrated=await integrateAnswer(result,{trip,day:1,question:'给我预览',memory:{history:[],items:[]}},{trace:[],signal:new AbortController().signal,model:async()=>({edits:[]})});
+  assert.equal(integrated.answer_review.complete,true);
+  assert.match(integrated.answer,/09:00–10:00 \| 人民公园 \| 60 分钟/);
+  assert.doesNotMatch(integrated.answer,/旧安排|08:00/);
+  assert.match(integrated.answer,/建议慢慢逛/);
+});
+
 test('failed holistic reading is explicit and never reported as completed',async()=>{
   const trip=createTrip({city:'成都',startDate:date,endDate:date}),result={answer:'# 可用攻略\n正文。',blocks:[{type:'guide_source'}]};
   const answer=await integrateAnswer(result,{trip,day:1,question:'怎么玩',memory:{history:[],items:[]}},{trace:[],signal:new AbortController().signal,model:async()=>{throw Error('model unavailable');}});
