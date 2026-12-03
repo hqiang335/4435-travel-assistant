@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {queryTravelSupplier, configuredTravelSuppliers, normalizeSupplierRequest, buildFlyaiArguments, MEITUAN_QUERY_URL, SUPPLIER_PREFERENCES_LIMIT} from '../lib/travel-suppliers.mjs';
 
-const env = {MEITUAN_DEVELOPER_TOKEN: 'test-meituan-secret-server-only', FLYAI_BRIDGE_URL: 'https://bridge.example/api/query', FLYAI_BRIDGE_TOKEN: 'test-bridge-secret-server-only'};
+const env = {MEITUAN_DEVELOPER_TOKEN: 'test-meituan-secret-server-only', MEITUAN_ENABLED: '1', FLYAI_BRIDGE_URL: 'https://bridge.example/api/query', FLYAI_BRIDGE_TOKEN: 'test-bridge-secret-server-only'};
 const input = {provider: 'meituan', tool: 'consult', city: '成都', question: '整个成都有哪些值得吃的餐厅？', visit_date: '2026-11-21', scope: 'city'};
 const never = () => { throw Error('Unexpected network request'); };
 const flyaiFetch = raw => async (_url, options) => {
@@ -37,6 +37,10 @@ test('long Chinese history reaches each supplier intact while oversized preferen
 
 test('missing or unsafe configuration sends no requests; invalid inputs never reach a provider', async () => {
   assert.deepEqual(configuredTravelSuppliers({}), {meituan: false, flyai: false});
+  // 美团开关：有 token 但未显式启用时默认关闭。
+  assert.equal(configuredTravelSuppliers({MEITUAN_DEVELOPER_TOKEN: 'x'}).meituan, false);
+  assert.equal(configuredTravelSuppliers({MEITUAN_DEVELOPER_TOKEN: 'x', MEITUAN_ENABLED: '1'}).meituan, true);
+  assert.equal(configuredTravelSuppliers({MEITUAN_DEVELOPER_TOKEN: 'x', MEITUAN_ENABLED: '0'}).meituan, false);
   for (const request of [input, {...input, provider: 'flyai'}]) {
     const result = await queryTravelSupplier(request, {}, {supplierFetch: never});
     assert.equal(result.error.code, 'not_configured'); assert.equal(result.metrics.requests, 0);

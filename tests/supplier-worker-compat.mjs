@@ -11,7 +11,7 @@ import {queryTravelSupplier} from './lib/travel-suppliers.mjs';
 import {researchPlace} from './lib/place-research.mjs';
 export default {async fetch(){
   const calls=[];
-  const config={MEITUAN_DEVELOPER_TOKEN:'synthetic-meituan',FLYAI_BRIDGE_URL:'https://bridge.example/v1/flyai/query',FLYAI_BRIDGE_TOKEN:'synthetic-bridge-token-long',DEEPSEEK_API_KEY:'synthetic-deepseek'};
+  const config={MEITUAN_DEVELOPER_TOKEN:'synthetic-meituan',MEITUAN_ENABLED:'1',FLYAI_BRIDGE_URL:'https://bridge.example/v1/flyai/query',FLYAI_BRIDGE_TOKEN:'synthetic-bridge-token-long',DEEPSEEK_API_KEY:'synthetic-deepseek'};
   const results={};
   for(const provider of ['meituan','flyai'])for(const redirect of [false,true]){
     const label=provider+(redirect?'_redirect':'_success');

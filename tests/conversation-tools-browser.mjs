@@ -15,7 +15,7 @@ assert.ok(!live||process.env.CASES?.split(',').every(c=>['chengdu','joint'].incl
 assert.ok(out&&(live||process.env.DEEPSEEK_API_KEY),'Set EVIDENCE_DIR and configure the model for the selected test mode');
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE_PATH||'playwright');
 const env={DEEPSEEK_API_KEY:process.env.DEEPSEEK_API_KEY,DEEPSEEK_BASE_URL:process.env.DEEPSEEK_BASE_URL,DEEPSEEK_MODEL:process.env.DEEPSEEK_MODEL,
-  PROPOSAL_SIGNING_KEY:'test-only-local-signature',AMAP_WEB_SERVICE_KEY:'fixture-only',MEITUAN_DEVELOPER_TOKEN:'fixture-only',
+  PROPOSAL_SIGNING_KEY:'test-only-local-signature',AMAP_WEB_SERVICE_KEY:'fixture-only',MEITUAN_DEVELOPER_TOKEN:'fixture-only',MEITUAN_ENABLED:'1',
   FLYAI_BRIDGE_URL:'https://fixture.invalid',FLYAI_BRIDGE_TOKEN:'fixture-only'};
 const samples={
   flyai:'## 游览动线\n先看宽巷子的传统院落，再步行到井巷子看街巷建筑。把茶馆放在最后，依余下时间决定是否停留。\n## 时间取舍\n已安排的一小时可优先看院落和门头，把较长的茶馆体验留作候选。',

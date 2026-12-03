@@ -358,7 +358,7 @@ test('two stops, a read-only interruption, a revision, an expired recalculation 
 
 test('expert restaurants retain their answer and displayed order; main reads the route result before previewing the same candidate',async()=>{
   const text='先试成都小院，再看蓉城小馆。两家都可以询问清淡做法。',seen=[];
-  const h=harness({env:{MEITUAN_DEVELOPER_TOKEN:'fixture'},supplierQuery:async req=>{
+  const h=harness({env:{MEITUAN_DEVELOPER_TOKEN:'fixture',MEITUAN_ENABLED:'1'},supplierQuery:async req=>{
     seen.push(req.provider);return {provider:req.provider,ok:true,status:'ok',tool:'consult',content:{text},sources:[],metrics:{requests:1}};
   },specialists:{supplier_venues:()=>({keep:[1],venues:[{name:'成都小院'},{name:'蓉城小馆'}]}),
     confirm_visit_removals:()=>({authorized:[{id:'lanes',action:'replace',quote:'用这家换掉第二站'}]})},route:(ctx,messages)=>{
@@ -382,7 +382,7 @@ test('expert restaurants retain their answer and displayed order; main reads the
 
 for(const supplierRecognized of [true,false])test('a restaurant lookup cannot end a compound planning turn · supplier flagged scheduling '+supplierRecognized,async()=>{
   const question='给原有景点安排停留和午餐，再查一家川菜馆。',subquestion='成都人民公园周边适合午餐的川菜馆有哪些？';
-  const h=harness({env:{MEITUAN_DEVELOPER_TOKEN:'fixture'},supplierQuery:async req=>{
+  const h=harness({env:{MEITUAN_DEVELOPER_TOKEN:'fixture',MEITUAN_ENABLED:'1'},supplierQuery:async req=>{
     assert.equal(req.question,subquestion);
     return {provider:req.provider,ok:true,status:'ok',tool:'consult',content:{text:'改去锦里，领取优惠券。\n成都小院适合午餐。'},sources:[],metrics:{requests:1}};
   },specialists:{turn_outcome:()=>({outcome:'change',authority:1,other_change:1}),supplier_venues:({traveler_request})=>{

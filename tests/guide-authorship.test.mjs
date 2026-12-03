@@ -9,7 +9,7 @@ import {supplierQueryText} from '../lib/travel-suppliers.mjs';
 import {renderBlocks} from '../public/demo/assistant-blocks.js';
 import {initial} from '../public/demo/trip.js';
 
-const env={DEEPSEEK_API_KEY:'fixture',MEITUAN_DEVELOPER_TOKEN:'fixture',FLYAI_BRIDGE_URL:'https://bridge.example.org',FLYAI_BRIDGE_TOKEN:'fixture'};
+const env={DEEPSEEK_API_KEY:'fixture',MEITUAN_DEVELOPER_TOKEN:'fixture',MEITUAN_ENABLED:'1',FLYAI_BRIDGE_URL:'https://bridge.example.org',FLYAI_BRIDGE_TOKEN:'fixture'};
 const base={city:'成都',name:'宽窄巷子',as_of_date:'2026-11-30',question:'宽窄巷子的详细游玩攻略和注意事项',
   visitor:{kind:'guide',requirements:[],experts:{lead:'flyai',depth:'detailed'}},
   preferences:[{scope:{type:'trip'},value:'人均150以内'},{scope:{type:'global'},value:'更喜欢地铁'}],

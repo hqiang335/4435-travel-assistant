@@ -110,7 +110,7 @@ test('current-position recommendations read coarse area and saved meal budget, t
   const order=[],queries=[],baseMap=mapFixture(),run={signal:new AbortController().signal,trace:[],usage:{supplier_calls:0},
     setRoute(){},publish(){},report(){},providerAttempt(){},tool:(_n,_a,work)=>work(),
     model:async(role,context)=>{assert.equal(role,'supplier_venues');return {keep:context.lines.map(([id])=>id),venues:[{name:'成都家常菜馆'}]};}};
-  const tool=createTripFieldTools(input,{AMAP_WEB_SERVICE_KEY:'fixture',MEITUAN_DEVELOPER_TOKEN:'fixture'},run,{
+  const tool=createTripFieldTools(input,{AMAP_WEB_SERVICE_KEY:'fixture',MEITUAN_DEVELOPER_TOKEN:'fixture',MEITUAN_ENABLED:'1'},run,{
     supplierQuery:async req=>{
       order.push('recommendation');assert.equal(req.preferences.budget,80);assert.ok(req.entity.name.includes('青羊区'));
       assert.ok(!JSON.stringify(req).includes(String(input.location_context.longitude)));

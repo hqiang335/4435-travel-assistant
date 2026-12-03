@@ -142,7 +142,7 @@ for(const outcome of ['two in second search','same one twice','one different sho
         venues:input.lines.map(([,name])=>({name}))};}};
     const countFromCoordinator=twoInSecond?{}:{requested_count:2};
     const result=await answerVenueRecommendations({...task,...countFromCoordinator,question:'推荐两家附近的人均一百以内的餐馆',budget:100},
-      'meituan',{AMAP_WEB_SERVICE_KEY:'fixture'},{run,supplierProviders:['meituan'],
+      'meituan',{AMAP_WEB_SERVICE_KEY:'fixture',MEITUAN_DEVELOPER_TOKEN:'fixture',MEITUAN_ENABLED:'1'},{run,supplierProviders:['meituan'],
         supplierQuery:async query=>{
           calls.push(query.question);
           const names=calls.length===2&&complementary?[supplierNames[1],supplierNames[2]]:
@@ -173,7 +173,7 @@ test('empty full-title and brand reads can recover a punctuation-free merchant q
     tool:(_n,_a,work)=>work(),model:async(role,ctx)=>{
       assert.equal(role,'supplier_venues');return {keep:ctx.lines.map(([id])=>id),venues:[{name:sourceName,brand:'青禾',address:'湖滨路18号'}]};
     }};
-  const result=await answerVenueRecommendations({...task,entity:anchor},'meituan',{AMAP_WEB_SERVICE_KEY:'fixture',MEITUAN_DEVELOPER_TOKEN:'fixture'},{
+  const result=await answerVenueRecommendations({...task,entity:anchor},'meituan',{AMAP_WEB_SERVICE_KEY:'fixture',MEITUAN_DEVELOPER_TOKEN:'fixture',MEITUAN_ENABLED:'1'},{
     run,supplierQuery:async()=>{order.push('supplier');return {provider:'meituan',tool:'consult',ok:true,status:'ok',content:{text:sourceName+'\n地址：湖滨路18号'},sources:[]};},
     providerFetch:async url=>{const u=new URL(url),query=u.searchParams.get('keywords');
       if(/\/v[35]\/place\/around$/.test(u.pathname)&&u.searchParams.has('location'))return Response.json({status:'1',pois:[]});

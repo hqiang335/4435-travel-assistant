@@ -168,7 +168,7 @@ async function pacedFixture({budget=100,sourceAvailable=true,reserve=false}={}){
     }};
   try{
     const result=await planPacedDay(input,{day:1,kind:'paced_day',pace:'慢慢走',companions:'带长辈',lunch:reserve?'reserve':'choose',
-      meal_budget:budget,food_constraint:'川菜',lunch_quote:'中午请选附近的川菜或留时间',rest:'下午在园内找茶座歇脚'},env,options);
+      meal_budget:budget,food_constraint:'川菜',lunch_quote:'中午请选附近的川菜或留时间',rest:'下午在园内找茶座歇脚'},{...env,MEITUAN_DEVELOPER_TOKEN:'fixture',MEITUAN_ENABLED:'1'},options);
     assert.deepEqual(trip,before);
     const plan=result.blocks.find(b=>b.type==='proposal')?.proposal;
     assert.ok(plan,result.answer);

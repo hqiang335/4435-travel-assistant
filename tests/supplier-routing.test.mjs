@@ -89,7 +89,7 @@ test('policy basis search occurs before composition, with no second supplier or 
 });
 
 test('frozen single-source comparison cannot silently query another configured supplier',async()=>{
- const output=await answerEvidenceTask(task,{...env,MEITUAN_DEVELOPER_TOKEN:'unit-a',FLYAI_BRIDGE_URL:'https://example.com',FLYAI_BRIDGE_TOKEN:'unit-b'},{baseEvidence:base,supplierProviders:providers,supplierResults:[result('meituan','未找到该餐厅菜单。')],allowWebResearch:false,
+ const output=await answerEvidenceTask(task,{...env,MEITUAN_DEVELOPER_TOKEN:'unit-a',MEITUAN_ENABLED:'1',FLYAI_BRIDGE_URL:'https://example.com',FLYAI_BRIDGE_TOKEN:'unit-b'},{baseEvidence:base,supplierProviders:providers,supplierResults:[result('meituan','未找到该餐厅菜单。')],allowWebResearch:false,
   supplierQuery:async()=>assert.fail('frozen evidence must not call supplier'),modelFetch:async()=>complete('尚未确认门店菜单。')});
  assert.equal(output.routing.evidence_mode,'frozen');assert.deepEqual(output.supplier_results.map(r=>r.provider),['meituan']);
 });

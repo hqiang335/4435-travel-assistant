@@ -142,7 +142,7 @@ test('configured restaurant specialist provides the answer and is counted withou
  let supplierCalls=0,models=0;
  const input=inputFor('整个成都有什么餐厅推荐');
  const original='美团返回：按川菜和火锅比较，适合不同口味。 https://example.com/restaurant';
- const result=await answerTravelQuestion(input,{...env,MEITUAN_DEVELOPER_TOKEN:'unit-meituan-secret'},{allowWebResearch:false,
+ const result=await answerTravelQuestion(input,{...env,MEITUAN_DEVELOPER_TOKEN:'unit-meituan-secret',MEITUAN_ENABLED:'1'},{allowWebResearch:false,
   supplierFetch:async(url,{body,headers})=>{supplierCalls++;assert.equal(new URL(url).hostname,'mcp-open-cater.meituan.com');assert.equal(headers.Authorization,'unit-meituan-secret');assert.match(body,/成都/);return Response.json({code:0,data:original});},
   providerFetch:async()=>assert.fail('No named business to locate'),
   modelFetch:async(url,{body})=>{if(++models===1)return complete({intent:'discover',scope:'city',kinds:['restaurant']});assert.deepEqual(JSON.parse(JSON.parse(body).messages[1].content).lines,[[1,original]]);return complete({keep:[1],venues:[]});},
@@ -211,7 +211,7 @@ for(const sample of [
 ])test('unbound place research continues with the live candidate shape: '+sample.name,async()=>{
  let calls=0,writerInput,supplierInput;
  const input=inputFor(sample.question),before=structuredClone(input.trip);
- const result=await answerTravelQuestion(input,{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token'},{allowWebResearch:false,
+ const result=await answerTravelQuestion(input,{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token',MEITUAN_ENABLED:'1'},{allowWebResearch:false,
   providerFetch:async()=>Response.json({status:'1',pois:sample.places.map(p=>({...p,cityname:'成都市',location:'104.05,30.66'}))}),
   supplierQuery:async request=>{supplierInput=request;return supplier;},
   modelFetch:async(_url,{body})=>{calls++;if(calls===1)return complete({intent:'place',anchor:sample.name,scope:'inside'});writerInput=JSON.parse(JSON.parse(body).messages[1].content);return complete({answer:'平台提供了有关地点的建议，具体门店和政策仍按对应来源确认。',selected:[],needs_research:[]});},
@@ -225,7 +225,7 @@ for(const sample of [
 
 test('a selected different branch cannot replace the named branch during read-only research',async()=>{
  let calls=0,supplierInput;
- const result=await answerTravelQuestion(inputFor('大妙火锅(北店)有什么推荐菜',{type:'place',place_id:restaurant.id}),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token'},{allowWebResearch:false,
+ const result=await answerTravelQuestion(inputFor('大妙火锅(北店)有什么推荐菜',{type:'place',place_id:restaurant.id}),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token',MEITUAN_ENABLED:'1'},{allowWebResearch:false,
   providerFetch:async()=>Response.json({status:'1',pois:[{...restaurant,name:'大妙火锅(南店)'}]}),supplierQuery:async request=>{supplierInput=request;return supplier;},
   modelFetch:async()=>++calls===1?complete({intent:'place',anchor:'大妙火锅(北店)'}):complete({answer:'仅提供北店相关建议，尚未核对地图分店。',needs_research:[]}),
  });
@@ -234,7 +234,7 @@ test('a selected different branch cannot replace the named branch during read-on
 
 test('navigation with no starting point asks for it before searching for a destination',async()=>{
  let calls=0,supplierCalls=0;
- const result=await answerTravelQuestion(inputFor('怎么去青羊宫'),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token'}, {
+ const result=await answerTravelQuestion(inputFor('怎么去青羊宫'),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token',MEITUAN_ENABLED:'1'}, {
   providerFetch:async()=>Response.json({status:'1',pois:[{...site,id:'B001C04CFE',name:'青羊宫'},{...site,id:'B0KUN7L6NW',name:'青羊宫',type:'地名地址信息;热点地名'}]}),
   supplierQuery:async()=>{supplierCalls++;return supplier;},modelFetch:async()=>{calls++;return complete({intent:'navigate',anchor:'青羊宫',destination:'青羊宫'});},
  });
@@ -251,7 +251,7 @@ test('supplier queries retain parsed follow-up conditions and user history',asyn
 test('inside dining uses the named site for the specialist and looks up only its named branch',async()=>{
  let models=0,received;const lookups=[];
  const insideRestaurant={...restaurant,id:'BINSIDE1',name:'测试餐厅',address:'宽窄巷子景区内',location:'104.0101,30.0101'};
- const result=await answerTravelQuestion(inputFor('宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。'),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token'},{allowWebResearch:false,
+ const result=await answerTravelQuestion(inputFor('宽窄巷子里面有什么好吃的推荐？按用餐场景给选择，不要混入景区外的店。'),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token',MEITUAN_ENABLED:'1'},{allowWebResearch:false,
   providerFetch:async url=>{const u=new URL(url);if(u.pathname.endsWith('/around'))return Response.json({status:'1',pois:[]});lookups.push(u.searchParams.get('keywords'));return Response.json({status:'1',pois:[insideRestaurant]});},
   supplierQuery:async request=>{received=request;return {...supplier,content:{text:'**测试餐厅**\n位于宽窄巷子景区内，适合朋友聚餐。'}};},
   modelFetch:async()=>++models===1?complete({intent:'discover',anchor:'宽窄巷子',scope:'inside',kinds:['restaurant']}):complete({keep:[1,2],venues:[{name:'测试餐厅'}]})});
@@ -263,7 +263,7 @@ test('inside dining uses the named site for the specialist and looks up only its
 
 test('an explicit restaurant inside a district supersedes the mistaken Coordinator district anchor',async()=>{
  let models=0,received;const lookups=[];
- const result=await answerTravelQuestion(inputFor('成都宽窄巷子的子非餐厅需要订位吗？',{type:'place',place_id:site.id}),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token'},{allowWebResearch:false,
+ const result=await answerTravelQuestion(inputFor('成都宽窄巷子的子非餐厅需要订位吗？',{type:'place',place_id:site.id}),{...env,MEITUAN_DEVELOPER_TOKEN:'unit-configured-token',MEITUAN_ENABLED:'1'},{allowWebResearch:false,
   providerFetch:async url=>{const parsed=new URL(url);lookups.push(parsed.searchParams.get('keywords'));return Response.json({status:'1',pois:[{...site,name:parsed.pathname.endsWith('/detail')?'宽窄巷子':'子非',typecode:parsed.pathname.endsWith('/detail')?'110000':'050100'}]});},
   supplierQuery:async request=>{received=request;return {...supplier,content:{text:'子非餐厅建议提前联系门店，是否必须订位尚未确认。'}};},
   modelFetch:async()=>++models===1?complete({intent:'place',anchor:'宽窄巷子',topics:['订位政策']}):complete({answer:'子非是否必须订位尚未确认。'})});
