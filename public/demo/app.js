@@ -619,7 +619,7 @@ document.addEventListener('error', e => {
     figure.querySelector('[data-photo-fallback]').hidden = false;
 }, true);
 function edit(id) { const a = state.activities.find(a => a.id === id); if (!a || a.done || a.locked || readonly)
-    return; const arr = state.activities.filter(x => x.day === a.day); modal(`编辑 · ${place(a.place).name}`, `<form id="edit-form" data-id="${id}"><label class="field">停留时长（分钟）<input name="duration" type="number" min="15" max="1439" step="1" value="${a.duration}" required></label><div class="edit-row"><label class="field">安排在哪一天<select name="day">${dayNumbers(state).map(d => `<option value="${d}" ${a.day === d ? 'selected' : ''}>第 ${d} 天</option>`).join('')}</select></label><label class="field">当日位置<select name="position">${arr.map((x, i) => `<option value="${i}" ${x.id === id ? 'selected' : ''}>第 ${i + 1} 站</option>`).join('')}</select></label></div><p class="muted">保存后自动重算交通与时间；超过当天可用时段或赶不上预约时会提示。</p><label class="field">固定开始时间（可选）<input name="fixed_time" type="time"><span class="small muted">仅在你已确认预约等固定安排时填写；保存后锁定。</span></label><button type="button" class="danger" data-action="delete" data-id="${id}">移除这一站</button></form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" type="submit" form="edit-form">保存修改</button>`); }
+    return; const arr = state.activities.filter(x => x.day === a.day); modal(`编辑 · ${place(a.place).name}`, `<form id="edit-form" data-id="${id}"><label class="field">停留时长（分钟）<input name="duration" type="number" min="${a.departure ? 0 : 15}" max="1439" step="1" value="${a.duration}" required></label><div class="edit-row"><label class="field">安排在哪一天<select name="day">${dayNumbers(state).map(d => `<option value="${d}" ${a.day === d ? 'selected' : ''}>第 ${d} 天</option>`).join('')}</select></label>${a.departure ? '<p class="muted">起点固定在当天最前，不参与排序。</p>' : `<label class="field">当日位置<select name="position">${arr.map((x, i) => `<option value="${i}" ${x.id === id ? 'selected' : ''}>第 ${i + 1} 站</option>`).join('')}</select></label>`}</div><p class="muted">保存后自动重算交通与时间；超过当天可用时段或赶不上预约时会提示。</p>${a.departure ? '' : `<label class="field">固定开始时间（可选）<input name="fixed_time" type="time"><span class="small muted">仅在你已确认预约等固定安排时填写；保存后锁定。</span></label>`}<button type="button" class="danger" data-action="delete" data-id="${id}">移除这一站</button></form>`, `<button class="secondary" data-action="close">取消</button><button class="primary" type="submit" form="edit-form">保存修改</button>`); }
 async function showProposal(id, minutes = 45, strategy = 'shorten') {
     const base = state, seq = ++proposalSequence;
     const candidate = proposal(state, id, minutes, strategy);
@@ -1134,7 +1134,11 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     showProposal(f.dataset.id, +form.get('minutes')); if (f.id === 'add-form') {
     const departure=form.get('departure')==='on';
     let duration;try{duration=readDuration(form,{min:departure?0:15,label:departure?'起点停留时间':'停留时间'});}catch(error){toast(error.message);return;}
-    const next = clone(state), d = +form.get('day'), a = { id: newId(), place: f.dataset.id, day: d, duration, duration_source:'manual', ...(departure&&{departure:true}) };
+    const next = clone(state), d = +form.get('day');
+    // 起点默认锁定：固定在当天最前不可拖动；固定开始时间取当天出发时刻（未设置时按 09:00）。
+    const fixed = next.days[d-1]?.start ?? 540;
+    const a = { id: newId(), place: f.dataset.id, day: d, duration, duration_source:'manual',
+      ...(departure&&{departure:true,locked:true,slot_locked:true,fixed,reason:'设为起点时默认锁定，可手动解锁'}) };
     if (!ensurePlaceReference(a.place, next)) return;
     if (departure) {
       // 起点固定排当天最前，只是出发原点，不参与游玩排序。

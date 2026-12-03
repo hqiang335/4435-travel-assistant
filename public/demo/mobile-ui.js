@@ -142,7 +142,8 @@ function timeline(ctx, compact = false) {
   const view = { ...ctx, labels: activityLabels(ctx.rows.filter(a=>!a.hotel_boundary)), movable };
   const rowHTML = activity => activity.departure===true
     ? '<div class="departure-point" data-departure="'+esc(activity.id)+'" title="当天出发原点，不算游览点">'+icon('pin')+
-      '<small>起点 · 当天出发原点'+(activity.duration?' · 停留 '+esc(activity.duration)+' 分钟':'')+'</small><strong>'+esc(ctx.place(activity.place).name)+'</strong></div>'
+      '<small>起点 · 当天出发原点'+(activity.duration?' · 停留 '+esc(activity.duration)+' 分钟':'')+'</small><strong>'+esc(ctx.place(activity.place).name)+'</strong>'+
+      (ctx.readonly?'':button('commitment',(activity.locked?'查看或解锁':'锁定')+'起点的安排',icon(activity.locked?'lock':'unlock'),'commitment-button'+(activity.locked?' is-locked':''),activity.id,'title="起点默认锁定，固定在当天最前"'))+'</div>'
     : transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact)+reservedMealCards(activity,view);
   return `<div class="timeline" data-scroll="timeline">${groups.map(([parent, ...children]) => {
     if(parent.hotel_boundary){

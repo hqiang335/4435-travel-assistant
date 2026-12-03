@@ -30,7 +30,8 @@ export function sortUnits(rows, source) {
   return rows.filter(row => row.parent_activity_id === source.parent_activity_id).map(row => [row]);
 }
 export function movableUnit(unit) {
-  return unit.every(row => !row.done && !row.locked);
+  // 起点（departure）固定在当天最前：无论是否解锁都不参与拖动排序。
+  return unit.every(row => !row.done && !row.locked && row.departure !== true);
 }
 export function hasActivityPayment(a,trip) {
   return trip.paid.some(p=>p.activity_id===a.id||p.activity===a.id||p.place===a.place)||
@@ -40,7 +41,7 @@ export function canChangeDay(trip, id) {
   const row=trip.activities.find(a=>a.id===id);
   if(!row || row.parent_activity_id)return false;
   const group=trip.activities.filter(a=>a.id===id||a.parent_activity_id===id);
-  return group.every(a=>!a.done&&!a.locked&&!a.day_pinned&&a.planned_start==null&&
+  return group.every(a=>!a.done&&!a.locked&&!a.day_pinned&&a.departure!==true&&a.planned_start==null&&
     !hasActivityPayment(a,trip)&&
     !(a.visit_kind==='stay'&&[trip.days[a.day-1].overnight_place,trip.days[a.day-2]?.overnight_place].includes(a.place)));
 }
@@ -64,6 +65,8 @@ export function reorderActivity(trip, sourceId, targetId, edge) {
   const target = units.find(unit => unit[0].id === targetId);
   if (!target) throw Error('请放到同一天、同一区域层级的安排前后。');
   if (!movableUnit(moving)) throw Error('这组安排含有固定或已完成的项目，不能拖动。');
+  // 起点固定在当天最前：不能把其他安排插到起点前面（会把它挤离最前位）。
+  if (target[0].departure === true && edge === 'before') throw Error('起点固定在当天最前，不能在其前面插入安排。');
   if (moving === target) return trip;
   const ordered = units.filter(unit => unit !== moving);
   ordered.splice(ordered.indexOf(target) + Number(edge === 'after'), 0, moving);

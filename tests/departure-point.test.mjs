@@ -19,7 +19,7 @@ function tripWithDeparture({duration=0}={}){
   return trip;
 }
 
-test('departure 活动允许 0 分钟停留，且必须排在当天第一项、不接受锁定或餐段',()=>{
+test('departure 活动允许 0 分钟停留，且必须排在当天第一项、默认锁定',()=>{
   const ok=tripWithDeparture({duration:0});
   assert.equal(isTrip(ok),true,'departure+0分钟 应合法');
   const withTime=tripWithDeparture({duration:30});
@@ -27,8 +27,10 @@ test('departure 活动允许 0 分钟停留，且必须排在当天第一项、�
   const bad={...tripWithDeparture(),activities:tripWithDeparture().activities.map(a=>a.id==='start'?{...a,duration:5}:a)};
   // duration=5 只对 departure 合法，普通活动仍要 ≥15
   assert.equal(isTrip(bad),true);
-  const locked=tripWithDeparture();locked.activities[0].locked=true;
-  assert.equal(isTrip(locked),false,'起点不能是锁定预约');
+  const locked=tripWithDeparture();locked.activities[0].locked=true;locked.activities[0].slot_locked=true;locked.activities[0].fixed=540;
+  assert.equal(isTrip(locked),true,'起点默认锁定（带固定时刻）合法');
+  const lockedNoFixed=tripWithDeparture();lockedNoFixed.activities[0].locked=true;
+  assert.equal(isTrip(lockedNoFixed),false,'锁定必须带固定时刻');
   const meal=tripWithDeparture();meal.activities[0].visit_kind='meal';
   assert.equal(isTrip(meal),false,'起点不能是餐段');
 });
