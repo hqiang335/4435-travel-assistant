@@ -18,7 +18,7 @@ export function apply(ctx) {
       includes: { type: 'array', items: { type: 'string' }, description: '需要确认的含项：演出/联票/含船/夜游/特展/含交通' },
     },
     output: {
-      schema: { type: 'object' },
+      schema: { type: 'object', additionalProperties: true },
       render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
     },
     async execute(args, exec) {
