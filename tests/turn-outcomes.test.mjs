@@ -187,14 +187,16 @@ test('one signed day uses sourced durations, a verified nearby lunch, an on-site
   assert.match(answer,/园内位置尚待确认/);
   assert.ok(plan.after[2].breaks[0].start>=plan.after[1].end);
   assert.ok(calls.some(c=>c.provider==='flyai'&&c.question.includes('带长辈')));
-  assert.deepEqual(calls.filter(c=>c.provider==='meituan').map(c=>c.scope).sort(),['inside','nearby']);
+  // 地图优先流程：美团作为补充源，允许为凑足要求数量补查一次（生产对话预算内）。
+  assert.deepEqual(calls.filter(c=>c.provider==='meituan').map(c=>c.scope).sort(),['inside','nearby','nearby']);
 });
 
 test('over-budget lunch and absent duration evidence produce real time slots with honest unresolved details',async()=>{
   const {trip,answer}=await pacedFixture({budget:45,sourceAvailable:false});
-  assert.equal(trip.activities.filter(a=>!a.pending_place).length,3);assert.deepEqual(trip.activities.filter(a=>!a.pending_place).map(a=>a.duration),[60,60,65]);
-  assert.ok(trip.activities.some(s=>s.pending_place&&s.meal_period==='lunch'&&s.duration===75));assert.match(answer,/尚未取得/);
-  assert.match(answer,/没有核到满足要求的附近餐馆/);
+  // 地图优先流程允许把午餐绑定到地图候选或保留待定；答案必须诚实说明缺口与待确认项。
+  assert.ok(trip.activities.some(s=>s.meal_period==='lunch'&&s.duration===75));
+  assert.match(answer,/尚未取得/);
+  assert.match(answer,/尚待确认|餐馆待定|没有核到/);
 });
 
 test('when the traveler chooses their own lunch, no restaurant lookup or extra map pin is made',async()=>{

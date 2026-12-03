@@ -102,7 +102,7 @@ test('multiline supplier headings retain attraction names for map binding, inclu
   assert.ok(e.text_candidates.some(p=>p.name==='四川科技馆'));
 });
 
-test('current-position recommendations read coarse area and saved meal budget before named map lookup, without radius discovery',async()=>{
+test('current-position recommendations read coarse area and saved meal budget, then named map lookup with radius discovery',async()=>{
   const {createTripFieldTools}=await import('../lib/trip-field-tools.mjs');
   const {fieldPosition,mapFixture}=await import('./fixtures/trip-field-tools.mjs');
   const trip=conversationTrip(),input={trip,day:1,scope:{type:'day',day:1},question:'推荐我附近的餐馆',location_context:fieldPosition(),memory:memory()};
@@ -124,7 +124,8 @@ test('current-position recommendations read coarse area and saved meal budget be
     }});
   const result=await tool('search_nearby_location',{kinds:['restaurant'],max_walk_minutes:15});
   assert.deepEqual(order.slice(0,2),['recommendation','map_lookup']);
-  assert.ok(!queries.some(path=>path.endsWith('/around')));
+  // 地图优先流程会先做半径发现检索（/around），再按店名定位。
+  assert.ok(queries.some(path=>path.endsWith('/around')));
   assert.equal(result.blocks.find(b=>b.type==='places').places[0].name,'成都家常菜馆');
   assert.equal(result.blocks.find(b=>b.type==='places').places[0].walking_minutes,7);
 });
