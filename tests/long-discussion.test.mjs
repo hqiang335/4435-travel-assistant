@@ -1,0 +1,161 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createTrip } from '../public/demo/trip.js';
+import { initialConversation, runConversation, conversationStateSchema } from '../lib/conversation-tools.mjs';
+import { threadDocument } from '../public/demo/workspace-documents.js';
+
+const record = (id, name) => ({provider_id:id,name,city:'成都',location:{longitude:104.05,latitude:30.65}});
+const [panda, shrine, mountain, park] = [record('PANDA1','成都大熊猫繁育研究基地'),record('SHRINE1','成都武侯祠博物馆'),record('MTN001','青城山前山'),record('PARK01','成都欢乐谷')];
+const places = [panda, shrine, mountain, park];
+const table = rows => ['| 时间 | 安排 |','| --- | --- |',...rows.map(([at,name])=>`| ${at} | ${name} |`)].join('\n');
+const full = [
+  '## Day 1 · 12/5\n'+table([['09:00–12:00',panda.name],['12:00–13:15','午餐：餐馆待定']]),
+  '## 第 2 天 · 12/6\n'+table([['09:30–11:45',shrine.name],['11:45–13:00','午餐：餐馆待定']]),
+  '## DAY 3 · 12/7\n'+table([['10:00–13:00',mountain.name],['13:00–14:00','午餐：餐馆待定']]),
+].join('\n\n');
+const call=(name,args)=>({message:{role:'assistant',tool_calls:[{id:'dialogue-replay',type:'function',function:{name,arguments:JSON.stringify(args)}}]}});
+const fakeRun = () => ({trace:[],signal:new AbortController().signal,usage:{model_calls:0,input_tokens:0,output_tokens:0},limits:{models:22,tokens:120000},model:async role=>{
+  if(role==='conversation_summary_review')return {edits:[]};
+  if(role==='discussion_delivery_review')return {day_plan:false};
+  if(role==='jchen_conversation')return {message:{content:'建议先讨论。'}};
+  throw Error('Unexpected role: '+role);
+}});
+function conversation(){
+  const trip=createTrip({city:'成都',startDate:'2026-12-05',endDate:'2026-12-07',party:2});
+  const scope={type:'trip'},memory={revision:0,items:[],history:[]};
+  let state;
+  return {trip,get state(){return state;},async turn(question,answer,day=1,plan){
+    const first=answer?call('finish',{message:answer,...plan&&{discussion_plan:plan}}):{message:{content:'这是资料说明。'}};
+    const input={question,day,trip,scope,memory,conversation_state:state};
+    state=initialConversation(input);
+    const result=await runConversation({first,input,state,run:fakeRun(),context:{dialogue_policy:'jchen',trip,memory},
+      lookup:async name=>({place:places.find(p=>p.name===name)}),readPlace:async id=>places.find(p=>p.provider_id===id)});
+    state=conversationStateSchema.parse(threadDocument({id:'long-replay',tripId:trip.id,scope,updated:1,messages:[{id:'msg',role:'user',content:question}],events:[],memory,conversation_state:state}).conversation_state);
+    return result;
+  }};
+}
+
+test('a three-day reply keeps correctly separated schedules and later revision changes only the named day',async()=>{
+  const c=conversation();
+  const first=await c.turn('第一次去成都，按现有日期建议一份游览路线。',full,1,{day:1,visits:[{place_id:panda.provider_id,name:panda.name,minutes:180}],meals:[]});
+  assert.deepEqual(first.blocks.find(b=>b.type==='itinerary_draft')?.days,[1,2,3]);
+  assert.deepEqual(c.state.discussion_days.map(row=>[row.plan.day,row.plan.schedule[0].start,row.plan.visits.map(v=>v.place_id)]),[[1,540,['PANDA1']],[2,570,['SHRINE1']],[3,600,['MTN001']]]);
+  for(let i=0;i<14;i++)await c.turn('补充资料 '+i,null,1+i%3);
+  await c.turn('最后一天想去成都欢乐谷，乐园想玩满 5 小时', '## 第3天 · 12/7\n'+table([['约 12:00–17:00',park.name],['17:00–18:00','离园返回市区']]),3);
+  assert.deepEqual(c.state.discussion_days.map(row=>[row.plan.day,row.plan.schedule[0].start,row.plan.visits.map(v=>v.place_id)]),[[1,540,['PANDA1']],[2,570,['SHRINE1']],[3,720,['PARK01']]]);
+  assert.equal(c.trip.activities.length,0);
+});
+
+import {handleTravelAssistantRequest} from '../lib/travel-assistant.mjs';
+import {isWorkspaceDocument} from '../public/demo/workspace-documents.js';
+import {proposalControl} from '../public/demo/conversation-proposal.js';
+import {plannerFixture,chengdu,routeTable} from './fixtures/long-discussion.mjs';
+
+function replay(config, {startDate='2026-12-05',endDate='2026-12-07'}={}){
+  let trip=createTrip({city:config.city,startDate,endDate,party:2});
+  const fixture=plannerFixture(config);
+  const scope={type:'trip'},id=crypto.randomUUID(),messages=[];
+  let state,session;
+  const send=async (path,payload)=>{
+    const response=await handleTravelAssistantRequest(new Request('http://replay.test/api/assistant'+path,{
+      method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':crypto.randomUUID()},body:JSON.stringify(payload),
+    }),fixture.env,fixture.options);
+    return {status:response.status,result:await response.json()};
+  };
+  return {fixture,get trip(){return trip;},get session(){return session;}, get state(){return state;},messages,
+    async turn(q,day=1,extra={}){
+      const memory={revision:0,items:[],summary:[],history:messages.slice(-12).map(({role,content})=>({role,content}))};
+      const {status,result}=await send('',{question:q,trip,day,scope,memory,conversation_id:id,conversation_protocol:1,
+        conversation_state:state,evidence_session:session,...extra});
+      assert.equal(status,200,JSON.stringify(result));
+      session=result.evidence_session;
+      messages.push({id:crypto.randomUUID(),role:'user',scope,content:q},{id:crypto.randomUUID(),role:'assistant',scope,content:result.answer,blocks:result.blocks});
+      const doc=threadDocument({id,tripId:trip.id,scope,updated:1,messages,events:[],memory,conversation_state:result.conversation_state});
+      assert.ok(isWorkspaceDocument('thread:'+id,JSON.parse(JSON.stringify(doc))));
+      state=JSON.parse(JSON.stringify(doc.conversation_state));
+      return result;
+    },
+    async accept(proposal,{save=true}={}){
+      const response=await send('/accept',{proposal,current:trip,memory_revision:0,
+        conversation_id:id,current_preview_id:proposal.id,evidence_session:session});
+      if(response.status===200&&save)trip=JSON.parse(JSON.stringify({...response.result.next,accepted_proposals:[...(trip.accepted_proposals||[]),proposal.id]}));
+      return response;
+    },
+  };
+}
+const preview=result=>result.blocks.find(b=>b.type==='proposal')?.proposal;
+const filler=async (c,count)=>{for(let i=0;i<count;i++)await c.turn('旁支资料 '+i,1+i%c.trip.days.length);};
+
+test('Chengdu conversation preserves the new park time, invalidates the earlier offer and accepts two older days atomically',async()=>{
+  const c=replay(chengdu);
+  await c.turn(chengdu.firstQuestion);
+  const earlier=await c.turn(chengdu.oldPark,1);
+  const old=preview(earlier);
+  assert.ok(old,earlier.answer);
+  assert.equal(old.after[0].start,540);
+  await filler(c,14);
+  await c.turn(chengdu.revisedPark,1);
+  assert.equal(c.state.pending.status,'cancelled');
+  assert.equal((await c.accept(old)).status,409);
+  const next=await c.turn(chengdu.chooseSupper,1);
+  const revised=preview(next);
+  assert.ok(revised,next.answer);
+  assert.deepEqual(revised.after.filter(r=>!r.pending_place).map(r=>[r.start,r.duration]),[[720,300],[1260,75]]);
+  assert.equal((await c.accept(revised)).status,200);
+  await filler(c,13);
+  const request='之前第一天第二天的行程也生成预览';
+  let response=await c.turn(request,3),group=preview(response);
+  assert.ok(group,response.answer);
+  assert.deepEqual(group.scope_days,[1,2]);
+  assert.deepEqual(group.after.filter(r=>r.name.includes('武侯祠')).map(r=>r.start),[570]);
+  assert.equal(group.route_minutes,null);
+  assert.equal(c.trip.activities.length,2);
+  const previousGroup=group;
+  const tampered={...group,scope_days:[1,3]};
+  assert.equal((await c.accept(tampered,{save:false})).status,409);
+  assert.equal(proposalControl({messages:[],memory:{revision:0}},c.trip,group,{now:group.expires_at+1}).refresh,true);
+  response=await c.turn('重新核算刚才这份草案',3,{refresh_proposal:group.id});group=preview(response);
+  assert.ok(group&&group.id!==previousGroup.id,response.answer);
+  assert.equal((await c.accept(previousGroup)).status,409);
+  assert.equal((await c.accept(group)).status,200);
+  assert.equal((await c.accept(group)).status,409);
+  assert.equal(c.trip.version,3);
+  assert.deepEqual(c.trip.activities.filter(a=>a.day===3).map(a=>a.earliest_start),[720,1260]);
+  assert.equal(c.trip.activities.filter(a=>a.pending_place).length,2);
+  assert.equal(proposalControl({messages:[],memory:{revision:0}},c.trip,group).label,'已保存到行程');
+});
+
+test('a second city keeps dates, refuses a missing day, and restores previous drafts after further reading',async()=>{
+  const firstQuestion='给杭州三天路线';
+  const fullDraft=['## 2026-12-05\n'+routeTable([['10:10–11:10','杭州西湖']]),
+    '## 第3天 · 12/7\n'+routeTable([['11:20–12:05','杭州灵隐寺']])].join('\n\n');
+  const c=replay({city:'杭州',firstQuestion,fullDraft,records:[['BXIHU01','杭州西湖'],['BLINGY1','杭州灵隐寺']]});
+  const first=await c.turn(firstQuestion);
+  assert.deepEqual(first.blocks.find(b=>b.type==='itinerary_draft')?.days,[1,3]);
+  await filler(c,16);
+  const missing=await c.turn('第一天第二天生成预览',3);
+  assert.equal(preview(missing),undefined);
+  assert.match(missing.answer,/第 2 天还缺/);
+  const request='第一天最后一天都生成预览';
+  const group=preview(await c.turn(request,2));
+  assert.ok(group);
+  assert.deepEqual(group.after.map(r=>[r.day,r.start]),[[1,610],[3,680]]);
+  assert.equal(c.trip.activities.length,0);
+  assert.equal((await c.accept(group)).status,200);
+  assert.deepEqual(c.trip.activities.map(r=>r.day),[1,3]);
+});
+
+test('legacy multi-day Markdown can be recovered at preview time and unresolved identity blocks the group',async()=>{
+  const c=replay({...chengdu,quota:true});
+  const q='第一天第二天生成预览';
+  const result=await c.turn(q,3,{discussion_reference:chengdu.fullDraft});
+  assert.match(result.answer,/第 1 天还缺/);
+  assert.equal(preview(result),undefined);
+  assert.equal(c.trip.activities.length,0);
+  const working=replay(chengdu);
+  const latest=chengdu.turns[chengdu.revisedPark][0].args.message;
+  const recovered=await working.turn(q,3,{discussion_references:[latest,chengdu.fullDraft]});
+  assert.deepEqual(preview(recovered)?.scope_days,[1,2]);
+  assert.equal(working.state.discussion_days.find(row=>row.plan.day===3).plan.schedule[0].start,720);
+  assert.equal(working.trip.activities.length,0);
+});

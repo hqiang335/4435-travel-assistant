@@ -3,7 +3,7 @@ import {schedule} from './core.js';
 import {icon} from './mobile-ui.js';
 import {isDesktop, panelMotion, installDraggableLauncher, installChatResize} from './ui-interactions.js';
 import {newId} from './id.js';
-import {threadsFor,newThread,updateThread,migrateOldThreads,memoryContext,discussionMessage,deleteThread,conversationIndex} from './assistant-memory.js';
+import {threadsFor,newThread,updateThread,migrateOldThreads,memoryContext,discussionReferences,deleteThread,conversationIndex} from './assistant-memory.js';
 import {scopedKey,workspaceAccount} from './workspace-context.js';
 import {historyListHTML} from './chat-history.js';
 import {discussionChoices,discussionLabel,discussionOptions,resolveDiscussion,sameDiscussion} from './assistant-scope.js';
@@ -57,12 +57,14 @@ export function installTravelAssistant(hooks) {
     const current=hooks.getContext();
     bubble.hidden=!current||!!drawer;
     if (drawer && current?.trip.id === thread?.tripId) {
+      const dayChanged=current.day!==context?.day;
       if(current.trip.version!==context?.trip.version){
         const select=drawer.querySelector('[data-chat-scope]');
         if(select)select.innerHTML=discussionOptions(thread.scope,discussionChoices(current.trip));
       }
       context=current;
       reflectAcceptedProposals();
+      if(dayChanged&&!busy&&thread.scope.type==='trip'&&thread.conversation_state?.discussion_days?.length)restoreDiscussionMap(current);
     }
     launcher.refresh();
   }
@@ -78,7 +80,9 @@ export function installTravelAssistant(hooks) {
       const control=proposalControl(thread,trip,proposal,{busy:busy||saving});
       button.disabled=control.disabled;button.textContent=control.label;
       const recalc=drawer.querySelector('[data-assistant-recalculate="'+CSS.escape(id)+'"]');if(recalc)recalc.disabled=control.disabled;
-      const label=drawer.querySelector('[data-proposal-status="'+CSS.escape(id)+'"]');if(label)label.textContent=trip.accepted_proposals?.includes(id)?'这份预览已写入行程。':proposalTiming(proposal);
+      const label=drawer.querySelector('[data-proposal-status="'+CSS.escape(id)+'"]');
+      if(label)label.textContent=trip.accepted_proposals?.includes(id)?'这份预览已写入行程。':
+        control.disabled&&control.label!=='等待本轮查询完成'?control.label+'。':proposalTiming(proposal);
       if(!control.disabled&&!control.refresh)expires=Math.min(expires,proposal.expires_at);
     }
     if(Number.isFinite(expires))expiryTimer=setTimeout(reflectAcceptedProposals,Math.max(1,expires-Date.now()+1));
@@ -120,11 +124,12 @@ export function installTravelAssistant(hooks) {
     const state=thread?.conversation_state;
     if(!active||!state||state.trip_id!==active.trip.id){hooks.recommend?.([]);return;}
     const discussionDay=thread.scope.day||active.day;
-    const pins=state.discussion_plan?.day===discussionDay?state.draft_pins||[]:[];
+    const pins=state.discussion_days?.find(row=>row.plan.day===discussionDay)?.pins??(state.discussion_plan?.day===discussionDay?state.draft_pins||[]:[]);
     const pending=state.pending;
-    const proposal=pending?.status==='preview'&&thread.messages.flatMap(m=>m.blocks||[]).find(b=>b.proposal?.id===pending.proposal_id)?.proposal;
+    const proposal=pending?.status==='preview'&&pending.base_version===active.trip.version&&pending.memory_revision===thread.memory.revision&&
+      thread.messages.flatMap(m=>m.blocks||[]).find(b=>b.proposal?.id===pending.proposal_id)?.proposal;
     const plannedIds=new Set((proposal?.after||[]).filter(r=>r.day===discussionDay).map(r=>proposal.next.place_refs[r.place]?.providerId));
-    const visible=proposal?(state.preview_pins||[]).filter(p=>plannedIds.has(p.provider_id)):pins;
+    const visible=proposal&&(proposal.scope_days||[proposal.day]).includes(discussionDay)?(state.preview_pins||[]).filter(p=>plannedIds.has(p.provider_id)):pins;
     const savedIds=new Set(active.trip.activities.filter(a=>a.day===discussionDay).map(a=>active.trip.place_refs[a.place]?.providerId));
     hooks.recommend?.(visible.filter(p=>!savedIds.has(p.provider_id)));
   }
@@ -325,13 +330,15 @@ export function installTravelAssistant(hooks) {
       // The fresh official trip always replaces any old conversation summary.
       const recent=thread.messages.slice(thread.memory.context_reset_index||0);
       const previous=recent.findLast(m=>m.role==='assistant'&&m.task);
-      const priorDiscussion=discussionMessage(recent,scope);
       const conversation=thread.conversation_state;
+      const hasDatedDrafts=(conversation?.discussion_days?.filter(row=>!row.legacy).length??0)>=fresh.trip.days.length;
+      const refs=hasDatedDrafts?[]:discussionReferences(recent,scope);
       const lastPlaces=(thread.messages.slice(thread.memory.context_reset_index||0).findLast(m=>m.blocks?.some(b=>b.type==='places'))?.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
       const previousPlaces=lastPlaces.length?lastPlaces:(conversation?.entities||[]);
       const basisId=conversation?.draft?.basis_id||(conversation?.pending?.status==='preview'&&conversation.pending.operation!=='local'&&conversation.pending.proposal_id);
       const basis=basisId?(thread.messages.findLast(m=>m.planning_basis?.id===basisId)?.planning_basis||thread.messages.flatMap(m=>m.blocks||[]).find(b=>b.proposal?.id===basisId)?.proposal):undefined;
-      const payload={question:q,trip:fresh.trip,day:scope.day||fresh.day,scope,memory,conversation_id:thread.id,conversation_protocol:1,conversation_state:conversation,preview_basis:basis,evidence_session:thread.evidence_session,previous:previous?.task,discussion_reference:priorDiscussion?.content?.slice(0,14000),recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra};
+      const payload={question:q,trip:fresh.trip,day:scope.day||fresh.day,scope,memory,conversation_id:thread.id,conversation_protocol:1,conversation_state:conversation,preview_basis:basis,evidence_session:thread.evidence_session,previous:previous?.task,
+        ...(refs.length&&{discussion_references:refs}),recent_places:previousPlaces.slice(0,6).map(p=>({provider_id:p.provider_id,name:p.name})),exclude_ids:previousPlaces.map(p=>p.provider_id).slice(0,30),...extra};
       payload.current_timetable=fresh.trip.days.flatMap(d=>schedule(fresh.trip,d.day)).map(row=>({activity_id:row.id,day:row.day,start:row.start,end:row.end,departure:row.departure}));
       const result=await requestAssistantWithLocation(payload,{signal:controller.signal,headers:detailHeaders(fresh.trip.city,scope.place_id),onEvent:async event=>{
         if(controller.signal.aborted)return;
@@ -387,7 +394,7 @@ export function installTravelAssistant(hooks) {
       for(const p of (result.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places))if(p.location)rememberPlace(p);
       const venues=result.blocks?.some(b=>b.type==='venue_source');
       const places=(result.blocks||[]).filter(b=>b.type==='places').flatMap(b=>b.places);
-      if(result.blocks?.some(b=>b.type==='proposal'))restoreDiscussionMap(fresh);
+      if(result.blocks?.some(b=>b.type==='proposal'||b.type==='itinerary_draft'&&thread.conversation_state?.discussion_days?.length))restoreDiscussionMap(fresh);
       else if(venues||places.length)hooks.recommend?.(places,result.anchor?.id);
     }catch(err){error=err.name==='AbortError'?'已停止查询，已显示的内容保留。':err.message;const stored=await updateThread(threadId,t=>{if(t?.run_id===runId){t.status='interrupted';const message=t.messages.find(m=>m.id===answerId);if(message){message.partial=true;message.partial_note='回答尚未完成，以上内容已保留。';message.client_timing=timing;message.observability=err.details?.observability;}t.events.push({type:'interrupted',run_id:runId,at:Date.now(),code:err.details?.code});}return t;}).catch(()=>null);if(stored&&thread.id===threadId){thread=stored;const message=thread.messages.find(m=>m.id===answerId);if(message)patchAnswer(message);}}
     finally{

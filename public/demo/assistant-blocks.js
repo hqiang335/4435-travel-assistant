@@ -200,7 +200,7 @@ export function renderBlocks(message) {
   const mapped=new Set(allPlaces.map(p=>p.provider_id)).size;
   let html='';
   const draft=message.blocks?.find(b=>b.type==='itinerary_draft');
-  if(draft)html+='<div class="assistant-venue-source"><span>DAY '+e(draft.day)+' · 行程草案</span><small>供讨论，尚未排入行程</small></div>';
+  if(draft)html+='<div class="assistant-venue-source"><span>DAY '+e(draft.days?.join('、')||draft.day)+' · 行程草案</span><small>供讨论，尚未排入行程</small></div>';
   const guide=message.blocks?.find(b=>b.type==='guide_source');
   if(message.blocks?.some(b=>b.type==='guide_followup_source'))html+='<div class="assistant-venue-source"><span>旅行助手 · 依据上轮攻略</span></div>';
   if(guide){
@@ -240,13 +240,17 @@ export function renderBlocks(message) {
     else if(block.type==='route')html+=routeCard(block,message.id,index);
     else if(block.type==='proposal') {
       const p=block.proposal;
-      const rows=items=>{
+      const rows=(items,next)=>{
         const labels=activityLabels(items.filter(a=>!a.hotel_boundary));
-        return items.map(a=>'<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+(a.hotel_boundary?'宿':e(labels.get(a.id)))+'</span>'+e(a.name)+
-          (a.hotel_boundary?' · '+(a.hotel_boundary==='departure'?'出发':'到店'):a.locked?' · 已锁定':a.day_pinned?' · 固定日期':'')+' <small>'+e(a.time)+'</small>'+
+        return items.map(a=>{
+          const earliest=next?.activities?.find(row=>row.id===a.id)?.earliest_start;
+          const timing=a.start==null&&earliest>0?a.time+' · 草案最早 '+clockTime(earliest):a.time;
+          return '<li'+(a.parent_activity_id?' class="proposal-child"':'')+'><span class="proposal-stop-label">'+(a.hotel_boundary?'宿':e(labels.get(a.id)))+'</span>'+e(a.name)+
+          (a.hotel_boundary?' · '+(a.hotel_boundary==='departure'?'出发':'到店'):a.locked?' · 已锁定':a.day_pinned?' · 固定日期':'')+' <small>'+e(timing)+'</small>'+
           (a.leg?'<small>'+e(a.leg.label)+' · '+(a.leg.minutes==null?'耗时待定':e(a.leg.minutes)+' 分钟')+'</small>':'')+
           (a.breaks||[]).filter(b=>b.meal==='rest').map(b=>'<small class="proposal-meal-break">'+e(mealBreakLabel(b,clockTime))+'</small>').join('')+'</li>'+
-          (a.breaks||[]).filter(b=>b.meal!=='rest').map(b=>'<li class="proposal-reserved-meal"><span class="proposal-stop-label">餐</span><strong>'+e(mealBreakLabel(b,clockTime))+'</strong><small>餐馆待定</small></li>').join('')).join('');
+          (a.breaks||[]).filter(b=>b.meal!=='rest').map(b=>'<li class="proposal-reserved-meal"><span class="proposal-stop-label">餐</span><strong>'+e(mealBreakLabel(b,clockTime))+'</strong><small>餐馆待定</small></li>').join('');
+        }).join('');
       };
       const estimates=p.policy?.updates||[];
       const durations=estimates.length?'<details class="guide-durations"><summary>游览时长依据 · '+estimates.length+' 站</summary><ul>'+estimates.map(u=>{
@@ -257,7 +261,7 @@ export function renderBlocks(message) {
       }).join('')+'</ul></details>':'';
       const transport=p.operation==='transport';
       const legs=p.after.filter(a=>a.leg);
-      const comparison=(before,after)=>'<div class="proposal-comparison"><div><small>现在</small><ol class="proposal-stops">'+rows(before)+'</ol></div><div><small>建议</small><ol class="proposal-stops">'+rows(after)+'</ol></div></div>';
+      const comparison=(before,after)=>'<div class="proposal-comparison"><div><small>现在</small>'+(before.length?'<ol class="proposal-stops">'+rows(before)+'</ol>':'<p class="small">当天暂无已保存站点</p>')+'</div><div><small>建议</small><ol class="proposal-stops">'+rows(after,p.next)+'</ol></div></div>';
       const multi=p.operation==='multi_day'||p.scope_days?.length>1;
       const impact=p.impacts?.direct.length?'<div class="proposal-impact"><strong>主动修改</strong><ul>'+p.impacts.direct.map(r=>'<li>'+e(r.name)+' · '+e(r.changes.join('，'))+'</li>').join('')+'</ul>'+
         (p.impacts.derived.length?'<details><summary>随之调整的时刻 · '+p.impacts.derived.length+' 站</summary><ul>'+p.impacts.derived.map(r=>'<li>'+e(r.name)+' · '+e(r.before)+' → '+e(r.after)+'</li>').join('')+'</ul></details>':'')+'</div>':'';
@@ -267,7 +271,8 @@ export function renderBlocks(message) {
         return '<li><strong>'+e(leg.from)+' → '+e(name)+'</strong><span>'+e(leg.label)+'约 '+e(leg.minutes)+' 分钟'+(leg.lines.length?' · '+e(leg.lines.join(' → ')):'')+'</span>'+(detail?'<small>'+e(detail)+'</small>':'')+'</li>';
       }).join('')+'</ol>':impact+comparison(p.before,p.after);
       const driving=legs.some(a=>a.leg.mode==='driving'||a.leg.compared.some(c=>c.mode==='driving'&&c.minutes!=null));
-      html+=`<section class="assistant-proposal"><h3>${multi?'多日调整预览':'DAY '+e(p.day)+' · '+(transport?'交通安排':'调整预览')}</h3><p>${e(p.summary)}</p>${content}${durations}<p class="assistant-metrics">${e(p.comparison)}</p>${driving?'<small>驾车按查询时路况估算，打车另留接驾时间。</small>':''}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><p class="small" data-proposal-status="${e(p.id)}">${e(proposalTiming(p))}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled data-previously-accepted':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button><button class="secondary" data-assistant-recalculate="${e(p.id)}">重新核算</button></section>`;
+      const travel=p.route_minutes===null||/\bnull\s*分钟/u.test(p.comparison||'')?'部分接驳待核对，暂未计算合计时间。':p.comparison;
+      html+=`<section class="assistant-proposal"><h3>${multi?'多日调整预览':'DAY '+e(p.day)+' · '+(transport?'交通安排':'调整预览')}</h3><p>${e(p.summary)}</p>${content}${durations}<p class="assistant-metrics">${e(travel)}</p>${driving?'<small>驾车按查询时路况估算，打车另留接驾时间。</small>':''}<p class="small">${e(p.note||'接受后保存到当前旅行，可撤回。')}</p><p class="small" data-proposal-status="${e(p.id)}">${e(proposalTiming(p))}</p><button class="primary" data-assistant-accept="${e(p.id)}" ${message.accepted?'disabled data-previously-accepted':''}>${message.accepted?'已保存到行程':'接受并更新行程'}</button><button class="secondary" data-assistant-recalculate="${e(p.id)}">重新核算</button></section>`;
     }
   }
   if(!message.blocks?.length&&message.recommendations?.length) html+=message.recommendations.map(placeCard).join('');

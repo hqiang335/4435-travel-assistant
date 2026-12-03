@@ -53,14 +53,16 @@ export function threadDocument(thread) {
     const sources=(m.sources || []).filter(s=>typeof s?.id==='string'&&publicLink(s.url)).map(s=>pick(s,['id','label','url']));
     if(sources.length)message.sources=sources;
     const proposals = (m.blocks || []).filter(b => b.type === 'proposal' && b.proposal?.trip_id === thread.tripId && !containsPrivateField(b.proposal));
-    if (proposals.length) message.blocks = proposals.map(b => ({type:'proposal',proposal:b.proposal}));
+    const itineraryDraft=m.blocks?.find(b=>b.type==='itinerary_draft'&&Number.isInteger(b.day));
+    if (proposals.length||itineraryDraft) message.blocks = [...proposals.map(b => ({type:'proposal',proposal:b.proposal})),
+      ...(itineraryDraft?[pick(itineraryDraft,['type','day','days'])]:[])];
     if (m.planning_basis && validProposal(m.planning_basis,thread.tripId) && !containsPrivateField(m.planning_basis)) message.planning_basis=m.planning_basis;
     return message;
   });
   const reset = thread.memory?.context_reset_index;
   if (reset) doc.contextResetIndex = reset;
   if (thread.conversation_state?.trip_id === thread.tripId && !containsPrivateField(thread.conversation_state)) {
-    doc.conversation_state = pick(thread.conversation_state,['trip_id','entities','candidate_order','candidate_names','preview_stops','discussion_plan','draft_pins','preview_pins','last_place_id','pending','draft']);
+    doc.conversation_state = pick(thread.conversation_state,['trip_id','entities','candidate_order','candidate_names','preview_stops','discussion_plan','discussion_days','draft_pins','preview_pins','last_place_id','pending','draft']);
   }
   return doc;
 }
@@ -77,6 +79,9 @@ const validHistory = (v, expected) => hasOnly(v,['expected','past','future']) &&
     Array.isArray(step.remove) && step.remove.every(k => typeof k === 'string' && k !== 'id' && k !== 'version') && Number.isSafeInteger(step.version)));
 const validProposal = (p, tripId) => record(p) && validId(p.id) && p.trip_id === tripId && typeof p.signature === 'string' &&
   isTrip(p.next) && p.next.id === tripId && Array.isArray(p.before) && Array.isArray(p.after);
+const validDay=n=>Number.isInteger(n)&&n>=1&&n<=14;
+const validDraftBlock=b=>hasOnly(b,['type','day','days'])&&b.type==='itinerary_draft'&&validDay(b.day)&&
+  (b.days===undefined||Array.isArray(b.days)&&b.days.length>0&&b.days.length<=14&&b.days[0]===b.day&&b.days.every(validDay));
 const validPreference = p => record(p) && validId(p.id) && validScope(p.scope) && typeof p.key === 'string' && typeof p.text === 'string';
 export function isWorkspaceDocument(key, value) {
   if (!record(value) || containsPrivateField(value)) return false;
@@ -97,7 +102,7 @@ export function isWorkspaceDocument(key, value) {
       (!m.preference_receipt || (record(m.preference_receipt) && typeof m.preference_receipt.mode==='string' && Array.isArray(m.preference_receipt.entries))) &&
       (!m.sources || (Array.isArray(m.sources) && m.sources.every(s=>hasOnly(s,['id','label','url'])&&typeof s.id==='string'&&publicLink(s.url)))) &&
       (!m.planning_basis || validProposal(m.planning_basis,value.tripId)) && (!m.blocks || (Array.isArray(m.blocks) && m.blocks.every(b =>
-        hasOnly(b,['type','proposal']) && b.type === 'proposal' && validProposal(b.proposal,value.tripId)))));
+        validDraftBlock(b)||hasOnly(b,['type','proposal']) && b.type === 'proposal' && validProposal(b.proposal,value.tripId)))));
 }
 
 export function restoreThread(doc, previous) {

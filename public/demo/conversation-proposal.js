@@ -7,7 +7,7 @@ export function proposalControl(thread,trip,proposal,{busy=false,now=Date.now()}
   const pending=thread.conversation_state?.pending;
   if(pending?.status==='cancelled')return {disabled:true,label:'已取消这份预览'};
   const outdated=trip.version!==proposal.base_version||thread.memory.revision!==proposal.memory_revision;
-  if(outdated&&pending?.proposal_id===proposal.id&&thread.conversation_state?.draft)
+  if(outdated&&pending?.proposal_id===proposal.id&&(thread.conversation_state?.draft||pending.operation==='local_group'))
     return {disabled:busy||thread.status==='running',refresh:true,label:'按最新条件重新核算'};
   if(outdated)return {disabled:true,label:'行程或偏好已更新，请重新规划'};
   if(pending&&(pending.status!=='preview'||pending.proposal_id!==proposal.id))return {disabled:true,label:'已有后续调整'};

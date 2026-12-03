@@ -213,11 +213,22 @@ export function memoryContext(thread) {
     summary:source.slice(0,-6).slice(-30).map(m=>({source_id:m.id,scope:m.scope,text:m.content.slice(0,300)})),
     history:historyForModel(recent.filter(m=>!forgotten.has(m.id)),thread.scope)};
 }
-export function discussionMessage(messages,scope){
-  return messages.findLast(m=>m.role==='assistant'&&!m.partial&&!m.preference_response&&
+function isDiscussionMessage(m,scope){
+  return m.role==='assistant'&&!m.partial&&!m.preference_response&&
     (!m.scope||!scope||m.scope.type===scope.type&&m.scope.day===scope.day&&m.scope.place_id===scope.place_id)&&
     (m.blocks?.some(b=>b.type==='itinerary_draft')||/草案/u.test(m.content||'')&&/^\s*\|[^\n]+\|\s*$/mu.test(m.content||'')&&
-      !m.blocks?.some(b=>b.type==='proposal')));
+      !m.blocks?.some(b=>b.type==='proposal'));
+}
+export function discussionMessage(messages,scope){
+  return messages.findLast(m=>isDiscussionMessage(m,scope));
+}
+export function discussionReferences(messages,scope){
+  let remaining=18000;
+  return messages.filter(m=>isDiscussionMessage(m,scope)).slice(-4).reverse().flatMap(m=>{
+    if(!m.content||m.content.length>remaining||m.content.length>14000)return [];
+    remaining-=m.content.length;
+    return [m.content];
+  });
 }
 function historyForModel(messages,scope){
   const latest=messages.slice(-12);

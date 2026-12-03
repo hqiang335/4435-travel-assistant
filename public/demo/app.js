@@ -1312,7 +1312,7 @@ async function acceptAssistantProposal(proposal,threadId) {
             const next={...result.next,accepted_proposals:[...(current.accepted_proposals||[]),proposal.id].slice(-50)};
             const savedHistory=writeSavedTrip(tripStorage,next,current.version);
             const persisted=readSavedTrip(tripStorage,current.id);if(JSON.stringify(persisted)!==JSON.stringify(next))throw Error('保存未能确认，请重新打开旅行检查');
-            state=persisted;historyStatus=savedHistory;lastSavedVersion=state.version;pending=null;day=proposal.day;routeRevision='';render();toast(proposal.operation==='multi_day'?'已更新所选日期，可撤回':'已更新 DAY '+day+'，可撤回');return true;
+            state=persisted;historyStatus=savedHistory;lastSavedVersion=state.version;pending=null;day=proposal.day;routeRevision='';render();toast(proposal.scope_days?.length>1?'已更新所选日期，可撤回':'已更新 DAY '+day+'，可撤回');return true;
         }catch(err){toast(err.message);return false;}
     });
 }
