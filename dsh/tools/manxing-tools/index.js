@@ -1,10 +1,34 @@
 // 慢行结构化工具插件（迁移第①层）。
-// 把现有 LangGraph 运行时的票务研究封装成 DSH 类型化工具：
+// 把现有 LangGraph 运行时的票务/攻略研究封装成 DSH 类型化工具：
 // 语义以枚举参数传递（票种/含项），不再依赖自由文本子句。
 import { defineTool } from '@deepseek-ai/dsh-tools';
 import { pathToFileURL } from 'node:url';
 
 const LIB = '/Users/q/.codex/worktrees/jchen-main-integration/prototype-v1';
+
+async function travelResearch(exec, taskFields) {
+  process.loadEnvFile(LIB + '/.env.local');
+  const { createRuntime } = await import(pathToFileURL(LIB + '/lib/agent-runtime.mjs').href);
+  const { answerEvidenceTask } = await import(pathToFileURL(LIB + '/lib/assistant-research.mjs').href);
+  const env = process.env;
+  const run = createRuntime(env, { signal: exec.signal });
+  try {
+    return await answerEvidenceTask(taskFields, env, { run });
+  } finally {
+    run.dispose();
+  }
+}
+
+const common = (venue, city, date) => ({
+  place: { name: venue, city },
+  entity: { name: venue, city },
+  city,
+  visit_date: date || null,
+  as_of_date: new Date().toISOString().slice(0, 10),
+  kinds: ['visit'],
+  history: [],
+  preferences: [],
+});
 
 export function apply(ctx) {
   ctx.tools.register(defineTool({
@@ -22,44 +46,68 @@ export function apply(ctx) {
       render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
     },
     async execute(args, exec) {
-      process.loadEnvFile(LIB + '/.env.local');
-      const { createRuntime } = await import(pathToFileURL(LIB + '/lib/agent-runtime.mjs').href);
-      const { answerEvidenceTask } = await import(pathToFileURL(LIB + '/lib/assistant-research.mjs').href);
-      const env = process.env;
-      const run = createRuntime(env, { signal: exec.signal });
-      try {
-        const question = [
-          args.venue, args.date || '', '门票多少钱',
-          (args.categories || []).length ? '票种：' + args.categories.join('、') : '',
-          (args.includes || []).length ? '是否含' + args.includes.join('、') : '',
-        ].filter(Boolean).join('，');
-        const result = await answerEvidenceTask({
-          intent: 'place', scope: 'place',
-          place: { name: args.venue, city: args.city },
-          entity: { name: args.venue, city: args.city },
-          city: args.city, question,
-          required_topics: ['ticket'],
-          visit_date: args.date || null,
-          as_of_date: new Date().toISOString().slice(0, 10),
-          live_lookup: true, kinds: ['visit'], history: [], preferences: [],
-        }, env, { run });
-        const ls = result.live_status || {};
-        return {
-          venue: args.venue, city: args.city, date: args.date || null,
-          status: ls.status || 'none',
-          prices: (ls.price_observations || []).map(o => ({
-            product: o.product,
-            price_kinds: o.price_kinds || [],
-            amounts: (o.prices || []).map(p => p.amount),
-            conditions: o.conditions || null,
-          })),
-          missing: ls.missing || [],
-          booking_entries: (ls.booking_entries || []).map(b => ({ label: b.label, url: b.url })),
-          answer: result.answer || '',
-        };
-      } finally {
-        run.dispose();
-      }
+      const question = [
+        args.venue, args.date || '', '门票多少钱',
+        (args.categories || []).length ? '票种：' + args.categories.join('、') : '',
+        (args.includes || []).length ? '是否含' + args.includes.join('、') : '',
+      ].filter(Boolean).join('，');
+      const result = await travelResearch(exec, {
+        ...common(args.venue, args.city, args.date),
+        intent: 'place', scope: 'place',
+        question,
+        required_topics: ['ticket'],
+        live_lookup: true,
+      });
+      const ls = result.live_status || {};
+      return {
+        venue: args.venue, city: args.city, date: args.date || null,
+        status: ls.status || 'none',
+        prices: (ls.price_observations || []).map(o => ({
+          product: o.product,
+          price_kinds: o.price_kinds || [],
+          amounts: (o.prices || []).map(p => p.amount),
+          conditions: o.conditions || null,
+        })),
+        missing: ls.missing || [],
+        booking_entries: (ls.booking_entries || []).map(b => ({ label: b.label, url: b.url })),
+        answer: result.answer || '',
+      };
+    },
+  }));
+
+  ctx.tools.register(defineTool({
+    name: 'query_guide',
+    description: '查询景区游玩攻略：返回看点、路线顺序、真实项目/展馆名、开放信息与建议，附来源。主动搜索，不给通用模板。',
+    parameters: {
+      venue: { type: 'string', required: true, description: '景区/场馆名称' },
+      city: { type: 'string', required: true, description: '所在城市' },
+      date: { type: 'string', description: '游玩日期 YYYY-MM-DD' },
+      preferences: { type: 'string', description: '游客偏好与限制：节奏/兴趣/体力（如带老人、半天、刺激项目）' },
+      party_size: { type: 'integer', description: '同行人数' },
+    },
+    output: {
+      schema: { type: 'object', additionalProperties: true },
+      render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
+    },
+    async execute(args, exec) {
+      const question = [
+        args.venue, args.date || '', '怎么玩 有哪些看点 游览路线',
+        args.preferences || '',
+        args.party_size ? args.party_size + '人' : '',
+      ].filter(Boolean).join('，');
+      const result = await travelResearch(exec, {
+        ...common(args.venue, args.city, args.date),
+        intent: 'place', scope: 'place',
+        question,
+        required_topics: ['itinerary', 'features', 'activities'],
+        live_lookup: false,
+      });
+      return {
+        venue: args.venue, city: args.city, date: args.date || null,
+        answer: result.answer || '',
+        sources: (result.sources || []).map(s => ({ label: s.label, url: s.url })),
+        live_status: result.live_status?.status || 'none',
+      };
     },
   }));
 }
