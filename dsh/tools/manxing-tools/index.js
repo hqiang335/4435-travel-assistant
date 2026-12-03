@@ -110,4 +110,54 @@ export function apply(ctx) {
       };
     },
   }));
+
+  // 全换第①块：改程工具封装。把生产流程整体包装成类型化工具——
+  // 票价/攻略/改程预览/多日调整全部走与产品内一致的 answerTravelQuestion，
+  // 预览（proposal）带签名回传，由产品内的 accept 端点校验并保存（确定性校验保留在应用侧）。
+  ctx.tools.register(defineTool({
+    name: 'consult_travel',
+    description: '慢行完整旅行助手：处理票价、攻略、行程改程（预览）等任意旅行问题，与产品内助手一致。trip 为当前行程 JSON 字符串；返回回答、来源与（若有改程时）带签名的预览 proposal——旅客点"接受并更新行程"时把 proposal 原样交给产品保存。',
+    parameters: {
+      question: { type: 'string', required: true, description: '旅客的完整问题（原话）' },
+      trip: { type: 'string', required: true, description: '当前行程 JSON 字符串（与产品内 trip 对象一致）' },
+      day: { type: 'integer', description: '讨论的天，从 1 起' },
+    },
+    output: {
+      schema: { type: 'object', additionalProperties: true },
+      render: (_args, value) => [{ type: 'text', text: JSON.stringify(value, null, 2) }],
+    },
+    async execute(args, exec) {
+      process.loadEnvFile(LIB + '/.env.local');
+      const { answerTravelQuestion } = await import(pathToFileURL(LIB + '/lib/travel-assistant.mjs').href);
+      const env = process.env;
+      let trip;
+      try { trip = JSON.parse(args.trip); } catch { return { ok: false, answer: 'trip 不是合法 JSON' }; }
+      const day = Number.isInteger(args.day) && args.day >= 1 ? args.day : 1;
+      const input = {
+        trip, question: args.question, day,
+        scope: { type: 'day', day },
+        conversation_id: 'dsh-' + Date.now().toString(36),
+        conversation_protocol: 1,
+        memory: { revision: 0, items: [], history: [], summary: [] },
+      };
+      try {
+        const result = await answerTravelQuestion(input, env, { signal: exec.signal });
+        const proposal = (result.blocks || []).find(b => b.type === 'proposal')?.proposal || null;
+        return {
+          ok: !!result.ok,
+          answer: result.answer || '',
+          proposal: proposal ? {
+            id: proposal.id, operation: proposal.operation, day: proposal.day,
+            summary: proposal.summary, comparison: proposal.comparison,
+            expires_at: proposal.expires_at,
+            payload: proposal,
+          } : null,
+          sources: (result.sources || []).map(s => ({ label: s.label, url: s.url })),
+          blocks: (result.blocks || []).map(b => b.type),
+        };
+      } catch (error) {
+        return { ok: false, answer: '慢行运行时错误：' + String(error?.message || error).slice(0, 200) };
+      }
+    },
+  }));
 }
