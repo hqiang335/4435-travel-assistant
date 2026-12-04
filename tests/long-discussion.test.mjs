@@ -125,7 +125,7 @@ test('Chengdu conversation preserves the new park time, invalidates the earlier 
   assert.equal(proposalControl({messages:[],memory:{revision:0}},c.trip,group).label,'已保存到行程');
 });
 
-test('a second city keeps dates, refuses a missing day, and restores previous drafts after further reading',async()=>{
+test('a missing day falls back to an independent preview and keeps the other dated drafts',async()=>{
   const firstQuestion='给杭州三天路线';
   const fullDraft=['## 2026-12-05\n'+routeTable([['10:10–11:10','杭州西湖']]),
     '## 第3天 · 12/7\n'+routeTable([['11:20–12:05','杭州灵隐寺']])].join('\n\n');
@@ -134,8 +134,14 @@ test('a second city keeps dates, refuses a missing day, and restores previous dr
   assert.deepEqual(first.blocks.find(b=>b.type==='itinerary_draft')?.days,[1,3]);
   await filler(c,16);
   const missing=await c.turn('第一天第二天生成预览',3);
-  assert.equal(preview(missing),undefined);
+  const daily=preview(missing);
+  assert.ok(daily,missing.answer);
+  assert.deepEqual(daily.after.map(r=>[r.day,r.start,r.end]),[[1,610,670]]);
   assert.match(missing.answer,/第 2 天还缺/);
+  assert.equal(c.trip.activities.length,0);
+  const nextDay=await c.turn('第三天生成预览');
+  assert.equal(preview(nextDay),undefined);
+  assert.equal(c.state.pending.proposal_id,daily.id);
   const request='第一天最后一天都生成预览';
   const group=preview(await c.turn(request,2));
   assert.ok(group);
@@ -176,6 +182,11 @@ test('a joint preview inherits a previously edited pending day and supersedes it
   const invalid=await c.turn('第一天第四天生成预览');
   assert.ok(!preview(invalid));
   assert.equal(c.state.pending.proposal_id,previous.id);
+  const separate=await c.turn('第 2 天生成预览');
+  assert.ok(!preview(separate));
+  assert.match(separate.answer,/处理这张卡后.*第 2 天生成预览/);
+  assert.equal(c.state.pending.proposal_id,previous.id);
+  assert.equal(c.trip.activities.length,0);
 
   const next=await c.turn('第一天第二天一起生成预览');
   const group=preview(next);
@@ -192,4 +203,33 @@ test('a joint preview inherits a previously edited pending day and supersedes it
   assert.equal((await c.accept(renewed)).status,200);
   assert.equal(c.trip.activities[0].duration,160);
   assert.deepEqual([...new Set(c.trip.activities.map(a=>a.day))],[1,2]);
+});
+
+test('when a joined timetable conflicts, each day can be confirmed from its latest revision and retains the preview times',async()=>{
+  const firstQuestion='给杭州两天的路线草案';
+  const revision='第二天灵隐寺改到十点半，停留 75 分钟';
+  const day=(n,time,name)=>'## 第 '+n+' 天\n'+routeTable([[time,name]]);
+  const c=replay({city:'杭州',firstQuestion,
+    fullDraft:day(1,'09:30–10:30','杭州西湖')+'\n\n'+day(2,'16:30–17:30','杭州灵隐寺'),
+    turns:{[revision]:[{name:'finish',args:{message:day(2,'10:30–11:45','杭州灵隐寺')}}]},
+    records:[['BXIHU01','杭州西湖'],['BLINGY1','杭州灵隐寺']]},{endDate:'2026-12-06'});
+  c.trip.days[1].end=960;
+  await c.turn(firstQuestion);
+  await filler(c,15);
+  const combined=await c.turn('第一天第二天生成预览');
+  const first=preview(combined);
+  assert.ok(first,combined.answer);
+  assert.match(combined.answer,/第 2 天需要继续核对/);
+  assert.deepEqual(first.after.map(r=>[r.place,r.start,r.end]),[['amap-BXIHU01',570,630]]);
+  assert.equal((await c.accept(first)).status,200);
+  await c.turn(revision,2);
+  await filler(c,8);
+  const secondResult=await c.turn('第 2 天生成预览');
+  const second=preview(secondResult);
+  assert.ok(second,secondResult.answer);
+  assert.deepEqual(second?.after.map(r=>[r.place,r.start,r.end]),[['amap-BLINGY1',630,705]]);
+  assert.equal((await c.accept(second)).status,200);
+  assert.deepEqual(c.trip.activities.map(a=>[a.day,a.place,a.earliest_start,a.duration]),[
+    [1,'amap-BXIHU01',570,60],[2,'amap-BLINGY1',630,75],
+  ]);
 });

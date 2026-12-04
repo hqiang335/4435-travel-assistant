@@ -129,7 +129,9 @@ export function installTravelAssistant(hooks) {
     const proposal=pending?.status==='preview'&&pending.base_version===active.trip.version&&pending.memory_revision===thread.memory.revision&&
       thread.messages.flatMap(m=>m.blocks||[]).find(b=>b.proposal?.id===pending.proposal_id)?.proposal;
     const plannedIds=new Set((proposal?.after||[]).filter(r=>r.day===discussionDay).map(r=>proposal.next.place_refs[r.place]?.providerId));
-    const visible=proposal&&(proposal.scope_days||[proposal.day]).includes(discussionDay)?(state.preview_pins||[]).filter(p=>plannedIds.has(p.provider_id)):pins;
+    const visible=proposal&&(proposal.scope_days||[proposal.day]).includes(discussionDay)
+      ?[...new Map([...pins,...(state.preview_pins||[])].filter(p=>plannedIds.has(p.provider_id)).map(p=>[p.provider_id,p])).values()]
+      :pins;
     const savedIds=new Set(active.trip.activities.filter(a=>a.day===discussionDay).map(a=>active.trip.place_refs[a.place]?.providerId));
     hooks.recommend?.(visible.filter(p=>!savedIds.has(p.provider_id)));
   }
