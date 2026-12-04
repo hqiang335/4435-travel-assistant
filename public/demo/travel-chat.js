@@ -133,7 +133,7 @@ export function installTravelAssistant(hooks) {
       ?[...new Map([...pins,...(state.preview_pins||[])].filter(p=>plannedIds.has(p.provider_id)).map(p=>[p.provider_id,p])).values()]
       :pins;
     const savedIds=new Set(active.trip.activities.filter(a=>a.day===discussionDay).map(a=>active.trip.place_refs[a.place]?.providerId));
-    hooks.recommend?.(visible.filter(p=>!savedIds.has(p.provider_id)));
+    hooks.recommend?.(visible.filter(p=>!savedIds.has(p.provider_id)),undefined,proposal?plannedIds:undefined);
   }
   async function open(scope,question,extra={},navigation={}) {
     const fresh=hooks.getContext();if(!fresh)return;

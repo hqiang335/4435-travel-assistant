@@ -106,7 +106,7 @@ const transportOptions = [
 export function transportHTML(a, ctx) {
   const leg = a.leg;
   if (!leg) return '';
-  if (leg.status === 'awaiting_place')return '<div class="leg transport"><p>餐馆待定，选店后核验接驳</p>'+button('mobile','选择餐馆','选择餐馆','text-btn','places')+'</div>';
+  if (leg.status === 'awaiting_place')return '<div class="leg transport"><p>餐馆待定，选店后核验接驳</p></div>';
   if (leg.status === 'sample') return `<div class="leg transport" data-leg="${esc(a.id)}"><span class="fixture-leg">${icon('walk')} 交通待核验 <small>示例地点</small></span></div>`;
   const fixture = ctx.state.route_source === 'fixture';
   const mode = leg.resolved_mode;
@@ -140,7 +140,9 @@ function timeline(ctx, compact = false) {
     if (group.length > 2) for (const child of group.slice(1)) if (movableUnit([child])) movable.add(child.id);
   }
   const view = { ...ctx, labels: activityLabels(ctx.rows.filter(a=>!a.hotel_boundary)), movable };
-  const rowHTML = activity => transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact)+reservedMealCards(activity,view);
+  const rowHTML = activity => transportHTML(activity, view) + cardHTML(activity, ctx.rows.indexOf(activity), view, compact)+reservedMealCards(activity,view)+
+    (activity.pending_place&&!ctx.readonly&&!activity.done&&!activity.locked&&activity.planned_start==null?
+      `<div class="leg">${button('shelf-choose-meal','为'+mealNames[activity.meal_period]+'选择餐馆','选择餐馆','text-btn',activity.id)}</div>`:'');
   return `<div class="timeline" data-scroll="timeline">${groups.map(([parent, ...children]) => {
     if(parent.hotel_boundary){
       const leaving=parent.hotel_boundary==='departure', label=leaving?'从昨晚的酒店出发':'回到今晚的酒店';

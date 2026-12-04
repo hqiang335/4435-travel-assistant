@@ -1224,7 +1224,7 @@ assistantUI=installTravelAssistant({
     preferences:showPreferences,
     savedTrips:()=>listSavedTrips(tripStorage),
     previewConversation:id=>previewSavedConversation(id,()=>close({dismiss:true})),
-    recommend(pois,origin){if(pois.length&&!mapFocus){mapFocus=true;render({refresh:false});}markChatPlaces(pois,origin);},
+    recommend(pois,origin,previewIds){if(pois.length&&!mapFocus){mapFocus=true;render({refresh:false});}markChatPlaces(pois,origin,previewIds);},
     async showPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
     async addPlace(id,resume){mapFocus=true;render({refresh:false});await openMapPlace(id,resume);},
     showRoute(block,resume){mapFocus=true;render({refresh:false});returnToChat=resume;modal('路线 · '+block.to.name,`<p>${esc(block.from.name)} → ${esc(block.to.name)}</p><p class="assistant-metrics">约 ${esc(block.route.minutes)} 分钟</p><p class="small">关闭卡片可回到刚才的对话。</p>`,'',true);$('#modal').classList.add('map-guide');showChatRoute(block);},

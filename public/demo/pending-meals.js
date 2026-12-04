@@ -28,6 +28,10 @@ export function detachLegacyMeals(trip){
 
 export function fillPendingMeal(trip,activityId,placeId){
  const row=trip.activities.find(a=>a.id===activityId),ref=trip.place_refs[placeId];
- if(!row?.pending_place||row.locked||row.done||ref?.provider!=='amap'||!ref.providerId||ref.planning_kind!=='meal')throw Error('餐段或餐馆已变化，请重新选择。');
- row.place=placeId;delete row.pending_place;delete trip.accepted_timetables;return row;
+ if(!row?.pending_place||row.locked||row.done||row.planned_start!=null||ref?.provider!=='amap'||!ref.providerId||ref.planning_kind!=='meal')throw Error('餐段或餐馆已变化，请重新选择。');
+ row.place=placeId;
+ delete row.pending_place;
+ // Only the timetable for the changed day loses its matching route inputs.
+ if(trip.accepted_timetables){delete trip.accepted_timetables[row.day];if(!Object.keys(trip.accepted_timetables).length)delete trip.accepted_timetables;}
+ return row;
 }

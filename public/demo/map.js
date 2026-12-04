@@ -49,12 +49,12 @@ export function showChatRoute(block){
     }
     if(chatRouteOverlays.length)map.setFitView(chatRouteOverlays,false,view?.padding||[90,55,200,55],16);
 }
-export function markChatPlaces(places, origin) {
+export function markChatPlaces(places, origin, previewIds) {
     for (const marker of nearbyMarkers) map?.remove(marker);
     venuePins=[];
     nearbyMarkers = []; suggestionOrigin = origin;suggestionIds=new Set(places.map(p=>p.provider_id));
     pendingSuggestions=null;
-    if (!map || !canvas?.isConnected) {pendingSuggestions=places.length?{places,origin}:null;return;}
+    if (!map || !canvas?.isConnected) {pendingSuggestions=places.length?{places,origin,previewIds}:null;return;}
     for (const p of places) {
         if (!p.location || !Number.isFinite(p.location.longitude) || !Number.isFinite(p.location.latitude)) continue;
         const button = document.createElement('button');
@@ -67,13 +67,19 @@ export function markChatPlaces(places, origin) {
             button.innerHTML='<span class="pin-face">'+icon(kind)+'</span>';
             if(p.supplier_rank){const number=document.createElement('b');number.className='pin-stations';number.textContent=p.supplier_rank;button.firstElementChild.append(number);}
             const caption=document.createElement('small');caption.className='venue-pin-caption';caption.textContent=p.supplier_name;button.append(caption);
+        }else if(previewIds?.has(p.provider_id)){
+            button.className='map-pin nearby-marker recommended-pin preview-map-pin';
+            button.setAttribute('aria-label','预览地点 '+p.name);
+            button.innerHTML='<span aria-hidden="true">'+icon('plus')+'</span>';
+            const caption=document.createElement('small');caption.className='venue-pin-caption';caption.textContent=p.name;button.append(caption);
         }else{button.className='explore-marker nearby-marker';button.textContent=p.name;}
         button.dataset.recommendedPoi=p.provider_id;
         button.onclick = e => { e.stopPropagation();handlePinHit();view?.onPoi?.(p.provider_id); };
         const loc=[p.location.longitude,p.location.latitude];
-        const m = new window.AMap.Marker({position:loc,content:button,anchor:p.supplier_name?'center':'bottom-center',zIndex:220,title:p.supplier_name||p.name});
+        const spread=p.supplier_name||previewIds?.has(p.provider_id);
+        const m = new window.AMap.Marker({position:loc,content:button,anchor:spread?'center':'bottom-center',zIndex:220,title:p.supplier_name||p.name});
         nearbyMarkers.push(m); map.add(m);
-        if(p.supplier_name)venuePins.push({marker:m,pin:button,loc});
+        if(spread)venuePins.push({marker:m,pin:button,loc});
     }
     if (nearbyMarkers.length) {
         map.resize?.();
@@ -84,8 +90,10 @@ export function markChatPlaces(places, origin) {
             const sheet=document.querySelector('.map-sheet')?.getBoundingClientRect();
             if(sheet)padding[2]=Math.max(padding[2],sheet.right-bounds.left+60);
             padding[3]=Math.max(padding[3],bounds.right-chat.getBoundingClientRect().left+60);
+            if(previewIds)padding[0]=Math.max(padding[0],155);
         }
-        map.setFitView([...(exploreMarker?[exploreMarker]:[]),...nearbyMarkers],true,padding,18);
+        const itinerary=previewIds?displayedPins.filter(({pin})=>pin.dataset.activity&&previewIds.has(pin.dataset.placeId?.replace(/^amap-/,''))).map(p=>p.marker):[];
+        map.setFitView([...(exploreMarker?[exploreMarker]:[]),...itinerary,...nearbyMarkers],true,padding,18);
     }
     spreadPinsOnMap();
 }
@@ -331,7 +339,7 @@ export async function attachMap(host, data, pick) {
             lastTrip = data.tripId;
         }
         sync();
-        if(pendingSuggestions){const {places,origin}=pendingSuggestions;pendingSuggestions=null;markChatPlaces(places,origin);}
+        if(pendingSuggestions){const {places,origin,previewIds}=pendingSuggestions;pendingSuggestions=null;markChatPlaces(places,origin,previewIds);}
         if(pendingChatRoute)showChatRoute(pendingChatRoute);
         return;
     }
@@ -380,7 +388,7 @@ export async function attachMap(host, data, pick) {
             await resolvePlaces(active.places.filter(p => p.providerId&&!p.id.startsWith('amap-')));
         sync();
         if (exploreRecord && exploreRecord.city.replace(/市$/, '')===active.city.replace(/市$/,'')) focusMapPlace(exploreRecord,true);
-        if(pendingSuggestions){const {places,origin}=pendingSuggestions;pendingSuggestions=null;markChatPlaces(places,origin);}
+        if(pendingSuggestions){const {places,origin,previewIds}=pendingSuggestions;pendingSuggestions=null;markChatPlaces(places,origin,previewIds);}
         if(pendingChatRoute)showChatRoute(pendingChatRoute);
     }
     catch {

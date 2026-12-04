@@ -13,6 +13,7 @@ import {createRuntime} from '../lib/agent-runtime.mjs';
 import {conversationTrip,fixtureMap,records} from './fixtures/conversation-trip.mjs';
 import {visitTiming} from '../public/demo/meal-breaks.js';
 import {departureRequest} from '../lib/preference-start-time.mjs';
+import {inheritDiscussionSchedule} from '../lib/discussion-continuity.mjs';
 
 const call=(name,args)=>({tool_calls:[{type:'function',id:crypto.randomUUID(),function:{name,arguments:JSON.stringify(args)}}],content:null});
 const changes=(rows,extra={})=>call('preview_changes',{day:1,changes:rows.map(([id,minutes])=>({action:'update',activity_id:id,minutes})),deliver:true,...extra});
@@ -206,6 +207,55 @@ test('a timeline can include reserved meals alongside places and an explicit emp
   assert.throws(()=>constructLocalTrip(trip,invalid),/活动 ID/);
   const repaired=mergeLocalDraft(invalid,{day:1,changes:[],order:[]},trip);
   assert.deepEqual(constructLocalTrip(trip,repaired).activities.filter(a=>!a.pending_place).map(a=>a.id),trip.activities.map(a=>a.id));
+});
+
+test('filling a meal before its scenic parent keeps its original slot and permits a separate return to the locked start',()=>{
+  const trip=conversationTrip();
+  Object.assign(trip.activities[0],{locked:true,fixed:540,duration:15});
+  trip.activities.splice(1,0,pendingMeal(trip,{id:'lunch',day:1,meal:'lunch',minutes:100,earliest:720,budget_per_person:120}));
+  trip.activities.push(pendingMeal(trip,{id:'dinner',day:1,meal:'dinner',minutes:90,earliest:1080}));
+  const [start,lunch,dinner]=[records[0],records[3],records[4]].map(p=>({provider_id:p.id,name:p.name,city:'成都',
+    location:{longitude:104,latitude:31},typecode:p.typecode,average_spend:88}));
+  lunch.parent_id=records[1].id;
+  const patch=mergeLocalDraft(null,{day:1,changes:[
+    {action:'add',key:'lunch-venue',meal:'lunch',new_place_id:lunch.provider_id,after_activity_id:'lanes'},
+    {action:'replace',activity_id:'dinner',new_place_id:dinner.provider_id},
+    {action:'add',key:'return',after_activity_id:'dinner',new_place_id:start.provider_id,minutes:15},
+  ]},trip);
+  const next=constructLocalTrip(trip,patch,Object.fromEntries([start,lunch,dinner].map(p=>[p.provider_id,p])));
+  assert.deepEqual(next.activities.map(a=>a.id),['park','lunch','lanes','museum','dinner','local-return']);
+  assert.deepEqual(next.activities[0],trip.activities[0]);
+  assert.equal(next.activities[0].place,next.activities.at(-1).place);
+  assert.equal(next.activities[1].parent_activity_id,undefined);
+  assert.deepEqual([next.activities[1].duration,next.activities[1].earliest_start,next.activities[1].meal_budget_per_person],[100,720,120]);
+  assert.deepEqual([next.activities[4].place,next.activities[4].meal_period,next.activities[4].duration],['amap-'+dinner.provider_id,'dinner',90]);
+});
+
+test('discussion conversion reuses a matching locked opening and appends the latest extra visit',()=>{
+  const trip=conversationTrip();
+  trip.activities=trip.activities.slice(0,1);
+  Object.assign(trip.activities[0],{locked:true,fixed:540,duration:15});
+  const [opening,first,second,extra]=records.map(p=>p.id);
+  const plan={day:1,anchor_id:opening,visits:[{place_id:opening},{place_id:first},{place_id:second}],schedule:[
+    {place_id:opening,start:540,end:555},{place_id:first,start:630,end:720},
+    {meal:'lunch',start:720,end:780},{place_id:second,start:790,end:900},{meal:'dinner',start:1080,end:1170},
+  ]};
+  const edit={day:1,changes:[{action:'add',new_place_id:extra,minutes:40}]};
+  const inherited=inheritDiscussionSchedule(plan,edit,trip);
+  assert.deepEqual(inherited.changes.map(c=>c.meal||c.new_place_id),[first,'lunch',second,'dinner',extra]);
+  assert.equal(inherited.changes[0].after_activity_id,'park');
+  assert.equal(inheritDiscussionSchedule({...plan,schedule:[{place_id:opening,start:545,end:560},...plan.schedule.slice(1)]},edit,trip),edit);
+});
+
+test('a failed preview does not become the working draft for the next tool call or turn',async()=>{
+  const h=harness({route:ctx=>ctx.question==='出错的草案'?
+    call('preview_changes',{day:1,order:['invalid-order'],changes:[{action:'update',activity_id:'park',minutes:90}],deliver:true}):
+    changes([['lanes',75]])});
+  const failed=await h.turn('出错的草案');
+  assert.equal(proposal(failed),undefined);
+  assert.equal(h.thread.conversation_state.draft,null);
+  const valid=proposal(await h.turn('只改第二站'));
+  assert.deepEqual(valid.next.activities.map(a=>a.duration),[60,75,60]);
 });
 
 test('an optimizer result issued earlier in the same tool turn can be the authenticated basis of a local edit',async()=>{

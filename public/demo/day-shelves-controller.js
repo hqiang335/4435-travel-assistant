@@ -7,6 +7,8 @@ import {selectedRoute,transportLabel} from './leg-transport.js';
 import {icon, button, esc} from './ui-controls.js';
 import {loadStationHint,stationHint} from './shortlist-route-hints.js';
 import {searchPlaces, livePlace, fetchPlace} from './places-client.js';
+import {fillPendingMeal} from './pending-meals.js';
+import {mealNames} from './meal-breaks.js';
 
 export function createDayShelves({get, token, place, ensureRef, commit, render, modal, close, toast, grouping, prepareGroup, askHotels}) {
   let expandedDay='', opened=new Set(), pending=null, modalToken='';
@@ -53,17 +55,21 @@ export function createDayShelves({get, token, place, ensureRef, commit, render, 
       return await saveCandidate(id,kind,key,targetDay);
     }catch(error){toast(error.message);return false;}
   }
-  function pick(kind) {
+  function pick(kind,mealId) {
     const {trip,day}=get(), key=token(), name=shelfNames[kind], selected=dailyCandidates(trip,day,kind);
+    const meal=mealId&&trip.activities.find(row=>row.id===mealId&&row.day===day&&row.pending_place);
+    if(mealId&&(!meal||meal.done||meal.locked||meal.planned_start!=null)){toast('餐段已变化，请重新选择。');return;}
+    const period=meal&&mealNames[meal.meal_period];
     const rows=items=>items.map(p=>{
       const id=p.id||'amap-'+p.provider_id, saved=selected.includes(id);
       const where=[p.category?.split(/[;；]/).filter(Boolean).at(-1),p.address||p.area||[p.city,p.district].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
+      if(meal)return `<div class="shelf-choice"><span><strong>${esc(p.name)}</strong><small>${esc(where)}</small></span>${cmd('fill-meal','排入行程',kind,id,'secondary',`data-meal-id="${esc(meal.id)}" aria-description="填入${period}：${esc(p.name)}"`)}</div>`;
       return button('shelf-save',(saved?'已选':'添加')+p.name,'<span><strong>'+esc(p.name)+'</strong><small>'+esc(where)+'</small></span>'+(saved?icon('check'):icon('plus')),'shelf-choice',id,data(kind)+(saved?' disabled':''));
     }).join('');
     const refs=Object.values(trip.place_refs).filter(p=>p.provider==='amap'&&p.providerId).map(p=>place(p.id)).filter(p=>p&&
       (placeShelf(p)===kind||trip.favorites.includes(p.id)&&!placeShelf(p)));
     refs.sort((a,b)=>Number(trip.favorites.includes(b.id))-Number(trip.favorites.includes(a.id)));
-    show('添加'+name+'备选','<form id="shelf-search" class="shelf-search"><input name="q" type="search" aria-label="搜索'+name+'" placeholder="搜索'+esc(trip.city)+'的'+name+'或具体店名" required maxlength="80"><button class="primary">搜索</button></form><div class="shelf-results" aria-live="polite">'+
+    show(period?'选择'+period+'餐馆':'添加'+name+'备选','<form id="shelf-search" class="shelf-search"><input name="q" type="search" aria-label="搜索'+name+'" placeholder="搜索'+esc(trip.city)+'的'+name+'或具体店名" required maxlength="80"><button class="primary">搜索</button></form><div class="shelf-results" aria-live="polite">'+
       (refs.length?'<h3>行程和收藏中的地点</h3>'+rows(refs):'')+'</div>');
     const form=document.querySelector('#shelf-search'), results=document.querySelector('.shelf-results');
     let search;
@@ -226,6 +232,17 @@ export function createDayShelves({get, token, place, ensureRef, commit, render, 
     switch(action){
       case 'shelf-expand': if(expanded(kind))opened.delete(kind);else opened.add(kind);render();break;
       case 'shelf-pick': pick(kind);break;
+      case 'shelf-choose-meal':pick('meal',id);break;
+      case 'shelf-fill-meal':{
+        const mealId=el.dataset.mealId;
+        if(await save(next=>{
+          if(!next.activities.some(row=>row.id===mealId&&row.day===day))throw Error('这天的餐段已变化，请重新选择。');
+          if(!ensureRef(id,next))return false;
+          fillPendingMeal(next,mealId,id);
+          setCandidate(next,day,'meal',id);
+        },modalToken)){dismiss();toast('已填入所选餐段，可撤回。');}
+        break;
+      }
       case 'shelf-detail': detail(id,kind);break;
       case 'shelf-save': {
         if(await saveCandidate(id,kind))dismiss();
