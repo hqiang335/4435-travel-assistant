@@ -6,14 +6,43 @@ export function findParentActivity(trip,record,day,places={}){
   if(!matches.length||matches[1]?.evidence.score===matches[0].evidence.score)return null;
   return matches[0].activity;
 }
-export function activityGroups(rows){return rows.filter(a=>!a.parent_activity_id).map(a=>[a,...rows.filter(c=>c.parent_activity_id===a.id)]);}
+export function activityGroups(rows){return rows.filter(a=>!a.parent_activity_id).map(a=>{
+  const children=rows.filter(c=>c.parent_activity_id===a.id);
+  return [a,...children.filter(c=>c.within_parent),...children.filter(c=>!c.within_parent)];
+});}
 export function arrangeGroups(rows){return activityGroups(rows).flat();}
 export function hierarchyErrors(trip){
-  for(const a of trip.activities){if(!a.parent_activity_id)continue;const p=trip.activities.find(p=>p.id===a.parent_activity_id);
+  for(const a of trip.activities){
+    if(a.within_parent!==undefined&&(a.within_parent!==true||!a.parent_activity_id))return ['园内时段须对应一个园区活动'];
+    if(!a.parent_activity_id)continue;const p=trip.activities.find(p=>p.id===a.parent_activity_id);
     if(!p||p===a||p.parent_activity_id||p.day!==a.day)return ['景区内安排必须属于同一天的一个景区'];
   }
   for(const d of trip.days){const rows=trip.activities.filter(a=>a.day===d.day);if(arrangeGroups(rows).some((a,i)=>a.id!==rows[i]?.id))return ['请把景区内安排连续放在该景区后面'];}
   return [];
+}
+
+// An inside visit starts from the park's arrival or the last inside visit.
+// The next outside visit leaves from the park at its original departure.
+export function visitSequence(stops){
+  const byId=new Map(stops.map(a=>[a.id,a])),lastInside=new Map();
+  return stops.map((activity,i)=>{
+    const prior=stops[i-1],parent=activity.within_parent?byId.get(activity.parent_activity_id):undefined;
+    const previous=parent?(lastInside.get(parent.id)||parent):prior?.within_parent?byId.get(prior.parent_activity_id):prior;
+    if(parent)lastInside.set(parent.id,activity);
+    return {activity,previous,parent,fromEntry:!!parent&&previous===parent};
+  });
+}
+
+export function departureBefore({previous,fromEntry},timings,dayStart){
+  if(!previous)return dayStart;
+  return timings.get(previous.id)?.[fromEntry?'start':'departure']??null;
+}
+
+export function outsideParkWindow({parent},timing,timings){
+  if(!parent||timing.start==null)return false;
+  const stay=timings.get(parent.id);
+  return !!stay&&(stay.start!=null&&timing.start<stay.start||stay.end!=null&&timing.departure!=null&&timing.departure>stay.end||
+    stay.breaks?.some(slot=>slot.start!=null&&slot.end!=null&&timing.start<slot.end&&timing.departure>slot.start));
 }
 export function insertActivity(trip,activity,record,places={}){
   const parent=findParentActivity(trip,record,activity.day,places);

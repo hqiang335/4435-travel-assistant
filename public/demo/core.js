@@ -8,6 +8,7 @@ import { clone, initial, isTrip, dayNumbers } from './trip.js';
 import { livePlace } from './places-client.js';
 import {validVisitDuration} from './day-shortlists.js';
 import {dayRouteStops,commitmentErrors} from './overnight.js';
+import {visitSequence,departureBefore,outsideParkWindow} from './trip-groups.js';
 export { places, clone, initial, isTrip, dayNumbers };
 export { createTrip, migrateTrip, placeReference } from './trip.js';
 export function place(id, state) {
@@ -23,38 +24,37 @@ export function place(id, state) {
 }
 export const time = n => n === null || n === undefined ? '待核验' : `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 export function schedule(state, day, {useAcceptedTimes=true}={}) {
-    let end = state.days.find(d => d.day === day)?.start ?? null, unknown = false, uncertaintyReason = '';
-    let liveEnd=end;
+    const dayStart=state.days.find(d => d.day === day)?.start ?? null;
     const stops=dayRouteStops(state,day);
     const transfers=useAcceptedTimes&&stops.length?acceptedTransfers(state,day,stops):null;
-    return stops.map((a, i, arr) => {
-        const leg = i ? route(arr[i - 1], a, state, end) : null;
+    const timings=new Map(),liveTimings=new Map(),earliestTimings=new Map();
+    return visitSequence(stops).map(link => {
+        const {activity:a,previous,parent}=link;
+        const end=departureBefore(link,timings,dayStart);
+        const liveEnd=departureBefore(link,liveTimings,dayStart);
+        const earliestEnd=departureBefore(link,earliestTimings,dayStart);
+        const leg=previous?route(previous,a,state,end):null;
         const planned=transfers?.[a.id];
         if(leg&&planned&&Number.isInteger(planned.minutes)&&planned.minutes>=0&&planned.minutes<1440)leg.planned=planned;
         const minutes=leg?.planned?.minutes??leg?.minutes;
-        if (minutes === null && !a.pending_place) {
-            if (!unknown) uncertaintyReason = `${place(arr[i - 1].place, state).name} → ${place(a.place, state).name} 的交通未确定`;
-            unknown = true;
-        }
-        const plannedArrival = unknown || end === null ? null : end + (minutes ?? 0);
+        const missing=minutes===null&&!a.pending_place;
+        const plannedArrival=missing||end===null?null:end+(minutes??0);
         const liveArrival=liveEnd===null||leg?.minutes===null?null:liveEnd+(leg?.minutes??0);
-        liveEnd=visitTiming(a,liveArrival).departure;
-        const manual = a.planned_start !== undefined;
-        const timing = visitTiming(a, plannedArrival);
-        const start = timing.start;
+        const earliestArrival=earliestEnd===null?null:earliestEnd+(minutes??0);
+        const earliest=visitTiming(a,earliestArrival);
+        const manual=a.planned_start!==undefined;
+        const timing=visitTiming(a,plannedArrival);
         const arrival=a.locked||a.done||manual?liveArrival:plannedArrival;
-        const conflict = !!((a.locked || a.done || manual) && arrival !== null && arrival > start - (a.arrival_buffer || 0));
-        const uncertain = unknown || arrival===null;
-        const reason = uncertain ? uncertaintyReason : '';
-        if (a.done || a.locked || manual) {
-            unknown = false;
-            uncertaintyReason = '';
-        }
-        end = timing.departure;
-        if (a.visit_kind==='meal' && a.duration===0) {
-            end=null; unknown=true; uncertaintyReason='用餐时长待定';
-        }
-        return { ...a, ...timing, arrival, conflict, leg, uncertain, uncertainty_reason: reason };
+        const conflict=!!((a.locked||a.done||manual)&&arrival!==null&&arrival>timing.start-(a.arrival_buffer||0));
+        const uncertain=missing||arrival===null;
+        const inheritedReason=end===null&&previous?timings.get(previous.id)?.reason:'';
+        const reason=uncertain?(inheritedReason||(missing?place(previous.place,state).name+' → '+place(a.place,state).name+' 的交通未确定':'')):'';
+        const parkConflict=outsideParkWindow(link,timing,timings)||outsideParkWindow(link,earliest,earliestTimings);
+        timings.set(a.id,{...timing,reason:timing.departure===null&&a.visit_kind==='meal'&&a.duration===0?'用餐时长待定':reason});
+        liveTimings.set(a.id,visitTiming(a,liveArrival));
+        earliestTimings.set(a.id,earliest);
+        return {...a,...timing,arrival,conflict,leg,uncertain,uncertainty_reason:reason,
+            earliest_arrival:earliestArrival,earliest_departure:earliest.departure,...(parkConflict&&{park_conflict:place(parent.place,state).name})};
     });
 }
 // A traveler may already hold a booking even if the current route would miss it.
@@ -119,17 +119,16 @@ export function validate(next, base, protect = true, bookingId) {
         if(d===recordedDay||hotelDays.has(d))continue;
         const window = next.days.find(w => w.day === d);
         // A missing journey time is unknown, but the known stops still take time.
-        let earliestEnd = window.start;
         for (const a of schedule(next, d, {useAcceptedTimes:false})) {
-            const earliestArrival = earliestEnd == null ? null : earliestEnd + (a.leg?.minutes ?? 0);
+            const earliestArrival = a.earliest_arrival;
             if (a.arrival === null && a.start !== null && earliestArrival != null && earliestArrival > a.start - (a.arrival_buffer || 0))
                 errors.push(`${place(a.place, next).name} 前的安排最早也要到 ${time(earliestArrival)}，晚于已设时间 ${time(a.start)}`);
-            earliestEnd = visitTiming(a,earliestArrival).departure;
+            if(a.park_conflict)errors.push(place(a.place,next).name+' 超出 '+a.park_conflict+' 的游玩时段，或和园内休息冲突');
             if (a.conflict)
                 errors.push(`${place(a.place, next).name} 到达 ${time(a.arrival)}，晚于${a.arrival_buffer?'要求到达':a.planned_start !== undefined && !a.locked ? '你设置的' : '固定'}时间 ${time(a.start-(a.arrival_buffer||0))}`);
             if (a.start !== null && window.start != null && a.start < window.start)
                 errors.push('活动早于当日可用时段');
-            if (earliestEnd > (window.end ?? 1440))
+            if (a.earliest_departure > (window.end ?? 1440))
                 errors.push(window.end === null ? '活动超出当天，请缩短停留或安排到下一天' : '活动超出当日可用时段');
         }
     }

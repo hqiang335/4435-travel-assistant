@@ -260,7 +260,7 @@ function sync() {
             draw(path, false, mode);
             if (focusLeg === rows[i].id) focusedLines = lines.slice(lineStart);
         } else {
-            const from = locationOf(places.find(p => p.id === rows[i - 1].place)), to = locationOf(places.find(p => p.id === rows[i].place));
+            const from = locationOf(places.find(p => p.id === (leg?.from_place||rows[i - 1].place))), to = locationOf(places.find(p => p.id === rows[i].place));
             if (from && to) draw([from, to], true);
         }
     }

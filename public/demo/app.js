@@ -838,7 +838,7 @@ if (action === 'edit-time') editTime(id); if (action === 'locked-time') {
       const pref=next.days[day-1], leg=rows[i].leg;
       const mode=action==='travel-mode'?el.dataset.mode:leg.resolved_mode;
       if(mode==='auto')delete pref.hotel_transfer;
-      else pref.hotel_transfer={from:rows[i-1].place,to:rows[i].place,mode,choice:action==='route-choice'?Number(el.dataset.choice):0};
+      else pref.hotel_transfer={from:leg.from_place||rows[i-1].place,to:rows[i].place,mode,choice:action==='route-choice'?Number(el.dataset.choice):0};
       await commit(next);return;
     }
     if (a.done || a.locked) return;
@@ -897,7 +897,7 @@ if (action === 'edit')
     const neighbor=stops[pos+1]||stops[pos-1];
     const next = clone(state);
     next.activities = next.activities.filter(a => a.id !== id);
-    next.activities.forEach(a=>{if(a.parent_activity_id===id)delete a.parent_activity_id;});
+    next.activities.forEach(a=>{if(a.parent_activity_id===id){delete a.parent_activity_id;delete a.within_parent;}});
     if (await commit(next) && state.id===owner) {
         if(el.closest('#modal'))close({dismiss:true});
         if(fromCard||action==='confirm-remove-stop'){
@@ -1109,7 +1109,7 @@ document.addEventListener('submit', async e => { e.preventDefault(); if (readonl
     if (fixedTime) { const [h, m] = String(fixedTime).split(':').map(Number); a.locked = true; a.slot_locked=true; a.fixed = h * 60 + m; a.reason = '用户确认的固定开始时间'; }
     const children=next.activities.filter(x=>x.parent_activity_id===a.id);
     a.day = +form.get('day');
-    if(a.parent_activity_id&&next.activities.find(x=>x.id===a.parent_activity_id)?.day!==a.day)delete a.parent_activity_id;
+    if(a.parent_activity_id&&next.activities.find(x=>x.id===a.parent_activity_id)?.day!==a.day){delete a.parent_activity_id;delete a.within_parent;}
     children.forEach(c=>c.day=a.day);
     next.activities = next.activities.filter(x => x.id !== a.id&&!children.some(c=>c.id===x.id));
     const indices = next.activities.map((x, i) => x.day === a.day ? i : -1).filter(i => i >= 0), pos = +form.get('position');

@@ -159,3 +159,37 @@ test('legacy multi-day Markdown can be recovered at preview time and unresolved 
   assert.equal(working.state.discussion_days.find(row=>row.plan.day===3).plan.schedule[0].start,720);
   assert.equal(working.trip.activities.length,0);
 });
+
+test('a joint preview inherits a previously edited pending day and supersedes its card only after all requested days pass',async()=>{
+  const edit='第一天熊猫基地停留改成 160 分钟，其他保持。';
+  const c=replay({...chengdu,turns:{...chengdu.turns,[edit]:[
+    {name:'preview_changes',args:{day:1,deliver:true,changes:[{action:'update',activity_id:'local-discussion-1-0',minutes:160}]}},
+    {name:'finish',args:{}},
+  ]}});
+  await c.turn(chengdu.firstQuestion);
+  assert.ok(preview(await c.turn('第一天生成预览')));
+  const modified=await c.turn(edit);
+  const previous=preview(modified);
+  assert.ok(previous,modified.answer);
+  assert.equal(previous.after[0].duration,160);
+
+  const invalid=await c.turn('第一天第四天生成预览');
+  assert.ok(!preview(invalid));
+  assert.equal(c.state.pending.proposal_id,previous.id);
+
+  const next=await c.turn('第一天第二天一起生成预览');
+  const group=preview(next);
+  assert.ok(group,next.answer);
+  assert.deepEqual(group.scope_days,[1,2]);
+  assert.equal(group.after[0].duration,160);
+  assert.equal((await c.accept(previous)).status,409);
+
+  const renewedResult=await c.turn('重新核算刚才这份草案',2,{refresh_proposal:group.id});
+  const renewed=preview(renewedResult);
+  assert.ok(renewed,renewedResult.answer);
+  assert.equal(renewed.after[0].duration,160);
+  assert.equal((await c.accept(group)).status,409);
+  assert.equal((await c.accept(renewed)).status,200);
+  assert.equal(c.trip.activities[0].duration,160);
+  assert.deepEqual([...new Set(c.trip.activities.map(a=>a.day))],[1,2]);
+});

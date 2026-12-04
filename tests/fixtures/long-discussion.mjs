@@ -2,9 +2,9 @@ import {skills} from '../../lib/agent-skills.mjs';
 
 export function plannerFixture({city, firstQuestion, fullDraft, turns={}, records, quota=false}) {
   const calls=[];
-  const placeRows=records.map(([id,name,type='110000',hours],i)=>({
+  const placeRows=records.map(([id,name,type='110000',hours,parent],i)=>({
     id,name,typecode:type,type:type.startsWith('05')?'中餐厅':'风景名胜',address:city+'测试地点',
-    cityname:city+'市',location:(city==='成都'?104.03+i/1000:120.15+i/1000).toFixed(6)+','+(city==='成都'?'30.66':'30.25'),
+    cityname:city+'市',location:(city==='成都'?104.03+i/1000:120.15+i/1000).toFixed(6)+','+(city==='成都'?'30.66':'30.25'),parent,
     business:{rating:'4.6',cost:'85',...(hours&&{opentime_today:hours,opentime_week:hours})},photos:[],
   }));
   const format=({name,args})=>({role:'assistant',tool_calls:[{id:crypto.randomUUID(),type:'function',

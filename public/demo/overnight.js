@@ -1,3 +1,8 @@
+function lastDeparture(rows){
+  const last=rows.at(-1);
+  return last?.within_parent?rows.find(a=>a.id===last.parent_activity_id):last;
+}
+
 // Overnight selections belong to calendar nights. The two route endpoints are
 // views of those selections, so changing a hotel never leaves stale activities.
 export function dayRouteStops(trip, day) {
@@ -12,11 +17,12 @@ export function dayRouteStops(trip, day) {
     return {id, place, day, visit_kind:'stay', duration:0, hotel_boundary:edge};
   }
   if (morning && rows[0]?.place !== morning) rows.unshift(endpoint(morning,'departure'));
-  if (evening && rows.at(-1)?.place !== evening) {
+  const last=lastDeparture(rows);
+  if (evening && last?.place !== evening) {
     const end = endpoint(evening,'arrival');
     const pref = trip.days[day - 1].hotel_transfer;
-    if (pref && pref.from === rows.at(-1)?.place && pref.to === evening)
-      Object.assign(end,{travel_mode:pref.mode,route_choice:pref.choice,...(pref.suggested&&{route_from:rows.at(-1).id})});
+    if (pref && pref.from === last?.place && pref.to === evening)
+      Object.assign(end,{travel_mode:pref.mode,route_choice:pref.choice,...(pref.suggested&&{route_from:last.id})});
     rows.push(end);
   }
   return rows;
@@ -26,10 +32,11 @@ export function overnightEndpoints(trip, day) {
   // Exclude a booked hotel already entered as the last/first stop by hand.
   const night = trip.days[day - 1]?.overnight_place;
   const anchor = (rows,edge) => {
-    if (night && rows[edge === 'last' ? rows.length-1 : 0]?.place === night) {
-      rows = edge === 'last' ? rows.slice(0,-1) : rows.slice(1);
+    const endpoint=edge==='last'?lastDeparture(rows):rows[0];
+    if (night && endpoint?.place === night) {
+      rows = rows.filter(a=>a.id!==endpoint.id&&(!a.within_parent||a.parent_activity_id!==endpoint.id));
     }
-    return edge === 'last' ? rows.at(-1) : rows[0];
+    return edge === 'last' ? lastDeparture(rows) : rows[0];
   };
   return {
     last:anchor(trip.activities.filter(a=>a.day===day),'last'),

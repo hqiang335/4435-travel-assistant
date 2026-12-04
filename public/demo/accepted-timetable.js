@@ -7,7 +7,7 @@ export function timetableKey(trip, day, stops=dayRouteStops(trip,day)) {
   return JSON.stringify([trip.city,window.date,window.start,window.end,stops.map(a=>[
     a.id,a.place,a.parent_activity_id,a.duration,a.visit_kind,a.done&&a.start,a.locked&&a.fixed,
     a.planned_start,a.earliest_start,a.arrival_buffer,a.travel_mode,a.route_from,a.route_choice,
-    a.meal_breaks?.map(b=>[b.meal,b.earliest,b.minutes])
+    a.meal_breaks?.map(b=>[b.meal,b.earliest,b.minutes]),...(a.within_parent?[true]:[])
   ])]);
 }
 
