@@ -34,4 +34,4 @@
 
 用户新要求取代此前保留地图底部图例的要求：移除图例并在正常状态隐藏底部提示；明确步行不进入预计或待核验交通费用。酒店天气补充零时长起终点时刻的小时高亮。
 
-本轮完整回归、生产构建、桌面／手机 Chrome 夹具截图和保存读回证据见 `docs/verification/map-budget-hotel-weather-2026-12-03/README.md`。当前阶段为独立 PR，未合并或发布；线上及实体手机验收没有标为完成。
+本轮完整回归、生产构建、桌面／手机 Chrome 夹具截图和保存读回证据见 `docs/verification/map-budget-hotel-weather-2026-12-03/README.md`。最初以独立 PR #71 交付，后续用户追加魔搭发布授权，已将同一受测运行源码发布到原空间；main 未合并。线上真实高德／和风、v2 步行保存刷新及手机设备模拟的证据见同目录 `modelscope-deployment.json`，实体手机验收仍未完成。按用户选择未同步 Notion。

@@ -1,6 +1,6 @@
 # 地图提示、步行费用与酒店天气修复
 
-基于 main `7afdd5a300ed9efaf024a594881396bcc1d86817`（#70）。按用户 2026-12-03 的三项截图反馈修复，单独提交 PR，合并及发布留待后续。
+基于 main `7afdd5a300ed9efaf024a594881396bcc1d86817`（#70），按用户 2026-12-03 的三项截图反馈修复并创建 PR #71。用户随后追加魔搭发布授权，已更新原魔搭站；main 的合并仍留待后续。
 
 ## 地图底部提示
 
@@ -32,7 +32,7 @@ main 原有 `lib/answer-integration.mjs` 将 `answer` 声明为 `const`，随后
 - `npx --no-install openspec validate repair-main-acceptance --strict` 及 `integrate-trip-field-tools --strict` 通过。
 - `git diff --check` 通过。
 
-本轮使用 `agent-browser` 驱动真实 Chrome，运行实际前端模块；地图 SDK、地点、路线、天气和游客会话均为隔离的本地夹具。截图中的灰蓝区域不含在线地理底图，天气值也不是实时预报；本轮不作为生产接口或实体手机验收。
+前述本地回归使用 `agent-browser` 驱动真实 Chrome，运行实际前端模块；地图 SDK、地点、路线、天气和游客会话均为隔离本地夹具。下列本地截图的灰蓝区域不含在线地理底图，天气值不是实时预报。后续魔搭线上实测另记于文末；两阶段均未进行实体手机验收。
 
 ## 复现
 
@@ -59,3 +59,16 @@ main 原有 `lib/answer-integration.mjs` 将 `answer` 声明为 `const`，随后
 - [手机正常地图](mobile-map.png)
 - [手机酒店天气](mobile-hotel-weather.png)
 - [手机地图失败及重试](mobile-map-retry.png)
+
+## 魔搭发布与线上实测
+
+用户随后明确要求部署到魔搭，已更新原 [hqiang335/manxing-travel](https://www.modelscope.cn/studios/hqiang335/manxing-travel?mode=full) 空间。发布的是 PR #71 已通过 CI 的运行源码 `be83d20c151558b0d72d218a5a35c66e6cf521d6`，未合并 main。魔搭 Git 提交 `504dd0793c3ca916bf03b9fa29cb5fa6079df567` 已非强制推送并读回一致；204 个运行／容器文件与受测源码逐一对应。
+
+- 新实例已 Running，启动于北京时间 2026-12-03 17:20:28。沿用免费 `platform/2v-cpu-8g-mem`、protected 源码、原站点和 `/mnt/workspace/manxing-account-checkpoints`，没有修改平台环境配置或密钥。
+- 公网首页及 5 个客户端文件均 HTTP 200，文件与受测源码完全一致。账号服务为 local／ready，匿名个人工作区为 401；没有创建生产账号或读取已有用户资料。
+- 专用匿名 Chrome 从魔搭分享入口进入应用，使用真实高德 SDK、人民公园、宽窄巷子、麗枫酒店（成都春熙路店）及真实路线、和风预报。验证行程仅写入隔离浏览器本机存储，没有 mock 网络响应。
+- 桌面地图 ready 后底部提示隐藏，图例移除。真实路段由打车改为步行，参考交通费每人由 ¥9.5 变为 ¥5.5，待核验仍为 2 个地点，实付仍为 0 笔；保存至 v2，刷新后读回一致。
+- 酒店到达 17:00 对应锦江区 17:00–18:00 的绿色高亮，未延续为整晚；重新读取路线时 ETA 会变化，检查以当时的行程时点为准。
+- 桌面 1440×1000 和 iPhone 15 设备模拟 393×852 均已查看截图。手机 iframe 实际宽度为 393，无页面横向溢出，酒店对应小时为 `rgb(234, 241, 228)` 的绿色背景。这是设备模拟，非实体手机测试。
+
+[发布及实测元数据](modelscope-deployment.json) · [公开分享入口](modelscope-share.png) · [线上高德地图](modelscope-map.png) · [线上酒店天气](modelscope-hotel-weather.png) · [线上步行费用](modelscope-walking-budget.png) · [线上手机天气](modelscope-mobile-weather.png)。记录仅保留在仓库及 GitHub PR；未同步 Notion。
