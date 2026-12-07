@@ -9,9 +9,8 @@ body:has(.app-shell) {overflow:hidden;}
 body:has(.app-shell) #app {display:flow-root;}
 body:has(.trip-welcome) {background:var(--surface);}
 .trip-welcome {min-height:100dvh; width:min(100%,1000px); margin:auto; padding:clamp(28px,6vw,76px); display:grid; align-content:center; align-items:center; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,72px);}
-.welcome-brand {display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:650;color:var(--primary);}
-.welcome-brand img {width:32px;height:32px;}
-.welcome-landscape {aspect-ratio:5/4;background:#e8eedc url('/demo/assets/park.svg') center/cover no-repeat;border-radius:46% 46% 12px 12px;}
+.welcome-brand {display:inline-flex;align-items:center;}
+.welcome-landscape {aspect-ratio:5/4;background:#e8eedc url('/demo/assets/welcome-landscape.png') center/cover no-repeat;border-radius:11% / 15%;}
 .trip-welcome h1 {font-size:clamp(29px,3.2vw,47px);line-height:1.25;letter-spacing:-.035em;margin:26px 0;color:var(--ink);}
 .welcome-actions {display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
 .welcome-actions button {min-height:48px;justify-content:center;padding-inline:20px;font-size:15px;white-space:nowrap;}
@@ -21,8 +20,8 @@ body:has(.trip-welcome) {background:var(--surface);}
 .trip-welcome.recovery p {color:var(--muted);line-height:1.7;margin:0 0 24px;}
 @media(max-width:700px) {
   .trip-welcome {grid-template-columns:minmax(0,1fr);max-width:420px;gap:24px;}
-  .welcome-landscape {grid-row:1;aspect-ratio:1.95;background-position:center 60%;border-radius:60px 60px 12px 12px;}
-  .welcome-brand {font-size:17px;gap:8px;}.welcome-brand img {width:26px;height:26px;}
+  .welcome-landscape {grid-row:1;aspect-ratio:1.95;background-position:center 32%;border-radius:60px 60px 12px 12px;}
+  .welcome-brand img {width:auto;height:26px;}
   .trip-welcome h1 {margin:16px 0 22px;}
 }
 .sample-banner { padding: 10px 16px; background: #f2ebd8; display: flex; justify-content: space-between; gap: 10px; align-items: center; flex: 0 0 auto; }
