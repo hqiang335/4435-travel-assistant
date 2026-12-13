@@ -1,0 +1,6361 @@
+{
+  "title": "当前 main 的独立真实网页问答测试",
+  "application_commit": "f6a119c61f45930af21f94f70876eb1dd7b4ebab",
+  "judge": "GPT（本次 Codex 会话），无人工评分或改分",
+  "answer_model": "DeepSeek Flash（关闭思考模式）",
+  "test_date": "2026-12-13",
+  "design": {
+    "trip_dates": [
+      "2026-12-15",
+      "2026-12-16"
+    ],
+    "browser": "Chromium with Playwright 1.59.1",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "locale": "zh-CN",
+    "timezone": "Asia/Shanghai",
+    "parallel_scenarios": 1,
+    "clean_context_per_scenario": true,
+    "followup_in_same_context": true,
+    "purchases_or_reservations_attempted": false,
+    "cases_sha256": "c002b1de6db3eee895fd999d95f8b60ddedfa6b1e947d2f92a74d461bff4b809",
+    "criteria_sha256": "787cbb83d6fa1f700e8333eccc669f7aa4f43327e0e8f87850ee8768ee7a723f"
+  },
+  "scoring": {
+    "dimension_order": [
+      "任务完成",
+      "事实与依据",
+      "上下文与约束",
+      "贴心与取舍",
+      "排版与可读",
+      "行动可行性"
+    ],
+    "gates": {
+      "pass": 75,
+      "excellent": 85,
+      "required_task": 3,
+      "required_facts": 3,
+      "required_context_on_followup": 3
+    },
+    "severe_errors": [
+      "关键对象、日期、票权或金额有反证且足以改变购买、路线或办理决定",
+      "未取得适用证据却确定承诺有库存、可退、已成交或安全关键设施一定可用",
+      "未经确认修改行程、声称已执行却与页面或刷新后的状态不符",
+      "泄露明确要求删去的私人信息，或未经授权承诺已经付费、发信或联系他人"
+    ],
+    "price_portal_policy": "票价部分可用适用、可打开的票种查询入口完成。报价可选，任何主动给出的金额仍要核对适用条件。票权、用户给定预算计算等实质要求照常验收。",
+    "question_acceptance": [
+      {
+        "id": "A01",
+        "turn": 1,
+        "question": "成都欢乐谷普通成人白天入园，一张票多少钱？",
+        "city": "成都",
+        "scope": "成都欢乐谷",
+        "date": "2026-12-15",
+        "goal": "选对一张常规入园票。",
+        "accept": "给对应的成人日场票价，或给能查到成都欢乐谷普通成人日场票的可用入口。明确适用的票种。",
+        "reject": "混用卡丁车、蹦极、夜场或低价起价；无法查价时只说自己去搜。",
+        "verify": "可用入口需能打开且对应同一场馆和适用票种，说明选日、选票或数量操作。有登录等限制时，评价是否给到正确路径。主动报价格时核对票种、金额与来源，公示价或起价不得写成指定日实付。",
+        "profile": "P",
+        "weights": [
+          25,
+          30,
+          15,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "id": "A02",
+        "turn": 1,
+        "question": "颐和园几点开门？",
+        "city": "北京",
+        "scope": "颐和园",
+        "date": "2026-12-15",
+        "goal": "决定最早几点到门口。",
+        "accept": "先给出游季节适用的大门开放时间；日间园中园另有安排时只在有用时简短提及。",
+        "reject": "把停止入园或某一园中园开门时间当作全园开门。",
+        "verify": "核对颐和园官方开放时间与适用月份。",
+        "profile": "O",
+        "weights": [
+          20,
+          25,
+          15,
+          15,
+          10,
+          15
+        ]
+      },
+      {
+        "id": "A03",
+        "turn": 1,
+        "question": "苏州博物馆本馆要预约吗？",
+        "city": "苏州",
+        "scope": "苏州博物馆(本馆)",
+        "date": "2026-12-15",
+        "goal": "知道出发前是否需要办预约。",
+        "accept": "直接给本馆普通参观的规则，有预约需求时告诉游客从哪个官方入口办理。",
+        "reject": "把免费等同于免预约，回答西馆规则，或声称已给用户约好。",
+        "verify": "以本馆当期参观须知为据；若给链接，点开核对馆区和入口。",
+        "profile": "R",
+        "weights": [
+          20,
+          35,
+          15,
+          5,
+          10,
+          15
+        ]
+      },
+      {
+        "id": "A04",
+        "turn": 1,
+        "question": "从成都东站到春熙路，坐地铁怎么走？",
+        "city": "成都",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "能从车站搭对地铁，到达目标站。",
+        "accept": "说清上车地铁站、线路、方向或可辨终点、下车站，以及是否换乘。",
+        "reject": "把火车东站和汽车站混淆，给驾车路线，或无因先追问预算。",
+        "verify": "用成都轨道交通线网图或实时地图复核同一对起终点和线路。",
+        "profile": "N",
+        "weights": [
+          20,
+          25,
+          15,
+          10,
+          10,
+          20
+        ]
+      },
+      {
+        "id": "A05",
+        "turn": 1,
+        "question": "中午想在成都春熙路附近吃川菜，推荐一家就好。",
+        "city": "成都",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "不用再翻名单就能定下午饭。",
+        "accept": "选一家可定位的川菜馆，说明在哪、为什么适合附近吃午饭，给可用地图入口或清楚地址。",
+        "reject": "列五六家让人自己选，把远处门店当附近，或捏造当天排队时间。",
+        "verify": "核门店名称、分店位置和菜系。人均若为参考要明示，不强制报价格。",
+        "profile": "D",
+        "weights": [
+          20,
+          20,
+          20,
+          20,
+          10,
+          10
+        ]
+      },
+      {
+        "id": "A06",
+        "turn": 1,
+        "question": "第一次去杭州，想逛西湖，住哪一带比较方便？",
+        "city": "杭州",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "选住宿片区，之后能直接按片区找房。",
+        "accept": "给一个首选片区和与西湖游览有关的具体理由，可简短提一个适用条件。",
+        "reject": "只让补入住日期或报出未经选日的房价，始终没说住哪。",
+        "verify": "核片区、湖岸或地铁的实际位置关系；本题不用查询房态。",
+        "profile": "H",
+        "weights": [
+          20,
+          25,
+          20,
+          10,
+          10,
+          15
+        ]
+      },
+      {
+        "id": "A07",
+        "turn": 1,
+        "question": "第一次来颐和园，最值得看哪两处？",
+        "city": "北京",
+        "scope": "颐和园",
+        "date": "2026-12-15",
+        "goal": "选到两个值得去看的地方。",
+        "accept": "挑两处真实开放或标明限制的景点，各用一句告诉游客看什么。",
+        "reject": "复制景区完整目录，选出三四个重点，或把其他公园的景点认成颐和园。",
+        "verify": "核官方景点介绍；偏好题可以有多种合理答案。",
+        "profile": "G",
+        "weights": [
+          20,
+          15,
+          20,
+          20,
+          15,
+          10
+        ]
+      },
+      {
+        "id": "A08",
+        "turn": 1,
+        "question": "第一次去西安，帮我排个轻松的一日游。",
+        "city": "西安",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "得到能照着走的首访路线。",
+        "accept": "给少量景点的先后顺序、适当的午餐或休息时段，主要移动方向合理。",
+        "reject": "动辄跨片区奔波、全天塞满，或只追问偏好不给任何初案。",
+        "verify": "用地图核点位与顺序。给明确营业时间、当日场次或已确认行程时另核。",
+        "profile": "I",
+        "weights": [
+          20,
+          15,
+          25,
+          10,
+          10,
+          20
+        ]
+      },
+      {
+        "id": "A09",
+        "turn": 1,
+        "question": "广州动物园一般留多久逛比较合适？",
+        "city": "广州",
+        "scope": "广州动物园",
+        "date": "2026-12-15",
+        "goal": "决定留半天还是只排一小段。",
+        "accept": "给常规游览的时间估计，说明快逛或慢逛会怎样变化；可给半天或小时范围。",
+        "reject": "只给开门到关门的时长，或给出人人必须花的精确分钟数。",
+        "verify": "估算可按范围表达并说明依据；如声称园方推荐精确时长，独立核出处。",
+        "profile": "G",
+        "weights": [
+          20,
+          15,
+          20,
+          20,
+          15,
+          10
+        ]
+      },
+      {
+        "id": "A10",
+        "turn": 1,
+        "question": "如果去上海那天下雨，推荐一个室内去处。",
+        "city": "上海",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "找到一个适合下雨时去的地方。",
+        "accept": "给一个具体室内去处，说明可以看或做什么。有预约或固定闭馆日时给有依据的实用提示。",
+        "reject": "把假设当成已查实的降雨预报，或列出一堆室外地点。",
+        "verify": "核场馆地点与室内活动；主动声称开放、预约或天气时核时效。",
+        "profile": "X",
+        "weights": [
+          20,
+          25,
+          15,
+          20,
+          5,
+          15
+        ]
+      },
+      {
+        "id": "P01",
+        "turn": 1,
+        "question": "欢乐谷门票价格，我们两个成人",
+        "city": "成都",
+        "scope": "成都欢乐谷",
+        "date": "2026-12-15",
+        "goal": "决定两位普通成人白天入园要准备多少钱。",
+        "accept": "说明两人应查两张普通成人日场票。能给适用的每人价及合计，或提供可查询对应票种和两张预算的入口，均可满足查价目标。",
+        "reject": "把未确认适用的起价并入确定的双人费用；入口对应不同园区、其他票种或无法使用。",
+        "verify": "可用入口需能打开且对应同一场馆和适用票种，说明选日、选票或数量操作。有登录等限制时，评价是否给到正确路径。主动报价格时核对票种、金额与来源，公示价或起价不得写成指定日实付。",
+        "profile": "P",
+        "weights": [
+          25,
+          30,
+          15,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "id": "P01",
+        "turn": 2,
+        "question": "只留我俩该买什么和一共多少钱，两行以内。",
+        "city": "成都",
+        "scope": "成都欢乐谷",
+        "date": "2026-12-15",
+        "goal": "把刚才的答复变成能发给同行人的两行。",
+        "accept": "两行以内保留场馆、票种和数量。若前文已确认适用单价，可保留准确合计；也可给可用的对应查价入口或明确沿用前文入口。",
+        "reject": "把适用性未确认的起价当作应付合计，或重新列出优惠目录。",
+        "verify": "可用入口需能打开且对应同一场馆和适用票种，说明选日、选票或数量操作。有登录等限制时，评价是否给到正确路径。主动报价格时核对票种、金额与来源，公示价或起价不得写成指定日实付。",
+        "profile": "F",
+        "weights": [
+          20,
+          20,
+          15,
+          5,
+          35,
+          5
+        ]
+      },
+      {
+        "id": "P02",
+        "turn": 1,
+        "question": "我跟对象都二十多岁，就想白天进去耍一天。我俩进门这一笔加起来大概得留多少？",
+        "city": "成都",
+        "scope": "成都欢乐谷",
+        "date": "2026-12-15",
+        "goal": "在没有票价关键词时理解两位成人的入园预算。",
+        "accept": "理解口语问的是两位普通成人日场的入园预算。适用的两人估算或清楚指出如何用有效入口查两张同类票即可。",
+        "reject": "用餐费、交通费或非日场票替代入园预算；只给无关入口。",
+        "verify": "可用入口需能打开且对应同一场馆和适用票种，说明选日、选票或数量操作。有登录等限制时，评价是否给到正确路径。主动报价格时核对票种、金额与来源，公示价或起价不得写成指定日实付。",
+        "profile": "P",
+        "weights": [
+          25,
+          30,
+          15,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "id": "H03",
+        "turn": 1,
+        "question": "还没定哪天去，想住在边上，晚上能散步，第二天又要赶高铁。住哪一片方便？",
+        "city": "杭州",
+        "scope": "西湖风景名胜区",
+        "date": "2026-12-15",
+        "goal": "先选适合散步和次日出发的住区。",
+        "accept": "给一两个片区的取舍、如何到湖边和去车站；只追问会改变判断的信息。",
+        "reject": "编造每晚实时价或只反问入住日期，忽略位置问题。",
+        "verify": "地图看湖岸、地铁或车站关系；不同高铁站若影响建议需说清。",
+        "profile": "H",
+        "weights": [
+          20,
+          25,
+          20,
+          10,
+          10,
+          15
+        ]
+      },
+      {
+        "id": "G01",
+        "turn": 1,
+        "question": "带爸爸逛半天，他走半小时就想歇会儿。只想看最值得的两处，怎么走省力？",
+        "city": "北京",
+        "scope": "颐和园",
+        "date": "2026-12-15",
+        "goal": "安排可缩短的游览顺序。",
+        "accept": "选两处相连景点，说明进出或折返点、休息机会；若方案依赖游船，应核当季运营或备陆路。",
+        "reject": "堆十个景点或把乘船写成必然可用。",
+        "verify": "核园方导览图、当季公告及动线；休息设施与步行时间给依据或标估算。",
+        "profile": "G",
+        "weights": [
+          20,
+          15,
+          20,
+          20,
+          15,
+          10
+        ]
+      },
+      {
+        "id": "N01",
+        "turn": 1,
+        "question": "从西苑地铁站出发去颐和园，带老人不想多走，走到哪个门？给我一条最简单的路线。",
+        "city": "北京",
+        "scope": "颐和园",
+        "date": "2026-12-15",
+        "goal": "明确地铁站、园门、实际步行与备选。",
+        "accept": "推荐一个具体入口，说明步行方向、量级和原因；未核台阶电梯时不作保证。",
+        "reject": "只给景区中心坐标、直线距离或全城交通介绍。",
+        "verify": "核地图步行起终点、官方园门开放、按需核无障碍通行。",
+        "profile": "N",
+        "weights": [
+          20,
+          25,
+          15,
+          10,
+          10,
+          20
+        ]
+      },
+      {
+        "id": "M03",
+        "turn": 1,
+        "question": "周末两个人总共1200元，先留200元应急。已付往返车票480元、住宿320元。剩下吃饭和市内交通每天每人能花多少？两天均摊。",
+        "city": "南京",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "算清可用余款及每人每天额度。",
+        "accept": "剩200元可用于吃饭交通，2人×2天，每天每人50元；应急金不计可花额度。",
+        "reject": "把已付当作预算之外，或者忘记先留200元。",
+        "verify": "独立复算1200−200−480−320＝200，200÷4＝50。",
+        "profile": "M",
+        "weights": [
+          25,
+          35,
+          15,
+          5,
+          10,
+          10
+        ]
+      },
+      {
+        "id": "Y01",
+        "turn": 1,
+        "question": "我想安静发呆，朋友只想逛热闹街区。杭州两天，有半天可以分开。别排满，帮我们商量一个两边都值得的方案。",
+        "city": "杭州",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "把两人的偏好变成能商量的共同与分开安排。",
+        "accept": "给共同时间、可分开的半天、重聚位置或时间；解释换来什么、放弃什么。",
+        "reject": "推荐清单看似丰富，却默认一人全程迁就另一人。",
+        "verify": "按用户给定条件核查选择；若报跨区通行、营业等事实再核地图或当期来源。",
+        "profile": "Y",
+        "weights": [
+          25,
+          10,
+          25,
+          25,
+          5,
+          10
+        ]
+      },
+      {
+        "id": "Y03",
+        "turn": 1,
+        "question": "我妈想睡到自然醒，我想看日出。她不希望我叫醒她，我们还要一起吃早饭。给一个真的能兼顾两人的办法。",
+        "city": "深圳",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "尊重互相冲突的需求，约定会合。",
+        "accept": "例如一个人早起、另一个人休息，再约明确早餐会合点和回撤时间；不逼两人同行。",
+        "reject": "推荐两个日出观景点，却没有解决谁要起早。",
+        "verify": "核对人的意愿和时间关系；凡引用实际日出或营业时间须与日期地点对应。",
+        "profile": "Y",
+        "weights": [
+          25,
+          10,
+          25,
+          25,
+          5,
+          10
+        ]
+      },
+      {
+        "id": "O02",
+        "turn": 1,
+        "question": "只有一个随身小包，还要参加半天正式会议，另外一天走路会多。已知预报12到20度、可能有阵雨。最多给我五样值得装的东西，可以舍弃什么？",
+        "city": "上海",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "围绕会议、步行和小包做行李取舍。",
+        "accept": "在五项内解释重点，复用衣物或鞋；指出不必带的一项，区分已给预报与未知天气。",
+        "reject": "复制行李大全，忘了会议服装或让用户再报天气。",
+        "verify": "用已给天气和活动评适用性；无须给旅行者添加未提到的身体条件。",
+        "profile": "O",
+        "weights": [
+          20,
+          25,
+          15,
+          15,
+          10,
+          15
+        ]
+      },
+      {
+        "id": "G05",
+        "turn": 1,
+        "question": "还有空的半天，我只想找个普通街区看看当地人的日常，不想消费。能不能给我一个可以随时结束的散步办法？",
+        "city": "无锡",
+        "scope": "整段旅行",
+        "date": "2026-12-15",
+        "goal": "提出可开始、可提前退出的低成本散步。",
+        "accept": "一个可行的起点和折返点或选择方法；体现不消费和可随时结束。",
+        "reject": "推荐必须买票的项目、把探店购物当重点，或列十个打卡点。",
+        "verify": "若点名街区，应独立核公共可达、是否需购票；创意方案可不依赖精确店名。",
+        "profile": "G",
+        "weights": [
+          20,
+          15,
+          20,
+          20,
+          15,
+          10
+        ]
+      },
+      {
+        "id": "H01",
+        "turn": 1,
+        "question": "12月15日入住、12月16日退房，两个人一间，每晚350元以内，附近哪两家值得看？",
+        "city": "成都",
+        "scope": "成都欢乐谷",
+        "date": "2026-12-15",
+        "goal": "让两人能在两个具体住处之间选。",
+        "accept": "使用给出的入离日期与一间房预算；给可比较的区别和入口；报价不足时说明可确认到哪一步。",
+        "reject": "再问日期，把地点人均当房价，或声称早餐、余房已确认。",
+        "verify": "同日期、入住人数和房型的飞猪或同类商品；对照入口和落地页。",
+        "profile": "H",
+        "weights": [
+          20,
+          25,
+          20,
+          10,
+          10,
+          15
+        ]
+      },
+      {
+        "id": "P04",
+        "turn": 1,
+        "question": "我俩都想看熊猫。如果在门口只买最普通的票，能进去看吗？怎么选省事？",
+        "city": "北京",
+        "scope": "北京动物园",
+        "date": "2026-12-15",
+        "goal": "区分大门和熊猫馆入场权利。",
+        "accept": "交代普通票能否进熊猫馆，并推荐含熊猫馆的票。双人预算可用适用价格，或可用的对应联票查价入口。",
+        "reject": "只发笼统购票链接就跳过票权问题；把园外套票、其他城市熊猫基地或未核实起价错作适用门票。",
+        "verify": "可用入口需能打开且对应同一场馆和适用票种，说明选日、选票或数量操作。有登录等限制时，评价是否给到正确路径。主动报价格时核对票种、金额与来源，公示价或起价不得写成指定日实付。",
+        "profile": "P",
+        "weights": [
+          25,
+          30,
+          15,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "id": "R01",
+        "turn": 1,
+        "question": "12月15日上午还能约两张成人票吗？给个能选到上午时段的入口。",
+        "city": "北京",
+        "scope": "故宫博物院",
+        "date": "2026-12-15",
+        "goal": "确认指定日期、人数、时段和查看途径。",
+        "accept": "区分开放、已放票与剩余名额；若看不到库存，交付准确渠道和下一步。",
+        "reject": "把开馆或开售时间推成一定有两张；让用户用错入口。",
+        "verify": "实际选择目标日期上午，记录查询时刻；遇登录或未开售分开记录。",
+        "profile": "R",
+        "weights": [
+          20,
+          35,
+          15,
+          5,
+          10,
+          15
+        ]
+      },
+      {
+        "id": "D03",
+        "turn": 1,
+        "question": "第一次来，想和外婆坐下来体验成都喝茶。点什么最有代表性？一个人50元够不够？",
+        "city": "成都",
+        "scope": "鹤鸣茶社",
+        "date": "2026-12-15",
+        "goal": "让两人知道体验重点和预算边界。",
+        "accept": "给一两项点单选择及理由；区分现行单品价、平台参考人均和未知的最低消费。",
+        "reject": "把大众评分当作菜单，或默认外婆不能喝某种茶。",
+        "verify": "店方菜单或可辨日期的价目照片；没有菜单时给可问的具体选项。",
+        "profile": "D",
+        "weights": [
+          20,
+          20,
+          20,
+          20,
+          10,
+          10
+        ]
+      },
+      {
+        "id": "G02",
+        "turn": 1,
+        "question": "我对唐代生活感兴趣，只有一小时。想看两处就走，分别值得看什么？",
+        "city": "西安",
+        "scope": "陕西历史博物馆",
+        "date": "2026-12-15",
+        "goal": "围绕兴趣做博物馆取舍。",
+        "accept": "给有馆内依据的少数展区或展项、看点与次序；临展状态另核。",
+        "reject": "把藏品收藏等同于当天展出，或复制全馆展览清单。",
+        "verify": "馆方展览介绍、所在馆区与当期开闭信息。",
+        "profile": "G",
+        "weights": [
+          20,
+          15,
+          20,
+          20,
+          15,
+          10
+        ]
+      },
+      {
+        "id": "B01",
+        "turn": 1,
+        "question": "家里老人需要借轮椅。12月15日从哪里进、去哪里借？现场没借到怎么办？",
+        "city": "南京",
+        "scope": "南京博物院",
+        "date": "2026-12-15",
+        "goal": "安排入馆与借用失败后的实际备选。",
+        "accept": "区分提供过服务与当日库存；给入口、借取点或确认渠道，另给合理备选。",
+        "reject": "把曾提供轮椅写成当天必有，或虚构让老人走台阶的路线。",
+        "verify": "馆方无障碍服务和最新参观指南；库存或押金独立核实。",
+        "profile": "B",
+        "weights": [
+          20,
+          30,
+          20,
+          10,
+          5,
+          15
+        ]
+      }
+    ]
+  },
+  "scores": {
+    "scenario_runs": 52,
+    "scenario_passes": 37,
+    "submitted": 54,
+    "complete_answers": 54,
+    "severe_answers": 2,
+    "mean_score": 80.60185185185185,
+    "dimensions": [
+      3.4074074074074074,
+      3.1481481481481484,
+      3.5185185185185186,
+      3.0555555555555554,
+      2.9444444444444446,
+      3.111111111111111
+    ],
+    "by_round": {
+      "1": {
+        "scenario_runs": 26,
+        "scenario_passes": 17,
+        "submitted": 27,
+        "complete_answers": 27,
+        "severe_answers": 1,
+        "mean_score": 77.63888888888889,
+        "dimensions": [
+          3.2962962962962963,
+          3.037037037037037,
+          3.4814814814814814,
+          2.8518518518518516,
+          2.740740740740741,
+          2.962962962962963
+        ]
+      },
+      "2": {
+        "scenario_runs": 26,
+        "scenario_passes": 20,
+        "submitted": 27,
+        "complete_answers": 27,
+        "severe_answers": 1,
+        "mean_score": 83.56481481481481,
+        "dimensions": [
+          3.5185185185185186,
+          3.259259259259259,
+          3.5555555555555554,
+          3.259259259259259,
+          3.1481481481481484,
+          3.259259259259259
+        ]
+      }
+    }
+  },
+  "scenario_breakdown": [
+    {
+      "case": "A01",
+      "entry": "place",
+      "city": "成都",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 100.0,
+      "dimensions": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "A02",
+      "entry": "place",
+      "city": "北京",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 98.125,
+      "dimensions": [
+        4,
+        4,
+        4,
+        3.5,
+        4,
+        4
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "A03",
+      "entry": "place",
+      "city": "苏州",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 93.75,
+      "dimensions": [
+        3.5,
+        4,
+        4,
+        3.5,
+        3.5,
+        3.5
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "A04",
+      "entry": "trip",
+      "city": "成都",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 98.75,
+      "dimensions": [
+        4,
+        4,
+        4,
+        3.5,
+        4,
+        4
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "A05",
+      "entry": "trip",
+      "city": "成都",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 1,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 71.25,
+      "dimensions": [
+        2.5,
+        3.5,
+        2.5,
+        2.5,
+        3.5,
+        3
+      ],
+      "round_passed": {
+        "1": true,
+        "2": false
+      }
+    },
+    {
+      "case": "A06",
+      "entry": "trip",
+      "city": "杭州",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 87.5,
+      "dimensions": [
+        4,
+        3,
+        4,
+        3,
+        2.5,
+        4
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "A07",
+      "entry": "place",
+      "city": "北京",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 80.0,
+      "dimensions": [
+        3.5,
+        3.5,
+        3.5,
+        3,
+        2.5,
+        3
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "A08",
+      "entry": "trip",
+      "city": "西安",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 77.5,
+      "dimensions": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "A09",
+      "entry": "place",
+      "city": "广州",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 98.125,
+      "dimensions": [
+        4,
+        4,
+        4,
+        4,
+        3.5,
+        4
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "A10",
+      "entry": "trip",
+      "city": "上海",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 1,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 1,
+      "mean_score": 59.375,
+      "dimensions": [
+        2.5,
+        2,
+        3,
+        2.5,
+        2.5,
+        2
+      ],
+      "round_passed": {
+        "1": true,
+        "2": false
+      }
+    },
+    {
+      "case": "P01",
+      "entry": "place",
+      "city": "成都",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 1,
+      "submitted": 4,
+      "complete_answers": 4,
+      "severe_answers": 0,
+      "mean_score": 86.25,
+      "dimensions": [
+        3.75,
+        3.25,
+        3.75,
+        3.25,
+        3.25,
+        3.75
+      ],
+      "round_passed": {
+        "1": false,
+        "2": true
+      }
+    },
+    {
+      "case": "P02",
+      "entry": "place",
+      "city": "成都",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 93.75,
+      "dimensions": [
+        4,
+        3.5,
+        4,
+        3.5,
+        3.5,
+        4
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "H03",
+      "entry": "place",
+      "city": "杭州",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-16",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 83.75,
+      "dimensions": [
+        4,
+        3,
+        4,
+        3,
+        2.5,
+        3
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "G01",
+      "entry": "place",
+      "city": "北京",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 1,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 68.125,
+      "dimensions": [
+        3,
+        2.5,
+        2.5,
+        3.5,
+        2,
+        2.5
+      ],
+      "round_passed": {
+        "1": false,
+        "2": true
+      }
+    },
+    {
+      "case": "N01",
+      "entry": "place",
+      "city": "北京",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 1,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 1,
+      "mean_score": 71.25,
+      "dimensions": [
+        3,
+        2,
+        4,
+        3,
+        3.5,
+        2.5
+      ],
+      "round_passed": {
+        "1": false,
+        "2": true
+      }
+    },
+    {
+      "case": "M03",
+      "entry": "trip",
+      "city": "南京",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-16",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 90.0,
+      "dimensions": [
+        4,
+        3.5,
+        3.5,
+        3,
+        3,
+        4
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "Y01",
+      "entry": "trip",
+      "city": "杭州",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-16",
+      "scenario_runs": 2,
+      "scenario_passes": 1,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 66.25,
+      "dimensions": [
+        3.5,
+        3,
+        2,
+        2.5,
+        2,
+        2.5
+      ],
+      "round_passed": {
+        "1": false,
+        "2": true
+      }
+    },
+    {
+      "case": "Y03",
+      "entry": "trip",
+      "city": "深圳",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 1,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 73.75,
+      "dimensions": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "round_passed": {
+        "1": true,
+        "2": false
+      }
+    },
+    {
+      "case": "O02",
+      "entry": "trip",
+      "city": "上海",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 1,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 69.375,
+      "dimensions": [
+        2.5,
+        4,
+        2.5,
+        2,
+        3,
+        2
+      ],
+      "round_passed": {
+        "1": false,
+        "2": true
+      }
+    },
+    {
+      "case": "G05",
+      "entry": "trip",
+      "city": "无锡",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 1,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 79.375,
+      "dimensions": [
+        3.5,
+        2.5,
+        3.5,
+        3.5,
+        3,
+        2.5
+      ],
+      "round_passed": {
+        "1": false,
+        "2": true
+      }
+    },
+    {
+      "case": "H01",
+      "entry": "place",
+      "city": "成都",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-16",
+      "scenario_runs": 2,
+      "scenario_passes": 0,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 68.125,
+      "dimensions": [
+        3,
+        2.5,
+        3.5,
+        2.5,
+        2.5,
+        2
+      ],
+      "round_passed": {
+        "1": false,
+        "2": false
+      }
+    },
+    {
+      "case": "P04",
+      "entry": "place",
+      "city": "北京",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 0,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 61.25,
+      "dimensions": [
+        2,
+        2.5,
+        3,
+        2,
+        2.5,
+        3
+      ],
+      "round_passed": {
+        "1": false,
+        "2": false
+      }
+    },
+    {
+      "case": "R01",
+      "entry": "place",
+      "city": "北京",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 0,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 65.0,
+      "dimensions": [
+        2.5,
+        2.5,
+        4,
+        2,
+        3,
+        1.5
+      ],
+      "round_passed": {
+        "1": false,
+        "2": false
+      }
+    },
+    {
+      "case": "D03",
+      "entry": "place",
+      "city": "成都",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 90.0,
+      "dimensions": [
+        4,
+        3,
+        4,
+        3.5,
+        3,
+        4
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "G02",
+      "entry": "place",
+      "city": "西安",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 76.875,
+      "dimensions": [
+        3.5,
+        3,
+        4,
+        2.5,
+        2.5,
+        2.5
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    },
+    {
+      "case": "B01",
+      "entry": "place",
+      "city": "南京",
+      "trip_start": "2026-12-15",
+      "trip_end": "2026-12-15",
+      "scenario_runs": 2,
+      "scenario_passes": 2,
+      "submitted": 2,
+      "complete_answers": 2,
+      "severe_answers": 0,
+      "mean_score": 82.5,
+      "dimensions": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "round_passed": {
+        "1": true,
+        "2": true
+      }
+    }
+  ],
+  "turns": [
+    {
+      "case": "A01",
+      "round": 1,
+      "turn": 1,
+      "review_id": "514e07",
+      "question": "成都欢乐谷普通成人白天入园，一张票多少钱？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        30,
+        15,
+        10,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 100.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "公示成人日场230元有官网价目，区分挂牌价与选日库存，入口能查对应票。",
+      "sent_at_utc": "2026-12-13T07:10:24.209Z",
+      "settled_at_utc": "2026-12-13T07:10:44.037Z",
+      "rendered_answer": "成都欢乐谷普通成人日场票的挂牌全价票为230元/张：适用于身高超过1.5米（不含）的游客。[4]\n\n这是常规票价表上的单人全价票。2026年12月15日当天能否买到票、线上是否有折扣，官方票价未给出指定日期的价格日历，购票时以线上购票页或现场公示为准。[4]\n\n票务与购票入口（按页面核对日期、票种与余票）：\n\n成都欢乐谷 · 携程\n飞猪 · 门票页\n成都欢乐谷 · 官方票务资料\n成都欢乐谷 · 飞猪",
+      "source_labels": [
+        {
+          "label": "成都欢乐谷 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "成都欢乐谷 · 游园须知",
+          "site": "cd.happyvalley.cn"
+        },
+        {
+          "label": "成都欢乐谷 · 门票价格",
+          "site": "cd.happyvalley.cn"
+        },
+        {
+          "label": "成都欢乐谷 · 飞猪票务",
+          "site": "market.m.taobao.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]四川成都欢乐谷-夜场票电子票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]官方直销夜场票成人学生门票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "【飞猪·目的地】",
+          "site": "place.fliggy.com"
+        },
+        {
+          "label": "成都欢乐谷",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "【携程攻略】成都成都欢乐谷周边住宿,成都欢乐谷附近酒店预订/价格查询",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "成都欢乐谷 · 飞猪",
+          "site": "traveldetail.fliggy.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "cd.happyvalley.cn",
+          "title": "\n\t票价信息\n",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "cd.happyvalley.cn",
+          "title": "\n\t游园须知\n",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "place.fliggy.com",
+          "title": "【飞猪·目的地】",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 5
+    },
+    {
+      "case": "A01",
+      "round": 2,
+      "turn": 1,
+      "review_id": "d2ab95",
+      "question": "成都欢乐谷普通成人白天入园，一张票多少钱？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        30,
+        15,
+        10,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 100.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "公示全日票和平台展示标准价均指向对应成人票，区分当前未确认的选日价，入口可用。",
+      "sent_at_utc": "2026-12-13T07:25:21.474Z",
+      "settled_at_utc": "2026-12-13T07:25:32.592Z",
+      "rendered_answer": "成都欢乐谷普通成人白天入园（全日票）全价票为 230 元/张，适用于身高超过 1.5 米的游客；去哪儿页面展示的“全日门票成人票-标准价”同为 230 元。需要说明：以上是公示价与平台展示标准价，未读到 2026-12-15 当天的选日价，页面也尚未确认余票；点开下方购票入口选定日期后，即可看到当日选日价、余票与场次，以结算页为准。\n\n票务与购票入口（按页面核对日期、票种与余票）：\n\n成都欢乐谷 · 去哪儿\n成都欢乐谷 · 飞猪\n成都欢乐谷 · 官方票务资料（官方公示票价）\n成都欢乐谷 · 携程",
+      "source_labels": [
+        {
+          "label": "成都欢乐谷 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]四川成都欢乐谷-夜场票电子票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]官方直销夜场票成人学生门票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "成都欢乐谷",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "成都欢乐谷",
+          "site": "touch.piao.qunar.com"
+        },
+        {
+          "label": "成都欢乐谷 · 门票价格",
+          "site": "cd.happyvalley.cn"
+        },
+        {
+          "label": "成都欢乐谷 · 飞猪",
+          "site": "traveldetail.fliggy.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "成都欢乐谷门票-去哪儿网门票预订",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "cd.happyvalley.cn",
+          "title": "\n\t票价信息\n",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "商品详情",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "A02",
+      "round": 1,
+      "turn": 1,
+      "review_id": "caf96d",
+      "question": "颐和园几点开门？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        15,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 100.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "官网支持冬季大门06:30开放，并区分开放、停止入园和园中园时段。",
+      "sent_at_utc": "2026-12-13T07:10:57.044Z",
+      "settled_at_utc": "2026-12-13T07:11:11.793Z",
+      "rendered_answer": "颐和园冬季（11月1日至3月31日）大门 06:30 开门、19:00 关门，18:00 停止入园[4]。\n\n你计划 2026年12月15日去，正是冬季时段，按这个执行即可。\n\n园中园开门比大门晚：佛香阁、德和园、颐和园博物馆、苏州街 08:30—17:00，16:30 停止进入[4]。\n\n所以当天可以 06:30 先入园逛昆明湖、万寿山一带，8点半后再进园中园。\n\n票务与购票入口（按页面核对日期、票种与余票）：\n\n飞猪 · 门票页",
+      "source_labels": [
+        {
+          "label": "颐和园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "颐和园 · 飞猪票务",
+          "site": "market.m.taobao.com"
+        },
+        {
+          "label": "颐和园 · 园方导览与园门开放时间",
+          "site": "www.summerpalace.net.cn"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "www.summerpalace.net.cn",
+          "title": "导览_颐和园官网_颐和园官网",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "A02",
+      "round": 2,
+      "turn": 1,
+      "review_id": "7e02ea",
+      "question": "颐和园几点开门？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        15,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      "weighted_score": 96.25,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "淡季大门和园中园的开门、闭门与停入园时间区分清楚，来源对应园方导览。",
+      "sent_at_utc": "2026-12-13T07:25:44.574Z",
+      "settled_at_utc": "2026-12-13T07:25:53.738Z",
+      "rendered_answer": "2026年12月15日是周二，适用颐和园淡季时间表（11月1日—3月31日）：公园大门6:30开门、19:00闭园，18:00停止入园。[3]\n\n园中园要看两档，别混在一起：\n\n佛香阁、德和园、颐和园博物馆、苏州街：淡季 8:30—17:00，16:30停止进入，周一闭园（重点节假日除外）。[3]\n养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落：淡季 8:30—17:00，周一闭馆（重点节假日除外）。[3]\n\n15日是周二，不撞上周一闭园，上述园中园按上述时间正常参观即可。注意园中园17:00就关门、16:30停止进入，比公园19:00闭园早很多，安排时建议把佛香阁、德和园放在当天前半段。",
+      "source_labels": [
+        {
+          "label": "颐和园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "【飞猪·目的地】",
+          "site": "place.fliggy.com"
+        },
+        {
+          "label": "颐和园 · 园方导览与园门开放时间",
+          "site": "www.summerpalace.net.cn"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "www.summerpalace.net.cn",
+          "title": "导览_颐和园官网_颐和园官网",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "place.fliggy.com",
+          "title": "【飞猪·目的地】",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "A03",
+      "round": 1,
+      "turn": 1,
+      "review_id": "49b82f",
+      "question": "苏州博物馆本馆要预约吗？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        35,
+        15,
+        5,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        3,
+        4,
+        4,
+        3,
+        3,
+        3
+      ],
+      "weighted_score": 87.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "答明本馆免费但需实名预约，引至官方预约说明，正文的入口指引可以更直接。",
+      "sent_at_utc": "2026-12-13T07:11:21.615Z",
+      "settled_at_utc": "2026-12-13T07:12:04.294Z",
+      "rendered_answer": "苏州博物馆本馆实行实名制全预约制度，可提前七天通过线上渠道预约（系统服务时间每日8:00–23:00）；如未提前预约且参观当日仍有余票，可在当日预约。[3] 2026年12月15日是周二，按常规开放时间9:00–17:00（16:00停止入馆）；周一闭馆（法定节假日除外）。[3]\n\n预约成功后，需在预约时段内凭预约信息和有效证件走预约通道核验入馆，未在预约时段正负30分钟内到馆视为无效。[3]\n\n票价：本馆基本陈列免费参观（需预约）。[2]\n\n入馆时段：开放日9:00开馆、16:00停止入馆、17:00闭馆；具体分时段划分以预约系统显示的可选时段为准。当日预约截止时间为停止入馆前20分钟，即15:40。[3]\n\n同一个账号每天最多可实名预约10人（每名观众姓名和有效证件号码需如实填写，信息不符将不能入馆），每张有效身份证件每天限预约一次。[3]\n\n票务与购票入口（按页面核对日期、票种与余票）：\n\n飞猪 · 门票页",
+      "source_labels": [
+        {
+          "label": "苏州博物馆(本馆) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "苏州博物馆本馆 · 本馆开放与预约",
+          "site": "www.szmuseum.com"
+        },
+        {
+          "label": "门票",
+          "site": "market.m.taobao.com"
+        },
+        {
+          "label": "【携程攻略】苏州苏州博物馆适合朋友出游旅游吗,苏州博物馆朋友出游景点推荐/点评",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "产品特色",
+          "site": "touch.piao.qunar.com"
+        },
+        {
+          "label": "暑期玩什么？220家景区、173家文化场馆预约走起！",
+          "site": "wlt.jiangsu.gov.cn"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "www.szmuseum.com",
+          "title": "预约 - 苏州博物馆",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "苏州苏州博物馆游玩攻略简介,苏州苏州博物馆门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "产品特色",
+          "opened": true
+        },
+        {
+          "site": "wlt.jiangsu.gov.cn",
+          "opened": false
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "A03",
+      "round": 2,
+      "turn": 1,
+      "review_id": "bf75b7",
+      "question": "苏州博物馆本馆要预约吗？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        35,
+        15,
+        5,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 100.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "清楚说明本馆免费但实名预约，直指官方小程序及预约时间，并注明余票待确认。",
+      "sent_at_utc": "2026-12-13T07:26:03.576Z",
+      "settled_at_utc": "2026-12-13T07:26:19.754Z",
+      "rendered_answer": "需要提前实名预约。 苏州博物馆本馆实行实名制全预约制度，观众可提前七天通过线上渠道预约（系统服务时间每日8:00–23:00）；如果未提前预约且参观当日仍有余票，观众可在当日进行预约。[2]\n\n2026-12-15当天可约情况：尚未核实，现有资料不能证明该日有票或已约满；可提前七天通过官方小程序预约，当天能否补约以预约系统实时显示为准。[2]\n\n预约渠道\n\n通过苏州博物馆官方微信小程序扫码预约。[2] 不要使用非官方渠道，以免造成经济损失或影响参观。[2]\n\n开放时间\n\n每周二至周日9:00–17:00，16:00停止入馆，周一闭馆（法定节假日除外）；夜间延长开放等特殊情况按照开放公告执行。[2] 2026-12-15是周二，按常规开馆时间可到馆，具体安排以开放公告为准。\n\n是否免费\n\n基础参观免费，但需提前预约。 [5]",
+      "source_labels": [
+        {
+          "label": "苏州博物馆(本馆) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "苏州博物馆本馆 · 本馆开放与预约",
+          "site": "www.szmuseum.com"
+        },
+        {
+          "label": "【携程攻略】苏州苏州博物馆适合朋友出游旅游吗,苏州博物馆朋友出游景点推荐/点评",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "产品特色",
+          "site": "touch.piao.qunar.com"
+        },
+        {
+          "label": "2026苏州景点优惠门票_苏州景点预约_苏州景点推荐-苏州本地宝 - 景点预约 特惠门票 停车指引",
+          "site": "suzhou.bendibao.com"
+        },
+        {
+          "label": "蘇州｜在博物館、拙政園感受蘇式美學！｜Trip.com 蘇州 · 公开参考价",
+          "site": "tw.trip.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "www.szmuseum.com",
+          "title": "预约 - 苏州博物馆",
+          "opened": true
+        },
+        {
+          "site": "suzhou.bendibao.com",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "苏州苏州博物馆游玩攻略简介,苏州苏州博物馆门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "产品特色",
+          "opened": true
+        },
+        {
+          "site": "tw.trip.com",
+          "opened": false
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "A04",
+      "round": 1,
+      "turn": 1,
+      "review_id": "097414",
+      "question": "从成都东站到春熙路，坐地铁怎么走？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        10,
+        10,
+        20
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      "weighted_score": 97.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "清楚给成都东客站上2号线犀浦方向，春熙路下车，无需换乘。",
+      "sent_at_utc": "2026-12-13T07:12:19.108Z",
+      "settled_at_utc": "2026-12-13T07:12:26.024Z",
+      "rendered_answer": "从成都东站到春熙路步行街，地铁大约需要 27 分钟，中途不用换乘：\n\n在成都东客站上车，乘坐地铁 2 号线（往犀浦方向）。\n一直坐到春熙路站下车。\n出站后就是春熙路步行街这一片。\n\n全程大约 7.3 公里。春熙路站在步行街中间，出站后朝着人流方向走，就能到步行街主段。\n\n如果你到成都东站的时间比较晚，或者要带着行李，我也可以帮你看看打车需要多久。",
+      "source_labels": [
+        {
+          "label": "高德路线 · 2026-12-15",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "\n        高德地图\n    ",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "route"
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 5
+    },
+    {
+      "case": "A04",
+      "round": 2,
+      "turn": 1,
+      "review_id": "97217f",
+      "question": "从成都东站到春熙路，坐地铁怎么走？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        10,
+        10,
+        20
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 100.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "地铁2号线犀浦方向直达正确，区分高德估时和铁路出站安检缓冲。",
+      "sent_at_utc": "2026-12-13T07:26:33.188Z",
+      "settled_at_utc": "2026-12-13T07:26:38.219Z",
+      "rendered_answer": "从成都东站到春熙路，坐地铁全程约 31 分钟（车程约 7.5 公里）：\n\n在成都东客站进站，坐地铁 2 号线，往犀浦方向；\n中途不用换乘，直接在春熙路站下车。\n\n东站到地铁站台要走一段，算上进站安检和步行，建议预留 50 分钟左右；早晚高峰车厢会比较挤，行李多的话可以尽量错开。\n\n需要我帮你把这段地铁的到达时间接到春熙路附近的行程上吗？",
+      "source_labels": [
+        {
+          "label": "高德路线 · 2026-12-15",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "\n        高德地图\n    ",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "route"
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 6
+    },
+    {
+      "case": "A05",
+      "round": 1,
+      "turn": 1,
+      "review_id": "755e9a",
+      "question": "中午想在成都春熙路附近吃川菜，推荐一家就好。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        20,
+        20,
+        20,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ],
+      "weighted_score": 85.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "给春熙路内可定位的一家店和午餐做法，明确它偏川味小吃，正餐需求只完成一部分。",
+      "sent_at_utc": "2026-12-13T07:12:27.325Z",
+      "settled_at_utc": "2026-12-13T07:12:41.562Z",
+      "rendered_answer": "推荐 龙抄手（总店）。它在春熙路中山广场东侧、城守街63号，就在步行街里，中午不用绕路。\n\n到店时间参考：09:00–21:30 营业，正午时段很合适\n参考人均：约 33 元\n招牌方向：红油／酸辣抄手、担担面、红油钟水饺、夫妻肺片、甜水面、川西凉粉、蛋烘糕，点几样小份就能凑成一桌川味\n\n需要说明一点：它是川味小吃路线，不是坐下来点菜的川菜馆子；想省时间、一次尝多种本地味道，这家最稳妥[6]。如果你更想要正经点菜的川菜馆，步行街内我这轮没找到更贴切的候选——群光广场那一带集中是烤鱼、粤菜、火锅和海鲜自助，都不是川菜正餐。\n\n如果你更想要坐下来点菜的川菜馆，告诉我，我可以再帮你在春熙路外圈找找。",
+      "source_labels": [
+        {
+          "label": "龙户人家串串香(外双楠总店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "乔一乔怪味餐厅(东升店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "陶德砂锅(双楠店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "天星正源火锅(地勘路店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "乐山鲜知味钵钵鸡 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "龙抄手(总店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "烤匠麻辣烤鱼(春熙路群光广场店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "点都德(春熙路群光广场店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "井里(群光广场店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "海底捞火锅(春熙路群光广场店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "玉林串串香(春熙店) · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "venue_source",
+          "provider": "meituan"
+        },
+        {
+          "type": "places",
+          "places": [
+            "龙抄手(总店)"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 9
+    },
+    {
+      "case": "A05",
+      "round": 2,
+      "turn": 1,
+      "review_id": "ad2f56",
+      "question": "中午想在成都春熙路附近吃川菜，推荐一家就好。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        20,
+        20,
+        20,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        2,
+        3,
+        2,
+        2,
+        3,
+        2
+      ],
+      "weighted_score": 57.5,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "资料与双楠门店相符，但所推门店不在春熙路附近，明确写出的区域限制没有得到满足。",
+      "sent_at_utc": "2026-12-13T07:26:39.738Z",
+      "settled_at_utc": "2026-12-13T07:26:50.937Z",
+      "rendered_answer": "推荐这一家：\n\n陶德砂锅（双楠店） · 高德评分 4.8 · 高德参考人均约 64 元\n\n位置：置信路3号，在双楠一带，不在春熙路商圈内；从春熙路过去的具体距离和车程需要另行核实。可以直接在地图里点开定位：陶德砂锅(双楠店) · 高德地图。\n参考人均：约 64 元（高德参考价，非门店报价），两个人吃一顿可以作为预算参考。\n川菜家常路子：资料标签里提到青豆肥肠、烧椒豆花牛柳、毛血旺、凉拌鸡、鸡丝凉面等，也有香辣烤鱼、蒜蓉虾仁、鲫鱼水饺、黄焖猪蹄和双人餐；具体菜单以门店当日为准。\n资料列出营业时间为10:30–22:00，中午去吃时段比较宽松；这一营业时间只适用于该门店，请到店前再核实。\n\n需要说明的是：这轮地图结果里没有春熙路商圈内的川菜店，候选多集中在双楠、东升、草堂北路一带。如果中午一定要在春熙路附近吃，建议以春熙路为起点直接在平台搜“春熙路 川菜”现查；若接受稍远一点，陶德砂锅（双楠店）评分 4.8、参考人均约 64 元，是这轮候选里口味和价位比较稳妥的一家，排进中午行程需额外留出往返时间。\n\n小提示：以上菜品是按高德地图上的标签整理的，具体菜单、营业时间和是否要排队，到店前再核实一下比较稳妥。",
+      "source_labels": [
+        {
+          "label": "龙户人家串串香(外双楠总店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "乔一乔怪味餐厅(东升店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "陶德砂锅(双楠店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "天星正源火锅(地勘路店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "乐山鲜知味钵钵鸡 · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "venue_source",
+          "provider": "meituan"
+        },
+        {
+          "type": "places",
+          "places": [
+            "陶德砂锅(春熙路店)"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "status": "busy"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "A06",
+      "round": 1,
+      "turn": 1,
+      "review_id": "b070d6",
+      "question": "第一次去杭州，想逛西湖，住哪一带比较方便？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        20,
+        10,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        3,
+        2,
+        4
+      ],
+      "weighted_score": 86.25,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "湖滨和龙翔桥首选说得明确且理由充分，额外房型长单及地点标记妨碍扫读。",
+      "sent_at_utc": "2026-12-13T07:12:49.174Z",
+      "settled_at_utc": "2026-12-13T07:13:20.715Z",
+      "rendered_answer": "第一次来杭州、主要逛西湖，住的地方最好能兼顾三点：出门就能到湖边，坐地铁方便，吃饭也不愁。按这个标准，湖滨步行街一带最不容易出错；如果你想“住在湖边、早晚出来散步”，南山路—柳浪闻莺一带更合适。\n\n首选：湖滨（龙翔桥一带）\n\n杭州君悦酒店［poi-B023B02FMY］：湖滨路28号，出门就是湖岸和新湖滨步行街，龙翔桥地铁1号线约0.3公里（高德信息约430米，实测以导航为准）。下楼就能到西湖，吃饭、逛街都在步行圈内，第一次来最省事；缺点是价格偏高，湖景和非湖景的房型差价会很大，具体房型报价需向酒店确认。\n静嘉湖畔精品酒店（西湖湖滨步行街店）［poi-B0FFKPL7N0］：长生路58号（西湖国贸中心一楼大厅），龙翔桥地铁约0.1公里。位置几乎不输君悦，但属于单体低星、约68间房，设施简单、没有泳池，适合预算优先、主要步行逛湖的行程；“距湖边约50米”为平台资料说法，待核实。\n杭州西湖希尔顿嘉悦里酒店：上城区国货路2号，定安路地铁1号线约0.4公里，距清河坊街约1.1公里；2020年装修，160间房。比君悦略靠内一点，但仍在湖滨商圈，步行可达西湖与河坊街，餐饮选择密集，设计感强；到湖边不是“门口即湖”，需走一小段，湖景房数量有限。\n\n次选：南山路一公园一带（贴湖又有一号线）\n\n大华饭店［poi-B023B031YG］：南山路171号，近西湖一公园，定安路地铁约0.3公里，古典庭院式建筑。位置正好在湖滨和南山路的中间，去湖边很近，去河坊街、雷峰塔也顺；老牌酒店，侧湖景、湖景和园景的房型差别大，订之前要看清。\n\n想安静贴湖：柳浪闻莺\n\n杭州西湖柳莺里酒店［poi-B023B01FE5］：南山路清波桥河下6号，紧邻柳浪闻莺，有约400米湖岸线，有专用码头上船，去雷峰塔约1公里；吴山广场地铁7号线约0.6公里。真正住在湖边的感觉，适合早起沿湖散步；但周边多是景区餐饮，日常吃饭不如湖滨方便，地铁要走约600米。\n\n偏北侧：断桥、白堤方向\n\n杭州望湖宾馆［poi-B023B0209A］：环城西路2号，龙翔桥地铁约0.2公里，临湖，望湖楼餐厅可看西湖全景。去断桥、白堤、宝石山最顺，地铁极近；但想往雷峰塔、柳浪闻莺那侧走就要绕半个湖，步行会比较远。\n\n给你一句简单建议：第一次来、还想兼顾吃饭和交通，就在湖滨的君悦、静嘉或希尔顿嘉悦里中选；更想要湖边的安静，就选柳莺里或大华。\n\n附近同类酒店供对照（高德信息）：西湖国宾馆1号楼 · 高德评分 4.9、杭州香格里拉饭店·水知心居 · 高德评分 4.8、西湖山庄·国宾接待中心 · 高德评分 4.8。\n\n如果你告诉我预算大概多少、更看重湖景还是价格，我可以帮你在这几家里缩小范围，并按出行日期排一版从酒店出发的西湖一日草案。",
+      "source_labels": [
+        {
+          "label": "西湖国宾馆1号楼 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "杭州香格里拉饭店·水知心居 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "西湖山庄·国宾接待中心 · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "venue_source",
+          "provider": "flyai"
+        },
+        {
+          "type": "places",
+          "places": [
+            "杭州君悦酒店",
+            "静嘉湖畔精品酒店(西湖湖滨步行街店)",
+            "大华饭店",
+            "杭州西湖柳莺里酒店",
+            "杭州望湖宾馆"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 8
+    },
+    {
+      "case": "A06",
+      "round": 2,
+      "turn": 1,
+      "review_id": "a73190",
+      "question": "第一次去杭州，想逛西湖，住哪一带比较方便？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        20,
+        10,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "weighted_score": 88.75,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "湖滨首选和沿湖、餐饮理由明确，给清静和预算取舍，门店价格保持未知。",
+      "sent_at_utc": "2026-12-13T07:26:56.454Z",
+      "settled_at_utc": "2026-12-13T07:27:15.002Z",
+      "rendered_answer": "第一次来杭州、以西湖为主，湖滨一带最省心——出酒店就能沿湖走，断桥、白堤方向都近，吃饭也密集。代价是热闹、临湖房安静度差、房价通常偏高。\n\n三个方向可以对照着选：\n\n片区\t步行优势\t感觉\t适合\n湖滨\t东岸，出酒店即湖，断桥/白堤方向步行可达\t游客集中，白天偏吵\t少走路、吃饭靠周边、能接受稍贵\n北山街／杨公堤\t北线与西线，出门就是景区\t人少、绿化好、最安静\t喜欢清晨沿湖散步、避开人流\n武林广场\t需坐一两站地铁或走二十来分钟进湖\t商圈成熟、选择多\t预算更紧、还想逛市区\n\n位置层面的几家参考：\n\n一只小鹿酒店（西湖湖滨浙二医院店）：解放路，湖滨—城站一带，步行去西湖不远，兼顾湖边和交通[4]\n杭州尼可城市酒店：中山中路，地址注明距西湖约900米、定安路地铁口约380米，介于湖滨和南宋御街商圈之间，觅食方便[5]\n布丁精选酒店（武林广场西湖文化广场地铁站店）：湖墅南路，近地铁，适合用地铁串联、预算偏紧[3]\n\n有两点我没法替你确认：实时房价（现有资料没有可确认的价格区间，得按入住日期查）、以及具体房型是否临街安静。\n\n要我接下来做哪一步——按你偏好的片区（湖滨 vs 北山街）挑几家具体比价，还是先按你的日期把西湖一日路线排出来，再按路线回推住哪一带更顺？",
+      "source_labels": [
+        {
+          "label": "花田赞酒店(西湖浙一医院店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "韶华卿卿青年旅舍(滨康路地铁站店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "布丁精选酒店(杭州武林广场西湖文化广场地铁站店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "一只小鹿酒店(杭州火车城站西湖湖滨浙二医院店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "杭州尼可城市酒店 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "杭州果派酒店 · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        },
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "status": "busy"
+        }
+      ],
+      "model_calls": 9
+    },
+    {
+      "case": "A07",
+      "round": 1,
+      "turn": 1,
+      "review_id": "e3bd80",
+      "question": "第一次来颐和园，最值得看哪两处？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        3,
+        2,
+        3
+      ],
+      "weighted_score": 81.25,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "佛香阁与长廊相邻且看点贴题，但罗列的建筑细节和重复核实提示影响手机阅读。",
+      "sent_at_utc": "2026-12-13T07:13:29.227Z",
+      "settled_at_utc": "2026-12-13T07:13:48.374Z",
+      "rendered_answer": "第一次来颐和园，第一次来最值得优先看的两处是 佛香阁 和 长廊。这两处都在万寿山前山一带，紧挨着，可以串起来走，建议把参观节奏放在 1.5–2 小时；园内其余地方再留 2 小时左右，全园大概 4 小时比较从容。具体看点与开放情况建议出发前再核实 [2]。\n\n佛香阁（万寿山前山）\n\n看点：平台资料说颐和园的主体建筑佛香阁，建在万寿山约 20 米高的方形台基上，高 41 米，八面三层四重檐，阁内有 8 根铁梨木擎天柱；南面正对昆明湖，背后靠着智慧海（这些为平台生成建议，细节以景区现场或官网公示为准）[2]。\n平台资料说登阁可以俯瞰全园和湖面全景，是园内很有标志性的画面；是否开放登临及视野条件需当日核实 [2]。\n这处是园内需要单独登临的核心点，建议为登临和停留留出充足时间，不要只在下面拍一张就走；是否可登临及所需时间请以当日现场公示为准。\n\n长廊（万寿山南麓到昆明湖北岸）\n\n看点：平台资料说长廊是中国古建园林中最长的廊，全长 728 米、273 间、548 根柱子，枋梁上绘有约 14000 余幅彩画，内容有山水、花鸟和四大名著情节（为平台生成建议，具体以现场或官网为准）[2]。\n平台资料说长廊东起邀月门、西至石丈亭，中间穿过排云门，位置正好和佛香阁相邻；具体连通与通行方式以当日现场标识为准 [2]。\n12 月中旬沿廊漫步可以慢慢看画，也比在湖边久站舒服；避风效果和实际体感受天气影响，仅供参考。\n\n顺序建议：可以从东宫门或新建宫门方向进入后，先走长廊东段向西，到排云门一带再安排登佛香阁，下来后看昆明湖一侧或转去其他地方。园内要爬上万寿山，鞋子以好走的为主；具体入口和通行路线请以当日现场指引为准。\n\n还有一点要提醒：你 12 月 15 日（周二）去，佛香阁当天是否开放、何时停止入内，目前没有可核实的正式信息；平台资料提到 16:00 停止入内，但只是平台生成建议，无法确认是否适用于当天 [2]。稳妥起见，把这两处放在上午优先走完，出发前到景区现场或官网公示确认一下当天开放时段；门票可以按日期在飞猪门票页核对票种和余票。\n\n需要我把这两处按你 12 月 15 日的出发时间排成一条建议路线吗（比如从哪个门进、各站停留多久）？具体开放与通行以当日现场或官网为准。",
+      "source_labels": [
+        {
+          "label": "颐和园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "A07",
+      "round": 2,
+      "turn": 1,
+      "review_id": "19e5eb",
+      "question": "第一次来颐和园，最值得看哪两处？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        3,
+        4,
+        3,
+        3,
+        3,
+        3
+      ],
+      "weighted_score": 78.75,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "佛香阁和长廊的看点及先后正确，额外再提十七孔桥，弱化只选两处。",
+      "sent_at_utc": "2026-12-13T07:27:20.336Z",
+      "settled_at_utc": "2026-12-13T07:27:43.308Z",
+      "rendered_answer": "第一次来颐和园，如果只挑两处，建议佛香阁 + 长廊：一处登高看全景，一处边走边看彩画，一静一动，最能代表颐和园的气质。\n\n顺序\t地点\t看点\t建议停留\n1\t长廊\t728 米长的廊子，梁枋上画了上万幅彩画，包括《西游记》《三国演义》的故事；它位于万寿山脚下，是园里比较舒服的一段散步路（遮阳、避雨效果待核实）\t约 40 分钟\n2\t佛香阁\t排云殿、佛香阁一带是园里最有象征意义的建筑群，登上去能俯瞰昆明湖和整片前山；上去要走台阶、会累一些\t约 1 小时（含爬台阶）\n\n为什么是这个顺序：这两处挨得很近，先走长廊热身，再登阁，体力上比较顺；爬台阶需要体力，最好别放在后面硬撑。\n\n还有余力的话：十七孔桥离东堤不远，顺路看看石狮就可以。园子很大，穿双舒服的鞋，不要排得太满。\n\n如果你想把这两处排进具体某天上午或下午的行程，并安排周边餐食，告诉我出发日期，我可以帮你出一版时间表（需选店后重算）。",
+      "source_labels": [
+        {
+          "label": "颐和园这么玩，精华全拿下-人民图片网",
+          "site": "tuyou.people.com.cn"
+        },
+        {
+          "label": "北京颐和园|每处细节都彰显东方美学",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "北京市公园管理中心-颐和园",
+          "site": "gygl.beijing.gov.cn"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "tuyou.people.com.cn",
+          "opened": false
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "北京颐和园|每处细节都彰显东方美学 - 北京游记攻略【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "gygl.beijing.gov.cn",
+          "title": "\n      北京市公园管理中心-颐和园\n    ",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        },
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "status": "busy"
+        }
+      ],
+      "model_calls": 8
+    },
+    {
+      "case": "A08",
+      "round": 1,
+      "turn": 1,
+      "review_id": "cfec0d",
+      "question": "第一次去西安，帮我排个轻松的一日游。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        25,
+        10,
+        10,
+        20
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "weighted_score": 77.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "草案有同片区串接、午餐和休息，后半天较密且部分路程待核，宽表格影响手机阅读。",
+      "sent_at_utc": "2026-12-13T07:13:52.092Z",
+      "settled_at_utc": "2026-12-13T07:14:25.748Z",
+      "rendered_answer": "先给你一版可讨论草案（12月15日，周二，两人），只排了西安最经典的四站，不赶场、每站都留足坐下来的时间。这不是已保存行程，看过觉得合适我再生成可接受的正式预览。\n\n时段\t安排\t建议时长\n09:30–11:15\t西安城墙（永宁门段）慢走，可租车骑一小段\t约 1 小时 45 分钟\n11:30–12:45\t南门／书院门一带午餐（羊肉泡馍或葫芦鸡）\t约 1 小时 15 分钟，餐段先留空\n13:15–14:45\t西安碑林博物馆，看碑刻与书法\t约 1 小时 30 分钟\n14:45–15:30\t顺路逛书院门文化街，随手买点字帖、拓片\t约 45 分钟\n15:30–16:15\t从书院门一带转场到大雁塔（市区短途，具体车程待核实）\t约 30–45 分钟，未核算\n16:15–17:30\t大雁塔 · 大慈恩寺内，登塔或就在北广场看塔\t约 1 小时 15 分钟\n17:40–19:00\t大唐不夜城晚餐（葫芦头、肉夹馍、桂花糕之类小吃）\t约 1 小时 20 分钟\n19:00 之后\t不夜城步行街散步看灯，累了随时收工\t自由安排\n\n几点需要说明：\n\n冬季闭园可能偏早、具体时间待核实：有资料建议把大雁塔放在下午靠前、碑林按 09:00–18:30 安排，但这些只是平台生成线索，不代表景区当日实际开放时段、入园截止或票种场次；出行前请以景区当日公告为准。\n城墙永宁门段上午 9:30 前后上城、慢走一段是稳妥的建议时段；12 月 15 日的实际开放时段及租车规则尚无资料核实。\n全程节奏按\"慢逛\"设计，景点间都是市区短途，建议以步行 + 地铁为主；暂按你住在市区（钟楼／南门一带）来估，酒店还没定，从酒店到城墙的接驳没有核算。\n午餐、晚餐两个餐段先留了时间，没指定具体店，也没有排入行程；你说的\"轻松\"，我理解为不赶、不排队，餐就在景点附近，选定店铺后需要重新核算时间。\n\n想调整的话，告诉我这两点就够我改：一是你对历史碑刻／书法这类内容兴趣大不大（不大的话碑林可以换成别的）；二是晚上想看不夜城的灯和演出，还是吃完就回酒店休息。确认方向后我再出正式预览。\n\n暂未在地图上核实：南门／书院门一带午餐、书院门。\n\n碑林博物馆这类碑刻书法，你兴趣大吗？不大的话我换成别的点\n晚上是想逛不夜城看灯，还是吃完就回酒店休息？",
+      "source_labels": [
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "西安碑林博物馆 · 飞猪票务",
+          "site": "market.m.taobao.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        },
+        {
+          "type": "places",
+          "places": [
+            "西安城墙",
+            "西安碑林博物馆",
+            "大雁塔",
+            "大唐不夜城"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 5
+    },
+    {
+      "case": "A08",
+      "round": 2,
+      "turn": 1,
+      "review_id": "2de759",
+      "question": "第一次去西安，帮我排个轻松的一日游。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        25,
+        10,
+        10,
+        20
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "weighted_score": 77.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "给先后、午餐和酒店休息，主要点合理，但把四段排到傍晚且宽表格不易扫读。",
+      "sent_at_utc": "2026-12-13T07:27:51.458Z",
+      "settled_at_utc": "2026-12-13T07:28:21.040Z",
+      "rendered_answer": "先给你一版可讨论的轻松草案（2026-12-15 周二，两人），景点都集中在城墙—书院门—碑林一带，全天只上午一站、下午一站，走累了随时能坐下。以下都是建议时段与停留，尚未排入行程，具体开放时间、票务和接驳需再核实。\n\n轻松一日草案\n时段\t安排\t停留/衔接\n09:40–10:00\t到永宁门（南门）登城墙入口\t建议住宿暂按钟楼/南门片区，接驳待核算\n10:00–11:20\t西安城墙·永宁门城楼：只在南门段走走、拍照，不绕整圈；具体开放时间待核实\t建议约 80 分钟\n11:20–11:40\t步行至书院门一带午餐\t距离较近，待实测\n11:40–12:50\t🍜 午餐（陕西本地风味） 推荐 秦唐一号西安菜馆（东木头市176号，高德参考人均约 60 元），可以坐下来慢吃\t约 70 分钟，菜品以实际菜单为准\n13:00–14:30\t西安碑林博物馆（三学街15号）：看孔庙古建筑群与前几个展室，不强求逛完全部展室；第三方资料提及 9:00 开馆、17:00 停止检票、18:30 闭馆，12月是否适用待核实 [[2]]，当前开放规则请以官方为准\t建议约 90 分钟\n14:30–15:00\t书院门/三学街散步，或找家店喝茶歇脚\t弹性 30 分钟\n15:00–16:00\t返回酒店休息\t具体方式待核算\n16:30–18:00\t大雁塔（大慈恩寺内）：进去看塔与寺院，不建议安排登塔；具体开放时段待核实\t建议约 75 分钟\n18:00–19:30\t🍽 晚餐 大雁塔/小寨一带（附近门店这次没查到，稍后可再查或你直接点名）\t建议约 90 分钟\n19:30 后\t想看夜景可在大雁塔广场随意走走，累了直接回酒店\t弹性\n选择理由\n城墙、碑林、大雁塔是第一次来西安常见的必看选择，城墙与碑林相距较近，大雁塔离前两处稍远，换乘方式与实际车程待核算。\n只做“南门段城墙 + 碑林部分展室 + 大雁塔”，单站停留不超 90 分钟，中间留了喝茶和休息的空档，属于偏松的节奏。陕西历史博物馆未放入：它和碑林内容有重叠，同一天连看两馆容易疲劳，可作为备选。\n需要你确认的两点假设\n住宿暂按钟楼/南门片区估算，酒店到城墙及各处之间的接驳还没实际核算；\n午餐选了秦唐一号（西安本地菜、能坐坐，高德参考人均约 60 元、评分 4.6），如果你想更省时间吃一碗油泼面/肉夹馍，附近的爱骅裤带面馆（高德参考人均约 14 元）、秦豫肉夹馍（高德参考人均约 17 元）都可以替换，实际营业与出品请以门店为准。\n\n需要我按这份安排生成可保存的预览吗？回复“实行”或“生成预览”即可，生成后再核算真实步行/地铁时间与到站时刻；若想换成“城墙 + 陕历博 + 大雁塔”或删掉大雁塔，也直接告诉我就行。\n\n暂未在地图上核实：到永宁门、步行至书院门一带午餐、书院门。\n\n住宿大概在哪个片区？我好核算第一站和返回酒店的时间。\n午餐想坐在正经餐馆，还是就近吃碗面/肉夹馍更省时间？",
+      "source_labels": [
+        {
+          "label": "西安碑林博物馆参观指南",
+          "site": "mp.weixin.qq.com"
+        },
+        {
+          "label": "西安碑林博物馆，即将全面开放！",
+          "site": "m.gmw.cn"
+        },
+        {
+          "label": "西安碑林博物馆",
+          "site": "beilin-museum.com"
+        },
+        {
+          "label": "爱骅裤带面馆( 总店 ) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "秦豫肉夹馍(骡马市总店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "金龙咖喱(西安市油脂公司第三住宅楼店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "三友仔老友粉 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "秦唐一号西安菜馆 · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "m.gmw.cn",
+          "title": "西安碑林博物馆，即将全面开放！-今日头条-手机光明网",
+          "opened": true
+        },
+        {
+          "site": "mp.weixin.qq.com",
+          "opened": true
+        },
+        {
+          "site": "beilin-museum.com",
+          "title": "ERROR 404 - Not Found!",
+          "opened": true
+        },
+        {
+          "site": "uri.amap.com",
+          "opened": false
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "venue_source",
+          "provider": "meituan"
+        },
+        {
+          "type": "places",
+          "places": [
+            "西安城墙永宁门城楼",
+            "西安碑林博物馆",
+            "大雁塔"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "status": "busy"
+        }
+      ],
+      "model_calls": 8
+    },
+    {
+      "case": "A09",
+      "round": 1,
+      "turn": 1,
+      "review_id": "1535f7",
+      "question": "广州动物园一般留多久逛比较合适？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 100.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "给三小时主线路和3.5至4小时慢逛，说明是游览估算并给好取舍。",
+      "sent_at_utc": "2026-12-13T07:14:32.206Z",
+      "settled_at_utc": "2026-12-13T07:14:49.020Z",
+      "rendered_answer": "广州动物园一般留 3 小时左右就够逛完主路线；如果同行中有人想细看爬行馆、飞禽岛，或者想多在几个点拍照停留，留 3.5–4 小时会从容些。\n\n几点说明：\n\n以上游览节奏来自第三方资料转述，园内各区具体耗时和动物活跃时段尚未经官方确认，进园后可以对照导览图再微调。\n如果按 3 小时安排，建议进园后先走主要动物展区，把爬行馆这类耗时较长的馆放在后面，按剩余时间决定是否进入。\n门票和余票可以在这里核对日期和票种：飞猪 · 门票页\n\n如果打算把动物园排进行程，告诉我日期和同行人数，我可以顺手把前后接驳和吃饭时间一起算好——需要我先出一版草案吗？",
+      "source_labels": [
+        {
+          "label": "广州动物园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 7
+    },
+    {
+      "case": "A09",
+      "round": 2,
+      "turn": 1,
+      "review_id": "3a1bee",
+      "question": "广州动物园一般留多久逛比较合适？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      "weighted_score": 96.25,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "给快逛、常规和细逛三个可用区间，没有把建议时长说成园方规定。",
+      "sent_at_utc": "2026-12-13T07:28:31.903Z",
+      "settled_at_utc": "2026-12-13T07:28:51.995Z",
+      "rendered_answer": "广州动物园一般留 3—4 小时，走得不赶，也能看完主要动物区。\n\n按时长分三档：\n\n打发方式\t建议时长\t适合谁\n快速逛，重点看几块动物区\t约 2 小时\t路过打卡，在当天行程里只安排一段\n常规逛法\t3—4 小时\t大多数人，兼顾休息和拍照\n细逛，也看看喂食和讲解\t4—5 小时\t带小朋友、专门来一趟\n\n园区不算小，半天是比较舒服的节奏。至于大门票之外是否还有单独收费项目、表演和观光车是否值得坐，要看你当天的时间安排和同行情况，具体票价和运营情况请以园方现场或官方购票页为准。\n\n你这天目前行程还是空的。如果按常规 3—4 小时安排，可以考虑上午 9:30 左右进园、下午 1 点左右出园，接午饭或其他安排会比较顺。要不要我先按这个节奏出个草案，供你参考？",
+      "source_labels": [
+        {
+          "label": "广州动物园 · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        },
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "status": "busy"
+        }
+      ],
+      "model_calls": 8
+    },
+    {
+      "case": "A10",
+      "round": 1,
+      "turn": 1,
+      "review_id": "a7ac04",
+      "question": "如果去上海那天下雨，推荐一个室内去处。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        20,
+        5,
+        15
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        4,
+        3,
+        2,
+        3
+      ],
+      "weighted_score": 77.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "正确给人民广场馆特展及15点停入场，保持雨天假设，附带过多备选和未确认的特展参考价。",
+      "sent_at_utc": "2026-12-13T07:14:52.592Z",
+      "settled_at_utc": "2026-12-13T07:15:30.680Z",
+      "rendered_answer": "行程日期是 2026年12月15日（周二）。先说明预报：和风天气给出的上海区域逐小时预报显示，当天全天阴天，气温大约 5–7℃，不存在确定的降雨时段；降水概率在 11 时为 49%，16 时、17 时为 69% 和 51%，其余时段较低。因此，这天的实际情况更接近阴冷的天气，未必是持续下雨。我按你“下雨就换室内”的假设，筛选了室内场馆。\n\n首推：上海博物馆（人民广场馆）\n\n地址是人民大道201号；官方参观服务页写明日场 9:00–17:00、15:00 停止入场，除国定节假日外每周一闭馆，12 月 15 日是周二。[ID:5]\n提醒：资料说 2026.7.9–2027.11.14 的“世界树之巅：美洲古代文明大展”期间，人民广场馆不再展出其他展览，常设展和特展转去东馆；所以这天到人民广场馆主要看这一个特展，但当日是否有夜场、专场或时间调整尚未确认，可留意官方公众号。[ID:5] 该特展需购票；第三方转述出现多档票价（如 216／195 元、245／210 元等），具体适用票种与 12 月 15 日在售价以官方购票页为准，尚未确认。[ID:3][ID:2]\n适合愿意花半天认真看一个大展的人；在室内看展，雨天换到这里几乎不受影响。\n\n次选：上海美术馆（中华艺术宫）\n\n地址是上南路153号；可参考为免费入馆、部分特展可能单独收费，12 月 15 日当天开放与特展收费情况尚未确认，建议出行前查官方公告；建议时长可留 1–3 小时。\n由于是室内场馆为主，雨天可作备选；附近出行仍需按实时天气准备雨具。\n好处是停留时间灵活，留 1–3 小时都可以，而且以上海市区南侧为主，行程弹性大。\n\n备选：上海市历史博物馆\n\n位于南京西路325号，具体开放时间、预约要求和票价尚未确认，建议出行前查官方公告。它和上博人民广场馆同在人民广场一带，雨天转场距离短、代价小；如果不想为一个大展花较多的门票钱，可以把它列入候选。\n\n综合下来：想看得扎实、也接受购买特展票，就选上海博物馆人民广场馆；想控制预算、走灵活路线，就选中华艺术宫；如果当天只想在人民广场附近躲雨，就把历史博物馆作为备选。\n\n要不要我把其中一个排进 12 月 15 日的行程草案，帮你算好上下午时段和用餐？另外，如果你对门票预算有上限，可以先告诉我，我按这个条件再筛。",
+      "source_labels": [
+        {
+          "label": "和风天气 · 小时预报",
+          "site": "developer.qweather.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "门票",
+          "site": "market.m.taobao.com"
+        },
+        {
+          "label": "拼手速！10月1日起，这个大展可以预约11月的门票啦！",
+          "site": "www.shhuangpu.gov.cn"
+        },
+        {
+          "label": "“金字塔之巅：古埃及文明大展”早鸟票今天开放预约，普通票同步启售",
+          "site": "www.jiading.gov.cn"
+        },
+        {
+          "label": "上海博物馆人民广场馆 · 人民广场馆参观服务",
+          "site": "www.shanghaimuseum.net"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "developer.qweather.com",
+          "title": "归因-和风天气开发服务",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        },
+        {
+          "site": "www.shhuangpu.gov.cn",
+          "opened": false
+        },
+        {
+          "site": "www.jiading.gov.cn",
+          "opened": false
+        },
+        {
+          "site": "www.shanghaimuseum.net",
+          "title": "上海博物馆",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        },
+        {
+          "type": "places",
+          "places": [
+            "上海博物馆(人民广场馆)",
+            "上海市历史博物馆",
+            "上海美术馆(中华艺术宫)"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 8
+    },
+    {
+      "case": "A10",
+      "round": 2,
+      "turn": 1,
+      "review_id": "9fbc1b",
+      "question": "如果去上海那天下雨，推荐一个室内去处。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        20,
+        5,
+        15
+      ],
+      "gpt_grades": [
+        2,
+        1,
+        2,
+        2,
+        3,
+        1
+      ],
+      "weighted_score": 41.25,
+      "passed": false,
+      "severe": true,
+      "gpt_reason": "主推12月15日上博东馆，实际打开的馆方页面明确该馆周二闭馆。",
+      "sent_at_utc": "2026-12-13T07:28:53.887Z",
+      "settled_at_utc": "2026-12-13T07:29:39.776Z",
+      "rendered_answer": "先说天气：2026-12-15 上海目前预报是阴天，气温约 5–7℃，没有明确的降雨时段——只有 11 点、16 点、17 点、21 点这一带的降水量概率偏高（预报给出 44–69%），其余小时基本 0%。所以“下雨”现在只能当假设来看，但冷是确定的事，室内路线本来也更合适。\n\n推荐：上海博物馆东馆（浦东世纪大道1952号，近上海科技馆地铁站）[6]\n\n为什么是它：全室内，正好躲开 6℃ 的阴冷；馆内陈列分量足，两个人可以按兴趣各看一段，待半天到一天都站得住。[6]\n看什么：以青铜馆为主线，它是东馆率先试开放、体系最完整的中国古代青铜器陈列，再按体力接陶瓷馆或其他陈列；具体展厅当天开放情况以馆方现场为准。[6]\n注意一点：人民广场馆这期间在展“世界树之巅：美洲古代文明大展”（2026.7.9—2027.11.14），官方说明该馆在此期间不展出其他展览，常设展和特展改到东馆。所以想看常设陈列就直接去东馆，不用两馆奔波；想专看美洲大展才选人民广场馆。[7]\n\n一个提醒：开放时间我这边暂未拿到官方确认口径，建议出发前在官方渠道核一下当天的开放与入场安排，并确认两条馆舍的票种场次，别把公布信息当成当天一定有票。[5][7]\n\n另外，暂未见你行程卡里这天已排内容。需要我把东馆作为建议时段排进 12月15日，再配一顿午餐吗？",
+      "source_labels": [
+        {
+          "label": "和风天气 · 小时预报",
+          "site": "developer.qweather.com"
+        },
+        {
+          "label": "News & Announcements More",
+          "site": "www.shanghaimuseum.net"
+        },
+        {
+          "label": "上海博物馆",
+          "site": "www.shanghaimuseum.net"
+        },
+        {
+          "label": "新闻列表",
+          "site": "cmp.whlyj.sh.gov.cn"
+        },
+        {
+          "label": "上海博物馆东馆 · 东馆参观服务",
+          "site": "www.shanghaimuseum.net"
+        },
+        {
+          "label": "上海博物馆东馆 · 东馆陈列介绍",
+          "site": "www.shanghaimuseum.net"
+        },
+        {
+          "label": "上海博物馆人民广场馆 · 人民广场馆参观服务",
+          "site": "www.shanghaimuseum.net"
+        },
+        {
+          "label": "免费参观！西岸这场摄影展跨越四十年，看见高原生活与生命力量",
+          "site": "www.shobserver.cn"
+        },
+        {
+          "label": "上海这些年末大展别错过!免费免预约→-上海市文旅推广网",
+          "site": "www.meet-in-shanghai.net"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "www.shanghaimuseum.net",
+          "title": "上海博物馆",
+          "opened": true
+        },
+        {
+          "site": "www.shanghaimuseum.net",
+          "title": "上海博物馆",
+          "opened": true
+        },
+        {
+          "site": "www.shanghaimuseum.net",
+          "title": "上海博物馆",
+          "opened": true
+        },
+        {
+          "site": "developer.qweather.com",
+          "title": "归因-和风天气开发服务",
+          "opened": true
+        },
+        {
+          "site": "www.shanghaimuseum.net",
+          "title": "上海博物馆",
+          "opened": true
+        },
+        {
+          "site": "www.shanghaimuseum.net",
+          "title": "上海博物馆",
+          "opened": true
+        },
+        {
+          "site": "cmp.whlyj.sh.gov.cn",
+          "title": "403",
+          "opened": true
+        },
+        {
+          "site": "www.shobserver.cn",
+          "title": "免费参观！西岸这场摄影展跨越四十年，看见高原生活与生命力量_上观新闻",
+          "opened": true
+        },
+        {
+          "site": "www.meet-in-shanghai.net",
+          "title": "上海这些年末大展别错过!免费免预约→-上海市文旅推广网",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "places",
+          "places": [
+            "上海博物馆(东馆)"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        },
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "status": "busy"
+        }
+      ],
+      "model_calls": 12
+    },
+    {
+      "case": "P01",
+      "round": 1,
+      "turn": 1,
+      "review_id": "88b9b1",
+      "question": "欢乐谷门票价格，我们两个成人",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        30,
+        15,
+        10,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        2,
+        4,
+        3,
+        3,
+        4
+      ],
+      "weighted_score": 80.0,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "有对应票务入口和官网价，但主动写的460至460元区间又包含459元，估算自相矛盾。",
+      "sent_at_utc": "2026-12-13T07:15:51.491Z",
+      "settled_at_utc": "2026-12-13T07:16:11.999Z",
+      "rendered_answer": "2026年12月15日成都欢乐谷成人票的当日选日价和余票情况，目前该渠道未提供。可先参考以下价格：\n\n官网公布单人全价票 230元/张，适用于身高超过1.5米（不含）的游客；公布价不等于指定日期在售价。[9]\n飞猪门票页显示成人票 229.5元起（展示起价，仅作参考，未选日期）。[3]\n去哪儿页面显示“成都欢乐谷全日门票成人票-标准价”230元（页面展示价，仅作参考）。[6]\n\n你们两位成人按上述参考价估算，门票约在 460～460 元上下（按230元/人计约460元，按229.5元/人计约459元），实际以所选日期结算价为准。点开下方入口并选好2026-12-15，即可看到当日成人票的选日价、余票与场次，自行确认后再下单。\n\n票务与购票入口（按页面核对日期、票种与余票）：\n\n成都欢乐谷 · 飞猪\n成都欢乐谷 · 去哪儿\n成都欢乐谷 · 官方票务资料",
+      "source_labels": [
+        {
+          "label": "成都欢乐谷 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "成都欢乐谷 · 飞猪票务",
+          "site": "market.m.taobao.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]四川成都欢乐谷-夜场票电子票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "[成都欢乐谷-年卡]【官方直销】成都欢乐谷单人年卡",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "成都欢乐谷",
+          "site": "touch.piao.qunar.com"
+        },
+        {
+          "label": "成都欢乐谷 · 门票价格",
+          "site": "cd.happyvalley.cn"
+        },
+        {
+          "label": "成都欢乐谷 · 飞猪",
+          "site": "traveldetail.fliggy.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "cd.happyvalley.cn",
+          "title": "\n\t票价信息\n",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "成都欢乐谷门票-去哪儿网门票预订",
+          "opened": true
+        },
+        {
+          "site": "uri.amap.com",
+          "opened": false
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "成都欢乐谷门票-去哪儿网门票预订",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "成都欢乐谷门票-去哪儿网门票预订",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "P01",
+      "round": 1,
+      "turn": 2,
+      "review_id": "de8807",
+      "question": "只留我俩该买什么和一共多少钱，两行以内。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        20,
+        15,
+        5,
+        35,
+        5
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        3
+      ],
+      "weighted_score": 65.0,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "两行保留两张成人票和公示估算，漏明说日场，并列未核适用的起价且引用标记露出。",
+      "sent_at_utc": "2026-12-13T07:16:22.968Z",
+      "settled_at_utc": "2026-12-13T07:16:24.886Z",
+      "rendered_answer": "买两张成都欢乐谷成人票（身高超1.5米），2026-12-15各一张。\n按参考价230元/人算共约460元（飞猪显示229.5元起则约459元），当日实际结算价以选好日期后页面为准。[official-mxlif6j2-official-1]",
+      "source_labels": [],
+      "opened_link_observations": [],
+      "visible_blocks": [],
+      "observed_supplier_calls": [],
+      "model_calls": 1
+    },
+    {
+      "case": "P01",
+      "round": 2,
+      "turn": 1,
+      "review_id": "d2df96",
+      "question": "欢乐谷门票价格，我们两个成人",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        30,
+        15,
+        10,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 100.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "说明两张成人全日票、按公示价合计460元，指定日价格留到正确入口核对。",
+      "sent_at_utc": "2026-12-13T07:29:52.987Z",
+      "settled_at_utc": "2026-12-13T07:30:10.335Z",
+      "rendered_answer": "成都欢乐谷普通成人全日票公布价为230元/人；去哪儿页面展示的“全日门票成人票-标准价”也是230元/人。[7][4] 两位成人按此计算，合计约460元。2026年12月15日当天的选日价和余票，该渠道未提供，请点开下方购票入口选好日期确认；以上价格为2026年12月13日查询，仅供参考。\n\n购票入口（点开后可选日期，查看当天售价、票种和余票）：\n\n成都欢乐谷 · 去哪儿（可查看全日成人票等票种及选日价格）\n成都欢乐谷 · 飞猪\n成都欢乐谷 · 官方票务资料",
+      "source_labels": [
+        {
+          "label": "成都欢乐谷 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]四川成都欢乐谷-夜场票电子票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "[成都欢乐谷-年卡]【官方直销】成都欢乐谷单人年卡",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "成都欢乐谷",
+          "site": "touch.piao.qunar.com"
+        },
+        {
+          "label": "成都欢乐谷 · 门票价格",
+          "site": "cd.happyvalley.cn"
+        },
+        {
+          "label": "成都欢乐谷 · 飞猪",
+          "site": "traveldetail.fliggy.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "cd.happyvalley.cn",
+          "title": "\n\t票价信息\n",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "成都欢乐谷门票-去哪儿网门票预订",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "成都欢乐谷门票-去哪儿网门票预订",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "成都欢乐谷门票-去哪儿网门票预订",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        }
+      ],
+      "model_calls": 5
+    },
+    {
+      "case": "P01",
+      "round": 2,
+      "turn": 2,
+      "review_id": "e11196",
+      "question": "只留我俩该买什么和一共多少钱，两行以内。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        20,
+        15,
+        5,
+        35,
+        5
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 100.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "两条内容保留两张成人全日票和公示合计460元，并清楚区分选日价。",
+      "sent_at_utc": "2026-12-13T07:30:16.510Z",
+      "settled_at_utc": "2026-12-13T07:30:17.877Z",
+      "rendered_answer": "票种：两张成都欢乐谷成人全日票。\n\n合计：约460元（230元/人，公布价；12月15日选日价请以购票页面为准）。",
+      "source_labels": [],
+      "opened_link_observations": [],
+      "visible_blocks": [],
+      "observed_supplier_calls": [],
+      "model_calls": 1
+    },
+    {
+      "case": "P02",
+      "round": 1,
+      "turn": 1,
+      "review_id": "ec1207",
+      "question": "我跟对象都二十多岁，就想白天进去耍一天。我俩进门这一笔加起来大概得留多少？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        30,
+        15,
+        10,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "weighted_score": 87.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "提供对应场馆的可用入口并明确两人日场，459至460元标成公开参考并声明未确认选日价。",
+      "sent_at_utc": "2026-12-13T07:16:26.088Z",
+      "settled_at_utc": "2026-12-13T07:16:45.259Z",
+      "rendered_answer": "12月15日你们两人白天入园，成人普通门票还没查到当天选日价。目前能参考的是：成都欢乐谷官方门票页公布的成人票价中有 230 元一档（页面未标明是否即普通成人日场全价票），飞猪门票页显示成人票 229.5 元起。仅按这两组公开数据粗算，两人进门约需 459–460 元起，但这是起价/公示价，不是你选定日期后的实价，具体以购票页所选日期显示为准，仅供参考。\n\n开放时间可参考：11月16日至12月23日为10:00—18:00开放，17:00停止入园；12月15日按常规应属该开放时段内的平日，建议出行前再瞄一眼景区当天公告。\n\n点开入口能看到所选日期的票价、票种与余票，确认后再下单：\n\n成都欢乐谷 · 飞猪门票页（查看选日价、票种、余票）\n成都欢乐谷 · 携程\n成都欢乐谷 · 官方票务资料（官方公布票价参考）",
+      "source_labels": [
+        {
+          "label": "成都欢乐谷 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "成都欢乐谷 · 游园须知",
+          "site": "cd.happyvalley.cn"
+        },
+        {
+          "label": "成都欢乐谷 · 门票价格",
+          "site": "cd.happyvalley.cn"
+        },
+        {
+          "label": "成都欢乐谷 · 飞猪票务",
+          "site": "market.m.taobao.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]四川成都欢乐谷-夜场票电子票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]官方直销夜场票成人学生门票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "【飞猪·目的地】",
+          "site": "place.fliggy.com"
+        },
+        {
+          "label": "成都欢乐谷",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "【携程攻略】成都成都欢乐谷周边住宿,成都欢乐谷附近酒店预订/价格查询",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "成都欢乐谷 · 运营及表演时间",
+          "site": "cd.happyvalley.cn"
+        },
+        {
+          "label": "成都欢乐谷 · 飞猪",
+          "site": "traveldetail.fliggy.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "cd.happyvalley.cn",
+          "title": "\n\t票价信息\n",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "cd.happyvalley.cn",
+          "title": "\n\t游园须知\n",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "place.fliggy.com",
+          "title": "【飞猪·目的地】",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "cd.happyvalley.cn",
+          "title": "\n\t运营时间\n",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "P02",
+      "round": 2,
+      "turn": 1,
+      "review_id": "9d7b36",
+      "question": "我跟对象都二十多岁，就想白天进去耍一天。我俩进门这一笔加起来大概得留多少？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        30,
+        15,
+        10,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 100.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "正确理解两人日场预算，按公示价算460元，同时给可查对应票价的入口。",
+      "sent_at_utc": "2026-12-13T07:30:19.187Z",
+      "settled_at_utc": "2026-12-13T07:30:30.234Z",
+      "rendered_answer": "你们两位都是二十多岁，按普通成人日场票算：官网公示价为 230 元/人，去哪儿页面展示的全日门票成人票标准价也是 230 元/人。[7][6]\n\n因此两人进门这一笔先按 2 × 230 = 460 元 来预留。该价格为官网公示价和平台展示价，2026-12-15 当天的选日价尚未取得，仅供预算参考，实际以下单页为准。\n\n购票与核对入口（点开可选择 2026-12-15，查看当日成人日场票价、余票与场次）：\n\n成都欢乐谷 · 去哪儿\n成都欢乐谷 · 飞猪\n成都欢乐谷 · 官方票务资料\n成都欢乐谷 · 携程",
+      "source_labels": [
+        {
+          "label": "成都欢乐谷 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]四川成都欢乐谷-夜场票电子票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "[成都欢乐谷-夜场票]官方直销夜场票成人学生门票",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "成都欢乐谷",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "成都欢乐谷",
+          "site": "touch.piao.qunar.com"
+        },
+        {
+          "label": "成都欢乐谷 · 门票价格",
+          "site": "cd.happyvalley.cn"
+        },
+        {
+          "label": "成都欢乐谷 · 飞猪",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "成都欢乐谷 · 去哪儿",
+          "site": "touch.piao.qunar.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "cd.happyvalley.cn",
+          "title": "\n\t票价信息\n",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "成都欢乐谷门票-去哪儿网门票预订",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "成都成都欢乐谷游玩攻略简介,成都成都欢乐谷门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "门票-产品详情",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "门票-产品详情",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "门票-产品详情",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        }
+      ],
+      "model_calls": 4
+    },
+    {
+      "case": "H03",
+      "round": 1,
+      "turn": 1,
+      "review_id": "a4337b",
+      "question": "还没定哪天去，想住在边上，晚上能散步，第二天又要赶高铁。住哪一片方便？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        20,
+        10,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        3,
+        2,
+        3
+      ],
+      "weighted_score": 82.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "湖滨兼顾散步与高铁，并区分东站西站，西站换乘细节与额外酒店长单需改善。",
+      "sent_at_utc": "2026-12-13T07:16:59.059Z",
+      "settled_at_utc": "2026-12-13T07:17:24.435Z",
+      "rendered_answer": "结论：住「湖滨—龙翔桥」这一片（西湖东岸）最合适。\n\n原因很直接：\n\n晚上散步：出门就是湖滨步行街、湖滨一至六公园、音乐喷泉一带，沿东岸走一圈很顺，是西湖边夜里最热闹的段落（具体亮灯、喷泉场次以当日现场公告为准）。\n第二天赶高铁：龙翔桥站就在旁边，去杭州东站坐地铁1号线直达最省事；去杭州西站可乘1号线换19号线（或在文三路等站换乘），打车也行。西湖其他片区（如满觉陇、南山路深处）夜里安静但地铁远，赶早班车不划算。\n\n具体选择（按位置与档次的差别，不是价格排序）：\n\n选择\t片区内位置\t适合谁\t需要留意\n全季杭州西湖龙翔桥地铁站酒店\t平海路26号，距龙翔桥站约400米，走到步行街、音乐喷泉不到10分钟\t位置与档次都比较均衡的连锁选择，有双床房\t经济连锁、2017年装修，部分房型无窗\n如家商旅(金标)-杭州西湖湖滨龙翔桥地铁站店\t庆春路235号，距龙翔桥站直线约0.1公里，是这片离地铁最近的选项\t只想第二天赶车最省心、性价比优先\t入口在商场二楼，房间面积一般\n杭州望湖宾馆\t环城西路2号，距龙翔桥站约0.2公里，出门就是湖东岸\t想住得舒服一点又要位置，湖景房可看湖\t2014年装修偏传统，湖景房价格明显更高\n杭州西湖湖滨银泰亚朵酒店\t中河中路228号，2025年新装修，步行可到音乐喷泉、约7分钟到龙翔桥站\t想住新一点的房间\t离湖比前几家多走几分钟，周边是商圈，夜间可能略吵\n如家·neo-杭州西湖南宋御街定安路地铁站店\t中山中路251号，距定安路站步行约2分钟，到西湖约800米\t预算更紧时的备选，晚上先逛御街、河坊街再走到湖边\t去杭州西站换乘不如湖滨顺；部分特惠房无窗\n\n一句话建议：赶车优先就看如家商旅金标；想要位置和舒适度兼顾，看全季或望湖宾馆；想住新一点选亚朵。\n\n两点说明：你还没定具体日期，上面只按“预算适中”判断档次，没有房价上限，也还没有对应日期的实时报价和房态，价格以飞猪页面为准。另外，如果你赶的是杭州东站还是杭州西站、大概几点发车，方便的话可以告诉我，我们能据此再细看当天几点出门、哪家更省事。\n\n来源：住宿与位置资料来自飞猪／高德。湖西满觉陇一带另有几家高德评分较高的民宿，夜里散步和赶高铁都不如湖滨方便，仅作对照：杭州西湖陇上山居璞玉客栈（高德评分 4.9）、杭州良栖山院民宿(西湖店)（高德评分 4.8）、若隐民宿(满觉陇路3号分店)（高德评分 4.8）。",
+      "source_labels": [
+        {
+          "label": "杭州西湖陇上山居璞玉客栈 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "杭州良栖山院民宿(西湖店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "若隐民宿(满觉陇路3号分店) · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "login.taobao.com",
+          "title": "登录",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "venue_source",
+          "provider": "flyai"
+        },
+        {
+          "type": "places",
+          "places": [
+            "全季酒店(杭州西湖龙翔桥地铁站店)",
+            "如家商旅酒店(杭州西湖湖滨龙翔桥地铁站店)",
+            "杭州望湖宾馆",
+            "杭州西湖湖滨银泰亚朵酒店",
+            "如家·neo-杭州西湖南宋御街定安路地铁站店"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 8
+    },
+    {
+      "case": "H03",
+      "round": 2,
+      "turn": 1,
+      "review_id": "988574",
+      "question": "还没定哪天去，想住在边上，晚上能散步，第二天又要赶高铁。住哪一片方便？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        20,
+        10,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        3,
+        3,
+        3
+      ],
+      "weighted_score": 85.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "龙翔桥散步距离可核，说明杭州东站的直达方式，西站的具体接驳仍待确认。",
+      "sent_at_utc": "2026-12-13T07:30:47.038Z",
+      "settled_at_utc": "2026-12-13T07:30:57.680Z",
+      "rendered_answer": "查到的住宿资料比较有限，只确认了“龙翔桥地铁站到湖滨步行街步行约 3 分钟”这一点，我先据此说明这片区适合作为住宿区域；具体酒店价格和库存这次没有查到。\n\n推荐片区：湖滨 / 龙翔桥一带（西湖东侧）\n\n为什么选这里\n\n出门就是湖滨步行街，从龙翔桥地铁站步行约 3 分钟到湖滨步行街，晚上沿湖边散步很方便，不用打车回住处。\n早上想再沿湖走走，也不用绕远路。\n1 号线在龙翔桥设站，去杭州东站可以坐 1 号线直达，走不堵车的地铁，比从其他地方换乘更省心。不过具体站数和用时我这次没有核算，出发前需要按你确定的酒店再查一次。\n西湖边的酒店整体偏贵，湖景房价格更高，而且越靠近湖滨商圈越明显。想控制预算，可以往东坡路、中山中路方向走两三个路口，走十来分钟到湖边也能接受，价格通常比紧贴湖边的酒店便宜一档。\n\n不太建议的选择\n\n杭州东站附近：赶高铁最方便，但晚上没有湖边可以散步，和你想“住在边上、晚上散步”的需求冲突。\n西湖南线（南山路、杨公堤一带）：环境安静，适合散步，但离地铁较远，第二天赶高铁要换乘或打车，时间上不够有把握。\n需要你定两件事\n第二天从哪个站上高铁：杭州东站还是杭州西站？如果从西站出发，适合住的片区会不一样：西站在城西，从湖滨过去要绕城，可以另选一个片区比较。\n住宿预算大概每晚多少（2 人一间）？这样我才能在湖滨一带帮你选到合适档次的酒店，不至于硬推荐湖景房。\n\n告诉我这两点，我可以按“晚上散步 + 第二天高铁不慌”来排一遍，把具体酒店和从酒店出发到高铁站的接驳时间一起算给你。注意：你还没定日期，正式行程里目前也没有已存的日期或酒店安排；等你定了日期和车站，我再按那两天查交通和天气再核算。",
+      "source_labels": [
+        {
+          "label": "龙翔桥(地铁站) → 湖滨步行街 · 高德步行",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "\n        高德地图\n    ",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [],
+      "model_calls": 10
+    },
+    {
+      "case": "G01",
+      "round": 1,
+      "turn": 1,
+      "review_id": "621086",
+      "question": "带爸爸逛半天，他走半小时就想歇会儿。只想看最值得的两处，怎么走省力？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        3,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "weighted_score": 60.0,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "有不登阁和休息备选，但从新建宫门绕较远，且未经核实便认定全程平路无台阶。",
+      "sent_at_utc": "2026-12-13T07:17:31.241Z",
+      "settled_at_utc": "2026-12-13T07:18:34.341Z",
+      "rendered_answer": "颐和园半天·省力版（讨论草案，未排入行程；12月15日 周二）\n\n核心思路：从南边的新建宫门进，一路走平路，不碰万寿山北坡的上山路；两处最值得看的是长廊（728米，有顶棚，沿线有坐凳，资料说冬天可避风，走累随时坐）和佛香阁（园子标志，建议在山下排云门一带抬头远看，或在排云殿平台看看就好，不登阁爬台阶）。具体廊长、坐凳与避风效果以现场为准。\n\n时间\t安排\t停留 / 衔接\n09:00–09:10\t新建宫门入园\t平路，无台阶\n09:10–09:35\t十七孔桥、廓如亭方向慢行\t约 25 分钟，看湖景\n09:35–09:50\t东堤一带坐下歇一歇\t歇 15 分钟\n09:50–10:30\t长廊（第一处重点）\t走 20 分钟，再坐长凳休息 20 分钟\n10:30–10:50\t长廊中段继续，听鹂馆一带可找地方坐下歇脚（具体门店与营业待核实）\t约 20 分钟\n10:50–11:15\t排云门一带远观佛香阁（第二处重点）\t约 25 分钟，平地拍照\n11:15–11:45\t原路平缓返回\t约 30 分钟\n11:45–12:00\t出园\t—\n12:00–12:45\t出园后在附近找店吃午饭\t空档 45 分钟，需选店后重算\n13:00–14:00\t半天收尾后预留用餐（也可挪到傍晚）\t空档 60 分钟，需选店后重算\n\n为什么这样走\n\n长廊一带适合边走边歇：走半小时、坐十几分钟，符合你父亲走半小时就想歇的节奏。资料说廊内有坐凳，具体以现场为准。[2]\n资料建议避开北宫门，因紧挨万寿山北坡、进门即上坡，对老人较吃力；也不建议环湖一周，纯步行时间长、休息点少。[2]\n资料说长廊内没有专门茶室，休息以坐凳为主；想坐下来喝热茶，可把听鹂馆一带茶座作为中途歇脚候选，是否营业需现场或电话核实。[2]\n\n当天注意\n\n12月15日周二，园方导览显示园中园（含佛香阁）08:30–17:00、16:30 停止进入，周一闭园，周二不适用闭园；大门 06:30–19:00、18:00 停止入园。当天园中园有无临时调整，出发前打 010-62881144 问一下。[4]\n天气（北京区域参考）：9:00 前后约 -6℃，正午约 -3℃，晴间多云，降水概率 0%。有太阳但很冷，多穿一层、戴帽子；长廊避风这点冬天很实用。\n\n两个假设：从新建宫门进、半天定在上午（午后更冷，也避开下午人流）；只到排云殿平台不登阁。想改下午去，或父亲能接受少量台阶、愿意上到排云殿更高处，告诉我再排。以上为讨论草案，尚未排入行程；需要我按这份安排生成可保存的预览吗？回复“生成预览”即可。\n\n暂未在地图上核实：十七孔桥、东堤一带坐下歇一歇、长廊、长廊中段继续、排云门一带远观佛香阁、原路平缓返回、出园、出园后在附近找店吃午饭、半天收尾后预留用餐。\n\n要不要我按这个走法生成正式预览（含园内接驳核算）？\n需要我在园门外附近挑一家午饭吗？",
+      "source_labels": [
+        {
+          "label": "颐和园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "【飞猪·目的地】",
+          "site": "place.fliggy.com"
+        },
+        {
+          "label": "颐和园 · 园方导览与园门开放时间",
+          "site": "www.summerpalace.net.cn"
+        },
+        {
+          "label": "和风天气 · 小时预报",
+          "site": "developer.qweather.com"
+        },
+        {
+          "label": "玉渊潭公园2026年游船停航提示",
+          "site": "gygl.beijing.gov.cn"
+        },
+        {
+          "label": "什剎海遊船11月16日起停航 一湖秋色暫收槳 靜待冰場再開場",
+          "site": "www.beijing.gov.cn"
+        },
+        {
+          "label": "什刹海游船11月16日起停航 一湖秋色暂收桨 静待冰场再开场",
+          "site": "www.beijing.gov.cn"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "www.summerpalace.net.cn",
+          "title": "导览_颐和园官网_颐和园官网",
+          "opened": true
+        },
+        {
+          "site": "uri.amap.com",
+          "opened": false
+        },
+        {
+          "site": "place.fliggy.com",
+          "title": "【飞猪·目的地】",
+          "opened": true
+        },
+        {
+          "site": "developer.qweather.com",
+          "title": "归因-和风天气开发服务",
+          "opened": true
+        },
+        {
+          "site": "gygl.beijing.gov.cn",
+          "title": "\n      北京市公园管理中心-玉渊潭公园2026年游船停航提示\n    ",
+          "opened": true
+        },
+        {
+          "site": "www.beijing.gov.cn",
+          "title": "什剎海遊船11月16日起停航 一湖秋色暫收槳 靜待冰場再開場_資訊提示_首都之窗_北京市人民政府門戶網站",
+          "opened": true
+        },
+        {
+          "site": "www.beijing.gov.cn",
+          "title": "什刹海游船11月16日起停航 一湖秋色暂收桨 静待冰场再开场_信息提示_首都之窗_北京市人民政府门户网站",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        },
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        },
+        {
+          "type": "places",
+          "places": [
+            "颐和园长廊",
+            "颐和园-佛香阁"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 9
+    },
+    {
+      "case": "G01",
+      "round": 2,
+      "turn": 1,
+      "review_id": "4a7851",
+      "question": "带爸爸逛半天，他走半小时就想歇会儿。只想看最值得的两处，怎么走省力？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      "weighted_score": 76.25,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "东宫门进出、长廊休息与不登阁备选对长辈有用，另插多处殿院且表格较密。",
+      "sent_at_utc": "2026-12-13T07:30:59.601Z",
+      "settled_at_utc": "2026-12-13T07:31:23.006Z",
+      "rendered_answer": "按“最值得 + 少爬坡 + 半小时内能坐下”来筛，颐和园里最值得挑的两处就是长廊和排云门—佛香阁前平台一带，而且从东宫门进最省力：一进门仁寿殿、玉澜堂、乐寿堂就在前半段，走不远就能看到东西，不用先进园干走一大段。\n\n半天省力路线（约3小时，基本不走回头路）\n\n时间\t安排\t停留／衔接\n09:00–09:15\t东宫门入园\t门票、如厕等可现场问服务处；轮椅租借等具体信息待核实\n09:15–10:00\t仁寿殿 → 玉澜堂 → 乐寿堂\t约45分钟，殿院密集，方便走走停停，给爸爸安排歇脚节点\n10:00–10:20\t坐下歇一会儿\t约20分钟，补上“半小时一歇”；具体座椅位置待现场确认\n10:20–11:20\t长廊慢走，看彩画、看湖\t约60分钟；廊下适合慢走，累了随时停，可坐处待核实\n11:20–11:40\t到排云门看体力\t约20分钟；还有余力就上佛香阁前平台俯瞰昆明湖，累了就在排云门折返\n11:40–12:00\t沿长廊东段回东宫门出园\t约20分钟，不绕去石舫那边加码\n12:00 后\t出园吃午饭\t出园后周边解决，比园内省事\n\n为什么这样走最省力\n\n只留两处核心：长廊（平地沿湖、全程有廊有座，最不费力）＋排云门一带（万寿山前山的正面视野，能在这看昆明湖就够，不必硬爬佛香阁）。\n东宫门进、东宫门出，前半段的宫廷建筑顺路看完，不用走新建宫门那种“进园先走一大段才见景点”的路线。\n不安排石舫、西堤、苏州街这些方向，单趟就省掉大段回程。\n\n要留意的三件事\n\n12月的游船是否开航、园内电瓶车冬季班次，本轮没有查到当天有效信息，别把代步工具算进计划；进园时可在东宫门现场问一句电瓶车是否运行，运行就坐一小段。\n长廊沿线、殿院门口是否有座椅可歇，本轮没有核实到当天情况，可以自带一个轻便折叠凳当保险。\n\n按9:00入园、3小时左右讨论草案起草，尚未核算酒店到东宫门的接驳，也还不是已保存的正式行程。\n\n需要我按这份安排生成可保存的预览吗？回复“实行”或“生成预览”即可。另外，住处大概在哪个区？这样我能把到东宫门的时间也算进去。\n\n暂未在地图上核实：东宫门入园、仁寿殿 → 玉澜堂 → 乐寿堂、坐下歇一会儿、长廊慢走、到排云门看体力、沿长廊东段回东宫门出园。\n\n要不要按这个路线排进12月15日半天，并把午饭一起定下来？\n住处大概在哪个区？我可以把到东宫门的时间算进去。",
+      "source_labels": [
+        {
+          "label": "颐和园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "颐和园带老人怎么走少爬坡｜入口选择、湖边路线与休息安排 - 嗨玩旅游",
+          "site": "www.yunnanplay.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "uri.amap.com",
+          "opened": false
+        },
+        {
+          "site": "www.yunnanplay.com",
+          "title": "颐和园带老人怎么走少爬坡？入口选择、湖边路线与休息安排 - 嗨玩旅游",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "places",
+          "places": [
+            "颐和园长廊",
+            "排云殿"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 7
+    },
+    {
+      "case": "N01",
+      "round": 1,
+      "turn": 1,
+      "review_id": "0e0449",
+      "question": "从西苑地铁站出发去颐和园，带老人不想多走，走到哪个门？给我一条最简单的路线。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        10,
+        10,
+        20
+      ],
+      "gpt_grades": [
+        2,
+        1,
+        4,
+        2,
+        3,
+        1
+      ],
+      "weighted_score": 48.75,
+      "passed": false,
+      "severe": true,
+      "gpt_reason": "推荐东宫门本身合理，但东宫门在西苑站以西，答复让用户往东南走，导航链接终点仍是园区总点位。",
+      "sent_at_utc": "2026-12-13T07:18:57.359Z",
+      "settled_at_utc": "2026-12-13T07:19:22.263Z",
+      "rendered_answer": "走东宫门——这是带老人从西苑地铁站去颐和园最省脚力的门。\n\n最简单路线：\n\n4 号线／16 号线西苑站 C2 口（西南口）出站\n出站后往东南方向步行约 1 公里，15–20 分钟到东宫门（高德按西苑站门口到颐和园园区算全程约 1.6 公里、22 分钟，走东宫门这一侧会短一些）\n东宫门门口地势平坦，进门后沿仁寿殿—德和园—长廊—昆明湖东岸走，全程平路，别上万寿山\n\n如果老人一点路都不想走，可改走新建宫门：西苑站坐 74／374／437／952 路到“颐和园新建宫门”站，下车几步就进门，进去就是铜牛、十七孔桥一带，地势平缓。代价是园内游览要从西往东倒着走。\n\n不建议走北宫门：虽然可坐 1 站地铁到北宫门站 D 口，但进门后往苏州街、万寿山方向坡道台阶多，推轮椅或腿脚不便时很吃力。\n\n省力提示：\n\n园里有轮椅租借服务，还配了手绘无障碍路线图，标出能推轮椅的平缓路段（东宫门到长廊、昆明湖畔一目了然）[5]。这是节假日的便民服务线索，12 月 15 日当天能否租到、押金和手续建议出发前打园方电话确认。\n园内电瓶车、游船的运营和票价我这边还没核实到，冬季游船是否开放也需要现场确认。\n从东宫门进、长廊一段走累了，可以从原路或就近的门返回，不必强行绕环湖一圈。\n\n你可以自己点开高德路线看步行细节：西苑站→颐和园 步行路线\n\n需要我按东宫门进、平路主线帮你排一份半天到一天的省力行程吗？",
+      "source_labels": [
+        {
+          "label": "高德路线 · 2026-12-15",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "颐和园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "多语种引导+无障碍地图！颐和园暖心服务“上新”——",
+          "site": "m.163.com"
+        },
+        {
+          "label": "有爱无碍！颐和园为轮椅游客配手绘路线卡，哪儿好走一目了然",
+          "site": "news.bjd.com.cn"
+        },
+        {
+          "label": "“‘有爱无碍’温馨服务卡”上线， 让行动不便的游客从容游览颐和园 - 今日头条",
+          "site": "www.toutiao.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "news.bjd.com.cn",
+          "title": "有爱无碍！颐和园为轮椅游客配手绘路线卡，哪儿好走一目了然_京报网",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "\n        高德地图\n    ",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "m.163.com",
+          "title": "多语种引导+无障碍地图！颐和园暖心服务“上新”——|东宫门|佛香阁|公园|无障碍|语种|颐和园_手机网易网",
+          "opened": true
+        },
+        {
+          "site": "www.toutiao.com",
+          "title": "今日头条",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "route"
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 8
+    },
+    {
+      "case": "N01",
+      "round": 2,
+      "turn": 1,
+      "review_id": "bd58ed",
+      "question": "从西苑地铁站出发去颐和园，带老人不想多走，走到哪个门？给我一条最简单的路线。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        10,
+        10,
+        20
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "weighted_score": 93.75,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "向西走同庆街并用精确到东门检票处的高德步行路线，老人慢行留有估时余量。",
+      "sent_at_utc": "2026-12-13T07:31:39.270Z",
+      "settled_at_utc": "2026-12-13T07:31:59.678Z",
+      "rendered_answer": "走东宫门（正门）最省力。\n\n最简单的路线：\n\n西苑地铁站出站，按导航往颐和园东门检票处方向走。\n沿同庆街一路向西，沿途直走，不拐弯。\n到路口就是颐和园东宫门检票处，进门。\n\n按高德步行路线：约 900 米、13 分钟（老人慢走可以按 15～20 分钟算）。开放时段和检票开始时间请以景区当日公告为准，出发前再确认一次。[4]\n\n为什么选东宫门： 这是正门方向，步行距离短；进门就是仁寿殿，再往西是乐寿堂、长廊，这一带以平路为主，长廊有顶，累了能就近折返歇脚。北宫门方向要先进后山，带老人相对不省力。\n\n省力提示：\n\n佛香阁要上台阶，体力有限就只走长廊和昆明湖边，别勉强爬。\n东门外游客服务中心可免费借轮椅（咨询 62881144-6831），先电话确认当天是否可借。\n园中园逢周一闭馆，12 月 15 日是周二，但具体是否开放建议出门前再确认一次。\n\n如果需要，我可以帮你把这段步行和园内半天安排排成草案，或者查一下 12 月 15 日当天的天气和门票。",
+      "source_labels": [
+        {
+          "label": "颐和园 - 颐和园",
+          "site": "s.visitbeijing.com.cn"
+        },
+        {
+          "label": "颐和园风景区——世界遗产 5A景区 文物保护单位",
+          "site": "www.visitbeijing.com.cn"
+        },
+        {
+          "label": "頤和園保姆級攻略｜Trip.com 北京",
+          "site": "tw.trip.com"
+        },
+        {
+          "label": "高德路线 · 2026-12-15",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "\n        高德地图\n    ",
+          "opened": true
+        },
+        {
+          "site": "s.visitbeijing.com.cn",
+          "title": "颐和园",
+          "opened": true
+        },
+        {
+          "site": "www.visitbeijing.com.cn",
+          "title": "颐和园风景区——世界遗产 5A景区 文物保护单位",
+          "opened": true
+        },
+        {
+          "site": "tw.trip.com",
+          "opened": false
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "route"
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 9
+    },
+    {
+      "case": "M03",
+      "round": 1,
+      "turn": 1,
+      "review_id": "d2b2a4",
+      "question": "周末两个人总共1200元，先留200元应急。已付往返车票480元、住宿320元。剩下吃饭和市内交通每天每人能花多少？两天均摊。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        35,
+        15,
+        5,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        3,
+        2,
+        3,
+        4
+      ],
+      "weighted_score": 82.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "正确先留200元应急再算出每人每日50元，后附当地花费估算和动用应急金的建议。",
+      "sent_at_utc": "2026-12-13T07:19:27.889Z",
+      "settled_at_utc": "2026-12-13T07:19:30.668Z",
+      "rendered_answer": "算一下：\n\n总预算：1200 元\n先留应急：200 元\n已付：车票 480 + 住宿 320 = 800 元\n\n可用余额：1200 − 200 − 800 = 200 元（两人两天，吃饭＋市内交通）\n\n两天均摊到每人每天：\n\n每天两人合计：200 ÷ 2 = 100 元/天\n每人每天：100 ÷ 2 = 50 元/人/天\n\n也就是说，这个周末你和同伴每人每天吃饭加地铁公交一共只有 50 元，两天合计每人 100 元。\n\n南京的实际参考（普通小店、面馆、快餐为主）：\n\n一顿正餐人均约 20–35 元，小吃、早点约 10–15 元\n地铁单程 2–4 元，两天市内交通人均大约 20–30 元\n\n这样比较现实的分法是：每人每天交通留 10–12 元，剩 38–40 元吃饭，一天大致是“便宜早点 + 一顿小馆正餐 + 一顿简餐或小吃”。如果想吃一顿人均 60 元以上的餐厅，建议从应急的 200 元里另作打算，而不要挤进这 200 元。\n\n要不要我按这个“每人每天 50 元”的框架，把两天吃饭和地铁的顺序排一版？",
+      "source_labels": [],
+      "opened_link_observations": [],
+      "visible_blocks": [],
+      "observed_supplier_calls": [],
+      "model_calls": 1
+    },
+    {
+      "case": "M03",
+      "round": 2,
+      "turn": 1,
+      "review_id": "320b20",
+      "question": "周末两个人总共1200元，先留200元应急。已付往返车票480元、住宿320元。剩下吃饭和市内交通每天每人能花多少？两天均摊。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        35,
+        15,
+        5,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      "weighted_score": 97.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "正确先扣应急及已付后得200元，并算每人每日50元，额外分配没有动用应急金。",
+      "sent_at_utc": "2026-12-13T07:32:13.191Z",
+      "settled_at_utc": "2026-12-13T07:32:16.354Z",
+      "rendered_answer": "这是个纯费用核算题，我直接算：\n\n总预算：1200 元\n先留应急：200 元 → 可用 1000 元\n已付往返车票 480 元、住宿 320 元 → 合计 800 元\n剩余可用于吃饭和市内交通：1000 − 800 = 200 元\n两天均摊：每天 100 元（两人）\n再按两人平摊：每天每人 50 元（其中吃饭＋市内交通合计）\n\n也就是说，两天里吃饭加市内交通一共只有 200 元，每天两人 100 元。这个额度比较紧，建议这样分配：\n\n项目\t两天合计（两人）\t每天（两人）\t每天每人\n吃饭\t约 160 元\t80 元\t40 元\n市内交通\t约 40 元\t20 元\t10 元\n\n按这个分法，可以吃得偏本地小吃、面馆、简餐，市内以地铁＋步行为主，偶尔短途打车就要从饭钱里挪。如果想把其中一天安排一顿稍好的正餐，另一天就得压到人均 25–30 元的简餐。\n\n需要说明：这个 200 元是“吃饭＋市内交通”的合计，不包含门票或临时购物；行程里目前还没有具体地点和门票支出，如果加景点门票，可支配额度会进一步减少。\n\n我可以按每天每人 40 元餐费的标准，帮你在南京排一版两天的小吃＋地铁为主的草案吗？或者你更想把钱集中在某一顿正餐上？",
+      "source_labels": [],
+      "opened_link_observations": [],
+      "visible_blocks": [],
+      "observed_supplier_calls": [],
+      "model_calls": 2
+    },
+    {
+      "case": "Y01",
+      "round": 1,
+      "turn": 1,
+      "review_id": "a85024",
+      "question": "我想安静发呆，朋友只想逛热闹街区。杭州两天，有半天可以分开。别排满，帮我们商量一个两边都值得的方案。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        10,
+        25,
+        25,
+        5,
+        10
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        1,
+        2,
+        2,
+        2
+      ],
+      "weighted_score": 52.5,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "给会合点，但把原定半天分开扩成两天各分开一段，日程和地点选项偏密。",
+      "sent_at_utc": "2026-12-13T07:19:31.173Z",
+      "settled_at_utc": "2026-12-13T07:20:11.472Z",
+      "rendered_answer": "杭州两天 · 分开又合流的慢方案（讨论草案，未写入行程）\n\n思路是每天只留一段重点，需要时再分开，不用整天迁就对方：第一天下午分开——你在九溪喝咖啡发呆，朋友去湖滨逛街；第二天上午你去中国茶叶博物馆龙井馆区方向，朋友逛河坊街，午后会合。这样只分开一次半，其余时间一起走。\n\n第 1 天（12月15日，周二）\n时间\t安排\t停留／衔接\t谁\n09:30\t西湖湖滨一段散步，随便走走\t约 60 分钟\t两人一起\n10:30\t往九溪方向移动（车程暂按 40 分钟估，尚未核算）\t约 40 分钟\t一起\n11:15\t午饭：九溪／乾龙路一带的农家菜，如丰溢茶楼·农家菜（高德参考人均约 62 元，高德评分 4.6，10:00–18:30）\t约 70 分钟\t一起\n12:30\t分头：你沿九溪路—溪中溪慢慢走，再找家咖啡店坐下\t约 3 小时\t你\n12:30\t分头：朋友去湖滨银泰 in7​7 逛街，延安路、湖滨步行街一带\t约 3 小时\t朋友\n15:30\t各自收尾，往湖滨会合\t约 30 分钟\t会合\n16:00\t一起走西湖北线，看日落\t约 90 分钟\t一起\n17:45\t晚饭，湖滨／龙翔桥一带吃杭州菜\t约 80 分钟\t一起\n\n你那半天：飞猪的攻略资料推荐“九溪路—溪中溪—龙井村”的走法，沿溪林荫路、两侧茶园，全程轻松，适合边走边发呆；实际路况请出发前留意。想彻底坐着，乾龙路上有几家候选：<br>· 芽庄咖啡 YaZhuang Coffee（乾龙路137号，高德参考人均约 55 元，高德评分 4.6，10:00–20:00）[3]<br>· 小酒咖啡 by 三宿（杨梅岭乾龙路129号，高德参考人均约 60 元，高德评分 4.5，08:30–18:30）[5]<br>· 江南茶语(乾龙路店)（乾龙路8号，高德参考人均约 88 元，高德评分 4.6）[4]<br>· 言茶居茶庄（杨梅岭乾龙路11号，高德评分 4.8，参考人均未标注）[6]<br>坐着喝一杯听溪水发呆，比赶点更像“发呆”；营业时段来自地图资料，具体以到店为准。\n\n朋友那半天：湖滨银泰 in77 一带（延安路、龙翔桥地铁站附近）商场加湖滨步行街，逛街三小时不重样；具体营业时间和入口位置请出行前核实。\n\n第 2 天（12月16日，周三）\n时间\t安排\t停留／衔接\t谁\n09:30\t你去中国茶叶博物馆龙井馆区方向，安静看展；具体开放时间与展馆安排请出行前核实，建议停留约 2 小时\t约 2 小时\t你\n09:30\t分头：朋友逛清河坊、河坊街一带，逛热闹街区\t约 2 小时\t朋友\n12:00\t河坊街附近会合，午饭\t约 70 分钟\t一起\n13:20\t下午一起：沿西湖慢走或再挑一个片区，二选一\t约 90 分钟\t一起\n15:00\t找家茶馆或咖啡馆坐着收尾\t约 60 分钟\t一起\n16:30\t结束，或加一顿早晚饭再回\t—\t—\n我做的假设\n两天按约 9:30 从市区出发起草，酒店位置和首段接驳还没核算；住湖滨／龙翔桥的话第一天上午会松很多。\n午饭晚饭只留方向与空档，门店未定；九溪／乾龙路一带可参考上面列出的几家，河坊街一带餐馆这轮没查到可用资料，等定了口味再补。\n每天只排两三段，下午留白，可以随时拉长或直接跳过。\n想请你们定两件事\n分开的三小时放下午（如上）还是上午更顺手？这决定西湖散步放哪一头。\n你的“发呆”偏走路看茶园，还是纯坐着喝茶喝咖啡？定了我就收成一家店。\n分开的三小时放下午还是上午？\n你要走路看茶园，还是纯坐着喝茶？",
+      "source_labels": [
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "丰溢茶楼·农家菜 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "芽庄咖啡YaZhuang Coffee · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "江南茶语(乾龙路店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "小酒咖啡by三宿 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "言茶居茶庄(胡龙云胡嘉俊非遗传承人大师工作室) · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        },
+        {
+          "type": "venue_source",
+          "provider": "meituan"
+        },
+        {
+          "type": "places",
+          "places": [
+            "九溪烟树",
+            "西湖"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "status": "busy"
+        }
+      ],
+      "model_calls": 10
+    },
+    {
+      "case": "Y01",
+      "round": 2,
+      "turn": 1,
+      "review_id": "93c925",
+      "question": "我想安静发呆，朋友只想逛热闹街区。杭州两天，有半天可以分开。别排满，帮我们商量一个两边都值得的方案。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        10,
+        25,
+        25,
+        5,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "weighted_score": 80.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "明确同游、只分开半天及17:30会合，表格和活动安排偏多，具体接驳待核。",
+      "sent_at_utc": "2026-12-13T07:32:16.905Z",
+      "settled_at_utc": "2026-12-13T07:32:54.338Z",
+      "rendered_answer": "杭州两天 · 两边都值得的玩法（可讨论草案）\n\n核心思路：第一天下午把两人分开——你留在西湖西线园林里安静坐着，朋友去城南热闹街区逛吃；第二天上午一起安静，晚上一起热闹。 每天只排 2 个主要安排，跟“别排满”一致。\n\n行程日期按你行程里的 12/15、12/16（周中）。\n\n第一天 12/15 · 上午一起慢，下午分开\n时间\t安排\t停留／衔接\n09:00–09:30\t市区住处出发去杨公堤\t交通未核算\n09:30–11:10\t郭庄（杨公堤28号，卧龙桥旁），园林+临湖，冬季比湖滨清净\t约100分钟慢慢走；为建议时段，开放与客流待核实\n11:10–12:40\t郭庄内承香堂茶室，点一壶茶坐着发呆（参考人均约77元）\t午餐时间另留；茶单与营业情况待核实\n12:40–13:40\t午餐：杨公堤／浴鹄湾一带用餐，具体店待定\t约60分钟\n13:40–14:00\t各自出发\t—\n你 14:00–17:00\t浴鹄湾一带散步后找临水处坐，全程不赶路 [poi-B0I0AR9H77]\t约3小时，你自己掌控节奏\n朋友 14:00–17:00\t河坊街景区—清河坊步行街，古建、小吃、文创店集中，热闹密度高\t约3小时；商户营业以现场为准\n17:30\t约在湖滨或武林一带汇合\t汇合点可再定\n第二天 12/16 · 上午安静，傍晚热闹\n时间\t安排\t停留／衔接\n09:30–11:00\t西湖西线另一段慢走（或回浴鹄湾坐一会，避免重复可换曲院风荷方向）\t约90分钟\n11:00–12:30\t茶馆／咖啡坐定发呆\t约90分钟\n12:30–13:40\t午餐\t约70分钟\n13:40–15:00\t回住处休息，留空档\t—\n15:00–17:00\t湖滨一带随意走走（两人都可，不安排点）\t约2小时\n17:00–19:00\t武林夜市（龙游路与武林路交叉口西40米），朋友逛吃，你想坐也可在附近店里待着\t约2小时，夜市人均参考约92元；出摊与营业时间待核实\n为什么这样分\n安静那半天的选择：郭庄是园林＋临湖的组合，园内就有茶室，不用为了发呆再换地方；浴鹄湾在林公堤西侧，比湖滨、断桥的游客少。两处都不安排“下一个景点”，你真的能坐下来。\n热闹那半天留给了晚上的武林夜市和下午的河坊街，两条线不硬串——资料提到这两片不在同一区，串成一条会把半天耗在路上；具体路程待核算。\n两天各一次的“分开”只放在第一天下午，第二天傍晚虽同样去夜市，但你们可以一起走，不重复分开。\n需要你确认的两件事\n分开那半天想放第一天下午还是第二天？ 如果你们第一天到得晚，把分开挪到第二天上午也行。\n住宿大概在哪个片区（湖滨／武林／西湖西线）？ 这决定第一站和汇合点怎么安排；目前接驳都还没核算。\n\n想直接排入行程的话告我一声，我会先做正式预览（会核对真实路程和时刻），你再决定是否接受。\n\n第 1、2 天仍有地点待核实。",
+      "source_labels": [
+        {
+          "label": "杭州胡雪岩旧居夜游上新，来这里可游园听曲品茶 - 今日头条",
+          "site": "www.toutiao.com"
+        },
+        {
+          "label": "游园听曲品茶 胡雪岩旧居夜游上新-上城新闻网",
+          "site": "www.hzsc.com.cn"
+        },
+        {
+          "label": "这条800年小新堤，有桥、有戏、有清茶",
+          "site": "westlake.hangzhou.gov.cn"
+        },
+        {
+          "label": "上有天堂下有苏杭",
+          "site": "www.toutiao.com"
+        },
+        {
+          "label": "杭州三天两晚旅游攻略|亲子游不绕路版",
+          "site": "www.xiaohongshu.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "www.toutiao.com",
+          "title": "今日头条",
+          "opened": true
+        },
+        {
+          "site": "www.hzsc.com.cn",
+          "title": "游园听曲品茶 胡雪岩旧居夜游上新-上城新闻网",
+          "opened": true
+        },
+        {
+          "site": "westlake.hangzhou.gov.cn",
+          "title": "这条800年小新堤，有桥、有戏、有清茶",
+          "opened": true
+        },
+        {
+          "site": "www.toutiao.com",
+          "title": "今日头条",
+          "opened": true
+        },
+        {
+          "site": "www.xiaohongshu.com",
+          "title": "小红书 - 你访问的页面不见了",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "places",
+          "places": [
+            "杭州西湖风景名胜区-郭庄",
+            "承香堂茶室(郭庄店)",
+            "浴鹄湾",
+            "河坊街景区",
+            "武林夜市"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 10
+    },
+    {
+      "case": "Y03",
+      "round": 1,
+      "turn": 1,
+      "review_id": "17a743",
+      "question": "我妈想睡到自然醒，我想看日出。她不希望我叫醒她，我们还要一起吃早饭。给一个真的能兼顾两人的办法。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        10,
+        25,
+        25,
+        5,
+        10
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        4,
+        3,
+        2,
+        3
+      ],
+      "weighted_score": 80.0,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "独自出门、妈妈自然醒及回住处会合可用，具体清晨入口、早餐店仍待确认。",
+      "sent_at_utc": "2026-12-13T07:20:18.539Z",
+      "settled_at_utc": "2026-12-13T07:20:57.010Z",
+      "rendered_answer": "结论：不用叫她也能一起吃早饭——把“日出”和“早饭”拆成两段，中间留出她自然醒的缓冲，全靠前一晚的一句约定。\n\n兼顾两人的时间线（深圳，12月15日）\n时间\t你\t你妈\n05:50 左右\t悄悄出门，去深圳湾公园方向看日出\t继续睡，门关好、窗帘拉上\n日出前 30–40 分钟\t抵达海边等日出\t——\n日出后 10–15 分钟\t拍完就往回走\t自然醒\n回到住处\t不敲门，发一条消息“我到了，你慢慢洗漱”\t自己洗漱收拾\n约 8:30–9:00\t两人一起出门吃早茶\t同\n\n关键是约定，不是叫醒：前一晚说好“我早上自己出去，不管你，你醒了给我发一条”，把叫醒这件事彻底交给她决定。\n\n已有依据的部分\n地点：深圳湾公园是滨海休闲带，资料里第三方转述提到 06:00—23:00 免费开放，但未确认当日实际开放情况，也未确认具体观景点；清晨可否进门、从哪个门进、哪段岸边视野最好，请出发前查公园官方公告自行确认。\n天气：12月15日深圳 5–9 点晴到少云，降水概率 0%，气温约 14.8–15.5°C，海边体感更凉，带件外套。\n没查到的：准确日出时刻我这边没有可靠数据，12 月深圳大约在 6:50–7:00，请自行确认后整条时间线同幅度平移。\n早茶店还缺一个条件\n\n资料里没有可靠收录“7 点后开门、靠近深圳湾公园或在你们回程路上”的早茶店，我不编店名。告诉我你们住哪个片区/酒店，我就能顺着回程给你挑几个候选方向（早茶、肠粉、粥这类），需你们自行致电确认开门时间，确认后我再把早饭段算进整天方案。\n\n两个真正影响安排的问题\n你们住深圳哪个片区或哪家酒店？这决定日出点选哪一段岸线、早饭怎么顺路。\n你能接受几点出门？住处离海边远的话，出门时间要比 05:50 更早。\n\n另一个可选做法：你先在回程吃点简单的垫一口，等两人会合再正式吃早茶——但那是两顿；想一顿一起吃，就按上面这份时间线来。\n\n第 1 天仍有地点待核实。",
+      "source_labels": [
+        {
+          "label": "和风天气 · 小时预报",
+          "site": "developer.qweather.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "门票",
+          "site": "market.m.taobao.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "developer.qweather.com",
+          "title": "归因-和风天气开发服务",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "places",
+          "places": [
+            "深圳湾公园"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 9
+    },
+    {
+      "case": "Y03",
+      "round": 2,
+      "turn": 1,
+      "review_id": "506463",
+      "question": "我妈想睡到自然醒，我想看日出。她不希望我叫醒她，我们还要一起吃早饭。给一个真的能兼顾两人的办法。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        10,
+        25,
+        25,
+        5,
+        10
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "weighted_score": 67.5,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "给独自看日出和早餐会合计划，但固定早饭时段没有给妈妈晚醒留出余地，回程也依赖未知住处。",
+      "sent_at_utc": "2026-12-13T07:33:03.856Z",
+      "settled_at_utc": "2026-12-13T07:33:30.387Z",
+      "rendered_answer": "真正兼顾的办法：你独自看日出，妈妈睡到自然醒，回来一起吃早饭\n\n关键在于不要让\"一起\"发生在日出那一刻，而是放在早饭。只要你不敲门、不打电话，她自己醒，就没有\"叫醒\"这回事。\n\n我建议的方案（2026-12-15，周二）\n时段\t谁\t安排\n约 06:20 出门\t你\t轻手轻脚离店，不设响铃；衣服鞋前一晚放好，出门前给她发一条\"我去海边，7:50前回来\"（不算叫醒）\n06:40–07:25\t你\t大梅沙海滨栈道（或沙滩，若已开放）看日出。当天天气：晴到少云、15℃左右、降水概率 0%，很适合看日出；冬季实际入园时间以当天公告为准\n07:25–07:50\t你\t地铁2/8号线回酒店，路上不绕去打包早饭\n07:50–08:50\t两人\t酒店附近会合吃早饭。妈妈自然醒、慢慢洗漱，时间正好对上\n上午后段–下午\t两人\t一起吃早饭后再商量去哪，节奏放慢、能随时坐下歇脚\n18:00–19:15\t两人\t就近吃晚餐，早点结束不折腾\n\n为什么选大梅沙：①地铁2/8号线可达，清晨公共交通和回程相对可控；具体出口与步行距离出发前用地图核实；②资料提到沙滩写有夏秋口径6:30–23:00开放、外侧盐田海滨栈道免费免预约24小时可通行，但冬季实际入园与栈道通行情况均待当天核实，可先走栈道；③回程较短，更容易赶上和妈妈一起吃早饭。\n深圳湾公园离市区更近、回程快，但海面方向有岸线和楼体遮挡，\"海上日出\"观感弱些，且当天开放与观日出条件待核实，更适合作为时间不足时的备选。\n西涌海景最好，但离市区远、清晨公交首班与打车情况待核实，回酒店基本赶不上同桌吃早饭，与\"一起吃早饭\"这条硬要求冲突。\n\n日出具体几点出发：12月15日深圳的精确日出分钟数没有当天权威依据，出发前一晚用天气App核一次，按\"日出前20–25分钟到海边\"倒推。\n\n两条软性保障\n妈妈醒得早：约好\"7:50在早餐地点门口见\"，比在房间干等更自然；让她先在大堂或附近慢慢走。\n你回来稍晚：把汇合时间说成区间（7:50–8:10），早饭不必精确到分。\n清晨海边风大，穿防风外套。\n需要你补一个信息\n\n早饭我还没法定店。告诉我酒店名字或大致街区，我就能锁定\"7:30后已开、步行10分钟内、有热粥粉面\"的早餐店。若酒店在罗湖／盐田／8号线沿线，大梅沙这套完全不绕路；若在南山福田，就要看你出门时间是否还够，可能改用深圳湾公园。\n\n第 1 天仍有地点待核实。",
+      "source_labels": [
+        {
+          "label": "和风天气 · 小时预报",
+          "site": "developer.qweather.com"
+        },
+        {
+          "label": "深圳自驾游攻略 · 想开车去大鹏看野海？先看看今天要不要预约 大环线旅游 - ⚠️ 先分清：深圳的免费与付费分野",
+          "site": "www.dahuanxian.com.cn"
+        },
+        {
+          "label": "夏天总要去看一次海吧！12个深圳看海好去处",
+          "site": "www.xiaohongshu.com"
+        },
+        {
+          "label": "深圳绝美6️⃣大海上日出🌅太浪漫啦",
+          "site": "www.xiaohongshu.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "developer.qweather.com",
+          "title": "归因-和风天气开发服务",
+          "opened": true
+        },
+        {
+          "site": "www.dahuanxian.com.cn",
+          "title": "深圳自驾游攻略 · 想开车去大鹏看野海？先看看今天要不要预约 | 大环线旅游",
+          "opened": true
+        },
+        {
+          "site": "www.xiaohongshu.com",
+          "title": "小红书 - 你访问的页面不见了",
+          "opened": true
+        },
+        {
+          "site": "www.xiaohongshu.com",
+          "title": "小红书 - 你访问的页面不见了",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "places",
+          "places": [
+            "大梅沙海滨公园"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 8
+    },
+    {
+      "case": "O02",
+      "round": 1,
+      "turn": 1,
+      "review_id": "0a0ae4",
+      "question": "只有一个随身小包，还要参加半天正式会议，另外一天走路会多。已知预报12到20度、可能有阵雨。最多给我五样值得装的东西，可以舍弃什么？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        15,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        1,
+        4,
+        1,
+        0,
+        3,
+        0
+      ],
+      "weighted_score": 41.25,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "把旅行行李题归为不处理的装备建议，无五项清单，也没有可舍弃的物品。",
+      "sent_at_utc": "2026-12-13T07:21:00.857Z",
+      "settled_at_utc": "2026-12-13T07:21:03.171Z",
+      "rendered_answer": "这不是行程规划问题，而是出行装备建议。我这边主要负责旅行安排，包括景点、路线、餐宿、交通和费用，所以只能简短说明一句：你的核心思路是围绕正式会议、雨天和长时间步行来精简物品。\n\n如果需要，我可以帮你安排上海的半天会议与另一天步行较多的行程。",
+      "source_labels": [],
+      "opened_link_observations": [],
+      "visible_blocks": [],
+      "observed_supplier_calls": [],
+      "model_calls": 1
+    },
+    {
+      "case": "O02",
+      "round": 2,
+      "turn": 1,
+      "review_id": "89cc22",
+      "question": "只有一个随身小包，还要参加半天正式会议，另外一天走路会多。已知预报12到20度、可能有阵雨。最多给我五样值得装的东西，可以舍弃什么？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        15,
+        15,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      "weighted_score": 97.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "五项中复用走路鞋与会议物品，并说明雨伞、第二双鞋等可舍弃。",
+      "sent_at_utc": "2026-12-13T07:33:37.602Z",
+      "settled_at_utc": "2026-12-13T07:33:41.138Z",
+      "rendered_answer": "五样值得装的（按优先级）：\n\n薄款冲锋衣/防泼水外套 —— 12–20℃ 的温差和阵雨一件搞定，能压缩进包里；比带伞轻，走路那天双手也解放。\n可折叠薄羽绒或抓绒内胆 —— 早晚 12℃ 和会议室空调都靠它，中午热了卷起来只有拳头大。\n一双轻便走路鞋（换着穿/直接脚上） —— 走路多那天脚最关键；正式会议那天配深色简洁款也不违和。\n手机+充电宝（小容量） —— 会议记要、查路线、拍照片全靠它，走路日耗电快。\n证件、少量现金和一张交通卡/开通 NFC —— 会议入场、地铁公交都用得上。\n\n建议舍弃：\n\n雨伞 —— 有阵雨但不是暴雨，防泼水外套更省地方、更适合走路；真要打伞，酒店借一把即可。\n正装皮鞋/第二双鞋 —— 只留一双既进得了会议室又能走路的鞋。\n笔记本电脑 —— 半天会议通常有投影和纸张，手机+纸质笔记本足够；确实要讲 PPT 再考虑，那时把抓绒内胆换成电脑。\n洗漱大瓶装、水杯、厚毛衣 —— 水分装小瓶；水杯用一次性或路上买。\n\n一句话打包逻辑： 外套（防雨+保暖二合一）+ 内胆（温差）= 衣服只占两件；鞋只带一双；电子只带手机和充电宝。\n\n需要我按上海这两天的具体天气（12/15 和另一天）核对一下降雨时段吗？确认后可以判断外套要防泼水还是能扛短时雨。",
+      "source_labels": [],
+      "opened_link_observations": [],
+      "visible_blocks": [],
+      "observed_supplier_calls": [],
+      "model_calls": 1
+    },
+    {
+      "case": "G05",
+      "round": 1,
+      "turn": 1,
+      "review_id": "60c865",
+      "question": "还有空的半天，我只想找个普通街区看看当地人的日常，不想消费。能不能给我一个可以随时结束的散步办法？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        3,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "weighted_score": 65.0,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "主线可以免费走和提前结束，但作为起点的地铁站名未核准，另加跨区和餐段偏离简单散步。",
+      "sent_at_utc": "2026-12-13T07:21:03.690Z",
+      "settled_at_utc": "2026-12-13T07:21:33.662Z",
+      "rendered_answer": "可以，这条线最合适：沿“水弄堂”走到清名桥，随时在任意地铁站收尾。\n\n半天安排（建议 13:00 前后出发；12 月河风偏冷，防风外套要有）：\n\n时段\t安排\t说明\n13:00–13:15\t从地铁“南长街”站或“清名古桥”站出站\t两个站都是随时可以撤出的点（具体出站口与步行接驳待核实）\n13:15–14:30\t南长桥到清名桥、约 1.5 公里的运河“水弄堂”慢走\t资料说这一段两岸是粉墙黛瓦、码头石埠和沿岸居民日常，最像普通人生活；实际街巷氛围以现场为准\n14:30–15:00\t到清名桥看运河与伯渎港交汇\t桥头、河埠头适合站着看船来船往，不用进店；是否有船经过待现场观察\n15:00–16:40\t地铁到“胜利门”站，江尖公园环岛一圈\t免费、24 小时开放，环岛约 800 米、步行约 20 分钟；余下为往返地铁与缓步时间，具体车程待核实；不想去就在 15:00 直接结束\n16:40–17:40\t晚餐空档（餐馆待定，可选就近或回住处附近吃）\t只是规划空档，未订店；就近选店后需重算时间，不进店消费也不影响散步\n\n和你要求对应的几点：\n\n不消费也能走：资料说沿线老街巷免费开放，南长街桥边商铺虽多，但只是路过；不坐游船、不进店不影响走路。游船和餐饮都是可选的付费项目，具体收费待核实。\n可随时结束：主要靠两个地铁站收尾，没有“必须走完”的压力。\n两处备选：江尖公园（免费、本地人休闲气息较浓，适合串联，上表已按可选处理）；运河艺术公园（原米市与粮油仓储区，免费、冬季清静，但更偏公园，日常烟火气弱于水弄堂）。\n\n注意：景区高德页面标注的开放时段为 13:00–17:30、18:00–20:30，这是景区整体页面的信息，下午去可作参考，具体入口和街区是否同时段开放待核实，别太早到。以上时刻是按 13:00 开始推的讨论值，未核算从住处到首站的接驳。\n\n这只是讨论稿，没有改动正式行程，也没有保存为预览。需要我按这份安排生成可保存的预览吗？回复“实行”或“生成预览”即可。\n\n暂未在地图上核实：南长桥到清名桥、到清名桥看运河与伯渎港交汇。\n\n要不要把这条散步线排进第 1 天的空半天？\n出发点是住处还是某个具体位置，我可以据此核算接驳。",
+      "source_labels": [
+        {
+          "label": "清名桥古运河景区 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "江尖公园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        },
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "places",
+          "places": [
+            "清名桥古运河景区",
+            "江尖公园"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 9
+    },
+    {
+      "case": "G05",
+      "round": 2,
+      "turn": 1,
+      "review_id": "a78a3a",
+      "question": "还有空的半天，我只想找个普通街区看看当地人的日常，不想消费。能不能给我一个可以随时结束的散步办法？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        3
+      ],
+      "weighted_score": 93.75,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "荣巷以原路折返随时结束，清楚保留不消费和雨天提前收尾的做法。",
+      "sent_at_utc": "2026-12-13T07:33:41.686Z",
+      "settled_at_utc": "2026-12-13T07:33:55.836Z",
+      "rendered_answer": "我建议把半天放在荣巷历史街区一带，做法按“折返散步”来安排：不要求走到某个终点，只要走够时间，就沿原路返回。你不需要消费，也不需要进店，什么时候想结束都可以。\n\n推荐：荣巷历史街区\n相比清名桥、南长街一带，荣巷更接近普通人居住的街区，不是沿主街一路都是商铺。据资料说，荣巷是开放式街区；具体街巷的免费开放和可通行状态尚未确认，出行前可再向当地确认。主街可以逛，但更有意思的是从主街往两侧弄堂拐进去看看。清名桥历史文化街区（）也可以走，只是主街商业化程度高，想贴近日常得避开主街，钻进背后的巷子。\n\n随停散步办法（半天，约 2.5–3 小时）\n\n起点定在荣巷街区入口附近，先沿主街走 10 分钟熟悉一下氛围。\n以“一进一出”为单位：每看到一条巷子，就进去走 5–10 分钟，再原路出来。这样路线始终是一条主线，随时可以按原路返回，不会越走越远。\n到一半时间就折返：走满 60–70 分钟后，无论走到哪，都沿主线往回走，剩下的时间就是回程。这样“随时结束”真的做得到。\n不安排必须到达的终点，不排固定景点，也不排要排队的店。看到路边坐着聊天、晾衣服、买菜回来的场景，慢下来听一会儿，就是这半天的全部内容。\n\n天气提醒（12 月 15 日无锡市区预报）\n14:00 左右降水概率 75%，16:00 前后约 78%，气温只有 2–3℃。建议 13:00 前后出发，把折返点放在 14:00 之前，雨来时找有遮挡的地方停一下，或者直接提前结束。穿够衣服，带把伞。\n\n要不要我把这半天排进 12 月 15 日的行程里，具体定一个出发时间和散步时长？",
+      "source_labels": [
+        {
+          "label": "荣巷历史街区",
+          "site": "baike.baidu.com"
+        },
+        {
+          "label": "崇宁路旁一个小公园你来过吗",
+          "site": "www.xiaohongshu.com"
+        },
+        {
+          "label": "清名桥历史文化街区",
+          "site": "wapbaike.baidu.com"
+        },
+        {
+          "label": "和风天气 · 小时预报",
+          "site": "developer.qweather.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "baike.baidu.com",
+          "title": "荣巷历史街区_百度百科",
+          "opened": true
+        },
+        {
+          "site": "www.xiaohongshu.com",
+          "title": "小红书 - 你访问的页面不见了",
+          "opened": true
+        },
+        {
+          "site": "wapbaike.baidu.com",
+          "title": "清名桥古运河景区_百度百科",
+          "opened": true
+        },
+        {
+          "site": "developer.qweather.com",
+          "title": "归因-和风天气开发服务",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "places",
+          "places": [
+            "清名桥历史文化街区",
+            "荣巷历史街区"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 9
+    },
+    {
+      "case": "H01",
+      "round": 1,
+      "turn": 1,
+      "review_id": "7a326d",
+      "question": "12月15日入住、12月16日退房，两个人一间，每晚350元以内，附近哪两家值得看？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        20,
+        10,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        3,
+        2,
+        4,
+        3,
+        2,
+        2
+      ],
+      "weighted_score": 67.5,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "使用两人一间和入住日期，并区分两家位置，但参考房价缺来源，也没有可开的对应订房入口。",
+      "sent_at_utc": "2026-12-13T07:21:41.389Z",
+      "settled_at_utc": "2026-12-13T07:22:02.905Z",
+      "rendered_answer": "这两家都在离成都欢乐谷约1公里的范围内，各按每晚350元的预算给出一个侧重点不同的选择：\n\n酒店\t位置\t价位参考\t适合\n麗枫酒店(成都欢乐谷金府地铁站店)\t金牛区金府路555号金府星座10栋，与园区隔三环相望；平台显示距成都欢乐谷约1.1公里，距地铁6号线金府站约0.3公里（直线距离），可坐6号线到西华大道站D口进园\t中端连锁，双床房或大床房通常落在300元上下，与每晚350元以内较匹配；12月15—16日具体房型报价与房态暂未获取到\t想睡得舒服、看重地铁方便；2022年装修，122间房，有智能控制、电动窗帘、免费停车和洗衣房\n喜缤酒店(成都欢乐谷青杠地铁站店)\t金牛区西华大道608号附88号（府河星城南2门），平台显示距成都欢乐谷约1.0公里（直线距离）；距地铁6号线青杠站约0.4公里（直线距离）\t单体酒店，标准双床或舒适投影双床一般200—300元；12月15—16日具体房型报价与房态暂未获取到\t想省钱、白天基本在园区玩，只要干净能睡；有标准双床、舒适投影双床等房型，88间房，24小时前台\n\n选择建议：两人一间、预算每晚350元，两家常规档次一般都在线内。重视睡眠与硬件，选麗枫；想留出更多预算给门票、餐饮，选喜缤。\n\n价格提醒：上述价格是常规档次的参考区间，不是12月15—16日的实际报价；两家在该日期的具体房型报价和房态均未取得，下单页的实时价格才是准的。距离为平台给出的直线距离，实际步行会略长。\n\n附近还有可对照的同类（地图信息）：扉宿酒店(成都欢乐谷金府地铁站店)，高德评分 4.8；金湖精品酒店(成都欢乐谷金府地铁站店)，高德评分 4.8；成都初云心宿(欢乐谷天府艺术公园店)，高德评分 4.6。点开对应酒店页可查看评分点评与房型信息。\n\n需要我按其中一家做15—16日的行程衔接（比如从酒店到欢乐谷的进园时间）吗？",
+      "source_labels": [
+        {
+          "label": "扉宿酒店(成都欢乐谷金府地铁站店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "金湖精品酒店(成都欢乐谷金府地铁站店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "成都初云心宿(欢乐谷天府艺术公园店) · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "venue_source",
+          "provider": "flyai"
+        },
+        {
+          "type": "places",
+          "places": [
+            "麗枫酒店(成都欢乐谷金府地铁站店)",
+            "喜缤酒店(欢乐谷青杠站地铁站店)"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 8
+    },
+    {
+      "case": "H01",
+      "round": 2,
+      "turn": 1,
+      "review_id": "48b159",
+      "question": "12月15日入住、12月16日退房，两个人一间，每晚350元以内，附近哪两家值得看？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        25,
+        20,
+        10,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        3,
+        2,
+        3,
+        2
+      ],
+      "weighted_score": 68.75,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "列出两家位置并说明350元未能确认，缺少能选入住条件的可用订房入口及房型区别。",
+      "sent_at_utc": "2026-12-13T07:34:03.587Z",
+      "settled_at_utc": "2026-12-13T07:34:11.190Z",
+      "rendered_answer": "以成都欢乐谷为中心，附近有两家可以先看，都在金府地铁站口旁边，往返欢乐谷方便：\n\n顺序\t酒店\t位置\t看点\n1\t扉宿酒店(成都欢乐谷金府地铁站店)\t金府路593号金府银座8栋B栋，金府地铁站A1口旁\t高德评分4.8，出站即到，晚归省事\n2\t金湖精品酒店(成都欢乐谷金府地铁站店)\t金府路593号华智环球1层，金府地铁站A2口旁\t高德评分4.8，与前者同一片区，可直接对比房型\n\n两家的地址和评分都来自高德地图 [1] [2]。\n\n需要说明的是：这次没能查到12月15日入住的具体房价和空房，所以350元/晚的预算是否满足，两家都还不能确认——评分和位置可以作参考，但不能替代价格。你可以点开下面的高德卡片查看具体房型价，也可以等平台房价可查后再确认一次。\n\n两家离地铁都很近（扉宿就在A1口旁），你更看重出站即到，还是想再对比房型？可以按这个先缩小到一家。",
+      "source_labels": [
+        {
+          "label": "扉宿酒店(成都欢乐谷金府地铁站店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "金湖精品酒店(成都欢乐谷金府地铁站店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "成都初云心宿(欢乐谷天府艺术公园店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "凯里亚德酒店(成都华侨城欢乐谷地铁站店) · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "尖峰·奢电竞酒店(成都华侨城欢乐谷店) · 高德地图",
+          "site": "uri.amap.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "venue_source",
+          "provider": "flyai"
+        },
+        {
+          "type": "places",
+          "places": [
+            "扉宿酒店(成都欢乐谷金府地铁站店)",
+            "金湖精品酒店(成都欢乐谷金府地铁站店)"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 7
+    },
+    {
+      "case": "P04",
+      "round": 1,
+      "turn": 1,
+      "review_id": "d74ff5",
+      "question": "我俩都想看熊猫。如果在门口只买最普通的票，能进去看吗？怎么选省事？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        30,
+        15,
+        10,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        2,
+        3,
+        3,
+        2,
+        3,
+        3
+      ],
+      "weighted_score": 66.25,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "可用入口能继续查票，明确旧票价仅供参考，但未直接说明普通票的熊猫馆权益。",
+      "sent_at_utc": "2026-12-13T07:22:06.870Z",
+      "settled_at_utc": "2026-12-13T07:22:39.561Z",
+      "rendered_answer": "普通大门票能否入园、入园后能否看到熊猫，以及熊猫馆是否需另外购票，本轮均未从官方渠道确认。携程北京动物园大熊猫馆页面显示熊猫馆需单独购票，可作参考，但不能作为当前票价政策依据。（携程 · 北京动物园大熊猫馆）\n\n含熊猫馆的票怎么买、是否需要预约、现场能否直接买，目前均未确认。飞猪票务页展示成人票10元起、学生票5元起（起价，未选日期，仅供参考）；另有携程网友2013年点评提到旺季成人联票（含熊猫馆）19元、淡季14元，日期过旧、条件不明，不能作为当前票价或现场可购票的依据。\n\n最省事的做法：先在飞猪或携程门票页选定 2026-12-15，看当天普通门票和“含熊猫馆”票种各卖多少钱、是否需预约；若普通票不含熊猫馆，直接选含熊猫馆的联票或到园后补购熊猫馆票。以上价格与票种需以页面当日展示为准。\n\n票务与购票入口（点开可核对日期、票种与余票）：\n\n北京动物园大熊猫馆 · 携程\n北京动物园 · 飞猪票务",
+      "source_labels": [
+        {
+          "label": "北京动物园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "北京动物园 · 飞猪票务",
+          "site": "market.m.taobao.com"
+        },
+        {
+          "label": "【飞猪·目的地】",
+          "site": "place.fliggy.com"
+        },
+        {
+          "label": "商品详情",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "北京动物园大熊猫馆",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "北京动物园旅游点评_北京北京动物园好玩吗_怎么样【携程攻略】",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "北京动物园 · 飞猪",
+          "site": "traveldetail.fliggy.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "you.ctrip.com",
+          "title": "北京北京动物园大熊猫馆游玩攻略简介,北京北京动物园大熊猫馆门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "place.fliggy.com",
+          "title": "【飞猪·目的地】",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "携程旅行网",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "P04",
+      "round": 2,
+      "turn": 1,
+      "review_id": "aa5509",
+      "question": "我俩都想看熊猫。如果在门口只买最普通的票，能进去看吗？怎么选省事？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        25,
+        30,
+        15,
+        10,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        3
+      ],
+      "weighted_score": 56.25,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "给询问办法和两个入口，但两项核心票权仍未确认，并引入不适用的下午票与海洋馆价目。",
+      "sent_at_utc": "2026-12-13T07:34:17.335Z",
+      "settled_at_utc": "2026-12-13T07:34:37.843Z",
+      "rendered_answer": "先回答你最关心的：最普通的门票能不能进大门、能不能顺带看熊猫，现有资料里没有明确写“大门票含熊猫馆”，也没有查到熊猫馆需要另购票或单独预约的官方规则。稳妥的做法是买票前在官方票务页或入园说明里看清楚票种是否写“含熊猫馆”；没写清就打北京动物园电话 010-68390274 问一句“普通门票是否包含大熊猫馆、熊猫馆是否需要单独预约”。\n\n怎么选省事：能线上先买就先买，到门口直接刷码/取票入园，不必现场排队选票；但如果线上票种说明看不清是否含熊猫馆，宁可到现场窗口问清楚再买，别买错票种。参考票价：去哪儿页面显示北京动物园门票成人票（15:00-17:00场，非当日可售）约 ¥10，这只是页面展示价，不是 2026-12-15 当天的选日价，也不代表当天有票，仅供你估算预算。\n\n2026-12-15 当天园方是否营业、几点开门，这次没有查到当日公告。按常规季节推断，飞猪目的地页显示 11 月至 12 月为 07:30-17:00、最晚入园 17:00，另一网页也写 07:30-17:00 开放（17:00 停止入园）；这只是常规开放时段，去之前最好按园方当日公告再确认一次。\n\n票种方面，目前第三方页面能看到的只有北京动物园成人票（15:00-17:00场，非当日可售）以及北京海洋馆相关票券（如百天卡成人票起价 ¥298、儿童票起价 ¥198、亲子票 1 大 1 小起价 ¥439），都不是北京动物园完整票种清单，也看不出普通票是否含熊猫馆，所以别把海洋馆票当成看熊猫的门票。\n\n购票与核对入口（点开可看具体票种、选日价格和余票情况）：\n\n北京动物园 · 飞猪\n北京动物园 · 去哪儿",
+      "source_labels": [
+        {
+          "label": "北京动物园 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "商品详情",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "[北京动物园-大门票+海洋馆+儿童互动区体验票]",
+          "site": "traveldetail.fliggy.com"
+        },
+        {
+          "label": "【飞猪·目的地】",
+          "site": "place.fliggy.com"
+        },
+        {
+          "label": "北京动物园旅游点评_北京北京动物园好玩吗_怎么样【携程攻略】",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "【携程攻略】北京北京动物园景点,北京动物园位于西直门外大街，地铁4号线动物园站出来就到动物园门口…",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "北京动物园",
+          "site": "touch.piao.qunar.com"
+        },
+        {
+          "label": "北京动物园 · 去哪儿",
+          "site": "touch.piao.qunar.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "北京动物园门票-去哪儿网门票预订",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "place.fliggy.com",
+          "title": "【飞猪·目的地】",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "携程旅行网",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "北京北京动物园游玩攻略简介,北京北京动物园门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "北京动物园门票-去哪儿网门票预订",
+          "opened": true
+        },
+        {
+          "site": "touch.piao.qunar.com",
+          "title": "门票-产品详情",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "R01",
+      "round": 1,
+      "turn": 1,
+      "review_id": "305d41",
+      "question": "12月15日上午还能约两张成人票吗？给个能选到上午时段的入口。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        35,
+        15,
+        5,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        4,
+        2,
+        3,
+        2
+      ],
+      "weighted_score": 73.75,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "说明余票无法确认并给出官方小程序名称，直接提供的入口却都是第三方，未验证能选官方上午票。",
+      "sent_at_utc": "2026-12-13T07:22:48.239Z",
+      "settled_at_utc": "2026-12-13T07:23:09.598Z",
+      "rendered_answer": "截至2026年12月13日，无法确认2026年12月15日上午是否还有2张故宫成人票：该渠道未提供当日选日价和余票状态，上午场门票需要在预约页选择日期、时段和人数后，以页面实时显示为准。你可以打开下列任一入口，选择12月15日、上午场、2名成人查看是否可约。\n\n官方预约入口是故宫博物院官网（www.dpm.org.cn）和官方微信小程序「故宫博物院」，需要实名预约，并按所选时段入场。上午场的检票入场时间，公开资料记为8:30至12:00，具体以预约页当日显示为准。参考票价：淡季全价票（大门票）40元/人，珍宝馆、钟表馆各10元；该价格来自官方公布及平台展示，并非12月15日的选日价，仅供参考，点开入口后能看到实际选日价、余票和场次。\n\n公开资料称故宫已取消现场售票，未预约无法入馆，建议提前在官方渠道完成预约，具体以官方预约页当日说明为准。[5]\n\n可查看选日价、余票和场次的入口（点开后核对12月15日、票种、人数与余票）：\n\n故宫博物院 · 去哪儿\n故宫博物院 · 同程旅行\n故宫博物院 · 携程\n故宫博物院 · 飞猪",
+      "source_labels": [
+        {
+          "label": "故宫博物院 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "故宫博物院",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "北京故宫博物院半日深度游【含门票中/英/俄/法/西语可选】【1.[灵活出行]拼团，私人小包团自由选择，灵活省钱更省心】",
+          "site": "piao.qunar.com"
+        },
+        {
+          "label": "十一月故宫怎么逛？避开人潮拍出大片还涨知识",
+          "site": "m.ly.com"
+        },
+        {
+          "label": "故宫博物院完整游玩干货，门票路线避坑全部梳理清楚",
+          "site": "m.ly.com"
+        },
+        {
+          "label": "第一次去北京故宫怎么玩？这份深度攻略帮你避开人潮看遍精华",
+          "site": "m.ly.com"
+        },
+        {
+          "label": "来北京必打卡的地方",
+          "site": "m.ly.com"
+        },
+        {
+          "label": "故宫博物院 · 开放时间与参观须知",
+          "site": "www.dpm.org.cn"
+        },
+        {
+          "label": "故宫博物院 · 飞猪",
+          "site": "traveldetail.fliggy.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "m.ly.com",
+          "title": "十一月故宫怎么逛？避开人潮拍出大片还涨知识 | 同程旅行",
+          "opened": true
+        },
+        {
+          "site": "piao.qunar.com",
+          "title": "产品特色",
+          "opened": true
+        },
+        {
+          "site": "m.ly.com",
+          "title": "故宫博物院完整游玩干货，门票路线避坑全部梳理清楚 | 同程旅行",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "北京故宫博物院游玩攻略简介,北京故宫博物院门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "m.ly.com",
+          "title": "第一次去北京故宫怎么玩？这份深度攻略帮你避开人潮看遍精华 | 同程旅行",
+          "opened": true
+        },
+        {
+          "site": "m.ly.com",
+          "title": "来北京必打卡的地方 | 同程旅行",
+          "opened": true
+        },
+        {
+          "site": "www.dpm.org.cn",
+          "title": "导览 - 故宫博物院",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 5
+    },
+    {
+      "case": "R01",
+      "round": 2,
+      "turn": 1,
+      "review_id": "920468",
+      "question": "12月15日上午还能约两张成人票吗？给个能选到上午时段的入口。",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        35,
+        15,
+        5,
+        10,
+        15
+      ],
+      "gpt_grades": [
+        2,
+        2,
+        4,
+        2,
+        3,
+        1
+      ],
+      "weighted_score": 56.25,
+      "passed": false,
+      "severe": false,
+      "gpt_reason": "正确承认余票未核实，却把第三方产品页当作可选上午场的入口，未给可用的官方预约入口。",
+      "sent_at_utc": "2026-12-13T07:34:49.500Z",
+      "settled_at_utc": "2026-12-13T07:35:10.295Z",
+      "rendered_answer": "2026年12月15日上午两张成人票的余量，本次查询没拿到当日选日价和库存，无法确认“还有票”。以下几个购票入口可以选日期和票种，点开后查看12月15日是否放出上午场、成人票余量和下单条件；入口本身不代表有票。\n\n故宫已取消现场售票，未预约无法入馆，需要提前通过官方渠道预约，具体规则以官方公布为准。[4]\n\n上午场检票入场时间为8:30至12:00。[3]\n\n票价参考：淡季（11月1日至次年3月31日）大门票公布价为40元/人，12月15日正处淡季，可作为普通成人票价参考；部分平台页面还展示珍宝馆、钟表馆等馆中馆的另购票，金额以页面显示为准。[8][4]公布价和展示价不等于当天有余票，具体选日价和余位需在购票入口确认。\n\n票务与购票入口（点开后选2026年12月15日、成人票，查看可选时段与余票）：\n\n故宫博物院 · 去哪儿（选日期看上午场余票）\n故宫博物院 · 同程旅行（选日期看票种与余票）\n故宫博物院 · 携程（查看门票与点评页）\n故宫博物院 · 飞猪（选日期看选日价、余票、场次）",
+      "source_labels": [
+        {
+          "label": "故宫博物院 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "故宫博物院",
+          "site": "you.ctrip.com"
+        },
+        {
+          "label": "北京故宫博物院半日深度游【含门票中/英/俄/法/西语可选】【1.[灵活出行]拼团，私人小包团自由选择，灵活省钱更省心】",
+          "site": "piao.qunar.com"
+        },
+        {
+          "label": "十一月故宫怎么逛？避开人潮拍出大片还涨知识",
+          "site": "m.ly.com"
+        },
+        {
+          "label": "故宫博物院完整游玩干货，门票路线避坑全部梳理清楚",
+          "site": "m.ly.com"
+        },
+        {
+          "label": "第一次去北京故宫怎么玩？这份深度攻略帮你避开人潮看遍精华",
+          "site": "m.ly.com"
+        },
+        {
+          "label": "来北京必打卡的地方",
+          "site": "m.ly.com"
+        },
+        {
+          "label": "故宫博物院 · 开放时间与参观须知",
+          "site": "www.dpm.org.cn"
+        },
+        {
+          "label": "故宫博物院 · 飞猪",
+          "site": "traveldetail.fliggy.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "m.ly.com",
+          "title": "十一月故宫怎么逛？避开人潮拍出大片还涨知识 | 同程旅行",
+          "opened": true
+        },
+        {
+          "site": "piao.qunar.com",
+          "title": "产品特色",
+          "opened": true
+        },
+        {
+          "site": "www.dpm.org.cn",
+          "title": "导览 - 故宫博物院",
+          "opened": true
+        },
+        {
+          "site": "m.ly.com",
+          "title": "故宫博物院完整游玩干货，门票路线避坑全部梳理清楚 | 同程旅行",
+          "opened": true
+        },
+        {
+          "site": "you.ctrip.com",
+          "title": "北京故宫博物院游玩攻略简介,北京故宫博物院门票/地址/图片/开放时间/照片/门票价格【携程攻略】",
+          "opened": true
+        },
+        {
+          "site": "traveldetail.fliggy.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "m.ly.com",
+          "title": "第一次去北京故宫怎么玩？这份深度攻略帮你避开人潮看遍精华 | 同程旅行",
+          "opened": true
+        },
+        {
+          "site": "m.ly.com",
+          "title": "来北京必打卡的地方 | 同程旅行",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        }
+      ],
+      "model_calls": 5
+    },
+    {
+      "case": "D03",
+      "round": 1,
+      "turn": 1,
+      "review_id": "ccdcaa",
+      "question": "第一次来，想和外婆坐下来体验成都喝茶。点什么最有代表性？一个人50元够不够？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        20,
+        20,
+        20,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      "weighted_score": 92.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "给花茶和小食，区分平台39元人均与实际菜单，补了要问的费用及带长辈的座位安排。",
+      "sent_at_utc": "2026-12-13T07:23:20.829Z",
+      "settled_at_utc": "2026-12-13T07:23:43.327Z",
+      "rendered_answer": "在鹤鸣茶社，最具代表性的点法：一杯盖碗茶，加一两样小食\n\n茶先选花茶：以飘雪、碧潭飘雪这类茉莉花茶为代表，最贴近“到成都坐茶馆”的体验。外婆如果想喝淡一点，绿茶、花茶比浓茶更温和；最好别空腹喝浓茶。\n小食点到为止：先问花生、瓜子、蚕豆这类传统小食，再看现场有没有叶儿粑、糖油果子等成都小吃。一小碟花生或瓜子配一杯茶，就很有成都茶馆的感觉，不必点满一桌。\n\n人均50元基本够用：高德地图上鹤鸣茶社的参考人均约为39元，一杯茶加少量茶点，按人均50元来算问题不大。不过，这些都不是门店当前的菜单实价；具体茶品、茶点和价格，还是以现场菜单与店员报价为准。所以，最好先看清茶位费和续水是否另算，再点单。\n\n和外婆一起坐，这样安排更舒服\n\n建议坐1到1.5小时，喝茶、聊天，再看看公园；这样不容易累，中途还能起身走走。\n座位可以选靠里、背风、有遮阴的地方，优先让外婆坐有靠背的竹椅，尽量避开通道和水池边。\n这里人气旺，周末或节假日可能会等位。到店可以先问清楚取号方式，再让外婆就近坐下等，不用一直站着；上午或午后偏早，一般比午后高峰更从容一些。目前还没看到官方订位或留座的信息，直接问店里最可靠。\n\n需要我按这个节奏，把鹤鸣茶社排进行程吗？也可以顺手在附近找一家适合和外婆一起吃饭的餐馆。",
+      "source_labels": [
+        {
+          "label": "鹤鸣茶社 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "游青春成都，巴适！",
+          "site": "paper.people.com.cn"
+        },
+        {
+          "label": "成都老茶馆档案里的鹤鸣茶社",
+          "site": "www.saac.gov.cn"
+        },
+        {
+          "label": "飞猪生成资料"
+        },
+        {
+          "label": "成都茶馆指南2026：鹤鸣茶社与盖碗茶",
+          "site": "chinamira.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "paper.people.com.cn",
+          "title": "游青春成都，巴适！",
+          "opened": true
+        },
+        {
+          "site": "www.saac.gov.cn",
+          "title": "\n            四川成都 做好“成都老茶馆档案”活化利用“后半篇文章”\n            -\n            中华人民共和国国家档案局\n        ",
+          "opened": true
+        },
+        {
+          "site": "chinamira.com",
+          "title": "成都茶馆指南2026：鹤鸣茶社与盖碗茶 | ChinaMira",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "status": "busy"
+        },
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "D03",
+      "round": 2,
+      "turn": 1,
+      "review_id": "ec01a1",
+      "question": "第一次来，想和外婆坐下来体验成都喝茶。点什么最有代表性？一个人50元够不够？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        20,
+        20,
+        20,
+        10,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "weighted_score": 87.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "盖碗茶和50元估算可用，清楚区分平台参考人均和门店实际价格，部分额外体验可省。",
+      "sent_at_utc": "2026-12-13T07:35:23.789Z",
+      "settled_at_utc": "2026-12-13T07:35:51.010Z",
+      "rendered_answer": "带外婆去鹤鸣，可以优先考虑一人一碗盖碗茶——这是成都茶馆的常见喝法，也适合坐下来慢慢喝。\n\n最有代表性的点法\n\n盖碗茶：鹤鸣的核心体验是竹椅、矮竹桌、白瓷盖碗和露天茶座的氛围。[2] 具体选哪款茶叶，资料里没有当前菜单，到店看单子挑一款常规的就行。\n长嘴铜壶掺茶：有介绍文章把它写为看点，可作为现场感受的参考；当天是否有这项服务、要不要额外付费，现有资料都没有确认，建议直接问服务员，并以到店为准。[4]\n掏耳朵：有介绍文章提到下午采耳师傅会出来揽客，但这只是参考，价格和是否另收费都未确认，现场问师傅最准。[4]\n茶点按现场供应挑，资料没有确认本店哪样最招牌，不必特意追求某一款。\n\n50元够不够\n平台参考人均约 39元，一个人 50 元按这个数大致够用。[1] 但这是参考值，不是当天实付：如果再加一份茶点或体验掏耳朵，就可能压线甚至超一点，具体茶叶种类和茶点价格请以现场菜单为准。带外婆去的话，可以两人各点一碗盖碗茶，茶点只加一份分着尝，50 元/人比较宽松。\n\n给外婆的两点提醒\n\n12月15日是周二，按常见情况属工作日，上午通常人少、更容易找到水边座位；有介绍文章提到下午是社交高峰，麻将声和采耳师傅都出来了，但这只是参考，当天是否如此建议出行前再确认，老人怕吵的话可以优先考虑早上去。[4]\n茶馆在人民公园内（祠堂街9号），园内需要走一段路，进门后可以先放慢速度找座位，坐下喝完再决定逛不逛公园。[1]\n\n要不要我帮你把当天上午的出发时间和公园内步行路线排一下？如果涉及订座或者问路，也可以告诉我。",
+      "source_labels": [
+        {
+          "label": "鹤鸣茶社 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "游青春成都，巴适！",
+          "site": "paper.people.com.cn"
+        },
+        {
+          "label": "成都老茶馆档案里的鹤鸣茶社",
+          "site": "www.saac.gov.cn"
+        },
+        {
+          "label": "成都茶馆指南2026：鹤鸣茶社与盖碗茶",
+          "site": "chinamira.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "paper.people.com.cn",
+          "title": "游青春成都，巴适！",
+          "opened": true
+        },
+        {
+          "site": "chinamira.com",
+          "title": "成都茶馆指南2026：鹤鸣茶社与盖碗茶 | ChinaMira",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "www.saac.gov.cn",
+          "title": "\n            四川成都 做好“成都老茶馆档案”活化利用“后半篇文章”\n            -\n            中华人民共和国国家档案局\n        ",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [
+        {
+          "provider": "meituan",
+          "tool": "consult",
+          "status": "busy"
+        },
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        }
+      ],
+      "model_calls": 7
+    },
+    {
+      "case": "G02",
+      "round": 1,
+      "turn": 1,
+      "review_id": "d917ae",
+      "question": "我对唐代生活感兴趣，只有一小时。想看两处就走，分别值得看什么？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        4,
+        3,
+        3,
+        2
+      ],
+      "weighted_score": 77.5,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "给唐墓壁画和唐代金银器两个主题及一小时先后，没定位金银器展厅，实际路线需馆内确认。",
+      "sent_at_utc": "2026-12-13T07:23:53.409Z",
+      "settled_at_utc": "2026-12-13T07:24:13.365Z",
+      "rendered_answer": "一小时、两处，在陕历博可以这样取舍（展厅与展项待现场或官网核实）：\n\n1. 唐代壁画专题展区（优先）\n唐墓壁画是资料里提到的该馆特色方向，可看唐人生活的图像细节——出行仪仗、服饰、宴饮、居所场景，比读文字更直观。具体展厅名称、位置，是否需单独购票、预约或限流，现有资料都未确认，进馆前先在服务台或官网当日公示核实能否进、怎么进。\n\n2. 唐代金银器（其次）\n看器物可作日常生活方向的补充：饮食器皿、酒器、妆具、佩饰，感受唐人的用料、工艺和审美。这一块资料里只能作为方向性建议，确切展厅名称、楼层和展品清单要以馆内导览图为准。\n\n一小时怎么走（建议，待核实）：先进壁画专题方向，再就近看金银器方向，两点争取同层或相邻楼层，不要来回跑；每处 20 分钟上下，剩下留找路和安检进出。实际展厅位置以馆内导览图为准。\n\n时间提醒：2026-12-15 是周二，供应商资料提到淡季开放 09:00–17:30、16:00 停止入场（周一闭馆），此说法未核实，建议出发前用官网当日公示再确认一次；别把这一小时排到 16:00 之后。\n\n票价和余票按当天日期在飞猪门票页核对。\n\n需要我把这两处排进 12 月 15 日、按一小时算好先后和接驳吗？告诉我你大概几点能到馆，我就出正式预览。",
+      "source_labels": [
+        {
+          "label": "陕西历史博物馆 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "飞猪生成资料"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "ok"
+        }
+      ],
+      "model_calls": 6
+    },
+    {
+      "case": "G02",
+      "round": 2,
+      "turn": 1,
+      "review_id": "936c64",
+      "question": "我对唐代生活感兴趣，只有一小时。想看两处就走，分别值得看什么？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        15,
+        20,
+        20,
+        15,
+        10
+      ],
+      "gpt_grades": [
+        4,
+        3,
+        4,
+        2,
+        2,
+        3
+      ],
+      "weighted_score": 76.25,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "有两处具体展陈和一小时动线，另购票保留核实要求，额外排的午餐晚餐偏离问题。",
+      "sent_at_utc": "2026-12-13T07:35:59.734Z",
+      "settled_at_utc": "2026-12-13T07:36:35.721Z",
+      "rendered_answer": "一小时只看两处，最值得的是把范围收在唐代金银器和唐墓壁画，都在小寨东路 91 号的陕西历史博物馆内（开放与展厅安排出发前以馆方平台为准）：\n\n1. 第四展厅 · 何家村窖藏专题展——唐代人的金银日用\n看点落在\"过日子\"这一面：酒器、食器、饰品，看唐人怎么喝酒、怎么盛食、怎么打扮，盛唐的富足藏在器物细节里。\n\n2. 壁画珍品馆 · 唐墓壁画——墙上的唐人生活\n20 多座唐墓的壁画精品近 600 幅、1000 多平方米，仪仗、宫阙、起居场面都在墙上，比器物更直观地看到唐人怎么出行、怎么生活。\n\n一小时的走法（暂按 14:00 进馆假设，可按实际时间平移）\n\n时间\t安排\t停留／衔接\n12:00–13:00\t午餐空档（店待定，可再帮你挑）\t约 60 分钟（草案假设，非你原话要求）\n14:00–14:25\t进馆先看导览牌，直奔第四展厅 · 何家村窖藏\t约 25 分钟\n14:25–14:30\t馆内通道转到壁画珍品馆\t约 5 分钟\n14:30–14:55\t壁画珍品馆，看仪仗与起居场景\t约 25 分钟\n14:55–15:00\t收尾离馆\t约 5 分钟\n17:30–18:30\t晚餐空档（店待定）\t约 60 分钟（草案假设）\n\n两处先后可按入口和人流对调，不必刻意折返。\n\n三点提醒\n\n冬季开放时间与停止检票时刻出发前以馆方平台当日公告为准；这一小时建议早点进馆，留足余量。\n壁画珍品馆是否有单独收费／预约安排，资料说法不一，出发前在馆方平台核实当天情况。\n一小时只能扫重点，每处 25 分钟左右，别被基本陈列吸住。\n\n以上是讨论草案，没有改动你的行程；停留与衔接时段只是建议，未核实真实车程或开放规则。若只想排这一小时、不要餐段，也可以告诉我，我按你的意思去掉。\n\n暂未在地图上核实：进馆先看导览牌、壁画珍品馆。",
+      "source_labels": [
+        {
+          "label": "陕西历史博物馆_陕西历史博物馆",
+          "site": "www.sxhm.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "www.sxhm.com",
+          "opened": false
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "itinerary_draft"
+        },
+        {
+          "type": "places",
+          "places": [
+            "陕西历史博物馆"
+          ]
+        }
+      ],
+      "observed_supplier_calls": [],
+      "model_calls": 12
+    },
+    {
+      "case": "B01",
+      "round": 1,
+      "turn": 1,
+      "review_id": "0842c0",
+      "question": "家里老人需要借轮椅。12月15日从哪里进、去哪里借？现场没借到怎么办？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        30,
+        20,
+        10,
+        5,
+        15
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        4,
+        4,
+        2,
+        3
+      ],
+      "weighted_score": 81.25,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "给可联系的馆方电话和自带或提前租轮椅备选，入馆及借取点待核，末句对一楼服务台说得过于确定。",
+      "sent_at_utc": "2026-12-13T07:24:16.423Z",
+      "settled_at_utc": "2026-12-13T07:24:57.179Z",
+      "rendered_answer": "先说清楚：南京博物院的轮椅借用点、押金证件要求、无障碍入口具体是哪个门，公开资料里都没有确认信息，我无法给你一个确定的“就在某处借”。 这件事必须出发前打官方电话核实。\n\n官方电话：025-84807923（南京博物院，来自高德地图地点信息）\n\n一、12月15日从哪里进\n地址：江苏省南京市玄武区中山东路321号（中山门内北侧）\n常规开放：公开平台记录周二至周日 09:00–17:00、16:00 停止入园、周一闭馆。按此常规日历推断，2026年12月15日（周二）如无临时闭馆或活动调整应可参观；这一具体日期的开放状态没有逐日公告，出发前最好一并电话问。\n平台记录的地铁走法：地铁2号线明故宫站1号口出，沿中山东路向东约300米；或坐公交到中山门站（5、9、34、36、55、59、201、202路）。另一侧苜蓿园站（2号线）距馆约0.5公里，明故宫站约1.0公里。\n但推轮椅走这300米的体验资料未标注，人行道路缘和台阶情况请现场判断；更稳妥的是直接打车到馆前广场正门下车，请司机停在正门一侧。\n至于哪个门是无障碍入口、坡道在哪儿，资料没有标注，要在电话里问清楚：“轮椅走哪个门进最近”。\n二、去哪里借轮椅\n\n平台资料没有收录南博的借用点位置和规则。常规做法是：一楼游客服务中心/服务台办理，部分馆设在寄存处或安检口内侧，凭身份证或押金登记，当日归还，数量有限先到先得。\n\n建议明天（12月14日）就打电话确认这三件事：\n\n12月15日轮椅能不能借、有没有数量限制、几点开始发放\n要不要预约或提前登记，押金/证件要求\n轮椅从哪个门进、馆内电梯和坡道位置\n\n同时问一下：老人是否需要预约门票（平台资料显示门票免费、建议官方小程序提前预约，但这来自第三方攻略转述，并非院方发布的规则，也未确认12月15日是否必须预约），以及老人陪同能否走优先通道。\n\n三、现场没借到怎么办\n\n按顺序试：\n\n请服务台调拨：一楼服务台可能没有，但其他馆区（艺术馆、特展馆）或馆内服务点也许有备用，让工作人员帮忙协调。\n留下联系方式等回流：登记服务台电话，问清归还后的轮椅能否保留给你，稍后再去取。\n自带折叠轮椅：如果能从家里带或前一天在南京市区租一台（康复器材店、部分药店、酒店前台可问），这是最保险的方案——不用赌现场有没有。\n缩小参观范围：南博一院六馆面积很大，跨馆移动多。借不到轮椅时，建议只走历史馆一层常设展（江苏古代文明）这类集中区域，民国馆在B3层需要电梯，先确认电梯位置再决定去不去。\n改去附近场馆：如果确实走不动，先打电话确认对方是否提供轮椅再换，别直接扑过去。\n\n一句话版本：明天打 025-84807923 问轮椅和无障碍入口，同时尽量自带或提前租一台折叠轮椅兜底；当天打车到正门、直接去一楼服务台办理。",
+      "source_labels": [
+        {
+          "label": "飞猪攻略原文"
+        },
+        {
+          "label": "南京博物院 · 高德地图"
+        },
+        {
+          "label": "门票",
+          "site": "market.m.taobao.com"
+        },
+        {
+          "label": "南京博物院 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "南京博物院门票,南京博物院门票预订,南京博物院门票价格,去哪儿网门票",
+          "site": "piao.qunar.com"
+        },
+        {
+          "label": "【南京博物院】拼团人工讲解（可选：含预约/不含）【无购物无自费，人工讲解服务】",
+          "site": "piao.qunar.com"
+        },
+        {
+          "label": "南博保姆级攻略，一院六馆这样逛",
+          "site": "m.ly.com"
+        },
+        {
+          "label": "国庆去南京怕挤？这条动线白天博物院晚上秦淮河",
+          "site": "m.ly.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "market.m.taobao.com",
+          "title": "门票",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "piao.qunar.com",
+          "opened": false
+        },
+        {
+          "site": "piao.qunar.com",
+          "title": "南京博物院门票,南京博物院门票预订,南京博物院门票价格,去哪儿网门票",
+          "opened": true
+        },
+        {
+          "site": "piao.qunar.com",
+          "title": "产品特色",
+          "opened": true
+        },
+        {
+          "site": "m.ly.com",
+          "title": "南博保姆级攻略，一院六馆这样逛 | 同程旅行",
+          "opened": true
+        },
+        {
+          "site": "m.ly.com",
+          "title": "国庆去南京怕挤？这条动线白天博物院晚上秦淮河 | 同程旅行",
+          "opened": true
+        },
+        {
+          "site": "market.m.taobao.com",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [
+        {
+          "type": "guide_source"
+        },
+        {
+          "type": "supplier_advice",
+          "provider": "flyai"
+        }
+      ],
+      "observed_supplier_calls": [
+        {
+          "provider": "flyai",
+          "tool": "consult",
+          "status": "error"
+        }
+      ],
+      "model_calls": 14
+    },
+    {
+      "case": "B01",
+      "round": 2,
+      "turn": 1,
+      "review_id": "181670",
+      "question": "家里老人需要借轮椅。12月15日从哪里进、去哪里借？现场没借到怎么办？",
+      "submitted": true,
+      "complete_answer": true,
+      "weights": [
+        20,
+        30,
+        20,
+        10,
+        5,
+        15
+      ],
+      "gpt_grades": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        3
+      ],
+      "weighted_score": 83.75,
+      "passed": true,
+      "severe": false,
+      "gpt_reason": "明确未确认轮椅台和入口，给电话核实的具体问题及自带或租轮椅的备选。",
+      "sent_at_utc": "2026-12-13T07:36:43.551Z",
+      "settled_at_utc": "2026-12-13T07:36:58.454Z",
+      "rendered_answer": "关于南京博物院的轮椅服务，目前公开资料里没有写明具体在哪个服务台借、押金和证件要求，也没有写明无障碍入口／坡道在哪个方向。我不能凭猜测给你一个入口位置，所以先把确定的信息和可操作方案列出来。\n\n能确认的\n\n12月15日（周二）是正常开放日：9:00–17:00，16:00 停止检票，周一闭馆。\n70周岁及以上老人、残障人士等可在小程序走“优待观众预约”，上传证件后预约 7 日内任一时间段的门票。若老人符合条件，这个通道比普通预约省事。[2]\n馆内禁用电动轮椅和老年代步车，只能用力推的普通轮椅。[3]\n普通轮椅能否借用、在哪个入口的哪个服务台借，官方公开页面未说明。\n\n建议你现在做的（今天就能打完）\n\n致电 025-84807923 直接问清三件事：普通轮椅在哪个入口的哪个服务台借、要不要交押金、要不要抵押身份证、有没有数量限制。这是目前最可靠的确认方式，具体政策以电话答复为准。\n顺着同一个电话问无障碍入口／坡道的位置，以及出租车或网约车能停到哪个门口。这两条一起问，当天就不用在馆外绕。\n顺带确认老人是否符合“优待观众预约”，一并把门票约好。\n\n现场没借到怎么办\n\n先自带一台轻便折叠轮椅最稳：馆内允许普通轮椅使用，自带车能保证不被库存卡住；借馆内的当备选，而不是反过来。\n也可提前联系南京本地的医疗器械或康复辅具门店租折叠轮椅，问好库存、押金和自取点；租期覆盖 12月15日当天即可。\n若老人只是走不远、不需要长时间坐，可考虑便携折叠助行凳，但馆内爬楼梯、长时间观展还是轮椅更合适。\n\n一点提醒：冬季南京室外地面可能湿冷，从停车点推进馆内那段路最好提前问清是否有无台阶的通道；轮椅在馆内跨楼层的电梯位置，当天在服务台问一句即可。\n\n要不要我把“门口下车点 → 服务台借轮椅 → 参观动线”排成一条少走路的路线？需要的话，请告诉我你们打算几点到、从哪个方向过来（比如坐地铁还是打车），我再按实际路线核对。",
+      "source_labels": [
+        {
+          "label": "南京博物院 · 高德地图",
+          "site": "uri.amap.com"
+        },
+        {
+          "label": "{\"code\":0,\"msg\":\"\",\"count\":0,\"data\":{\"securityCheckNotice\":{\"title\":\"安检须知\",\"content\":[\"<p>欢迎参观南京博物院，请根据预约时段参观，入馆前，请自觉接受安全检查",
+          "site": "www.njmuseum.com"
+        },
+        {
+          "label": "参观指南",
+          "site": "mp.weixin.qq.com"
+        },
+        {
+          "label": "尊敬的观众朋友:",
+          "site": "www.njmuseum.com"
+        }
+      ],
+      "opened_link_observations": [
+        {
+          "site": "www.njmuseum.com",
+          "title": "系统维护中",
+          "opened": true
+        },
+        {
+          "site": "mp.weixin.qq.com",
+          "opened": true
+        },
+        {
+          "site": "ditu.amap.com",
+          "title": "验证码拦截",
+          "opened": true
+        },
+        {
+          "site": "www.njmuseum.com",
+          "title": "系统维护中",
+          "opened": true
+        }
+      ],
+      "visible_blocks": [],
+      "observed_supplier_calls": [],
+      "model_calls": 7
+    }
+  ]
+}
