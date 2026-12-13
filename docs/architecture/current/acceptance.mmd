@@ -1,13 +1,15 @@
-flowchart TD
-  Idea["讨论草案 · 正式 Trip 保持不变"] -->|"用户明确要求排入或修改"| Plan["读取完整目标日 · 核对地点和接驳"]
-  Plan --> Check["时间与固定项检查 · 针对性审查"]
-  Check -->|"通过"| Preview["有版本、期限和签名的调整预览"]
-  Check -->|"冲突 / 缺少必要依据"| Keep["保留原行程 · 说明取舍或重算"]
-  Preview -->|"用户接受"| Read["浏览器锁内读取最新 Trip 与对话"]
-  Read --> API["/api/assistant/accept · 核对签名、版本与约束"]
-  API -->|"返回候选 Trip"| Save["浏览器写入 TripStore 与历史，读回确认"]
-  API -->|"过期 / 状态改变"| Keep
-  Save -->|"成功"| UI["今日与地图读取同一份已保存状态"]
-  Save -->|"存储失败"| Keep
-  UI -->|"已登录时异步同步"| Account["个人账号工作区"]
-  UI -->|"撤销 / 重做"| Undo["恢复整份状态并产生新版本 · 保留账目"]
+flowchart TB
+  Discussion["讨论草案 · 按旅行日期保留草案和地图点位"] -->|"明确要排入或修改"| Candidate["读取最新 Trip、目标日与已有草案／预览"]
+  Candidate --> Check["校验地点、接驳、时间冲突、固定安排与餐段"]
+  Check -->|"条件允许时"| Preview["带签名的调整预览<br/>关联 Trip 版本、偏好和对话，设有有效期"]
+  Check -->|"联合核算未通过且有可用单日"| Daily["按条件先生成可核算的一天"]
+  Daily --> Preview
+  Check -->|"缺地点、冲突或核算失败"| Keep["提示补齐或重新核算"]
+  Preview -->|"点接受或明确确认当前方案"| Lock["浏览器加锁并读取最新 Trip 与对话"]
+  Lock --> Validate["POST /api/assistant/accept<br/>复核签名、期限、版本和当前预览"]
+  Validate -->|"通过，返回候选 Trip"| Store["浏览器复查版本，写入 TripStore 和历史<br/>读回确认本次保存"]
+  Validate -->|"预览过期或状态已改变"| Keep
+  Store -->|"保存成功"| UI["今日与地图读取同一份正式行程"]
+  Store -->|"无法确认写入"| Inspect["提示重新打开行程检查保存状态"]
+  UI -->|"已登录时后台同步"| Sync["账号工作区"]
+  UI -->|"用户撤销或重做"| Undo["恢复历史中的行程并产生新版本"]

@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph Browser["Browser workspace"]
+    Workspace["Itinerary, map and chat"]
+    Local["Local trip and conversation data"]
+    Workspace <-->|"Read and save"| Local
+  end
+
+  subgraph Server["Node.js or Workers"]
+    Assistant["Assistant and itinerary validation"]
+    Account["Account sync"]
+  end
+
+  Workspace <-->|"Requests and streamed replies"| Assistant
+  Local <-->|"Sync when signed in"| Account
+  Assistant <-->|"Model and travel data"| Providers["LLM and travel APIs"]
+  Account <-->|"Store and restore"| Database["Account data · SQLite or D1"]
+
+  classDef data fill:#f8f7f1,stroke:#9a987a,color:#303a32;
+  class Providers,Database data;

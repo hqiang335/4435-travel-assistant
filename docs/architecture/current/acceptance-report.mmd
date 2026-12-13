@@ -1,0 +1,13 @@
+flowchart TB
+  Edit["Request to update the itinerary"] --> Plan["Check the proposed changes<br/>Routes, timing and fixed stops"]
+  Plan -->|"Ready"| Preview["Show the itinerary preview"]
+  Plan -.->|"Missing details or conflict"| Review["Review or recalculate"]
+  Preview -->|"User confirms"| Validate["Recheck the preview and itinerary version"]
+  Validate -->|"Valid"| Save["Save locally and read back"]
+  Validate -.->|"Changed or expired"| Review
+  Save --> Refresh["Refresh itinerary and map<br/>Sync if signed in"]
+
+  classDef review fill:#f8f7f1,stroke:#9a987a,color:#303a32;
+  classDef outcome fill:#e2eee4,stroke:#627d66,color:#1c402e;
+  class Review review;
+  class Preview,Refresh outcome;

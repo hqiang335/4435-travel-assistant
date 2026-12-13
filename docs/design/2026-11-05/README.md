@@ -2,11 +2,11 @@
 
 关联：Refs #3（A01）。作者 Jiahong CHEN；检查与共同选型：Han QIANG。2026-11-05。
 
-当前交付两版可点击的手机网页、11/03–04 研究摘要、参考截图、样式约定和验收记录。两人尚未选型，因此不关闭 Issue #3，也未替换线上 v1 或合并 B 的接口分支。
+2026-11-05 的 A01 交付包括两版可点击的手机网页、11/03–04 研究摘要、参考截图、样式约定和验收记录。
 
 ## 怎么打开
 
-先切换到本 PR 的分支 `codex/a01-two-mobile-demos`。Windows 可直接双击仓库里的 `scripts/start-design-demos.cmd`，保留终端窗口，再打开它打印的网址。需安装 Node.js（本次测试为 24.15.0）。
+复现时先检出 [早期 A/B 演示的源码快照](https://github.com/hqiang335/4435-travel-assistant/tree/d40b9a35e3dfa476798434e835bfdf7d0847b6b7)。Windows 可直接双击该版本的 `scripts/start-design-demos.cmd`，保留终端窗口，再打开它打印的网址。需安装 Node.js（当时测试为 24.15.0）。
 
 其他系统在仓库根目录运行：
 

@@ -12,7 +12,7 @@
 
 755项测试：753通过，0失败，2项原有可选CLI夹具跳过。TypeScript、生产构建、25项严格OpenSpec验证和本地D1检查通过。D1为真实本地workerd与两个生成身份，核对迁移、隔离、保存读回、条件轮询、旧写入和删除，不是生产用户数据测试。
 
-三个共有模块的lint检查无错误。原始输出分别保留于本目录tests.log、types.log、build.log、specs.log、d1.log、lint.log；构建的动态路由分类提示不作为产品能力结论。
+TypeScript 和三个共有模块的 ESLint 检查均通过，命令输出为空。本目录收录 `tests.log`、`build.log`、`specs.log` 和 `d1.log`。构建输出包含动态路由分类提示。
 
 ## 真实浏览器验证
 

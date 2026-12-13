@@ -1,15 +1,12 @@
-flowchart TD
-  Input["本轮原话、范围、正式行程、偏好与历史"] --> Main["主模型决定下一步 · protocol 1 / jchen 策略"]
-  Main -->|"攻略或实时资料"| Read["consult_travel / get_live_travel_info"]
-  Main -->|"其他旅行任务"| Other["草案 · 地点 · 路线 · 天气 · 改程预览"]
-  Read --> Expert["飞猪处理旅游攻略 · 美团处理餐饮"]
-  Expert --> Leads["先沿专家链接读取 · 短链跳转、内嵌票务页"]
-  Leads --> Product["有商品链接：读同一商品首屏／SKU · 票种、日期区间和价格"]
-  Product --> Gaps["只补缺项 · 通常一至两个平台 · 已知官方公告"]
-  Gaps --> Facts["票种与条件逐项对应 · 公示、展示和选日价分开"]
-  Facts --> Results["返回完整选稿、补查结果、来源及实际工具状态"]
-  Other --> Results
-  Results -->|"按观察继续决策 · 共用时限与用量"| Main
-  Main -->|"已能回答或需要追问"| Review["主流程通读完整候选稿 · 局部整合与排版"]
-  Review --> Output["NDJSON 最终回答、卡片或待接受预览"]
-  Output --> History["交付全文进入当前会话 · 后续问答和操作继承"]
+flowchart TB
+  Input["用户原话 · 正式行程与范围<br/>近期对话 · 偏好 · 草案状态"] --> Context["POST /api/assistant<br/>校验请求，组装 protocol 1 上下文"]
+  Context --> Route{"本轮请求"}
+  Route -->|"可直读的营业时间"| Hours["核对高德地点和时段<br/>返回结果与来源"]
+  Route -->|"可承接的草案或明确修改"| Draft["定位目标日<br/>复用草案或最新预览核算"]
+  Route -->|"一般对话"| Model["主模型选择回答、追问或调用工具"]
+
+  Model <-->|"选择工具 · 读取观察"| Loop["LangGraph 工具循环<br/>查证资料、生成草案或核算改程<br/>校验参数并记录调用预算"]
+  Model -->|"回答、追问或到达终止条件"| Finish["交付回答、卡片或待接受预览"]
+  Draft --> Finish
+  Hours --> Finish
+  Finish --> Output["NDJSON 响应<br/>浏览器保留对话与草案状态"]

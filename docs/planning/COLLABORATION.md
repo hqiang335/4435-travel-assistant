@@ -68,4 +68,4 @@ B 的主线  提供方账号与数据接口、共同数据结构、路线、云�
 
 日程与官方参考  第二轮每日 Schedule  /  GitHub PR 关联与自动关闭 Issue
 
-[第二轮每日 Schedule](SCHEDULE.md) / [Word 原件](旅游Agent_GitHub协作流程.docx) / [GitHub PR 关联规则](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+[第二轮每日 Schedule](SCHEDULE.md) / [Word 原件（历史版本）](https://github.com/hqiang335/4435-travel-assistant/blob/d40b9a35e3dfa476798434e835bfdf7d0847b6b7/docs/planning/%E6%97%85%E6%B8%B8Agent_GitHub%E5%8D%8F%E4%BD%9C%E6%B5%81%E7%A8%8B.docx) / [GitHub PR 关联规则](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)

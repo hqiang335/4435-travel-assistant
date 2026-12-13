@@ -12,7 +12,8 @@ if(!['127.0.0.1','localhost','[::1]'].includes(origin.hostname))throw Error('Ren
 const exec = promisify(execFile), browser = async(...args)=>(await exec('agent-browser',['--session',values.session,...args],{maxBuffer:16*1024*1024,timeout:30000})).stdout;
 const evaluate = async code=>JSON.parse(await browser('eval','-b',Buffer.from(code).toString('base64')));
 const stem='manxing-diagram-qa-'+process.pid, publicDir=resolve('public'), diagramDir=resolve('docs/architecture/current');
-const js=join(publicDir,stem+'.js'), html=join(publicDir,stem+'.html'), names=['system','conversation','acceptance'];
+const js=join(publicDir,stem+'.js'), html=join(publicDir,stem+'.html');
+const names=['system-report','system','conversation-report','conversation','acceptance-report','acceptance'];
 const escape = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 await mkdir(values.out,{recursive:true});
 try {
@@ -30,7 +31,7 @@ try {
   }
   if(!ready)throw Error('Diagram render did not complete.');
   const svgs=await evaluate('Array.from(document.querySelectorAll(".mermaid svg")).map(svg=>svg.outerHTML)');
-  if(svgs.length!==3)throw Error('Expected three diagrams; received '+svgs.length);
+  if(svgs.length!==names.length)throw Error(`Expected ${names.length} diagrams; received ${svgs.length}`);
   if(svgs.some(s=>s.includes('<foreignObject'))){await writeFile(resolve(values.out,'diagram-debug.svg'),svgs.find(s=>s.includes('<foreignObject')));throw Error('Expected SVG text labels; inspect diagram-debug.svg');}
   for(const [i,name] of names.entries()){
     await writeFile(join(diagramDir,name+'.svg'),svgs[i]+'\n');

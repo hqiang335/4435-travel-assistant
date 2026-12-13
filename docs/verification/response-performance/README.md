@@ -25,7 +25,7 @@
 | `frozen-quality/comparison.json` | 固定真实资料、真实模型，预算忌口/复合景点/菜品3题前后共6答；不调用外部资料，不是线上端到端延迟 |
 | `local-live-smoke/`、`local-live-round2/` 至 `local-live-round7/` | 本地模块接真实模型和已部署供应商探针，用于诊断，不混入线上性能统计 |
 | `presentation-refinement/` | 真实模型处理固定上一答，检验提炼信息；不访问资料接口 |
-| `unit-tests-v24.log`、`eslint.log`、`place-actions-v24.log` | 最终282项测试、相关文件ESLint、既有地图/来源/业务按钮回归；空ESLint日志代表命令无报错 |
+| `unit-tests-v24.log`、`place-actions-v24.log` | 最终 282 项测试及既有地图、来源和业务按钮回归。相关文件的 ESLint 检查通过 |
 | `deployment*.json`、`build-v25.log`、`v25-backend-equivalence.json` | 官方Sites构建、准确源码SHA、保存版本和发布结果；环境修订5未改变；v24/v25仅修前端来源滚动，后端与v23性能样本对应源码一致 |
 | `changed-files.json` | 本轮明确处理的源码/测试/规格文件，不能据此清理其他未提交工作 |
 

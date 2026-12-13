@@ -1,0 +1,13 @@
+flowchart TB
+  Request["Travel request<br/>Trip, selected day and preferences"] --> Assistant["Assistant<br/>Interpret the request in context"]
+  Assistant <-->|"As needed"| Tools["Travel data tools<br/>Places, routes, weather and sources"]
+  Assistant -->|"Question or idea"| Reply["Answer, clarification or draft"]
+  Assistant -->|"Itinerary edit"| Plan["Plan and check changes<br/>Routes, timing and fixed stops"]
+  Plan -->|"Ready"| Preview["Show the itinerary preview"]
+  Plan -.->|"Needs clarification"| Reply
+  Preview -->|"User confirms"| Save["Save and refresh the itinerary"]
+
+  classDef supporting fill:#f8f7f1,stroke:#9a987a,color:#303a32;
+  classDef outcome fill:#e2eee4,stroke:#627d66,color:#1c402e;
+  class Tools,Reply supporting;
+  class Preview,Save outcome;

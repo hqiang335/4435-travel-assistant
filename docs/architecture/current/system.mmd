@@ -1,21 +1,22 @@
 flowchart TB
   subgraph Browser["浏览器工作台"]
-    UI["今日 · 地图 · 地点 · 费用 · 旅行助手"]
-    Local["TripStore 与历史 · IndexedDB 对话和偏好"]
-    Sync["账号分区 · 自动同步 · 冲突副本"]
-    UI <-->|"本机读取与保存"| Local
-    Local <--> Sync
+    UI["逐日行程 · 地图 · 地点 · 费用 · 旅行助手"]
+    Trip["正式 TripStore 与撤销／重做历史 · localStorage"]
+    Threads["对话、偏好和草案状态 · IndexedDB"]
+    Sync["登录账号的工作区同步"]
+    UI <-->|"读取和操作"| Trip
+    UI <-->|"对话与预览"| Threads
+    Trip <--> Sync
+    Threads <--> Sync
   end
-  UI -->|"HTTP / NDJSON"| API["共享业务处理函数 · lib"]
-  Node["本地 / 独立 Node HTTP · preview-local.mjs"] --> API
-  Worker["React / Vinext + Cloudflare Worker"] --> API
-  API --> Main["主模型协调与 LangGraph 工具循环"]
-  Main -->|"模型调用"| LLM["DeepSeek / Qwen 模型 API"]
-  Main --> Tools["攻略 · 草案 · 推荐 · 路线 · 改程检查"]
-  Tools --> External["高德 · 美团 · 飞猪桥接 · 和风 · 网页来源"]
-  Tools --> Live["实时资料 · 官方栏目与旅游平台商品页"]
-  Live --> Product["飞猪商品：公开首屏 / SKU 日历与票种 · HTTP 读取"]
-  Live --> Calendar["其他交互日历：Node 可配置浏览器／Worker 可选服务绑定"]
-  Sync -->|"账号工作区 API"| Accounts["认证与同步存储适配"]
-  Accounts --> SQLite["Node：SQLite · 可选私有持久化副本"]
-  Accounts --> D1["Sites：ChatGPT 登录与 D1 适配"]
+
+  UI -->|"提问、查数据 · HTTP／NDJSON"| Entry["运行入口<br/>Node HTTP（本地／魔搭）或 Vinext／Cloudflare Worker"]
+  Entry --> Shared["共用业务模块 · lib"]
+  Shared --> Dialogue["对话协调、受控直答和 LangGraph 工具循环"]
+  Dialogue --> Model["模型 API · 默认 DeepSeek，可配置 Qwen"]
+  Dialogue --> Data["旅行数据工具 · 高德、和风、美团、飞猪桥接和公开网页"]
+  Shared --> Accept["/api/assistant/accept · 验证改程预览"]
+  Accept -->|"返回候选 Trip，浏览器保存并读回"| UI
+  Sync <-->|"账号工作区 API"| Account["认证和工作区文档"]
+  Account --> SQLite["独立 Node · 邮箱账号、SQLite"]
+  Account --> D1["Sites Worker · ChatGPT 登录、D1"]

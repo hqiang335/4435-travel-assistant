@@ -1,6 +1,6 @@
 # 每日 Schedule 第二轮调整
 
-依据 [Word 原件](旅游Agent_每日Schedule_11月_第二轮调整.docx)；计划从 2026-11-03 开始，11-29 完成，11-30 缓冲，12-04 交付。以下是待实施任务，不代表当前代码已完成。
+以下为当时的排期。计划从 2026-11-03 开始，11-29 完成，11-30 缓冲，12-04 交付。[Word 原件（历史版本）](https://github.com/hqiang335/4435-travel-assistant/blob/d40b9a35e3dfa476798434e835bfdf7d0847b6b7/docs/planning/%E6%97%85%E6%B8%B8Agent_%E6%AF%8F%E6%97%A5Schedule_11%E6%9C%88_%E7%AC%AC%E4%BA%8C%E8%BD%AE%E8%B0%83%E6%95%B4.docx)
 
 A 为队友，B 为 Han Qiang；任务中的 PRD 和调研分别见 [PRD](../../Midterm_2026-10-23/02_Product_PRD.md) 和 [调研](../../Midterm_2026-10-23/01_Research_Review.md)。
 
