@@ -4,7 +4,7 @@
 
 ## 实际系统架构
 
-![系统架构简图，展示浏览器、共用服务、模型和旅行 API、以及账号存储](system-report.svg)
+<img src="system-report.svg" alt="系统架构简图，展示浏览器、共用服务、模型和旅行 API、以及账号存储" width="520">
 
 系统架构简图可直接作为 Report 的系统设计图。[SVG](system-report.svg) · [Mermaid 源文件](system-report.mmd)
 
@@ -51,7 +51,7 @@
 
 ## 改程预览、确认与保存
 
-![改程确认简图，展示预览、用户确认、版本复核、保存读回及刷新地图](acceptance-report.svg)
+<img src="acceptance-report.svg" alt="改程确认简图，展示预览、用户确认、版本复核、保存读回及刷新地图" width="410">
 
 保存简图适合说明用户确认和行程一致性。[SVG](acceptance-report.svg) · [Mermaid 源文件](acceptance-report.mmd)
 
